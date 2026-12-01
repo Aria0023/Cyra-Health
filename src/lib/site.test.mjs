@@ -164,44 +164,32 @@ function runGo({ search = "", hash = "", standalone = false, iosStandalone = fal
   return new Promise((resolve) => setTimeout(() => resolve(log), 5));
 }
 
-test("go.js: an existing record, an installed app or an app link goes to /app/ with the query and hash kept", async () => {
-  assert.equal((await runGo({ db: "record" })).replaced, "/app/");
-  assert.equal((await runGo({ db: "record", search: "?x=1", hash: "#pricing" })).replaced, "/app/?x=1#pricing");
+test("go.js: an installed app or an app link goes to /app/ with the query and hash kept", async () => {
   assert.equal((await runGo({ standalone: true })).replaced, "/app/");
   assert.equal((await runGo({ iosStandalone: true })).replaced, "/app/");
   assert.equal((await runGo({ hash: "#/you/privacy" })).replaced, "/app/#/you/privacy");
   assert.equal((await runGo({ hash: "#oauth=abc" })).replaced, "/app/#oauth=abc");
   assert.equal((await runGo({ search: "?org=lakeside" })).replaced, "/app/?org=lakeside");
   assert.equal((await runGo({ search: "?utm=x&org=lakeside", hash: "#/shop" })).replaced, "/app/?utm=x&org=lakeside#/shop");
-  // an app link never waits for the database
-  assert.deepEqual((await runGo({ hash: "#/you" })).opened, []);
 });
 
-test("go.js: a first-time visitor, ?site=1 and a browser without IndexedDB see the website", async () => {
-  for (const db of ["none", "empty-db", "no-record"]) {
+test("go.js: everyone else sees the website, a browser with a record included, and nothing on the device is read", async () => {
+  for (const db of ["none", "empty-db", "no-record", "record"]) {
     const log = await runGo({ db });
     assert.equal(log.replaced, null, db);
-    assert.deepEqual(log.wait, ["+data-wait", "-data-wait"], `${db}: hidden only while the record is looked up`);
+    assert.deepEqual(log.wait, [], `${db}: the page is never hidden`);
+    assert.deepEqual(log.opened, [], `${db}: no database is opened`);
+    assert.deepEqual(log.timers, []);
   }
-  assert.equal((await runGo({ db: "none" })).aborted, 1, "looking never creates the database");
-  const kept = await runGo({ db: "record", search: "?site=1" });
-  assert.equal(kept.replaced, null); assert.deepEqual(kept.opened, []); assert.deepEqual(kept.wait, []);
+  assert.equal((await runGo({ db: "record", search: "?x=1", hash: "#pricing" })).replaced, null);
   assert.equal((await runGo({ db: "record", search: "?a=1&site=1", standalone: true, hash: "#/you" })).replaced, null, "?site=1 wins over everything");
-  assert.equal((await runGo({ search: "?website=1", db: "none" })).replaced, null);
-  const none = await runGo({ noIdb: true });
-  assert.equal(none.replaced, null); assert.deepEqual(none.wait, []);
-  const looked = await runGo({ db: "record" });
-  assert.deepEqual(looked.opened, [["cyra", undefined]], "opened without a version, so nothing is upgraded");
-  assert.equal(looked.key, "v1"); assert.equal(looked.mode, "readonly");
-  assert.deepEqual(looked.timers, [700], "the page is shown after 700 ms whatever the database does");
+  assert.equal((await runGo({ search: "?website=1" })).replaced, null);
+  assert.equal((await runGo({ noIdb: true })).replaced, null);
 });
 
-test("go.js is the record's real address: the same database, store and key lib/storage.js uses", () => {
-  const storage = read("src/lib/storage.js");
-  assert.match(storage, /const DB = "cyra", STORE = "state", KEY = "v1"/);
+test("go.js reads and keeps nothing", () => {
   const go = read("site/static/go.js");
-  for (const s of ['indexedDB.open("cyra")', '"state"', '.get("v1")']) assert.ok(go.includes(s), s);
-  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|document\.cookie|localStorage|sessionStorage|\.put\(|\.add\(|\.delete\(|createObjectStore|import\(/.test(go), "no request, no cookie, nothing stored or changed");
+  assert.ok(!/indexedDB|fetch\(|XMLHttpRequest|sendBeacon|document\.cookie|localStorage|sessionStorage|\.put\(|\.add\(|\.delete\(|createObjectStore|import\(/.test(go), "no request, no cookie, nothing read, stored or changed");
 });
 
 /* ---------- pages (Task 2) ---------- */

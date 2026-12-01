@@ -2,7 +2,7 @@
    One origin, two deployments. The spec serves the app the way it was served before the move (plain `vite build`: the app at
    the root, its offline worker at /sw.js with scope "/"), registers and logs there, then switches THE SAME origin to today's
    web build (the website at "/", the app under /app/) and checks that
-     - "/" sends her straight to /app/ without showing the website, and the app there opens her record (her name, no
+     - "/" shows her the website (owner, 2026-12-01) and /app/ opens her record (her name, no
        registration), because IndexedDB belongs to the origin, not to the path;
      - the old worker is retired: its registration is gone, the old shell cache is deleted, and the app's own worker is
        registered at /app/sw.js with scope /app/;
@@ -46,7 +46,12 @@ test("a record written by the old root app is read by the app at /app/, and the 
     // 3. She comes back to the address she knows.
     const seen = [];
     page.on("framenavigated", (f) => { if (f === page.mainFrame()) seen.push(new URL(f.url()).pathname); });
+    // The address she knows now shows the website (owner, 2026-12-01), once the old worker has retired itself and reloaded …
     await page.goto(`${server.url}/`);
+    await expect(page.locator("h1")).toContainText("Tracking that lives on your device", { timeout: 30_000 });
+    await expect(page).toHaveURL(`${server.url}/`);
+    // … and her log is where the app now lives.
+    await page.goto(`${server.url}/app/`);
     await expect(page).toHaveURL(`${server.url}/app/`);
     await expect(page.locator(".navpill")).toBeVisible();
     await expect(page.locator(".viewpanel main h1")).toContainText(/Good (morning|afternoon|evening), Maya/);
@@ -78,7 +83,6 @@ test("a first-time visitor gets the website; app links go to the app; nothing is
   await page.goto(`${site}/`);
   await expect(page).toHaveURL(`${site}/`);
   await expect(page.locator("h1")).toContainText("Tracking that lives on your device");
-  await expect(page.locator("html")).not.toHaveAttribute("data-wait", /.*/);
   await expect(page.locator(".hero .soon").first()).toBeVisible();
   // looking for a record never creates a database, and the website keeps nothing
   expect(await page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name))).toEqual([]);
