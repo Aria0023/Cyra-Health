@@ -13,7 +13,7 @@ support address and no site address set (the repository's defaults); with those 
 
 ## /
 
-108 claims, 14 labels.
+90 claims, 13 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -30,7 +30,8 @@ support address and no site address set (the repository's defaults); with those 
 | Pricing | label |
 | Questions | label |
 | I am Heard | src/locales/en-ui.js splash.slogan |
-| Cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. | src/lib/onboarding.js STAGE_CARDS (My Cycle, Trying to conceive, Pregnant, Perimenopause, Menopause & beyond); src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone) |
+| Tracking that lives on your device. | src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone) |
+| Cycle, fertility, pregnancy, perimenopause and menopause. | src/lib/onboarding.js STAGE_CARDS (My Cycle, Trying to conceive, Pregnant, Perimenopause, Menopause & beyond) |
 | Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
 | Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
 | Track in 30 seconds a day. | src/locales/en-ui.js splash.trackIn30SecondsA |
@@ -39,95 +40,75 @@ support address and no site address set (the repository's defaults); with those 
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor |
 | Solia Health's Home screen with example data: a ring showing the cycle day and phase, a card with the range of days the next period is likely to start, and Quick log buttons for symptoms, sleep, mood and movement. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
-| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn; src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup) |
-| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (a build without the optional backup account, the shipping default) |
-| Only what you choose. Nothing about your health leaves your device unless you turn on a feature that tells you exactly what it sends, or you write it in a message you send us. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence); src/lib/features.js (every opt-in starts off and says what it sends); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
-| No ad networks and no trackers. No third-party analytics or tracking code. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
-| Delete everything, any time. Delete everything in the app erases your log, and your account if you made one. | src/components/DataControls.jsx (Delete everything, then a confirm); src/lib/disclosures.js wipeConfirm, ACCOUNT_DELETE_LINE; e2e/store-checks.spec.mjs |
+| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
+| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
 | Read the Privacy Policy | public/legal/privacy.html |
-| Five life stages, one at a time | src/lib/onboarding.js STAGE_CARDS, primaryStage (one experience per person) |
-| One stage at a time. Changing it keeps everything you've logged. | src/lib/onboarding.js primaryStage; src/locales/en-ui.js you.cyraIsShapedAroundOne |
+| Five life stages | src/lib/onboarding.js STAGE_CARDS |
+| One stage at a time. | src/lib/onboarding.js primaryStage (one experience per person); src/locales/en-ui.js you.cyraIsShapedAroundOne (its first sentence) |
 | My Cycle | src/lib/onboarding.js STAGE_CARDS |
 | periods & PMS | src/lib/onboarding.js STAGE_CARDS |
-| Periods, PMS and your next period. | src/lib/constants.js PSYM; src/lib/home.js heroModel; src/lib/engine.js (the prediction is a range) |
 | Trying to conceive | src/lib/onboarding.js STAGE_CARDS |
 | fertility | src/lib/onboarding.js STAGE_CARDS |
-| Your estimated fertile window. | src/lib/learn.js LEARN fertile; src/lib/fertility.js; src/lib/signals.js |
 | Pregnant | src/lib/onboarding.js STAGE_CARDS |
 | week by week | src/lib/onboarding.js STAGE_CARDS |
-| Your week, symptoms, a kick counter and visits. | src/lib/home.js heroModel (preg); src/lib/constants.js GSYM, PRENATAL; src/locales/en-ui.js pregBody.kickCounter |
 | Perimenopause | src/lib/onboarding.js STAGE_CARDS |
 | changing cycles | src/lib/onboarding.js STAGE_CARDS |
-| Hot flashes, sleep and changing cycles. | src/lib/constants.js SYM; src/screens/CalendarScreen.jsx (perimenopause ranges) |
 | Menopause & beyond | src/lib/onboarding.js STAGE_CARDS |
 | post-transition | src/lib/onboarding.js STAGE_CARDS |
-| Symptoms, sleep and mood. | src/locales/en-ui.js cal.loggedDaysAndAnyBleeding; src/lib/home.js heroModel (meno) |
-| Living with PCOS? An optional module adds PCOS signals. | src/lib/modules.js (the pcos module); src/lib/onboarding.js (the PCOS question, cycle stages only); e2e/lib/onboard.mjs |
-| A quick log, and a 30-second check-in | src/locales/en-ui.js splash.trackIn30SecondsA; src/screens/HomeScreen.jsx (Quick log) |
-| Tap what you notice. Symptoms, sleep, mood, movement and notes. | src/lib/routes.js LOG_ITEMS, logItemsFor |
+| Plus an optional PCOS module. | src/lib/modules.js (the pcos module); src/lib/onboarding.js (the PCOS question, cycle stages only); e2e/lib/onboard.mjs |
+| App screens | label |
 | Solia Health's Log something sheet with example data: a list of what can be logged today, opened from the plus button. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Patterns from your own log | src/lib/patterns.js; src/lib/insights.js |
-| What tends to go together, like short sleep and headaches. | src/lib/guide.js VIEW_HINTS.patterns |
 | Solia Health's Patterns screen with example data: a timeline of the last cycles with their lengths, and this week's body and mind rings. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| A calendar with honest predictions | src/locales/en-ui.js cal.loggedPeriodsPredictionsAndThe |
-| A range, not a promise. Estimates, not contraception. | src/screens/CalendarScreen.jsx ("Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
 | Solia Health's Calendar with example data: a month with logged period days, the predicted next period and the estimated fertile window. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| A one-page summary for your doctor | src/screens/ReportScreen.jsx ("A one-page clinician summary, made on this device. Free, always."); e2e/smoke.spec.mjs (the PDF is one page) |
-| A free PDF. It goes only where you take it. | src/screens/ReportScreen.jsx; src/lib/pdf.js; src/lib/trial.js (exports stay open after the free week); src/lib/privacyFlows.js FLOW_COPY.lines.files |
 | Solia Health's Report screen with example data: the summary for an appointment and the Download PDF button. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Devices, if you want them | src/lib/devices.js DEVICE_COPY |
-| Optional. A watch, ring or glucose sensor. | src/lib/devices.js DEVICE_COPY.lead |
-| Guided practices | src/lib/mind.js PRACTICES |
-| Eleven short practices, all free. Each with an optional voice guide. | src/lib/mind.js PRACTICES (the count and free: true are read at build time); src/lib/voice.js; src/components/ProSheet.jsx FREE_KEEPS |
+| Quick log | src/screens/HomeScreen.jsx (Quick log); src/locales/en-ui.js splash.trackIn30SecondsA |
+| Tap what you notice. | src/lib/routes.js LOG_ITEMS, logItemsFor |
+| Your patterns | src/lib/patterns.js; src/lib/insights.js |
+| What tends to go together. | src/lib/guide.js VIEW_HINTS.patterns |
+| Calendar | src/locales/en-ui.js cal.loggedPeriodsPredictionsAndThe |
+| Estimates, not contraception. | src/screens/CalendarScreen.jsx ("Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
+| Doctor summary | src/screens/ReportScreen.jsx ("A one-page clinician summary, made on this device. Free, always.") |
+| A free one-page PDF. | src/screens/ReportScreen.jsx; src/lib/pdf.js; src/lib/trial.js (exports stay open after the free week); e2e/smoke.spec.mjs (the PDF is one page) |
+| Devices | src/lib/devices.js DEVICE_COPY |
+| Optional watch, ring or glucose sensor. | src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (device connections start off) |
+| Eleven free practices | src/lib/mind.js PRACTICES (the count and free: true are read at build time); src/components/ProSheet.jsx FREE_KEEPS |
 | Wellbeing support, not treatment. | src/lib/mind.js SUPPORT_LINE |
 | Shop by need | src/lib/shop.js SHOP_COPY.eyebrow |
-| Products people often use at your stage. | src/lib/shop.js SHOP_COPY.lead |
 | Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
-| What Pro adds | src/components/ProSheet.jsx (the sheet's title) |
-| In the iPhone and Android apps. Nothing is sold on the web. | src/lib/plans.js PLANS_COPY.webOnly; src/lib/purchase.js (no store on the web) |
-| Keep logging after your free week | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL) |
-| Everything you track, kept up to date. | src/components/ProSheet.jsx proAddsFor; src/lib/plan.js PRO_PLAN; src/lib/features.js (each AI feature starts off) |
-| Ask with evidence | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL) |
-| Answers with links to their sources. | src/components/ProSheet.jsx proAddsFor; src/lib/plan.js PRO_PLAN; src/lib/features.js (each AI feature starts off) |
-| A weekly write-up and chat | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL) |
-| Off until you turn them on. | src/components/ProSheet.jsx proAddsFor; src/lib/plan.js PRO_PLAN; src/lib/features.js (each AI feature starts off) |
-| Meal photos | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL) |
-| Foods named from a photo, if you turn it on. | src/components/ProSheet.jsx proAddsFor; src/lib/plan.js PRO_PLAN; src/lib/features.js (each AI feature starts off) |
-| A free week, then Pro by the month or the year. | src/lib/trial.js TRIAL_DAYS; src/lib/pricing.js PRO_PRODUCTS; docs/MONETIZATION.md sections 1a and 1c |
 | Free week | src/lib/trial.js |
 | 7 days free | src/lib/trial.js TRIAL_DAYS |
 | No card, and nothing to cancel. | src/lib/trial.js (the week is counted on the device; no purchase is involved) |
-| Your first 7 days include everything. | src/components/ProSheet.jsx FREE_KEEPS_TRIAL (its first sentence); src/lib/trial.js |
 | Best value | src/lib/plans.js PLANS_COPY.best |
 | Yearly | src/lib/pricing.js planLines; src/lib/plans.js webTiles |
 | $100 a year | src/lib/pricing.js PRO_PRODUCTS (the US reference price); src/lib/plans.js webTiles |
 | About $8.33 a month | src/lib/pricing.js perMonthOf; src/lib/plans.js webTiles |
-| 7-day free trial on yearly, starts when you subscribe | src/lib/plans.js PLANS_COPY.trialBadge; src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |
-| Free for 7 days, then $100 a year. Renews every year until you cancel. Cancel at least a day before the trial ends and you won't be charged. | src/lib/pricing.js planLines (terms), with the reference price |
+| Free for 7 days, then $100 a year. Renews every year until you cancel. | src/lib/pricing.js planLines (terms, with the reference price: the trial, then the price, and that it renews); src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |
 | Monthly | src/lib/pricing.js planLines; src/lib/plans.js webTiles |
 | $9.95 a month | src/lib/pricing.js PRO_PRODUCTS (the US reference price); src/lib/plans.js webTiles |
-| $9.95 a month. Renews every month until you cancel. | src/lib/pricing.js planLines (terms), with the reference price |
-| It renews until you cancel. Cancel any time in the App Store or Google Play. | src/lib/pricing.js planLines ("Renews every … until you cancel."), CANCEL_LINES |
-| Reference prices. Prices are set by the App Store and Google Play and can differ by country. | src/lib/pricing.js (header: on a phone only the store's price is shown, and the web names the US reference price); src/lib/plans.js planTiles; docs/STORE-SETUP.md |
-| Your log stays yours if Pro ends. | src/lib/pricing.js KEEP_LINE; src/lib/trial.js |
-| For clinics and employers | src/lib/org.js; backend/src/modules/orgs/index.js |
-| A version in your own look. Admins see totals only, never anyone's log. | src/lib/org.js (cleanOrgConfig, orgTheme), ORG_COPY.totals; backend/src/modules/orgs/stats.js (masked); backend/test/orgs-stats.test.mjs; e2e/orgs.spec.mjs |
+| Renews every month until you cancel. | src/lib/pricing.js planLines (terms, with the reference price: the trial, then the price, and that it renews); src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |
+| What Pro adds | src/components/ProSheet.jsx (the sheet's title) |
+| Keep logging after your free week | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
+| Ask with evidence | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
+| A weekly write-up and chat | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
+| Meal photos | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
+| Cancel any time in the App Store or Google Play. | src/lib/pricing.js CANCEL_LINES |
+| Prices are set by the App Store and Google Play and can differ by country. | src/lib/pricing.js (header: on a phone only the store's price is shown, and the web names the US reference price); src/lib/plans.js planTiles; docs/STORE-SETUP.md |
+| Clinics and employers: your own version. Admins see totals only, never anyone's log. | src/lib/org.js (cleanOrgConfig, orgTheme), ORG_COPY.totals; backend/src/modules/orgs/stats.js (masked); backend/test/orgs-stats.test.mjs; e2e/orgs.spec.mjs |
 | No. It does not diagnose or treat any condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration. | public/legal/medical-disclaimer.html ("Solia Health is not a medical device"); public/legal/terms.html |
-| Read the medical disclaimer | public/legal/medical-disclaimer.html |
-| Is Solia Health a medical device, or a diagnosis? | public/legal/medical-disclaimer.html |
+| Is it a medical device? | public/legal/medical-disclaimer.html |
 | No. Solia Health is not a contraceptive. Its predictions are estimates and can be wrong. | src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html ("Not for birth control"); src/screens/CalendarScreen.jsx ("Estimates — not contraception.") |
-| Can I use it as birth control? | src/lib/learn.js; public/legal/medical-disclaimer.html |
+| Is it birth control? | src/lib/learn.js; public/legal/medical-disclaimer.html |
 | On your device. Solia Health's servers don't keep a copy. So save a backup now and then. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js |
 | Where is my data? | src/lib/feedback.js helpItems (Where does my data live?) |
 | In the App Store or Google Play, where you subscribed. Deleting the app doesn't cancel it. | src/lib/feedback.js helpItems (How do I cancel Pro?); src/lib/pricing.js CANCEL_LINES |
-| More help on the Support page | label |
+| Steps for each store | site/pages/support.mjs (the Support page: Cancel a subscription); src/lib/pricing.js CANCEL_LINES |
 | How do I cancel? | src/lib/feedback.js helpItems (How do I cancel Pro?) |
 | In the app, at any time: You → Privacy & your data → Delete everything. | src/components/DataControls.jsx (Delete everything); src/lib/youMenu.js (the page names); src/lib/disclosures.js ACCOUNT_DELETE_LINE, wipeConfirm; e2e/store-checks.spec.mjs |
-| What is deleted, and how to ask without the app | label |
-| How do I delete my account and data? | src/lib/disclosures.js; src/lib/signin.js |
+| What is deleted and kept | site/pages/delete.mjs (the page's sections) |
+| How do I delete everything? | src/lib/disclosures.js; src/lib/signin.js |
 | No. These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address. | site/pages/layout.mjs CSP (the browser refuses anything from another origin); src/lib/site.test.mjs and e2e/site.spec.mjs (fail on another origin, a cookie or stored data); render.yaml (the site is a Render static site); public/legal/privacy.html ("Every connection to our server") |
 | Does the website track me? | site/pages/layout.mjs CSP; src/lib/site.test.mjs |
-| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
 | Policies and help | label |
 | Privacy Policy | public/legal/privacy.html |
 | Consumer Health Data Privacy Policy | public/legal/health-data.html |
@@ -137,12 +118,12 @@ support address and no site address set (the repository's defaults); with those 
 | Support | label |
 | Delete your account | label |
 | Accessibility | label |
-| Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 
 ## /support/
 
-20 claims, 16 labels.
+19 claims, 15 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -159,7 +140,6 @@ support address and no site address set (the repository's defaults); with those 
 | Pricing | label |
 | Questions | label |
 | Support | label |
-| Help, cancelling and restoring purchases. | site/pages/support.mjs (what the page holds) |
 | Get help | label |
 | In the app. Open You → Help & about. | src/lib/youMenu.js (the page name); src/components/Feedback.jsx (HelpCard); src/lib/feedback.js helpItems |
 | In an emergency, call your local emergency number (911 in the United States). If you are thinking about harming yourself, in the United States call or text 988. | public/legal/medical-disclaimer.html (the emergency notice); public/legal/terms.html |
@@ -167,10 +147,9 @@ support address and no site address set (the repository's defaults); with those 
 | Pro is bought through the App Store or Google Play and renews there until you cancel. | src/lib/feedback.js helpItems (How do I cancel Pro?) |
 | On iPhone. Cancel any time in Settings → your name → Subscriptions. Payment is charged to your Apple Account. | src/lib/pricing.js CANCEL_LINES.app-store |
 | On Android. Cancel any time in Google Play → Payments & subscriptions → Subscriptions. Payment is charged to your Google Play account. | src/lib/pricing.js CANCEL_LINES.play |
-| Your log stays yours. If Pro ends, nothing you logged is changed or deleted, and you can always open, export or delete it. | src/lib/pricing.js KEEP_LINE; src/lib/trial.js |
+| If Pro ends, nothing you logged is changed or deleted, and you can always open, export or delete it. | src/lib/pricing.js KEEP_LINE; src/lib/trial.js |
 | Restore purchases | src/locales/en-ui.js pro.restorePurchases |
-| Open You → Plan & account and tap Restore purchases. Use the Apple or Google account you subscribed with. | src/lib/purchase.js restorePurchases; src/screens/YouScreen.jsx; docs/STORE-SETUP.md section 5a; e2e/store-checks.spec.mjs |
-| Delete your account and data | label |
+| Open You → Plan & account and tap Restore purchases. Use the account you subscribed with. | src/lib/purchase.js restorePurchases; src/screens/YouScreen.jsx; docs/STORE-SETUP.md section 5a; e2e/store-checks.spec.mjs |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
 | Policies and help | label |
 | Privacy Policy | public/legal/privacy.html |
@@ -180,12 +159,12 @@ support address and no site address set (the repository's defaults); with those 
 | Medical disclaimer | public/legal/medical-disclaimer.html |
 | Delete your account | label |
 | Accessibility | label |
-| Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 
 ## /delete-account/
 
-34 claims, 19 labels.
+32 claims, 18 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -213,24 +192,21 @@ support address and no site address set (the repository's defaults); with those 
 | Tap Delete everything and confirm. | src/components/DataControls.jsx (WipeConfirm) |
 | On that device, when you confirm. It also deletes your account, if you made one. Do it on each device you used. | src/lib/storage.js (clear and delete the database, or the app's files); src/App.jsx (wipe); src/lib/disclosures.js wipeConfirm, ACCOUNT_DELETE_LINE |
 | What is deleted | label |
-| Your account and what it holds, such as your sign-in email and name. | backend/src/modules/accounts/index.js (the accounts row: provider, email, name, createdAt, lastSeenDay, orgSlug); backend/src/modules/orgs/index.js |
-| Every signed-in session. | backend/src/modules/accounts/index.js (account_sessions) |
+| Your account, with your sign-in email and name, and every signed-in session. | backend/src/modules/accounts/index.js (the accounts row: provider, email, name, createdAt, lastSeenDay, orgSlug; account_sessions); backend/src/modules/orgs/index.js |
 | Your AI use counts. | backend/src/modules/accounts/index.js (ai_usage rows of the account); backend/src/modules/ai/usage.js |
 | Feedback you sent with “It's OK to reply to me” on. | backend/src/modules/feedback/index.js (the account-delete hook) |
 | With Delete everything, also your reminder address and device connections. | src/lib/disclosures.js deleteAlso; backend/src/modules/push/index.js (DELETE /api/push/subscribe); backend/src/modules/integrations/index.js |
 | Your health log was never on our server; Delete everything erases it from your device. | src/lib/disclosures.js storeCopyLine; src/lib/storage.js; docs/PRIVACY-AUDIT.md |
 | What is kept, and for how long | label |
-| Feedback sent without “It's OK to reply to me”: it names no account. It is deleted 365 days after it arrived. | backend/src/modules/feedback/index.js (FEEDBACK_KEEP_DAYS = 365; without reply nothing links the message to an account) |
+| Feedback sent without “It's OK to reply to me”, which names no account. It is deleted 365 days after it arrived. | backend/src/modules/feedback/index.js (FEEDBACK_KEEP_DAYS = 365; without reply nothing links the message to an account) |
 | Daily totals that name no one: Shop product opens (kept 400 days), AI use by everyone together (kept 400 days) and organization joins. | backend/src/modules/shop/index.js (TAP_KEEP_DAYS = 400); backend/src/modules/ai/spend.js (SPEND_KEEP_DAYS = 400); backend/src/modules/orgs/index.js (org_joins: day, slug, joins) |
 | A free Pro grant made for your email stays, without your account, until it is revoked. | backend/src/modules/subscriptions/index.js (subs_grants: email, accountIds; the account-delete hook drops the id and sets accountDeleted); public/legal/privacy.html (Pro and tips) |
-| Your subscription and its purchase records, under the store's own policy. Deleting your account does not cancel Pro. | src/lib/signin.js SIGNIN_COPY.deleteBody; src/lib/purchase.js STORE_LINES.whoKnows; public/legal/privacy.html (Pro and tips) |
+| Your subscription and its purchase records, under the store's own policy. | src/lib/signin.js SIGNIN_COPY.deleteBody; src/lib/purchase.js STORE_LINES.whoKnows; public/legal/privacy.html (Pro and tips) |
 | What already left, such as AI questions and meal photos, under those services' own terms. | src/lib/disclosures.js consentDetails; public/legal/privacy.html section 5 |
 | Records kept by sign-in, email and hosting services, under their own policies. | backend/src/modules/accounts/index.js (email codes); backend/src/modules/oauth/index.js; render.yaml; public/legal/privacy.html section 5 |
 | Ask without the app | label |
 | By email. An email address for deletion requests has not been set up yet. Until it is, use the steps above in the app. | src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL is not set in this build) |
 | An email can delete what is on our server, not the log on your device. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; backend/src/modules/accounts/index.js |
-| Read the Privacy Policy | public/legal/privacy.html |
-| Get help on the Support page | label |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
 | Policies and help | label |
 | Privacy Policy | public/legal/privacy.html |
@@ -240,12 +216,12 @@ support address and no site address set (the repository's defaults); with those 
 | Medical disclaimer | public/legal/medical-disclaimer.html |
 | Support | label |
 | Accessibility | label |
-| Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 
 ## /accessibility/
 
-23 claims, 17 labels.
+23 claims, 15 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -263,21 +239,19 @@ support address and no site address set (the repository's defaults); with those 
 | Questions | label |
 | Accessibility | label |
 | This website is built and tested to meet WCAG 2.1 Level AA. | e2e/site-axe.spec.mjs (wcag2a, wcag2aa, wcag21a, wcag21aa); e2e/site-wcag.spec.mjs |
-| How we test it | label |
-| Automated axe-core audits of every page, in light and dark mode, at phone and desktop widths. | e2e/site-axe.spec.mjs; e2e/lib/site.mjs (SITE_PAGES, WIDTHS 390 and 1280, SCHEMES light and dark) |
-| Text contrast measured against the colours really behind each line. | e2e/lib/contrast.mjs; e2e/site-axe.spec.mjs |
-| Keyboard only: every link and question in order, with a visible focus outline and a working skip link. | e2e/site-wcag.spec.mjs |
-| Pages at 320 pixels wide, text at twice its size and wider text spacing, with nothing cut off. | e2e/site-wcag.spec.mjs |
-| High-contrast (forced colours) mode and reduced motion. | e2e/site-wcag.spec.mjs |
-| Touch targets of at least 44 pixels, one main heading per page and text for every picture. | e2e/site-wcag.spec.mjs; e2e/site.spec.mjs |
-| These checks are part of the site's automated tests. | e2e/site-axe.spec.mjs; e2e/site-wcag.spec.mjs; package.json (e2e, e2e:axe) |
+| What the automated tests check | e2e/site-axe.spec.mjs; e2e/site-wcag.spec.mjs; package.json (e2e, e2e:axe) |
+| Every page with axe-core, light and dark, at phone and desktop widths. | e2e/site-axe.spec.mjs; e2e/lib/site.mjs (SITE_PAGES, WIDTHS 390 and 1280, SCHEMES light and dark) |
+| Text contrast, measured against the colours behind each line. | e2e/lib/contrast.mjs; e2e/site-axe.spec.mjs |
+| Keyboard only: every link and question in order, a visible focus outline, a working skip link. | e2e/site-wcag.spec.mjs |
+| 320 pixels wide, text at twice its size and wider text spacing: nothing cut off. | e2e/site-wcag.spec.mjs |
+| Forced colours and reduced motion. | e2e/site-wcag.spec.mjs |
+| 44-pixel touch targets, one main heading per page, text for every picture. | e2e/site-wcag.spec.mjs; e2e/site.spec.mjs |
 | Known limitations | label |
 | The site has not yet been reviewed by people who use screen readers or other assistive technology. | docs/WEBSITE-COMPLIANCE.md (accessibility: what was not done) |
 | The app screenshots are pictures. Each has a text description. | site/img/shots.json (alt text for every screenshot); src/lib/site.test.mjs |
 | Report a barrier | label |
 | In the app. Open You → Help & about. An email address for reports has not been set up yet. | src/lib/youMenu.js (the page name); src/components/Feedback.jsx (HelpCard); src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL is not set in this build) |
 | Last reviewed 1 December 2026. | site/pages/accessibility.mjs ACCESSIBILITY_REVIEWED |
-| Get help on the Support page | label |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
 | Policies and help | label |
 | Privacy Policy | public/legal/privacy.html |
@@ -287,7 +261,7 @@ support address and no site address set (the repository's defaults); with those 
 | Medical disclaimer | public/legal/medical-disclaimer.html |
 | Support | label |
 | Delete your account | label |
-| Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 
 ## /404.html
@@ -320,5 +294,5 @@ support address and no site address set (the repository's defaults); with those 
 | Support | label |
 | Delete your account | label |
 | Accessibility | label |
-| Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |

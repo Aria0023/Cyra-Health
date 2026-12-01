@@ -3277,6 +3277,52 @@ the build makes true, with its source in `docs/plans/website-claims.md`. **FLAG 
 - **Footer.** "Drafts. These policies and terms await attorney review."
 
 
+### Concise layout and copy (owner request 2026-12-01: "less text and formation more concise but I love all the images")
+Fewer words and a shorter page; every picture is kept and the app is unchanged. No promise was made stronger. Each line
+below is still literally true of the build, with its source in `docs/plans/website-claims.md`.
+**FLAG FOR ATTORNEY REVIEW, every item below.**
+- **Front page, privacy section: three promises, verbatim.** "Your health log lives on your device." (the app's first
+  splash sentence, unchanged) / "Nothing about your health leaves unless you choose." / "No ad networks, no trackers." /
+  "Read the Privacy Policy" (link).
+  - The second replaces "Only what you choose. Nothing about your health leaves your device unless you turn on a feature
+    that tells you exactly what it sends, or you write it in a message you send us." The two ways out that sentence names
+    (a feature she turns on, a message she writes to us) are both her own choice, so the short form claims the same and
+    no more; it no longer says that each feature tells her what it sends (the app and the Privacy Policy still do).
+  - The third replaces "No ad networks and no trackers. No third-party analytics or tracking code." (same claim, the
+    second sentence dropped).
+  - Removed from this section, not replaced: "Solia Health's servers don't keep a copy." (still in Questions → "Where is
+    my data?") and "Delete everything, any time. Delete everything in the app erases your log, and your account if you
+    made one." (deleting is still in Questions → "How do I delete everything?" and on /delete-account/).
+- **Hero.** The heading is now "Tracking that lives on your device." with "Cycle, fertility, pregnancy, perimenopause and
+  menopause." under it (the same sentence as before, in two lines).
+- **Features.** Calendar: "Estimates, not contraception." (kept; "A range, not a promise." removed). Doctor summary: "A
+  free one-page PDF." ("It goes only where you take it." removed). Devices: "Optional watch, ring or glucose sensor."
+  Pro list: titles only; "Off until you turn them on." and "Foods named from a photo, if you turn it on." are removed
+  from the page (the opt-ins themselves are unchanged, and the second promise above covers them).
+- **Organizations, one line.** "Clinics and employers: your own version. Admins see totals only, never anyone's log."
+  (the promise is word for word the earlier one).
+- **Questions.** Answers unchanged except: the medical answer no longer repeats the disclaimer link (it is in the
+  footer); link texts are now "Steps for each store" and "What is deleted and kept". Questions reworded: "Is it a
+  medical device?", "Is it birth control?", "How do I delete everything?".
+- **Footer.** The front page's footer no longer repeats "Guidance, never a diagnosis…" (it is in the hero of that page;
+  every other page's footer still has it). "Drafts. These policies and terms await attorney review." is now "Draft
+  policies, awaiting attorney review."
+- **Pricing (not privacy; auto-renewal wording).** Yearly: "Free for 7 days, then $100 a year. Renews every year until
+  you cancel." (the app's terms line, without its last sentence "Cancel at least a day before the trial ends and you
+  won't be charged."). Monthly: "Renews every month until you cancel." Under the plans: "Cancel any time in the App
+  Store or Google Play. Prices are set by the App Store and Google Play and can differ by country." Removed: "It renews
+  until you cancel." (each plan says it), "Your log stays yours if Pro ends." (KEEP_LINE is on /support/), the trial
+  badge "7-day free trial on yearly, starts when you subscribe", "Your first 7 days include everything." and "Pro is
+  sold only in the iPhone and Android apps. Nothing is sold on the web." Confirm the short form is enough on a page that
+  sells nothing.
+- **/delete-account/.** "Your account, with your sign-in email and name, and every signed-in session." (two bullets
+  merged). "Your subscription and its purchase records, under the store's own policy." (the repeated "Deleting your
+  account does not cancel Pro." removed; "It doesn't cancel Pro" is still said under the steps). The two closing links
+  are removed (both are in the footer). Everything Google Play asks for is still there: the steps, what is deleted, what
+  is kept and for how long, and how to ask without the app.
+- **/support/ and /accessibility/.** Shorter wording only; /accessibility/ still names the standard, each check, the
+  known limitations, how to report a barrier and the review date.
+
 ## Meal photos, findable (2026-11-26, docs/plans/meal-photos-findable.md)
 
 Owner: "I don't see where can calculate calories of food when taking pictures". The feature was invisible without a

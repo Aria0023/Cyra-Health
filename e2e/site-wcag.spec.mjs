@@ -147,7 +147,7 @@ test("forced colours: the system's colours apply everywhere, and every button, c
       await openSitePage(page, p);
       const r = await page.evaluate(() => {
         const opted = [...document.querySelectorAll("*")].filter((el) => getComputedStyle(el).forcedColorAdjust === "none").map((el) => el.tagName.toLowerCase());
-        const edgeless = [...document.querySelectorAll(".btn, .soon, .stays, .stage, .plan, .pro, summary, .note")].filter((el) => el.getClientRects().length)
+        const edgeless = [...document.querySelectorAll(".btn, .soon, .promises li, .stage, .plan, .pro, summary, .note")].filter((el) => el.getClientRects().length)
           .filter((el) => { const cs = getComputedStyle(el); const side = (s) => cs[`border${s}Style`] !== "none" && parseFloat(cs[`border${s}Width`]) > 0; return el.tagName === "SUMMARY" ? !(side("Top") || getComputedStyle(el.parentElement).borderTopStyle !== "none") : !(side("Top") && side("Bottom")); })
           .map((el) => `${el.tagName.toLowerCase()}.${el.className}`);
         const body = getComputedStyle(document.body);

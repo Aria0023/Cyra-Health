@@ -181,7 +181,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 
 /* ---- questions ---- */
 .qs { margin-top: 8px; }
-.q { border-bottom: 1px solid var(--tint-edge); }
+.q { border-top: 1px solid var(--tint-edge); }
+.q:last-child { border-bottom: 1px solid var(--tint-edge); }
 .q summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 8px 0; cursor: pointer; list-style: none; }
 .q summary::-webkit-details-marker { display: none; }
 .q summary h3 { font-size: 1.08rem; }
@@ -189,7 +190,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .q[open] summary svg { transform: rotate(180deg); }
 .q-body { padding: 0 0 16px; max-width: 42em; }
 .q-body p + p { margin-top: 6px; }
-@media (min-width: 860px) { .qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; align-items: start; } }
+@media (min-width: 860px) {
+  .qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; align-items: start; }
+  .q:nth-last-child(2) { border-bottom: 1px solid var(--tint-edge); }
+}
 
 /* ---- pages of plain reading (support, delete your account) ---- */
 .doc { padding: clamp(28px, 5vw, 56px) 0 clamp(56px, 8vw, 96px); }

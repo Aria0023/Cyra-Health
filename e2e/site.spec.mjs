@@ -72,7 +72,8 @@ test("the front page: skip link, section links, questions by keyboard, every lin
   // the pricing is the app's
   await expect(page.locator("#pricing .plan-price")).toHaveText(["7 days free", "$100 a year", "$9.95 a month"]);
   await expect(page.locator("#pricing")).toContainText("Prices are set by the App Store and Google Play and can differ by country");
-  await expect(page.locator("#pricing")).toContainText("It renews until you cancel. Cancel any time in the App Store or Google Play.");
+  await expect(page.locator("#pricing")).toContainText("Cancel any time in the App Store or Google Play.");
+  await expect(page.locator("#pricing .plan-terms")).toHaveText(["Free for 7 days, then $100 a year. Renews every year until you cancel.", "Renews every month until you cancel."]);
   // every link on every page answers
   const seen = new Set();
   for (const p of SITE_PAGES) {
@@ -102,7 +103,7 @@ test("support and delete-account: the real steps, the support address only when 
   await openSitePage(page, byId("delete-account"));
   await expect(page.locator("#account + ol li")).toHaveText(["Open Solia Health and tap You.", "Open Plan & account.", "Tap Delete account, then Delete my account."]);
   await expect(page.locator("#everything + ol li")).toHaveText(["Open Solia Health and tap You.", "Open Privacy & your data.", "Tap Delete everything and confirm."]);
-  for (const s of ["It is deleted 365 days after it arrived.", "kept 400 days", "Deleting your account does not cancel Pro.", "At once, and it can't be undone."]) await expect(page.locator("main")).toContainText(s);
+  for (const s of ["It is deleted 365 days after it arrived.", "kept 400 days", "It doesn't cancel Pro", "At once, and it can't be undone."]) await expect(page.locator("main")).toContainText(s);
   await expect(page.locator("#request ~ p").first().getByRole("link")).toHaveAttribute("href", "mailto:help@solia.example?subject=Delete%20my%20Solia%20Health%20account");
   // the other bundle has none: no invented address, and the page says so
   const other = process.env.E2E_API_SITE_URL;
