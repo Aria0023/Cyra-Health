@@ -331,3 +331,25 @@ twelve pictures at twice the named size, nothing of the kit in the website build
 - `docs/WEBSITE-COMPLIANCE.md`: each component, where it lives, its status; not legal advice.
 - Security headers on every path in render.yaml (HSTS, nosniff, X-Frame-Options DENY, frame-ancestors 'none', a
   referrer policy), mirrored by the local server and pinned by a unit test. Not verified on a live Render deploy.
+
+## Concise layout and copy — DONE (commit "Website: concise layout and copy", branch `feature/website-concise`)
+- Owner, 2026-12-01: "Just want less text and formation more concise but I love all the images."
+- Front page, measured in Chromium (questions closed / open): 625 / 758 words before, 338 / 460 after at 390 px
+  (346 / 468 at 1280 px, where the header's five section links show). Page height 11,023 → 5,318 CSS px at 390 px and
+  8,069 → 3,629 at 1280 px.
+- Every picture is kept: the hero phone, the four other app screenshots (same files, in their phone frames, about
+  244 to 250 px wide), the five stage illustrations and every icon.
+- Layout: the four feature screens are one row of phones (four across from 1000 px; below that a row to swipe, which
+  holds pictures only so no text is ever off the page, with the four names under it); devices, practices and the Shop
+  are three inline items; "What Pro adds" is a panel beside the three plan cards inside Pricing; clinics and employers
+  is one line (`#organizations`); the six questions sit in two columns on a wide screen; the stage cards are short rows
+  on a phone and five across on a wide screen; the footer's links wrap in rows.
+- Words: headings of one to six words; privacy is three promises and the Privacy Policy link; each feature is a name
+  and at most six words (the Shop item carries the affiliate disclosure in full).
+- Kept, as short as honest: prices, the free week, the Yearly trial and renewal line, "Cancel any time in the App Store
+  or Google Play.", "Prices are set by the App Store and Google Play and can differ by country.", the affiliate line,
+  "Solia Health is not a contraceptive.", the medical-device and FDA answer, the hero's guidance line, the footer's
+  legal links (the Consumer Health Data Privacy Policy named on its own, Accessibility), the "Coming soon" tags.
+- /support/, /delete-account/ and /accessibility/ are shorter (187, 353 and 194 words at 390 px, footer included; were
+  207, 377 and 228); the delete page still has what Google Play asks for.
+- Every changed privacy wording: docs/PRIVACY-AUDIT.md "Concise layout and copy" (flagged for the attorney).

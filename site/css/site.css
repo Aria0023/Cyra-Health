@@ -137,9 +137,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .shots { display: flex; gap: 16px; margin: 14px calc(-1 * var(--gutter)) 0; padding: 10px var(--gutter) 48px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .shots:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; border-radius: 12px; }
 .shots .phone { flex: none; width: min(244px, 64vw); scroll-snap-align: center; }
-.caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin-top: -14px; }
+/* two names a row while two fit; one a row when the text is enlarged */
+.caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9em, 100%), 1fr)); gap: 14px 16px; margin-top: -14px; }
 .caps h3, .trio h3 { font: 600 1.22rem/1.2 var(--ff-display); letter-spacing: -.01em; }
-.caps p, .trio p { margin-top: 2px; font-size: 1rem; line-height: 1.45; color: var(--soft); }
+.caps p, .trio p { overflow-wrap: anywhere; margin-top: 2px; font-size: 1rem; line-height: 1.45; color: var(--soft); }
 .trio { display: grid; gap: 14px; margin-top: clamp(22px, 3vw, 32px); padding-top: clamp(20px, 3vw, 28px); border-top: 1px solid var(--edge); }
 .trio li { display: flex; align-items: flex-start; gap: 14px; }
 .trio div { min-width: 0; }

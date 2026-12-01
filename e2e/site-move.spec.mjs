@@ -68,7 +68,7 @@ test("a record written by the old root app is read by the app at /app/, and the 
     // 5. ?site=1 shows the website even to her.
     await page.goto(`${server.url}/?site=1`);
     await expect(page).toHaveURL(`${server.url}/?site=1`);
-    await expect(page.locator("h1")).toContainText("tracking that lives on your device");
+    await expect(page.locator("h1")).toContainText("Tracking that lives on your device");
     expect(seen.filter((p) => p !== "/" && p !== "/app/"), "only the website and the app were ever shown").toEqual([]);
   } finally { await server.stop(); }
 });
@@ -77,7 +77,7 @@ test("a first-time visitor gets the website; app links go to the app; nothing is
   const site = process.env.E2E_SITE_URL;
   await page.goto(`${site}/`);
   await expect(page).toHaveURL(`${site}/`);
-  await expect(page.locator("h1")).toContainText("tracking that lives on your device");
+  await expect(page.locator("h1")).toContainText("Tracking that lives on your device");
   await expect(page.locator("html")).not.toHaveAttribute("data-wait", /.*/);
   await expect(page.locator(".hero .soon").first()).toBeVisible();
   // looking for a record never creates a database, and the website keeps nothing
