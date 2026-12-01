@@ -54,7 +54,24 @@ services:
     # /app/assets/* keep the host default. /sw.js is the retiring worker of the app's old address (site/static/sw.js),
     # /app/sw.js the app's offline worker (public/sw.js, spec A14.1). These lists are pinned by src/lib/site.test.mjs
     # against site/build/hosting.mjs, which the local preview and the e2e server follow.
+    # Security headers on every path (site/build/hosting.mjs SECURITY_HEADERS, pinned by src/lib/site.test.mjs;
+    # docs/WEBSITE-COMPLIANCE.md). Each page's full Content-Security-Policy is in its own <meta>; this one only forbids framing.
     headers:
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Content-Security-Policy
+        value: "frame-ancestors 'none'"
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
       - path: /
         name: Cache-Control
         value: no-cache

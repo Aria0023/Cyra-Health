@@ -69,8 +69,8 @@ ${mail
     ? p(`<strong>By email.</strong> Write to <a href="mailto:${esc(mail)}?subject=${encodeURIComponent("Delete my Solia Health account")}">${esc(mail)}</a> from the email address you signed in with.`, "src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL at build time)")
     : p("<strong>By email.</strong> An email address for deletion requests has not been set up yet. Until it is, use the steps above in the app.", "src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL is not set in this build)")}
 ${p("An email can delete what is on our server, not the log on your device.", "src/lib/storage.js; src/lib/disclosures.js storeCopyLine; backend/src/modules/accounts/index.js")}
-<p><a href="/legal/privacy.html">${c.t("Read the Privacy Policy", "public/legal/privacy.html")}</a></p>
-<p><a href="${support}">${c.t("Get help on the Support page", LABEL)}</a></p>
+<p class="more"><a href="/legal/privacy.html">${c.t("Read the Privacy Policy", "public/legal/privacy.html")}</a></p>
+<p class="more"><a href="${support}">${c.t("Get help on the Support page", LABEL)}</a></p>
 </div>
 </article>
 </main>

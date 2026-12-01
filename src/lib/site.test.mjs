@@ -16,7 +16,7 @@ import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { APP_BASE, REWRITES, NO_CACHE, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
+import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
 import { loadAppData, siteUrl } from "../../site/build/app-data.mjs";
@@ -49,6 +49,11 @@ test("render.yaml gives Render the rules the local server follows", () => {
   const headers = [...site.matchAll(/- path: (\S+)\n\s+name: Cache-Control\n\s+value: no-cache/g)].map((m) => m[1]);
   assert.deepEqual(headers.sort(), [...NO_CACHE].sort());
   for (const p of ["/index.html", "/sw.js", `${APP_BASE}index.html`, `${APP_BASE}sw.js`, `${APP_BASE}manifest.webmanifest`]) assert.ok(NO_CACHE.includes(p), `${p} is revalidated`);
+  // the security headers, on every path (docs/WEBSITE-COMPLIANCE.md)
+  const sec = [...site.matchAll(/- path: \/\*\n\s+name: (\S+)\n\s+value: (.+)\n/g)].map(([, name, value]) => [name, value.replace(/^"(.*)"$/, "$1")]);
+  assert.deepEqual(sec, SECURITY_HEADERS.map((h) => [...h]));
+  for (const name of ["Strict-Transport-Security", "X-Content-Type-Options", "X-Frame-Options", "Content-Security-Policy", "Referrer-Policy"]) assert.ok(SECURITY_HEADERS.some(([n]) => n === name), name);
+  assert.ok(read("site/build/serve.mjs").includes("for (const [name, value] of SECURITY_HEADERS) headers[name] = value;"), "the local server sends them too");
 });
 
 test("fileFor and rewriteFor: files first, /app/* to the app, nothing climbs out", () => {
@@ -209,7 +214,7 @@ const CSS = siteCss(D);
 const withLinks = (links) => renderPages({ ...D, links: { ...D.links, ...links } }).find((p) => p.rel === "index.html").html;
 
 test("every site page is a complete, accessible document; only the front page loads go.js", () => {
-  assert.deepEqual(PAGES.map((p) => p.rel), ["index.html", "support/index.html", "delete-account/index.html", "404.html"]);
+  assert.deepEqual(PAGES.map((p) => p.rel), ["index.html", "support/index.html", "delete-account/index.html", "accessibility/index.html", "404.html"]);
   for (const { rel, html } of PAGES) {
     assert.match(html, /^<!doctype html>\n<html lang="en">/, rel);
     assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/, rel);
@@ -424,6 +429,26 @@ const DELETE = page("delete-account/index.html").html;
 const withData = (over, rel) => renderPages({ ...D, ...over }).find((p) => p.rel === rel).html;
 const MAIL = { links: { ...D.links, supportEmail: "help@solia.example", supportHref: "mailto:help@solia.example?subject=Solia%20Health%20support" } };
 
+/* ---------- the accessibility statement (owner request 2026-12-01) ---------- */
+
+test("accessibility: the standard it is tested against, what is tested and by which file, how to report a barrier; no compliance claim", () => {
+  const html = page("accessibility/index.html").html, text = plain(html);
+  assert.ok(text.includes("This website is built and tested to meet WCAG 2.1 Level AA."));
+  for (const f of ["e2e/site-axe.spec.mjs", "e2e/site-wcag.spec.mjs", "e2e/lib/contrast.mjs"]) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
+  assert.ok(read("e2e/site-axe.spec.mjs").includes('"wcag21aa"'), "the axe audit really asks for WCAG 2.1 AA");
+  for (const check of ["320", "200%", "1.4.12", "forcedColors", "reducedMotion", "44px", "skip"]) assert.ok(read("e2e/site-wcag.spec.mjs").includes(check), `the statement's ${check} check exists`);
+  assert.ok(text.includes("has not yet been reviewed by people who use screen readers"), "the known limitation is said");
+  assert.match(text, /Last reviewed \d{1,2} [A-Z][a-z]+ 20\d\d\./);
+  for (const { rel, html: h } of PAGES) {
+    assert.ok(!/ADA[- ]compliant|ADA compliance|fully accessible|100% accessible|certified|certification|guarantee/i.test(plain(h)), `${rel}: a compliance or certification claim`);
+    assert.ok(h.includes('<a href="/accessibility/">Accessibility</a>'), `${rel}: the footer links the statement`);
+  }
+  // the address only when it is set; otherwise the app's Help, as on /support/
+  assert.ok(!html.includes("mailto:") && text.includes("In the app. Open You → Help & about. An email address for reports has not been set up yet."));
+  assert.ok(withData(MAIL, "accessibility/index.html").includes('<a href="mailto:help@solia.example?subject=Accessibility">help@solia.example</a>'));
+  assert.ok(sitemapXml("https://x.example", ["/", "/support/", "/delete-account/", "/accessibility/"]).includes("<loc>https://x.example/accessibility/</loc>"));
+});
+
 test("support: help, cancelling on each store and restoring purchases, in the app's own words", () => {
   const text = plain(SUPPORT);
   for (const line of Object.values(CANCEL_LINES)) assert.ok(text.includes(line), line);
@@ -486,7 +511,7 @@ test("search and sharing: canonical and the sitemap only with a known address; t
   }
   // with an address
   const at = renderPages({ ...D, site: { url: "https://soliahealth.example" } });
-  const paths = { "index.html": "/", "support/index.html": "/support/", "delete-account/index.html": "/delete-account/" };
+  const paths = { "index.html": "/", "support/index.html": "/support/", "delete-account/index.html": "/delete-account/", "accessibility/index.html": "/accessibility/" };
   for (const p of at) {
     if (!paths[p.rel]) { assert.ok(!p.html.includes('rel="canonical"')); continue; }
     assert.ok(p.html.includes(`<link rel="canonical" href="https://soliahealth.example${paths[p.rel]}">`) && p.html.includes(`<meta property="og:url" content="https://soliahealth.example${paths[p.rel]}">`), p.rel);

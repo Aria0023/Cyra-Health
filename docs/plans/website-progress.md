@@ -314,3 +314,20 @@ twelve pictures at twice the named size, nothing of the kit in the website build
 - Structured data names no platform and no offer until a store page is set, and never the web app; with a store set,
   the offer reads "Free to download, with an optional Pro subscription."
 - Unit and e2e tests now fail if any site page links into /app/ or says "web app"; the e2e still opens /app/ directly.
+
+## Accessibility statement and compliance checks — DONE (commit "Website: accessibility statement and compliance checks")
+- Owner, 2026-12-01: "don't forget ADA compliance, and all the components of making a compliant website".
+- `/accessibility/` (site/pages/accessibility.mjs), linked in every footer and in the sitemap: the target (WCAG 2.1
+  Level AA), what is tested and how (only the checks that exist, each naming its test file), the known limitation (no
+  review by assistive-technology users yet), how to report a barrier (the support email when set, else You → Help &
+  about), and the review date. No "ADA compliant", "fully accessible" or certification claim (a unit test scans every
+  page).
+- `e2e/site-wcag.spec.mjs` on every site page: keyboard order and visible focus, skip link, questions by Enter and Space;
+  reflow at 320px; text at 200%; WCAG 1.4.12 text spacing; forced colours; reduced motion; lang, unique titles,
+  landmarks, one h1, labelled navs; link text out of context; text for pictures; 44px targets.
+- Fixed what they found: long words (perimenopause) spilled out of the hero and the stage cards with text at 200%
+  (headings now break long words); standalone links ("Read the Privacy Policy" and the like) were 20px tall (now 44px,
+  `.more`); the medical-disclaimer link sits on its own line.
+- `docs/WEBSITE-COMPLIANCE.md`: each component, where it lives, its status; not legal advice.
+- Security headers on every path in render.yaml (HSTS, nosniff, X-Frame-Options DENY, frame-ancestors 'none', a
+  referrer policy), mirrored by the local server and pinned by a unit test. Not verified on a live Render deploy.

@@ -39,7 +39,7 @@ ${p(`<strong>Your log stays yours.</strong> ${esc(d.pricing.keep)}`, "src/lib/pr
 <h2 id="restore">${c.t("Restore purchases", "src/locales/en-ui.js pro.restorePurchases")}</h2>
 ${p("Open You → Plan &amp; account and tap Restore purchases. Use the Apple or Google account you subscribed with.", "src/lib/purchase.js restorePurchases; src/screens/YouScreen.jsx; docs/STORE-SETUP.md section 5a; e2e/store-checks.spec.mjs")}
 
-<p><a href="${del}">${c.t("Delete your account and data", LABEL)}</a></p>
+<p class="more"><a href="${del}">${c.t("Delete your account and data", LABEL)}</a></p>
 </div>
 </article>
 </main>

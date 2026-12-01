@@ -13,7 +13,7 @@ support address and no site address set (the repository's defaults); with those 
 
 ## /
 
-108 claims, 13 labels.
+108 claims, 14 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -136,12 +136,13 @@ support address and no site address set (the repository's defaults); with those 
 | Medical disclaimer | public/legal/medical-disclaimer.html |
 | Support | label |
 | Delete your account | label |
+| Accessibility | label |
 | Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 
 ## /support/
 
-20 claims, 15 labels.
+20 claims, 16 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -178,12 +179,13 @@ support address and no site address set (the repository's defaults); with those 
 | Terms of Use | public/legal/terms.html |
 | Medical disclaimer | public/legal/medical-disclaimer.html |
 | Delete your account | label |
+| Accessibility | label |
 | Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 
 ## /delete-account/
 
-34 claims, 18 labels.
+34 claims, 19 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -237,12 +239,60 @@ support address and no site address set (the repository's defaults); with those 
 | Terms of Use | public/legal/terms.html |
 | Medical disclaimer | public/legal/medical-disclaimer.html |
 | Support | label |
+| Accessibility | label |
+| Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+
+## /accessibility/
+
+23 claims, 17 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Accessibility · Solia Health | label |
+| How the Solia Health website is built and tested for accessibility, and how to report a barrier. | site/pages/accessibility.mjs (what the page holds) |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Sections | label |
+| Privacy | label |
+| Life stages | label |
+| What it does | label |
+| Pricing | label |
+| Questions | label |
+| Accessibility | label |
+| This website is built and tested to meet WCAG 2.1 Level AA. | e2e/site-axe.spec.mjs (wcag2a, wcag2aa, wcag21a, wcag21aa); e2e/site-wcag.spec.mjs |
+| How we test it | label |
+| Automated axe-core audits of every page, in light and dark mode, at phone and desktop widths. | e2e/site-axe.spec.mjs; e2e/lib/site.mjs (SITE_PAGES, WIDTHS 390 and 1280, SCHEMES light and dark) |
+| Text contrast measured against the colours really behind each line. | e2e/lib/contrast.mjs; e2e/site-axe.spec.mjs |
+| Keyboard only: every link and question in order, with a visible focus outline and a working skip link. | e2e/site-wcag.spec.mjs |
+| Pages at 320 pixels wide, text at twice its size and wider text spacing, with nothing cut off. | e2e/site-wcag.spec.mjs |
+| High-contrast (forced colours) mode and reduced motion. | e2e/site-wcag.spec.mjs |
+| Touch targets of at least 44 pixels, one main heading per page and text for every picture. | e2e/site-wcag.spec.mjs; e2e/site.spec.mjs |
+| These checks are part of the site's automated tests. | e2e/site-axe.spec.mjs; e2e/site-wcag.spec.mjs; package.json (e2e, e2e:axe) |
+| Known limitations | label |
+| The site has not yet been reviewed by people who use screen readers or other assistive technology. | docs/WEBSITE-COMPLIANCE.md (accessibility: what was not done) |
+| The app screenshots are pictures. Each has a text description. | site/img/shots.json (alt text for every screenshot); src/lib/site.test.mjs |
+| Report a barrier | label |
+| In the app. Open You → Help & about. An email address for reports has not been set up yet. | src/lib/youMenu.js (the page name); src/components/Feedback.jsx (HelpCard); src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL is not set in this build) |
+| Last reviewed 1 December 2026. | site/pages/accessibility.mjs ACCESSIBILITY_REVIEWED |
+| Get help on the Support page | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Policies and help | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Support | label |
+| Delete your account | label |
 | Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 
 ## /404.html
 
-10 claims, 15 labels.
+10 claims, 16 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -269,5 +319,6 @@ support address and no site address set (the repository's defaults); with those 
 | Medical disclaimer | public/legal/medical-disclaimer.html |
 | Support | label |
 | Delete your account | label |
+| Accessibility | label |
 | Drafts. These policies and terms await attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |

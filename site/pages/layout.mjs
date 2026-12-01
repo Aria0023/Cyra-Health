@@ -70,6 +70,7 @@ export function footer(ctx, c) {
 <ul>
 <li><a href="${support}">${c.t("Support", LABEL)}</a></li>
 <li><a href="${del}">${c.t("Delete your account", LABEL)}</a></li>
+<li><a href="${hrefFor(ctx, "accessibility", "/accessibility/")}">${c.t("Accessibility", LABEL)}</a></li>
 </ul>
 </nav>
 ${d.legalDraft ? `<p class="foot-draft">${c.h("<strong>Drafts.</strong> These policies and terms await attorney review.", `${L}*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft)`)}</p>\n` : ""}<p class="foot-copy">${c.t("© Solia Health", LABEL)}</p>

@@ -15,6 +15,7 @@ import { makeCopy } from "../pages/copy.mjs";
 import { homePage, notFoundPage } from "../pages/home.mjs";
 import { supportPage } from "../pages/support.mjs";
 import { deleteAccountPage } from "../pages/delete.mjs";
+import { accessibilityPage } from "../pages/accessibility.mjs";
 import { robotsTxt, sitemapXml } from "./seo.mjs";
 
 export const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -74,6 +75,7 @@ export const PAGES = [
   { id: "", rel: "index.html", path: "/", render: homePage },
   { id: "support", rel: "support/index.html", path: "/support/", render: supportPage },
   { id: "delete-account", rel: "delete-account/index.html", path: "/delete-account/", render: deleteAccountPage },
+  { id: "accessibility", rel: "accessibility/index.html", path: "/accessibility/", render: accessibilityPage },
   { id: "404", rel: "404.html", path: null, render: notFoundPage }, // never in the sitemap
 ];
 

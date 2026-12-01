@@ -71,7 +71,7 @@ ${row("<strong>Only what you choose.</strong> Nothing about your health leaves y
 ${row("<strong>No ad networks and no trackers.</strong> No third-party analytics or tracking code.", "package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs")}
 ${row("<strong>Delete everything, any time.</strong> Delete everything in the app erases your log, and your account if you made one.", "src/components/DataControls.jsx (Delete everything, then a confirm); src/lib/disclosures.js wipeConfirm, ACCOUNT_DELETE_LINE; e2e/store-checks.spec.mjs")}
 </ul>
-<p><a href="/legal/privacy.html">${c.t("Read the Privacy Policy", "public/legal/privacy.html")}</a></p>
+<p class="more"><a href="/legal/privacy.html">${c.t("Read the Privacy Policy", "public/legal/privacy.html")}</a></p>
 </div>
 </div>
 </div>
@@ -250,7 +250,8 @@ ${body}
 <div class="wrap narrow">
 <h2 id="questions-h">${c.t("Questions", LABEL)}</h2>
 ${q("q-medical", "Is Solia Health a medical device, or a diagnosis?", "public/legal/medical-disclaimer.html", [
-    `<p>${c.h("<strong>No.</strong> It does not diagnose or treat any condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration.", "public/legal/medical-disclaimer.html (\"Solia Health is not a medical device\"); public/legal/terms.html")} <a href="/legal/medical-disclaimer.html">${c.t("Read the medical disclaimer", "public/legal/medical-disclaimer.html")}</a></p>`,
+    `<p>${c.h("<strong>No.</strong> It does not diagnose or treat any condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration.", "public/legal/medical-disclaimer.html (\"Solia Health is not a medical device\"); public/legal/terms.html")}</p>
+<p class="more"><a href="/legal/medical-disclaimer.html">${c.t("Read the medical disclaimer", "public/legal/medical-disclaimer.html")}</a></p>`,
   ].join("\n"))}
 ${q("q-contraception", "Can I use it as birth control?", "src/lib/learn.js; public/legal/medical-disclaimer.html", [
     para(`<strong>No.</strong> ${escKeep(d.learn.fertile[4])} Its predictions are estimates and can be wrong.`, "src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html (\"Not for birth control\"); src/screens/CalendarScreen.jsx (\"Estimates — not contraception.\")"),
@@ -260,11 +261,11 @@ ${q("q-data", "Where is my data?", "src/lib/feedback.js helpItems (Where does my
   ].join("\n"))}
 ${q("q-cancel", "How do I cancel?", "src/lib/feedback.js helpItems (How do I cancel Pro?)", [
     para("<strong>In the App Store or Google Play,</strong> where you subscribed. Deleting the app doesn't cancel it.", "src/lib/feedback.js helpItems (How do I cancel Pro?); src/lib/pricing.js CANCEL_LINES"),
-    support ? `<p><a href="${support}">${c.t("More help on the Support page", LABEL)}</a></p>` : "",
+    support ? `<p class="more"><a href="${support}">${c.t("More help on the Support page", LABEL)}</a></p>` : "",
   ].join("\n"))}
 ${q("q-delete", "How do I delete my account and data?", "src/lib/disclosures.js; src/lib/signin.js", [
     para("<strong>In the app, at any time:</strong> You → Privacy &amp; your data → Delete everything.", "src/components/DataControls.jsx (Delete everything); src/lib/youMenu.js (the page names); src/lib/disclosures.js ACCOUNT_DELETE_LINE, wipeConfirm; e2e/store-checks.spec.mjs"),
-    del ? `<p><a href="${del}">${c.t("What is deleted, and how to ask without the app", LABEL)}</a></p>` : "",
+    del ? `<p class="more"><a href="${del}">${c.t("What is deleted, and how to ask without the app", LABEL)}</a></p>` : "",
   ].join("\n"))}
 ${q("q-tracking", "Does the website track me?", "site/pages/layout.mjs CSP; src/lib/site.test.mjs", [
     para("<strong>No.</strong> These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address.", "site/pages/layout.mjs CSP (the browser refuses anything from another origin); src/lib/site.test.mjs and e2e/site.spec.mjs (fail on another origin, a cookie or stored data); render.yaml (the site is a Render static site); public/legal/privacy.html (\"Every connection to our server\")"),

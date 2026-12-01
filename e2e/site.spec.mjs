@@ -153,7 +153,7 @@ test("search and sharing: canonical, the card and its 1200x630 image, no rating 
   expect(robots.headers()["content-type"]).toContain("text/plain");
   expect(await robots.text()).toBe(`# Solia Health\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE_ADDRESS}/sitemap.xml\n`);
   const sitemap = await (await request.get(`${site}/sitemap.xml`)).text();
-  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])).toEqual([`${SITE_ADDRESS}/`, `${SITE_ADDRESS}/support/`, `${SITE_ADDRESS}/delete-account/`]);
+  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])).toEqual([`${SITE_ADDRESS}/`, `${SITE_ADDRESS}/support/`, `${SITE_ADDRESS}/delete-account/`, `${SITE_ADDRESS}/accessibility/`]);
   // the app is not for search engines; the legal drafts keep their own noindex
   expect(await (await request.get(`${site}/app/`)).text()).toContain('<meta name="robots" content="noindex" />');
   expect(await (await request.get(`${site}/legal/privacy.html`)).text()).toContain('<meta name="robots" content="noindex, nofollow">');

@@ -22,7 +22,10 @@ for (const scheme of SCHEMES) {
           const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
           const bad = r.violations.map((v) => `${v.id} (${v.impact}): ${v.help} — ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
           expect(bad, `${p.id} ${scheme} ${width}${open ? " (questions open)" : ""}: axe violations`).toEqual([]);
-          expect(r.passes.some((x) => x.id === "color-contrast"), `${p.id}: contrast was checked`).toBe(true);
+          // axe's contrast rule ran on the page's text: passed on flat surfaces, or left "needs review" over the gradients
+          // (a page with no flat surface, since the header's web-app button went, has only those), which is why every
+          // line is then measured from the pixels below
+          expect([...r.passes, ...r.incomplete].some((x) => x.id === "color-contrast"), `${p.id}: contrast was checked`).toBe(true);
         }
         // every line of text, the open answers included, against the pixels really behind it
         const contrast = await measuredContrast(page);

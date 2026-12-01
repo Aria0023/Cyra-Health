@@ -7,7 +7,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fileFor, rewriteFor, NO_CACHE } from "./hosting.mjs";
+import { fileFor, rewriteFor, NO_CACHE, SECURITY_HEADERS } from "./hosting.mjs";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -24,6 +24,7 @@ export function serveStatic({ root, port = 0, host = "127.0.0.1" } = {}) {
   const send = (req, res, status, file, pathname) => {
     const headers = { "Content-Type": TYPES[path.extname(file).toLowerCase()] || "application/octet-stream", "Content-Length": fs.statSync(file).size };
     if (NO_CACHE.includes(pathname)) headers["Cache-Control"] = "no-cache";
+    for (const [name, value] of SECURITY_HEADERS) headers[name] = value;
     res.writeHead(status, headers);
     if (req.method === "HEAD") { res.end(); return; }
     fs.createReadStream(file).pipe(res);

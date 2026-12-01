@@ -12,6 +12,16 @@ export const REWRITES = Object.freeze([Object.freeze({ source: "/app/*", destina
 /** Paths the browser must revalidate: the site's and the app's shells, both workers and the manifest. */
 export const NO_CACHE = Object.freeze(["/", "/index.html", "/sw.js", "/app/", "/app/index.html", "/app/sw.js", "/app/manifest.webmanifest"]);
 
+/** Security headers for every path (render.yaml path "/*"; the local server sends them too). The pages' own policy is in
+    their <meta>; this header only forbids framing, which a <meta> policy cannot. docs/WEBSITE-COMPLIANCE.md. */
+export const SECURITY_HEADERS = Object.freeze([
+  ["Strict-Transport-Security", "max-age=31536000"],
+  ["X-Content-Type-Options", "nosniff"],
+  ["X-Frame-Options", "DENY"],
+  ["Content-Security-Policy", "frame-ancestors 'none'"],
+  ["Referrer-Policy", "strict-origin-when-cross-origin"],
+].map((h) => Object.freeze(h)));
+
 /** The file a request path names before any rewrite: "/x/" → "x/index.html"; null for a path that climbs out. */
 export function fileFor(pathname) {
   let p;
