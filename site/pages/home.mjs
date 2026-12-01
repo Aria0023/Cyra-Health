@@ -82,11 +82,11 @@ ${row("<strong>Delete everything, any time.</strong> Delete everything in the ap
 function stages(ctx, c) {
   const { d } = ctx;
   const text = {
-    cycle: ["Periods, symptoms and when your next one may start.", "src/lib/constants.js PSYM; src/lib/home.js heroModel; src/lib/engine.js (the prediction is a range)"],
-    ttc: ["An estimated fertile window, plus ovulation signs.", "src/lib/learn.js LEARN fertile; src/lib/fertility.js; src/lib/signals.js"],
+    cycle: ["Periods, PMS and your next period.", "src/lib/constants.js PSYM; src/lib/home.js heroModel; src/lib/engine.js (the prediction is a range)"],
+    ttc: ["Your estimated fertile window.", "src/lib/learn.js LEARN fertile; src/lib/fertility.js; src/lib/signals.js"],
     preg: ["Your week, symptoms, a kick counter and visits.", "src/lib/home.js heroModel (preg); src/lib/constants.js GSYM, PRENATAL; src/locales/en-ui.js pregBody.kickCounter"],
     peri: ["Hot flashes, sleep and changing cycles.", "src/lib/constants.js SYM; src/screens/CalendarScreen.jsx (perimenopause ranges)"],
-    meno: ["Symptoms, sleep and mood, with no cycle to predict.", `${UI} cal.loggedDaysAndAnyBleeding; src/lib/home.js heroModel (meno)`],
+    meno: ["Symptoms, sleep and mood.", `${UI} cal.loggedDaysAndAnyBleeding; src/lib/home.js heroModel (meno)`],
   };
   return `<section class="band band-tint" id="stages" aria-labelledby="stages-h">
 <div class="wrap">

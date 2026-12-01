@@ -51,10 +51,10 @@ support address and no site address set (the repository's defaults); with those 
 | One stage at a time. Changing it keeps everything you've logged. | src/lib/onboarding.js primaryStage; src/locales/en-ui.js you.cyraIsShapedAroundOne |
 | My Cycle | src/lib/onboarding.js STAGE_CARDS |
 | periods & PMS | src/lib/onboarding.js STAGE_CARDS |
-| Periods, symptoms and when your next one may start. | src/lib/constants.js PSYM; src/lib/home.js heroModel; src/lib/engine.js (the prediction is a range) |
+| Periods, PMS and your next period. | src/lib/constants.js PSYM; src/lib/home.js heroModel; src/lib/engine.js (the prediction is a range) |
 | Trying to conceive | src/lib/onboarding.js STAGE_CARDS |
 | fertility | src/lib/onboarding.js STAGE_CARDS |
-| An estimated fertile window, plus ovulation signs. | src/lib/learn.js LEARN fertile; src/lib/fertility.js; src/lib/signals.js |
+| Your estimated fertile window. | src/lib/learn.js LEARN fertile; src/lib/fertility.js; src/lib/signals.js |
 | Pregnant | src/lib/onboarding.js STAGE_CARDS |
 | week by week | src/lib/onboarding.js STAGE_CARDS |
 | Your week, symptoms, a kick counter and visits. | src/lib/home.js heroModel (preg); src/lib/constants.js GSYM, PRENATAL; src/locales/en-ui.js pregBody.kickCounter |
@@ -63,7 +63,7 @@ support address and no site address set (the repository's defaults); with those 
 | Hot flashes, sleep and changing cycles. | src/lib/constants.js SYM; src/screens/CalendarScreen.jsx (perimenopause ranges) |
 | Menopause & beyond | src/lib/onboarding.js STAGE_CARDS |
 | post-transition | src/lib/onboarding.js STAGE_CARDS |
-| Symptoms, sleep and mood, with no cycle to predict. | src/locales/en-ui.js cal.loggedDaysAndAnyBleeding; src/lib/home.js heroModel (meno) |
+| Symptoms, sleep and mood. | src/locales/en-ui.js cal.loggedDaysAndAnyBleeding; src/lib/home.js heroModel (meno) |
 | Living with PCOS? An optional module adds PCOS signals. | src/lib/modules.js (the pcos module); src/lib/onboarding.js (the PCOS question, cycle stages only); e2e/lib/onboard.mjs |
 | A quick log, and a 30-second check-in | src/locales/en-ui.js splash.trackIn30SecondsA; src/screens/HomeScreen.jsx (Quick log) |
 | Tap what you notice. Symptoms, sleep, mood, movement and notes. | src/lib/routes.js LOG_ITEMS, logItemsFor |
