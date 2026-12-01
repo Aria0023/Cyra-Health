@@ -49,7 +49,8 @@ ${nav.map(([id, label]) => `<a href="${at(id)}">${c.t(label, LABEL)}</a>`).join(
 </header>`;
 }
 
-export function footer(ctx, c) {
+/* The front page says the guidance line in its hero, so its footer doesn't repeat it. */
+export function footer(ctx, c, { home = false } = {}) {
   const { d } = ctx;
   const support = hrefFor(ctx, "support", "/?site=1#q-cancel");
   const del = hrefFor(ctx, "delete-account", "/?site=1#q-delete");
@@ -58,7 +59,7 @@ export function footer(ctx, c) {
 <div class="wrap foot-in">
 <div class="foot-brand">
 <a class="brand" href="/?site=1">${d.brandMark}<span class="brand-name">${c.t("Solia", SRC_BRAND)}</span> <span class="brand-sub">${c.t("Health", SRC_BRAND)}</span></a>
-<p>${c.t(d.splash.guidance, "src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen)")}</p>
+${home ? "" : `<p>${c.t(d.splash.guidance, "src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen)")}</p>`}
 </div>
 <nav class="foot-nav" aria-label="${c.attr("Policies and help", LABEL)}">
 <ul>
@@ -73,7 +74,7 @@ export function footer(ctx, c) {
 <li><a href="${hrefFor(ctx, "accessibility", "/accessibility/")}">${c.t("Accessibility", LABEL)}</a></li>
 </ul>
 </nav>
-${d.legalDraft ? `<p class="foot-draft">${c.h("<strong>Drafts.</strong> These policies and terms await attorney review.", `${L}*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft)`)}</p>\n` : ""}<p class="foot-copy">${c.t("© Solia Health", LABEL)}</p>
+${d.legalDraft ? `<p class="foot-draft">${c.t("Draft policies, awaiting attorney review.", `${L}*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft)`)}</p>\n` : ""}<p class="foot-copy">${c.t("© Solia Health", LABEL)}</p>
 </div>
 </footer>`;
 }
