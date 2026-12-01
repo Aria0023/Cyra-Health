@@ -353,3 +353,6 @@ twelve pictures at twice the named size, nothing of the kit in the website build
 - /support/, /delete-account/ and /accessibility/ are shorter (187, 353 and 194 words at 390 px, footer included; were
   207, 377 and 228); the delete page still has what Google Play asks for.
 - Every changed privacy wording: docs/PRIVACY-AUDIT.md "Concise layout and copy" (flagged for the attorney).
+- Verification on the final tree (2026-12-01): lint 0 errors / 23 warnings; unit 770/770; backend 148/148; build ok with
+  the stamp exactly once in dist; e2e 141/141; axe 82/82 (site-axe and site-wcag included: 320 px reflow, text at 200%,
+  text spacing, keyboard, 44 px targets, forced colours, measured contrast).
