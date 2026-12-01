@@ -36,24 +36,25 @@ export function headSeo(ctx, c, { path, title, description, jsonLd = null }) {
   return `${lines.join("\n")}\n`;
 }
 
-/** schema.org SoftwareApplication for the front page. Only what the build makes true: the name, what it is, where it
-    runs (the web always; iOS and Android once their store pages are set), that the web app is free to use, and the
-    store links when set. No aggregateRating, no review, no award, no download count. */
+/** schema.org SoftwareApplication for the front page. Only what the build makes true: the name and what it is; once a
+    store page is set, the store it runs on, that it is free to download, and the store links. The web app is never
+    named (the owner's decision, 2026-12-01: the website doesn't offer it). No aggregateRating, no review, no award, no
+    download count. */
 export function softwareApplication(ctx, { description }) {
   const { links, site } = ctx.d;
-  const os = ["Web", links.appStore && "iOS", links.playStore && "Android"].filter(Boolean).join(", ");
-  const data = {
-    "@context": "https://schema.org", "@type": "SoftwareApplication",
-    name: "Solia Health", applicationCategory: "HealthApplication", operatingSystem: os, description,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "The web app is free to use." },
-  };
+  const os = [links.appStore && "iOS", links.playStore && "Android"].filter(Boolean).join(", ");
+  const data = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Solia Health", applicationCategory: "HealthApplication", description };
+  if (os) {
+    data.operatingSystem = os;
+    data.offers = { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free to download, with an optional Pro subscription." };
+  }
   if (site.url) { data.url = `${site.url}/`; data.image = `${site.url}${ctx.assets.img}${OG_IMAGE.file}`; }
   const stores = [links.appStore, links.playStore].filter(Boolean);
   if (stores.length) data.installUrl = stores.length === 1 ? stores[0] : stores;
   return data;
 }
 
-/** robots.txt: everything may be read (the app at /app/ and the draft legal pages carry their own noindex). */
+/** robots.txt: everything may be read (the app at /app/ and the draft legal pages carry their own noindex; /app/ is never in the sitemap). */
 export const robotsTxt = (siteUrl) => `# Solia Health\nUser-agent: *\nAllow: /\n${siteUrl ? `\nSitemap: ${siteUrl}/sitemap.xml\n` : ""}`;
 
 /** sitemap.xml for the pages that may be indexed, or null when the site doesn't know its own address. */

@@ -271,7 +271,8 @@ test("download buttons: unset says Coming soon and links nowhere; set links the 
   assert.deepEqual(D.links, { appStore: "", playStore: "", appStoreId: "", supportEmail: "", supportHref: "" }, "the repository's defaults: nothing set");
   assert.ok(HOME.includes('<span class="soon">Coming soon to the App Store</span>') && HOME.includes('<span class="soon">Coming soon to Google Play</span>'));
   assert.ok(!/apps\.apple\.com|play\.google\.com|apple-itunes-app/.test(HOME));
-  assert.match(HOME, /<a class="btn btn-primary" href="\/app\/">Open the web app<\/a>/);
+  // the owner's decision (2026-12-01): no page offers the web app; it still answers at /app/ for those who use it
+  for (const { rel, html } of PAGES) { assert.ok(!/href="\/app\/[^"]*"/.test(html.replace(/<link rel="(icon|apple-touch-icon)"[^>]*>/g, "")), `${rel}: a link into the web app`); assert.ok(!/web app/i.test(plain(html)), `${rel}: "web app" in the text`); }
   const set = withLinks({ appStore: "https://apps.apple.com/us/app/solia-health/id1234567890", playStore: "https://play.google.com/store/apps/details?id=com.cyrahealth.app", appStoreId: "1234567890" });
   assert.ok(set.includes('<a class="btn btn-primary" href="https://apps.apple.com/us/app/solia-health/id1234567890" rel="noopener">Get it on the App Store</a>'));
   assert.ok(set.includes('<a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.cyrahealth.app" rel="noopener">Get it on Google Play</a>'));
@@ -330,7 +331,7 @@ test("every word a page shows is in the claims register, and every source names 
     // visible text, alt text and labels, the head's title and description, the sharing card's words and the structured data's
     const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const words = [...html.matchAll(/<meta (?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description|image:alt|site_name)") content="([^"]*)"/g)].map((m) => m[1]);
-    for (const x of ld) words.push(x.name, x.description, x.offers.description);
+    for (const x of ld) words.push(x.name, x.description, ...(x.offers ? [x.offers.description] : []));
     let rest = plain(html.replace(/<svg[\s\S]*?<\/svg>|<script[\s\S]*?<\/script>/g, " ")) + " " + [...html.matchAll(/\s(?:alt|aria-label)="([^"]*)"/g)].map((m) => m[1]).concat(words).map(plain).join(" ");
     for (const c of [...claims].sort((a, b) => b.text.length - a.text.length)) { assert.ok(c.text.length > 0, `${rel}: an empty claim`); rest = rest.split(c.text).join(" "); }
     assert.equal(rest.replace(/[\s.,;:()→]+/g, ""), "", `${rel}: text that is not in the register`);
@@ -505,10 +506,10 @@ test("search and sharing: canonical and the sitemap only with a known address; t
   const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   assert.equal(ldOf(HOME).length, 1); assert.equal(ldOf(SUPPORT).length + ldOf(DELETE).length, 0);
   const ld = ldOf(HOME)[0];
-  assert.deepEqual(Object.keys(ld).sort(), ["@context", "@type", "applicationCategory", "description", "name", "offers", "operatingSystem"]);
-  assert.equal(ld["@type"], "SoftwareApplication"); assert.equal(ld.operatingSystem, "Web", "iOS and Android are named only once their store pages are set");
+  assert.deepEqual(Object.keys(ld).sort(), ["@context", "@type", "applicationCategory", "description", "name"], "no store page set: no platform and no offer, and never the web app");
+  assert.equal(ld["@type"], "SoftwareApplication");
   const full = ldOf(renderPages({ ...D, site: { url: "https://soliahealth.example" }, links: { ...D.links, appStore: "https://apps.apple.com/app/id1234567890", playStore: "https://play.google.com/store/apps/details?id=com.cyrahealth.app" } })[0].html)[0];
-  assert.equal(full.operatingSystem, "Web, iOS, Android"); assert.equal(full.url, "https://soliahealth.example/"); assert.equal(full.installUrl.length, 2);
+  assert.equal(full.operatingSystem, "iOS, Android"); assert.equal(full.offers.description, "Free to download, with an optional Pro subscription."); assert.equal(full.url, "https://soliahealth.example/"); assert.equal(full.installUrl.length, 2);
   for (const x of [ld, full]) assert.ok(!/aggregateRating|ratingValue|ratingCount|"review|award|interactionStatistic|downloads/i.test(JSON.stringify(x)), "no rating or review field");
   assert.ok(!/aggregateRating|"review"|ratingValue/.test(read("site/build/seo.mjs").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "")), "the code has no such field to fill");
   // the web build marks the app noindex; the phone build's page is left alone

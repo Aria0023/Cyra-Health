@@ -52,6 +52,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .btn-quiet:hover { background: var(--tint); }
 .soon { display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border: 1px dashed var(--line); border-radius: 999px; font: 700 .96rem/1.2 var(--ff-body); color: var(--soft); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+/* While no store address is set the hero's only actions are the two "Coming soon" lines: shown as calm status tags with
+   a dot, not as buttons (they are not links). */
+.hero .soon { gap: 10px; border-style: solid; border-color: var(--tint-edge); background: var(--tint); color: var(--ink); }
+.hero .soon::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
 .chip-ico { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 11%, var(--card)); color: var(--primary-text); }
 
 /* ---- header ---- */

@@ -45,7 +45,6 @@ export function header(ctx, c, { home = false } = {}) {
 <nav class="top-nav" aria-label="${c.attr("Sections", LABEL)}">
 ${nav.map(([id, label]) => `<a href="${at(id)}">${c.t(label, LABEL)}</a>`).join("\n")}
 </nav>
-<a class="btn btn-quiet top-cta" href="/app/">${c.t("Open the web app", "site/build/hosting.mjs APP_BASE: the web app is served at /app/")}</a>
 </div>
 </header>`;
 }
@@ -71,7 +70,6 @@ export function footer(ctx, c) {
 <ul>
 <li><a href="${support}">${c.t("Support", LABEL)}</a></li>
 <li><a href="${del}">${c.t("Delete your account", LABEL)}</a></li>
-<li><a href="/app/">${c.t("Open the web app", "site/build/hosting.mjs APP_BASE: the web app is served at /app/")}</a></li>
 </ul>
 </nav>
 ${d.legalDraft ? `<p class="foot-draft">${c.h("<strong>Drafts.</strong> These policies and terms await attorney review.", `${L}*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft)`)}</p>\n` : ""}<p class="foot-copy">${c.t("© Solia Health", LABEL)}</p>

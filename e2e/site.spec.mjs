@@ -82,10 +82,9 @@ test("the front page: skip link, section links, questions by keyboard, every lin
     for (const h of hrefs) if (!h.startsWith("#") && !h.startsWith("mailto:")) seen.add(h.split("#")[0]);
   }
   for (const h of seen) { expect(h.startsWith("/"), `${h} stays on this site`).toBe(true); expect((await request.get(`${SITE()}${h}`)).status(), h).toBe(200); }
-  // "Open the web app" is the app
-  await openSitePage(page, SITE_PAGES[0]);
-  await page.locator(".hero").getByRole("link", { name: "Open the web app" }).click();
-  await expect(page).toHaveURL(`${SITE()}/app/`);
+  // no page offers the web app (the owner's decision, 2026-12-01), and it still answers at its own address
+  for (const p of SITE_PAGES) { await openSitePage(page, p); await expect(page.locator('a[href^="/app/"]'), p.id).toHaveCount(0); }
+  await page.goto(`${SITE()}/app/`);
   await expect(page.getByRole("button", { name: "Get started" })).toBeVisible();
 });
 
@@ -144,8 +143,8 @@ test("search and sharing: canonical, the card and its 1200x630 image, no rating 
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   expect(ld["@type"]).toBe("SoftwareApplication");
   expect(ld.name).toBe("Solia Health");
-  expect(ld.operatingSystem, "no store address is set, so only the web is named").toBe("Web");
-  expect(ld.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "USD", description: "The web app is free to use." });
+  expect(ld.operatingSystem, "no store address is set, so no platform is named, and never the web app").toBeUndefined();
+  expect(ld.offers).toBeUndefined();
   expect(JSON.stringify(ld)).not.toMatch(/aggregateRating|ratingValue|ratingCount|"review|award|interactionStatistic|downloads/i);
   for (const p of SITE_PAGES.slice(1)) { await openSitePage(page, p); await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0); }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex"); // the 404 page (the last one)

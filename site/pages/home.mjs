@@ -22,11 +22,10 @@ function storeButtons(ctx, c) {
   const play = links.playStore
     ? `<a class="btn btn-primary" href="${links.playStore}" rel="noopener">${c.t("Get it on Google Play", src)}</a>`
     : `<span class="soon">${c.t("Coming soon to Google Play", src)}</span>`;
-  const both = links.appStore || links.playStore;
+  /* The owner's decision (2026-12-01): the website offers the iPhone and Android apps only, never the web app. */
   return `<div class="cta">
 ${apple}
 ${play}
-<a class="btn ${both ? "btn-quiet" : "btn-primary"}" href="/app/">${c.t("Open the web app", "site/build/hosting.mjs APP_BASE: the web app is served at /app/")}</a>
 </div>`;
 }
 
@@ -278,7 +277,7 @@ export function homePage(ctx, c) {
   const { d } = ctx;
   const banner = d.links.appStoreId ? `<meta name="apple-itunes-app" content="app-id=${d.links.appStoreId}">\n` : "";
   const ld = softwareApplication(ctx, { description: HOME_DESCRIPTION.text });
-  c.attr(ld.offers.description, "src/locales/en-ui.js splash.freeToUse; src/lib/trial.js (the free-week gate is on only where Pro can be bought, never on the web); src/lib/plans.js PLANS_COPY.webOnly");
+  if (ld.offers) c.attr(ld.offers.description, "src/lib/trial.js TRIAL_DAYS (a free week, no purchase); src/lib/pricing.js PRO_PRODUCTS (Pro is an optional subscription in the stores)");
   const seo = headSeo(ctx, c, { path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION.text, jsonLd: ld });
   return `${head(ctx, c, { title: HOME_TITLE, titleSource: HOME_SOURCE, description: HOME_DESCRIPTION, redirect: true, extra: banner + seo })}
 <body>
@@ -308,10 +307,9 @@ ${header(ctx, c)}
 <section class="band lone">
 <div class="wrap narrow">
 <h1>${c.t("This page doesn't exist", LABEL)}</h1>
-<p class="lead">${c.t("The address may have changed. The web app is at /app/.", "site/build/hosting.mjs APP_BASE; render.yaml (unknown addresses get 404.html)")}</p>
+<p class="lead">${c.t("The address may have changed.", "render.yaml (unknown addresses get 404.html)")}</p>
 <div class="cta">
 <a class="btn btn-primary" href="/?site=1">${c.t("Go to the Solia Health website", LABEL)}</a>
-<a class="btn btn-quiet" href="/app/">${c.t("Open the web app", "site/build/hosting.mjs APP_BASE: the web app is served at /app/")}</a>
 </div>
 </div>
 </section>

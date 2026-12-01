@@ -303,3 +303,14 @@ twelve pictures at twice the named size, nothing of the kit in the website build
   Policy named on its own), the medical disclaimer line, "Solia Health is not a contraceptive." and the FDA sentence.
 - /support/ and /delete-account/ are short; the delete page still has what Google Play asks for, as bullets.
 - Every changed privacy wording: docs/PRIVACY-AUDIT.md "Brief copy" (flagged for the attorney).
+
+## No way into the web app — DONE (commit "Website: no way into the web app")
+- Owner, 2026-12-01: "don't allow web app to be opened". No site page links to /app/ or mentions the web app: the
+  header and footer "Open the web app" links, the hero's button and the 404 page's button and line are gone. With no
+  store address set, the hero's actions are the two "Coming soon" lines, now shown as status tags with a dot (not
+  buttons: they are not links).
+- /app/ itself still works: site/static/go.js still sends a browser that already holds a record (or runs installed, or
+  follows an app link) straight to it, so nobody loses her log. /app/ stays noindex and is not in sitemap.xml.
+- Structured data names no platform and no offer until a store page is set, and never the web app; with a store set,
+  the offer reads "Free to download, with an optional Pro subscription."
+- Unit and e2e tests now fail if any site page links into /app/ or says "web app"; the e2e still opens /app/ directly.

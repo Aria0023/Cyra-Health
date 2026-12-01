@@ -13,11 +13,10 @@ support address and no site address set (the repository's defaults); with those 
 
 ## /
 
-110 claims, 13 labels.
+108 claims, 13 labels.
 
 | Words | Made true by |
 | --- | --- |
-| The web app is free to use. | src/locales/en-ui.js splash.freeToUse; src/lib/trial.js (the free-week gate is on only where Pro can be bought, never on the web); src/lib/plans.js PLANS_COPY.webOnly |
 | Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
 | Solia Health: cycle, pregnancy and menopause tracking that lives on your device | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/storage.js (the record is kept on the device) |
 | Cycle, pregnancy and menopause tracking that lives on your device. | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/storage.js (the record is kept on the device) |
@@ -30,7 +29,6 @@ support address and no site address set (the repository's defaults); with those 
 | What it does | label |
 | Pricing | label |
 | Questions | label |
-| Open the web app | site/build/hosting.mjs APP_BASE: the web app is served at /app/ |
 | I am Heard | src/locales/en-ui.js splash.slogan |
 | Cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. | src/lib/onboarding.js STAGE_CARDS (My Cycle, Trying to conceive, Pregnant, Perimenopause, Menopause & beyond); src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone) |
 | Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
@@ -143,7 +141,7 @@ support address and no site address set (the repository's defaults); with those 
 
 ## /support/
 
-21 claims, 15 labels.
+20 claims, 15 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -159,7 +157,6 @@ support address and no site address set (the repository's defaults); with those 
 | What it does | label |
 | Pricing | label |
 | Questions | label |
-| Open the web app | site/build/hosting.mjs APP_BASE: the web app is served at /app/ |
 | Support | label |
 | Help, cancelling and restoring purchases. | site/pages/support.mjs (what the page holds) |
 | Get help | label |
@@ -186,7 +183,7 @@ support address and no site address set (the repository's defaults); with those 
 
 ## /delete-account/
 
-35 claims, 18 labels.
+34 claims, 18 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -202,7 +199,6 @@ support address and no site address set (the repository's defaults); with those 
 | What it does | label |
 | Pricing | label |
 | Questions | label |
-| Open the web app | site/build/hosting.mjs APP_BASE: the web app is served at /app/ |
 | Delete your Solia Health account and data | label |
 | You can do it yourself, in the app, at any time. | backend/src/modules/accounts/index.js; src/components/DataControls.jsx; src/components/AccountParts.jsx; e2e/store-checks.spec.mjs |
 | Delete your account | label |
@@ -246,7 +242,7 @@ support address and no site address set (the repository's defaults); with those 
 
 ## /404.html
 
-11 claims, 15 labels.
+10 claims, 15 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -261,9 +257,8 @@ support address and no site address set (the repository's defaults); with those 
 | What it does | label |
 | Pricing | label |
 | Questions | label |
-| Open the web app | site/build/hosting.mjs APP_BASE: the web app is served at /app/ |
 | This page doesn't exist | label |
-| The address may have changed. The web app is at /app/. | site/build/hosting.mjs APP_BASE; render.yaml (unknown addresses get 404.html) |
+| The address may have changed. | render.yaml (unknown addresses get 404.html) |
 | Go to the Solia Health website | label |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
 | Policies and help | label |
