@@ -3223,6 +3223,60 @@ the opt-in, previewed AI summary and the opt-in, previewed meal photo she choose
   may use the app (the minimum age is still an open attorney question, and the website says nothing about age).
 
 
+### Brief copy (owner request 2026-12-01: "explanations too detailed can be copied by anyone keep it brief")
+Words only; the pages' layout, pictures and the app are unchanged. The site now says what she gets, not how it works,
+and points to the Privacy Policy for the detail. No promise was made stronger; each remaining one is still a sentence
+the build makes true, with its source in `docs/plans/website-claims.md`. **FLAG FOR ATTORNEY REVIEW, every item below.**
+- **Front page, privacy section.** Before: the "What stays on your device" card (two sentences on where the log is kept,
+  a five-item list, the backup advice) and the app's full list of what can leave the device (the `FLOW_COPY` rows for the
+  AI features, wearables, browser reminders, shop taps, feedback, files, account, Pro and organizations, the server-address
+  line). After, verbatim: "Your health log lives on your device." / "Solia Health's servers don't keep a copy." / "Only
+  what you choose. Nothing about your health leaves your device unless you turn on a feature that tells you exactly what
+  it sends, or you write it in a message you send us." / "No ad networks and no trackers. No third-party analytics or
+  tracking code." / "Delete everything, any time. Delete everything in the app erases your log, and your account if you
+  made one." / "Read the Privacy Policy" (link). The third line is the app's own first-screen promise
+  (`splash.yourHealthLogLivesOn`, second sentence) with "it" spelled out as "your device"; it is not a shorter list of
+  flows, so it claims nothing about completeness that the earlier note on the full list warned against. The row-by-row
+  detail is in the app (You → Privacy & your data) and in the draft Privacy Policy. Removed with it: "Its Shop lists
+  products, and says which links are affiliate links." (the Shop's affiliate line is now in the Shop item).
+- **Hero.** The lead (the app's second splash sentence) is gone; it is now in the privacy section, above.
+- **Features and Pro.** Removed: "Worked out on your device… nothing is sent anywhere to make them." (patterns);
+  "Apple Health and Health Connect are read on the phone… never sent to a server." (devices); "Matched on your device…
+  Your stage and what you log are never sent." (Shop); each Pro item's description of what the AI receives; "Each AI
+  feature is off until you turn it on, and needs Solia Health's server." Now: "A free PDF. It goes only where you take
+  it." · "A weekly write-up and chat. Off until you turn them on." · "Meal photos. Foods named from a photo, if you turn it
+  on." · "Ask with evidence. Answers with links to their sources." · Shop: "Some product links may be affiliate links:
+  Solia Health may earn a commission." ("are" once an affiliate link is configured; FTC endorsement guides: confirm the
+  shorter wording, which no longer says "It never changes what we show you" or names the in-app label).
+- **Questions.** "Where is my data?": "On your device. Solia Health's servers don't keep a copy. So save a backup now and
+  then." · "How do I delete…": "In the app, at any time: You → Privacy & your data → Delete everything." (the
+  account-only path is on /delete-account/) · "Does the website track me?": "No. These pages set no cookies and load
+  nothing from other sites. Like any website, our host receives the usual request details, such as your IP address."
+  (the host is no longer named here; the Privacy Policy names it) · medical: "No. It does not diagnose or treat any
+  condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration." · birth control: "No. Solia
+  Health is not a contraceptive. Its predictions are estimates and can be wrong."
+- **Organizations.** "A version in your own look. Admins see totals only, never anyone's log." (was: the totals named
+  one by one, with "fewer than 10" for small numbers).
+- **Pricing.** "It renews until you cancel. Cancel any time in the App Store or Google Play." · "Reference prices. Prices
+  are set by the App Store and Google Play and can differ by country." · "Your log stays yours if Pro ends." Each store's
+  cancel steps and KEEP_LINE in full are on /support/ (auto-renewal disclosure rules: confirm the front page's short form
+  beside the prices is enough).
+- **/support/.** Removed the Send feedback / Report a problem paragraph (it described a server-only feature), the
+  restore notes and the common questions. Emergency note now: "In an emergency, call your local emergency number (911 in
+  the United States). If you are thinking about harming yourself, in the United States call or text 988." (no longer says
+  "go to the nearest emergency room").
+- **/delete-account/ (Google Play).** Short bullets; still how to delete in the app, what is deleted, what is kept and
+  for how long, and how to ask without the app. Vendors are no longer named on the page (RevenueCat, Resend, Render,
+  Anthropic, Terra): "Your subscription and its purchase records, under the store's own policy." · "What already left,
+  such as AI questions and meal photos, under those services' own terms." · "Records kept by sign-in, email and hosting
+  services, under their own policies." The grant line is now "A free Pro grant made for your email stays, without your
+  account, until it is revoked." (it no longer says Solia Health's owners can see it). Retention periods (365 and 400
+  days) are unchanged. The two open points above (the grant row; no owner-side tool for emailed requests) still stand.
+- **Head.** Meta, Open Graph and structured-data descriptions are one sentence each; the front page's is "Cycle,
+  pregnancy and menopause tracking that lives on your device."
+- **Footer.** "Drafts. These policies and terms await attorney review."
+
+
 ## Meal photos, findable (2026-11-26, docs/plans/meal-photos-findable.md)
 
 Owner: "I don't see where can calculate calories of food when taking pictures". The feature was invisible without a

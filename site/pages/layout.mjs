@@ -74,7 +74,7 @@ export function footer(ctx, c) {
 <li><a href="/app/">${c.t("Open the web app", "site/build/hosting.mjs APP_BASE: the web app is served at /app/")}</a></li>
 </ul>
 </nav>
-${d.legalDraft ? `<p class="foot-draft">${c.h("<strong>Drafts.</strong> The policies and terms linked here are drafts waiting for attorney review; each one says so at its top.", `${L}*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft)`)}</p>\n` : ""}<p class="foot-copy">${c.t("© Solia Health", LABEL)}</p>
+${d.legalDraft ? `<p class="foot-draft">${c.h("<strong>Drafts.</strong> These policies and terms await attorney review.", `${L}*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft)`)}</p>\n` : ""}<p class="foot-copy">${c.t("© Solia Health", LABEL)}</p>
 </div>
 </footer>`;
 }

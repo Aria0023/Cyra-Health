@@ -286,9 +286,10 @@ test("download buttons: unset says Coming soon and links nowhere; set links the 
 
 test("prices, plan lines and the cancel and keep lines are the app's own, never retyped", () => {
   const [yearly, monthly] = webTiles();
-  for (const s of [yearly.price, yearly.note, monthly.price, KEEP_LINE, `${TRIAL_DAYS} days free`, "Best value"]) assert.ok(HOME.includes(s), s);
+  for (const s of [yearly.price, yearly.note, monthly.price, `${TRIAL_DAYS} days free`, "Best value"]) assert.ok(HOME.includes(s), s);
   assert.ok(HOME.includes(`${PRO_PRODUCTS.annual.ref} a year`) && HOME.includes(`${PRO_PRODUCTS.monthly.ref} a month`));
-  for (const line of Object.values(CANCEL_LINES)) assert.ok(plain(HOME).includes(line), line);
+  // brief by the owner's request: renewal and where to cancel sit beside the prices; each store's steps are on /support/
+  assert.ok(plain(HOME).includes("It renews until you cancel. Cancel any time in the App Store or Google Play."));
   assert.ok(plain(HOME).includes(`Free for ${PRO_PRODUCTS.annual.trialDays} days, then ${PRO_PRODUCTS.annual.ref} a year. Renews every year until you cancel.`));
   assert.ok(plain(HOME).includes("Prices are set by the App Store and Google Play and can differ by country"));
   assert.ok(plain(HOME).includes("Nothing is sold on the web."));
@@ -299,12 +300,16 @@ test("prices, plan lines and the cancel and keep lines are the app's own, never 
 test("the privacy rows are the app's rows for the features this build ships, and nothing it doesn't ship is claimed", () => {
   const text = plain(HOME);
   assert.ok(text.includes("Your health log lives on your device."));
-  for (const id of ["ai", "wearables", "remindersWeb", "files"]) assert.ok(text.includes(FLOW_COPY.lines[id]), `row ${id}`);
-  for (const id of ["aiWeekly", "aiChat", "aiMeals", "feedback"]) assert.ok(text.includes(FLOW_COPY.short[id]), `row ${id}`);
+  // brief by the owner's request: the app's own promise, not its rows; the rows' detail is in the Privacy Policy, linked
+  assert.ok(text.includes(D.privacy.storeCopy));
+  assert.ok(D.splash.privacy.endsWith("Nothing about your health leaves it unless you turn on a feature that tells you exactly what it sends, or you write it in a message you send us."));
+  assert.ok(text.includes("Nothing about your health leaves your device unless you turn on a feature that tells you exactly what it sends, or you write it in a message you send us."));
+  assert.ok(HOME.includes('<a href="/legal/privacy.html">Read the Privacy Policy</a>'));
+  for (const id of ["ai", "wearables", "remindersWeb", "files"]) assert.ok(!text.includes(FLOW_COPY.lines[id]), `row ${id}: the detail stays in the app and the policy`);
   assert.equal(DEFAULT_FEATURES.counts, false); assert.equal(DEFAULT_FEATURES.cloudBackup, false);
   assert.ok(!text.includes(FLOW_COPY.lines.counts) && !text.includes(FLOW_COPY.lines.cloud) && !/weekly counts|cloud backup/i.test(text), "features the shipping build doesn't offer are not described");
   assert.ok(text.includes("Solia Health is not a contraceptive."));
-  assert.ok(text.includes("Some product links may be affiliate links") && text.includes("Solia Health may earn a commission if you buy through one."), "the affiliate disclosure, true with no affiliate link configured");
+  assert.ok(text.includes("Some product links may be affiliate links: Solia Health may earn a commission."), "the affiliate disclosure, true with no affiliate link configured");
   const some = renderPages({ ...D, shop: { ...D.shop, affiliateCount: 3 } }).find((p) => p.rel === "index.html").html;
   assert.ok(plain(some).includes("Some product links are affiliate links"));
 });
@@ -424,7 +429,6 @@ test("support: help, cancelling on each store and restoring purchases, in the ap
   assert.ok(text.includes(KEEP_LINE));
   assert.ok(text.includes("Pro is bought through the App Store or Google Play and renews there until you cancel."));
   assert.ok(text.includes("Open You → Plan & account and tap Restore purchases."));
-  assert.ok(text.includes("There's nothing to restore on the web: Pro is sold in the iPhone and Android apps."));
   for (const id of ["help", "cancel", "restore"]) assert.ok(SUPPORT.includes(`<h2 id="${id}">`), id);
   // the address only when it is set; otherwise the app's Help, never an invented address
   assert.ok(!SUPPORT.includes("mailto:") && text.includes("In the app. Open You → Help & about."));
@@ -440,9 +444,10 @@ test("delete your account: the real steps, and what the backend really deletes a
   assert.deepEqual([...DELETE.matchAll(/<h2 id="([a-z]+)">/g)].map((m) => m[1]), ["account", "everything", "deleted", "kept", "request"]);
   assert.ok(text.includes("Tap Delete account , then Delete my account .") || text.includes("Tap Delete account, then Delete my account."));
   assert.ok(text.includes("Tap Delete everything and confirm."));
-  // the app's own words before each confirm
-  assert.ok(text.includes(D.deletion.account) && text.includes(D.deletion.wipePhone));
-  for (const line of D.deletion.morePhone) assert.ok(text.includes(line), line);
+  // what each confirm does, briefly (the app's own words before each confirm say the same, in full)
+  assert.ok(D.deletion.account.includes("It can't be undone. It doesn't cancel a Pro subscription") && D.deletion.account.includes("Your health log on this device isn't touched"));
+  assert.ok(text.includes("At once, and it can't be undone. It doesn't cancel Pro, and it leaves the log on your device."));
+  assert.ok(D.deletion.wipePhone.includes(D.deletion.accountLine) && text.includes("It also deletes your account, if you made one."));
   // what the server does, pinned against the backend's own code
   const accounts = read("backend/src/modules/accounts/index.js");
   for (const s of ['store.remove("account_sessions", (r) => r.accountId === w.acct.id)', 'store.remove("accounts", (a) => a.id === w.acct.id)', "runHooks(ctx.onAccountDelete", 'store.remove("ai_usage"']) assert.ok(accounts.includes(s), s);
@@ -453,7 +458,7 @@ test("delete your account: the real steps, and what the backend really deletes a
   assert.equal((text.match(/kept 400 days/g) || []).length, 2, "the two daily totals and how long each is kept");
   const grants = read("backend/src/modules/subscriptions/index.js");
   assert.ok(grants.includes("r.accountIds = r.accountIds.filter((a) => a !== id); r.accountDeleted = true;"), "a grant keeps its row and loses the account id");
-  assert.ok(text.includes("your account number is removed from that record, and the record itself, with the email it was made for, stays visible to Solia Health's owners until the grant is revoked"));
+  assert.ok(text.includes("A free Pro grant made for your email stays, without your account, until it is revoked."));
   assert.ok(text.includes("Deleting your account does not cancel Pro."));
   // without the app: an address only when one is set
   assert.ok(!DELETE.includes("mailto:") && text.includes("An email address for deletion requests has not been set up yet."));

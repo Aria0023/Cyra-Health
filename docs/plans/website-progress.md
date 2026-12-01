@@ -291,3 +291,15 @@ twelve pictures at twice the named size, nothing of the kit in the website build
     `e2e/axe.spec.mjs:31` and `e2e/meal-photos-axe.spec.mjs:20` (app screens; axe reads a 100 ms colour change half-way).
     The untouched baseline 530af43 fails the same tests the same day (run by itself back to back, `axe.spec.mjs:31` passed 3 of 8
     times there and 2 of 8 here). None of these tests was edited; the website's own tests passed in every run. Details in the eval.
+
+## Brief copy — DONE (commit "Website: brief copy", branch `feature/website-brief`)
+- Owner, 2026-12-01: "Love the site and graphics but explanations too detailed can be copied by anyone keep it brief."
+  Words only: every section is a heading and at most one short line; features and Pro items are a name and a few words;
+  the privacy section is four promises and a link to the Privacy Policy; answers are one or two sentences. Nothing on the
+  pages says how predictions are worked out, what the AI receives, how data moves, which vendors are used, limits, the
+  evidence sources or how the Shop matches. Layout, screenshots and illustrations are unchanged.
+- Kept: prices with the free week and the Yearly trial, the renewal and cancel line, "Prices are set by the App Store and
+  Google Play and can differ by country", the affiliate line, the footer's legal links (the Consumer Health Data Privacy
+  Policy named on its own), the medical disclaimer line, "Solia Health is not a contraceptive." and the FDA sentence.
+- /support/ and /delete-account/ are short; the delete page still has what Google Play asks for, as bullets.
+- Every changed privacy wording: docs/PRIVACY-AUDIT.md "Brief copy" (flagged for the attorney).
