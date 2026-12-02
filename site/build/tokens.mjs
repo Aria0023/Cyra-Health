@@ -13,7 +13,7 @@ const stageDecls = (s) => `--primary:${s.primary};--accent:${s.accent}`;
    three washes across the top of the page are the app's washes at a stronger strength. The app itself is unchanged. */
 const DARK_LIFT = { paper: 0.2, card: 0.21, edge: 0.26 };
 const WASH_GAIN = 4;
-const SOFT_LIFT = 0.45;
+const SOFT_LIFT = 0.75;
 const hex2 = (n) => Math.round(n).toString(16).padStart(2, "0").toUpperCase();
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** `amount` of `toward` mixed into `base` (both #RRGGBB), as #RRGGBB. */

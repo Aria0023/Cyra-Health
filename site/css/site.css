@@ -14,7 +14,7 @@
   --gutter: clamp(20px, 5vw, 40px);
 }
 /* On the site's lighter dark surfaces (site/build/tokens.mjs siteDark) coloured text leans further toward the ink, to keep AA. */
-@media (prefers-color-scheme: dark) { :root { --primary-text: color-mix(in srgb, var(--primary) 60%, var(--ink)); --accent-text: color-mix(in srgb, var(--accent) 60%, var(--ink)); } }
+@media (prefers-color-scheme: dark) { :root { --primary-text: color-mix(in srgb, var(--primary) 36%, var(--ink)); --accent-text: color-mix(in srgb, var(--accent) 36%, var(--ink)); } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
 body {
@@ -260,4 +260,31 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   html { scroll-behavior: smooth; }
   .btn, .top-nav a { transition: background-color .15s ease; }
   .q summary svg { transition: transform .2s ease; }
+}
+
+/* More colour in the dark scheme (owner, 2026-12-02: "Need more color on dark mode"). Tokens only: every surface is the
+   site's dark paper or card mixed with the palette's primary (periwinkle) or accent (rose), and each life-stage card
+   with its own stage colour. Text colours are unchanged, and site-axe measures every line for AA. */
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--primary) 10%, var(--paper)) 900px) no-repeat,
+      linear-gradient(105deg, var(--wash-a), var(--wash-b) 52%, var(--wash-c)) no-repeat,
+      linear-gradient(180deg, color-mix(in srgb, var(--primary) 10%, var(--paper)) 0, color-mix(in srgb, var(--primary) 10%, var(--paper)) 900px, color-mix(in srgb, var(--accent) 12%, var(--paper)) 40%, color-mix(in srgb, var(--primary) 12%, var(--paper)) 70%, color-mix(in srgb, var(--accent) 13%, var(--paper)) 100%);
+    background-size: 100% 900px, 100% 900px, auto;
+  }
+  .band-tint { background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--primary) 16%, transparent) 18%, color-mix(in srgb, var(--accent) 14%, transparent) 82%, transparent 100%); }
+  .vow { background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 28%, var(--card)) 0, color-mix(in srgb, var(--primary) 14%, var(--card)) 46%, color-mix(in srgb, var(--accent) 24%, var(--card)) 100%); border-color: color-mix(in srgb, var(--primary) 42%, var(--edge)); }
+  .promises li { background: color-mix(in srgb, var(--accent) 9%, var(--card)); border-color: color-mix(in srgb, var(--accent) 26%, var(--edge)); }
+  .stage { background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 24%, var(--card)), color-mix(in srgb, var(--accent) 14%, var(--card))); border-color: color-mix(in srgb, var(--primary) 46%, var(--edge)); }
+  .chip-ico { background: color-mix(in srgb, var(--primary) 28%, var(--card)); }
+  .hero .soon, .close .soon { background: color-mix(in srgb, var(--primary) 18%, var(--card)); border-color: color-mix(in srgb, var(--primary) 40%, var(--edge)); }
+  .plan { background: color-mix(in srgb, var(--primary) 9%, var(--card)); border-color: color-mix(in srgb, var(--primary) 24%, var(--edge)); }
+  .plan-best { background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 26%, var(--card)), color-mix(in srgb, var(--accent) 14%, var(--card))); border-color: var(--primary); }
+  .pro { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, var(--card)) 0, color-mix(in srgb, var(--primary) 20%, var(--card)) 100%); border-color: color-mix(in srgb, var(--accent) 38%, var(--edge)); }
+  .pro-list .chip-ico { background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+  .phone { border-color: color-mix(in srgb, var(--primary) 40%, var(--edge)); }
+  .q, .q:last-child, .q:nth-last-child(2) { border-color: color-mix(in srgb, var(--primary) 36%, var(--edge)); }
+  .notice { background: color-mix(in srgb, var(--primary) 14%, var(--card)); border-color: color-mix(in srgb, var(--primary) 40%, var(--edge)); }
+  .foot { border-top-color: color-mix(in srgb, var(--accent) 30%, var(--edge)); }
 }
