@@ -356,3 +356,28 @@ twelve pictures at twice the named size, nothing of the kit in the website build
 - Verification on the final tree (2026-12-01): lint 0 errors / 23 warnings; unit 770/770; backend 148/148; build ok with
   the stamp exactly once in dist; e2e 141/141; axe 82/82 (site-axe and site-wcag included: 320 px reflow, text at 200%,
   text spacing, keyboard, 44 px targets, forced colours, measured contrast).
+
+## Balanced copy — DONE (commit "Website: balanced copy", branch `feature/website-balance`)
+- Owner, 2026-12-02: likes the concise page, agreed it was too thin in places beside similar apps' sites. About 100
+  words back, in four places; every picture kept; the app unchanged.
+- Front page, measured in Chromium (questions closed / open): 338 / 460 words before, 444 / 566 after at 390 px
+  (346 → 452 closed at 1280 px, where the header's five section links show). Page height 5,318 → 6,040 CSS px at
+  390 px (+13.6%) and 3,629 → 4,162 at 1280 px (+14.7%).
+- What it does: each of the four screens has one sentence about what she gains (11 to 14 words; the calendar keeps
+  "Estimates, not contraception."); practices gains "Short guided breathing and relaxation."; devices and the affiliate
+  disclosure are unchanged.
+- Life stages: the lead says one app covers all five and that changing stage keeps everything logged (the app's own
+  two sentences after a bold lead-in); each card has one line of what the stage tracks, worded about the stage and
+  never about the visitor. The five cards share one height at every width.
+- Privacy: one large panel right after the hero (the Soft tokens only, light and dark): a filled lock, the section's
+  name as a small heading, "Your health log lives on your device." at the size of the headline, the app's storage line
+  under it, the other two promises as two small cards, then the Privacy Policy link. No promise reworded.
+- Closing section before the footer: the headline again and the two store tags (the same function as the hero's, so
+  the real buttons appear when the store addresses are set). Nothing about the app on the web.
+- Tests changed only where they pin text or order: the section order gains `close-h`; the privacy test pins the large
+  line and the fact under it. `docs/plans/website-claims.md` regenerated.
+- Every changed sentence: docs/PRIVACY-AUDIT.md "Balanced copy" (flagged for the attorney).
+- The closing block is a plain block, not a named region: its heading repeats the hero's, and axe (landmark-unique)
+  fails two regions with one name.
+- Verification on the final tree (2026-12-02): lint 0 errors / 23 warnings; unit 770/770; backend 148/148; build ok with
+  the stamp exactly once in dist; e2e 141/141; axe 82/82 (site-axe and site-wcag included).

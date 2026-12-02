@@ -9,7 +9,7 @@ Status: **done** (in the build and checked by a test), **needs owner** (a decisi
 
 | Component | Where on the site | Status | Notes |
 | --- | --- | --- | --- |
-| Privacy Policy | Footer of every page → `/legal/privacy.html`; front page privacy section → "Read the Privacy Policy" | done · **needs attorney** | Draft with a "Draft, not in effect" notice; placeholders for the company name, effective date, privacy email and vendor retention. |
+| Privacy Policy | Footer of every page → `/legal/privacy.html`; front page privacy section (the large panel right after the hero) → "Read the Privacy Policy" | done · **needs attorney** | Draft with a "Draft, not in effect" notice; placeholders for the company name, effective date, privacy email and vendor retention. |
 | Consumer Health Data Privacy Policy (Washington My Health My Data Act; Nevada, Connecticut) | Its own named link in every footer, with "(Washington My Health My Data Act)" beside it → `/legal/health-data.html` | done · **needs attorney** | RCW 19.373 asks for a prominent link on the homepage; whether the footer link meets that is for the attorney. |
 | Terms of Use | Footer → `/legal/terms.html` | done · **needs attorney** | Draft. |
 | Medical disclaimer | One line in the front page's hero and in the footer of every other page ("Guidance, never a diagnosis…"); footer link → `/legal/medical-disclaimer.html`; Questions → "Is it a medical device?" | done · **needs attorney** | The front page also says "Solia Health is not a contraceptive." and that it has not been reviewed or cleared by the FDA. |
@@ -24,6 +24,15 @@ Status: **done** (in the build and checked by a test), **needs owner** (a decisi
 | Business identity and contact details | Not on the site | **needs owner** | The legal drafts carry `[COMPANY LEGAL NAME]`; the site shows "© Solia Health". The owner must supply the legal name, a postal address and a contact email (the policies, the delete page and the store listings need them). |
 | Copyright notice | Footer: "© Solia Health" | **needs owner** | Add the legal entity's name (and a year if the attorney wants one) once known. |
 | Security headers | `render.yaml` (`cyra-health` static site, path `/*`), mirrored by the local server (`site/build/hosting.mjs SECURITY_HEADERS`, `site/build/serve.mjs`) | done · **needs owner** | Sent on every path: `Strict-Transport-Security: max-age=31536000`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'` (framing only; each page's own policy is in its `<meta>`), `Referrer-Policy: strict-origin-when-cross-origin` (the website's pages also say `no-referrer`). Pinned against render.yaml by `src/lib/site.test.mjs`. Not verified on a live Render deploy. Not added: `Permissions-Policy` (the web app under /app/ uses a passkey and photo picking; a site-wide policy needs care) and `includeSubDomains`/`preload` for HSTS (they depend on the custom domain). Owner: check the headers on the live site after deploy, and add HSTS `includeSubDomains` once the domain is final. |
+
+## Where things moved (balanced copy, 2026-12-02)
+- The front page's privacy section is still the first section after the hero; it is now one large panel: "Your health
+  log lives on your device.", "Solia Health's servers don't keep a copy." under it, the other two promises beneath, and
+  the "Read the Privacy Policy" link inside the panel.
+- A closing section sits between Questions and the footer: the headline again and the two store tags (or the store
+  buttons once `VITE_APP_STORE_URL` / `VITE_PLAY_STORE_URL` are set). It links nowhere else.
+- Nothing else moved: the medical line is still in the hero, the affiliate disclosure is still whole under "Shop by
+  need", the subscription terms are still under Pricing, and the footer's legal links are unchanged.
 
 ## Accessibility: what the tests cover and what they don't
 - Covered on every site page (light and dark, 390 and 1280 px): axe-core WCAG 2.0/2.1 A and AA rules and best practices;

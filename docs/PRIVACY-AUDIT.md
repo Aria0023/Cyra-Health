@@ -3323,6 +3323,46 @@ below is still literally true of the build, with its source in `docs/plans/websi
 - **/support/ and /accessibility/.** Shorter wording only; /accessibility/ still names the standard, each check, the
   known limitations, how to report a barrier and the review date.
 
+### Balanced copy (owner request 2026-12-02: the concise page was too thin in four places)
+About 100 words come back to the front page in four places; every picture is kept and the app is unchanged. No privacy
+promise is worded more strongly than the app words it, and none is new: each sentence below is the app's own string or
+one already on the page, with its source in `docs/plans/website-claims.md`.
+**FLAG FOR ATTORNEY REVIEW, every item below.**
+- **Front page, privacy section: now the large panel after the hero.** The wording of the three promises is unchanged;
+  their order and size changed, and one sentence came back.
+  - Large: "Your health log lives on your device." (the app's first splash sentence, unchanged).
+  - Under it, as the one supporting fact: "Solia Health's servers don't keep a copy." This is the app's own line
+    (`src/lib/disclosures.js storeCopyLine(false)`, shown in Privacy & your data), read from the app at build time. It
+    was on this section before the concise pass and has stayed in Questions → "Where is my data?" throughout. It is
+    the line for a build without account backup (`DEFAULT_FEATURES.cloudBackup` is off); if account backup ships, the
+    app's line changes to "Solia Health's servers keep no readable copy: only your encrypted account backup, if you
+    make one." and the website follows it, because the page reads the function and does not retype the sentence.
+    Attorney: with the opt-in features on (the AI summary, meal photos, a connected device) data she chooses to send
+    passes through Solia Health's server; the sentence says the servers keep no copy of her health log, and the next
+    promise covers what leaves by her choice. Confirm the two read correctly side by side at this size.
+  - Smaller, beneath: "Nothing about your health leaves unless you choose." and "No ad networks, no trackers." (both
+    unchanged), then "Read the Privacy Policy" (link, unchanged).
+- **Front page, life stages (not privacy; health wording).** The lead is now "One app, all five stages. One stage at a
+  time. Changing it keeps everything you've logged." (the second and third sentences are the app's own
+  `you.cyraIsShapedAroundOne`, whole; before, only "One stage at a time." showed). Each card has one line saying what
+  the stage tracks, never a statement about the visitor: "Periods, PMS and symptoms across each cycle." / "Fertile-window
+  estimates, ovulation tests and temperature." / "Week by week: symptoms, kick counts and a care roadmap." / "Hot
+  flashes, sleep and cycles that are changing." / "Hot flashes, sleep, mood and any bleeding." These replace the app's
+  card subtitles ("periods & PMS", "fertility", "week by week", "changing cycles", "post-transition").
+- **Front page, features (not privacy).** One sentence each about what she gains, nothing about how the app works
+  inside: "Log symptoms, sleep and mood in a few taps, while it's still fresh." / "See what tends to go together in
+  your log, like short sleep and headaches." (the app's own tip, `VIEW_HINTS.patterns`) / "See your logged periods and
+  what's likely next at a glance. Estimates, not contraception." (the caveat is kept) / "Take a free one-page summary
+  to your doctor instead of relying on memory." Practices: "Short guided breathing and relaxation. Wellbeing support,
+  not treatment." Devices and the affiliate disclosure are unchanged. None promises a health result.
+- **Front page, closing section (new, before the footer).** "Tracking that lives on your device." (the hero's heading,
+  repeated) with the same two store tags or buttons as the hero ("Coming soon to the App Store" / "Coming soon to
+  Google Play" until the store addresses are set). No link to the app on the web and no mention of it.
+- **Not added, on purpose:** testimonials, ratings, numbers of users, press logos, awards, advisers, "clinically
+  proven", medical-source claims, anything about age, any promise of a health result
+  (`src/lib/site.test.mjs` "copy rules" still fails the build on these).
+
+
 ## Meal photos, findable (2026-11-26, docs/plans/meal-photos-findable.md)
 
 Owner: "I don't see where can calculate calories of food when taking pictures". The feature was invisible without a

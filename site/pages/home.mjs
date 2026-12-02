@@ -248,14 +248,15 @@ ${q("q-tracking", "Does the website track me?", "site/pages/layout.mjs CSP; src/
 </section>`;
 }
 
-/* The page closes on its headline and the two stores (the same tags or buttons as the hero; never the web app). */
+/* The page closes on its headline and the two stores (the same tags or buttons as the hero; never the web app). A plain
+   block, not a named region: its heading repeats the hero's, and two regions may not share a name (axe landmark-unique). */
 function closing(ctx, c) {
-  return `<section class="band close" aria-labelledby="close-h">
+  return `<div class="band close">
 <div class="wrap">
 <h2 id="close-h">${c.t(HERO_HEADLINE, "src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone)")}</h2>
 ${storeButtons(ctx, c)}
 </div>
-</section>`;
+</div>`;
 }
 
 export function homePage(ctx, c) {
