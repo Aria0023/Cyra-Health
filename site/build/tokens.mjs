@@ -11,8 +11,9 @@ const stageDecls = (s) => `--primary:${s.primary};--accent:${s.accent}`;
 /* The website's dark scheme, a little lighter and less flat than the app's (owner, 2026-12-02: "too dark and monotone").
    Nothing is typed by hand: paper, card and edge are the app's dark tokens mixed toward its own dark primary, and the
    three washes across the top of the page are the app's washes at a stronger strength. The app itself is unchanged. */
-const DARK_LIFT = { paper: 0.12, card: 0.14, edge: 0.16 };
-const WASH_GAIN = 3;
+const DARK_LIFT = { paper: 0.2, card: 0.21, edge: 0.26 };
+const WASH_GAIN = 4;
+const SOFT_LIFT = 0.45;
 const hex2 = (n) => Math.round(n).toString(16).padStart(2, "0").toUpperCase();
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** `amount` of `toward` mixed into `base` (both #RRGGBB), as #RRGGBB. */
@@ -23,6 +24,8 @@ export function siteDark(tokens) {
   const p = tokens.palette.dark, sc = tokens.scheme.dark;
   return {
     "--paper": mixHex(p.paper, p.primary, DARK_LIFT.paper), "--card": mixHex(p.card, p.primary, DARK_LIFT.card), "--edge": mixHex(sc["--edge"], p.primary, DARK_LIFT.edge),
+    // quiet text moves toward the ink by the same step, so it keeps AA contrast on the lighter surfaces
+    "--soft": mixHex(p.soft, p.ink, SOFT_LIFT),
     "--wash-a": stronger(sc["--wash-a"]), "--wash-b": stronger(sc["--wash-b"]), "--wash-c": stronger(sc["--wash-c"]),
   };
 }

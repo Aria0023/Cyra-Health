@@ -13,6 +13,8 @@
   --wrap: 1160px;
   --gutter: clamp(20px, 5vw, 40px);
 }
+/* On the site's lighter dark surfaces (site/build/tokens.mjs siteDark) coloured text leans further toward the ink, to keep AA. */
+@media (prefers-color-scheme: dark) { :root { --primary-text: color-mix(in srgb, var(--primary) 60%, var(--ink)); --accent-text: color-mix(in srgb, var(--accent) 60%, var(--ink)); } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
 body {
