@@ -408,9 +408,9 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   const ui = new Set([...Object.values(PALETTES).flat().flatMap((p) => [...Object.values(p), ...Object.values(p.dark)]), ...Object.values(SCHEME_TOKENS.light), ...Object.values(SCHEME_TOKENS.dark)].filter((v) => typeof v === "string").flatMap((v) => v.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
   // the site's lighter dark surfaces (2026-12-02) are the app's dark tokens mixed toward its own dark primary, nothing else
   const lifted = siteDark(D.tokens);
-  assert.equal(lifted["--paper"], mixHex(base.dark.paper, base.dark.primary, 0.2));
-  assert.equal(lifted["--card"], mixHex(base.dark.card, base.dark.primary, 0.21));
-  assert.equal(lifted["--edge"], mixHex(SCHEME_TOKENS.dark["--edge"], base.dark.primary, 0.26));
+  assert.equal(lifted["--paper"], mixHex(base.dark.paper, base.dark.primary, 0.05));
+  assert.equal(lifted["--card"], mixHex(base.dark.card, base.dark.primary, 0.24));
+  assert.equal(lifted["--edge"], mixHex(SCHEME_TOKENS.dark["--edge"], base.dark.primary, 0.3));
   assert.equal(lifted["--soft"], mixHex(base.dark.soft, base.dark.ink, 0.75));
   assert.equal(lifted["--hue-p"], base.primary); assert.equal(lifted["--hue-a"], base.accent);
   for (const [k, p] of Object.entries(stage)) assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${p.primary};--hue-a:${p.accent}}`), `${k}: its own deeper colours tint its card in dark`);

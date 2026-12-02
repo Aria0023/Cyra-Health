@@ -11,8 +11,8 @@ const stageDecls = (s) => `--primary:${s.primary};--accent:${s.accent}`;
 /* The website's dark scheme, a little lighter and less flat than the app's (owner, 2026-12-02: "too dark and monotone").
    Nothing is typed by hand: paper, card and edge are the app's dark tokens mixed toward its own dark primary, and the
    three washes across the top of the page are the app's washes at a stronger strength. The app itself is unchanged. */
-const DARK_LIFT = { paper: 0.2, card: 0.21, edge: 0.26 };
-const WASH_GAIN = 5.5;
+const DARK_LIFT = { paper: 0.05, card: 0.24, edge: 0.3 };
+const WASH_GAIN = 3;
 const SOFT_LIFT = 0.75;
 const hex2 = (n) => Math.round(n).toString(16).padStart(2, "0").toUpperCase();
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));

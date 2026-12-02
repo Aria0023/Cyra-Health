@@ -269,23 +269,25 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
 @media (prefers-color-scheme: dark) {
   body {
     background:
-      linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--hue-p) 16%, var(--paper)) 900px) no-repeat,
+      linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--hue-p) 9%, var(--paper)) 900px) no-repeat,
       linear-gradient(105deg, var(--wash-a), var(--wash-b) 52%, var(--wash-c)) no-repeat,
-      linear-gradient(180deg, color-mix(in srgb, var(--hue-p) 16%, var(--paper)) 0, color-mix(in srgb, var(--hue-p) 16%, var(--paper)) 900px, color-mix(in srgb, var(--hue-a) 19%, var(--paper)) 40%, color-mix(in srgb, var(--hue-p) 19%, var(--paper)) 70%, color-mix(in srgb, var(--hue-a) 21%, var(--paper)) 100%);
+      linear-gradient(180deg, color-mix(in srgb, var(--hue-p) 9%, var(--paper)) 0, color-mix(in srgb, var(--hue-p) 9%, var(--paper)) 900px, color-mix(in srgb, var(--hue-a) 10%, var(--paper)) 40%, color-mix(in srgb, var(--hue-p) 11%, var(--paper)) 70%, color-mix(in srgb, var(--hue-a) 11%, var(--paper)) 100%);
     background-size: 100% 900px, 100% 900px, auto;
   }
-  .band-tint { background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--hue-p) 25%, transparent) 18%, color-mix(in srgb, var(--hue-a) 22%, transparent) 82%, transparent 100%); }
-  .vow { background: linear-gradient(135deg, color-mix(in srgb, var(--hue-p) 43%, var(--card)) 0, color-mix(in srgb, var(--hue-p) 22%, var(--card)) 46%, color-mix(in srgb, var(--hue-a) 37%, var(--card)) 100%); border-color: color-mix(in srgb, var(--hue-p) 44%, var(--edge)); }
-  .promises li { background: color-mix(in srgb, var(--hue-a) 15%, var(--card)); border-color: color-mix(in srgb, var(--hue-a) 40%, var(--edge)); }
-  .stage { background: linear-gradient(160deg, color-mix(in srgb, var(--hue-p) 37%, var(--card)), color-mix(in srgb, var(--hue-a) 22%, var(--card))); border-color: color-mix(in srgb, var(--hue-p) 44%, var(--edge)); }
+  .band-tint { background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--hue-p) 12%, transparent) 18%, color-mix(in srgb, var(--hue-a) 10%, transparent) 82%, transparent 100%); }
+  .vow { background: linear-gradient(135deg, color-mix(in srgb, var(--hue-p) 43%, var(--card)) 0, color-mix(in srgb, var(--hue-p) 22%, var(--card)) 46%, color-mix(in srgb, var(--hue-a) 37%, var(--card)) 100%); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
+  .promises li { background: color-mix(in srgb, var(--hue-a) 15%, var(--card)); border-color: color-mix(in srgb, var(--accent) 58%, var(--edge)); }
+  .stage { background: linear-gradient(160deg, color-mix(in srgb, var(--hue-p) 37%, var(--card)), color-mix(in srgb, var(--hue-a) 22%, var(--card))); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
   .chip-ico { background: color-mix(in srgb, var(--hue-p) 43%, var(--card)); }
-  .hero .soon, .close .soon { background: color-mix(in srgb, var(--hue-p) 28%, var(--card)); border-color: color-mix(in srgb, var(--hue-p) 44%, var(--edge)); }
-  .plan { background: color-mix(in srgb, var(--hue-p) 15%, var(--card)); border-color: color-mix(in srgb, var(--hue-p) 37%, var(--edge)); }
+  .hero .soon, .close .soon { background: color-mix(in srgb, var(--hue-p) 28%, var(--card)); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
+  .plan { background: color-mix(in srgb, var(--hue-p) 15%, var(--card)); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
   .plan-best { background: linear-gradient(160deg, color-mix(in srgb, var(--hue-p) 40%, var(--card)), color-mix(in srgb, var(--hue-a) 22%, var(--card))); border-color: var(--primary); }
-  .pro { background: linear-gradient(135deg, color-mix(in srgb, var(--hue-a) 37%, var(--card)) 0, color-mix(in srgb, var(--hue-p) 31%, var(--card)) 100%); border-color: color-mix(in srgb, var(--hue-a) 44%, var(--edge)); }
+  .pro { background: linear-gradient(135deg, color-mix(in srgb, var(--hue-a) 37%, var(--card)) 0, color-mix(in srgb, var(--hue-p) 31%, var(--card)) 100%); border-color: color-mix(in srgb, var(--accent) 58%, var(--edge)); }
   .pro-list .chip-ico { background: color-mix(in srgb, var(--hue-a) 25%, var(--card)); }
-  .phone { border-color: color-mix(in srgb, var(--hue-p) 44%, var(--edge)); }
-  .q, .q:last-child, .q:nth-last-child(2) { border-color: color-mix(in srgb, var(--hue-p) 44%, var(--edge)); }
-  .notice { background: color-mix(in srgb, var(--hue-p) 22%, var(--card)); border-color: color-mix(in srgb, var(--hue-p) 44%, var(--edge)); }
-  .foot { border-top-color: color-mix(in srgb, var(--hue-a) 44%, var(--edge)); }
+  .phone { border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
+  .q, .q:last-child, .q:nth-last-child(2) { border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
+  .notice { background: color-mix(in srgb, var(--hue-p) 22%, var(--card)); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
+  .foot { border-top-color: color-mix(in srgb, var(--accent) 50%, var(--edge)); }
+  /* separation (owner: "Colors still blended need better contrast"): the page is darker, the cards sit clearly above it */
+  .vow, .stage, .plan, .pro, .promises li, .notice, .phone { box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--paper) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--primary) 10%, transparent); }
 }
