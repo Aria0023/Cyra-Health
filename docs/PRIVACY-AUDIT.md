@@ -3483,3 +3483,13 @@ You → Solia Health's AI, Meal photos row:
   Meals sheet, so the sentence covers it. Legal pages (`public/legal/*.html`) are unchanged and still true.
 - Not in this change: no way to bring a hidden card back (the feature stays in You → Solia Health's AI and the Meals
   sheet, as each toast says).
+
+## The website's front-page script no longer reads the device (2026-12-02)
+
+Flag for attorney review. The front page stopped looking for a saved log on 2026-12-01 (site/static/go.js reads nothing),
+so `public/legal/privacy.html`, "This website", changed to match the build:
+
+- Old: "Its front page runs one small script that looks, on your device, for a Solia Health log already saved in that
+  browser, so that it can open the web app for you. That script sends nothing to us or to anyone else."
+- New: "Its front page runs one small script that opens the app when the page is started as an installed app or from one
+  of the app's own links. That script reads nothing from your device and sends nothing to us or to anyone else."

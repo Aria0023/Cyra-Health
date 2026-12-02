@@ -571,7 +571,7 @@ test("the Privacy Policy's \"This website\" section says what the site does, and
   const i = html.indexOf('<h3 id="p-site">This website</h3>');
   assert.ok(i > html.indexOf('<h2 id="p3">') && i < html.indexOf('<h2 id="p4">'), "inside section 3");
   const part = plain(html.slice(i, html.indexOf("<p>We do not collect your precise location")));
-  for (const s of ["sets no cookies, stores nothing in your browser and loads nothing from any other company", "no analytics, no advertising or tracking pixels, and no fonts or scripts from elsewhere", "That script sends nothing to us or to anyone else.", "shows our hosting provider (Render) your device's internet (IP) address, your browser type and the time"]) assert.ok(part.includes(s), s);
+  for (const s of ["sets no cookies, stores nothing in your browser and loads nothing from any other company", "no analytics, no advertising or tracking pixels, and no fonts or scripts from elsewhere", "That script reads nothing from your device and sends nothing to us or to anyone else.", "shows our hosting provider (Render) your device's internet (IP) address, your browser type and the time"]) assert.ok(part.includes(s), s);
   for (const row of ["<td>App settings</td>", "<td>Joining an organization (optional, with an invite code or link from a clinic or employer)</td>", "<td>Every connection to our server</td>"]) assert.ok(html.includes(row), row);
   assert.ok(read("docs/PRIVACY-AUDIT.md").includes('`public/legal/privacy.html` §3 gains "This website"'), "the change is in the audit, flagged for the attorney");
 });
