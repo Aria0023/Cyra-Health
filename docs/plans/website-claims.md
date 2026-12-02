@@ -13,7 +13,7 @@ support address and no site address set (the repository's defaults); with those 
 
 ## /
 
-90 claims, 13 labels.
+91 claims, 13 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -41,21 +41,22 @@ support address and no site address set (the repository's defaults); with those 
 | Solia Health's Home screen with example data: a ring showing the cycle day and phase, a card with the range of days the next period is likely to start, and Quick log buttons for symptoms, sleep, mood and movement. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
 | Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
+| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
 | Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
 | No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
 | Read the Privacy Policy | public/legal/privacy.html |
 | Five life stages | src/lib/onboarding.js STAGE_CARDS |
-| One stage at a time. | src/lib/onboarding.js primaryStage (one experience per person); src/locales/en-ui.js you.cyraIsShapedAroundOne (its first sentence) |
+| One app, all five stages. One stage at a time. Changing it keeps everything you've logged. | src/lib/onboarding.js STAGE_CARDS (the five), primaryStage (one experience per person); src/locales/en-ui.js you.cyraIsShapedAroundOne (the app's own two sentences); src/screens/YouScreen.jsx (the stage card says it, above its Change control) |
 | My Cycle | src/lib/onboarding.js STAGE_CARDS |
-| periods & PMS | src/lib/onboarding.js STAGE_CARDS |
+| Periods, PMS and symptoms across each cycle. | src/lib/onboarding.js STAGE_CARDS (periods & PMS); src/lib/constants.js PSYM; src/lib/routes.js LOG_ITEMS (Period, Symptoms) |
 | Trying to conceive | src/lib/onboarding.js STAGE_CARDS |
-| fertility | src/lib/onboarding.js STAGE_CARDS |
+| Fertile-window estimates, ovulation tests and temperature. | src/lib/fertility.js FERT_COPY.settingTtc (cervical mucus, ovulation tests and basal temperature, with the fertile-window read on Home); src/lib/engine.js (the fertile window is estimated) |
 | Pregnant | src/lib/onboarding.js STAGE_CARDS |
-| week by week | src/lib/onboarding.js STAGE_CARDS |
+| Week by week: symptoms, kick counts and a care roadmap. | src/lib/onboarding.js STAGE_CARDS (week by week); src/lib/constants.js GSYM; src/locales/en-ui.js pregBody.kickCounter, roadmap.yourCareRoadmap; src/lib/routes.js PREG_VIEWS (Roadmap) |
 | Perimenopause | src/lib/onboarding.js STAGE_CARDS |
-| changing cycles | src/lib/onboarding.js STAGE_CARDS |
+| Hot flashes, sleep and cycles that are changing. | src/lib/onboarding.js STAGE_CARDS (changing cycles); src/lib/constants.js SYM (Hot flashes, Sleep disruption); src/lib/routes.js LOG_ITEMS (Sleep, Period) |
 | Menopause & beyond | src/lib/onboarding.js STAGE_CARDS |
-| post-transition | src/lib/onboarding.js STAGE_CARDS |
+| Hot flashes, sleep, mood and any bleeding. | src/lib/constants.js SYM (the library perimenopause and menopause share: src/lib/daylog.js); src/lib/routes.js LOG_ITEMS (Sleep, Mood); src/locales/en-ui.js cal.loggedDaysAndAnyBleeding |
 | Plus an optional PCOS module. | src/lib/modules.js (the pcos module); src/lib/onboarding.js (the PCOS question, cycle stages only); e2e/lib/onboard.mjs |
 | App screens | label |
 | Solia Health's Log something sheet with example data: a list of what can be logged today, opened from the plus button. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
@@ -63,17 +64,17 @@ support address and no site address set (the repository's defaults); with those 
 | Solia Health's Calendar with example data: a month with logged period days, the predicted next period and the estimated fertile window. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Solia Health's Report screen with example data: the summary for an appointment and the Download PDF button. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Quick log | src/screens/HomeScreen.jsx (Quick log); src/locales/en-ui.js splash.trackIn30SecondsA |
-| Tap what you notice. | src/lib/routes.js LOG_ITEMS, logItemsFor |
+| Log symptoms, sleep and mood in a few taps, while it's still fresh. | src/lib/routes.js LOG_ITEMS, logItemsFor (Symptoms, Sleep, Mood); src/locales/en-ui.js logSheet.oneTapOpensTheRight (most things save as you tap), splash.trackIn30SecondsA |
 | Your patterns | src/lib/patterns.js; src/lib/insights.js |
-| What tends to go together. | src/lib/guide.js VIEW_HINTS.patterns |
+| See what tends to go together in your log, like short sleep and headaches. | src/lib/guide.js VIEW_HINTS.patterns (the app's own words); src/lib/patterns.js |
 | Calendar | src/locales/en-ui.js cal.loggedPeriodsPredictionsAndThe |
-| Estimates, not contraception. | src/screens/CalendarScreen.jsx ("Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
+| See your logged periods and what's likely next at a glance. Estimates, not contraception. | src/locales/en-ui.js cal.loggedPeriodsPredictionsAndThe; src/screens/CalendarScreen.jsx ("Next period likely", "Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
 | Doctor summary | src/screens/ReportScreen.jsx ("A one-page clinician summary, made on this device. Free, always.") |
-| A free one-page PDF. | src/screens/ReportScreen.jsx; src/lib/pdf.js; src/lib/trial.js (exports stay open after the free week); e2e/smoke.spec.mjs (the PDF is one page) |
+| Take a free one-page summary to your doctor instead of relying on memory. | src/lib/guide.js VIEW_HINTS.report (a one-page summary to take to your doctor); src/screens/ReportScreen.jsx (Free, always); src/lib/pdf.js; src/lib/trial.js (exports stay open after the free week); e2e/smoke.spec.mjs (the PDF is one page) |
 | Devices | src/lib/devices.js DEVICE_COPY |
 | Optional watch, ring or glucose sensor. | src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (device connections start off) |
 | Eleven free practices | src/lib/mind.js PRACTICES (the count and free: true are read at build time); src/components/ProSheet.jsx FREE_KEEPS |
-| Wellbeing support, not treatment. | src/lib/mind.js SUPPORT_LINE |
+| Short guided breathing and relaxation. Wellbeing support, not treatment. | src/lib/guide.js VIEW_HINTS.mind (short guided breathing and relaxation); src/lib/mind.js PRACTICES, SUPPORT_LINE |
 | Shop by need | src/lib/shop.js SHOP_COPY.eyebrow |
 | Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
 | Free week | src/lib/trial.js |

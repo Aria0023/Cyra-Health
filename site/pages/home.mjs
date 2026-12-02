@@ -32,7 +32,10 @@ ${play}
 
 /* Concise by the owner's request (2026-12-01: "less text and formation more concise but I love all the images"): a
    heading of a few words, at most one short line under it, and every picture kept. The detail is in the app and in
-   the Privacy Policy; each line that stays is still literally true of the build and names the file that makes it so. */
+   the Privacy Policy; each line that stays is still literally true of the build and names the file that makes it so.
+   Balanced (owner, 2026-12-02): the first cut was too thin in four places, so each screen says what she gains in one
+   sentence, each stage says what it tracks, privacy is the bold section after the hero, and the page closes on the
+   headline and the stores. Still nothing about how the app works inside. */
 function hero(ctx, c) {
   const { d } = ctx;
   return `<section class="hero" aria-labelledby="hero-h">
@@ -56,35 +59,50 @@ ${phone(ctx, c, "home", { eager: true })}
 </section>`;
 }
 
-/* Three promises of a few words each, and the Privacy Policy for the detail. */
+/* The bold section after the hero: the app's own first promise, large, with one fact under it (the app's storage line),
+   the other two promises smaller beneath, and the Privacy Policy for the detail. No promise is worded more strongly
+   than the app words it (docs/PRIVACY-AUDIT.md). */
 function privacy(ctx, c) {
   const { d } = ctx;
   const row = (icon, text, src) => `<li>${iconChip(ctx, icon)}<p>${c.t(text, src)}</p></li>`;
   return `<section class="band" id="privacy" aria-labelledby="privacy-h">
 <div class="wrap">
+<div class="vow">
+${iconChip(ctx, "lock")}
 <h2 id="privacy-h">${c.t(d.splash.privacyTitle, `${UI} splash.yourPrivacyPlainly`)}</h2>
+<p class="vow-line">${c.t("Your health log lives on your device.", `${UI} splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine`)}</p>
+<p class="vow-fact">${c.t(d.privacy.storeCopy, "src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md")}</p>
 <ul class="promises">
-${row("lock", "Your health log lives on your device.", `${UI} splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine`)}
 ${row("user", "Nothing about your health leaves unless you choose.", `${UI} splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md`)}
 ${row("shield", "No ad networks, no trackers.", "package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs")}
 </ul>
 <p class="more"><a href="/legal/privacy.html">${c.t("Read the Privacy Policy", "public/legal/privacy.html")}</a></p>
 </div>
+</div>
 </section>`;
 }
+
+/* What each stage tracks, in a few words: the stage's own loggers, said neutrally (never as a fact about the visitor). */
+const STAGE_LINES = {
+  cycle: ["Periods, PMS and symptoms across each cycle.", "src/lib/onboarding.js STAGE_CARDS (periods & PMS); src/lib/constants.js PSYM; src/lib/routes.js LOG_ITEMS (Period, Symptoms)"],
+  ttc: ["Fertile-window estimates, ovulation tests and temperature.", "src/lib/fertility.js FERT_COPY.settingTtc (cervical mucus, ovulation tests and basal temperature, with the fertile-window read on Home); src/lib/engine.js (the fertile window is estimated)"],
+  preg: ["Week by week: symptoms, kick counts and a care roadmap.", `src/lib/onboarding.js STAGE_CARDS (week by week); src/lib/constants.js GSYM; ${UI} pregBody.kickCounter, roadmap.yourCareRoadmap; src/lib/routes.js PREG_VIEWS (Roadmap)`],
+  peri: ["Hot flashes, sleep and cycles that are changing.", "src/lib/onboarding.js STAGE_CARDS (changing cycles); src/lib/constants.js SYM (Hot flashes, Sleep disruption); src/lib/routes.js LOG_ITEMS (Sleep, Period)"],
+  meno: ["Hot flashes, sleep, mood and any bleeding.", `src/lib/constants.js SYM (the library perimenopause and menopause share: src/lib/daylog.js); src/lib/routes.js LOG_ITEMS (Sleep, Mood); ${UI} cal.loggedDaysAndAnyBleeding`],
+};
 
 function stages(ctx, c) {
   const { d } = ctx;
   return `<section class="band band-tint" id="stages" aria-labelledby="stages-h">
 <div class="wrap">
 <h2 id="stages-h">${c.t("Five life stages", "src/lib/onboarding.js STAGE_CARDS")}</h2>
-<p class="lead">${c.t(`${d.app.oneStage.split(". ")[0]}.`, `src/lib/onboarding.js primaryStage (one experience per person); ${UI} you.cyraIsShapedAroundOne (its first sentence)`)}</p>
+<p class="lead">${c.h(`<strong>One app, all five stages.</strong> ${escKeep(d.app.oneStage)}`, `src/lib/onboarding.js STAGE_CARDS (the five), primaryStage (one experience per person); ${UI} you.cyraIsShapedAroundOne (the app's own two sentences); src/screens/YouScreen.jsx (the stage card says it, above its Change control)`)}</p>
 <ol class="stages">
 ${d.stages.map((s) => `<li class="stage" data-stage="${s.key}">
 <div class="stage-art">${s.art}</div>
 <div class="stage-text">
 <h3>${c.t(s.label, "src/lib/onboarding.js STAGE_CARDS")}</h3>
-<p class="stage-sub">${c.t(s.sub, "src/lib/onboarding.js STAGE_CARDS")}</p>
+<p class="stage-sub">${c.t(...STAGE_LINES[s.key])}</p>
 </div>
 </li>`).join("\n")}
 </ol>
@@ -100,12 +118,12 @@ function features(ctx, c) {
   const allFree = d.practices.every((p) => p.free);
   const affiliate = `${d.shop.affiliateCount > 0 ? "Some product links are affiliate links" : "Some product links may be affiliate links"}: Solia Health may earn a commission.`;
   /* Four screens: the pictures in one row (a row to swipe on a phone, so it holds pictures only and no text is ever
-     off the page), and under them a title and a few words each, in the same order. */
+     off the page), and under them a title and one sentence each about what she gains, in the same order. */
   const SCREENS = [
-    ["log", "Quick log", `src/screens/HomeScreen.jsx (Quick log); ${UI} splash.trackIn30SecondsA`, "Tap what you notice.", "src/lib/routes.js LOG_ITEMS, logItemsFor"],
-    ["patterns", "Your patterns", "src/lib/patterns.js; src/lib/insights.js", "What tends to go together.", "src/lib/guide.js VIEW_HINTS.patterns"],
-    ["calendar", "Calendar", `${UI} cal.loggedPeriodsPredictionsAndThe`, "Estimates, not contraception.", "src/screens/CalendarScreen.jsx (\"Estimates — not contraception.\"); src/lib/engine.js (the prediction is a range)"],
-    ["report", "Doctor summary", "src/screens/ReportScreen.jsx (\"A one-page clinician summary, made on this device. Free, always.\")", "A free one-page PDF.", "src/screens/ReportScreen.jsx; src/lib/pdf.js; src/lib/trial.js (exports stay open after the free week); e2e/smoke.spec.mjs (the PDF is one page)"],
+    ["log", "Quick log", `src/screens/HomeScreen.jsx (Quick log); ${UI} splash.trackIn30SecondsA`, "Log symptoms, sleep and mood in a few taps, while it's still fresh.", `src/lib/routes.js LOG_ITEMS, logItemsFor (Symptoms, Sleep, Mood); ${UI} logSheet.oneTapOpensTheRight (most things save as you tap), splash.trackIn30SecondsA`],
+    ["patterns", "Your patterns", "src/lib/patterns.js; src/lib/insights.js", "See what tends to go together in your log, like short sleep and headaches.", "src/lib/guide.js VIEW_HINTS.patterns (the app's own words); src/lib/patterns.js"],
+    ["calendar", "Calendar", `${UI} cal.loggedPeriodsPredictionsAndThe`, "See your logged periods and what's likely next at a glance. Estimates, not contraception.", `${UI} cal.loggedPeriodsPredictionsAndThe; src/screens/CalendarScreen.jsx ("Next period likely", "Estimates — not contraception."); src/lib/engine.js (the prediction is a range)`],
+    ["report", "Doctor summary", "src/screens/ReportScreen.jsx (\"A one-page clinician summary, made on this device. Free, always.\")", "Take a free one-page summary to your doctor instead of relying on memory.", "src/lib/guide.js VIEW_HINTS.report (a one-page summary to take to your doctor); src/screens/ReportScreen.jsx (Free, always); src/lib/pdf.js; src/lib/trial.js (exports stay open after the free week); e2e/smoke.spec.mjs (the PDF is one page)"],
   ];
   const item = (icon, title, titleSrc, text, src) => `<li>${iconChip(ctx, icon)}<div><h3>${c.t(title, titleSrc)}</h3><p>${c.t(text, src)}</p></div></li>`;
   return `<section class="band" id="features" aria-labelledby="features-h">
@@ -121,7 +139,7 @@ ${SCREENS.map(([, title, titleSrc, text, src]) => `<li><h3>${c.t(title, titleSrc
 </div>
 <ul class="trio">
 ${item("watch", "Devices", "src/lib/devices.js DEVICE_COPY", "Optional watch, ring or glucose sensor.", "src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (device connections start off)")}
-${item("breath", `${cap(words[count] || String(count))}${allFree ? " free" : ""} practices`, "src/lib/mind.js PRACTICES (the count and free: true are read at build time); src/components/ProSheet.jsx FREE_KEEPS", d.supportLine, "src/lib/mind.js SUPPORT_LINE")}
+${item("breath", `${cap(words[count] || String(count))}${allFree ? " free" : ""} practices`, "src/lib/mind.js PRACTICES (the count and free: true are read at build time); src/components/ProSheet.jsx FREE_KEEPS", `Short guided breathing and relaxation. ${d.supportLine}`, "src/lib/guide.js VIEW_HINTS.mind (short guided breathing and relaxation); src/lib/mind.js PRACTICES, SUPPORT_LINE")}
 ${item("bag", "Shop by need", "src/lib/shop.js SHOP_COPY.eyebrow", affiliate, "src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5")}
 </ul>
 </div>
@@ -230,6 +248,16 @@ ${q("q-tracking", "Does the website track me?", "site/pages/layout.mjs CSP; src/
 </section>`;
 }
 
+/* The page closes on its headline and the two stores (the same tags or buttons as the hero; never the web app). */
+function closing(ctx, c) {
+  return `<section class="band close" aria-labelledby="close-h">
+<div class="wrap">
+<h2 id="close-h">${c.t(HERO_HEADLINE, "src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone)")}</h2>
+${storeButtons(ctx, c)}
+</div>
+</section>`;
+}
+
 export function homePage(ctx, c) {
   const { d } = ctx;
   const banner = d.links.appStoreId ? `<meta name="apple-itunes-app" content="app-id=${d.links.appStoreId}">\n` : "";
@@ -247,6 +275,7 @@ ${features(ctx, c)}
 ${pricing(ctx, c)}
 ${orgs(ctx, c)}
 ${questions(ctx, c)}
+${closing(ctx, c)}
 </main>
 ${footer(ctx, c, { home: true })}
 </body>

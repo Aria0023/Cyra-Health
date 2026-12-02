@@ -228,7 +228,7 @@ test("every site page is a complete, accessible document; only the front page lo
 
 test("the sections come in the brief's order", () => {
   // concise layout (owner, 2026-12-01): what Pro adds sits inside Pricing, and clinics and employers is one line
-  const order = ["hero-h", "privacy-h", "stages-h", "features-h", "pricing-h", "pro-h", "organizations", "questions-h", "<footer"].map((id) => HOME.indexOf(id.startsWith("<") ? id : `id="${id}"`));
+  const order = ["hero-h", "privacy-h", "stages-h", "features-h", "pricing-h", "pro-h", "organizations", "questions-h", "close-h", "<footer"].map((id) => HOME.indexOf(id.startsWith("<") ? id : `id="${id}"`));
   assert.ok(order.every((i) => i > 0), "every section is there");
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   const qs = ["q-medical", "q-contraception", "q-data", "q-cancel", "q-delete", "q-tracking"].map((id) => HOME.indexOf(`id="${id}"`));
@@ -300,6 +300,8 @@ test("the privacy rows are the app's rows for the features this build ships, and
   assert.ok(D.splash.privacy.endsWith("Nothing about your health leaves it unless you turn on a feature that tells you exactly what it sends, or you write it in a message you send us."));
   assert.ok(text.includes("Nothing about your health leaves unless you choose."), "the app's promise in short: the two ways out it names are both her own choice");
   assert.ok(text.includes("No ad networks, no trackers."));
+  // balanced (owner, 2026-12-02): the first promise is the section's large line, with the app's storage line as the fact under it
+  assert.ok(HOME.includes('<p class="vow-line">Your health log lives on your device.</p>') && HOME.includes(`<p class="vow-fact">${D.privacy.storeCopy}</p>`));
   assert.ok(HOME.includes('<a href="/legal/privacy.html">Read the Privacy Policy</a>'));
   for (const id of ["ai", "wearables", "remindersWeb", "files"]) assert.ok(!text.includes(FLOW_COPY.lines[id]), `row ${id}: the detail stays in the app and the policy`);
   assert.equal(DEFAULT_FEATURES.counts, false); assert.equal(DEFAULT_FEATURES.cloudBackup, false);
