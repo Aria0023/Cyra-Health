@@ -412,6 +412,7 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   assert.equal(lifted["--card"], mixHex(base.dark.card, base.dark.primary, 0.21));
   assert.equal(lifted["--edge"], mixHex(SCHEME_TOKENS.dark["--edge"], base.dark.primary, 0.26));
   assert.equal(lifted["--soft"], mixHex(base.dark.soft, base.dark.ink, 0.75));
+  assert.equal(lifted["--hue-p"], base.primary); assert.equal(lifted["--hue-a"], base.accent);
   assert.equal(mixHex("#000000", "#FFFFFF", 0.5), "#808080");
   for (const k of ["--wash-a", "--wash-b", "--wash-c"]) assert.match(lifted[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is the app's wash, stronger`);
   assert.ok(tokens.includes(`--paper:${lifted["--paper"]};--card:${lifted["--card"]}`), "the lift comes after the app's own dark tokens");

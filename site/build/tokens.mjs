@@ -12,13 +12,13 @@ const stageDecls = (s) => `--primary:${s.primary};--accent:${s.accent}`;
    Nothing is typed by hand: paper, card and edge are the app's dark tokens mixed toward its own dark primary, and the
    three washes across the top of the page are the app's washes at a stronger strength. The app itself is unchanged. */
 const DARK_LIFT = { paper: 0.2, card: 0.21, edge: 0.26 };
-const WASH_GAIN = 4;
+const WASH_GAIN = 5.5;
 const SOFT_LIFT = 0.75;
 const hex2 = (n) => Math.round(n).toString(16).padStart(2, "0").toUpperCase();
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** `amount` of `toward` mixed into `base` (both #RRGGBB), as #RRGGBB. */
 export const mixHex = (base, toward, amount) => { const a = rgbOf(base), b = rgbOf(toward); return `#${a.map((v, i) => hex2(v + (b[i] - v) * amount)).join("")}`; };
-const stronger = (rgba) => String(rgba).replace(/([\d.]+)\)$/, (_, a) => `${Math.min(0.3, Number(a) * WASH_GAIN).toFixed(2).replace(/^0/, "")})`);
+const stronger = (rgba) => String(rgba).replace(/([\d.]+)\)$/, (_, a) => `${Math.min(0.4, Number(a) * WASH_GAIN).toFixed(2).replace(/^0/, "")})`);
 /** The site's own dark surfaces, derived from the app's dark tokens. */
 export function siteDark(tokens) {
   const p = tokens.palette.dark, sc = tokens.scheme.dark;
@@ -26,6 +26,8 @@ export function siteDark(tokens) {
     "--paper": mixHex(p.paper, p.primary, DARK_LIFT.paper), "--card": mixHex(p.card, p.primary, DARK_LIFT.card), "--edge": mixHex(sc["--edge"], p.primary, DARK_LIFT.edge),
     // quiet text moves toward the ink by the same step, so it keeps AA contrast on the lighter surfaces
     "--soft": mixHex(p.soft, p.ink, SOFT_LIFT),
+    // the palette's light-scheme primary and accent: deeper and more saturated, for tinting dark surfaces
+    "--hue-p": tokens.palette.light.primary, "--hue-a": tokens.palette.light.accent,
     "--wash-a": stronger(sc["--wash-a"]), "--wash-b": stronger(sc["--wash-b"]), "--wash-c": stronger(sc["--wash-c"]),
   };
 }
