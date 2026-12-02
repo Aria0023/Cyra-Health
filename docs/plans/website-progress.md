@@ -400,3 +400,5 @@ twelve pictures at twice the named size, nothing of the kit in the website build
   behind it, an edge in forced colours; its text may lie over the page, so the overlap check compares its lines only
   with each other), `e2e/site-axe.spec.mjs` (audited with the bar showing; contrast measured at the end of the page,
   where the bar covers no other text).
+- Verification on the final tree (2026-12-02): lint 0 errors / 23 warnings; unit 771/771 (one test added for the
+  notice); backend 148/148; build ok with the stamp exactly once in dist; e2e 141/141; axe 82/82.
