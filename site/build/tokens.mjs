@@ -43,7 +43,8 @@ export function tokensCss(tokens) {
     `:root{color-scheme:light dark;${decls(light)}}`,
     ...stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.light)}}`),
     `@media (prefers-color-scheme:dark){:root{${decls(dark)}}${stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.dark)}}`).join("")}}`,
-    `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}}`,
+    // each life-stage card is tinted with its own stage's deeper (light-scheme) colours
+    `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{--hue-p:${s.light.primary};--hue-a:${s.light.accent}}`).join("")}}`,
   ].join("\n");
 }
 
