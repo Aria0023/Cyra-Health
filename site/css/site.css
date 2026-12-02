@@ -240,6 +240,20 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
   .foot-draft, .foot-copy { grid-column: 1 / -1; }
 }
 
+/* ---- the privacy notice: a slim card that stays at the bottom of the window. It is the last thing in the page and
+   sticks (not fixed), so at the end of the page it rests under the footer and never covers anything there; nothing
+   animates. While it shows, a link or button that takes focus is scrolled clear of it. ---- */
+.notice { position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; width: calc(100% - 24px); max-width: 780px; margin: 0 auto 12px; padding: 8px 10px 8px 20px; border: 1px solid var(--tint-edge); border-radius: var(--r-card); background: var(--card); box-shadow: var(--sh-lift); font-size: .98rem; line-height: 1.4; }
+.notice[hidden] { display: none; }
+.notice p { flex: 1 1 15em; padding: 6px 0; }
+.notice-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-left: auto; }
+.notice a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.notice .btn { min-height: 44px; padding: 0 20px; font-size: .98rem; cursor: pointer; }
+.notice .btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
+/* a small or much-enlarged window: the notice would take too much of it, so it rests at the end of the page instead */
+@media (max-height: 30em), (max-width: 17em) { .notice { position: static; } html:has(.notice:not([hidden])) { scroll-padding-bottom: 0; } }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .btn, .top-nav a { transition: background-color .15s ease; }

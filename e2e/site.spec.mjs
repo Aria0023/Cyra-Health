@@ -37,6 +37,21 @@ for (const width of WIDTHS) {
       const faces = await page.evaluate(() => ({ h1: getComputedStyle(document.querySelector("h1")).fontFamily, body: getComputedStyle(document.body).fontFamily, loaded: [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")) }));
       expect(faces.h1).toContain("Fraunces Variable"); expect(faces.body).toContain("Karla Variable");
       expect(faces.loaded).toEqual(expect.arrayContaining(["Fraunces Variable", "Karla Variable"]));
+      // the privacy notice: a labelled region, never a dialog; nothing sits behind it at the end of the page; Got it
+      // hides it for this page view and keeps nothing, so a fresh load shows it again
+      const bar = page.getByRole("region", { name: "Privacy notice" });
+      await expect(bar).toBeVisible();
+      await expect(bar).toHaveText(/No cookies\. No trackers\. This website stores nothing on your device\.\s*Privacy Policy\s*Got it/);
+      await expect(page.locator('[role="dialog"], [role="alertdialog"], dialog, [aria-modal]')).toHaveCount(0);
+      expect(await page.evaluate(() => document.activeElement === document.body), `${p.id}: the notice takes no focus`).toBe(true);
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      expect(await page.evaluate(() => { const b = document.getElementById("notice").getBoundingClientRect(), f = document.querySelector("footer").getBoundingClientRect(); return f.bottom <= b.top + 1; }), `${p.id}: at the end of the page the footer is clear of the notice`).toBe(true);
+      await bar.getByRole("button", { name: "Got it" }).click();
+      await expect(bar).toBeHidden();
+      expect(await page.evaluate(() => document.activeElement.id), `${p.id}: focus goes to the content`).toBe("content");
+      expect(await page.evaluate(async () => [localStorage.length, sessionStorage.length, document.cookie, (await indexedDB.databases()).length, (await caches.keys()).length]), `${p.id}: Got it stores nothing`).toEqual([0, 0, "", 0, 0]);
+      await openSitePage(page, p);
+      await expect(bar, `${p.id}: the notice is back on the next load, because nothing remembered it`).toBeVisible();
     }
     // the claims of "Does the website track me?"
     expect(requests.filter((u) => !u.startsWith(origin)), "requests to another origin").toEqual([]);

@@ -238,6 +238,40 @@ test("the sections come in the brief's order", () => {
   assert.ok(HOME.includes("© Solia Health"));
 });
 
+/* The privacy notice (owner, 2026-12-02): a notice, not a consent banner, because there is nothing to accept or refuse. */
+test("the privacy notice: on every site page, last in the page, not a dialog, and its script stores and sends nothing", () => {
+  for (const { rel, html } of PAGES) {
+    assert.equal((html.match(/<section class="notice" id="notice" role="region" aria-label="Privacy notice">/g) || []).length, 1, `${rel}: one notice`);
+    const bar = html.slice(html.indexOf('<section class="notice"'));
+    assert.ok(html.indexOf('<section class="notice"') > html.indexOf("</footer>") && /<\/section>\n<\/body>/.test(bar), `${rel}: the notice is the last thing in the page`);
+    assert.equal(plain(bar.slice(0, bar.indexOf("</section>"))), "No cookies. No trackers. This website stores nothing on your device. Privacy Policy Got it", rel);
+    assert.ok(bar.includes("<strong>No cookies. No trackers.</strong>") && bar.includes('<a href="/legal/privacy.html">Privacy Policy</a>'), rel);
+    assert.ok(bar.includes('<button type="button" class="btn btn-primary" hidden>Got it</button>'), `${rel}: the button ships hidden, so without JavaScript nothing on the page does nothing`);
+    assert.ok(!/role="(dialog|alertdialog)"|aria-modal|<dialog|autofocus|Accept|Reject|Deny|consent/i.test(bar), `${rel}: not a dialog and not a consent banner`);
+    assert.match(html, /<script src="\/site\/notice\.js\?v=[0-9a-f]{10}" defer><\/script>/, `${rel}: the notice's script is this site's own file`);
+  }
+  const js = read("site/static/notice.js");
+  assert.ok(!/indexedDB|fetch\(|XMLHttpRequest|sendBeacon|document\.cookie|localStorage|sessionStorage|caches|\.put\(|\.add\(|createObjectStore|import\(|location|navigator/.test(js.replace(/\/\*[\s\S]*?\*\//g, "")), "no request, no cookie, nothing read, stored or changed");
+  // it runs: the button appears, and Got it hides the notice and hands focus to the content
+  const made = (o) => ({ hidden: false, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, ...o });
+  const button = made({ hidden: true, addEventListener(type, fn) { this.on = { type, fn }; } });
+  const bar = made({ querySelector: (q) => (q === "button" ? button : null) });
+  const main = made({ focus(opts) { this.focused = opts; } });
+  vm.runInNewContext(js, { document: { getElementById: (id) => ({ notice: bar, content: main })[id] || null } });
+  assert.equal(button.hidden, false); assert.equal(bar.hidden, false); assert.equal(button.on.type, "click");
+  button.on.fn();
+  assert.equal(bar.hidden, true); assert.deepEqual([main.attrs.tabindex, main.focused.preventScroll], ["-1", true]);
+  vm.runInNewContext(js, { document: { getElementById: () => null } }); // a page without the notice: nothing happens, nothing throws
+  // the stylesheet: it sticks (it is not fixed, so the end of the page is never covered), hides when told, and never moves
+  assert.match(CSS, /\.notice \{ position: sticky; bottom: 12px;/); assert.match(CSS, /\.notice\[hidden\] \{ display: none; \}/);
+  assert.ok(!/\.notice[^{]*\{[^}]*(transition|animation)/.test(CSS), "the notice does not animate");
+  // only the website's pages have it: the legal pages and the app are other documents
+  for (const f of fs.readdirSync(path.join(ROOT, "public", "legal")).filter((n) => n.endsWith(".html"))) assert.ok(!/id="notice"|notice\.js/.test(read(`public/legal/${f}`)), f);
+  assert.ok(!/notice\.js/.test(read("index.html")), "the app's own page does not load it");
+  const policy = plain(read("public/legal/privacy.html"));
+  assert.ok(policy.includes('Every page of the website also shows a short privacy notice; a second small script hides it when you press "Got it". It keeps that only until the page is loaded again, so it stores nothing, and it sends nothing.'), "the policy's This website section names the second script");
+});
+
 /* The claim "this website loads nothing from another origin and sets no cookie" (Questions → Does the website track me?). */
 test("no page, stylesheet or script references another origin, sets a cookie, or carries inline script or style", () => {
   const sameOrigin = (u) => u.startsWith("/") && !u.startsWith("//");

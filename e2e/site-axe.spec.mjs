@@ -17,6 +17,7 @@ for (const scheme of SCHEMES) {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
       for (const p of SITE_PAGES) {
         await openSitePage(page, p);
+        await expect(page.getByRole("region", { name: "Privacy notice" }), `${p.id}: the privacy notice is on the page while it is audited`).toBeVisible();
         for (const open of [false, true]) {
           if (open) { if (!(await page.locator("details").count())) break; await page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; }); }
           const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
@@ -28,6 +29,10 @@ for (const scheme of SCHEMES) {
           expect([...r.passes, ...r.incomplete].some((x) => x.id === "color-contrast"), `${p.id}: contrast was checked`).toBe(true);
         }
         // every line of text, the open answers included, against the pixels really behind it
+        // (measured at the end of the page, where the privacy notice rests under the footer and lies over no other text;
+        // its own lines are measured there with the rest)
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        expect(await page.evaluate(() => document.querySelector("footer").getBoundingClientRect().bottom <= document.getElementById("notice").getBoundingClientRect().top + 1), `${p.id}: the notice is clear of the page while contrast is measured`).toBe(true);
         const contrast = await measuredContrast(page);
         expect(contrast.checked, `${p.id}: lines of text measured`).toBeGreaterThan(15);
         expect(contrast.failures.map((f) => `${f.ratio}:1 (needs ${f.need}) "${f.text}" ${f.tag}`), `${p.id} ${scheme} ${width}: text below AA contrast, measured`).toEqual([]);

@@ -1,5 +1,6 @@
 /* Builds the Solia Health website into the web build's out dir (docs/plans/website.md): plain HTML and one CSS file, the
-   one script on "/" (site/static/go.js → /site/go.js) and the retiring worker (site/static/sw.js → /sw.js). Run by
+   one script on "/" (site/static/go.js → /site/go.js), the privacy notice's script on every page (site/static/notice.js →
+   /site/notice.js) and the retiring worker (site/static/sw.js → /sw.js). Run by
    scripts/build-web.mjs after the app has been built into <out>/app/. Never part of the phone build (docs/NATIVE.md).
 
    Everything the pages say about the app is read from the app's own modules (app-data.mjs); the colours are the app's
@@ -64,6 +65,7 @@ export function siteContext(d) {
     assets: {
       css: `${ASSETS}site.css?v=${hashOf(css)}`,
       go: `${ASSETS}go.js?v=${hashOf(read("static", "go.js"))}`,
+      notice: `${ASSETS}notice.js?v=${hashOf(read("static", "notice.js"))}`,
       img: `${ASSETS}img/`,
       preload: [`${ASSETS}fonts/fraunces-latin-opsz-normal.woff2`, `${ASSETS}fonts/karla-latin-wght-normal.woff2`],
     },
@@ -93,6 +95,7 @@ export async function buildSite({ outDir, data = null }) {
   const site = (rel) => `${ASSETS.slice(1)}${rel}`;
   put("sw.js", read("static", "sw.js"));
   put(site("go.js"), read("static", "go.js"));
+  put(site("notice.js"), read("static", "notice.js"));
   put(site("site.css"), siteCss(d));
   for (const f of siteFonts().files) put(site(`fonts/${f.name}`), fs.readFileSync(f.from));
   for (const name of fs.readdirSync(path.join(SITE_DIR, "img")).filter((n) => /\.(webp|jpg)$/.test(n))) put(site(`img/${name}`), read("img", name));

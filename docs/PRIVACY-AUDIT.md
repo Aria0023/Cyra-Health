@@ -3363,6 +3363,37 @@ one already on the page, with its source in `docs/plans/website-claims.md`.
   (`src/lib/site.test.mjs` "copy rules" still fails the build on these).
 
 
+### The website's privacy notice bar (owner request 2026-12-02)
+The owner asked for a privacy pop-up. The website sets no cookie and runs no tracker, so a consent banner with Accept
+and Deny would offer a choice that changes nothing; the site shows an honest notice instead.
+**FLAG FOR ATTORNEY REVIEW, every item below.**
+- **The sentence, verbatim, on every website page (/, /support/, /delete-account/, /accessibility/, the not-found
+  page):** "No cookies. No trackers. This website stores nothing on your device." with a "Privacy Policy" link
+  (`/legal/privacy.html`) and a "Got it" button. The region is labelled "Privacy notice".
+- **What makes it true.** No response sets a cookie and no script writes one; nothing is written to localStorage,
+  sessionStorage, IndexedDB or Cache Storage and no worker is registered (`e2e/site.spec.mjs`, in a real browser, on
+  every page, before and after "Got it"); every page's Content-Security-Policy allows this origin only, and
+  `package.json` has no advertising or analytics dependency. The Privacy Policy already says the same ("sets no cookies,
+  stores nothing in your browser").
+- **"Got it" keeps nothing.** `site/static/notice.js` hides the bar for that page view by setting an attribute in the
+  page; it writes no cookie and no storage and makes no request (a unit test scans the file). The bar is therefore back
+  on the next page load. Remembering the choice would need storage and would make the sentence false, so it is not
+  remembered.
+- **Limits to check.** (1) A browser keeps its own ordinary cache of the pages' files, as it does for every website;
+  the site does not write to it and cannot read it. Confirm "stores nothing on your device" is fair with that.
+  (2) The sentence is about the website's pages. The app on the web at /app/ on the same address keeps her log in the
+  browser's storage (that is where "lives on your device" is kept); the bar is not shown there, and the Privacy Policy's
+  "This website" section says so. (3) The host still receives the usual request details (IP address, browser type,
+  time): said in Questions → "Does the website track me?" and in the policy, not in the bar.
+- **`public/legal/privacy.html` §3 "This website", one sentence added, verbatim:** "Every page of the website also shows
+  a short privacy notice; a second small script hides it when you press "Got it". It keeps that only until the page is
+  loaded again, so it stores nothing, and it sends nothing." (Before this, the section said the front page runs one
+  small script; with the notice there are two files, and the policy has to say so.)
+- **If this ever changes:** adding any cookie, analytics or tracker makes the bar false. It must then be replaced by a
+  real consent banner (equal Accept all / Reject all, nothing non-essential before a choice), and the policy, the
+  Questions answer and docs/WEBSITE-COMPLIANCE.md updated in the same change.
+
+
 ## Meal photos, findable (2026-11-26, docs/plans/meal-photos-findable.md)
 
 Owner: "I don't see where can calculate calories of food when taking pictures". The feature was invisible without a

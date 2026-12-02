@@ -381,3 +381,22 @@ twelve pictures at twice the named size, nothing of the kit in the website build
   fails two regions with one name.
 - Verification on the final tree (2026-12-02): lint 0 errors / 23 warnings; unit 770/770; backend 148/148; build ok with
   the stamp exactly once in dist; e2e 141/141; axe 82/82 (site-axe and site-wcag included).
+
+## Privacy notice bar — DONE (commit "Website: privacy notice bar", branch `feature/website-balance`)
+- Owner, 2026-12-02: wanted a privacy pop-up. The site has no cookie or tracker to consent to, so it is a notice:
+  "No cookies. No trackers. This website stores nothing on your device.", a Privacy Policy link and "Got it".
+- `site/pages/layout.mjs notice()` (the last element of every site page, after the footer; `role="region"`,
+  `aria-label="Privacy notice"`), `site/static/notice.js` (external, deferred; hides it in memory only), `.notice` in
+  `site/css/site.css` (sticky at the bottom of the window, Soft tokens, no animation; rests under the footer at the end
+  of the page so nothing is behind it; `scroll-padding-bottom` keeps a focused link clear of it; static in a very small
+  or much-enlarged window).
+- Without JavaScript the bar stays and its button (shipped `hidden`, revealed by the script) never shows.
+- Not on `/legal/*` or in the app. `public/legal/privacy.html` "This website" names the second script.
+- Front page with the bar: 459 words at 390 px (467 at 1280 px); the bar adds 15 words and, at the end of the page,
+  its own height (122 px at 390 px, 62 px at 1280 px): 6,174 and 4,236 CSS px in all.
+- Tests: unit (every page has it once, last, not a dialog; the script stores and sends nothing and runs as described;
+  not on the legal pages), `e2e/site.spec.mjs` (visible, takes no focus, clear of the footer at the end, Got it hides it
+  and stores nothing, back on reload), `e2e/site-wcag.spec.mjs` (last Tab stops, Enter hides it, nothing focused sits
+  behind it, an edge in forced colours; its text may lie over the page, so the overlap check compares its lines only
+  with each other), `e2e/site-axe.spec.mjs` (audited with the bar showing; contrast measured at the end of the page,
+  where the bar covers no other text).

@@ -13,7 +13,7 @@ support address and no site address set (the repository's defaults); with those 
 
 ## /
 
-91 claims, 13 labels.
+93 claims, 14 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -121,10 +121,13 @@ support address and no site address set (the repository's defaults); with those 
 | Accessibility | label |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
 
 ## /support/
 
-19 claims, 15 labels.
+21 claims, 16 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -162,10 +165,13 @@ support address and no site address set (the repository's defaults); with those 
 | Accessibility | label |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
 
 ## /delete-account/
 
-32 claims, 18 labels.
+34 claims, 19 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -219,10 +225,13 @@ support address and no site address set (the repository's defaults); with those 
 | Accessibility | label |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
 
 ## /accessibility/
 
-23 claims, 15 labels.
+25 claims, 16 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -264,10 +273,13 @@ support address and no site address set (the repository's defaults); with those 
 | Delete your account | label |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
 
 ## /404.html
 
-10 claims, 16 labels.
+12 claims, 17 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -297,3 +309,6 @@ support address and no site address set (the repository's defaults); with those 
 | Accessibility | label |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |

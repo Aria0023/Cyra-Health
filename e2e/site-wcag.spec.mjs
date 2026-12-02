@@ -50,12 +50,12 @@ const OVERLAPS = () => {
     const el = n.parentElement;
     if (!n.textContent.trim() || !el || el.closest(".skip, script, style, svg, details:not([open]) > :not(summary)")) continue;
     range.selectNodeContents(n);
-    for (const r of range.getClientRects()) if (r.width > 2 && r.height > 2) boxes.push({ n, r, text: n.textContent.trim().slice(0, 30) });
+    for (const r of range.getClientRects()) if (r.width > 2 && r.height > 2) boxes.push({ n, r, bar: !!el.closest("#notice"), text: n.textContent.trim().slice(0, 30) });
   }
   const out = [];
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const a = boxes[i], b = boxes[j];
-    if (a.n === b.n) continue;
+    if (a.n === b.n || a.bar !== b.bar) continue; // the privacy notice lies over the page on purpose: its own lines are compared with each other
     const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
     if (w > 2 && h > 0.3 * Math.min(a.r.height, b.r.height)) out.push(`"${a.text}" over "${b.text}"`);
   }
@@ -72,20 +72,31 @@ for (const width of [390, 1280]) {
       const count = await page.evaluate(MARK_REACHABLE);
       expect(count, `${p.id}: something to reach`).toBeGreaterThan(5);
       const seen = [];
+      let last = "";
       for (let i = 0; i < count; i++) {
         await page.keyboard.press("Tab");
         const f = await page.evaluate(() => {
           const el = document.activeElement;
           if (!el || el === document.body) return null;
           const cs = getComputedStyle(el), r = el.getBoundingClientRect();
-          return { i: el.dataset.kbi, text: (el.textContent || "").trim().slice(0, 30), visible: el.matches(":focus-visible"), outline: cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) >= 2, inView: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth };
+          // the privacy notice stays at the bottom of the window: whatever has focus must be clear of it (or inside it)
+          const bar = document.getElementById("notice"), b = bar && !bar.hidden ? bar.getBoundingClientRect() : null;
+          const clear = !b || bar.contains(el) || r.bottom <= b.top + 1 || r.top >= b.bottom - 1 || r.right <= b.left + 1 || r.left >= b.right - 1;
+          return { i: el.dataset.kbi, text: (el.textContent || "").trim().slice(0, 30), visible: el.matches(":focus-visible"), outline: cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) >= 2, inView: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth, clear };
         });
         if (!f || f.i === undefined) break; // left the page too early: the comparison below says what was missed
         seen.push(f.i);
         expect(f.visible && f.outline, `${p.id}: "${f.text}" shows no focus outline`).toBe(true);
         expect(f.inView, `${p.id}: "${f.text}" has focus but is out of view`).toBe(true);
+        expect(f.clear, `${p.id}: "${f.text}" has focus behind the privacy notice`).toBe(true);
+        last = f.text;
       }
       expect(seen, `${p.id}: the Tab order is the reading order and reaches everything`).toEqual([...Array(count).keys()].map(String));
+      // the privacy notice is the last stop: its link, then Got it; Enter hides it and focus goes to the content
+      expect(last, `${p.id}: the last stop is the notice's button`).toBe("Got it");
+      await page.keyboard.press("Enter");
+      await expect(page.locator("#notice")).toBeHidden();
+      expect(await page.evaluate(() => document.activeElement.id)).toBe("content");
       // the skip link moves focus past the header to the content
       await openSitePage(page, p); // a fresh load: Tab starts at the top again
       await page.keyboard.press("Tab");
@@ -147,7 +158,7 @@ test("forced colours: the system's colours apply everywhere, and every button, c
       await openSitePage(page, p);
       const r = await page.evaluate(() => {
         const opted = [...document.querySelectorAll("*")].filter((el) => getComputedStyle(el).forcedColorAdjust === "none").map((el) => el.tagName.toLowerCase());
-        const edgeless = [...document.querySelectorAll(".btn, .soon, .promises li, .stage, .plan, .pro, summary, .note")].filter((el) => el.getClientRects().length)
+        const edgeless = [...document.querySelectorAll(".btn, .soon, .promises li, .stage, .plan, .pro, summary, .note, .notice")].filter((el) => el.getClientRects().length)
           .filter((el) => { const cs = getComputedStyle(el); const side = (s) => cs[`border${s}Style`] !== "none" && parseFloat(cs[`border${s}Width`]) > 0; return el.tagName === "SUMMARY" ? !(side("Top") || getComputedStyle(el.parentElement).borderTopStyle !== "none") : !(side("Top") && side("Bottom")); })
           .map((el) => `${el.tagName.toLowerCase()}.${el.className}`);
         const body = getComputedStyle(document.body);

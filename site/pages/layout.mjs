@@ -32,6 +32,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}${extra}<link rel="i
 <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
 ${assets.preload.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join("\n")}
 <link rel="stylesheet" href="${assets.css}">
+<script src="${assets.notice}" defer></script>
 </head>`;
 }
 
@@ -76,7 +77,24 @@ ${home ? "" : `<p>${c.t(d.splash.guidance, "src/locales/en-ui.js splash.guidance
 </nav>
 ${d.legalDraft ? `<p class="foot-draft">${c.t("Draft policies, awaiting attorney review.", `${L}*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft)`)}</p>\n` : ""}<p class="foot-copy">${c.t("© Solia Health", LABEL)}</p>
 </div>
-</footer>`;
+</footer>
+${notice(ctx, c)}`;
+}
+
+/* The privacy notice at the foot of every site page (owner, 2026-12-02). A notice, not a consent banner: the site sets
+   no cookie and runs no tracker, so there is nothing to accept or refuse, and an Accept / Reject pair would mislead.
+   Not a dialog: it takes no focus and blocks nothing. It comes last in the page so the reading and Tab order end on it,
+   and it sticks to the bottom of the window while the page is longer than the window (site.css .notice). "Got it"
+   (site/static/notice.js) hides it for this page view, in memory: nothing is stored, so it shows again on the next
+   load. The button ships hidden and the script reveals it, so without JavaScript there is no button that does nothing. */
+export function notice(ctx, c) {
+  return `<section class="notice" id="notice" role="region" aria-label="${c.attr("Privacy notice", LABEL)}">
+<p>${c.h("<strong>No cookies. No trackers.</strong> This website stores nothing on your device.", "site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website)")}</p>
+<div class="notice-acts">
+<a href="/legal/privacy.html">${c.t("Privacy Policy", "public/legal/privacy.html")}</a>
+<button type="button" class="btn btn-primary" hidden>${c.t("Got it", "site/static/notice.js (hides the notice for this page view, in memory only)")}</button>
+</div>
+</section>`;
 }
 
 /** A phone showing one committed screenshot (site/img/shots.json), light or dark with the visitor's scheme. */
