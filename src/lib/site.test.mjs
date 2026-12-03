@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
-import { siteDark, mixHex, washHex, EVENING } from "../../site/build/tokens.mjs";
+import { siteDark, mixHex, washHex, themeColors, EVENING } from "../../site/build/tokens.mjs";
 import { loadAppData, siteUrl } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
@@ -421,7 +421,7 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   assert.equal(dark["--eve-5"], mixHex(night, washHex(sunset.dark["--wash-b"]), 0.62));
   assert.deepEqual(Object.keys(EVENING.sky), ["--eve-1", "--eve-2", "--eve-3", "--eve-4", "--eve-5"]);
   assert.equal(dark["--eve-glow"], washHex(sunset.dark["--wash-a"]), "the horizon's glow is the Sunset style's orange wash");
-  assert.equal(dark["--paper"], dark["--eve-1"], "the page's paper (and the browser's chrome) is the top of the sky");
+  assert.deepEqual(themeColors(D.tokens), { light: base.paper, dark: dark["--eve-1"] }, "the browser's own chrome is the top of the sky");
   assert.equal(dark["--card"], mixHex(night, base.primary, 0.2));
   assert.equal(dark["--soft"], mixHex(base.dark.soft, base.dark.ink, 0.75));
   // the light inside the glass: the brand's two deeper colours, each stage's own on its card, and four more palettes by id
@@ -429,8 +429,9 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   for (const [k, p] of Object.entries(stage)) assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${p.primary};--hue-a:${p.accent}}`), `${k}: its own deeper colours light its card in dark`);
   assert.deepEqual([...EVENING.hues], ["sky", "lilac", "seafoam", "apricot"]);
   for (const id of EVENING.hues) { assert.equal(dark[`--${id}`], byId[id].dark.primary, `--${id}`); assert.equal(dark[`--${id}-deep`], byId[id].primary, `--${id}-deep`); }
-  assert.deepEqual(Object.keys(dark).sort(), ["--paper", "--card", "--soft", "--night", ...Object.keys(EVENING.sky), "--eve-glow", "--hue-p", "--hue-a", ...EVENING.hues.flatMap((id) => [`--${id}`, `--${id}-deep`])].sort(), "nothing else is generated");
-  assert.ok(tokens.includes(`--paper:${dark["--paper"]};--card:${dark["--card"]}`), "the evening sky comes after the app's own dark tokens");
+  assert.deepEqual(Object.keys(dark).sort(), ["--card", "--soft", "--night", ...Object.keys(EVENING.sky), "--eve-glow", "--hue-p", "--hue-a", ...EVENING.hues.flatMap((id) => [`--${id}`, `--${id}-deep`])].sort(), "nothing else is generated");
+  assert.ok(tokens.lastIndexOf(`--card:${dark["--card"]};`) > tokens.indexOf(`--card:${base.dark.card};`) && tokens.indexOf(`--card:${base.dark.card};`) > 0, "the evening sky comes after the app's own dark tokens");
+  assert.ok(!("--paper" in dark) && !("--ink" in dark) && !("--primary" in dark), "the app's dark paper, ink and brand colours are kept as they are");
   // the page is the sky (all five colours, top to bottom, in the body's gradient), and at least four clearly different hues are on it
   const darkCss = read("site/css/site.css").split("/* EVENING SKY")[1].split("/* The light scheme")[0];
   assert.match(darkCss, /body \{\s*background:[^}]*linear-gradient\(180deg, var\(--eve-1\) 0, var\(--eve-2\) \d+%, var\(--eve-3\) \d+%, var\(--eve-4\) \d+%, var\(--eve-5\) 100%\)/);

@@ -45,8 +45,8 @@ export function siteDark(tokens) {
   const sky = Object.fromEntries(Object.entries(EVENING.sky).map(([k, share]) => [k, mixHex(night, from[k], share)]));
   const hues = Object.fromEntries(EVENING.hues.flatMap((id) => [[`--${id}`, P[id].dark.primary], [`--${id}-deep`, P[id].light.primary]]));
   return {
-    // the top of the sky is the page's paper (and the browser's own chrome, themeColors below)
-    "--paper": sky["--eve-1"], "--card": mixHex(night, p.light.primary, EVENING.card), "--soft": mixHex(p.dark.soft, p.dark.ink, EVENING.soft),
+    "--card": mixHex(night, p.light.primary, EVENING.card), "--soft": mixHex(p.dark.soft, p.dark.ink, EVENING.soft),
+    // --paper stays the app's dark paper (the text on a filled button); the page itself is the sky over the night
     "--night": night, ...sky, "--eve-glow": washHex(S.sunset.dark["--wash-a"]),
     // the brand palette's light-scheme primary and accent: deeper and more saturated, for the light inside dark glass
     "--hue-p": p.light.primary, "--hue-a": p.light.accent,
@@ -71,5 +71,5 @@ export function tokensCss(tokens) {
   ].join("\n");
 }
 
-/** The two theme-color values for the browser's own chrome: the paper of each scheme. */
-export const themeColors = (tokens) => ({ light: tokens.palette.light.paper, dark: siteDark(tokens)["--paper"] });
+/** The two theme-color values for the browser's own chrome: the light paper, and in dark the top of the evening sky. */
+export const themeColors = (tokens) => ({ light: tokens.palette.light.paper, dark: siteDark(tokens)["--eve-1"] });

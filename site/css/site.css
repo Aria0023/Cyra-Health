@@ -308,10 +308,10 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   /* light in the sky: a section has a soft pool of another hue than the sky behind it (and no band of its own); each
      pool fades out inside its section, so no edge shows where two sections meet */
   .band-tint { background: none; }
-  .hero { background: radial-gradient(ellipse 58% 44% at 100% 36%, color-mix(in srgb, var(--hue-a) 46%, transparent) 0, transparent 72%) no-repeat; }
-  #stages { background: radial-gradient(ellipse 46% 40% at 92% 36%, color-mix(in srgb, var(--hue-p) 56%, transparent) 0, transparent 72%) no-repeat; }
-  #features { background: radial-gradient(ellipse 66% 40% at 50% 46%, color-mix(in srgb, var(--eve-glow) 26%, transparent) 0, transparent 72%) no-repeat; }
-  #pricing { background: radial-gradient(ellipse 50% 44% at 4% 42%, color-mix(in srgb, var(--lilac-deep) 52%, transparent) 0, transparent 72%) no-repeat; }
+  .hero { background: radial-gradient(ellipse 40rem 20rem at 100% 36%, color-mix(in srgb, var(--hue-a) 46%, transparent) 0, transparent 72%) no-repeat; }
+  #stages { background: radial-gradient(ellipse 30rem 14rem at 90% 34%, color-mix(in srgb, var(--hue-p) 56%, transparent) 0, transparent 72%) no-repeat; }
+  #features { background: radial-gradient(ellipse 44rem 22rem at 50% 46%, color-mix(in srgb, var(--eve-glow) 26%, transparent) 0, transparent 72%) no-repeat; }
+  #pricing { background: radial-gradient(ellipse 30rem 14rem at 6% 40%, color-mix(in srgb, var(--lilac-deep) 52%, transparent) 0, transparent 72%) no-repeat; }
   /* the accent of each altitude */
   #privacy { --primary: var(--lilac); }
   #features { --primary: var(--accent); }
@@ -341,12 +341,13 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .cta .soon:nth-child(2)::before { background: var(--accent); }
   .top-nav a:hover { background: var(--tint); }
 
-  /* icon chips: a deep disc with a pastel mark, a different hue in turn */
-  .chip-ico, .pro-list .chip-ico { background: color-mix(in srgb, var(--chip-deep, var(--hue-p)) 66%, var(--night)); color: color-mix(in srgb, var(--chip, var(--primary)) 80%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip, var(--primary)) 46%, transparent); }
-  .points li:nth-child(3n+1), .trio li:nth-child(3n+1), .pro-list li:nth-child(4n+1) { --chip: var(--sky); --chip-deep: var(--sky-deep); }
-  .points li:nth-child(3n+2), .trio li:nth-child(3n+2), .pro-list li:nth-child(4n+2), .promises li:nth-child(2n) { --chip: var(--accent); --chip-deep: var(--hue-a); }
+  /* icon chips: a deep disc with a pastel mark, a different hue in turn (and never the hue of the sky behind it) */
+  .chip-ico, .pro-list .chip-ico { background: color-mix(in srgb, var(--chip-deep, var(--hue-p)) 60%, var(--night)); color: color-mix(in srgb, var(--chip, var(--primary)) 80%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip, var(--primary)) 50%, transparent); }
+  .points li:nth-child(3n+1), .pro-list li:nth-child(4n+1) { --chip: var(--sky); --chip-deep: var(--sky-deep); }
+  .points li:nth-child(3n+2), .pro-list li:nth-child(4n+2), .promises li:nth-child(2n) { --chip: var(--accent); --chip-deep: var(--hue-a); }
   .points li:nth-child(3n), .trio li:nth-child(3n), .pro-list li:nth-child(4n+3) { --chip: var(--apricot); --chip-deep: var(--apricot-deep); }
-  .pro-list li:nth-child(4n), .promises li:nth-child(2n+1) { --chip: var(--seafoam); --chip-deep: var(--seafoam-deep); }
+  .trio li:nth-child(3n+1), .pro-list li:nth-child(4n), .promises li:nth-child(2n+1) { --chip: var(--seafoam); --chip-deep: var(--seafoam-deep); }
+  .trio li:nth-child(3n+2) { --chip: var(--lilac); --chip-deep: var(--lilac-deep); }
 
   /* glass panels: darker than the sky behind them, a light rim, a sheen along the top edge, and their own light inside */
   .vow {
