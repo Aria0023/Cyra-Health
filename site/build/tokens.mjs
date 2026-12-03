@@ -32,6 +32,50 @@ export function siteDark(tokens) {
   };
 }
 
+/* ---- design/light-glow: the website's light scheme, "Pastel glow" (owner, 2026-12-03: "I like the lighter version but
+   make more lively") ----
+   Nothing is typed by hand: every value is one the app's own gradient styles already use in LIGHT (constants.js
+   STYLE_SKINS aura / sky / blush / mint / sunset, read by app-data.mjs). The page's pastel mesh is painted with their
+   washes, the glass cards carry their frosted-card shadow, the icon chips are their gradient icon circles, and the glow
+   under a card is the light end of one of those circles. Quiet text moves toward the ink, so it keeps AA on the deepest
+   pastel of the mesh. The app itself is unchanged, and so is the dark scheme. */
+const LIGHT_SOFT = 0.3;
+const PASTEL = { gain: 1.5, cap: 0.62, light: 0.87 };
+const ICO = ["iris", "rose", "sky", "sun", "mint"]; // the five icon circles, by hue: --ico-0 … --ico-4
+const hexes = (v) => String(v).match(/#[0-9a-fA-F]{6}\b/g) || [];
+/** A colour's own pastel: the same hue (HSL), fuller (saturation x gain, at most cap) and light, as #RRGGBB. A life-stage
+    card is lit by the pastel of its own stage colours, so the tint stays clean beside the mesh instead of greying. */
+export function pastelOf(hex, { gain = PASTEL.gain, cap = PASTEL.cap, light = PASTEL.light } = {}) {
+  const [r, g, b] = rgbOf(hex).map((v) => v / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  const h = d === 0 ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  const l0 = (max + min) / 2, s0 = d === 0 ? 0 : d / (1 - Math.abs(2 * l0 - 1));
+  const c = (1 - Math.abs(2 * light - 1)) * Math.min(cap, s0 * gain), x = c * (1 - Math.abs((h % 2) - 1)), m = light - c / 2;
+  const rgb = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(h) % 6];
+  return `#${rgb.map((v) => hex2((v + m) * 255)).join("")}`;
+}
+/** The two pastels a life stage's card is lit by, from its LIGHT primary and accent. */
+export const stageLight = (s) => ({ "--stage-lit": pastelOf(s.light.primary), "--stage-lit-2": pastelOf(s.light.accent) });
+/** The site's own light values, taken from the app's light gradient styles. */
+export function siteLight(tokens) {
+  const p = tokens.palette.light, { aura, sky, blush, mint, sunset } = tokens.skins;
+  return {
+    "--soft": mixHex(p.soft, p.ink, LIGHT_SOFT),
+    // the mesh: washes of the five gradient styles (lilac, sky and peach are Aura's own three)
+    "--glow-lilac": aura["--wash-a"], "--glow-sky": aura["--wash-b"], "--glow-peach": aura["--wash-c"],
+    "--glow-blush": blush["--wash-b"], "--glow-honey": blush["--wash-c"], "--glow-iris": sunset["--wash-c"], "--glow-mint": mint["--wash-a"], "--glow-mist": sky["--wash-b"], "--glow-peri": sky["--wash-c"],
+    // the fuller domain tints of the gradient styles, for the top of a glass card
+    "--pastel-sky": aura["--tint-mind"], "--pastel-blush": aura["--tint-body"], "--pastel-peach": aura["--tint-patterns"], "--pastel-lilac": aura["--tint-you"], "--pastel-mint": mint["--tint-you"],
+    // the gradient icon circles, their ink and their shadow, and the frosted card's shadow
+    ...Object.fromEntries(ICO.map((_, i) => [`--ico-${i}`, aura[`--ico-${i}`]])), "--ico-ink": aura["--ico-ink"], "--sh-ico": aura["--sh-ico"], "--sh-glow": aura["--sh-card"],
+    // the light end of each icon circle: the colour of a glow
+    ...Object.fromEntries(ICO.map((name, i) => [`--lit-${name}`, hexes(aura[`--ico-${i}`])[0]])),
+    // the gradient styles' own primaries (each AA under white text), for a filled gradient
+    "--hue-iris": aura["--primary"], "--hue-sky": sky["--primary"], "--hue-blush": blush["--primary"],
+  };
+}
+/* ---- end design/light-glow ---- */
+
 /** The :root tokens (light, then dark by the visitor's system setting) and one [data-stage] rule per life stage. */
 export function tokensCss(tokens) {
   const { shape } = tokens;
@@ -45,6 +89,8 @@ export function tokensCss(tokens) {
     `@media (prefers-color-scheme:dark){:root{${decls(dark)}}${stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.dark)}}`).join("")}}`,
     // each life-stage card is tinted with its own stage's deeper (light-scheme) colours
     `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{--hue-p:${s.light.primary};--hue-a:${s.light.accent}}`).join("")}}`,
+    // design/light-glow: the light scheme's own values, after the app's (so they win in light only)
+    `@media (prefers-color-scheme:light){:root{${decls(siteLight(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{${decls(stageLight(s))}}`).join("")}}`,
   ].join("\n");
 }
 

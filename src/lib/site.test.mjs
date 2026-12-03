@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
-import { siteDark, mixHex } from "../../site/build/tokens.mjs";
+import { siteDark, mixHex, siteLight, stageLight, pastelOf } from "../../site/build/tokens.mjs";
 import { loadAppData, siteUrl } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
@@ -27,7 +27,7 @@ import { tokensCss } from "../../site/build/tokens.mjs";
 import { claimsMarkdown, CLAIMS_FILE } from "../../site/build/claims.mjs";
 import { LABEL, plain } from "../../site/pages/copy.mjs";
 import { CSP } from "../../site/pages/layout.mjs";
-import { PALETTES, SCHEME_TOKENS, STYLE_SHAPE, stagePalettes, RAMPS, RAMPS_DARK, SOFT_RAMP, FAMILIES } from "./constants.js";
+import { PALETTES, SCHEME_TOKENS, STYLE_SHAPE, STYLE_SKINS, stagePalettes, RAMPS, RAMPS_DARK, SOFT_RAMP, FAMILIES } from "./constants.js";
 import { PRO_PRODUCTS, KEEP_LINE, CANCEL_LINES } from "./pricing.js";
 import { TRIAL_DAYS } from "./trial.js";
 import { webTiles } from "./plans.js";
@@ -418,6 +418,38 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   for (const k of ["--wash-a", "--wash-b", "--wash-c"]) assert.match(lifted[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is the app's wash, stronger`);
   assert.ok(tokens.includes(`--paper:${lifted["--paper"]};--card:${lifted["--card"]}`), "the lift comes after the app's own dark tokens");
   for (const v of [lifted["--paper"], lifted["--card"], lifted["--edge"], lifted["--soft"]]) ui.add(v.toLowerCase());
+  // ---- design/light-glow: the light scheme's own values (site/build/tokens.mjs siteLight, stageLight, pastelOf) ----
+  // "Pastel glow" (2026-12-03): each value is a LIGHT value of one of the app's gradient styles (STYLE_SKINS aura, sky, blush,
+  // mint, sunset), or is generated from a LIGHT colour of the Soft palette or of a life stage's palette. Nothing else.
+  const glow = siteLight(D.tokens), skin = (id) => STYLE_SKINS[id].light, hexes = (v) => String(v).match(/#[0-9a-fA-F]{6}\b/g) || [];
+  assert.equal(glow["--soft"], mixHex(base.soft, base.ink, 0.3), "quiet text leans toward the ink, to keep AA on the pastel mesh");
+  assert.deepEqual([glow["--glow-lilac"], glow["--glow-sky"], glow["--glow-peach"]], [skin("aura")["--wash-a"], skin("aura")["--wash-b"], skin("aura")["--wash-c"]], "Aura's three washes");
+  assert.deepEqual([glow["--glow-blush"], glow["--glow-honey"]], [skin("blush")["--wash-b"], skin("blush")["--wash-c"]], "Blush's washes");
+  assert.deepEqual([glow["--glow-mist"], glow["--glow-peri"]], [skin("sky")["--wash-b"], skin("sky")["--wash-c"]], "Sky's washes");
+  assert.equal(glow["--glow-iris"], skin("sunset")["--wash-c"]); assert.equal(glow["--glow-mint"], skin("mint")["--wash-a"]);
+  for (const k of Object.keys(glow).filter((x) => x.startsWith("--glow-"))) assert.match(glow[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is a wash of the app's`);
+  assert.deepEqual([glow["--pastel-sky"], glow["--pastel-blush"], glow["--pastel-peach"], glow["--pastel-lilac"]], [skin("aura")["--tint-mind"], skin("aura")["--tint-body"], skin("aura")["--tint-patterns"], skin("aura")["--tint-you"]], "Aura's domain tints");
+  assert.equal(glow["--pastel-mint"], skin("mint")["--tint-you"]);
+  for (let i = 0; i < 5; i++) assert.equal(glow[`--ico-${i}`], skin("aura")[`--ico-${i}`], `the gradient icon circle ${i}`);
+  assert.deepEqual([glow["--ico-ink"], glow["--sh-ico"], glow["--sh-glow"]], [skin("aura")["--ico-ink"], skin("aura")["--sh-ico"], skin("aura")["--sh-card"]]);
+  assert.deepEqual(["iris", "rose", "sky", "sun", "mint"].map((n) => glow[`--lit-${n}`]), [0, 1, 2, 3, 4].map((i) => hexes(skin("aura")[`--ico-${i}`])[0]), "a glow is the light end of an icon circle");
+  assert.deepEqual([glow["--hue-iris"], glow["--hue-sky"], glow["--hue-blush"]], [skin("aura")["--primary"], skin("sky")["--primary"], skin("blush")["--primary"]], "the gradient styles' primaries");
+  assert.equal(Object.keys(glow).length, 31, "a new light value needs its own assertion here");
+  // a life stage's card is lit by the pastel of its own LIGHT colours: the same hue, fuller and light
+  assert.equal(pastelOf("#808080"), "#DEDEDE", "a grey stays grey"); assert.equal(pastelOf(base.primary), "#CAD1F2"); assert.equal(pastelOf(stage.meno.primary), "#C9F2F2");
+  for (const [k, p] of Object.entries(stage)) {
+    assert.deepEqual(stageLight(D.tokens.stages[k]), { "--stage-lit": pastelOf(p.primary), "--stage-lit-2": pastelOf(p.accent) }, k);
+    assert.ok(tokens.includes(`[data-stage="${k}"]{--stage-lit:${pastelOf(p.primary)};--stage-lit-2:${pastelOf(p.accent)}}`), `${k}: its own pastels light its card`);
+  }
+  // they are written for the light scheme only, after the app's own tokens, and none of them is a data-viz colour
+  assert.ok(tokens.includes(`@media (prefers-color-scheme:light){:root{--soft:${glow["--soft"]};`), "the light values come in their own light-only block");
+  assert.ok(tokens.indexOf("@media (prefers-color-scheme:light)") > tokens.indexOf(`--soft:${base.soft}`), "after the app's own");
+  for (const h of [...Object.values(glow), ...Object.values(stage).flatMap((p) => [pastelOf(p.primary), pastelOf(p.accent)])].flatMap(hexes).map((v) => v.toLowerCase())) { assert.ok(!viz.has(h), `${h} is a data-viz colour`); ui.add(h); }
+  // its motion is CSS only and written only for a visitor who has not asked for less (e2e/site-wcag.spec.mjs sees the page)
+  const still = (css) => { let out = "", i = 0; for (;;) { const at = css.indexOf("@media", i); if (at < 0) return out + css.slice(i); const open = css.indexOf("{", at); if (!/prefers-reduced-motion:\s*no-preference/.test(css.slice(at, open))) { out += css.slice(i, open + 1); i = open + 1; continue; } let depth = 1, j = open + 1; for (; depth > 0; j++) depth += css[j] === "{" ? 1 : css[j] === "}" ? -1 : 0; out += css.slice(i, at); i = j; } };
+  assert.equal(still("a{b:c}@media (x) and (prefers-reduced-motion: no-preference){d{animation:e}@media (hover){f{g:h}}}i{j:k}"), "a{b:c}i{j:k}");
+  assert.deepEqual(still(read("site/css/site.css").replace(/\/\*[\s\S]*?\*\//g, "")).match(/@keyframes|animation|transition|scroll-behavior:\s*smooth/g) || [], [], "motion outside prefers-reduced-motion: no-preference");
+  // ---- end design/light-glow ----
   for (const c of used) assert.ok(ui.has(c), `${c} in the site's CSS is not a UI token`);
   for (const c of used) assert.ok(!viz.has(c) || ui.has(c), `${c} is a data-viz colour`);
   assert.ok(!/--ramp-|--fam-/.test(CSS));

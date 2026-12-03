@@ -63,12 +63,18 @@ export async function loadAppData() {
     const base = constants.PALETTES.periods[0];
     const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
     const PALETTE_KEYS = ["primary", "accent", "paper", "card", "ink", "soft", "line"];
+    /* The app's gradient styles (You → Appearance → Style: Aura, Sky, Blush, Mint, Sunset), LIGHT values only: the three
+       washes of each pastel gradient, its fuller domain tints, its frosted-card shadow and the gradient icon circles.
+       The website's light scheme paints its pastel mesh, glows and icon chips with them (tokens.mjs siteLight). */
+    const SKIN_IDS = ["aura", "sky", "blush", "mint", "sunset"];
+    const SKIN_KEYS = ["--primary", "--wash-a", "--wash-b", "--wash-c", "--tint-mind", "--tint-body", "--tint-patterns", "--tint-you", "--sh-card", "--sh-ico", "--ico-0", "--ico-1", "--ico-2", "--ico-3", "--ico-4", "--ico-ink"];
     cached = {
       tokens: {
         palette: { light: pick(base, PALETTE_KEYS), dark: pick(base.dark, PALETTE_KEYS), id: base.id },
         scheme: { light: { ...constants.SCHEME_TOKENS.light }, dark: { ...constants.SCHEME_TOKENS.dark } },
         shape: { ...constants.STYLE_SHAPE.soft },
         stages: Object.fromEntries(STAGES.map((s) => [s.key, palette(s)])),
+        skins: Object.fromEntries(SKIN_IDS.map((id) => [id, pick(constants.STYLE_SKINS[id].light, SKIN_KEYS)])),
       },
       stages: STAGES.map((s) => ({ key: s.key, label: s.card, sub: onboarding.STAGE_CARDS.find(([l]) => l === s.card)[1], art: svg(art.default, { k: s.key }) })),
       icons: Object.fromEntries(ICONS.map((name) => [name, svg(icon.default, { name, size: 22 })])),
