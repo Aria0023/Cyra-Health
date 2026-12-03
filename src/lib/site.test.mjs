@@ -407,12 +407,12 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   const used = new Set((CSS.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
   const ui = new Set([...Object.values(PALETTES).flat().flatMap((p) => [...Object.values(p), ...Object.values(p.dark)]), ...Object.values(SCHEME_TOKENS.light), ...Object.values(SCHEME_TOKENS.dark)].filter((v) => typeof v === "string").flatMap((v) => v.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
   /* ---- dark-dusk: the website's dark scheme, "Dusk with light cards" (2026-12-03). Every hex it adds is pinned here: the
-     four stops of the dusk page are the app's light-scheme Periwinkle, Lavender and Rose primaries mixed a step toward
-     its light ink (the only generated mixes); everything else is an app UI token, used as it is. ---- */
+     four stops of the dusk page are blends of the app's light-scheme Periwinkle, Lavender and Rose primaries, mixed a step
+     toward its light ink (the only generated mixes); everything else is an app UI token, used as it is. ---- */
   const dusk = siteDark(D.tokens), stops = duskStops(D.tokens);
   const lavender = stagePalettes("peri", "Perimenopause")[0].primary, rose = stagePalettes("preg", "Pregnancy")[0].primary;
-  assert.deepEqual({ ...DUSK }, { deepen: 0.16, violet: 0.5, plum: 0.55 });
-  assert.deepEqual(stops, [mixHex(mixHex(base.primary, lavender, 0.5), base.ink, 0.16), mixHex(lavender, base.ink, 0.16), mixHex(mixHex(lavender, rose, 0.55), base.ink, 0.16), mixHex(rose, base.ink, 0.16)]);
+  assert.deepEqual({ ...DUSK }, { deepen: 0.16, violet: 0.5, plum: 0.45, rose: 0.8 });
+  assert.deepEqual(stops, [mixHex(mixHex(base.primary, lavender, 0.5), base.ink, 0.16), mixHex(lavender, base.ink, 0.16), mixHex(mixHex(lavender, rose, 0.45), base.ink, 0.16), mixHex(mixHex(lavender, rose, 0.8), base.ink, 0.16)]);
   assert.deepEqual([dusk["--dusk-1"], dusk["--dusk-2"], dusk["--dusk-3"], dusk["--dusk-4"], dusk["--paper"]], [...stops, stops[0]], "the page is the four stops, and its paper (the browser's theme colour) the first");
   assert.equal(siteContext(D).theme.dark, stops[0]);
   // text on the page is the app's white and its dark-scheme ink; a card gets the app's light tokens back

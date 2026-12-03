@@ -271,14 +271,22 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
    light; inside a card the app's light tokens come back (--day-*), so text there is dark on light. Tokens only, and
    e2e/site-axe.spec.mjs measures every line for AA against the pixels behind it. */
 @media (prefers-color-scheme: dark) {
+  /* the page: the dusk, top to foot, under hazes of other colours at the same depth (so it is never one hue, and the
+     light text keeps its contrast): rose behind the phone, sky in the top corner and again a third of the way down,
+     rose two thirds down, periwinkle near the foot */
   body {
     background:
       radial-gradient(64vw 640px at 100% 320px, color-mix(in srgb, var(--rose-deep) 62%, transparent) 0, transparent 72%) no-repeat,
       radial-gradient(72vw 560px at 0 0, color-mix(in srgb, var(--sky-deep) 56%, transparent) 0, transparent 70%) no-repeat,
+      radial-gradient(76vw 820px at 0 36%, color-mix(in srgb, var(--sky-deep) 52%, transparent) 0, transparent 72%) no-repeat,
+      radial-gradient(76vw 820px at 100% 66%, color-mix(in srgb, var(--rose-deep) 58%, transparent) 0, transparent 72%) no-repeat,
+      radial-gradient(76vw 760px at 0 91%, color-mix(in srgb, var(--periwinkle-deep) 52%, transparent) 0, transparent 72%) no-repeat,
       linear-gradient(180deg, var(--dusk-1) 0, var(--dusk-2) 30%, var(--dusk-3) 64%, var(--dusk-4) 100%) no-repeat,
       var(--dusk-4);
   }
   .band-tint { background: none; }
+  /* a last warm light behind the closing line */
+  .close { background: radial-gradient(50% 50% at 50% 46%, color-mix(in srgb, var(--rose-pastel) 16%, transparent) 0, transparent 100%) no-repeat; }
 
   /* a light card: the app's light scheme again, so everything in it is dark on light */
   .soon, .chip-ico, .phone, .vow, .stage, .plan, .pro, .orgs, .q, .notice, .doc .note, .skip, .btn-quiet {
@@ -326,15 +334,23 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
 
   /* pricing: peach, periwinkle and lavender plans; what Pro adds in mint and sky */
   .plans > .plan:nth-child(1) { background: linear-gradient(180deg, color-mix(in srgb, var(--apricot-pastel) 58%, var(--card)) 0, var(--card) 74%); }
-  .plan-best { background: linear-gradient(180deg, color-mix(in srgb, var(--periwinkle-pastel) 64%, var(--card)) 0, var(--card) 74%); border-color: var(--card); }
+  .plan-best { background: linear-gradient(180deg, color-mix(in srgb, var(--periwinkle-pastel) 64%, var(--card)) 0, var(--card) 74%); border-color: var(--card); box-shadow: 0 0 0 3px color-mix(in srgb, var(--periwinkle-pastel) 55%, transparent), 0 2px 5px color-mix(in srgb, var(--night) 16%, transparent), 0 28px 48px -30px color-mix(in srgb, var(--night) 80%, transparent); }
   .plans > .plan:nth-child(3) { background: linear-gradient(180deg, color-mix(in srgb, var(--lavender-pastel) 62%, var(--card)) 0, var(--card) 74%); }
-  .plan-badge { background: var(--apricot-pastel); color: var(--ink); box-shadow: 0 8px 16px -8px color-mix(in srgb, var(--night) 70%, transparent); }
+  .plan-badge { background: var(--apricot-pastel); color: var(--ink); box-shadow: 0 0 0 2px var(--card); }
   .pro { background: linear-gradient(135deg, color-mix(in srgb, var(--seafoam-pastel) 58%, var(--card)) 0, color-mix(in srgb, var(--sky-pastel) 46%, var(--card)) 100%); }
 
   /* clinics and employers: a peach card; each question: a white one */
   .orgs { padding: 16px 20px; border: 1px solid color-mix(in srgb, var(--card) 72%, transparent); border-radius: var(--r-card); background: linear-gradient(115deg, color-mix(in srgb, var(--apricot-pastel) 50%, var(--card)) 0, var(--card) 72%); }
   .q, .q:last-child, .q:nth-last-child(2) { border-width: 1px; border-style: solid; }
   .q { margin-bottom: 10px; padding: 3px 18px; border-radius: 20px; background: var(--card); }
+  /* its chevron sits on a pastel dot, a different one on each */
+  .q summary svg { border-radius: 50%; background: color-mix(in srgb, var(--dot, var(--periwinkle-pastel)) 58%, var(--card)); box-shadow: 0 0 0 7px color-mix(in srgb, var(--dot, var(--periwinkle-pastel)) 58%, var(--card)); margin-right: 7px; }
+  .q:nth-child(6n+1) summary svg { --primary: var(--sky-deep); --dot: var(--sky-pastel); }
+  .q:nth-child(6n+2) summary svg { --primary: var(--rose-deep); --dot: var(--rose-pastel); }
+  .q:nth-child(6n+3) summary svg { --primary: var(--apricot-deep); --dot: var(--apricot-pastel); }
+  .q:nth-child(6n+4) summary svg { --primary: var(--seafoam-deep); --dot: var(--seafoam-pastel); }
+  .q:nth-child(6n+5) summary svg { --primary: var(--lavender-deep); --dot: var(--lavender-pastel); }
+  .q:nth-child(6n) summary svg { --primary: var(--periwinkle-deep); --dot: var(--periwinkle-pastel); }
   .doc .note { background: linear-gradient(135deg, color-mix(in srgb, var(--sky-pastel) 50%, var(--card)) 0, var(--card) 72%); }
   .notice { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 85%, transparent), 0 2px 6px color-mix(in srgb, var(--night) 30%, transparent), 0 18px 40px -14px color-mix(in srgb, var(--night) 85%, transparent); }
 }
