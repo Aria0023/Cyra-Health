@@ -74,6 +74,12 @@ export function siteLight(tokens) {
     "--hue-iris": aura["--primary"], "--hue-sky": sky["--primary"], "--hue-blush": blush["--primary"],
   };
 }
+/** The colour at the top of the light mesh, for the browser's own chrome: the wash there (Sunset's lavender), at half its
+    strength, over the card colour. */
+export function meshTop(tokens) {
+  const [r, g, b, a] = String(siteLight(tokens)["--glow-iris"]).match(/[\d.]+/g).map(Number);
+  return mixHex(tokens.palette.light.card, `#${[r, g, b].map(hex2).join("")}`, a / 2);
+}
 /* ---- end design/light-glow ---- */
 
 /** The :root tokens (light, then dark by the visitor's system setting) and one [data-stage] rule per life stage. */
@@ -94,5 +100,6 @@ export function tokensCss(tokens) {
   ].join("\n");
 }
 
-/** The two theme-color values for the browser's own chrome: the paper of each scheme. */
-export const themeColors = (tokens) => ({ light: tokens.palette.light.paper, dark: siteDark(tokens)["--paper"] });
+/** The two theme-color values for the browser's own chrome: in dark the site's paper; in light (design/light-glow) the top of
+    the pastel mesh, which is its first wash at half strength over the card colour. */
+export const themeColors = (tokens) => ({ light: meshTop(tokens), dark: siteDark(tokens)["--paper"] });

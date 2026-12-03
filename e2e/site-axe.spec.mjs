@@ -42,3 +42,29 @@ for (const scheme of SCHEMES) {
     });
   }
 }
+
+/* ---- design/light-glow: the light scheme moves (pools of colour drift behind the hero and the privacy sheet, the aura
+   behind the phone turns, the "Best value" badge shimmers). The audits above run with reduced motion, so they see the
+   still page only. Here the motion is on and stopped at five moments of the drift: every line of text must still reach
+   AA against the pixels behind it, and the page must never scroll sideways. ---- */
+for (const width of WIDTHS) {
+  test(`website light at ${width}px with motion on: text keeps AA contrast and nothing scrolls sideways at any moment of the drift`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+    await openSitePage(page, SITE_PAGES[0]);
+    expect(await page.evaluate(() => document.getAnimations().length), "the light scheme moves").toBeGreaterThan(3);
+    for (const at of [0, 0.25, 0.5, 0.75, 1]) {
+      await page.evaluate((t) => {
+        for (const a of document.getAnimations()) { a.pause(); a.currentTime = a.effect.getComputedTiming().duration * t; }
+        // at once (with motion on the page scrolls smoothly): measured at the end of the page, where the notice lies over no text
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+      }, at);
+      expect(await page.evaluate(() => document.querySelector("footer").getBoundingClientRect().bottom <= document.getElementById("notice").getBoundingClientRect().top + 1), "the notice is clear of the page while contrast is measured").toBe(true);
+      const contrast = await measuredContrast(page);
+      expect(contrast.checked, "lines of text measured").toBeGreaterThan(15);
+      expect(contrast.failures.map((f) => `${f.ratio}:1 (needs ${f.need}) "${f.text}" ${f.tag}`), `light ${width} at ${at} of the drift: text below AA contrast, measured`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), `light ${width} at ${at} of the drift: sideways scroll`).toBe(false);
+    }
+  });
+}
+/* ---- end design/light-glow ---- */

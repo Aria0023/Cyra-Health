@@ -297,7 +297,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
    app's gradient styles were made from them). Tokens only, and the app's own LIGHT values (site/build/tokens.mjs siteLight,
    from constants.js STYLE_SKINS aura / sky / blush / mint / sunset, beside the Soft palette):
      the page    a pastel mesh of the gradient styles' washes (--glow-*) on the white card colour, repeating down the page
-     the boxes   frosted white glass above it, each with a soft coloured glow beneath; a life stage wears its own colour
+     the boxes   frosted white glass above it, each casting a soft glow of its own colour; a life stage wears its own
      the chips   the styles' gradient icon circles (--ico-0 … --ico-4), one hue after another
      motion      in the block after this one, and only without prefers-reduced-motion; everything here is still
    Text keeps the Soft ink; quiet and coloured text lean toward it (site-axe measures every line against the real pixels). */
@@ -305,13 +305,18 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   :root {
     --primary-text: color-mix(in srgb, var(--primary) 74%, var(--ink));
     --accent-text: color-mix(in srgb, var(--accent) 74%, var(--ink));
-    --glass: color-mix(in srgb, var(--card) 74%, transparent);
+    /* white glass, in three weights, and its bright rim */
+    --glass-thin: color-mix(in srgb, var(--card) 52%, transparent);
+    --glass: color-mix(in srgb, var(--card) 76%, transparent);
+    --glass-thick: color-mix(in srgb, var(--card) 86%, transparent);
     --glass-edge: color-mix(in srgb, var(--card) 92%, transparent);
-    --hair: color-mix(in srgb, var(--card) 86%, transparent);
     /* one pool of the mesh is --mesh-r tall; six of them, left and right in turn, make one repeat of the page's pattern */
     --mesh-r: clamp(250px, 36vw, 540px);
     --mesh-t: calc(var(--mesh-r) * 5.4);
   }
+  /* the mesh: lavender, sky, blush, peach, mint and lilac pools over a slow wash of peach, mist, periwinkle and honey. Each
+     pool is one layer, whole inside its own tile and set down the page by its position, so the pattern repeats with no seam
+     on a page of any length */
   body {
     background-color: var(--card);
     background-image:
@@ -329,78 +334,84 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .band-tint { background: none; }
   .btn-primary { background: linear-gradient(120deg, var(--primary), var(--hue-iris)); box-shadow: 0 10px 22px -10px var(--hue-iris); }
   .btn-primary:hover { background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 86%, var(--ink)), color-mix(in srgb, var(--hue-iris) 86%, var(--ink))); }
-  .btn-quiet, .top-nav a:hover { background: var(--glass); }
-  .btn-quiet { border-color: var(--glass-edge); }
-  .btn-quiet:hover { background: var(--card); }
+  .btn-quiet { background: var(--glass); border-color: var(--glass-edge); }
+  .btn-quiet:hover, .top-nav a:hover { background: var(--card); }
+  /* the section links rest on one pill of glass */
+  .top-nav { border-radius: 999px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--sh-glow); }
 
   /* the icon chips: the gradient styles' icon circles, a different hue for each neighbour */
-  .chip-ico { background: var(--ico-0); color: var(--ico-ink); box-shadow: var(--sh-ico); }
+  .chip-ico, .pro-list .chip-ico { background: var(--ico-0); color: var(--ico-ink); box-shadow: var(--sh-ico); }
   .points li:nth-child(3n+1) .chip-ico, .pro-list li:nth-child(5n+2) .chip-ico { background: var(--ico-2); }
   .points li:nth-child(3n+2) .chip-ico, .promises li:nth-child(odd) .chip-ico, .pro-list li:nth-child(5n+3) .chip-ico { background: var(--ico-1); }
   .points li:nth-child(3n) .chip-ico, .trio li:nth-child(3n) .chip-ico, .pro-list li:nth-child(5n+4) .chip-ico { background: var(--ico-3); }
   .trio li:nth-child(3n+1) .chip-ico, .promises li:nth-child(even) .chip-ico, .pro-list li:nth-child(5n+1) .chip-ico { background: var(--ico-4); }
 
+  /* a glass box casts a glow of its own colour (--cast) beneath it, on top of the gradient styles' own card shadow; --lift is
+     how far it falls (the motion block raises it under the pointer) */
+  .phone, .stage, .plan, .pro { border-color: var(--glass-edge); box-shadow: 0 var(--lift, 24px) calc(var(--lift, 24px) + 14px) -24px var(--cast), var(--sh-glow); }
+
   /* the hero: two pools of colour behind the words, and an aura of all five hues behind the phone */
   .hero { position: relative; isolation: isolate; }
   .hero::before, .hero::after, #privacy::before, #privacy::after { content: ""; position: absolute; z-index: -1; aspect-ratio: 1; border-radius: 50%; pointer-events: none; }
   .hero::before { width: min(520px, 96vw); left: max(-120px, -22vw); top: 8%; background: radial-gradient(closest-side, var(--glow-sky), transparent); }
-  .hero::after { width: min(460px, 84vw); left: 28%; bottom: 0; background: radial-gradient(closest-side, var(--glow-honey), transparent); }
-  .hero-art::before { width: min(470px, 104vw); background: conic-gradient(from 210deg, var(--lit-iris), var(--lit-sky), var(--lit-mint), var(--lit-sun), var(--lit-rose), var(--lit-iris)); filter: blur(46px); opacity: .66; }
+  .hero::after { width: min(540px, 92vw); left: 24%; bottom: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-honey) 86%, transparent), transparent); }
+  .hero-art::before { width: min(470px, 104vw); background: conic-gradient(from 210deg, var(--lit-iris), var(--lit-sky), var(--lit-mint), var(--lit-sun), var(--lit-rose), var(--lit-iris)); filter: blur(48px); opacity: .56; }
   .hero-art::after { width: min(260px, 60vw); background: radial-gradient(closest-side, color-mix(in srgb, var(--lit-rose) 46%, transparent), transparent); }
   .hero .soon, .close .soon { background: var(--glass); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
   .hero .soon::before, .close .soon::before { background: var(--ico-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lit-sky) 30%, transparent); }
   .hero .soon + .soon::before, .close .soon + .soon::before { background: var(--ico-1); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lit-rose) 30%, transparent); }
-  .phone { background: color-mix(in srgb, var(--card) 82%, transparent); border-color: var(--glass-edge); box-shadow: 0 38px 64px -38px color-mix(in srgb, var(--hue-iris) 70%, transparent), var(--sh-glow); }
-  .shots .phone:nth-child(4n+1) { box-shadow: 0 34px 54px -34px color-mix(in srgb, var(--lit-sky) 90%, transparent), var(--sh-glow); }
-  .shots .phone:nth-child(4n+2) { box-shadow: 0 34px 54px -34px color-mix(in srgb, var(--lit-rose) 90%, transparent), var(--sh-glow); }
-  .shots .phone:nth-child(4n+3) { box-shadow: 0 34px 54px -34px color-mix(in srgb, var(--lit-mint) 90%, transparent), var(--sh-glow); }
-  .shots .phone:nth-child(4n) { box-shadow: 0 34px 54px -34px color-mix(in srgb, var(--lit-sun) 90%, transparent), var(--sh-glow); }
+  .phone { --lift: 34px; --cast: color-mix(in srgb, var(--hue-iris) 70%, transparent); background: var(--glass-thick); }
+  .shots .phone:nth-child(4n+1) { --cast: color-mix(in srgb, var(--lit-sky) 90%, transparent); }
+  .shots .phone:nth-child(4n+2) { --cast: color-mix(in srgb, var(--lit-rose) 90%, transparent); }
+  .shots .phone:nth-child(4n+3) { --cast: color-mix(in srgb, var(--lit-mint) 90%, transparent); }
+  .shots .phone:nth-child(4n) { --cast: color-mix(in srgb, var(--lit-sun) 90%, transparent); }
 
-  /* privacy: a sheet of frosted glass, with two pools of colour behind it */
+  /* privacy: a sheet of frosted glass, with two pools of colour behind its corners */
   #privacy { position: relative; isolation: isolate; }
-  #privacy::before { width: min(560px, 78vw); left: 3%; top: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--lit-sky) 62%, transparent), transparent); }
-  #privacy::after { width: min(520px, 72vw); right: 3%; bottom: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--lit-rose) 52%, transparent), transparent); }
-  .vow { background: linear-gradient(140deg, color-mix(in srgb, var(--card) 50%, transparent) 0, color-mix(in srgb, var(--card) 78%, transparent) 48%, color-mix(in srgb, var(--card) 52%, transparent) 100%); border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--card), 0 34px 60px -38px color-mix(in srgb, var(--hue-iris) 60%, transparent), var(--sh-glow); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
+  #privacy::before { width: min(560px, 78vw); left: max(3%, calc(50% - 640px)); top: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--lit-sky) 62%, transparent), transparent); }
+  #privacy::after { width: min(520px, 72vw); right: max(3%, calc(50% - 640px)); bottom: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--lit-rose) 52%, transparent), transparent); }
+  .vow { background: linear-gradient(140deg, var(--glass-thin) 0, var(--glass) 48%, var(--glass-thin) 100%); border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--card), 0 34px 60px -38px color-mix(in srgb, var(--hue-iris) 60%, transparent), var(--sh-glow); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
   .vow > .chip-ico { background: var(--ico-0); color: var(--ico-ink); box-shadow: 0 0 0 8px color-mix(in srgb, var(--lit-iris) 22%, transparent), var(--sh-ico); }
-  .promises li { background: color-mix(in srgb, var(--card) 84%, transparent); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
+  .promises li { background: var(--glass-thick); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
 
-  /* five life stages: each a glass card lit from its corner by its own stage colour, with that colour's glow beneath */
-  .stage { background: linear-gradient(165deg, var(--stage-lit) 0, color-mix(in srgb, var(--card) 84%, transparent) 62%, color-mix(in srgb, var(--stage-lit-2) 70%, transparent) 100%); border-color: var(--glass-edge); box-shadow: 0 24px 38px -24px color-mix(in srgb, var(--primary) 70%, transparent), var(--sh-glow); }
-  /* My Cycle and Trying to conceive share the app's periwinkle and rose: the second leads with the rose */
-  .stage:nth-child(2) { background: linear-gradient(165deg, var(--stage-lit-2) 0, color-mix(in srgb, var(--card) 84%, transparent) 62%, color-mix(in srgb, var(--stage-lit) 70%, transparent) 100%); box-shadow: 0 24px 38px -24px color-mix(in srgb, var(--accent) 70%, transparent), var(--sh-glow); }
+  /* five life stages: each a glass card lit from its corner by the pastel of its own stage colour (--stage-lit, --stage-lit-2:
+     tokens.mjs stageLight), casting that colour beneath it */
+  .stage { --cast: color-mix(in srgb, var(--primary) 70%, transparent); background: linear-gradient(165deg, var(--stage-lit) 0, var(--glass-thick) 62%, color-mix(in srgb, var(--stage-lit-2) 70%, transparent) 100%); }
+  /* My Cycle and Trying to conceive share the app's periwinkle and rose: the second runs from the one into the other */
+  .stage:nth-child(2) { --cast: color-mix(in srgb, var(--accent) 70%, transparent); background: linear-gradient(165deg, var(--stage-lit) 0, var(--glass) 44%, var(--stage-lit-2) 100%); }
 
-  .trio { border-top-color: var(--hair); }
+  .trio { border-top-color: var(--glass-thick); }
 
   /* pricing: glass plans, each lit from above by its own pastel; the best one is solid, in a ring of colour */
-  .plan { background: linear-gradient(180deg, var(--pastel-peach) 0, color-mix(in srgb, var(--card) 86%, transparent) 66%); border-color: var(--glass-edge); box-shadow: 0 26px 40px -26px color-mix(in srgb, var(--lit-sun) 80%, transparent), var(--sh-glow); }
-  .plans > .plan:nth-child(3) { background: linear-gradient(180deg, var(--pastel-lilac) 0, color-mix(in srgb, var(--card) 86%, transparent) 66%); box-shadow: 0 26px 40px -26px color-mix(in srgb, var(--lit-iris) 80%, transparent), var(--sh-glow); }
-  .plans > .plan-best { background: linear-gradient(180deg, var(--pastel-sky) 0, var(--card) 66%) padding-box, linear-gradient(140deg, var(--lit-sky), var(--hue-iris) 50%, var(--lit-rose)) border-box; border-color: transparent; box-shadow: 0 30px 46px -26px color-mix(in srgb, var(--hue-iris) 80%, transparent), var(--sh-glow); }
+  .plan { --cast: color-mix(in srgb, var(--lit-sun) 80%, transparent); background: linear-gradient(180deg, var(--pastel-peach) 0, var(--glass-thick) 66%); }
+  .plans > .plan:nth-child(3) { --cast: color-mix(in srgb, var(--lit-iris) 80%, transparent); background: linear-gradient(180deg, var(--pastel-lilac) 0, var(--glass-thick) 66%); }
+  .plans > .plan-best { --cast: color-mix(in srgb, var(--hue-iris) 80%, transparent); background: linear-gradient(180deg, var(--pastel-sky) 0, var(--card) 66%) padding-box, linear-gradient(140deg, var(--lit-sky), var(--hue-iris) 50%, var(--lit-rose)) border-box; border-color: transparent; }
+  /* three of the app's filled colours, each AA under the badge's white words, twice over so the shimmer can run on */
   .plan-badge { background: linear-gradient(90deg, var(--primary) 0, var(--hue-iris) 16.6%, var(--hue-blush) 33.3%, var(--primary) 50%, var(--hue-iris) 66.6%, var(--hue-blush) 83.3%, var(--primary) 100%); background-size: 200% 100%; box-shadow: 0 8px 16px -8px var(--hue-iris); }
-  .pro { background: linear-gradient(135deg, color-mix(in srgb, var(--pastel-blush) 90%, transparent) 0, color-mix(in srgb, var(--card) 70%, transparent) 55%, color-mix(in srgb, var(--pastel-peach) 90%, transparent) 100%); border-color: var(--glass-edge); box-shadow: 0 26px 40px -26px color-mix(in srgb, var(--lit-rose) 80%, transparent), var(--sh-glow); }
-  .pro-list .chip-ico { background: var(--ico-0); }
+  .pro { --cast: color-mix(in srgb, var(--lit-rose) 80%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--pastel-blush) 90%, transparent) 0, var(--glass) 55%, color-mix(in srgb, var(--pastel-peach) 90%, transparent) 100%); }
 
-  .orgs { border-color: var(--hair); }
+  .orgs { border-color: var(--glass-thick); }
 
   /* questions: white hairlines, and each chevron on a small glass button */
-  .q, .q:last-child, .q:nth-last-child(2) { border-color: var(--hair); }
+  .q, .q:last-child, .q:nth-last-child(2) { border-color: var(--glass-thick); }
   .q summary svg { border-radius: 50%; background: var(--card); box-shadow: 0 0 0 7px var(--card), 0 6px 16px 2px color-mix(in srgb, var(--hue-iris) 34%, transparent); color: var(--primary-text); }
 
   /* pages of plain reading: a white veil over the mesh, so long text sits on a calm surface */
   .doc { background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--card) 64%, transparent) 120px, color-mix(in srgb, var(--card) 64%, transparent) calc(100% - 120px), transparent 100%); }
   .doc .note { background: var(--glass); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
 
-  .foot { background: color-mix(in srgb, var(--card) 48%, transparent); border-top-color: var(--glass-edge); }
-  .notice { background: color-mix(in srgb, var(--card) 84%, transparent); border-color: var(--glass-edge); box-shadow: var(--sh-lift); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+  .foot { background: var(--glass-thin); border-top-color: var(--glass-edge); }
+  .notice { background: var(--glass-thick); border-color: var(--glass-edge); box-shadow: var(--sh-lift); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
 
-  /* someone who asks for less transparency gets solid cards */
+  /* someone who asks for less transparency gets solid white boxes */
   @media (prefers-reduced-transparency: reduce) {
-    .vow, .notice { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
-    .promises li, .phone, .hero .soon, .close .soon, .doc .note, .foot { background: var(--card); }
+    :root { --glass-thin: var(--card); --glass: var(--card); --glass-thick: var(--card); }
+    .vow, .notice { -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
 }
 
 /* The light scheme's motion, CSS only and only for a visitor who has not asked for less: the pools of colour behind the
-   hero and the privacy sheet drift slowly, the aura behind the phone turns, the "Best value" badge shimmers, and a card
+   hero and the privacy sheet drift slowly, the aura behind the phone turns, the "Best value" badge shimmers, and a box
    lifts a little under the pointer. Decoration only: no words and no picture move on their own. With
    prefers-reduced-motion nothing here applies (e2e/site-wcag.spec.mjs), and the still page is the block above. */
 @media (prefers-color-scheme: light) and (prefers-reduced-motion: no-preference) {
@@ -416,7 +427,8 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .plan-badge { animation: glow-sheen 9s linear infinite; }
   .stage, .plan, .pro, .promises li, .shots .phone { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; }
   @media (hover: hover) {
-    .stage:hover, .plan:hover, .pro:hover, .shots .phone:hover { transform: translateY(-6px); }
+    .stage:hover, .plan:hover, .pro:hover { --lift: 36px; transform: translateY(-6px); }
+    .shots .phone:hover { --lift: 46px; transform: translateY(-6px); }
     .promises li:hover { transform: translateY(-3px); }
   }
 }

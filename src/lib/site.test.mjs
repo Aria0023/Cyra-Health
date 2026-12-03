@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
-import { siteDark, mixHex, siteLight, stageLight, pastelOf } from "../../site/build/tokens.mjs";
+import { siteDark, mixHex, siteLight, stageLight, pastelOf, meshTop, themeColors } from "../../site/build/tokens.mjs";
 import { loadAppData, siteUrl } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
@@ -445,6 +445,10 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   assert.ok(tokens.includes(`@media (prefers-color-scheme:light){:root{--soft:${glow["--soft"]};`), "the light values come in their own light-only block");
   assert.ok(tokens.indexOf("@media (prefers-color-scheme:light)") > tokens.indexOf(`--soft:${base.soft}`), "after the app's own");
   for (const h of [...Object.values(glow), ...Object.values(stage).flatMap((p) => [pastelOf(p.primary), pastelOf(p.accent)])].flatMap(hexes).map((v) => v.toLowerCase())) { assert.ok(!viz.has(h), `${h} is a data-viz colour`); ui.add(h); }
+  // the browser's own chrome in light is the top of the mesh: Sunset's lavender wash at half strength over the white card
+  assert.equal(meshTop(D.tokens), mixHex(base.card, "#C8A5F5", 0.25)); assert.equal(skin("sunset")["--wash-c"], "rgba(200,165,245,.50)");
+  assert.deepEqual(themeColors(D.tokens), { light: meshTop(D.tokens), dark: lifted["--paper"] });
+  assert.ok(HOME.includes(`<meta name="theme-color" content="${meshTop(D.tokens)}" media="(prefers-color-scheme: light)">`), "the light theme colour is on the page");
   // its motion is CSS only and written only for a visitor who has not asked for less (e2e/site-wcag.spec.mjs sees the page)
   const still = (css) => { let out = "", i = 0; for (;;) { const at = css.indexOf("@media", i); if (at < 0) return out + css.slice(i); const open = css.indexOf("{", at); if (!/prefers-reduced-motion:\s*no-preference/.test(css.slice(at, open))) { out += css.slice(i, open + 1); i = open + 1; continue; } let depth = 1, j = open + 1; for (; depth > 0; j++) depth += css[j] === "{" ? 1 : css[j] === "}" ? -1 : 0; out += css.slice(i, at); i = j; } };
   assert.equal(still("a{b:c}@media (x) and (prefers-reduced-motion: no-preference){d{animation:e}@media (hover){f{g:h}}}i{j:k}"), "a{b:c}i{j:k}");
