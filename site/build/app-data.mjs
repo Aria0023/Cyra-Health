@@ -63,12 +63,18 @@ export async function loadAppData() {
     const base = constants.PALETTES.periods[0];
     const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
     const PALETTE_KEYS = ["primary", "accent", "paper", "card", "ink", "soft", "line"];
+    // the website's dark scheme (tokens.mjs, "Evening sky") draws its hues from more of the app's UI colours: every stage
+    // palette's two colours by palette id, and the two colours and three washes of the Sunset and Aura styles
+    const twoTones = (p) => ({ light: { primary: p.primary, accent: p.accent }, dark: { primary: p.dark.primary, accent: p.dark.accent } });
+    const SKIN_KEYS = ["--primary", "--accent", "--wash-a", "--wash-b", "--wash-c"];
     cached = {
       tokens: {
         palette: { light: pick(base, PALETTE_KEYS), dark: pick(base.dark, PALETTE_KEYS), id: base.id },
         scheme: { light: { ...constants.SCHEME_TOKENS.light }, dark: { ...constants.SCHEME_TOKENS.dark } },
         shape: { ...constants.STYLE_SHAPE.soft },
         stages: Object.fromEntries(STAGES.map((s) => [s.key, palette(s)])),
+        palettes: Object.fromEntries(Object.values(constants.PALETTES).flat().map((p) => [p.id, twoTones(p)])),
+        skins: Object.fromEntries(["sunset", "aura"].map((k) => [k, { light: pick(constants.STYLE_SKINS[k].light, SKIN_KEYS), dark: pick(constants.STYLE_SKINS[k].dark, SKIN_KEYS) }])),
       },
       stages: STAGES.map((s) => ({ key: s.key, label: s.card, sub: onboarding.STAGE_CARDS.find(([l]) => l === s.card)[1], art: svg(art.default, { k: s.key }) })),
       icons: Object.fromEntries(ICONS.map((name) => [name, svg(icon.default, { name, size: 22 })])),

@@ -8,29 +8,49 @@ const decls = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(";");
 const palette = (p) => Object.fromEntries(Object.entries(p).map(([k, v]) => [`--${k}`, v]));
 const stageDecls = (s) => `--primary:${s.primary};--accent:${s.accent}`;
 
-/* The website's dark scheme, a little lighter and less flat than the app's (owner, 2026-12-02: "too dark and monotone").
-   Nothing is typed by hand: paper, card and edge are the app's dark tokens mixed toward its own dark primary, and the
-   three washes across the top of the page are the app's washes at a stronger strength. The app itself is unchanged. */
-const DARK_LIFT = { paper: 0.05, card: 0.24, edge: 0.3 };
-const WASH_GAIN = 3;
-const SOFT_LIFT = 0.75;
 const hex2 = (n) => Math.round(n).toString(16).padStart(2, "0").toUpperCase();
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** `amount` of `toward` mixed into `base` (both #RRGGBB), as #RRGGBB. */
 export const mixHex = (base, toward, amount) => { const a = rgbOf(base), b = rgbOf(toward); return `#${a.map((v, i) => hex2(v + (b[i] - v) * amount)).join("")}`; };
-const stronger = (rgba) => String(rgba).replace(/([\d.]+)\)$/, (_, a) => `${Math.min(0.4, Number(a) * WASH_GAIN).toFixed(2).replace(/^0/, "")})`);
-/** The site's own dark surfaces, derived from the app's dark tokens. */
+/** The colour of one of the app's washes ("rgba(220,110,60,.36)"), without its strength, as #RRGGBB. */
+export const washHex = (rgba) => `#${String(rgba).match(/\d+/g).slice(0, 3).map((n) => hex2(Number(n))).join("")}`;
+
+/* ==== EVENING SKY: the website's dark scheme (design/dark-sunset; owner, 2026-12-03: "The darker one is monotone and
+   not inspiring") ====
+   The page is a sky after sunset: deep indigo at the top, through violet and magenta-rose, to a warm plum with an ember
+   glow at the bottom, so every section has a different colour behind it. Cards are darker glass panels with light edges.
+   Nothing is typed by hand. Every value is one of the app's own UI colours or a mix of two of them:
+     the night    the app's dark paper (PALETTES, every palette's dark `paper`)
+     the sky      five of the app's deeper colours, each at a share over the night (EVENING.sky)
+     the glow     the Sunset style's own orange wash (STYLE_SKINS.sunset.dark)
+     the hues     the palettes' pastel dark-scheme colours for light marks on dark, and the same palettes' deeper
+                  light-scheme colours for tinted glass (--sky / --sky-deep and so on, named by palette id)
+   UI palette and style tokens only: no data-viz ramp. The app itself is unchanged. */
+export const EVENING = Object.freeze({
+  // the sky, from the top of the page down: [what it is, the share of that app colour over the night]
+  sky: Object.freeze({ "--eve-1": ["the brand's periwinkle", 0.52], "--eve-2": ["the Sunset style's violet wash", 0.5], "--eve-3": ["the Aura style's accent", 0.58], "--eve-4": ["Blush", 0.62], "--eve-5": ["the Sunset style's primary", 0.5] }),
+  card: 0.2, // the brand's periwinkle in a solid dark surface (the privacy notice, the skip link)
+  soft: 0.75, // quiet text moves this far toward the ink, to keep AA on the sky
+  // the hues: [palette id, which of its two colours]
+  hues: Object.freeze({ periwinkle: ["periwinkle", "primary"], rose: ["rose", "primary"], sky: ["sky", "primary"], peach: ["sky", "accent"], lilac: ["lilac", "primary"], sage: ["lilac", "accent"], seafoam: ["seafoam", "primary"], apricot: ["apricot", "primary"] }),
+});
+/** The site's own dark tokens, derived from the app's. */
 export function siteDark(tokens) {
-  const p = tokens.palette.dark, sc = tokens.scheme.dark;
+  const p = tokens.palette, P = tokens.palettes, S = tokens.skins;
+  const night = p.dark.paper;
+  const from = { "--eve-1": p.light.primary, "--eve-2": washHex(S.sunset.dark["--wash-c"]), "--eve-3": S.aura.light["--accent"], "--eve-4": P.blush.light.primary, "--eve-5": S.sunset.light["--primary"] };
+  const sky = Object.fromEntries(Object.entries(EVENING.sky).map(([k, [, share]]) => [k, mixHex(night, from[k], share)]));
+  const hues = Object.fromEntries(Object.entries(EVENING.hues).flatMap(([name, [id, tone]]) => [[`--${name}`, P[id].dark[tone]], [`--${name}-deep`, P[id].light[tone]]]));
   return {
-    "--paper": mixHex(p.paper, p.primary, DARK_LIFT.paper), "--card": mixHex(p.card, p.primary, DARK_LIFT.card), "--edge": mixHex(sc["--edge"], p.primary, DARK_LIFT.edge),
-    // quiet text moves toward the ink by the same step, so it keeps AA contrast on the lighter surfaces
-    "--soft": mixHex(p.soft, p.ink, SOFT_LIFT),
+    // the top of the sky is the page's paper (and the browser's own chrome, themeColors below)
+    "--paper": sky["--eve-1"], "--card": mixHex(night, p.light.primary, EVENING.card), "--soft": mixHex(p.dark.soft, p.dark.ink, EVENING.soft),
+    "--night": night, ...sky, "--eve-glow": washHex(S.sunset.dark["--wash-a"]),
     // the palette's light-scheme primary and accent: deeper and more saturated, for tinting dark surfaces
-    "--hue-p": tokens.palette.light.primary, "--hue-a": tokens.palette.light.accent,
-    "--wash-a": stronger(sc["--wash-a"]), "--wash-b": stronger(sc["--wash-b"]), "--wash-c": stronger(sc["--wash-c"]),
+    "--hue-p": p.light.primary, "--hue-a": p.light.accent,
+    ...hues,
   };
 }
+/* ==== end of EVENING SKY ==== */
 
 /** The :root tokens (light, then dark by the visitor's system setting) and one [data-stage] rule per life stage. */
 export function tokensCss(tokens) {
