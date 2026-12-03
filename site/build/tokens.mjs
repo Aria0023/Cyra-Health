@@ -28,7 +28,7 @@ export const washHex = (rgba) => `#${String(rgba).match(/\d+/g).slice(0, 3).map(
    UI palette and style tokens only: no data-viz ramp. The app itself is unchanged. */
 export const EVENING = Object.freeze({
   // the sky, from the top of the page down: [what it is, the share of that app colour over the night]
-  sky: Object.freeze({ "--eve-1": ["the brand's periwinkle", 0.52], "--eve-2": ["the Sunset style's violet wash", 0.5], "--eve-3": ["the Aura style's accent", 0.58], "--eve-4": ["Blush", 0.62], "--eve-5": ["the Sunset style's primary", 0.5] }),
+  sky: Object.freeze({ "--eve-1": ["the brand's periwinkle", 0.52], "--eve-2": ["the Sunset style's violet wash", 0.5], "--eve-3": ["the Aura style's accent", 0.58], "--eve-4": ["the Sunset style's rose wash", 0.5], "--eve-5": ["the Sunset style's rose wash", 0.57] }),
   card: 0.2, // the brand's periwinkle in a solid dark surface (the privacy notice, the skip link)
   soft: 0.75, // quiet text moves this far toward the ink, to keep AA on the sky
   // the hues: [palette id, which of its two colours]
@@ -38,7 +38,7 @@ export const EVENING = Object.freeze({
 export function siteDark(tokens) {
   const p = tokens.palette, P = tokens.palettes, S = tokens.skins;
   const night = p.dark.paper;
-  const from = { "--eve-1": p.light.primary, "--eve-2": washHex(S.sunset.dark["--wash-c"]), "--eve-3": S.aura.light["--accent"], "--eve-4": P.blush.light.primary, "--eve-5": S.sunset.light["--primary"] };
+  const from = { "--eve-1": p.light.primary, "--eve-2": washHex(S.sunset.dark["--wash-c"]), "--eve-3": S.aura.light["--accent"], "--eve-4": washHex(S.sunset.dark["--wash-b"]), "--eve-5": washHex(S.sunset.dark["--wash-b"]) };
   const sky = Object.fromEntries(Object.entries(EVENING.sky).map(([k, [, share]]) => [k, mixHex(night, from[k], share)]));
   const hues = Object.fromEntries(Object.entries(EVENING.hues).flatMap(([name, [id, tone]]) => [[`--${name}`, P[id].dark[tone]], [`--${name}-deep`, P[id].light[tone]]]));
   return {

@@ -286,19 +286,40 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   html { min-height: 100%; }
   body {
     background:
-      radial-gradient(ellipse 90% 100% at 50% 100%, color-mix(in srgb, var(--eve-glow) 42%, transparent) 0, color-mix(in srgb, var(--eve-glow) 16%, transparent) 48%, transparent 74%) no-repeat 50% 100% / 100% min(44rem, 58%),
-      linear-gradient(180deg, var(--eve-1) 0, var(--eve-2) 18%, var(--eve-3) 40%, var(--eve-4) 68%, var(--eve-5) 100%) no-repeat,
+      linear-gradient(98deg, color-mix(in srgb, var(--eve-1) 46%, transparent) 0, transparent 62%) no-repeat,
+      linear-gradient(180deg, var(--eve-1) 0, var(--eve-2) 20%, var(--eve-3) 46%, var(--eve-4) 76%, var(--eve-5) 100%) no-repeat,
       var(--eve-5);
   }
+  /* the horizon: the foot of the page is the darkening ground, and the last light lies along its edge, behind the
+     closing lines. The light is brightest in the strip just above the footer, where no text stands, and dim above it. */
+  .foot {
+    --ground: color-mix(in srgb, var(--night) 78%, var(--eve-4));
+    position: relative; border-top-color: color-mix(in srgb, var(--apricot) 62%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--eve-glow) 20%, var(--ground)) 0, var(--ground) 6rem);
+    box-shadow: 0 16rem 0 var(--ground);
+  }
+  .foot::before {
+    content: ""; position: absolute; z-index: -1; inset: auto 0 100%; height: 22rem; pointer-events: none;
+    background:
+      radial-gradient(ellipse 58% 100% at 50% 100%, color-mix(in srgb, var(--apricot) 62%, transparent) 0, transparent 72%) no-repeat 50% 100% / 100% 3rem,
+      radial-gradient(ellipse 84% 100% at 50% 100%, color-mix(in srgb, var(--eve-glow) 58%, transparent) 0, color-mix(in srgb, var(--eve-glow) 18%, transparent) 38%, transparent 74%) no-repeat 50% 100% / 100% 8rem,
+      radial-gradient(ellipse 120% 100% at 50% 100%, color-mix(in srgb, var(--eve-glow) 18%, transparent) 0, transparent 76%) no-repeat 50% 100% / 100% 22rem;
+  }
+  /* light in the sky: a section has a soft pool of another hue than the sky behind it (and no band of its own); each
+     pool fades out inside its section, so no edge shows where two sections meet */
+  .band-tint { background: none; }
+  .hero { background: radial-gradient(ellipse 58% 44% at 100% 36%, color-mix(in srgb, var(--rose-deep) 46%, transparent) 0, transparent 72%) no-repeat; }
+  #stages { background: radial-gradient(ellipse 46% 40% at 92% 36%, color-mix(in srgb, var(--periwinkle-deep) 56%, transparent) 0, transparent 72%) no-repeat; }
+  #features { background: radial-gradient(ellipse 66% 40% at 50% 46%, color-mix(in srgb, var(--eve-glow) 26%, transparent) 0, transparent 72%) no-repeat; }
+  #pricing { background: radial-gradient(ellipse 50% 44% at 4% 42%, color-mix(in srgb, var(--lilac-deep) 52%, transparent) 0, transparent 72%) no-repeat; }
   /* the accent of each altitude */
   #privacy { --primary: var(--lilac); --accent: var(--rose); }
   #features { --primary: var(--rose); --accent: var(--peach); }
   #pricing, .orgs, #questions, .close, .foot { --primary: var(--apricot); --accent: var(--rose); }
-  .band-tint { background: none; }
   .slogan { color: var(--accent-text); }
 
   /* the hero: the phone against the indigo, in the last light, with the first stars around it */
-  .hero-art::before { width: min(580px, 128vw); background: radial-gradient(circle, color-mix(in srgb, var(--rose-deep) 70%, transparent) 0, color-mix(in srgb, var(--rose-deep) 46%, transparent) 40%, color-mix(in srgb, var(--eve-glow) 14%, transparent) 58%, transparent 72%); }
+  .hero-art::before { width: min(620px, 136vw); background: radial-gradient(circle, color-mix(in srgb, var(--rose-deep) 80%, transparent) 0, color-mix(in srgb, var(--rose-deep) 62%, transparent) 34%, color-mix(in srgb, var(--eve-glow) 30%, transparent) 52%, color-mix(in srgb, var(--lilac-deep) 20%, transparent) 64%, transparent 74%); }
   .hero-art::after {
     inset: -4% -14%; width: auto; aspect-ratio: auto; border-radius: 0;
     background:
@@ -316,6 +337,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
       radial-gradient(circle at 78% 2%, var(--star-far) 0, var(--star-far) 1px, transparent 2px);
   }
   .hero .soon, .close .soon { background: var(--glass); border-color: var(--rim); box-shadow: var(--sheen); }
+  .close .soon { background: color-mix(in srgb, var(--night) 76%, transparent); }
   .cta .soon:nth-child(2)::before { background: var(--accent); }
   .top-nav a:hover { background: var(--tint); }
 
@@ -355,7 +377,6 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .phone { background: var(--night); border-color: color-mix(in srgb, var(--ink) 36%, transparent); box-shadow: 0 40px 64px -40px color-mix(in srgb, var(--night) 96%, transparent), 0 30px 70px -34px color-mix(in srgb, var(--primary) 60%, transparent); }
   /* the privacy notice floats over the page: a solid night panel */
   .notice { background: color-mix(in srgb, var(--periwinkle-deep) 16%, var(--night)); border-color: var(--rim); }
-  .foot { border-top-color: var(--edge); }
 }
 
 /* The light scheme mirrors the app's light mode (owner, 2026-12-03: "mirror colors of app light mode", with more colour and
