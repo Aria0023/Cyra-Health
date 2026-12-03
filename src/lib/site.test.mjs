@@ -28,6 +28,8 @@ import { claimsMarkdown, CLAIMS_FILE } from "../../site/build/claims.mjs";
 import { LABEL, plain } from "../../site/pages/copy.mjs";
 import { CSP } from "../../site/pages/layout.mjs";
 import { PALETTES, SCHEME_TOKENS, STYLE_SHAPE, stagePalettes, RAMPS, RAMPS_DARK, SOFT_RAMP, FAMILIES } from "./constants.js";
+import { STYLE_SKINS } from "./constants.js"; // dark-jewel
+import { GEM_NAMES } from "../../site/build/tokens.mjs"; // dark-jewel
 import { PRO_PRODUCTS, KEEP_LINE, CANCEL_LINES } from "./pricing.js";
 import { TRIAL_DAYS } from "./trial.js";
 import { webTiles } from "./plans.js";
@@ -406,18 +408,39 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   const viz = new Set([...Object.values(RAMPS), ...Object.values(RAMPS_DARK)].flat(Infinity).concat(SOFT_RAMP.light, SOFT_RAMP.dark, FAMILIES.flatMap((f) => Object.values(f).filter((v) => typeof v === "string" && v.startsWith("#")))).map((v) => String(v).toLowerCase()));
   const used = new Set((CSS.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
   const ui = new Set([...Object.values(PALETTES).flat().flatMap((p) => [...Object.values(p), ...Object.values(p.dark)]), ...Object.values(SCHEME_TOKENS.light), ...Object.values(SCHEME_TOKENS.dark)].filter((v) => typeof v === "string").flatMap((v) => v.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
-  // the site's lighter dark surfaces (2026-12-02) are the app's dark tokens mixed toward its own dark primary, nothing else
-  const lifted = siteDark(D.tokens);
-  assert.equal(lifted["--paper"], mixHex(base.dark.paper, base.dark.primary, 0.05));
-  assert.equal(lifted["--card"], mixHex(base.dark.card, base.dark.primary, 0.24));
-  assert.equal(lifted["--edge"], mixHex(SCHEME_TOKENS.dark["--edge"], base.dark.primary, 0.3));
-  assert.equal(lifted["--soft"], mixHex(base.dark.soft, base.dark.ink, 0.75));
-  assert.equal(lifted["--hue-p"], base.primary); assert.equal(lifted["--hue-a"], base.accent);
-  for (const [k, p] of Object.entries(stage)) assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${p.primary};--hue-a:${p.accent}}`), `${k}: its own deeper colours tint its card in dark`);
+  // ==== dark-jewel (design option "Jewel cards", 2026-12-03): the site's dark scheme ====
+  // a neutral near-black page (the app's Mono dark greys) with the colour in the boxes: five gems, each a hue the app
+  // already owns as a pair (its deeper light-scheme tone for the surface, its lighter dark-scheme tone for the rim)
+  const dark = siteDark(D.tokens);
+  const mono = STYLE_SKINS.mono.dark, skyStyle = STYLE_SKINS.sky;
+  const [lavender, seafoam] = PALETTES.peri, [rose] = PALETTES.preg, [, skyPeach] = PALETTES.periods;
+  assert.deepEqual([lavender.id, seafoam.id, rose.id, skyPeach.id], ["lavender", "seafoam", "rose", "sky"]);
+  assert.deepEqual([dark["--paper"], dark["--card"], dark["--edge"]], [mono["--paper"], mono["--card"], mono["--edge"]], "the page is the app's Mono dark greys: neutral, near-black");
+  assert.equal(dark["--soft"], mixHex(base.dark.soft, base.dark.ink, 0.4), "quiet text: the app's, moved toward the ink");
+  assert.equal(dark["--gem-ink"], STYLE_SKINS.aura.dark["--ico-ink"], "the words on a gem: the ink the app puts on its colourful icon circles");
+  const gems = { sapphire: [skyStyle.light["--primary"], skyStyle.dark["--primary"]], amethyst: [lavender.primary, lavender.dark.primary], ruby: [rose.primary, rose.dark.primary], emerald: [seafoam.primary, seafoam.dark.primary], amber: [skyPeach.accent, skyPeach.dark.accent] };
+  assert.deepEqual(Object.keys(gems), GEM_NAMES);
+  for (const [n, [deep, lit]] of Object.entries(gems)) { assert.equal(dark[`--${n}`], deep, n); assert.equal(dark[`--${n}-lit`], lit, `${n}, lit`); }
+  assert.deepEqual(Object.keys(dark), ["--paper", "--card", "--edge", "--soft", "--gem-ink", ...GEM_NAMES.flatMap((n) => [`--${n}`, `--${n}-lit`])], "nothing else is generated");
+  // each life-stage card is the gem of its own stage colour; Trying to conceive shares My Cycle's palette, so it takes the amber of the stage's second one
+  const stageGem = { cycle: [base.primary, base.dark.primary], ttc: gems.amber, preg: gems.ruby, peri: gems.amethyst, meno: gems.emerald };
+  for (const [k, [deep, lit]] of Object.entries(stageGem)) assert.ok(tokens.includes(`[data-stage="${k}"]{--gem:${deep};--gem-lit:${lit}}`), `${k}: its card's gem`);
+  for (const k of ["cycle", "preg", "peri", "meno"]) assert.equal(stageGem[k][0], stage[k].primary, `${k}: its own stage colour`);
+  assert.equal(stageGem.ttc[0], stagePalettes("periods", "Trying to Conceive")[1].accent);
+  // "monotone" is the complaint: the five gems are five clearly different hues, and no life-stage card is near its neighbour's
+  const hueOf = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), max = Math.max(r, g, b), d = max - Math.min(r, g, b); return ((max === r ? (g - b) / d : max === g ? 2 + (b - r) / d : 4 + (r - g) / d) * 60 + 360) % 360; };
+  const apart = (x, y) => { const d = Math.abs(hueOf(x) - hueOf(y)); return Math.min(d, 360 - d); };
+  const deeps = Object.values(gems).map(([deep]) => deep);
+  for (const [i, x] of deeps.entries()) for (const y of deeps.slice(i + 1)) assert.ok(apart(x, y) >= 30, `${x} and ${y} are ${Math.round(apart(x, y))}° apart`);
+  const row = Object.values(stageGem).map(([deep]) => deep);
+  assert.equal(new Set(row).size, 5, "five stages, five gems");
+  for (let i = 1; i < row.length; i++) assert.ok(apart(row[i - 1], row[i]) >= 40, `stage cards ${i} and ${i + 1} are ${Math.round(apart(row[i - 1], row[i]))}° apart`);
   assert.equal(mixHex("#000000", "#FFFFFF", 0.5), "#808080");
-  for (const k of ["--wash-a", "--wash-b", "--wash-c"]) assert.match(lifted[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is the app's wash, stronger`);
-  assert.ok(tokens.includes(`--paper:${lifted["--paper"]};--card:${lifted["--card"]}`), "the lift comes after the app's own dark tokens");
-  for (const v of [lifted["--paper"], lifted["--card"], lifted["--edge"], lifted["--soft"]]) ui.add(v.toLowerCase());
+  assert.ok(tokens.includes(`--paper:${dark["--paper"]};--card:${dark["--card"]}`) && tokens.indexOf(`--paper:${dark["--paper"]}`) > tokens.indexOf(`--paper:${base.dark.paper}`), "the site's dark tokens come after the app's own");
+  assert.ok(HOME.includes(`<meta name="theme-color" content="${dark["--paper"]}" media="(prefers-color-scheme: dark)">`), "the browser's own chrome takes the page's colour");
+  // every hex the dark scheme adds is one of the app's UI colours above, or the one generated mix
+  for (const v of [dark["--paper"], dark["--card"], dark["--edge"], dark["--soft"], ...Object.values(gems).flat()]) ui.add(v.toLowerCase());
+  // ==== end dark-jewel ====
   for (const c of used) assert.ok(ui.has(c), `${c} in the site's CSS is not a UI token`);
   for (const c of used) assert.ok(!viz.has(c) || ui.has(c), `${c} is a data-viz colour`);
   assert.ok(!/--ramp-|--fam-/.test(CSS));

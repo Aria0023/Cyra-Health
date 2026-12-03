@@ -13,8 +13,8 @@
   --wrap: 1160px;
   --gutter: clamp(20px, 5vw, 40px);
 }
-/* On the site's lighter dark surfaces (site/build/tokens.mjs siteDark) coloured text leans further toward the ink, to keep AA. */
-@media (prefers-color-scheme: dark) { :root { --primary-text: color-mix(in srgb, var(--primary) 36%, var(--ink)); --accent-text: color-mix(in srgb, var(--accent) 36%, var(--ink)); } }
+/* On the site's neutral near-black page (site/build/tokens.mjs siteDark) coloured text keeps most of its colour and is still far past AA. */
+@media (prefers-color-scheme: dark) { :root { --primary-text: color-mix(in srgb, var(--primary) 84%, var(--ink)); --accent-text: color-mix(in srgb, var(--accent) 84%, var(--ink)); } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
 body {
@@ -262,35 +262,105 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .q summary svg { transition: transform .2s ease; }
 }
 
-/* More colour in the dark scheme (owner, 2026-12-02: "Need more color on dark mode"). Tokens only: every surface is the
-   site's dark paper or card mixed with --hue-p / --hue-a, the palette's deeper LIGHT-scheme periwinkle and rose (site/build/
-   tokens.mjs siteDark): they add colour without lightening the surface, so the ink keeps its contrast, and each life-stage card
-   with its own stage colour. Text colours are unchanged, and site-axe measures every line for AA. */
+/* ==== dark-jewel: the dark scheme, "Jewel cards" (owner, 2026-12-03: "The darker one is monotone and not inspiring";
+   earlier: "each box should have a distinct shade or some form of separation for eye to catch"). The page is a calm,
+   flat, neutral near-black and the colour lives in the boxes: every card, panel, plan, phone and tag is a gem, a
+   different one from its neighbours (sapphire, amethyst, ruby, emerald, amber), and the icon chips are bright discs of
+   the same five. Tokens only (site/build/tokens.mjs siteDark): --<gem> is the hue's deeper tone, the card's surface;
+   --<gem>-lit its lighter tone, for the rim, the chips and small coloured words. A box says which gem it is with --gem
+   and --gem-lit (and --gem-2 when it blends into a second one); one recipe below cuts them all. Words on a gem are
+   white or near it, and site-axe measures every line for AA against the lightest pixel behind it. ==== */
 @media (prefers-color-scheme: dark) {
-  body {
+  /* the page: no wash and no tinted bands, so the boxes carry all the colour */
+  body { background: var(--paper); }
+  .band-tint { background: none; }
+
+  /* which gem each box is */
+  .vow { --gem: var(--emerald); --gem-lit: var(--emerald-lit); --gem-2: var(--sapphire); }
+  .plans > .plan:nth-child(1) { --gem: var(--emerald); --gem-lit: var(--emerald-lit); }
+  .plans > .plan:nth-child(2) { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
+  .plans > .plan:nth-child(3) { --gem: var(--amethyst); --gem-lit: var(--amethyst-lit); }
+  .pro { --gem: var(--amber); --gem-lit: var(--amber-lit); }
+  .cta > .soon:nth-child(odd) { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
+  .cta > .soon:nth-child(even) { --gem: var(--amethyst); --gem-lit: var(--amethyst-lit); }
+  .hero .phone { --gem: var(--amethyst); --gem-lit: var(--amethyst-lit); }
+  .shots > .phone:nth-child(4n+1) { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
+  .shots > .phone:nth-child(4n+2) { --gem: var(--ruby); --gem-lit: var(--ruby-lit); }
+  .shots > .phone:nth-child(4n+3) { --gem: var(--emerald); --gem-lit: var(--emerald-lit); }
+  .shots > .phone:nth-child(4n) { --gem: var(--amber); --gem-lit: var(--amber-lit); }
+  .doc .note { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
+
+  /* the cut: the gem's own colour at the top left, deepening to the bottom right; a bright rim that catches the light
+     at two corners; a line of light along the top edge; and a glow of the gem's colour on the page beneath */
+  .vow, .stage, .plan, .pro, .phone, .hero .soon, .close .soon, .doc .note {
+    --gem-soft: color-mix(in srgb, var(--gem-ink) 84%, var(--gem-lit));
+    border-color: transparent;
     background:
-      linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--hue-p) 9%, var(--paper)) 900px) no-repeat,
-      linear-gradient(105deg, var(--wash-a), var(--wash-b) 52%, var(--wash-c)) no-repeat,
-      linear-gradient(180deg, color-mix(in srgb, var(--hue-p) 9%, var(--paper)) 0, color-mix(in srgb, var(--hue-p) 9%, var(--paper)) 900px, color-mix(in srgb, var(--hue-a) 10%, var(--paper)) 40%, color-mix(in srgb, var(--hue-p) 11%, var(--paper)) 70%, color-mix(in srgb, var(--hue-a) 11%, var(--paper)) 100%);
-    background-size: 100% 900px, 100% 900px, auto;
+      linear-gradient(150deg, color-mix(in srgb, var(--gem) 94%, var(--paper)) 0, color-mix(in srgb, var(--gem-2, var(--gem)) 58%, var(--paper)) 100%) padding-box,
+      linear-gradient(150deg, color-mix(in srgb, var(--gem-lit) 90%, var(--gem)) 0, color-mix(in srgb, var(--gem-lit) 18%, var(--gem)) 52%, color-mix(in srgb, var(--gem-lit) 60%, var(--gem)) 100%) border-box;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gem-lit) 38%, transparent), 0 26px 44px -30px color-mix(in srgb, var(--gem) 90%, transparent);
+    color: var(--gem-soft);
   }
-  .band-tint { background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--hue-p) 12%, transparent) 18%, color-mix(in srgb, var(--hue-a) 10%, transparent) 82%, transparent 100%); }
-  .vow { background: linear-gradient(135deg, color-mix(in srgb, var(--hue-p) 43%, var(--card)) 0, color-mix(in srgb, var(--hue-p) 22%, var(--card)) 46%, color-mix(in srgb, var(--hue-a) 37%, var(--card)) 100%); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
-  .promises li { background: color-mix(in srgb, var(--hue-a) 15%, var(--card)); border-color: color-mix(in srgb, var(--accent) 58%, var(--edge)); }
-  .stage { background: linear-gradient(160deg, color-mix(in srgb, var(--hue-p) 37%, var(--card)), color-mix(in srgb, var(--hue-a) 22%, var(--card))); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
-  .chip-ico { background: color-mix(in srgb, var(--hue-p) 43%, var(--card)); }
-  .hero .soon, .close .soon { background: color-mix(in srgb, var(--hue-p) 28%, var(--card)); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
-  .plan { background: color-mix(in srgb, var(--hue-p) 15%, var(--card)); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
-  .plan-best { background: linear-gradient(160deg, color-mix(in srgb, var(--hue-p) 40%, var(--card)), color-mix(in srgb, var(--hue-a) 22%, var(--card))); border-color: var(--primary); }
-  .pro { background: linear-gradient(135deg, color-mix(in srgb, var(--hue-a) 37%, var(--card)) 0, color-mix(in srgb, var(--hue-p) 31%, var(--card)) 100%); border-color: color-mix(in srgb, var(--accent) 58%, var(--edge)); }
-  .pro-list .chip-ico { background: color-mix(in srgb, var(--hue-a) 25%, var(--card)); }
-  .phone { border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
-  .q, .q:last-child, .q:nth-last-child(2) { border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
-  .notice { background: color-mix(in srgb, var(--hue-p) 22%, var(--card)); border-color: color-mix(in srgb, var(--primary) 58%, var(--edge)); }
-  .foot { border-top-color: color-mix(in srgb, var(--accent) 50%, var(--edge)); }
-  /* separation (owner: "Colors still blended need better contrast"): the page is darker, the cards sit clearly above it */
-  .vow, .stage, .plan, .pro, .promises li, .notice, .phone { box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--paper) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--primary) 10%, transparent); }
+
+  /* the privacy panel: emerald into sapphire */
+  .vow { background:
+      linear-gradient(125deg, color-mix(in srgb, var(--emerald) 94%, var(--paper)) 0, color-mix(in srgb, var(--sapphire) 84%, var(--paper)) 58%, color-mix(in srgb, var(--sapphire) 56%, var(--paper)) 100%) padding-box,
+      linear-gradient(125deg, color-mix(in srgb, var(--emerald-lit) 90%, var(--emerald)) 0, color-mix(in srgb, var(--sapphire-lit) 24%, var(--sapphire)) 50%, color-mix(in srgb, var(--sapphire-lit) 70%, var(--sapphire)) 100%) border-box; }
+  .band .vow h2, .vow-fact { color: var(--gem-soft); }
+  .vow-line { color: var(--gem-ink); }
+  .vow a, .doc .note a { color: var(--gem-ink); }
+  /* the two smaller promises: dark windows cut into the panel */
+  .promises li { background: color-mix(in srgb, var(--paper) 66%, transparent); border-color: color-mix(in srgb, var(--gem-lit) 42%, transparent); color: var(--gem-ink); }
+
+  /* the five life stages: each card is cut from its own stage colour ([data-stage] sets --gem and --gem-lit) */
+  .stage { --card: color-mix(in srgb, var(--gem) 78%, var(--paper)); }
+  .stage h3 { color: var(--gem-ink); }
+  .stage-sub { color: var(--gem-soft); }
+
+  /* pricing */
+  .plan h3, .plan-note, .plan-terms { color: var(--gem-soft); }
+  .plan-price, .pro h3, .pro-list li { color: var(--gem-ink); }
+  .plan-badge { background: var(--gem-lit); color: var(--paper); box-shadow: 0 6px 14px -8px var(--gem-lit); }
+  .plan-best { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gem-lit) 38%, transparent), 0 0 0 4px color-mix(in srgb, var(--gem-lit) 14%, transparent), 0 30px 50px -28px var(--gem); }
+
+  /* the store tags */
+  .hero .soon, .close .soon { color: var(--gem-ink); }
+  .hero .soon::before, .close .soon::before { background: var(--gem-lit); }
+
+  /* icon chips: bright discs, the five gems in turn, with the page's own dark for the drawing */
+  .chip-ico { --chip: var(--sapphire-lit); background: linear-gradient(140deg, var(--chip) 0, color-mix(in srgb, var(--chip) 72%, var(--paper)) 130%); color: var(--paper); box-shadow: 0 10px 20px -12px var(--chip); }
+  .points li:nth-child(3n+1) .chip-ico { --chip: var(--emerald-lit); }
+  .points li:nth-child(3n+2) .chip-ico { --chip: var(--amber-lit); }
+  .points li:nth-child(3n) .chip-ico { --chip: var(--ruby-lit); }
+  .trio li:nth-child(3n+1) .chip-ico { --chip: var(--amethyst-lit); }
+  .trio li:nth-child(3n+2) .chip-ico { --chip: var(--emerald-lit); }
+  .trio li:nth-child(3n) .chip-ico { --chip: var(--amber-lit); }
+  .vow > .chip-ico { --chip: var(--amber-lit); background: linear-gradient(140deg, var(--chip) 0, color-mix(in srgb, var(--chip) 72%, var(--paper)) 130%); color: var(--paper); box-shadow: 0 12px 24px -12px var(--chip); }
+  .promises li:nth-child(odd) .chip-ico { --chip: var(--ruby-lit); }
+  .promises li:nth-child(even) .chip-ico { --chip: var(--amber-lit); }
+  /* on the Pro card: dark discs with the drawing in the gem's light */
+  .pro-list .chip-ico { background: color-mix(in srgb, var(--paper) 60%, transparent); color: var(--gem-lit); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gem-lit) 36%, transparent); }
+
+  /* the hero: a ruby-to-amethyst disc behind the phone and a small amber one beside it, both solid, not a haze */
+  .slogan { color: var(--amber-lit); }
+  .hero-art::before { width: min(430px, 92vw); background: linear-gradient(160deg, var(--ruby) 0, color-mix(in srgb, var(--amethyst) 78%, var(--paper)) 100%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ruby-lit) 36%, transparent); }
+  .hero-art::after { width: min(104px, 24vw); right: max(2%, calc(50% - 232px)); top: 5%; background: linear-gradient(160deg, var(--amber-lit) 0, var(--amber) 100%); }
+
+  /* questions: each rule and arrow in a gem's light */
+  .q { --q: var(--sapphire-lit); }
+  .q:nth-child(6n+2) { --q: var(--amethyst-lit); }
+  .q:nth-child(6n+3) { --q: var(--ruby-lit); }
+  .q:nth-child(6n+4) { --q: var(--amber-lit); }
+  .q:nth-child(6n+5) { --q: var(--emerald-lit); }
+  .q:nth-child(6n) { --q: var(--primary); }
+  .q, .q:last-child, .q:nth-last-child(2) { border-color: color-mix(in srgb, var(--q) 62%, var(--paper)); }
+  .q summary svg { color: var(--q); }
+
+  /* the notice and the footer: neutral, with the five gems along one edge */
+  .notice { border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)) border-box; box-shadow: var(--sh-lift); }
+  .foot { border-image: linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)) 1; }
 }
+/* ==== end dark-jewel ==== */
 
 /* The light scheme mirrors the app's light mode (owner, 2026-12-03: "mirror colors of app light mode", with more colour and
    separation). Tokens only, and the app's own: its three section tints (--tint-mind blue, --tint-body lavender,

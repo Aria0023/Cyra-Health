@@ -63,12 +63,34 @@ export async function loadAppData() {
     const base = constants.PALETTES.periods[0];
     const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
     const PALETTE_KEYS = ["primary", "accent", "paper", "card", "ink", "soft", "line"];
+    /* ---- dark-jewel (design option "Jewel cards", 2026-12-03): the app colours the website's dark scheme is cut from.
+       A gem is one hue the app already owns as a pair: its deeper LIGHT-scheme tone (the card's surface) and its lighter
+       DARK-scheme tone (the rim, the icon chip). UI palettes and styles only; never a data-viz ramp. ---- */
+    const paletteOf = (stage, id) => { const p = constants.PALETTES[stage].find((x) => x.id === id); if (!p) throw new Error(`[solia] the app has no ${stage} palette "${id}" any more: update the website's jewels`); return p; };
+    const gem = (p, key) => ({ deep: p[key], lit: p.dark[key] });
+    const skyStyle = constants.STYLE_SKINS.sky;
+    const GEMS = {
+      sapphire: { deep: skyStyle.light["--primary"], lit: skyStyle.dark["--primary"] }, // the Sky style's blue
+      amethyst: gem(paletteOf("peri", "lavender"), "primary"), // Perimenopause's lavender
+      ruby: gem(paletteOf("preg", "rose"), "primary"), // Pregnancy's rose
+      emerald: gem(paletteOf("peri", "seafoam"), "primary"), // Menopause's soft teal
+      amber: gem(paletteOf("periods", "sky"), "accent"), // the peach of Sky & Peach, the cycle stages' second palette
+    };
+    const jewel = {
+      neutral: pick(constants.STYLE_SKINS.mono.dark, ["--paper", "--card", "--edge"]), // the Mono style's dark greys: the page
+      white: constants.STYLE_SKINS.aura.dark["--ico-ink"], // the ink the app puts on its colourful icon circles
+      gems: GEMS,
+      // each life-stage card is the gem of its own stage colour; Trying to conceive, which shares My Cycle's palette, takes the amber of the stage's second one
+      stages: { cycle: gem(base, "primary"), ttc: GEMS.amber, preg: GEMS.ruby, peri: GEMS.amethyst, meno: GEMS.emerald },
+    };
+    /* ---- end dark-jewel ---- */
     cached = {
       tokens: {
         palette: { light: pick(base, PALETTE_KEYS), dark: pick(base.dark, PALETTE_KEYS), id: base.id },
         scheme: { light: { ...constants.SCHEME_TOKENS.light }, dark: { ...constants.SCHEME_TOKENS.dark } },
         shape: { ...constants.STYLE_SHAPE.soft },
         stages: Object.fromEntries(STAGES.map((s) => [s.key, palette(s)])),
+        jewel, // dark-jewel
       },
       stages: STAGES.map((s) => ({ key: s.key, label: s.card, sub: onboarding.STAGE_CARDS.find(([l]) => l === s.card)[1], art: svg(art.default, { k: s.key }) })),
       icons: Object.fromEntries(ICONS.map((name) => [name, svg(icon.default, { name, size: 22 })])),

@@ -8,29 +8,35 @@ const decls = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(";");
 const palette = (p) => Object.fromEntries(Object.entries(p).map(([k, v]) => [`--${k}`, v]));
 const stageDecls = (s) => `--primary:${s.primary};--accent:${s.accent}`;
 
-/* The website's dark scheme, a little lighter and less flat than the app's (owner, 2026-12-02: "too dark and monotone").
-   Nothing is typed by hand: paper, card and edge are the app's dark tokens mixed toward its own dark primary, and the
-   three washes across the top of the page are the app's washes at a stronger strength. The app itself is unchanged. */
-const DARK_LIFT = { paper: 0.05, card: 0.24, edge: 0.3 };
-const WASH_GAIN = 3;
-const SOFT_LIFT = 0.75;
 const hex2 = (n) => Math.round(n).toString(16).padStart(2, "0").toUpperCase();
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** `amount` of `toward` mixed into `base` (both #RRGGBB), as #RRGGBB. */
 export const mixHex = (base, toward, amount) => { const a = rgbOf(base), b = rgbOf(toward); return `#${a.map((v, i) => hex2(v + (b[i] - v) * amount)).join("")}`; };
-const stronger = (rgba) => String(rgba).replace(/([\d.]+)\)$/, (_, a) => `${Math.min(0.4, Number(a) * WASH_GAIN).toFixed(2).replace(/^0/, "")})`);
-/** The site's own dark surfaces, derived from the app's dark tokens. */
+
+/* ==== dark-jewel (design option "Jewel cards", 2026-12-03) ====
+   The website's dark scheme (owner, 2026-12-03: "The darker one is monotone and not inspiring"; earlier: "each box should
+   have a distinct shade"). The page is a calm neutral near-black and the colour lives in the boxes: every card is a gem,
+   each a different one from its neighbours. Nothing is typed by hand: the page is the app's own Mono dark greys, and a
+   gem is a hue the app already owns as a pair (site/build/app-data.mjs GEMS): its deeper light-scheme tone for the
+   surface, its lighter dark-scheme tone for the rim and the icon chips. site/css/site.css mixes them; the one generated
+   value is the quiet text, moved toward the ink. The app itself is unchanged. */
+export const GEM_NAMES = ["sapphire", "amethyst", "ruby", "emerald", "amber"];
+const SOFT_LIFT = 0.4;
+const gemDecls = (g) => `--gem:${g.deep};--gem-lit:${g.lit}`;
+/** The site's own dark tokens: the neutral page, the quiet text, white for the words on a gem, and the five gems. */
 export function siteDark(tokens) {
-  const p = tokens.palette.dark, sc = tokens.scheme.dark;
+  const p = tokens.palette.dark, j = tokens.jewel;
   return {
-    "--paper": mixHex(p.paper, p.primary, DARK_LIFT.paper), "--card": mixHex(p.card, p.primary, DARK_LIFT.card), "--edge": mixHex(sc["--edge"], p.primary, DARK_LIFT.edge),
-    // quiet text moves toward the ink by the same step, so it keeps AA contrast on the lighter surfaces
+    "--paper": j.neutral["--paper"], "--card": j.neutral["--card"], "--edge": j.neutral["--edge"],
+    // quiet text moves toward the ink: easier to read on the near-black page, and still plainly the second voice
     "--soft": mixHex(p.soft, p.ink, SOFT_LIFT),
-    // the palette's light-scheme primary and accent: deeper and more saturated, for tinting dark surfaces
-    "--hue-p": tokens.palette.light.primary, "--hue-a": tokens.palette.light.accent,
-    "--wash-a": stronger(sc["--wash-a"]), "--wash-b": stronger(sc["--wash-b"]), "--wash-c": stronger(sc["--wash-c"]),
+    "--gem-ink": j.white,
+    ...Object.fromEntries(GEM_NAMES.flatMap((n) => [[`--${n}`, j.gems[n].deep], [`--${n}-lit`, j.gems[n].lit]])),
   };
 }
+/** One rule per life stage: the gem its card is cut from (its own stage colour). */
+export const stageGems = (tokens) => Object.entries(tokens.jewel.stages).map(([k, g]) => `[data-stage="${k}"]{${gemDecls(g)}}`).join("");
+/* ==== end dark-jewel ==== */
 
 /** The :root tokens (light, then dark by the visitor's system setting) and one [data-stage] rule per life stage. */
 export function tokensCss(tokens) {
@@ -43,8 +49,8 @@ export function tokensCss(tokens) {
     `:root{color-scheme:light dark;${decls(light)}}`,
     ...stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.light)}}`),
     `@media (prefers-color-scheme:dark){:root{${decls(dark)}}${stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.dark)}}`).join("")}}`,
-    // each life-stage card is tinted with its own stage's deeper (light-scheme) colours
-    `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{--hue-p:${s.light.primary};--hue-a:${s.light.accent}}`).join("")}}`,
+    // dark-jewel: the site's own dark tokens, and each life-stage card's gem
+    `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stageGems(tokens)}}`,
   ].join("\n");
 }
 
