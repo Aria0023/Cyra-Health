@@ -271,63 +271,65 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
    primary (the fields and tints), --au-<hue>-lit its pastel dark-scheme primary (edges, chips, coloured words). Nothing moves.
    Every line of text is measured for AA against the worst pixel behind it (e2e/site-axe.spec.mjs). */
 @media (prefers-color-scheme: dark) {
-  /* which light each part stands in: --glow makes the field and tints the glass, --lit draws edges, chips and coloured words */
-  :root { --glow: var(--au-violet-glow); --lit: var(--au-violet-lit); --glow-2: var(--au-rose-glow); --gw: 58%; --gw-2: 44%; }
+  /* which lights each part stands in: --glow makes the field and tints the glass, --lit draws edges, chips and coloured
+     words; --glow-2 / --lit-2 are the second light, on the other side (--gx is where the first one stands) */
+  :root { --glow: var(--au-violet-glow); --lit: var(--au-violet-lit); --glow-2: var(--au-rose-glow); --lit-2: var(--au-rose-lit); --gw: 66%; --gw-2: 52%; }
   @media (max-width: 760px) { :root { --gw: 118%; --gw-2: 96%; } }
-  #privacy { --glow: var(--au-rose-glow); --lit: var(--au-rose-lit); --glow-2: var(--au-violet-glow); --gx: 24%; }
-  #stages { --glow: var(--au-teal-glow); --lit: var(--au-teal-lit); --glow-2: var(--au-sky-glow); --gx: 78%; }
-  #features { --glow: var(--au-sky-glow); --lit: var(--au-sky-lit); --glow-2: var(--au-teal-glow); --gx: 20%; }
-  #pricing { --glow: var(--au-apricot-glow); --lit: var(--au-apricot-lit); --glow-2: var(--au-rose-glow); --gx: 76%; }
-  #questions { --glow: var(--au-lavender-glow); --lit: var(--au-lavender-lit); --glow-2: var(--au-sky-glow); --gx: 22%; }
-  .close { --glow: var(--au-rose-glow); --lit: var(--au-rose-lit); --glow-2: var(--au-apricot-glow); --gx: 50%; }
-  a, .brand-sub, .band .vow h2, .vow-fact { color: color-mix(in srgb, var(--lit) 62%, var(--ink)); }
+  #privacy { --glow: var(--au-rose-glow); --lit: var(--au-rose-lit); --glow-2: var(--au-apricot-glow); --lit-2: var(--au-apricot-lit); --gx: 22%; }
+  #stages { --glow: var(--au-teal-glow); --lit: var(--au-teal-lit); --glow-2: var(--au-violet-glow); --lit-2: var(--au-violet-lit); --gx: 78%; }
+  #features { --glow: var(--au-sky-glow); --lit: var(--au-sky-lit); --glow-2: var(--au-rose-glow); --lit-2: var(--au-rose-lit); --gx: 20%; }
+  #pricing { --glow: var(--au-apricot-glow); --lit: var(--au-apricot-lit); --glow-2: var(--au-rose-glow); --lit-2: var(--au-rose-lit); --gx: 76%; }
+  #questions { --glow: var(--au-lavender-glow); --lit: var(--au-lavender-lit); --glow-2: var(--au-teal-glow); --lit-2: var(--au-teal-lit); --gx: 22%; }
+  .close { --glow: var(--au-rose-glow); --lit: var(--au-rose-lit); --glow-2: var(--au-apricot-glow); --lit-2: var(--au-apricot-lit); --gx: 50%; }
+  a, .brand-sub { color: color-mix(in srgb, var(--lit) 62%, var(--ink)); }
+  .band .vow h2, .vow-fact { color: color-mix(in srgb, var(--lit) 48%, var(--ink)); }
   .slogan { color: color-mix(in srgb, var(--au-rose-lit) 70%, var(--ink)); }
 
-  /* the sky over the header and the hero: violet behind the words, rose above the phone, a little teal low between them */
+  /* the sky over the header and the hero: violet behind the words, rose above the phone, teal low between them */
   body {
     background:
-      radial-gradient(ellipse var(--gw) 50% at 14% 36%, color-mix(in srgb, var(--au-violet-glow) 66%, transparent) 0, color-mix(in srgb, var(--au-violet-glow) 40%, transparent) 34%, color-mix(in srgb, var(--au-violet-glow) 13%, transparent) 68%, transparent 100%) no-repeat,
-      radial-gradient(ellipse var(--gw-2) 40% at 94% 6%, color-mix(in srgb, var(--au-rose-glow) 56%, transparent) 0, color-mix(in srgb, var(--au-rose-glow) 22%, transparent) 50%, transparent 100%) no-repeat,
-      radial-gradient(ellipse var(--gw-2) 26% at 56% 70%, color-mix(in srgb, var(--au-teal-glow) 42%, transparent) 0, color-mix(in srgb, var(--au-teal-glow) 15%, transparent) 55%, transparent 100%) no-repeat,
+      radial-gradient(ellipse var(--gw) 50% at 12% 36%, color-mix(in srgb, var(--au-violet-glow) 66%, transparent) 0, color-mix(in srgb, var(--au-violet-glow) 41%, transparent) 34%, color-mix(in srgb, var(--au-violet-glow) 14%, transparent) 68%, transparent 100%) no-repeat,
+      radial-gradient(ellipse var(--gw-2) 42% at 96% 4%, color-mix(in srgb, var(--au-rose-glow) 66%, transparent) 0, color-mix(in srgb, var(--au-rose-glow) 26%, transparent) 50%, transparent 100%) no-repeat,
+      radial-gradient(ellipse var(--gw-2) 27% at 54% 70%, color-mix(in srgb, var(--au-teal-glow) 52%, transparent) 0, color-mix(in srgb, var(--au-teal-glow) 18%, transparent) 55%, transparent 100%) no-repeat,
       var(--paper);
     background-size: 100% 1040px, 100% 1040px, 100% 1040px, auto;
   }
-  /* a glow field behind each section, in its own hue with a second light on the other side. It lies under the whole page
-     (below every word and card) and runs past its section's edges, so one light melts into the next without a seam. */
+  /* a glow field behind each section, in its own hue, with its second light on the other side. The fields lie under the
+     whole page (below every word and card) and run past their section's edges, so one light melts into the next: no seam. */
   .band-tint { background: none; }
   #privacy, #stages, #features, #pricing, #questions, .close { position: relative; }
   #privacy::before, #stages::before, #features::before, #pricing::before, #questions::before, .close::before {
-    content: ""; position: absolute; z-index: -1; inset: -170px 0; pointer-events: none;
+    content: ""; position: absolute; z-index: -1; inset: -200px 0; pointer-events: none;
     background:
-      radial-gradient(ellipse var(--gw) 46% at var(--gx) 46%, color-mix(in srgb, var(--glow) 62%, transparent) 0, color-mix(in srgb, var(--glow) 38%, transparent) 34%, color-mix(in srgb, var(--glow) 12%, transparent) 68%, transparent 100%),
-      radial-gradient(ellipse var(--gw-2) 36% at calc(100% - var(--gx)) 60%, color-mix(in srgb, var(--glow-2) 40%, transparent) 0, color-mix(in srgb, var(--glow-2) 14%, transparent) 55%, transparent 100%);
+      radial-gradient(ellipse var(--gw) 46% at var(--gx) 44%, color-mix(in srgb, var(--glow) 64%, transparent) 0, color-mix(in srgb, var(--glow) 40%, transparent) 34%, color-mix(in srgb, var(--glow) 14%, transparent) 68%, transparent 100%),
+      radial-gradient(ellipse var(--gw-2) 36% at calc(100% - var(--gx)) 62%, color-mix(in srgb, var(--glow-2) 50%, transparent) 0, color-mix(in srgb, var(--glow-2) 18%, transparent) 55%, transparent 100%);
   }
 
-  /* headings: a short bar of the section's light above each one */
+  /* headings: a short bar of the section's two lights above each one */
   .band h2 { position: relative; }
-  .band h2::before { content: ""; position: absolute; left: 0; top: -18px; width: 44px; height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--lit), color-mix(in srgb, var(--lit) 40%, var(--glow))); box-shadow: 0 0 18px color-mix(in srgb, var(--lit) 70%, transparent); }
+  .band h2::before { content: ""; position: absolute; left: 0; top: -18px; width: 48px; height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--lit), var(--lit-2)); box-shadow: 0 0 18px color-mix(in srgb, var(--lit) 70%, transparent); }
   .band .vow h2::before { content: none; }
-  .close h2::before { left: calc(50% - 22px); }
+  .close h2::before { left: calc(50% - 24px); }
 
-  /* glass: a veil of the section's pastel over whatever light is behind, a bright hairline edge in the same hue, a
-     highlight along the top and a deep shadow under it */
+  /* glass: a veil of pastel over whatever light is behind, a bright hairline edge in the same hue, a highlight along the
+     top and a deep shadow under it */
   .vow, .promises li, .stage, .plan, .pro, .doc .note, .hero .soon, .close .soon, .btn-quiet {
-    border-color: color-mix(in srgb, var(--lit) 46%, transparent);
-    background: linear-gradient(150deg, color-mix(in srgb, var(--lit) 20%, transparent) 0, color-mix(in srgb, var(--lit) 9%, transparent) 52%, color-mix(in srgb, var(--lit) 14%, transparent) 100%);
+    border-color: color-mix(in srgb, var(--lit) 48%, transparent);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--lit) 22%, transparent) 0, color-mix(in srgb, var(--lit) 10%, transparent) 52%, color-mix(in srgb, var(--lit) 15%, transparent) 100%);
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 20%, transparent), 0 26px 50px -28px var(--scrim);
   }
   /* the privacy panel: lit from above in rose, violet and apricot in its lower corners */
   .vow {
     background:
-      radial-gradient(ellipse 66% 64% at 50% -6%, color-mix(in srgb, var(--au-rose-glow) 56%, transparent) 0, color-mix(in srgb, var(--au-rose-glow) 20%, transparent) 56%, transparent 100%),
-      radial-gradient(ellipse 52% 62% at 0 100%, color-mix(in srgb, var(--au-violet-glow) 50%, transparent) 0, transparent 100%),
-      radial-gradient(ellipse 52% 62% at 100% 100%, color-mix(in srgb, var(--au-apricot-glow) 40%, transparent) 0, transparent 100%),
+      radial-gradient(ellipse 66% 64% at 50% -6%, color-mix(in srgb, var(--au-rose-glow) 44%, transparent) 0, color-mix(in srgb, var(--au-rose-glow) 16%, transparent) 56%, transparent 100%),
+      radial-gradient(ellipse 52% 62% at 0 100%, color-mix(in srgb, var(--au-violet-glow) 52%, transparent) 0, transparent 100%),
+      radial-gradient(ellipse 52% 62% at 100% 100%, color-mix(in srgb, var(--au-apricot-glow) 44%, transparent) 0, transparent 100%),
       color-mix(in srgb, var(--lit) 9%, transparent);
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 24%, transparent), 0 40px 80px -40px var(--scrim), 0 0 70px -30px color-mix(in srgb, var(--lit) 60%, transparent);
   }
   .promises li:nth-child(odd) { --glow: var(--au-lavender-glow); --lit: var(--au-lavender-lit); }
   .promises li:nth-child(even) { --glow: var(--au-teal-glow); --lit: var(--au-teal-lit); }
-  .promises li { background: linear-gradient(150deg, color-mix(in srgb, var(--lit) 22%, var(--card)) 0, color-mix(in srgb, var(--lit) 10%, var(--card)) 100%); }
+  .promises li { background: linear-gradient(150deg, color-mix(in srgb, var(--lit) 24%, var(--card)) 0, color-mix(in srgb, var(--lit) 11%, var(--card)) 100%); }
 
   /* icon chips: small lights, each its own hue */
   .chip-ico, .vow > .chip-ico, .pro-list .chip-ico {
@@ -349,36 +351,44 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .btn-primary:hover { background: linear-gradient(120deg, color-mix(in srgb, var(--au-sky-lit) 82%, var(--ink)) 0, color-mix(in srgb, var(--primary) 82%, var(--ink)) 46%, color-mix(in srgb, var(--au-rose-lit) 82%, var(--ink)) 100%); }
   .btn-quiet:hover, .top-nav a:hover { background: color-mix(in srgb, var(--lit) 18%, transparent); }
 
-  /* the hero's phone stands in front of its own lights: rose and violet behind it, teal at its foot */
+  /* the hero's phone stands in front of its own lights: rose behind its shoulder, violet low on the other side, teal at its foot */
   .hero-art { --glow: var(--au-rose-glow); --lit: var(--au-rose-lit); }
-  .hero-art::before { width: min(560px, 124vw); background: radial-gradient(circle closest-side, color-mix(in srgb, var(--au-rose-glow) 64%, transparent) 0, color-mix(in srgb, var(--au-violet-glow) 46%, transparent) 46%, color-mix(in srgb, var(--au-violet-glow) 15%, transparent) 76%, transparent 100%); }
-  .hero-art::after { width: min(320px, 70vw); right: auto; left: max(-6%, calc(50% - 300px)); top: auto; bottom: -4%; background: radial-gradient(circle closest-side, color-mix(in srgb, var(--au-teal-glow) 66%, transparent) 0, color-mix(in srgb, var(--au-teal-glow) 24%, transparent) 58%, transparent 100%); }
+  .hero-art::before, .hero-art::after { border-radius: 0; }
+  .hero-art::before {
+    width: min(620px, 132vw);
+    background:
+      radial-gradient(ellipse 40% 40% at 60% 36%, color-mix(in srgb, var(--au-rose-glow) 78%, transparent) 0, color-mix(in srgb, var(--au-rose-glow) 44%, transparent) 46%, color-mix(in srgb, var(--au-rose-glow) 13%, transparent) 76%, transparent 100%),
+      radial-gradient(ellipse 42% 42% at 42% 58%, color-mix(in srgb, var(--au-violet-glow) 70%, transparent) 0, color-mix(in srgb, var(--au-violet-glow) 36%, transparent) 50%, transparent 100%);
+  }
+  .hero-art::after { --sea: color-mix(in srgb, var(--au-teal-glow) 76%, var(--au-teal-lit)); width: min(340px, 74vw); right: auto; left: max(-8%, calc(50% - 320px)); top: auto; bottom: -6%; background: radial-gradient(circle closest-side, color-mix(in srgb, var(--sea) 66%, transparent) 0, color-mix(in srgb, var(--sea) 26%, transparent) 56%, transparent 100%); }
   /* phones: a glass bezel that catches its light, and that light on the ground under it */
   .phone {
-    border-color: color-mix(in srgb, var(--lit) 52%, transparent);
-    background: linear-gradient(155deg, color-mix(in srgb, var(--lit) 34%, var(--card)) 0, var(--card) 36%, color-mix(in srgb, var(--glow) 44%, var(--card)) 100%);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 30%, transparent), 0 30px 48px -22px color-mix(in srgb, var(--lit) 34%, transparent), 0 30px 50px -26px var(--scrim);
+    border-color: color-mix(in srgb, var(--lit) 54%, transparent);
+    background: linear-gradient(155deg, color-mix(in srgb, var(--lit) 36%, var(--card)) 0, var(--card) 36%, color-mix(in srgb, var(--glow) 46%, var(--card)) 100%);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 30%, transparent), 0 30px 48px -22px color-mix(in srgb, var(--lit) 36%, transparent), 0 30px 50px -26px var(--scrim);
   }
-  .shots .phone:nth-child(4n+2) { --glow: var(--au-lavender-glow); --lit: var(--au-lavender-lit); }
-  .shots .phone:nth-child(4n+3) { --glow: var(--au-teal-glow); --lit: var(--au-teal-lit); }
-  .shots .phone:nth-child(4n) { --glow: var(--au-apricot-glow); --lit: var(--au-apricot-lit); }
+  /* what it does: four phones, four lights, and each screen's name in the light of its phone */
+  .shots .phone:nth-child(4n+2), .caps li:nth-child(4n+2) { --glow: var(--au-lavender-glow); --lit: var(--au-lavender-lit); }
+  .shots .phone:nth-child(4n+3), .caps li:nth-child(4n+3) { --glow: var(--au-teal-glow); --lit: var(--au-teal-lit); }
+  .shots .phone:nth-child(4n), .caps li:nth-child(4n) { --glow: var(--au-apricot-glow); --lit: var(--au-apricot-lit); }
+  .caps h3 { color: color-mix(in srgb, var(--lit) 58%, var(--ink)); }
   .shots { scrollbar-color: color-mix(in srgb, var(--lit) 50%, transparent) transparent; }
 
   /* life stages: each card is glass in its own stage's colours ([data-stage] sets --hue-p, --hue-a and --lit) */
   .stage {
     --card: color-mix(in srgb, var(--hue-p) 34%, var(--paper));
-    background: linear-gradient(160deg, color-mix(in srgb, var(--hue-p) 62%, transparent) 0, color-mix(in srgb, var(--hue-p) 30%, transparent) 50%, color-mix(in srgb, var(--hue-a) 40%, transparent) 100%), color-mix(in srgb, var(--lit) 8%, transparent);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--hue-p) 60%, transparent) 0, color-mix(in srgb, var(--hue-p) 28%, transparent) 50%, color-mix(in srgb, var(--hue-a) 27%, transparent) 100%), color-mix(in srgb, var(--lit) 7%, transparent);
     border-color: color-mix(in srgb, var(--lit) 56%, transparent);
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 22%, transparent), 0 26px 46px -26px var(--scrim), 0 18px 40px -24px color-mix(in srgb, var(--lit) 40%, transparent);
   }
 
   /* pricing: three glass plans (sky, apricot, lavender) and what Pro adds in rose */
-  .plans > .plan:nth-child(3n+1) { --glow: var(--au-sky-glow); --lit: var(--au-sky-lit); }
-  .plans > .plan:nth-child(3n) { --glow: var(--au-lavender-glow); --lit: var(--au-lavender-lit); }
-  .plan { background: linear-gradient(180deg, color-mix(in srgb, var(--glow) 46%, transparent) 0, color-mix(in srgb, var(--lit) 8%, transparent) 62%); }
-  .plan-best { border-color: var(--lit); background: linear-gradient(180deg, color-mix(in srgb, var(--glow) 66%, transparent) 0, color-mix(in srgb, var(--lit) 11%, transparent) 70%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 26%, transparent), 0 26px 50px -28px var(--scrim), 0 0 46px -14px color-mix(in srgb, var(--lit) 55%, transparent); }
-  .plan-badge { background: linear-gradient(120deg, var(--lit), color-mix(in srgb, var(--lit) 62%, var(--au-rose-lit))); color: var(--paper); box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--lit) 70%, transparent); }
-  .pro { --glow: var(--au-rose-glow); --lit: var(--au-rose-lit); background: linear-gradient(140deg, color-mix(in srgb, var(--au-rose-glow) 52%, transparent) 0, color-mix(in srgb, var(--au-violet-glow) 30%, transparent) 55%, color-mix(in srgb, var(--au-apricot-glow) 36%, transparent) 100%), color-mix(in srgb, var(--lit) 7%, transparent); }
+  .plans > .plan:nth-child(3n+1) { --glow: var(--au-sky-glow); --lit: var(--au-sky-lit); --glow-2: var(--au-teal-glow); }
+  .plans > .plan:nth-child(3n) { --glow: var(--au-lavender-glow); --lit: var(--au-lavender-lit); --glow-2: var(--au-sky-glow); }
+  .plan { background: linear-gradient(165deg, color-mix(in srgb, var(--glow) 50%, transparent) 0, color-mix(in srgb, var(--glow) 26%, transparent) 55%, color-mix(in srgb, var(--glow-2) 30%, transparent) 100%), color-mix(in srgb, var(--card) 66%, transparent); }
+  .plan-best { border-color: var(--lit); background: linear-gradient(165deg, color-mix(in srgb, var(--glow) 50%, transparent) 0, color-mix(in srgb, var(--glow) 30%, transparent) 55%, color-mix(in srgb, var(--glow-2) 28%, transparent) 100%), color-mix(in srgb, var(--lit) 8%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 26%, transparent), 0 26px 50px -28px var(--scrim), 0 0 46px -14px color-mix(in srgb, var(--lit) 55%, transparent); }
+  .plan-badge { background: linear-gradient(120deg, var(--lit), color-mix(in srgb, var(--lit) 55%, var(--au-rose-lit))); color: var(--paper); box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--lit) 70%, transparent); }
+  .pro { --glow: var(--au-rose-glow); --lit: var(--au-rose-lit); background: linear-gradient(140deg, color-mix(in srgb, var(--au-rose-glow) 56%, transparent) 0, color-mix(in srgb, var(--au-violet-glow) 34%, transparent) 55%, color-mix(in srgb, var(--au-apricot-glow) 40%, transparent) 100%), color-mix(in srgb, var(--lit) 7%, transparent); }
 
   /* thin lines: a ribbon of the lights instead of one grey */
   .orgs, .foot { border-color: transparent; background-origin: border-box; background-repeat: no-repeat; background-size: 100% 1px; }
@@ -387,6 +397,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .trio { border-top-color: color-mix(in srgb, var(--lit) 36%, transparent); }
   .q, .q:last-child, .q:nth-last-child(2) { border-color: color-mix(in srgb, var(--lit) 40%, transparent); }
   .q summary svg { color: var(--lit); }
+  .q:nth-child(even) summary svg { color: var(--lit-2); }
   .notice { background: color-mix(in srgb, var(--card) 90%, transparent); border-color: color-mix(in srgb, var(--lit) 50%, transparent); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 18%, transparent), var(--sh-lift); }
 }
 
