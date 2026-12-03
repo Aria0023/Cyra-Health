@@ -63,12 +63,17 @@ export async function loadAppData() {
     const base = constants.PALETTES.periods[0];
     const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
     const PALETTE_KEYS = ["primary", "accent", "paper", "card", "ink", "soft", "line"];
+    /* dark-dusk (the website's dark scheme, "Dusk with light cards"): six of the app's own UI palettes by id, each as
+       its deep light-scheme primary and its pastel dark-scheme primary, for the pastel cards and icon circles. */
+    const DUSK_HUES = [["periwinkle", "periods"], ["sky", "periods"], ["lavender", "peri"], ["seafoam", "peri"], ["rose", "preg"], ["apricot", "preg"]];
+    const hue = ([id, stage]) => { const p = constants.PALETTES[stage].find((x) => x.id === id); if (!p) throw new Error(`[solia] the app has no "${id}" palette any more: update the website`); return [id, { light: p.primary, dark: p.dark.primary }]; };
     cached = {
       tokens: {
         palette: { light: pick(base, PALETTE_KEYS), dark: pick(base.dark, PALETTE_KEYS), id: base.id },
         scheme: { light: { ...constants.SCHEME_TOKENS.light }, dark: { ...constants.SCHEME_TOKENS.dark } },
         shape: { ...constants.STYLE_SHAPE.soft },
         stages: Object.fromEntries(STAGES.map((s) => [s.key, palette(s)])),
+        hues: Object.fromEntries(DUSK_HUES.map(hue)),
       },
       stages: STAGES.map((s) => ({ key: s.key, label: s.card, sub: onboarding.STAGE_CARDS.find(([l]) => l === s.card)[1], art: svg(art.default, { k: s.key }) })),
       icons: Object.fromEntries(ICONS.map((name) => [name, svg(icon.default, { name, size: 22 })])),

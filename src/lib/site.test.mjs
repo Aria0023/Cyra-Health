@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
-import { siteDark, mixHex } from "../../site/build/tokens.mjs";
+import { siteDark, mixHex, duskStops, DUSK } from "../../site/build/tokens.mjs";
 import { loadAppData, siteUrl } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
@@ -406,18 +406,32 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   const viz = new Set([...Object.values(RAMPS), ...Object.values(RAMPS_DARK)].flat(Infinity).concat(SOFT_RAMP.light, SOFT_RAMP.dark, FAMILIES.flatMap((f) => Object.values(f).filter((v) => typeof v === "string" && v.startsWith("#")))).map((v) => String(v).toLowerCase()));
   const used = new Set((CSS.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
   const ui = new Set([...Object.values(PALETTES).flat().flatMap((p) => [...Object.values(p), ...Object.values(p.dark)]), ...Object.values(SCHEME_TOKENS.light), ...Object.values(SCHEME_TOKENS.dark)].filter((v) => typeof v === "string").flatMap((v) => v.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
-  // the site's lighter dark surfaces (2026-12-02) are the app's dark tokens mixed toward its own dark primary, nothing else
-  const lifted = siteDark(D.tokens);
-  assert.equal(lifted["--paper"], mixHex(base.dark.paper, base.dark.primary, 0.05));
-  assert.equal(lifted["--card"], mixHex(base.dark.card, base.dark.primary, 0.24));
-  assert.equal(lifted["--edge"], mixHex(SCHEME_TOKENS.dark["--edge"], base.dark.primary, 0.3));
-  assert.equal(lifted["--soft"], mixHex(base.dark.soft, base.dark.ink, 0.75));
-  assert.equal(lifted["--hue-p"], base.primary); assert.equal(lifted["--hue-a"], base.accent);
-  for (const [k, p] of Object.entries(stage)) assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${p.primary};--hue-a:${p.accent}}`), `${k}: its own deeper colours tint its card in dark`);
+  /* ---- dark-dusk: the website's dark scheme, "Dusk with light cards" (2026-12-03). Every hex it adds is pinned here: the
+     four stops of the dusk page are the app's light-scheme Periwinkle, Lavender and Rose primaries mixed a step toward
+     its light ink (the only generated mixes); everything else is an app UI token, used as it is. ---- */
+  const dusk = siteDark(D.tokens), stops = duskStops(D.tokens);
+  const lavender = stagePalettes("peri", "Perimenopause")[0].primary, rose = stagePalettes("preg", "Pregnancy")[0].primary;
+  assert.deepEqual({ ...DUSK }, { deepen: 0.16, violet: 0.5, plum: 0.55 });
+  assert.deepEqual(stops, [mixHex(mixHex(base.primary, lavender, 0.5), base.ink, 0.16), mixHex(lavender, base.ink, 0.16), mixHex(mixHex(lavender, rose, 0.55), base.ink, 0.16), mixHex(rose, base.ink, 0.16)]);
+  assert.deepEqual([dusk["--dusk-1"], dusk["--dusk-2"], dusk["--dusk-3"], dusk["--dusk-4"], dusk["--paper"]], [...stops, stops[0]], "the page is the four stops, and its paper (the browser's theme colour) the first");
+  assert.equal(siteContext(D).theme.dark, stops[0]);
+  // text on the page is the app's white and its dark-scheme ink; a card gets the app's light tokens back
+  assert.deepEqual([dusk["--ink"], dusk["--soft"], dusk["--line"], dusk["--primary"], dusk["--card"], dusk["--night"]], [base.card, base.dark.ink, base.dark.soft, base.card, base.card, base.dark.paper]);
+  assert.deepEqual([dusk["--day-ink"], dusk["--day-soft"], dusk["--day-line"], dusk["--day-paper"], dusk["--day-edge"], dusk["--day-primary"], dusk["--day-accent"]], [base.ink, base.soft, base.line, base.paper, SCHEME_TOKENS.light["--edge"], base.primary, base.accent]);
+  // six of the app's palettes, each as its deep light-scheme primary and its pastel dark-scheme primary
+  const hues = { periwinkle: PALETTES.periods[0], sky: PALETTES.periods[1], lavender: PALETTES.peri[0], seafoam: PALETTES.peri[1], rose: PALETTES.preg[0], apricot: PALETTES.preg[2] };
+  assert.deepEqual(Object.keys(D.tokens.hues), Object.keys(hues));
+  for (const [id, p] of Object.entries(hues)) { assert.equal(p.id, id); assert.equal(dusk[`--${id}-deep`], p.primary, `${id}: deep`); assert.equal(dusk[`--${id}-pastel`], p.dark.primary, `${id}: pastel`); }
+  // each life-stage card: its own stage's deep colours for its drawing and its pastel ones for its surface
+  for (const [k, p] of Object.entries(stage)) assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${p.primary};--hue-a:${p.accent};--pastel-p:${p.dark.primary};--pastel-a:${p.dark.accent}}`), `${k}: its own colours`);
   assert.equal(mixHex("#000000", "#FFFFFF", 0.5), "#808080");
-  for (const k of ["--wash-a", "--wash-b", "--wash-c"]) assert.match(lifted[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is the app's wash, stronger`);
-  assert.ok(tokens.includes(`--paper:${lifted["--paper"]};--card:${lifted["--card"]}`), "the lift comes after the app's own dark tokens");
-  for (const v of [lifted["--paper"], lifted["--card"], lifted["--edge"], lifted["--soft"]]) ui.add(v.toLowerCase());
+  assert.ok(tokens.includes(`--dusk-1:${stops[0]}`) && tokens.indexOf(`--dusk-1:${stops[0]}`) > tokens.indexOf(`--paper:${base.dark.paper}`), "the dusk comes after the app's own dark tokens");
+  // the page stays deep enough for its light text: white and the quiet ink both reach AA on every stop
+  const lum = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  for (const stop of stops) { assert.ok(ratio(dusk["--ink"], stop) >= 6, `white on ${stop}`); assert.ok(ratio(dusk["--soft"], stop) >= 4.5, `quiet text on ${stop}`); assert.ok(ratio(dusk["--card"], stop) >= 6, `a white card stands clear of ${stop}`); }
+  for (const v of stops) ui.add(v.toLowerCase());
+  /* ---- end dark-dusk ---- */
   for (const c of used) assert.ok(ui.has(c), `${c} in the site's CSS is not a UI token`);
   for (const c of used) assert.ok(!viz.has(c) || ui.has(c), `${c} is a data-viz colour`);
   assert.ok(!/--ramp-|--fam-/.test(CSS));
