@@ -11,10 +11,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1");
 
 test("FREE_PLAN is the D1 entitlements object", () => {
-  assert.deepEqual(FREE_PLAN, { tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false });
+  assert.deepEqual(FREE_PLAN, { tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, detailedReport: false });
   assert.ok(Object.isFrozen(FREE_PLAN));
   assert.equal(PLAN, FREE_PLAN);
-  assert.deepEqual([...PLAN_FEATURES], ["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos"]);
+  assert.deepEqual([...PLAN_FEATURES], ["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "detailedReport"]);
   assert.ok(Object.isFrozen(PLAN_FEATURES));
 });
 
@@ -129,4 +129,12 @@ test("calm R8: PRO_PLAN from an owned purchase; proDev wins; aiChat fails closed
     assert.equal(can("cloudBackup", p), true, "calm R9: the encrypted account backup is part of Pro");
   }
   assert.equal(can("cloudBackup", planFor({}, false)), false, "never on the free plan");
+});
+
+test("the detailed report is part of Pro (and of the QA unlock), never of the free plan; the basic PDF stays free", () => {
+  assert.equal(can("detailedReport"), false);
+  assert.equal(can("detailedReport", { ...FREE_PLAN, detailedReport: "yes" }), false, "fails closed");
+  assert.equal(can("detailedReport", PRO_PLAN), true);
+  assert.equal(can("detailedReport", DEV_PRO_PLAN), true);
+  for (const p of [FREE_PLAN, PRO_PLAN, DEV_PRO_PLAN]) { assert.equal(can("pdfExport", p), true); assert.equal(p.pdfExportsPerMonth, null); }
 });

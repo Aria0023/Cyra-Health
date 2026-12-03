@@ -64,7 +64,7 @@ const avg = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : nul
 export { cleanQuestions, addQuestion, removeQuestion, QUESTIONS_MAX, QUESTION_LEN };
 
 /* ---------- the model ---------- */
-const lifeStage = (stage, stageName) => (stage === "preg" ? "Pregnancy" : stage === "peri" ? (stageName === "Menopause" ? "Menopause" : "Perimenopause") : stageName === "Trying to Conceive" ? "Trying to conceive" : "My Cycle");
+export const lifeStage = (stage, stageName) => (stage === "preg" ? "Pregnancy" : stage === "peri" ? (stageName === "Menopause" ? "Menopause" : "Perimenopause") : stageName === "Trying to Conceive" ? "Trying to conceive" : "My Cycle");
 const bucketOf = (cd) => CD_BUCKETS.findIndex(([a, b]) => cd >= a && cd <= b);
 
 function cyclesPart(sorted, today, cycleFlags, here) {

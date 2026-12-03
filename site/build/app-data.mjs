@@ -84,7 +84,7 @@ export async function loadAppData() {
         freeWeekHelp: feedback.helpItems({ trialGate: false }).find((i) => i.id === "free-week").a,
         freeKeeps: pro.FREE_KEEPS_TRIAL,
       },
-      pro: { adds: pro.proAddsFor(!!F.ai, !!F.cloudBackup, true).map(([ic, title, body]) => ({ icon: ic, title, body })) },
+      pro: { adds: pro.proAddsFor(!!F.ai, !!F.cloudBackup, true, true).map(([ic, title, body]) => ({ icon: ic, title, body })) },
       privacy: {
         copy: { intro: flows.FLOW_COPY.intro, label: flows.FLOW_COPY.label, names: { ...flows.FLOW_COPY.names }, lines: { ...flows.FLOW_COPY.lines }, short: { ...flows.FLOW_COPY.short }, other: { ...flows.FLOW_COPY.other }, states: { ...flows.FLOW_COPY.states }, summary: flows.FLOW_COPY.details.summary, backupLocked: flows.FLOW_COPY.details.backupLocked },
         whoKnows: purchase.STORE_LINES.whoKnows, restoreNone: purchase.STORE_LINES.restoredNone,

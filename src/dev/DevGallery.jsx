@@ -6,6 +6,8 @@ import { stagePalettes, vizVars } from "../lib/constants.js";
 import { paletteFor, paletteVars, applyDocumentScheme, SYSTEM_DARK_QUERY, STYLES, cleanStyle } from "../lib/appearance.js";
 import AutoTrackedCard from "../components/AutoTrackedCard.jsx";
 import ProSheet from "../components/ProSheet.jsx";
+import DetailedReportCard from "../components/DetailedReportCard.jsx";
+import { detailedModel } from "../lib/detailedReport.js";
 import { AskSoliaCard, WriteUpHomeCard } from "../components/ai/AiParts.jsx";
 import { MealPhotosCard } from "../components/ai/MealPhoto.jsx";
 import { storeFor } from "../lib/purchase.js";
@@ -33,7 +35,7 @@ const DEMO_PLUGIN = {
 const DEMO_STORE = storeFor({ platform: "ios", plugin: DEMO_PLUGIN, apiKey: "demo" });
 /* A pretend promotion, as the portal would publish it (lib/promos.js); its prices come from the pretend store's offering. */
 const DEMO_PROMO = Object.freeze({ id: "promo_demo01", offeringId: "spring_demo", platforms: ["ios", "android", "web"], audience: { who: "everyone", stages: [] }, startsAt: "2026-01-01T00:00:00.000Z", endsAt: "2099-01-01T00:00:00.000Z", banner: { title: "A calmer start to spring", body: "A longer free trial on the yearly plan, for a little while." } });
-import { localDay } from "../lib/engine.js";
+import { localDay, seed } from "../lib/engine.js";
 
 /* The design-system gallery (calm R1): every v2 component in the stage accent picked here, light or dark. Present
    only in a build whose VITE_FEATURES names devGallery (or "all"): main.jsx imports this file behind the build-time
@@ -50,6 +52,8 @@ const TABS = [{ id: "home", label: "Home", icon: "home" }, { id: "body", label: 
 const LOG_ITEMS = [["pulse", "Symptoms"], ["drop", "Period"], ["moon", "Sleep"], ["smile", "Mood"], ["move", "Move"], ["pill", "Meds"], ["note", "Note"]];
 const BARS = [2, 3, 2, 4, 3, 1, 2, 3, 4, 4, 2, 3, 1, 2];
 const row = (metric, label, word, phrase, extra = {}) => ({ metric, label, word, phrase, phase: "luteal", also: [], note: null, present: true, ...extra });
+/* A small made-up log for the detailed report card (the demo seed's 75 days and one item she is trying). */
+const DETAIL_DEMO = { days: seed(), stage: "peri", stageName: "Perimenopause", meds: [{ id: 1, name: "Magnesium", kind: "supp", started: "2026-10-01" }] };
 const AUTO_DEMO = {
   sourceId: "healthkit", sourceName: "Apple Watch · Health app", onDevice: true, syncedAt: Date.now() - 2 * 3600000, fresh: true, demo: true, platform: "web",
   rows: [row("sleep", "Sleep", "usual", "at your usual"), row("temp", "Temperature", "usual", "at your usual", { also: ["Oura Ring"] }), row("hrv", "HRV", "lower", "lower, usual for your luteal days"), row("rhr", "Resting HR", "usual", "at your usual")],
@@ -135,6 +139,12 @@ export default function DevGallery() {
         {["noserver", "signin", "pro", "off", "on"].map((st) => (
           <MealPhotosCard key={st} id={`dg-meal-${st}`} title={`Meal photos (${st})`} state={st} showCal={false} left={st === "on" ? "56 of 60 meal photos left this month." : null} onSignIn={() => {}} onPro={() => {}} onTurnOn={() => {}} onFile={() => {}} onCal={() => {}} onHide={() => {}} />
         ))}
+
+        {/* 2026-12-03: the Report's "Detailed report" card (Pro) without Pro and with it. Illustrative: "See Pro" does nothing
+            here; the Pro one builds a real file from a small made-up log on this device, and nothing is sent. */}
+        <h2 className="section-lab">Detailed report card, each state</h2>
+        <DetailedReportCard id="dg-detail-pro" title="Detailed report (without Pro)" pro={false} onPro={() => {}} />
+        <DetailedReportCard id="dg-detail-on" title="Detailed report (Pro)" pro build={(o) => detailedModel({ ...DETAIL_DEMO, today: localDay(), ...o })} writeUp={{ writeup: "Hot flashes came up on 9 days.", day: null }} />
 
         <Card level={2} hero eyebrow="Today's small step" title="A two-minute breathing practice" icon="breath" tint="mind" badge={<Chip variant="pro" />}>
           <p style={{ margin: "0 0 12px", color: "var(--soft)" }}>You logged a rough night. Slow breathing can make the afternoon feel steadier.</p>

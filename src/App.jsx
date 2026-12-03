@@ -71,7 +71,7 @@ import { seed, fmt, addDays, routeIntake, insights, predict, whyNoPrediction, cy
 import { DEFAULT_APPEARANCE, DEFAULT_STYLE, SYSTEM_DARK_QUERY, cleanAppearance, cleanStyle, resolveScheme, paletteFor, paletteVars, applyDocumentScheme } from "./lib/appearance.js";
 import { API_BASE, apiPost, hasServer } from "./lib/api.js";
 import { DEMO_WEARABLES, VIA_SERVER, SOURCES, SOURCES_HERE, SERVER_IDS, connectSource, syncSource, disconnectSource, drainTerra, disconnectHelp } from "./lib/wearables.js";
-import { makeAdapters, mergeSourceRows as mergeRows, cleanNightSkips, cleanConfirmations, cleanTrackStats, cleanSourceExtras, noteSource, skipNight, unskipNight, confirmDay, isConfirmed, noteConfirmation, setPreferred, dropSourceRows, liveSources } from "./lib/sources.js";
+import { makeAdapters, mergeSourceRows as mergeRows, cleanNightSkips, cleanConfirmations, cleanTrackStats, cleanSourceExtras, noteSource, skipNight, unskipNight, confirmDay, isConfirmed, noteConfirmation, setPreferred, dropSourceRows, liveSources, sourceMeta } from "./lib/sources.js";
 import { signalsFor, autoCardModel, skipLabel, CONFIRM_BODY, sourceRows, preferRows, howGoing } from "./lib/autoTracked.js";
 import { confirmDueAt } from "./lib/confirmNight.js";
 import AutoTrackedCard from "./components/AutoTrackedCard.jsx";
@@ -188,6 +188,8 @@ import TodayScreen from "./screens/TodayScreen.jsx";
 import CalendarScreen from "./screens/CalendarScreen.jsx";
 import PatternsScreen from "./screens/PatternsScreen.jsx";
 import ReportScreen from "./screens/ReportScreen.jsx";
+import DetailedReportCard from "./components/DetailedReportCard.jsx";
+import { detailedModel } from "./lib/detailedReport.js";
 import { ShopContext, ShopEntryCard, ShopPage, ShopLink, ShopCoach } from "./components/Shop.jsx";
 import SHOP_IMAGES from "./config/shop-images.json";
 import SHOP_REVIEWED from "./config/shop-reviewed.json";
@@ -804,6 +806,16 @@ export default function CyraDemo() {
     questions: visitQuestions, picked, appendix, paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
     // Passive tracking S2 (plan §2.7): the cycle table and the skipped-nights count, only when temperature nights exist.
     wear: signals && signals.hasTemps ? { cycles: signals.table, skipped: signals.skipped } : null,
+  });
+  /* The detailed report's model (Pro, lib/detailedReport.js): her log over the months she picks, with each module's part
+     only while that module is on (PCOS, POTS unlocked and on, a connected glucose app), nightly device readings only while
+     a source has rows, and her saved weekly write-up only when she ticks it. No name, no notes. Built and drawn on the
+     device; nothing here is sent. */
+  const buildDetailed = ({ months, questions = null, writeUp = null } = {}) => detailedModel({
+    days, stage, stageName, today: todayIso, months, cycleFlags, meds, medLog, bodyLog, moodLog, labs, mealsOn: mealsHere, pcosOn: pcosHere,
+    pots: pots?.on === true && !isLockedPots(pots) ? pots : null, glucose: glucoseLog.apps.length > 0 ? glucoseLog : null, glucoseUnit: unitsOf(bodyPrefs, typeof navigator !== "undefined" ? navigator.language : "").glucoseUnit,
+    wear: signals ? { nightly: signals.nightly, names: [...new Set(wearData.map((r) => r && r.sourceId).filter(Boolean))].map((id) => sourceMeta(id, isNative() ? platform() : "web").name) } : null,
+    questions, writeUp, paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
   });
   // PDFs left this month (null = unlimited, the shipping plan) and the tally after one more (null while unlimited: nothing stored).
   const pdfNow = new Date(todayIso + "T12:00:00");
@@ -2091,14 +2103,14 @@ export default function CyraDemo() {
   useLayoutEffect(() => { applyDocumentLocale(document, uiLang); }, [uiLang]);
   useEffect(() => { if (!showSettings) setSettingsFocus(null); }, [showSettings]);
 
-  /* Phone: a backup copy, appointment PDF (solia-health-summary-*.pdf; cyra-* and heard-health-* from builds before the renames), POTS report or POTS spreadsheet an interrupted share left in the
+  /* Phone: a backup copy, appointment PDF (solia-health-summary-*.pdf; cyra-* and heard-health-* from builds before the renames), detailed report (solia-health-detailed-*.pdf), POTS report or POTS spreadsheet an interrupted share left in the
      app's cache (app closed or killed while the share sheet was open). Run at every launch,
      before and whether or not the record loads (no share can be under way in a freshly
      started app), and by Delete everything and Start over once they reach this device's
      clean-up. Only the app's own export names (all three prefixes) match; nothing else in the cache is touched. */
   const sweepBackupCache = async () => {
     const { files = [] } = await Filesystem.readdir({ path: "", directory: Directory.Cache });
-    for (const f of files) { const n = typeof f === "string" ? f : f?.name; if (/^(cyra-(backup-.*\.cyra\.json|(report|summary|data)-\d{4}-\d{2}-\d{2}\.(pdf|csv))|(heard|solia)-health-(backup-\d{4}-\d{2}-\d{2}\.json|(report|summary|data)-\d{4}-\d{2}-\d{2}\.(pdf|csv)))$/.test(n || "")) await Filesystem.deleteFile({ path: n, directory: Directory.Cache }).catch(() => {}); }
+    for (const f of files) { const n = typeof f === "string" ? f : f?.name; if (/^(cyra-(backup-.*\.cyra\.json|(report|summary|data)-\d{4}-\d{2}-\d{2}\.(pdf|csv))|(heard|solia)-health-(backup-\d{4}-\d{2}-\d{2}\.json|(report|summary|data|detailed)-\d{4}-\d{2}-\d{2}\.(pdf|csv)))$/.test(n || "")) await Filesystem.deleteFile({ path: n, directory: Directory.Cache }).catch(() => {}); }
   };
   const exportBackup = async (passphrase) => {
     holdLock(); // the download / share sheet hides the page for a moment: not a reason to lock
@@ -3465,7 +3477,8 @@ export default function CyraDemo() {
             {appIs("patterns") && patternsView()}
             {appIs("report") && <ReportScreen ins={ins} lens6={cyc.lens6} stage={stage} stageName={stageName} buildEmail={buildEmail} ping={ping} showTable={showTable} setShowTable={setShowTable} potsOn={potsTab && potsOk} todayIso={todayIso} appt={upcoming[0] || null} daysUntil={daysUntil} goTab={goTab} setShowAppts={setShowAppts} scoreOn={scoreOn} scoreColor={scoreColor} scheme={scheme} fert={ttc && fertOn ? { unit: tempUnit } : null} buildVisit={buildVisit} pdfLeft={pdfLeft} onPdfMade={onPdfMade} pdfLimit={PLAN.pdfExportsPerMonth} onHandoff={holdLock} mealsK={mealsHere ? mealCounts(bodyLog, addDays(todayIso, -29), todayIso).notes : 0}
               buildSummary={buildClinician} hasName={!!firstName} accentHex={(stagePal || orgUi.theme).primary} questions={visitQuestions} setQuestions={setVisitQuestions}
-              aiWriteUp={offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null} />}
+              aiWriteUp={offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null}
+              detailCard={<DetailedReportCard pro={can("detailedReport", planLive)} onPro={() => setProOpen(true)} build={buildDetailed} writeUp={offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null} accentHex={(stagePal || orgUi.theme).primary} ping={ping} onHandoff={holdLock} native={isNative()} />} />}
             {appIs("mind") && mindView()}
             {appIs("practices") && practicesView()}
             {appIs("ask") && journeyView()}
@@ -3490,11 +3503,11 @@ export default function CyraDemo() {
       {partnerOpen && partnerShown && <PartnerSheet prefs={partnerShare} setPrefs={setPartnerPrefs} pred={pred} ttc={ttc} phone={isNative()} onShare={sharePartner} onClose={() => setPartnerOpen(false)} />}
       {learnOpen && <LearnSheet id={learnOpen} onClose={() => setLearnOpen(null)} />}
       {orgOffer && orgOffer.slug !== orgId && <OrgJoinSheet offer={orgOffer} onJoin={joinOffered} onClose={() => setOrgOffer(null)} />}
-      {proOpen && <ProSheet gateOn={TRIAL_GATE} unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={(o) => setProOwnedNow(o)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} freeDays={TRIAL_GATE && !proOwnedNow ? trialDaysLeft(trialStart || todayIso, todayIso) : 0} onClose={() => setProOpen(false)} />}
+      {proOpen && <ProSheet gateOn={TRIAL_GATE} report={stage !== "preg"} unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={(o) => setProOwnedNow(o)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} freeDays={TRIAL_GATE && !proOwnedNow ? trialDaysLeft(trialStart || todayIso, todayIso) : 0} onClose={() => setProOpen(false)} />}
       {mealOnOpen && mealWay.state === "off" && <MealTurnOnSheet alsoNotes={bodyPrefs.mealsOn !== true} showCal={aiPrefs.showCal === true} onClose={() => setMealOnOpen(null)}
         onConfirm={(cal) => { const from = mealOnOpen; turnOnMeals(cal); setMealOnOpen(null); focusSel(from === "card" ? ["#body-mealphotos .mealphoto-btn", "#body-mealphotos-t"] : ['#you-ai [data-ai="meals"] [role="switch"]']); }} />}
       {createOpen && (guest === "in" || (signMode === "optional" && !signin)) && <GuestCreateSheet sub={guest === "in" ? null : SIGNIN_COPY.sub} onClose={() => setCreateOpen(false)} step={{ mode: signMode, providers: signinCfg?.providers || {}, busy: socialBusy, signedIn: signin, onProvider: startSocial, onEmailStart: emailStart, onEmailVerify, onRetry: askSigninConfig }} />}
-      {trialSheet && !proOpen && <ProSheet gateOn={TRIAL_GATE} trialOver unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={(o) => setProOwnedNow(o)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} onClose={() => setTrialSheet(false)} />}
+      {trialSheet && !proOpen && <ProSheet gateOn={TRIAL_GATE} report={stage !== "preg"} trialOver unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={(o) => setProOwnedNow(o)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} onClose={() => setTrialSheet(false)} />}
       {acctSheetView}
       {evSendOpen && <AiSendSheet kind="evidence" body={evSendOpen.body} lines={evSendOpen.lines} busy={evBusy} onSend={sendEvidence} onClose={() => setEvSendOpen(null)} />}
       {aiSendOpen && <AiSendSheet kind={aiSendOpen.kind} body={aiSendOpen.body} lines={aiSendOpen.lines} busy={!!aiBusy} onSend={sendAi} onClose={() => setAiSendOpen(null)} />}

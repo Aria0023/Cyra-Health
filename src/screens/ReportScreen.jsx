@@ -34,7 +34,9 @@ import { t } from "../lib/i18n.js";
    same path as the POTS report. Her day notes go in only while "Include my notes" is ticked (UI state,
    unticked on every visit, never saved); her picked questions ride along in the email and the PDF. The
    PDF is untagged, so this page is its accessible version: "The numbers behind this" carries the same
-   cycle table, day-score sentence and (when ticked) notes, and the symptom table reads the same model. */
+   cycle table, day-score sentence and (when ticked) notes, and the symptom table reads the same model.
+   2026-12-03: `detailCard` (App.jsx: components/DetailedReportCard.jsx, the Pro "Detailed report") sits under the free
+   Appointment PDF and its questions. The free card, its file and its wording are unchanged. */
 
 // Each family's colour as its CSS variable (--fam-*, vizVars): tint(), the meters, the meaning rails and the table bars follow light or dark.
 const FAM = Object.fromEntries(FAMILIES.map((f) => [f.id, { ...f, color: famVar(f.id) }]));
@@ -102,7 +104,7 @@ function Meter({ color, any, strong, mounted }) {
 
 const Sec = ({ n, children }) => <p className="rsec"><span className="rnum">{n}</span><span>{children}</span></p>;
 
-export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, showTable, setShowTable, potsOn = false, todayIso = localDay(), appt = null, daysUntil = () => 0, goTab = () => {}, setShowAppts = () => {}, scoreOn = () => null, scoreColor = () => "var(--primary)", scheme = "light", lens6 = null, fert = null, buildVisit = null, pdfLeft = null, onPdfMade = () => {}, pdfLimit = null, onHandoff = null, mealsK = 0, buildSummary = null, hasName = false, accentHex = null, questions = [], setQuestions = () => {}, aiWriteUp = null }) {
+export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, showTable, setShowTable, potsOn = false, todayIso = localDay(), appt = null, daysUntil = () => 0, goTab = () => {}, setShowAppts = () => {}, scoreOn = () => null, scoreColor = () => "var(--primary)", scheme = "light", lens6 = null, fert = null, buildVisit = null, pdfLeft = null, onPdfMade = () => {}, pdfLimit = null, onHandoff = null, mealsK = 0, buildSummary = null, hasName = false, accentHex = null, questions = [], setQuestions = () => {}, aiWriteUp = null, detailCard = null }) {
   const n = ins.last30.length; // days logged in the last 30 calendar days
   // The last 6 cycle lengths, each marked when she left it out of predictions (L5): the spread still counts every one.
   const lensList = lens6 || ins.lens.map((len) => ({ len, excluded: false }));
@@ -325,6 +327,8 @@ export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, 
       <p className="hint">Your last 30 days, in a few clear sentences for your doctor.</p>
       {pdfCard}
       {qCard}
+      {/* The detailed report (Pro; components/DetailedReportCard.jsx), under the free PDF and its questions. */}
+      {detailCard}
 
       {/* Cover: how much of the window is logged, as a number and a 30-day strip (decorative twin) tinted by each
           day's score on the stage ramp — the same colour the calendar gives that day. */}

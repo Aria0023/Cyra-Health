@@ -886,7 +886,7 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .lockforgot { display:flex; margin:14px auto 0; min-height:44px; }
 .lockscreen .plaincard, .lockscreen .mcrow { text-align:left; }
 @media print {
-  .mast, nav[aria-label="Sections"], .navpill, .subnav, .v2sheet-wrap, .tabswrap, .routes, .pdfcard, .rappt .linkbtn, .rcov-today .linkbtn, .sadd, .scopy, .toast, .disclosure, .savebar, .report .cta, .rlong { display:none !important; }
+  .mast, nav[aria-label="Sections"], .navpill, .subnav, .v2sheet-wrap, .tabswrap, .routes, .pdfcard, .dcard, .rappt .linkbtn, .rcov-today .linkbtn, .sadd, .scopy, .toast, .disclosure, .savebar, .report .cta, .rlong { display:none !important; }
   .bodypanel { display:block !important; border-radius:0; }
   .rappt { min-height:0; margin:0 0 6px; } .rappt:not(:has(b)), .rcov-today { display:none !important; }
   .cy { padding:0; max-width:none; background:#FFF; color:#000; }
@@ -2181,6 +2181,25 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .qaddrow { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:6px; }
 .qaddrow .hint { margin:0; font-size:var(--fs-sm); }
 .qsave { min-height:44px; }
+/* The detailed report card (Pro, components/DetailedReportCard.jsx): the same card as "Questions for my visit", with the
+   Pro chip beside its title, the period as one joined segmented control and each question in its own box. UI tokens only. */
+.dhead { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.dhead .qtitle { margin:0; }
+.dcard .dline { margin:6px 0 0; }
+.dcard .dsee { min-height:48px; margin-top:12px; }
+.dcard .dperiod { margin:0 0 6px; }
+.dcard .dcovers { margin:0; font-size:var(--fs-sm); }
+.dqlist li { align-items:flex-start; }
+.dqlist .qinput { flex:1; min-width:0; margin:0; font-size:16px; line-height:1.45; }
+.dqlist .qnum { margin-top:10px; }
+.dqacts { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:4px; }
+.dqacts .linkbtn { min-height:44px; }
+.dqacts .hint { margin:8px 0 0; }
+.dcard .routes { margin-top:14px; }
+.dcard .route.primary { flex:1 1 100%; min-height:56px; }
+.dcard .route[aria-disabled="true"] { background:var(--card); color:var(--primary-text); border-style:dashed; cursor:default; }
+.dcard .route[aria-disabled="true"] span { color:var(--soft); }
+.dcontents { margin:0 0 8px; padding-left:22px; font-size:var(--fs-sm); line-height:1.6; }
 /* Task A (2026-11-14): Learn links and sheet, more feelings, Share with a partner. */
 .learnrow-wrap { display:flex; flex-wrap:wrap; gap:4px 14px; margin:6px 0 0; }
 .learnlink { min-height:44px; gap:6px; font-size:var(--fs-sm); text-align:left; }

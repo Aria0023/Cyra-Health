@@ -149,7 +149,7 @@ ${item("bag", "Shop by need", "src/lib/shop.js SHOP_COPY.eyebrow", affiliate, "s
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* What Pro adds, a few words each; which lines show still follows the build (ProSheet.jsx proAddsFor). */
-const PRO_SHORT = { check: "Keep logging after your free week", book: "Ask with evidence", note: "A weekly write-up and chat", bowl: "Meal photos" };
+const PRO_SHORT = { check: "Keep logging after your free week", book: "Ask with evidence", note: "A weekly write-up and chat", bowl: "Meal photos", clipboard: "A detailed doctor report" };
 
 /* The app's own terms line for a plan (src/lib/pricing.js planLines), up to and including its renewal sentence, without
    a first sentence that only repeats the price shown above it. */
@@ -187,7 +187,7 @@ ${tile(monthly, p.terms.monthly)}
 <div class="pro">
 <h3 id="pro-h">${c.t("What Pro adds", "src/components/ProSheet.jsx (the sheet's title)")}</h3>
 <ul class="pro-list">
-${d.pro.adds.map((a) => `<li>${iconChip(ctx, a.icon)}<span>${c.t(PRO_SHORT[a.icon] || a.title, "src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN")}</span></li>`).join("\n")}
+${d.pro.adds.map((a) => `<li>${iconChip(ctx, a.icon)}<span>${c.t(PRO_SHORT[a.icon] || a.title, a.icon === "clipboard" ? "src/components/ProSheet.jsx proAddsFor (PRO_REPORT); src/lib/plan.js PRO_PLAN.detailedReport; src/lib/detailedReport.js (made on the device; Patterns → Report, every life stage but Pregnancy)" : "src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN")}</span></li>`).join("\n")}
 </ul>
 </div>
 </div>

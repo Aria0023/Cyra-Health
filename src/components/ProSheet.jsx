@@ -26,7 +26,8 @@ import { TERMS_URL, PRIVACY_URL, POLICY_LINKS_READY, TIP_URL, APP_STORE_ID, open
    one line about the yearly trial, then what Pro adds. On a phone the tiles are the store's own and pick the plan;
    - Pro already on: what it includes and how to manage it. A dev build (proDev) says it is a test build.
    Every line under "What Pro adds" is something this build really opens for Pro (lib/plan.js). Task 3: Ask with evidence
-   leads, then the weekly write-up and chat, then the encrypted backup where the build has it. */
+   leads, then the weekly write-up and chat, then the detailed report (2026-12-03; made on the device, so it is listed in
+   builds without a server too, wherever she has the Report screen), then the encrypted backup where the build has it. */
 /* Task 3 (owner request 2026-11-12): Pro is AI with evidence. Every practice is free (with an optional voice guide), so
    "The full practices library" is gone. Each line shows only where this build really opens it: the AI lines need the
    ai flag and a server (`ai`), the backup line the optional account (`cloud`). */
@@ -34,7 +35,11 @@ export const PRO_EVIDENCE = Object.freeze(["book", "Ask with evidence", "Answers
 export const PRO_AI = Object.freeze(["note", "A weekly write-up and chat about your log, only if you turn them on", "Written by Solia Health's AI from a summary of your log with no dates, notes or anything that names you. Each shows exactly what it would send before anything is sent."]);
 /* Meal photos (2026-11-19): listed with the other AI lines, since it needs the same server and sign-in. */
 export const PRO_MEAL = Object.freeze(["bowl", "Meal photos, only if you turn them on", "Photograph a meal and Solia Health's AI names the foods with a rough calorie range. You see the exact photo before it is sent, and Solia Health doesn't keep it. No targets and no scores."]);
-export const PRO_PLANNED = Object.freeze(["Your own experiments, beyond the starter ones", "Medicine and supplement reminders", "A richer PDF with trends and the write-up"]);
+/* The detailed report (2026-12-03, lib/detailedReport.js, plan.js detailedReport): made on the device, so it needs no
+   server and no build flag. It is offered on Patterns → Report, which every life stage but Pregnancy has, so the line
+   shows wherever she has that screen (`report`), in builds with and without a server. */
+export const PRO_REPORT = Object.freeze(["clipboard", "A detailed doctor report", "A longer PDF for your appointment, covering up to 12 months: cycles, symptoms, sleep, mood, movement and what you're taking, with questions to ask. Made on this device; nothing is sent to make it. Part of Pro, never a separate charge."]);
+export const PRO_PLANNED = Object.freeze(["Your own experiments, beyond the starter ones", "Medicine and supplement reminders"]);
 export const FREE_KEEPS = "Free stays free: logging, the calendar, cycles, every pattern Solia Health finds, your weekly review, every guided practice with its voice guide, safety guidance and the basic doctor-ready PDF.";
 /* The free week (lib/trial.js, owner decision 2026-11-12), only where the gate is on (a store to pay in, or the dev flag
    trialGate): logging after the first 7 days needs Pro, so FREE_KEEPS can't be said there. */
@@ -43,9 +48,12 @@ export const freeKeepsFor = (gateOn) => (gateOn ? FREE_KEEPS_TRIAL : FREE_KEEPS)
 export const PRO_LOG = Object.freeze(["check", "Keep logging after your free week", "Check-ins, periods, symptoms, medicines, notes and everything else you track, with your patterns and predictions kept up to date."]);
 /** Calm R9: only in a build that offers the optional account (lib/cloudBackup.js ACCOUNTS_HERE). */
 export const PRO_CLOUD = Object.freeze(["shield", "An encrypted backup to Solia Health's server, if you make an account", "Bring your log back on a new phone or browser with your email and passphrase. It's encrypted on your device first; Solia Health can't read it."]);
-/** Said when this build has none of Pro's parts (no AI server and no account backup): nothing is claimed that isn't here. */
-export const PRO_NONE = "In this version Pro adds nothing yet: its features need Solia Health's server.";
-export const proAddsFor = (ai, cloud = false, gateOn = false) => [...(gateOn ? [PRO_LOG] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(cloud ? [PRO_CLOUD] : [])];
+/** Said when Pro has nothing to add for her here: no AI server, no account backup, and no Report screen for the detailed
+    report (Pregnancy). Nothing is claimed that isn't here. With the Report screen the list is never empty. */
+export const PRO_NONE = "In this version Pro adds nothing in Pregnancy yet: the detailed report is made on the Report screen, which Pregnancy doesn't have, and Pro's other features need Solia Health's server.";
+/** What Pro adds here. ai: the AI lines (flag + server); cloud: the optional account; gateOn: the free week's gate;
+    report: she has the Report screen (every stage but Pregnancy), so the detailed report is really there. */
+export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(report ? [PRO_REPORT] : []), ...(cloud ? [PRO_CLOUD] : [])];
 
 const PLANS_LAB = "Pro plans";
 /* 2026-11-15 (docs/plans/portal-subscriptions.md Task 3): a matching promotion's banner (lib/promos.js; its offering's
@@ -53,7 +61,7 @@ const PLANS_LAB = "Pro plans";
 export const CODE_COPY = Object.freeze({ lab: "Have a code?", open: "Have a code?", codeLab: "Your code", redeemPlay: "Redeem in Google Play" });
 export const untilLine = (iso) => { try { return `Pro until ${new Date(iso).toLocaleDateString(undefined, { dateStyle: "long" })}`; } catch { return ""; } };
 
-export default function ProSheet({ onClose, unlocked = false, owned = false, ai = false, cloud = false, gateOn = false, trialOver = false, store = null, native = false, onOwned, onRestore, ping, promo = null, onHidePromo = null, until = null, onCodeDone = null, refs = null, freeDays = 0 }) {
+export default function ProSheet({ onClose, unlocked = false, owned = false, ai = false, cloud = false, gateOn = false, report = false, trialOver = false, store = null, native = false, onOwned, onRestore, ping, promo = null, onHidePromo = null, until = null, onCodeDone = null, refs = null, freeDays = 0 }) {
   const selling = !!(store && store.available) && !owned;
   const [offer, setOffer] = useState(null); // null while the store hasn't answered
   const [pick, setPick] = useState("annual");
@@ -131,9 +139,9 @@ export default function ProSheet({ onClose, unlocked = false, owned = false, ai 
           {selling && onRestore && <button type="button" className="linkbtn prorestore" onClick={onRestore}>{t("pro.restorePurchases")}</button>}
         </div>
       )}
-      {!proAddsFor(ai, cloud, gateOn).length && <p className="hint pronone">{PRO_NONE}</p>}
+      {!proAddsFor(ai, cloud, gateOn, report).length && <p className="hint pronone">{PRO_NONE}</p>}
       <ul className="prolist" aria-label={t("pro.whatProAddsInThis")}>
-        {proAddsFor(ai, cloud, gateOn).map(([icon, tv, d]) => (
+        {proAddsFor(ai, cloud, gateOn, report).map(([icon, tv, d]) => (
           <li key={tv}><span className="prolist-ico" aria-hidden="true"><Icon name={icon} size={16} /></span><span><b>{tv}</b><span className="prolist-d">{d}</span></span></li>
         ))}
       </ul>
