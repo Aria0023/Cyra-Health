@@ -13,8 +13,8 @@
   --wrap: 1160px;
   --gutter: clamp(20px, 5vw, 40px);
 }
-/* Evening sky (the dark scheme, at the end of this file): coloured text is the accent of its altitude, leaning toward the ink to keep AA
-   on the sky; a section that wears another accent derives its own text colours from it. */
+/* Evening sky (the dark scheme, below): coloured text is the accent of its altitude, leaning toward the ink to keep AA
+   on the sky; a section that wears another accent derives its own text colour from it. */
 @media (prefers-color-scheme: dark) { :root, #privacy, #features, #pricing, .orgs, #questions, .close, .foot { --primary-text: color-mix(in srgb, var(--primary) 46%, var(--ink)); --accent-text: color-mix(in srgb, var(--accent) 46%, var(--ink)); } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
@@ -268,8 +268,8 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
    horizon at the foot of the page. Each section sits at its own altitude, so each has a different colour behind it and
    wears the accent that belongs there (periwinkle, lilac, rose, apricot). Cards are darker glass panels with light
    edges, each lit from inside by its own hue; text is light. Tokens only (site/build/tokens.mjs siteDark): the sky's
-   five colours, the night, the glow and the hues are generated from the app's own palettes and styles. Nothing moves.
-   site-axe measures every line of text against the pixels really behind it. */
+   five colours, the night, the glow and the hues are generated from the app's own palettes and styles. It adds no
+   motion. site-axe measures every line of text against the pixels really behind it. */
 @media (prefers-color-scheme: dark) {
   :root {
     --edge: color-mix(in srgb, var(--ink) 20%, transparent);
@@ -282,13 +282,15 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
     --star: color-mix(in srgb, var(--ink) 86%, transparent);
     --star-far: color-mix(in srgb, var(--ink) 48%, transparent);
   }
-  /* the sky is as tall as the page (and never shorter than the window) */
+  /* the sky is as tall as the page (and never shorter than the window): its five colours from the top down, and a
+     drift across it, cooler on the left and warmer on the right. Past the page's own edges (a pull to refresh) it is
+     the colour of its top, like the browser's own chrome (tokens.mjs themeColors) */
   html { min-height: 100%; }
   body {
     background:
       linear-gradient(98deg, color-mix(in srgb, var(--eve-1) 46%, transparent) 0, transparent 62%) no-repeat,
       linear-gradient(180deg, var(--eve-1) 0, var(--eve-2) 20%, var(--eve-3) 46%, var(--eve-4) 76%, var(--eve-5) 100%) no-repeat,
-      var(--eve-5);
+      var(--eve-1);
   }
   /* the horizon: the foot of the page is the darkening ground, and the last light lies along its edge, behind the
      closing lines. The light is brightest in the strip just above the footer, where no text stands, and dim above it. */
@@ -312,6 +314,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   #stages { background: radial-gradient(ellipse 30rem 14rem at 90% 34%, color-mix(in srgb, var(--hue-p) 56%, transparent) 0, transparent 72%) no-repeat; }
   #features { background: radial-gradient(ellipse 44rem 22rem at 50% 46%, color-mix(in srgb, var(--eve-glow) 26%, transparent) 0, transparent 72%) no-repeat; }
   #pricing { background: radial-gradient(ellipse 30rem 14rem at 6% 40%, color-mix(in srgb, var(--lilac-deep) 52%, transparent) 0, transparent 72%) no-repeat; }
+  #questions { background: radial-gradient(ellipse 26rem 10rem at 96% 50%, color-mix(in srgb, var(--hue-p) 50%, transparent) 0, transparent 72%) no-repeat; }
   /* the accent of each altitude */
   #privacy { --primary: var(--lilac); }
   #features { --primary: var(--accent); }
@@ -335,6 +338,18 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
       radial-gradient(circle at 87% 66%, var(--star-far) 0, var(--star-far) 1.2px, transparent 2.2px),
       radial-gradient(circle at 97% 88%, var(--star) 0, var(--star) 1px, transparent 2px),
       radial-gradient(circle at 78% 2%, var(--star-far) 0, var(--star-far) 1px, transparent 2px);
+  }
+  /* on a narrow screen the phone is further down the page, so the first stars stand in the header, beside the name
+     (a wide screen has the section links there) */
+  @media (max-width: 939px) {
+    .top {
+      background:
+        radial-gradient(circle at 58% 34%, var(--star-far) 0, var(--star-far) .8px, transparent 1.6px),
+        radial-gradient(circle at 69% 70%, var(--star) 0, var(--star) 1px, transparent 2px),
+        radial-gradient(circle at 78% 22%, var(--star-far) 0, var(--star-far) 1.2px, transparent 2.2px),
+        radial-gradient(circle at 87% 58%, var(--star) 0, var(--star) .8px, transparent 1.6px),
+        radial-gradient(circle at 95% 30%, var(--star) 0, var(--star) 1.3px, transparent 2.4px);
+    }
   }
   .hero .soon, .close .soon { background: var(--glass); border-color: var(--rim); box-shadow: var(--sheen); }
   .close .soon { background: color-mix(in srgb, var(--night) 76%, transparent); }
@@ -381,6 +396,10 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .phone { background: var(--night); border-color: color-mix(in srgb, var(--ink) 36%, transparent); box-shadow: 0 40px 64px -40px color-mix(in srgb, var(--night) 96%, transparent), 0 30px 70px -34px color-mix(in srgb, var(--primary) 60%, transparent); }
   /* the privacy notice floats over the page: a solid night panel */
   .notice { background: color-mix(in srgb, var(--hue-p) 16%, var(--night)); border-color: var(--rim); }
+}
+/* forced colours: the system's colours are the page, so the sky, its light and the stars step aside */
+@media (prefers-color-scheme: dark) and (forced-colors: active) {
+  body, .top, .hero, .hero-art::before, .hero-art::after, #stages, #features, #pricing, #questions, .foot, .foot::before, .vow, .stage, .plans > .plan:nth-child(n), .pro { background-image: none; }
 }
 
 /* The light scheme mirrors the app's light mode (owner, 2026-12-03: "mirror colors of app light mode", with more colour and
