@@ -71,7 +71,7 @@ import { seed, fmt, addDays, routeIntake, insights, predict, whyNoPrediction, cy
 import { DEFAULT_APPEARANCE, DEFAULT_STYLE, SYSTEM_DARK_QUERY, cleanAppearance, cleanStyle, resolveScheme, paletteFor, paletteVars, applyDocumentScheme } from "./lib/appearance.js";
 import { API_BASE, apiPost, hasServer } from "./lib/api.js";
 import { DEMO_WEARABLES, VIA_SERVER, SOURCES, SOURCES_HERE, SERVER_IDS, connectSource, syncSource, disconnectSource, drainTerra, disconnectHelp } from "./lib/wearables.js";
-import { makeAdapters, mergeSourceRows as mergeRows, cleanNightSkips, cleanConfirmations, cleanTrackStats, cleanSourceExtras, noteSource, skipNight, unskipNight, confirmDay, isConfirmed, noteConfirmation, setPreferred, dropSourceRows, liveSources, sourceMeta } from "./lib/sources.js";
+import { makeAdapters, mergeSourceRows as mergeRows, cleanNightSkips, cleanConfirmations, cleanTrackStats, cleanSourceExtras, noteSource, skipNight, unskipNight, confirmDay, isConfirmed, noteConfirmation, setPreferred, dropSourceRows, liveSources } from "./lib/sources.js";
 import { signalsFor, autoCardModel, skipLabel, CONFIRM_BODY, sourceRows, preferRows, howGoing } from "./lib/autoTracked.js";
 import { confirmDueAt } from "./lib/confirmNight.js";
 import AutoTrackedCard from "./components/AutoTrackedCard.jsx";
@@ -807,14 +807,16 @@ export default function CyraDemo() {
     // Passive tracking S2 (plan §2.7): the cycle table and the skipped-nights count, only when temperature nights exist.
     wear: signals && signals.hasTemps ? { cycles: signals.table, skipped: signals.skipped } : null,
   });
-  /* The detailed report's model (Pro, lib/detailedReport.js): her log over the months she picks, with each module's part
-     only while that module is on (PCOS, POTS unlocked and on, a connected glucose app), nightly device readings only while
-     a source has rows, and her saved weekly write-up only when she ticks it. No name, no notes. Built and drawn on the
-     device; nothing here is sent. */
+  /* The detailed report's model (Pro, lib/detailedReport.js): her log over the months she picks, with the PCOS and POTS
+     parts only while that module is on (POTS also unlocked), and her saved weekly write-up only when she ticks it. No
+     name, no notes. Built and drawn on the device; nothing here is sent.
+     Deliberately NOT passed: wearData / signals and glucoseLog. Privacy & your data says files she makes "never include
+     readings Solia Health gets from a connected watch, ring or health app" (lib/disclosures.js filesSentence), and that
+     claim must stay literally true, so the file has no device-readings or glucose-app section. detailedModel can draw
+     both (`wear`, `glucose`); they stay unwired until the owner changes that sentence (docs/PRIVACY-AUDIT.md). */
   const buildDetailed = ({ months, questions = null, writeUp = null } = {}) => detailedModel({
     days, stage, stageName, today: todayIso, months, cycleFlags, meds, medLog, bodyLog, moodLog, labs, mealsOn: mealsHere, pcosOn: pcosHere,
-    pots: pots?.on === true && !isLockedPots(pots) ? pots : null, glucose: glucoseLog.apps.length > 0 ? glucoseLog : null, glucoseUnit: unitsOf(bodyPrefs, typeof navigator !== "undefined" ? navigator.language : "").glucoseUnit,
-    wear: signals ? { nightly: signals.nightly, names: [...new Set(wearData.map((r) => r && r.sourceId).filter(Boolean))].map((id) => sourceMeta(id, isNative() ? platform() : "web").name) } : null,
+    pots: pots?.on === true && !isLockedPots(pots) ? pots : null,
     questions, writeUp, paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
   });
   // PDFs left this month (null = unlimited, the shipping plan) and the tally after one more (null while unlimited: nothing stored).

@@ -20,6 +20,7 @@ import { FERT_BANNED, contraOk } from "./fertility.js";
 import { MODULE_FRAMING } from "./modules.js";
 import { freshEmpty } from "./pots.js";
 import { FREE_PLAN, PRO_PLAN, can } from "./plan.js";
+import { filesSentence } from "./disclosures.js";
 import { SOFT_RAMP, PALETTES } from "./constants.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
@@ -230,7 +231,7 @@ test("module sections only where that module is on: PCOS, POTS, glucose", () => 
   assert.ok(!latin1(detailedPdf(off, PdfDoc)).match(/\((PCOS|POTS|GLUCOSE)\)/));
 
   const p = base({ pcosOn: true, months: 6 }).pcos;
-  assert.deepEqual(p.cycleLines, ["Cycles longer than 35 days: 2 of the 4 complete cycles that started in this period.", "Longest gap between period starts: 40 days."]);
+  assert.deepEqual(p.cycleLines, ["Cycles longer than 35 days: 2 of 4 complete cycles that started in this period.", "Longest gap between period starts: 40 days."]);
   assert.deepEqual(p.symptoms.rows.find((r) => r[0] === "Hair loss"), ["Hair loss", "8", "–"]);
   assert.deepEqual(p.symptoms.rows.find((r) => r[0] === "Cramps").slice(1), ["20", "20"]);
   assert.deepEqual(p.signals.rows, [["Energy crash after meals", "8"], ["Cravings", "0"], ["Skin darkening (neck, armpits)", "0"], ["High-sugar day", "8"]]);
@@ -306,7 +307,7 @@ test("an empty log: every section says so, and the file is still made", () => {
   checkWording(m);
   const s = latin1(detailedPdf(m, PdfDoc));
   assert.ok(s.startsWith("%PDF-1.4"));
-  assert.ok(pageCount(s) >= 3);
+  assert.equal(pageCount(s), 2, "the summary page and the questions page");
   // nothing at all passed
   assert.equal(detailedModel({ today: TODAY }).enough, false);
   // logged days but no symptom
@@ -462,4 +463,17 @@ test("the Pro sheet: the report is a real Pro line wherever she has the Report s
   const app = readFileSync(join(SRC, "..", "App.jsx"), "utf8");
   assert.equal((app.match(/<ProSheet gateOn=\{TRIAL_GATE\} report=\{stage !== "preg"\}/g) || []).length, 2, "Pregnancy has no Report screen, so the line is not shown there");
   assert.match(/export const PRO_NONE = "([^"]*)"/.exec(src)[1], /Pregnancy/);
+});
+
+test("files she makes never include readings from a connected device or health app: the app passes neither to the report", () => {
+  // Privacy & your data says so (lib/disclosures.js filesSentence), so the shipped file has no device or glucose-app section.
+  assert.match(filesSentence({ wearables: true }), /never include readings Solia Health gets from a connected watch, ring or health app\.$/);
+  const app = readFileSync(join(SRC, "..", "App.jsx"), "utf8");
+  const call = /const buildDetailed = [\s\S]*?\n {2}\}\);/.exec(app)[0];
+  for (const w of ["wearData", "signals", "glucoseLog", "wear:", "glucose:", "nightly", "wearSources"]) assert.ok(!call.includes(w), `buildDetailed passes ${w}`);
+  const m = base();
+  assert.deepEqual([m.device, m.glucose], [null, null]);
+  assert.ok(!m.cover.contents.some((c) => /Device|Glucose/.test(c)));
+  assert.ok(!/DEVICE READINGS|GLUCOSE/.test(latin1(detailedPdf(m, PdfDoc))));
+  for (const t of Object.values(DETAILED_COPY)) if (typeof t === "string") assert.ok(!/\b(watch|ring|device readings?|glucose)\b/i.test(t), t);
 });

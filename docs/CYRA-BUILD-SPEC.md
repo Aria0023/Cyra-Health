@@ -451,6 +451,33 @@ output), `src/lib/pdf.js` `text(..., { spacing })` (letter-spaced small labels).
   (`can("pdfExport")`, unlimited in every plan).
 - **New persisted key `visitQuestions`** (record, in backups, restored literally; RULES via `cleanQuestions`).
 
+### 3.5j-2 Detailed report (Pro, 2026-12-03, `lib/detailedReport.js`, `components/DetailedReportCard.jsx`)
+
+Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinician summary above is unchanged.
+- **Gate.** `can("detailedReport")` (`PRO_PLAN`, `DEV_PRO_PLAN`). No build flag and no server: the file is made on the device.
+- **Card.** Patterns → Report, under the Appointment PDF and "Questions for my visit": with Pro, "Period to cover" (1 / 3 / 6 /
+  12 months, 3 to start), the "Questions to ask" list (starter questions from the counts, each in an editable box, Remove,
+  "Add a question", "Start again from the suggestions"; at most 8; UI state only), the tick "Include my latest weekly
+  write-up" only when a write-up is on and saved (off on every visit) and "Make detailed PDF". Without Pro: one line and
+  "See Pro" (the Pro sheet). Nothing opens on its own.
+- **Model.** `detailedModel({ days, stage, stageName, today, months, cycleFlags, meds, medLog, bodyLog, moodLog, labs, mealsOn,
+  pcosOn, pots, questions, writeUp, paper })`: the period is the `months` calendar months ending today; "by month" tables
+  use calendar months clipped to it. Sections: cover (stage, period, days logged, days logged by month, contents); Cycles
+  (complete cycles that started in the period: lengths, period days, shortest / longest / average / spread, table and bar
+  chart; "Cycles are not tracked in this life stage." in Pregnancy and Menopause); Symptoms (most frequent, by month, by
+  cycle day in the free report's groups, never a named phase); Sleep, mood and movement by month (energy after meals only
+  with Meal notes on); Medicines and supplements (What I'm trying as entered, with the days answered); PCOS and POTS parts
+  only while that module is on; "Questions to ask" on its own page; her saved write-up on its own page only when ticked.
+  Never: her name, notes, journal, weight, registration answers. Readings from a connected watch, ring or health app
+  (a glucose app included) are not passed by App.jsx, so the Privacy & your data files sentence stays true; the model's
+  `wear` and `glucose` parts wait for an owner decision (docs/PRIVACY-AUDIT.md).
+- **File.** `detailedPdf(model, PdfDoc, accentHex)`: A4 or Letter, 46 pt margins, the free report's chrome (greys and
+  `pdfAccent`); chart marks use the data-viz `SOFT_RAMP` (a light and a dark step, each bar with its number, readable in
+  greyscale), never a UI palette colour. Footer on every page: "Patient-reported data · Observations, not a diagnosis.",
+  the page number and the date. Deterministic bytes; `solia-health-detailed-<date>.pdf`, handed over by `lib/files.js`.
+- **Pro sheet.** `PRO_REPORT` ("A detailed doctor report") via `proAddsFor(ai, cloud, gateOn, report)`, `report` = she has
+  the Report screen (not Pregnancy). `PRO_PLANNED` keeps two items.
+
 ### 3.5k Auto-tracked: the passive-tracking spike (S1–S3, `lib/signals.js`, `lib/sources.js`; docs/PASSIVE-TRACKING-PLAN.md v2)
 
 Owner, 2026-11-04 ("ok do it all"): a two-week spike on the four readings the native plugin already returns (temperature,

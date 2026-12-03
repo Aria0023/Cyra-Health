@@ -106,6 +106,17 @@ Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js
   opening the Pro sheet. Never beside the free-week bar, never on another screen, never in a notification. Record key
   `proChip` (the local day it last showed): device-only, never in a backup.
 
+## 1e. Owner decision 2026-12-03: the detailed report is part of Pro
+
+- No lifetime plan and no paid one-off reports. The "richer PDF" that was listed as planned is built as the **Detailed
+  report** (`plan.js` `detailedReport`, `src/lib/detailedReport.js`): subscribers get it as part of Pro at no extra charge.
+- The one-page Appointment PDF stays free and unlimited, unchanged, as the app and the website promise.
+- It needs no server and no build flag: it is made on the device. The Pro sheet lists it (`PRO_REPORT`) wherever she has
+  the Report screen (every life stage but Pregnancy), in builds with and without a server; the website's "What Pro adds"
+  lists "A detailed doctor report".
+- Without Pro, Patterns → Report shows one card line and "See Pro" (the same sheet as every other Pro part): no
+  interruption, no countdown. During the free week it follows the plan, like the other Pro features.
+
 ## 2. The free core, forever
 
 A feature that ships free stays free.
@@ -161,6 +172,7 @@ tests.
 | `pdfExportsPerMonth` | `null` (unlimited) | richer or unlimited exports, if a free limit is ever set | `plan.exportsLeft` / `plan.noteExport` at the Report's Download PDF | L9 |
 | `aiPatternReports` | `false` | Cyra's weekly write-up (Pro) | calm R8: Patterns → "Cyra's write-up", only with the ai flag, a server, this entitlement and her switch; the exact summary is previewed before every send | R8 |
 | `aiChat` | `false` | chat with Cyra's AI about her log (Pro) | calm R8: Mind → Journey → "Chat about your log", same gates, each message previewed | R8 |
+| `detailedReport` | `false` | the detailed report: a multi-page PDF over 1, 3, 6 or 12 months, made on the device (Pro) | 2026-12-03: `true` in `PRO_PLAN` and `DEV_PRO_PLAN`. Patterns → Report, the "Detailed report" card under the free Appointment PDF (`components/DetailedReportCard.jsx`); no build flag, no server, no opt-in switch beyond her own tap on "Make detailed PDF"; the saved weekly write-up goes in only with her tick | 2026-12-03 |
 | `extraCustomisation` | `false` | extras beyond the free favourites and palettes, such as custom symptoms or themes | none yet; the favourites sheet (L6) is free core and never calls `plan.can` | L6 |
 | `cloudBackup` | `false` | the optional account's end-to-end-encrypted backup on Cyra's server (sign in on a new device and restore; automatic back-ups after changes), the first paid server feature (D3) | calm R9: `true` in `PRO_PLAN` and `DEV_PRO_PLAN` (QA), `false` on the free plan. You → Account and the splash's "Sign in to restore from your account" exist only with the build's `cloudBackup` flag and a server (`ACCOUNTS_HERE`); without Pro the card says "An encrypted backup to Cyra's server comes with Pro." with "See what Pro adds", and the Pro sheet lists it. The server (`backup` module, not mounted in production) stores an opaque blob, a hash of her email and a hash of a write token derived from her passphrase on the device. The entitlement is checked in the app only; a server-side receipt check is needed once a store can sell Pro | R9 |
 

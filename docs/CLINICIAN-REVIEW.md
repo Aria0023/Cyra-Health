@@ -988,3 +988,87 @@ things need a clinician's decision before launch, beyond the wording below:
 - Text: Which meal was this? (Breakfast / Lunch / Dinner / Snack; the meal for the time of day is picked until she changes it) / Save to today's meal notes / Dinner already has an estimate from a photo today. Saving replaces it.
 - Sources: describes where the estimate is saved; no clinical claim. Meal times used for the first pick: 4–11 Breakfast, 11–16 Lunch, 16–22 Dinner, otherwise Snack (a convenience only; nothing is said about when to eat).
 - Status: Awaiting clinician sign-off
+
+## Detailed report (Pro, 2026-12-03, src/lib/detailedReport.js)
+
+A multi-page PDF she makes on her device for an appointment, covering the last 1, 3, 6 or 12 months. It prints counts and
+the values she entered; it draws no conclusion. Rules built in and unit-tested against a banned-word list: no diagnosis,
+no interpretation, no reference ranges, no targets, no "normal / abnormal / irregular", no "better / worse / improved"
+(a month's numbers stand beside the next month's and that is all), no advice.
+
+**Flagged for the clinician — please decide:**
+1. **The starter questions** (detailed.questions): are these safe and useful as written, and is any of them a leading
+   question that should go? She can change or remove every one, and they print only if she leaves them on the list.
+2. **Cycle day, not cycle phase** (detailed.cycleDay): the brief asked for symptoms "by cycle phase". The report groups
+   by cycle day counted from each logged period start (days 1–5, 6–12, 13–19, 20–28, 29 on, the free report's groups) and
+   names no phase, because a log does not show when ovulation happened. Is that the right call, or would named phases with
+   a caveat serve a clinician better?
+3. **"Longer than 35 days"** is printed as a note beside a cycle in every stage with cycles (the free report marks the
+   same thing), and counted in the PCOS part. It is a count against a fixed number, with no word about what it means. OK?
+4. **Menopause**: cycles are not shown; if any bleeding was logged the report says "Bleeding was logged on N days in this
+   period." and nothing more. Should the file say anything else there (the app's own advice card already covers bleeding
+   after menopause on screen)?
+5. **POTS part**: days rated good / okay / rough / bad, days with a faint or near-faint, standing tests counted, and
+   average fluids, with no threshold comparison (that stays in the separate POTS report). Enough, too much?
+6. **Trend charts**: bars for cycle length, sleep hours and movement minutes by month, each bar with its number. No
+   trend line, arrow or comparison word. OK?
+
+### detailed.cover
+- Where: page 1 of the file
+- Text: Solia Health · Detailed report / (dates) · last 3 months · Perimenopause · PCOS module off / N days logged of M · Prepared by the patient from her own log. Not a diagnosis. / Counts and values are as she entered them. Solia Health does not interpret them: no diagnosis, no reference ranges and no targets. / By calendar month. The first and last months can be part months, so read each count beside that month's days logged. / Footer on every page: Patient-reported data · Observations, not a diagnosis.
+- Sources: describes the file; no clinical claim.
+- Status: Awaiting clinician sign-off
+
+### detailed.cycles
+- Where: "Cycles" (not in Pregnancy or Menopause)
+- Text: N complete cycles started in this period: shortest A days, longest B days, average C days (D-day spread). / Period days logged in each: A to B, average C. / One complete cycle started in this period: A days, with B period days logged. / No complete cycle started in this period. / No period start logged in this period. / No period start logged in Solia Health. / N left out of predictions by her; every cycle is counted here. / N gaps under 15 or over 120 days not counted as cycles. / Table notes: Still running · Left out of predictions · Longer than 35 days · Not counted as a cycle: under 15 days / over 120 days / Chart: Each bar is one complete cycle, by its start date: the whole bar is its length in days, the darker part the period days logged in it. A cycle she left out of predictions is still shown. / Other stages: Cycles are not tracked in this life stage. / Menopause only: Bleeding was logged on N days in this period.
+- Sources: counts from her log, with the cycle definition the app already uses (15 to 120 days). See decisions 3 and 4.
+- Status: Awaiting clinician sign-off
+
+### detailed.symptoms
+- Where: "Symptoms": Most frequent, By month, By cycle day
+- Text: Symptom / Days (of N logged) / Moderate or strong / Days with it / Days logged / Also logged: X (n days), … / The whole bar is the days a symptom was logged; the darker part is the days it was moderate or strong. / Nothing logged in this period. / No symptoms logged in this period.
+- Sources: counts only, from the symptom list of her life stage.
+- Status: Awaiting clinician sign-off
+
+### detailed.cycleDay
+- Where: under "By cycle day"
+- Text: Grouped by cycle day, counted from each logged period start. No cycle phase is named, because a log alone does not show when ovulation happened.
+- Sources: see decision 2.
+- Status: Awaiting clinician sign-off
+
+### detailed.daily
+- Where: "Sleep, mood and movement" (and "Energy after meals" only with Meal notes on)
+- Text: Month / Nights with hours / Average hours / Rough nights (check-ins) / Average hours slept on nights with hours / Check-ins / Very low / Low / Okay / Good / Very good / Sessions / Minutes / Days with movement / Minutes of movement / Meal notes / Steady after / Dipped after / Crashed after / No sleep hours or rough nights logged in this period. / No mood check-ins in this period. / No movement sessions logged in this period. / No meal notes in this period.
+- Sources: counts and averages of what she logged, by calendar month; her own words for mood and energy. No target (no hours or minutes goal), no score. No foods, amounts or calories.
+- Status: Awaiting clinician sign-off
+
+### detailed.medicines
+- Where: "Medicines and supplements"
+- Text: Name / Kind / Started / Marked taken or done, this period / N of M days answered / No days answered / Names, kinds and start dates exactly as she entered them. Solia Health does not check doses, interactions or whether anything is working. / Nothing listed under What I'm trying.
+- Sources: her What I'm trying list as typed. Unlike the free page 1, no before / since comparison is printed here.
+- Status: Awaiting clinician sign-off
+
+### detailed.pcos
+- Where: "PCOS", only while the PCOS module is on (never in Pregnancy)
+- Text: Associations to raise with your clinician, not a diagnosis or medical advice. / Cycles longer than 35 days: N of M complete cycles that started in this period. / Longest gap between period starts: N days. / PCOS symptom / Days logged / Moderate or strong / Counts only. A dash means that item is logged as a yes or no chip, with no severity. / Insulin-resistance signal / Days logged / Lab values and waist measures / Values as entered; Solia Health does not interpret lab results. / No lab values or waist measures typed in for this period.
+- Sources: the module's own report spec (src/lib/modules.js reportSections), already in this document; the 35-day count is the module's (2023 International PCOS Guideline). Weight is never printed.
+- Status: Awaiting clinician sign-off
+
+### detailed.pots
+- Where: "POTS", only while POTS tools are on
+- Text: Month / Days logged / Good days / Okay days / Rough days / Bad days / Fainted (days) / Almost fainted (days) / Standing tests / Most frequent POTS symptoms: X (n days), … / Fluids: about N L a day on the M days with drinks logged. / Standing-test readings, drinks, salt and POTS medicines are in her separate POTS report. / Nothing logged in POTS tools in this period.
+- Sources: counts from her POTS log; her own day ratings. No threshold, no result wording. See decision 5.
+- Status: Awaiting clinician sign-off
+
+### detailed.questions
+- Where: the card's "Questions to ask" list (she can change, remove or add) and the file's own page
+- Text (each offered only when its count exists; at most five, the last always offered): I logged {symptom} on N of the M days I logged between {date} and {date}. What could be behind it? / My cycles in this period ranged from A to B days. What do you make of that range? / (PCOS module on) N of my M complete cycles in this period were longer than 35 days. What does that mean for me? · My one complete cycle in this period was longer than 35 days. What does that mean for me? / I marked N rough nights in this period. Could we talk about my sleep? (3 or more) / This report lists N things I'm taking or trying. Could we go through them together? / If we try something, how will we know in a few months whether it's working? / In the file: Her own questions for this visit. Any that Solia Health suggested came from the counts in this report, and she chose to keep them. / No questions added.
+- Sources: each restates a count from the report and asks an open question; none names a condition, a test or a treatment (unlike the free Report's "What to say out loud" scripts, which are untouched). See decision 1.
+- Status: Awaiting clinician sign-off
+
+### detailed.notWired
+- Where: not shown to anyone yet
+- Text: Device readings — Nightly readings from her connected device, averaged by month on her device. Nights she marked as not usable are left out. Not interpreted; no reference ranges. / Glucose — Readings from her glucose app, as read on her device. Not interpreted; no target range. / This report has a summary of the readings from my glucose app. Is there anything in them you'd want to look at?
+- Sources: written and unit-tested, but the app passes no device or glucose-app readings to the file (docs/PRIVACY-AUDIT.md "The detailed report"). For review before they are ever turned on.
+- Status: Awaiting clinician sign-off (not in the build's output)

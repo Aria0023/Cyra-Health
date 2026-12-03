@@ -3493,3 +3493,109 @@ so `public/legal/privacy.html`, "This website", changed to match the build:
   browser, so that it can open the web app for you. That script sends nothing to us or to anyone else."
 - New: "Its front page runs one small script that opens the app when the page is started as an installed app or from one
   of the app's own links. That script reads nothing from your device and sends nothing to us or to anyone else."
+
+## The detailed report (Pro, 2026-12-03)
+
+Owner decision 2026-12-03: the "richer PDF" that was listed as planned for Pro is built as the **Detailed report**, part of
+Pro at no separate charge (no lifetime plan, no paid one-off reports). Code: `src/lib/detailedReport.js` (pure),
+`src/components/DetailedReportCard.jsx`, `src/lib/plan.js` (`detailedReport`), `src/components/ProSheet.jsx` (`PRO_REPORT`),
+App.jsx `buildDetailed`. Tests: `src/lib/detailedReport.test.mjs`, `e2e/detailed-report.spec.mjs`,
+`e2e/detailed-report-axe.spec.mjs`. The free one-page Appointment PDF, its card and its wording are unchanged.
+
+### What leaves the device: nothing new
+- **No request.** The model and the file are built on the device with the PDF writer that is already in the main bundle
+  (`lib/pdf.js`, imported statically by the card), so making the file fetches nothing and sends nothing. Pinned twice:
+  the unit test fails if the module or the card mentions `fetch`, `XMLHttpRequest`, `sendBeacon`, storage or a dynamic
+  import, and the e2e spec records every request while the file is made and expects none (in the harness build and in the
+  gallery).
+- **No new stored key.** The period, her changes to the questions and the write-up tick are UI state, gone when she
+  leaves the screen. Nothing counts the files she makes (the plan has no limit, as for the free PDF).
+- **The file goes only where she takes it**, through the existing `lib/files.js` (a browser download, or the phone's share
+  sheet; the phone's cached copy is deleted when the share ends and swept at the next launch: the sweep's pattern now
+  also matches `solia-health-detailed-<date>.pdf`). File name and PDF title are neutral, like the free file's.
+- **Entitlement.** `can("detailedReport", plan)`: false on the free plan, true with Pro (and the QA unlock). It is checked
+  on the device and carries no health data. Without Pro the card is one line and "See Pro", which opens the existing Pro
+  sheet only on her tap. Ending Pro removes the detailed file only: her log, the free PDF, the spreadsheet and the
+  backup are untouched (docs/MONETIZATION.md §6).
+
+### What is in the file, and what never is
+- In: stage, the period and days logged; cycles (My Cycle, Trying to conceive, Perimenopause); symptom counts overall, by
+  month and by cycle day; sleep hours and rough nights, mood check-ins, movement, and energy after meals only while Meal
+  notes is on; her What I'm trying list with the days she answered; the PCOS part only while that module is on (counts,
+  and the lab values and waist measures she typed, dated in the period); the POTS part only while POTS tools are on and
+  unlocked (days rated, fainted / almost fainted days, standing tests counted, most frequent POTS symptoms, average
+  fluids); the questions she left on the list; her saved weekly write-up only when she ticks it.
+- Never: her name, day notes, journal, Connect log, registration answers, weight, meal photos or their estimates, ZIP,
+  email. `detailedModel` ignores anything else it is handed (unit-tested: extra keys give byte-identical bytes).
+- **Readings from a connected watch, ring or health app are NOT in the file** (this includes a glucose app's readings).
+  Privacy & your data says files she makes "never include readings Solia Health gets from a connected watch, ring or
+  health app" (`lib/disclosures.js` `filesSentence`), and that sentence must stay literally true. The brief asked for a
+  device-readings summary and a glucose section; `detailedModel` can draw both (`wear`, `glucose`, unit-tested) but
+  App.jsx passes neither, and a unit test fails if it ever does. **Owner decision needed** before they are wired: the
+  sentence would have to change first (for example "…never include those readings unless you add them to a detailed
+  report"), with an opt-in tick on the card.
+- **The weekly write-up is never pulled in automatically.** The tick "Include my latest weekly write-up" appears only when
+  the write-up is on for her and one is saved on this device; it is off on every visit; ticking it copies the saved text
+  onto its own page, headed as the free report heads it ("Written by the AI from the counts she chose to send…"). No AI
+  call is made to build the file.
+
+### Every new user-facing sentence, verbatim
+Report screen, the "Detailed report" card (with Pro):
+- "Detailed report" (heading, with the "Pro" chip)
+- "A longer PDF for your appointment: your cycles, symptoms, sleep, mood, movement and what you're taking, month by
+  month. Made on this device from your own log."
+- "Period to cover" · "1 month" · "3 months" · "6 months" · "12 months"; under it the dates and "N days logged of M".
+- "Questions to ask" · "Starter questions drawn from the counts in your log. Change, remove or add your own before you
+  make the PDF. They're questions for your clinician, not advice, and your changes here aren't saved."
+- "Question 1" (each box's name) · "Remove" ("Remove question 1") · "Add a question" · "Start again from the suggestions" ·
+  "That's 8 questions, as many as the page holds. Remove one to add another."
+- "Include my latest weekly write-up" · "Your saved weekly write-up stays out of the PDF unless this is ticked." · "Your
+  saved write-up goes on its own page, marked as written by the AI. It's copied from this device; nothing is sent to make
+  the PDF."
+- "Make detailed PDF" / on a phone "Share detailed PDF…" · "made on this device"
+- "Made on this device. Nothing is sent to make it, and it leaves your device only if you share the file yourself."
+- "What's in it" (the section names) · "Counts and values are as you entered them. Solia Health does not interpret them:
+  no diagnosis, no reference ranges and no targets."
+- Toasts: "Detailed PDF ready. Choose where to send it" · "Detailed PDF downloaded. It's in your browser's downloads" ·
+  "Couldn't make the PDF".
+- Reused unchanged: "Log a day first. The PDF is made from your check-ins.", the "This file isn't locked…" warning and
+  the "Some characters… can't be shown in the PDF" line.
+The card without Pro:
+- "A longer PDF for your appointment, covering up to 12 months, made on this device. It's part of Pro. The one-page
+  Appointment PDF above stays free." · "See Pro"
+Pro sheet:
+- New line: "A detailed doctor report" — "A longer PDF for your appointment, covering up to 12 months: cycles, symptoms,
+  sleep, mood, movement and what you're taking, with questions to ask. Made on this device; nothing is sent to make it.
+  Part of Pro, never a separate charge." Shown wherever she has the Report screen (every life stage but Pregnancy), in
+  builds with and without a server, because it needs none.
+- "Planned for Pro, not in this version yet" no longer lists "A richer PDF with trends and the write-up".
+- Changed, because Pro is no longer empty without a server: "In this version Pro adds nothing yet: its features need
+  Solia Health's server." → "In this version Pro adds nothing in Pregnancy yet: the detailed report is made on the Report
+  screen, which Pregnancy doesn't have, and Pro's other features need Solia Health's server." (shown only when the list
+  is empty, which now happens only in Pregnancy in a build with no AI server, no account backup and no free-week gate).
+Website, "What Pro adds": "A detailed doctor report" (through the register; docs/plans/website-claims.md).
+In the PDF (third person, like the free file): the section names; "Counts and values are as she entered them. Solia
+Health does not interpret them: no diagnosis, no reference ranges and no targets."; "By calendar month. The first and
+last months can be part months, so read each count beside that month's days logged."; the footer "Patient-reported data ·
+Observations, not a diagnosis." with the page number and date; "Prepared by the patient from her own log. Not a
+diagnosis." (the free file's line). The clinical lines are listed in docs/CLINICIAN-REVIEW.md "Detailed report".
+
+### Claims checked against the build
+- "Made on this device" / "nothing is sent to make it": see "No request" above; true in every build configuration,
+  with or without a server, online or offline.
+- "it leaves your device only if you share the file yourself": on the web the tap downloads the file to her own
+  downloads; on a phone it opens the share sheet. Nothing else reads the bytes.
+- "your changes here aren't saved": the list is component state only; no setter writes it to the record.
+- "Part of Pro, never a separate charge": the only gate is `can("detailedReport")`; there is no product, price or
+  purchase for the report anywhere in the code.
+- "The one-page Appointment PDF above stays free": `ReportScreen`'s `pdfCard` is unchanged and still gated only by
+  `can("pdfExport")`, true on every plan (unit-tested).
+- Privacy & your data's files sentence ("Files you make yourself, like your appointment PDF or a POTS report or
+  spreadsheet, go only where you save or send them. They aren't locked with a passphrase and never include readings…")
+  stays true of the new file: see above. Legal pages are unchanged.
+- **Flag (not introduced here):** `FREE_KEEPS_TRIAL` says "Your first 7 days include everything." During the free week
+  the Pro-gated parts (the AI features, meal photos, and now the detailed report) follow the plan like every other Pro
+  feature, so they are not open without Pro. The sentence predates this change; the owner may want it reworded.
+- **Flag (not introduced here):** the free clinician summary can show a cycle table with a "temperature rise" column
+  worked out from a connected device's nightly readings; whether that sits within the files sentence is worth an
+  attorney's look.

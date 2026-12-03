@@ -13,7 +13,11 @@
 
    What goes in: her day entries in the period (period days, symptoms, sleep words), her What I'm trying list and its
    daily ticks, sleep hours / movement / (Meal notes on) energy after meals from the fast log, Mind's mood check-ins,
-   nightly readings from a connected device, and the PCOS, POTS and glucose parts only while that module is on. Her
+   and the PCOS and POTS parts only while that module is on.
+   Device and glucose-app readings: the model can summarise both (`wear`, `glucose`; unit-tested), but App.jsx passes
+   NEITHER, because Privacy & your data promises that files she makes "never include readings Solia Health gets from a
+   connected watch, ring or health app" (lib/disclosures.js filesSentence). Until the owner changes that sentence, the
+   shipped file has no such section (docs/PRIVACY-AUDIT.md "Detailed report"; pinned by detailedReport.test.mjs). Her
    name, day notes, journal, Connect log, registration answers, weight and meal photos are never inputs. Her saved
    weekly write-up goes in only when the caller passes it (the screen's tick, off on every visit): it is text already on
    her device, and nothing is sent to make the file.
@@ -286,7 +290,7 @@ function pcosPart(win, bodyLog, labs, cycles, range) {
   ];
   const vals = cleanLabs(labs).filter((x) => x.date >= range.from && x.date <= range.to);
   const cyc = [];
-  if (cycles.shown && cycles.stats) cyc.push(`Cycles longer than ${P.cycle.longDays} days: ${cycles.stats.long} of the ${plural(cycles.stats.n, "complete cycle")} that started in this period.`);
+  if (cycles.shown && cycles.stats) cyc.push(`Cycles longer than ${P.cycle.longDays} days: ${cycles.stats.long} of ${plural(cycles.stats.n, "complete cycle")} that started in this period.`);
   else if (cycles.shown) cyc.push("No complete cycle started in this period.");
   if (cycles.shown && cycles.longestGap != null) cyc.push(`Longest gap between period starts: ${cycles.longestGap} days.`);
   return {
@@ -523,16 +527,13 @@ export function detailedPdf(model, PdfDoc, accentHex = null) {
   if (!c.shown) { para(c.line); para(c.bleedLine); }
   else {
     for (const l of c.lines) para(l);
+    if (c.chart.length >= 2) { y += 2; chart(112, (yy) => drawBars(doc, X, yy, W, 112, c.chart, { legend: CYCLE_CHART_NOTE })); }
     if (c.rows.length) { y += 6; table({ head: c.head, rows: c.rows.map((r) => r.cells) }, [0.24, 0.2, 0.2, 0.36]); }
-    if (c.chart.length >= 2) {
-      chart(112, (yy) => drawBars(doc, X, yy, W, 112, c.chart, { legend: CYCLE_CHART_NOTE }));
-    }
   }
 
   // ----- symptoms -----
   const s = model.symptoms;
-  doc.page(); y = doc.top + 2;
-  label("Symptoms", 70);
+  label("Symptoms", s.none ? 60 : 300);
   if (s.none) para(s.none);
   else {
     sub("Most frequent");
@@ -588,10 +589,10 @@ export function detailedPdf(model, PdfDoc, accentHex = null) {
   // ----- modules -----
   if (model.pcos) {
     const p = model.pcos;
-    label("PCOS", 80);
-    note(p.framing);
+    label("PCOS", 240);
+    note(p.framing); y += 4;
     for (const l of p.cycleLines) para(l);
-    note(p.symptoms.note); y += 6;
+    y += 4; note(p.symptoms.note); y += 6;
     table(p.symptoms, [0.5, 0.25, 0.25]);
     sub("Insulin-resistance signals", 60);
     y += 2; table(p.signals, [0.6, 0.4]);

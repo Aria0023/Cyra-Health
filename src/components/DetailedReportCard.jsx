@@ -19,7 +19,8 @@ import { saveFile } from "../lib/files.js";
 
    The file is drawn on this device by detailedPdf() with the statically bundled PdfDoc, so making it fetches nothing and
    sends nothing; it goes out through lib/files.js (a download, or the phone's share sheet) only on her tap. Everything
-   here is UI state: the period, her edits to the questions and the tick are never saved. The PDF is untagged, like the
+   here is UI state: the period, her edits to the questions and the tick are never saved. Each question's box grows with
+   its text (about 22 characters a line at phone width), so a starter is readable whole without scrolling inside it. The PDF is untagged, like the
    free one; "What's in it" lists its sections, and the numbers come from the same log this screen reads.
 
    build({ months, questions, writeUp }) → lib/detailedReport.js detailedModel (App.jsx buildDetailed). */
@@ -74,7 +75,7 @@ export default function DetailedReportCard({ id = "detailed-report", title = C.t
           {list.map((q, i) => (
             <li key={i}>
               <span className="qnum" aria-hidden="true">{i + 1}</span>
-              <textarea className="inp qinput" rows={2} maxLength={QUESTION_LEN} aria-label={C.questionLab(i + 1)} value={q} onChange={(e) => setQ(i, e.target.value)} />
+              <textarea className="inp qinput" rows={Math.min(8, Math.max(2, Math.ceil(q.length / 22)))} maxLength={QUESTION_LEN} aria-label={C.questionLab(i + 1)} value={q} onChange={(e) => setQ(i, e.target.value)} />
               <button type="button" className="linkbtn qremove" aria-label={C.removeSaid(i + 1)} onClick={() => setEdited(list.filter((_, k) => k !== i))}>{C.remove}</button>
             </li>
           ))}
