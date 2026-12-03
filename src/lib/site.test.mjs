@@ -458,7 +458,7 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   }
   assert.ok(contrast(dark["--soft"], dark["--paper"]) >= 7 && contrast(dark["--soft"], dark["--card"]) >= 7, "quiet text on the page and on the notice");
   // every hex the dark scheme adds is one of the app's UI colours above, or the one generated mix
-  for (const v of [dark["--paper"], dark["--card"], dark["--edge"], dark["--soft"], ...Object.values(gems).flat()]) ui.add(v.toLowerCase());
+  for (const v of [dark["--paper"], dark["--card"], dark["--edge"], dark["--soft"], ...Object.values(gems).flat()]) { assert.ok(!viz.has(v.toLowerCase()), `${v} is a data-viz colour`); ui.add(v.toLowerCase()); }
   // ==== end dark-jewel ====
   for (const c of used) assert.ok(ui.has(c), `${c} in the site's CSS is not a UI token`);
   for (const c of used) assert.ok(!viz.has(c) || ui.has(c), `${c} is a data-viz colour`);
