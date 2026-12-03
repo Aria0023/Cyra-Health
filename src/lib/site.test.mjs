@@ -438,6 +438,25 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   assert.equal(mixHex("#000000", "#FFFFFF", 0.5), "#808080");
   assert.ok(tokens.includes(`--paper:${dark["--paper"]};--card:${dark["--card"]}`) && tokens.indexOf(`--paper:${dark["--paper"]}`) > tokens.indexOf(`--paper:${base.dark.paper}`), "the site's dark tokens come after the app's own");
   assert.ok(HOME.includes(`<meta name="theme-color" content="${dark["--paper"]}" media="(prefers-color-scheme: dark)">`), "the browser's own chrome takes the page's colour");
+  // the words on a gem: white, or white leaning toward the gem's light; the surface is lightest at its top left, where it is
+  // the gem's own tone (site.css says both, and they are computed here as it mixes them): AA for every gem, with room.
+  // e2e/site-axe.spec.mjs then measures every line against the real pixels.
+  const css = read("site/css/site.css");
+  const [, softShare] = css.match(/--gem-soft: color-mix\(in srgb, var\(--gem-ink\) (\d+)%, var\(--gem-lit\)\);/) || [];
+  const tops = [...css.matchAll(/color-mix\(in srgb, var\(--(?:gem|sapphire|amethyst|ruby|emerald|amber)\) (\d+)%, var\(--paper\)\) 0[,)]/g)].map((m) => Number(m[1]));
+  assert.ok(Number(softShare) >= 80 && tops.length >= 3 && tops.every((t) => t <= 94), `the recipe: quiet words ${softShare}% white, surfaces start at ${tops} % of the gem`);
+  const inner = [...css.slice(css.indexOf("==== dark-jewel")).matchAll(/radial-gradient\(.*?\) padding-box/g)].map((m) => m[0]);
+  assert.ok(inner.length >= 2 && inner.every((g) => !g.includes("-lit")), "the light inside a gem is the gem's own tone, never its lighter one, so no surface is lighter than its top left");
+  const lin = (v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+  const lumOf = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b); };
+  const contrast = (x, y) => { const [hi, lo] = [lumOf(x), lumOf(y)].sort((m, n) => n - m); return (hi + 0.05) / (lo + 0.05); };
+  assert.equal(dark["--gem-ink"], "#FFF");
+  for (const [n, [deep, lit]] of Object.entries({ ...gems, "My Cycle's": stageGem.cycle })) {
+    const top = mixHex(dark["--paper"], deep, Math.max(...tops) / 100), quiet = mixHex(lit, "#FFFFFF", Number(softShare) / 100);
+    assert.ok(contrast(quiet, top) >= 5, `${n} gem: its quiet words are ${contrast(quiet, top).toFixed(2)}:1 on its lightest corner`);
+    assert.ok(contrast(lit, dark["--paper"]) >= 7, `${n} gem: its light and the page's dark (a screen's name on the page; the drawing on an icon chip; the Best value badge) are ${contrast(lit, dark["--paper"]).toFixed(2)}:1`);
+  }
+  assert.ok(contrast(dark["--soft"], dark["--paper"]) >= 7 && contrast(dark["--soft"], dark["--card"]) >= 7, "quiet text on the page and on the notice");
   // every hex the dark scheme adds is one of the app's UI colours above, or the one generated mix
   for (const v of [dark["--paper"], dark["--card"], dark["--edge"], dark["--soft"], ...Object.values(gems).flat()]) ui.add(v.toLowerCase());
   // ==== end dark-jewel ====

@@ -271,6 +271,8 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
    and --gem-lit; one recipe below cuts them all. Words on a gem are white or near it, and site-axe measures every
    line for AA against the lightest pixel behind it. ==== */
 @media (prefers-color-scheme: dark) {
+  /* the five gems' lights in a row: the line across the top of every page, over each heading, round the notice and above the footer */
+  :root { --gem-line: linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)); }
   /* the page: no wash and no tinted bands, so the boxes carry all the colour */
   body { background: var(--paper); }
   .band-tint { background: none; }
@@ -282,19 +284,22 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .pro { --gem: var(--amber); --gem-lit: var(--amber-lit); }
   .hero .soon:nth-child(odd) { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
   .hero .soon:nth-child(even) { --gem: var(--emerald); --gem-lit: var(--emerald-lit); }
-  .hero .phone { --gem: var(--edge); --gem-lit: var(--line); }
+  .hero .phone { --gem: var(--edge); --gem-lit: var(--line); } /* graphite: the disc behind it is the colour */
   .shots > .phone:nth-child(4n+1) { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
   .shots > .phone:nth-child(4n+2) { --gem: var(--ruby); --gem-lit: var(--ruby-lit); }
   .shots > .phone:nth-child(4n+3) { --gem: var(--emerald); --gem-lit: var(--emerald-lit); }
   .shots > .phone:nth-child(4n) { --gem: var(--amber); --gem-lit: var(--amber-lit); }
   .doc .note { --gem: var(--ruby); --gem-lit: var(--ruby-lit); }
 
-  /* the cut: the gem's own colour at the top left, deepening to the bottom right; a bright rim that catches the light
-     at two corners; a line of light along the top edge; and a glow of the gem's colour on the page beneath */
+  /* the cut: the gem's own colour at the top left, deepening across the middle and lit again from within at the bottom
+     right (never lighter there than at the top left, so the words keep their contrast everywhere); a bright rim that
+     catches the light at the same two corners; a line of light along the top edge; and a glow of the gem's colour on
+     the page beneath */
   .stage, .plan, .pro, .phone, .hero .soon, .doc .note {
     --gem-soft: color-mix(in srgb, var(--gem-ink) 84%, var(--gem-lit));
     border-color: transparent;
     background:
+      radial-gradient(95% 85% at 100% 100%, color-mix(in srgb, var(--gem) 78%, transparent) 0, transparent 72%) padding-box,
       linear-gradient(150deg, color-mix(in srgb, var(--gem) 94%, var(--paper)) 0, color-mix(in srgb, var(--gem) 58%, var(--paper)) 100%) padding-box,
       linear-gradient(150deg, color-mix(in srgb, var(--gem-lit) 90%, var(--gem)) 0, color-mix(in srgb, var(--gem-lit) 18%, var(--gem)) 52%, color-mix(in srgb, var(--gem-lit) 60%, var(--gem)) 100%) border-box;
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gem-lit) 38%, transparent), 0 26px 44px -30px color-mix(in srgb, var(--gem) 90%, transparent);
@@ -306,6 +311,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
     --gem-lit: var(--emerald-lit); --gem-soft: color-mix(in srgb, var(--gem-ink) 84%, var(--emerald-lit));
     border-color: transparent;
     background:
+      radial-gradient(70% 90% at 100% 100%, color-mix(in srgb, var(--sapphire) 78%, transparent) 0, transparent 72%) padding-box,
       linear-gradient(120deg, color-mix(in srgb, var(--emerald) 94%, var(--paper)) 0, color-mix(in srgb, var(--emerald) 86%, var(--paper)) 20%, color-mix(in srgb, var(--sapphire) 84%, var(--paper)) 74%, color-mix(in srgb, var(--sapphire) 60%, var(--paper)) 100%) padding-box,
       linear-gradient(120deg, color-mix(in srgb, var(--emerald-lit) 90%, var(--emerald)) 0, color-mix(in srgb, var(--sapphire-lit) 24%, var(--sapphire)) 50%, color-mix(in srgb, var(--sapphire-lit) 70%, var(--sapphire)) 100%) border-box;
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--emerald-lit) 38%, transparent), 0 34px 60px -40px color-mix(in srgb, var(--sapphire) 90%, transparent);
@@ -357,7 +363,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   /* the hero: a ruby-to-amber disc behind the phone, with a faint ring of itself, and a small emerald one beside it;
      solid shapes, not a haze */
   .slogan { color: var(--amber-lit); }
-  .hero-art::before { width: min(400px, 84vw, calc(100% + 2 * var(--gutter) - 28px)); background: linear-gradient(160deg, var(--ruby) 0, color-mix(in srgb, var(--amber) 88%, var(--paper)) 100%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ruby-lit) 36%, transparent), 0 0 0 12px color-mix(in srgb, var(--ruby) 20%, transparent); }
+  .hero-art::before { width: min(400px, 84vw, calc(100% + 2 * var(--gutter) - 56px)); background: linear-gradient(160deg, var(--ruby) 0, color-mix(in srgb, var(--amber) 88%, var(--paper)) 100%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ruby-lit) 36%, transparent), 0 0 0 12px color-mix(in srgb, var(--ruby) 20%, transparent); }
   .hero-art::after { width: min(104px, 24vw); right: max(-2%, calc(50% - 222px)); top: 5%; background: linear-gradient(160deg, var(--emerald-lit) 0, var(--emerald) 100%); }
 
   /* questions: each rule in a gem's light, and each arrow on a bright disc of it */
@@ -383,11 +389,12 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
 
   /* section and page headings: the five gems as one short stroke above each */
   .band:not(.close) > .wrap > h2, .lone h1, .doc h1 { position: relative; }
-  .band:not(.close) > .wrap > h2::before, .lone h1::before, .doc h1::before { content: ""; position: absolute; left: 0; top: -16px; width: 60px; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)); }
+  .band:not(.close) > .wrap > h2::before, .lone h1::before, .doc h1::before { content: ""; position: absolute; left: 0; top: -16px; width: 60px; height: 4px; border-radius: 999px; background: var(--gem-line); }
 
-  /* the notice and the footer: neutral, with the five gems along one edge */
-  .notice { border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)) border-box; box-shadow: var(--sh-lift); }
-  .foot { border-top-color: transparent; background: linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)) top / 100% 2px no-repeat; }
+  /* the top of every page, the notice and the footer: neutral, with the five gems along one edge */
+  .top { background: var(--gem-line) top / 100% 3px no-repeat; }
+  .notice { border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--gem-line) border-box; box-shadow: var(--sh-lift); }
+  .foot { border-top-color: transparent; background: var(--gem-line) top / 100% 2px no-repeat; }
 }
 /* ==== end dark-jewel ==== */
 
