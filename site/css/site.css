@@ -316,14 +316,16 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .hero .soon, .close .soon { background: var(--card); border-color: color-mix(in srgb, var(--primary) 34%, var(--card)); box-shadow: var(--sh-card); }
   .cta .soon:nth-child(2)::before { background: var(--accent); }
   /* three discs behind the phone (lilac, peach and blush on the sky band) inside a thin white ring with one dot on it,
-     like the cycle ring on Home. --d is the big disc's radius; everything is placed from the middle of the phone. The text
-     column stays above them where a disc reaches under it. */
+     like the cycle ring on Home. --d is the big disc's radius. The big disc, the ring and the dot are placed from the middle
+     of the phone; the peach disc from its top and the blush disc from its foot (the box reaches .6 of --d past each), so
+     each peeks past the same corner on a tall phone picture and a short one. The text column stays above them where a
+     disc reaches under it. */
   .hero-text { position: relative; z-index: 1; }
   .hero-art { --d: min(236px, 42vw); }
   @media (min-width: 900px) { .hero-art { --d: clamp(170px, 18.5vw, 236px); } }
   .hero-art::before { inset: calc(var(--d) * -.6) calc(var(--d) * -.95); width: auto; aspect-ratio: auto; border-radius: 0; background:
-      radial-gradient(circle calc(var(--d) * .48) at calc(50% + var(--d) * .74) calc(50% - var(--d) * .76), var(--band-peach) calc(100% - 1.5px), transparent),
-      radial-gradient(circle calc(var(--d) * .44) at calc(50% - var(--d) * .76) calc(50% + var(--d) * .8), var(--band-blush) calc(100% - 1.5px), transparent),
+      radial-gradient(circle calc(var(--d) * .48) at calc(50% + var(--d) * .74) calc(var(--d) * .96), var(--band-peach) calc(100% - 1.5px), transparent),
+      radial-gradient(circle calc(var(--d) * .44) at calc(50% - var(--d) * .76) calc(100% - var(--d) * 1.0), var(--band-blush) calc(100% - 1.5px), transparent),
       radial-gradient(circle var(--d) at 50% 50%, var(--band-lilac) calc(100% - 1.5px), transparent),
       radial-gradient(circle calc(var(--d) * 1.14) at 50% 50%, transparent calc(100% - 4px), color-mix(in srgb, var(--w) 80%, transparent) calc(100% - 3px), color-mix(in srgb, var(--w) 80%, transparent) calc(100% - 1px), transparent); }
   .hero-art::after { width: 18px; right: auto; top: calc(50% + var(--d) * .686 - 9px); left: calc(50% + var(--d) * .906 - 9px); background: var(--accent); box-shadow: 0 0 0 4px var(--w); }
@@ -340,8 +342,8 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .promises li:nth-child(odd) { background: var(--tint-rose); border-color: color-mix(in srgb, var(--accent) 40%, var(--card)); }
   .promises li:nth-child(even) { background: var(--tint-mint); border-color: color-mix(in srgb, var(--c-sea) 40%, var(--card)); }
 
-  /* a short bar in the band's own solid tone above each section heading */
-  #stages h2::before, #features h2::before, #pricing h2::before, #questions h2::before { content: ""; display: block; width: 46px; height: 6px; margin-bottom: 14px; border-radius: 999px; background: var(--bar, var(--primary)); }
+  /* a short bar in the band's own solid tone above each section heading (and above a reading page's title) */
+  #stages h2::before, #features h2::before, #pricing h2::before, #questions h2::before, .doc h1::before { content: ""; display: block; width: 46px; height: 6px; margin-bottom: 14px; border-radius: 999px; background: var(--bar, var(--primary)); }
   #stages { --bar: var(--c-apricot); }
   #features { --bar: var(--c-sea); }
   #pricing { --bar: var(--accent); }
@@ -349,9 +351,12 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   /* 3 · five life stages: peach; each white card has a solid top in its own stage colour, its picture drawn in white on it */
   #stages { background: var(--band-peach); }
   .stage { --st: var(--primary); --st2: var(--accent); align-items: stretch; gap: 0; padding: 0; border: 1.5px solid var(--st); background: var(--card); box-shadow: 0 22px 36px -24px color-mix(in srgb, var(--st) 80%, transparent); }
-  .stage-art { --card: var(--st); --primary: var(--w); --accent: color-mix(in srgb, var(--st2) 30%, var(--w)); display: grid; place-items: center; width: 116px; padding: 8px 6px; border-radius: var(--r-in) 0 0 var(--r-in); background: linear-gradient(150deg, color-mix(in srgb, var(--st) 70%, var(--w)), var(--st) 82%); }
+  .stage-art { display: grid; place-items: center; width: clamp(92px, 27vw, 116px); padding: 8px 6px; border-radius: var(--r-in) 0 0 var(--r-in); background: linear-gradient(150deg, color-mix(in srgb, var(--st) 70%, var(--w)), var(--st) 82%); }
   [data-stage="ttc"] .stage-art { background: linear-gradient(150deg, color-mix(in srgb, var(--c-sky) 62%, var(--w)), var(--st) 82%); }
-  .stage-text { align-self: center; padding: 12px 16px 12px 14px; }
+  .stage-text { align-self: center; padding: 12px 14px 12px 12px; }
+  /* the picture's own tokens, re-pointed while it stands on the solid tone: white lines, a pale accent, and the tone as its
+     paper. Not in forced colours, where the top is the system's page colour and the picture keeps the stage's own colours. */
+  @media (forced-colors: none) { .stage-art { --card: var(--st); --primary: var(--w); --accent: color-mix(in srgb, var(--st2) 30%, var(--w)); } }
   @media (min-width: 620px) {
     .stage { display: flex; flex-direction: column; padding: 0; }
     .stage-art { width: auto; max-width: none; margin: 0; padding: 12px 16px 8px; border-radius: var(--r-in) var(--r-in) 0 0; }
@@ -382,6 +387,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .orgs { border-block-color: var(--c-sea); background: var(--c-sea); color: var(--on-primary); border-image: linear-gradient(var(--c-sea), var(--c-sea)) fill 0 / 0 / 0 100vmax; }
   .orgs a { color: var(--on-primary); }
   .orgs a:focus-visible { outline-color: var(--card); }
+  @media (forced-colors: active) { .orgs { border-image: none; } }
 
   /* 6 · questions: sky again; each question is a white card with an edge in one of the four chip colours */
   #questions { background: var(--band-sky); }
