@@ -123,8 +123,8 @@ export const FEEDBACK_COPY = Object.freeze({
 export function helpItems(f = {}) {
   const items = [];
   items.push({ id: "free-week", q: "How does the free week work?", a: f.trialGate
-    ? ["Your first 7 days include everything. After that, saving new entries needs Pro.", "Everything you already logged stays yours: you can open it, export it or delete it any time, with or without Pro."]
-    : ["This version has no free-week limit: logging, your cycle and a clear summary for appointments are free.", "Where Pro can be bought (in the phone app, through the App Store or Google Play), the first 7 days include everything, and after that saving new entries needs Pro. What you logged always stays yours to open, export or delete."] });
+    ? ["Your first 7 days include all logging and tracking; Pro adds the extras. After that, saving new entries needs Pro.", "Everything you already logged stays yours: you can open it, export it or delete it any time, with or without Pro."]
+    : ["This version has no free-week limit: logging, your cycle and a clear summary for appointments are free.", "Where Pro can be bought (in the phone app, through the App Store or Google Play), the first 7 days include all logging and tracking, and after that saving new entries needs Pro. What you logged always stays yours to open, export or delete."] });
   items.push({ id: "cancel", q: "How do I cancel Pro?", a: [
     "Pro is bought through the App Store or Google Play and renews there until you cancel. Cancel it in that store's subscription settings: Solia Health can't cancel it for you.",
     "Signing out, deleting your Solia Health account or removing the app doesn't cancel a subscription. Ending Pro never changes or deletes anything you logged."] });

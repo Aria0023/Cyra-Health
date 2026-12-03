@@ -43,7 +43,7 @@ export const PRO_PLANNED = Object.freeze(["Your own experiments, beyond the star
 export const FREE_KEEPS = "Free stays free: logging, the calendar, cycles, every pattern Solia Health finds, your weekly review, every guided practice with its voice guide, safety guidance and the basic doctor-ready PDF.";
 /* The free week (lib/trial.js, owner decision 2026-11-12), only where the gate is on (a store to pay in, or the dev flag
    trialGate): logging after the first 7 days needs Pro, so FREE_KEEPS can't be said there. */
-export const FREE_KEEPS_TRIAL = "Your first 7 days include everything. After that, without Pro, everything you logged stays yours to open, export as a PDF, spreadsheet or backup, or delete, and safety guidance and every guided practice stay free.";
+export const FREE_KEEPS_TRIAL = "Your first 7 days include all logging and tracking; Pro adds the extras. After that, without Pro, everything you logged stays yours to open, export as a PDF, spreadsheet or backup, or delete, and safety guidance and every guided practice stay free.";
 export const freeKeepsFor = (gateOn) => (gateOn ? FREE_KEEPS_TRIAL : FREE_KEEPS);
 export const PRO_LOG = Object.freeze(["check", "Keep logging after your free week", "Check-ins, periods, symptoms, medicines, notes and everything else you track, with your patterns and predictions kept up to date."]);
 /** Calm R9: only in a build that offers the optional account (lib/cloudBackup.js ACCOUNTS_HERE). */

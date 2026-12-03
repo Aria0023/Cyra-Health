@@ -23,7 +23,7 @@ export const PLAN_COPY = Object.freeze({
   body: "Logging, your cycle and a clear summary for appointments are free. Pro adds more depth.",
   bodyOn: "Thank you for supporting Solia Health. Pro is on.",
   // The free week (lib/trial.js), only where the gate is on.
-  bodyTrial: "Your first 7 days include everything. After that, Pro keeps your log going.",
+  bodyTrial: "Your first 7 days include all logging and tracking; Pro adds the extras. After that, Pro keeps your log going.",
   optionalTrial: "Without Pro, everything you logged stays yours to open, export or delete.",
   see: "See what Pro adds",
   seePlans: "See Pro plans",

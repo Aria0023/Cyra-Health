@@ -82,7 +82,7 @@ test("help: four answers, each matching the build it is given", () => {
   const ids = (f) => helpItems(f).map((i) => i.id);
   assert.deepEqual(ids({}), ["free-week", "cancel", "data", "watch"]);
   const text = (f, id) => helpItems(f).find((i) => i.id === id).a.join(" ");
-  assert.match(text({ trialGate: true }, "free-week"), /^Your first 7 days include everything\. After that, saving new entries needs Pro\./);
+  assert.match(text({ trialGate: true }, "free-week"), /^Your first 7 days include all logging and tracking; Pro adds the extras\. After that, saving new entries needs Pro\./);
   assert.match(text({ trialGate: false }, "free-week"), /^This version has no free-week limit/);
   assert.match(text({}, "cancel"), /Solia Health can't cancel it for you/);
   assert.match(text({}, "cancel"), /deleting your Solia Health account or removing the app doesn't cancel a subscription/);

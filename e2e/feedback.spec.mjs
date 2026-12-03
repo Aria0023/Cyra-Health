@@ -138,7 +138,7 @@ test("a build without a server: Help's answers and the support email link only; 
   await expect(help.locator(".helpmailline")).toHaveText("Need help? Write to help@solia.example");
   await expect(help.getByRole("link", { name: "help@solia.example" })).toHaveAttribute("href", "mailto:help@solia.example?subject=Solia%20Health%20support");
   await help.getByRole("button", { name: "How does the free week work?" }).click();
-  await expect(help.locator('[data-help="free-week"]')).toContainText("Your first 7 days include everything. After that, saving new entries needs Pro."); // this bundle has the trial gate
+  await expect(help.locator('[data-help="free-week"]')).toContainText("Your first 7 days include all logging and tracking; Pro adds the extras. After that, saving new entries needs Pro."); // this bundle has the trial gate
   await help.getByRole("button", { name: "How do I connect a watch or ring?" }).click();
   await expect(help.locator('[data-help="watch"]')).toContainText("need the Solia Health phone app");
   await gotoYou(page, "Privacy & your data");

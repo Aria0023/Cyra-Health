@@ -3599,3 +3599,14 @@ diagnosis." (the free file's line). The clinical lines are listed in docs/CLINIC
 - **Flag (not introduced here):** the free clinician summary can show a cycle table with a "temperature rise" column
   worked out from a connected device's nightly readings; whether that sits within the files sentence is worth an
   attorney's look.
+
+## The free week no longer says "include everything" (2026-12-03)
+
+Flag for attorney review. Pro-only features (Ask with evidence, the weekly write-up and chat, Meal photos, the detailed
+report) are not open during the free week without Pro, so the sentence overstated it. Owner decision 2026-12-03: fix the
+wording, no change to what is free.
+
+- Old: "Your first 7 days include everything." (Pro sheet `FREE_KEEPS_TRIAL`, You → Help & about, Help "free week")
+- New: "Your first 7 days include all logging and tracking; Pro adds the extras."
+- Old: "…the first 7 days include everything, …" (Help, builds without the free-week limit)
+- New: "…the first 7 days include all logging and tracking, …"
