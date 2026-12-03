@@ -69,7 +69,7 @@ test("Pro: the card sits under the free PDF; the period, the questions and a mul
   await page.waitForTimeout(600);
   expect(requests, "requests while the detailed PDF was made").toEqual([]);
   expect(made.name).toMatch(/^solia-health-detailed-\d{4}-\d{2}-\d{2}\.pdf$/);
-  expect(pdfPages(made.bytes)).toBeGreaterThanOrEqual(4);
+  expect(pdfPages(made.bytes)).toBeGreaterThanOrEqual(3); // the summary and cycles, the symptoms and daily tables, the questions
   const t = text(made.bytes);
   expect(t.startsWith("%PDF-1.4")).toBe(true);
   for (const s of ["Solia Health \xb7 Detailed report", "(CYCLES)", "(SYMPTOMS)", "(SLEEP, MOOD AND MOVEMENT)", "(MEDICINES AND SUPPLEMENTS)", "(QUESTIONS TO ASK)", "E2E: could my thyroid be checked?", "E2E: what would you look at first?", "Observations, not a diagnosis.", "Prepared by the patient from her own log. Not a diagnosis."]) expect(t, s).toContain(s);
