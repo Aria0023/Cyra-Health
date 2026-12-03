@@ -8,29 +8,43 @@ const decls = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(";");
 const palette = (p) => Object.fromEntries(Object.entries(p).map(([k, v]) => [`--${k}`, v]));
 const stageDecls = (s) => `--primary:${s.primary};--accent:${s.accent}`;
 
-/* The website's dark scheme, a little lighter and less flat than the app's (owner, 2026-12-02: "too dark and monotone").
-   Nothing is typed by hand: paper, card and edge are the app's dark tokens mixed toward its own dark primary, and the
-   three washes across the top of the page are the app's washes at a stronger strength. The app itself is unchanged. */
-const DARK_LIFT = { paper: 0.05, card: 0.24, edge: 0.3 };
-const WASH_GAIN = 3;
-const SOFT_LIFT = 0.75;
 const hex2 = (n) => Math.round(n).toString(16).padStart(2, "0").toUpperCase();
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** `amount` of `toward` mixed into `base` (both #RRGGBB), as #RRGGBB. */
 export const mixHex = (base, toward, amount) => { const a = rgbOf(base), b = rgbOf(toward); return `#${a.map((v, i) => hex2(v + (b[i] - v) * amount)).join("")}`; };
-const stronger = (rgba) => String(rgba).replace(/([\d.]+)\)$/, (_, a) => `${Math.min(0.4, Number(a) * WASH_GAIN).toFixed(2).replace(/^0/, "")})`);
-/** The site's own dark surfaces, derived from the app's dark tokens. */
+
+/* ---- AURORA: the website's dark scheme (design/dark-aurora, 2026-12-03) ----
+   Owner, after five rounds of one blue-purple family: "The darker one is monotone and not inspiring". So the dark site is
+   night with coloured light in it: a very deep indigo page and six light sources, each a different hue. Nothing is typed
+   by hand, and the app itself is unchanged:
+   - the page is the app's Aura style after dark (STYLE_SKINS.aura.dark): its indigo paper, card, edge and ink;
+   - each light source is one of the app's own palettes (PALETTES, by id): `--au-<hue>-glow` is the palette's light-scheme
+     primary (deep and saturated: the glow fields and the glass tints) and `--au-<hue>-lit` its dark-scheme primary (a
+     pastel: hairline edges, icon chips, small coloured words);
+   - quiet text is Aura's own, moved toward its ink so it keeps AA over the glows (e2e/site-axe.spec.mjs measures it);
+   - each life-stage card is glass in its own stage's colours. Trying to conceive shares My Cycle's palette in the app, so
+     its glass takes the peach and sky of that stage's second palette (Sky & Peach): five cards, five colours.
+   UI palettes only: no data-viz ramp. site/css/site.css decides where each light falls. */
+export const AURORA = { violet: "lilac", rose: "rose", teal: "seafoam", sky: "sky", apricot: "apricot", lavender: "lavender" };
+export const AURORA_SOFT = 0.6;
+/** The glass of one life-stage card: its lead and companion (deep) and the pastel of its edge. */
+export function stageGlass(tokens, key) {
+  if (key === "ttc") { const p = tokens.palettes.sky; return { "--hue-p": p.light.accent, "--hue-a": p.light.primary, "--lit": p.dark.accent }; }
+  const s = tokens.stages[key];
+  return { "--hue-p": s.light.primary, "--hue-a": s.light.accent, "--lit": s.dark.primary };
+}
+/** The site's own dark surfaces and lights, all from the app's tokens. */
 export function siteDark(tokens) {
-  const p = tokens.palette.dark, sc = tokens.scheme.dark;
+  const night = tokens.aura.dark;
   return {
-    "--paper": mixHex(p.paper, p.primary, DARK_LIFT.paper), "--card": mixHex(p.card, p.primary, DARK_LIFT.card), "--edge": mixHex(sc["--edge"], p.primary, DARK_LIFT.edge),
-    // quiet text moves toward the ink by the same step, so it keeps AA contrast on the lighter surfaces
-    "--soft": mixHex(p.soft, p.ink, SOFT_LIFT),
-    // the palette's light-scheme primary and accent: deeper and more saturated, for tinting dark surfaces
+    "--paper": night["--paper"], "--card": night["--card"], "--edge": night["--edge"], "--ink": night["--ink"],
+    "--soft": mixHex(night["--soft"], night["--ink"], AURORA_SOFT),
+    // the base palette's light-scheme primary and accent: deeper and more saturated, for tinting dark surfaces
     "--hue-p": tokens.palette.light.primary, "--hue-a": tokens.palette.light.accent,
-    "--wash-a": stronger(sc["--wash-a"]), "--wash-b": stronger(sc["--wash-b"]), "--wash-c": stronger(sc["--wash-c"]),
+    ...Object.fromEntries(Object.entries(AURORA).flatMap(([hue, id]) => { const p = tokens.palettes[id]; return [[`--au-${hue}-glow`, p.light.primary], [`--au-${hue}-lit`, p.dark.primary]]; })),
   };
 }
+/* ---- end of AURORA ---- */
 
 /** The :root tokens (light, then dark by the visitor's system setting) and one [data-stage] rule per life stage. */
 export function tokensCss(tokens) {
@@ -43,8 +57,8 @@ export function tokensCss(tokens) {
     `:root{color-scheme:light dark;${decls(light)}}`,
     ...stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.light)}}`),
     `@media (prefers-color-scheme:dark){:root{${decls(dark)}}${stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.dark)}}`).join("")}}`,
-    // each life-stage card is tinted with its own stage's deeper (light-scheme) colours
-    `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{--hue-p:${s.light.primary};--hue-a:${s.light.accent}}`).join("")}}`,
+    // AURORA: the site's own night over the app's dark tokens, and each life-stage card's glass
+    `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stages.map(([k]) => `[data-stage="${k}"]{${decls(stageGlass(tokens, k))}}`).join("")}}`,
   ].join("\n");
 }
 

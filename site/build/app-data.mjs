@@ -68,6 +68,9 @@ export async function loadAppData() {
         palette: { light: pick(base, PALETTE_KEYS), dark: pick(base.dark, PALETTE_KEYS), id: base.id },
         scheme: { light: { ...constants.SCHEME_TOKENS.light }, dark: { ...constants.SCHEME_TOKENS.dark } },
         shape: { ...constants.STYLE_SHAPE.soft },
+        // for the website's dark scheme (site/build/tokens.mjs AURORA): every stage palette by id, and the Aura style's dark surfaces
+        palettes: Object.fromEntries(Object.values(constants.PALETTES).flat().map((p) => [p.id, { light: pick(p, ["primary", "accent"]), dark: pick(p.dark, ["primary", "accent"]) }])),
+        aura: { dark: pick(constants.STYLE_SKINS.aura.dark, ["--paper", "--card", "--edge", "--ink", "--soft"]) },
         stages: Object.fromEntries(STAGES.map((s) => [s.key, palette(s)])),
       },
       stages: STAGES.map((s) => ({ key: s.key, label: s.card, sub: onboarding.STAGE_CARDS.find(([l]) => l === s.card)[1], art: svg(art.default, { k: s.key }) })),

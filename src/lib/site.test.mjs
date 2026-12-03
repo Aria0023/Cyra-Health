@@ -24,10 +24,11 @@ import { loadAppData, siteUrl } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
 import { tokensCss } from "../../site/build/tokens.mjs";
+import { AURORA, AURORA_SOFT, stageGlass } from "../../site/build/tokens.mjs"; // AURORA (design/dark-aurora): the dark scheme
 import { claimsMarkdown, CLAIMS_FILE } from "../../site/build/claims.mjs";
 import { LABEL, plain } from "../../site/pages/copy.mjs";
 import { CSP } from "../../site/pages/layout.mjs";
-import { PALETTES, SCHEME_TOKENS, STYLE_SHAPE, stagePalettes, RAMPS, RAMPS_DARK, SOFT_RAMP, FAMILIES } from "./constants.js";
+import { PALETTES, SCHEME_TOKENS, STYLE_SHAPE, STYLE_SKINS, stagePalettes, RAMPS, RAMPS_DARK, SOFT_RAMP, FAMILIES } from "./constants.js";
 import { PRO_PRODUCTS, KEEP_LINE, CANCEL_LINES } from "./pricing.js";
 import { TRIAL_DAYS } from "./trial.js";
 import { webTiles } from "./plans.js";
@@ -406,18 +407,34 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   const viz = new Set([...Object.values(RAMPS), ...Object.values(RAMPS_DARK)].flat(Infinity).concat(SOFT_RAMP.light, SOFT_RAMP.dark, FAMILIES.flatMap((f) => Object.values(f).filter((v) => typeof v === "string" && v.startsWith("#")))).map((v) => String(v).toLowerCase()));
   const used = new Set((CSS.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
   const ui = new Set([...Object.values(PALETTES).flat().flatMap((p) => [...Object.values(p), ...Object.values(p.dark)]), ...Object.values(SCHEME_TOKENS.light), ...Object.values(SCHEME_TOKENS.dark)].filter((v) => typeof v === "string").flatMap((v) => v.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
-  // the site's lighter dark surfaces (2026-12-02) are the app's dark tokens mixed toward its own dark primary, nothing else
+  /* ---- AURORA (design/dark-aurora, 2026-12-03): the site's dark scheme. The page is the app's Aura style after dark (its
+     indigo paper, card, edge and ink, as they are), quiet text is Aura's own moved toward its ink (the one generated mix),
+     and the six lights are six of the app's stage palettes: the light-scheme primary for the glow, the dark-scheme
+     primary for edges and chips. Every hex the dark scheme adds is pinned here. ---- */
+  const night = STYLE_SKINS.aura.dark;
   const lifted = siteDark(D.tokens);
-  assert.equal(lifted["--paper"], mixHex(base.dark.paper, base.dark.primary, 0.05));
-  assert.equal(lifted["--card"], mixHex(base.dark.card, base.dark.primary, 0.24));
-  assert.equal(lifted["--edge"], mixHex(SCHEME_TOKENS.dark["--edge"], base.dark.primary, 0.3));
-  assert.equal(lifted["--soft"], mixHex(base.dark.soft, base.dark.ink, 0.75));
+  for (const k of ["--paper", "--card", "--edge", "--ink"]) { assert.match(night[k], /^#[0-9A-F]{6}$/); assert.equal(lifted[k], night[k], `${k} is Aura's own`); }
+  assert.equal(AURORA_SOFT, 0.6);
+  assert.equal(lifted["--soft"], mixHex(night["--soft"], night["--ink"], AURORA_SOFT));
   assert.equal(lifted["--hue-p"], base.primary); assert.equal(lifted["--hue-a"], base.accent);
-  for (const [k, p] of Object.entries(stage)) assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${p.primary};--hue-a:${p.accent}}`), `${k}: its own deeper colours tint its card in dark`);
+  const paletteOf = (id) => Object.values(PALETTES).flat().find((p) => p.id === id);
+  assert.deepEqual(AURORA, { violet: "lilac", rose: "rose", teal: "seafoam", sky: "sky", apricot: "apricot", lavender: "lavender" });
+  for (const [hue, id] of Object.entries(AURORA)) { assert.equal(lifted[`--au-${hue}-glow`], paletteOf(id).primary, `${hue}: the glow`); assert.equal(lifted[`--au-${hue}-lit`], paletteOf(id).dark.primary, `${hue}: the pastel`); }
+  assert.deepEqual(Object.keys(lifted).sort(), ["--paper", "--card", "--edge", "--ink", "--soft", "--hue-p", "--hue-a", ...Object.keys(AURORA).flatMap((h) => [`--au-${h}-glow`, `--au-${h}-lit`])].sort(), "nothing else is generated for the dark scheme");
+  // not one hue family: the lights are at least four clearly different hues (25 degrees or more apart on the wheel)
+  const hueOf = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255); const max = Math.max(r, g, b), d = max - Math.min(r, g, b); const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4; return (h * 60 + 360) % 360; };
+  const wheel = Object.keys(AURORA).map((h) => hueOf(lifted[`--au-${h}-lit`])).sort((x, y) => x - y);
+  assert.ok(wheel.filter((h, i) => i === 0 || h - wheel[i - 1] >= 25).length >= 4, `the lights' hues: ${wheel.map(Math.round).join(", ")}`);
+  // each life-stage card is glass in its own stage's colours; Trying to conceive (My Cycle's palette in the app) takes the
+  // peach and sky of that stage's second palette, so the five cards are five colours
+  assert.equal(PALETTES.periods[1].id, "sky");
+  const glass = (k, p) => (k === "ttc" ? { "--hue-p": PALETTES.periods[1].accent, "--hue-a": PALETTES.periods[1].primary, "--lit": PALETTES.periods[1].dark.accent } : { "--hue-p": p.primary, "--hue-a": p.accent, "--lit": p.dark.primary });
+  for (const [k, p] of Object.entries(stage)) { const g = glass(k, p); assert.deepEqual(stageGlass(D.tokens, k), g, k); assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${g["--hue-p"]};--hue-a:${g["--hue-a"]};--lit:${g["--lit"]}}`), `${k}: its own glass in dark`); }
+  assert.equal(new Set(Object.entries(stage).map(([k, p]) => glass(k, p)["--lit"])).size, 5, "five cards, five colours");
   assert.equal(mixHex("#000000", "#FFFFFF", 0.5), "#808080");
-  for (const k of ["--wash-a", "--wash-b", "--wash-c"]) assert.match(lifted[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is the app's wash, stronger`);
-  assert.ok(tokens.includes(`--paper:${lifted["--paper"]};--card:${lifted["--card"]}`), "the lift comes after the app's own dark tokens");
-  for (const v of [lifted["--paper"], lifted["--card"], lifted["--edge"], lifted["--soft"]]) ui.add(v.toLowerCase());
+  assert.ok(tokens.includes(`--paper:${lifted["--paper"]};--card:${lifted["--card"]}`), "the site's night comes after the app's own dark tokens");
+  for (const k of ["--paper", "--card", "--edge", "--ink", "--soft"]) ui.add(lifted[k].toLowerCase()); // Aura's dark surfaces and the one mix; every other value above is already a palette token
+  /* ---- end of AURORA ---- */
   for (const c of used) assert.ok(ui.has(c), `${c} in the site's CSS is not a UI token`);
   for (const c of used) assert.ok(!viz.has(c) || ui.has(c), `${c} is a data-viz colour`);
   assert.ok(!/--ramp-|--fam-/.test(CSS));
