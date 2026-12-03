@@ -429,12 +429,11 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   assert.equal(glow["--glow-iris"], skin("sunset")["--wash-c"]); assert.equal(glow["--glow-mint"], skin("mint")["--wash-a"]);
   for (const k of Object.keys(glow).filter((x) => x.startsWith("--glow-"))) assert.match(glow[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is a wash of the app's`);
   assert.deepEqual([glow["--pastel-sky"], glow["--pastel-blush"], glow["--pastel-peach"], glow["--pastel-lilac"]], [skin("aura")["--tint-mind"], skin("aura")["--tint-body"], skin("aura")["--tint-patterns"], skin("aura")["--tint-you"]], "Aura's domain tints");
-  assert.equal(glow["--pastel-mint"], skin("mint")["--tint-you"]);
   for (let i = 0; i < 5; i++) assert.equal(glow[`--ico-${i}`], skin("aura")[`--ico-${i}`], `the gradient icon circle ${i}`);
   assert.deepEqual([glow["--ico-ink"], glow["--sh-ico"], glow["--sh-glow"]], [skin("aura")["--ico-ink"], skin("aura")["--sh-ico"], skin("aura")["--sh-card"]]);
   assert.deepEqual(["iris", "rose", "sky", "sun", "mint"].map((n) => glow[`--lit-${n}`]), [0, 1, 2, 3, 4].map((i) => hexes(skin("aura")[`--ico-${i}`])[0]), "a glow is the light end of an icon circle");
-  assert.deepEqual([glow["--hue-iris"], glow["--hue-sky"], glow["--hue-blush"]], [skin("aura")["--primary"], skin("sky")["--primary"], skin("blush")["--primary"]], "the gradient styles' primaries");
-  assert.equal(Object.keys(glow).length, 31, "a new light value needs its own assertion here");
+  assert.deepEqual([glow["--hue-iris"], glow["--hue-blush"]], [skin("aura")["--primary"], skin("blush")["--primary"]], "the gradient styles' primaries");
+  assert.equal(Object.keys(glow).length, 29, "a new light value needs its own assertion here");
   // a life stage's card is lit by the pastel of its own LIGHT colours: the same hue, fuller and light
   assert.equal(pastelOf("#808080"), "#DEDEDE", "a grey stays grey"); assert.equal(pastelOf(base.primary), "#CAD1F2"); assert.equal(pastelOf(stage.meno.primary), "#C9F2F2");
   for (const [k, p] of Object.entries(stage)) {

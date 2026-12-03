@@ -65,13 +65,13 @@ export function siteLight(tokens) {
     "--glow-lilac": aura["--wash-a"], "--glow-sky": aura["--wash-b"], "--glow-peach": aura["--wash-c"],
     "--glow-blush": blush["--wash-b"], "--glow-honey": blush["--wash-c"], "--glow-iris": sunset["--wash-c"], "--glow-mint": mint["--wash-a"], "--glow-mist": sky["--wash-b"], "--glow-peri": sky["--wash-c"],
     // the fuller domain tints of the gradient styles, for the top of a glass card
-    "--pastel-sky": aura["--tint-mind"], "--pastel-blush": aura["--tint-body"], "--pastel-peach": aura["--tint-patterns"], "--pastel-lilac": aura["--tint-you"], "--pastel-mint": mint["--tint-you"],
+    "--pastel-sky": aura["--tint-mind"], "--pastel-blush": aura["--tint-body"], "--pastel-peach": aura["--tint-patterns"], "--pastel-lilac": aura["--tint-you"],
     // the gradient icon circles, their ink and their shadow, and the frosted card's shadow
     ...Object.fromEntries(ICO.map((_, i) => [`--ico-${i}`, aura[`--ico-${i}`]])), "--ico-ink": aura["--ico-ink"], "--sh-ico": aura["--sh-ico"], "--sh-glow": aura["--sh-card"],
     // the light end of each icon circle: the colour of a glow
     ...Object.fromEntries(ICO.map((name, i) => [`--lit-${name}`, hexes(aura[`--ico-${i}`])[0]])),
     // the gradient styles' own primaries (each AA under white text), for a filled gradient
-    "--hue-iris": aura["--primary"], "--hue-sky": sky["--primary"], "--hue-blush": blush["--primary"],
+    "--hue-iris": aura["--primary"], "--hue-blush": blush["--primary"],
   };
 }
 /** The colour at the top of the light mesh, for the browser's own chrome: the wash there (Sunset's lavender), at half its

@@ -401,12 +401,14 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .doc .note { background: var(--glass); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
 
   .foot { background: var(--glass-thin); border-top-color: var(--glass-edge); }
-  .notice { background: var(--glass-thick); border-color: var(--glass-edge); box-shadow: var(--sh-lift); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+  /* the notice lies over whatever scrolls beneath it, so its glass is nearly solid and blurs what is behind */
+  .notice { background: color-mix(in srgb, var(--card) 93%, transparent); border-color: var(--glass-edge); box-shadow: var(--sh-lift); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
 
   /* someone who asks for less transparency gets solid white boxes */
   @media (prefers-reduced-transparency: reduce) {
     :root { --glass-thin: var(--card); --glass: var(--card); --glass-thick: var(--card); }
     .vow, .notice { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .notice { background: var(--card); }
   }
 }
 
