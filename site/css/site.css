@@ -291,3 +291,35 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   /* separation (owner: "Colors still blended need better contrast"): the page is darker, the cards sit clearly above it */
   .vow, .stage, .plan, .pro, .promises li, .notice, .phone { box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--paper) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--primary) 10%, transparent); }
 }
+
+/* The light scheme mirrors the app's light mode (owner, 2026-12-03: "mirror colors of app light mode", with more colour and
+   separation). Tokens only, and the app's own: its three section tints (--tint-mind blue, --tint-body lavender,
+   --tint-patterns peach) used the way the app uses them (a tint fading into a white card), its periwinkle and rose for
+   edges, its card shadow for lift, and each life-stage card in its own stage colour. Text colours are unchanged. */
+@media (prefers-color-scheme: light) {
+  body {
+    background:
+      linear-gradient(180deg, transparent 0, var(--paper) 900px) no-repeat,
+      linear-gradient(105deg, color-mix(in srgb, var(--tint-body) 92%, var(--primary)), var(--tint-mind) 52%, color-mix(in srgb, var(--tint-body) 90%, var(--accent))) no-repeat,
+      var(--paper);
+    background-size: 100% 900px, 100% 900px, auto;
+  }
+  .band-tint { background: linear-gradient(180deg, transparent 0, var(--tint-mind) 18%, var(--tint-body) 82%, transparent 100%); }
+  .vow { background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 16%, var(--tint-mind)) 0, var(--card) 48%, color-mix(in srgb, var(--accent) 14%, var(--tint-body)) 100%); border-color: color-mix(in srgb, var(--primary) 34%, var(--edge)); box-shadow: var(--sh-lift); }
+  .promises li { border-color: color-mix(in srgb, var(--primary) 26%, var(--edge)); box-shadow: var(--sh-card); }
+  .stage { background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 16%, var(--card)) 0, color-mix(in srgb, var(--accent) 7%, var(--card)) 100%); border-color: color-mix(in srgb, var(--primary) 40%, var(--edge)); box-shadow: var(--sh-card); }
+  .hero .soon, .close .soon { background: var(--tint-mind); border-color: color-mix(in srgb, var(--primary) 34%, var(--edge)); }
+  /* the app's icon chips: blue, lavender, peach in turn */
+  .points li:nth-child(3n+1) .chip-ico, .trio li:nth-child(3n+1) .chip-ico { background: var(--tint-mind); }
+  .points li:nth-child(3n+2) .chip-ico, .trio li:nth-child(3n+2) .chip-ico { background: var(--tint-body); }
+  .points li:nth-child(3n) .chip-ico, .trio li:nth-child(3n) .chip-ico { background: var(--tint-patterns); }
+  .phone { border-color: color-mix(in srgb, var(--primary) 26%, var(--edge)); }
+  .plan { border-color: color-mix(in srgb, var(--primary) 26%, var(--edge)); }
+  .plans > .plan:nth-child(1) { background: linear-gradient(180deg, var(--tint-patterns) 0, var(--card) 70%); }
+  .plan-best { background: linear-gradient(180deg, var(--tint-mind) 0, var(--card) 70%); border-color: var(--primary); box-shadow: var(--sh-lift); }
+  .plans > .plan:nth-child(3) { background: linear-gradient(180deg, var(--tint-body) 0, var(--card) 70%); }
+  .pro { background: linear-gradient(135deg, var(--tint-body) 0, var(--tint-patterns) 100%); border-color: color-mix(in srgb, var(--accent) 34%, var(--edge)); box-shadow: var(--sh-card); }
+  .q, .q:last-child, .q:nth-last-child(2) { border-color: color-mix(in srgb, var(--primary) 30%, var(--edge)); }
+  .notice { border-color: color-mix(in srgb, var(--primary) 34%, var(--edge)); }
+  .foot { border-top-color: color-mix(in srgb, var(--accent) 30%, var(--edge)); }
+}
