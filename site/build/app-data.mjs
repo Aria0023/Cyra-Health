@@ -63,12 +63,16 @@ export async function loadAppData() {
     const base = constants.PALETTES.periods[0];
     const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
     const PALETTE_KEYS = ["primary", "accent", "paper", "card", "ink", "soft", "line"];
+    /* LIGHT-STAGES (design/light-stages): the light website's five-stage rainbow wears more of the app's own UI palettes
+       (site/build/tokens.mjs siteLight). LIGHT primary and accent only, by palette id; never a data-viz colour. */
+    const lightHues = (ids) => Object.fromEntries(Object.values(constants.PALETTES).flat().filter((p) => ids.includes(p.id)).map((p) => [p.id, { primary: p.primary, accent: p.accent }]));
     cached = {
       tokens: {
         palette: { light: pick(base, PALETTE_KEYS), dark: pick(base.dark, PALETTE_KEYS), id: base.id },
         scheme: { light: { ...constants.SCHEME_TOKENS.light }, dark: { ...constants.SCHEME_TOKENS.dark } },
         shape: { ...constants.STYLE_SHAPE.soft },
         stages: Object.fromEntries(STAGES.map((s) => [s.key, palette(s)])),
+        hues: lightHues(["sky", "apricot", "lilac"]), // LIGHT-STAGES
       },
       stages: STAGES.map((s) => ({ key: s.key, label: s.card, sub: onboarding.STAGE_CARDS.find(([l]) => l === s.card)[1], art: svg(art.default, { k: s.key }) })),
       icons: Object.fromEntries(ICONS.map((name) => [name, svg(icon.default, { name, size: 22 })])),

@@ -32,6 +32,33 @@ export function siteDark(tokens) {
   };
 }
 
+/* ---- LIGHT-STAGES begin (design/light-stages, "Five-stage rainbow"; owner, 2026-12-03: "I like the lighter version but
+   make more lively"). The light website wears the five life stages from top to bottom. Nothing is typed by hand: every
+   value is one of the app's LIGHT colours (src/lib/constants.js PALETTES, the LIGHT primary and accent of a UI palette) or
+   the app's light wash at full strength (SCHEME_TOKENS.light --wash-a/b/c are these three colours at 6%; site.css mixes
+   them back into the card, so the page shows the app's own lavender, sky and pink, only stronger).
+     --h-cycle / -2   My Cycle: Periwinkle & Rose (the brand's colour)
+     --h-ttc / -2     Trying to conceive: Sky & Peach, the second palette the app offers the cycle stages, so the five
+                      stage cards are five colours (in the app both cycle stages open in Periwinkle & Rose)
+     --h-preg / -2    Pregnant: Rose & Lavender
+     --h-peri / -2    Perimenopause: Lavender & Sky
+     --h-meno / -2    Menopause & beyond: Soft Teal & Lilac
+     --h-apricot, --h-lilac   Apricot & Sky and Lilac & Sage, for the pricing section
+   Data-viz colours (RAMPS, SOFT_RAMP, FAMILIES) are never read here. */
+/** An rgba() wash as the same colour at full strength, #RRGGBB. */
+export const solidHex = (rgba) => { const m = String(rgba).match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (!m) throw new Error(`[solia] not an rgb colour: ${rgba}`); return `#${m.slice(1, 4).map((n) => hex2(Number(n))).join("")}`; };
+/** The light site's own tokens: the stage hues and the three bloom colours. */
+export function siteLight(tokens) {
+  const st = tokens.stages, h = tokens.hues, sc = tokens.scheme.light;
+  const pair = (name, p) => ({ [`--h-${name}`]: p.primary, [`--h-${name}-2`]: p.accent });
+  return {
+    ...pair("cycle", st.cycle.light), ...pair("ttc", h.sky), ...pair("preg", st.preg.light), ...pair("peri", st.peri.light), ...pair("meno", st.meno.light),
+    "--h-apricot": h.apricot.primary, "--h-lilac": h.lilac.primary,
+    "--bloom-a": solidHex(sc["--wash-a"]), "--bloom-b": solidHex(sc["--wash-b"]), "--bloom-c": solidHex(sc["--wash-c"]),
+  };
+}
+/* ---- LIGHT-STAGES end ---- */
+
 /** The :root tokens (light, then dark by the visitor's system setting) and one [data-stage] rule per life stage. */
 export function tokensCss(tokens) {
   const { shape } = tokens;
@@ -45,6 +72,8 @@ export function tokensCss(tokens) {
     `@media (prefers-color-scheme:dark){:root{${decls(dark)}}${stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.dark)}}`).join("")}}`,
     // each life-stage card is tinted with its own stage's deeper (light-scheme) colours
     `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{--hue-p:${s.light.primary};--hue-a:${s.light.accent}}`).join("")}}`,
+    // LIGHT-STAGES: the light site's stage hues and bloom colours
+    `@media (prefers-color-scheme:light){:root{${decls(siteLight(tokens))}}}`,
   ].join("\n");
 }
 
