@@ -329,6 +329,16 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   #stages h2::after, .close h2::after { width: 124px; background: var(--rainbow); }
   .close h2::after { margin-inline: auto; }
 
+  /* the header's links: a dot in the colour of the section each one goes to */
+  .top-nav a::before { content: ""; flex: none; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--dot, var(--dc)); }
+  .top-nav a { --dc: var(--primary); }
+  .top-nav a:nth-child(1) { --dc: var(--h-preg); }
+  .top-nav a:nth-child(2) { --dot: conic-gradient(var(--h-cycle), var(--h-ttc), var(--h-preg), var(--h-peri), var(--h-meno), var(--h-cycle)); }
+  .top-nav a:nth-child(3) { --dc: var(--h-meno); }
+  .top-nav a:nth-child(4) { --dc: var(--h-apricot); }
+  .top-nav a:nth-child(5) { --dc: var(--h-peri); }
+  .top-nav a:hover { background: color-mix(in srgb, var(--dc) 14%, var(--card)); }
+
   /* icon chips: a fuller tint of their own hue */
   .chip-ico { background: color-mix(in srgb, var(--hue, var(--primary)) 20%, var(--card)); color: color-mix(in srgb, var(--hue, var(--primary)) 86%, var(--ink)); }
 
@@ -371,7 +381,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   }
 
   /* ---- what it does: teal and sky; each phone stands on its own coloured plinth, a different hue per phone ---- */
-  #features { background: linear-gradient(180deg, var(--paper) 0, transparent 130px, transparent calc(100% - 130px), var(--paper) 100%), linear-gradient(100deg, color-mix(in srgb, var(--primary) 15%, var(--card)) 0, color-mix(in srgb, var(--bloom-b) 24%, var(--card)) 100%); }
+  #features { background: linear-gradient(180deg, var(--paper) 0, transparent 130px, transparent calc(100% - 130px), var(--paper) 100%), linear-gradient(100deg, color-mix(in srgb, var(--primary) 20%, var(--card)) 0, color-mix(in srgb, var(--bloom-b) 26%, var(--card)) 100%); }
   .screens { position: relative; isolation: isolate; }
   .shots .phone:nth-child(1), .caps li:nth-child(1) { --hue: var(--h-cycle); --f1: color-mix(in srgb, var(--h-cycle) 14%, color-mix(in srgb, color-mix(in srgb, var(--bloom-a) 50%, var(--bloom-b)) 50%, var(--card))); --f2: color-mix(in srgb, color-mix(in srgb, var(--bloom-a) 50%, var(--bloom-b)) 26%, var(--card)); }
   .shots .phone:nth-child(2), .caps li:nth-child(2) { --hue: var(--h-preg); --f1: color-mix(in srgb, var(--h-preg) 12%, color-mix(in srgb, var(--bloom-c) 50%, var(--card))); --f2: color-mix(in srgb, var(--bloom-c) 26%, var(--card)); }
@@ -385,7 +395,9 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   @media (min-width: 1000px) {
     .shots .phone::before { content: none; }
     .caps li { --soft: color-mix(in srgb, var(--hue) 30%, var(--ink)); position: relative; padding: 0 12px 18px; }
-    .caps li::before { content: ""; position: absolute; z-index: -1; inset: auto 0 0; aspect-ratio: 1 / 1.3; min-height: calc(100% + 150px); border-radius: 34px; background: linear-gradient(180deg, var(--f1) 0, var(--f2) 100%); border: 1px solid color-mix(in srgb, var(--hue) 30%, var(--card)); }
+    /* as tall as the caption plus a share of the column's width (padding is measured on the width), so the field always
+       starts behind the phone's lower half, however long the caption grows */
+    .caps li::before { content: ""; box-sizing: content-box; position: absolute; z-index: -1; inset: auto 0 0; height: 100%; padding-top: 108%; border-radius: 34px; background: linear-gradient(180deg, var(--f1) 0, var(--f2) 100%); border: 1px solid color-mix(in srgb, var(--hue) 30%, var(--card)); }
   }
   .trio { border-top-color: color-mix(in srgb, var(--primary) 34%, var(--card)); }
   .trio li:nth-child(1) .chip-ico { --hue: var(--h-ttc); }
@@ -394,9 +406,9 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
 
   /* ---- pricing: apricot and lilac ---- */
   #pricing { background: linear-gradient(180deg, var(--paper) 0, transparent 130px, transparent calc(100% - 130px), var(--paper) 100%), linear-gradient(100deg, color-mix(in srgb, var(--bloom-c) 12%, var(--tint-patterns)) 0, color-mix(in srgb, var(--accent) 7%, var(--tint-patterns)) 40%, color-mix(in srgb, var(--bloom-a) 24%, var(--card)) 100%); }
-  .plan { --hue: var(--primary); background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 22%, var(--card)) 0, var(--card) 64%); border-color: color-mix(in srgb, var(--hue) 44%, var(--card)); box-shadow: 0 20px 34px -24px color-mix(in srgb, var(--hue) 70%, transparent), var(--sh-card); }
-  .plans > .plan:nth-child(1) { --hue: var(--h-apricot); }
-  .plans > .plan:nth-child(3) { --hue: var(--h-ttc); }
+  .plan { --hue: var(--primary); --pf: color-mix(in srgb, var(--bloom-a) 32%, var(--card)); background: linear-gradient(180deg, var(--pf) 0, var(--card) 64%); border-color: color-mix(in srgb, var(--hue) 44%, var(--card)); box-shadow: 0 20px 34px -24px color-mix(in srgb, var(--hue) 70%, transparent), var(--sh-card); }
+  .plans > .plan:nth-child(1) { --hue: var(--h-apricot); --pf: color-mix(in srgb, var(--h-apricot) 12%, color-mix(in srgb, var(--bloom-c) 16%, var(--tint-patterns))); }
+  .plans > .plan:nth-child(3) { --hue: var(--h-ttc); --pf: color-mix(in srgb, var(--bloom-b) 34%, var(--card)); }
   .plan-best { border-color: var(--primary); }
   .plan h3 { color: color-mix(in srgb, var(--hue) 82%, var(--ink)); }
   .pro { background: linear-gradient(150deg, color-mix(in srgb, var(--primary) 24%, var(--card)) 0, color-mix(in srgb, var(--bloom-a) 18%, var(--card)) 45%, color-mix(in srgb, var(--bloom-c) 16%, var(--tint-patterns)) 100%); border-color: color-mix(in srgb, var(--primary) 44%, var(--card)); box-shadow: 0 20px 34px -24px color-mix(in srgb, var(--primary) 70%, transparent), var(--sh-card); }
