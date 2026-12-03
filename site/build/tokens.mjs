@@ -32,6 +32,51 @@ export function siteDark(tokens) {
   };
 }
 
+/* ==== LIGHT, "Colour blocks" (design/light-bold; owner, 2026-12-03: "I like the lighter version but make more lively") ====
+   The website's light scheme: every section is a full-width band in one of the app's own light tints at real strength, with
+   white cards on it. Nothing is typed by hand. A band is an app tint pushed BAND_GAIN times as far from the white card as the
+   app has it (the blue --tint-mind, the lavender --tint-body, the peach --tint-patterns). The app has no rose or mint tint,
+   so those two are made the way its own are: the hue of its rose (--accent) and of its soft teal (the Menopause palette),
+   at the lightness and saturation its three tints share (their mean), then pushed by the same gain. Quiet text moves a step
+   toward the ink so it keeps AA on the bands. The solid colours (chips, card tops, header strips) are the app's light
+   palette tones themselves: periwinkle and rose (--primary, --accent), the soft teal (--c-sea), the lavender (--c-iris),
+   apricot and sky. (No token is named after a CSS colour keyword: src/lib/site.test.mjs reads such a name as a literal.) */
+const BAND_GAIN = 2.6;
+const SOFT_INK = 0.3;
+const MINT_CALM = 0.7; // a cyan hue reads louder than the others at the same numbers, so the mint keeps this share of the saturation
+/** `base` moved `gain` times as far as `tint` is from it (both #RRGGBB), each channel kept within 0..255, as #RRGGBB. */
+export const gainHex = (base, tint, gain) => { const a = rgbOf(base), b = rgbOf(tint); return `#${a.map((v, i) => hex2(Math.max(0, Math.min(255, v + (b[i] - v) * gain)))).join("")}`; };
+/** [hue 0..360, saturation 0..1, lightness 0..1] of #RRGGBB. */
+export function hslOf(hex) {
+  const [r, g, b] = rgbOf(hex).map((v) => v / 255), max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2;
+  if (!d) return [0, 0, l];
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, d / (1 - Math.abs(2 * l - 1)), l];
+}
+/** #RRGGBB of a hue, saturation and lightness. */
+export function hslHex(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return `#${[r, g, b].map((v) => hex2((v + m) * 255)).join("")}`;
+}
+const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+/** A tint for a colour the app has none for: that colour's hue, at the mean saturation and lightness of the tints it does have. */
+export const tintLike = (hex, tints, calm = 1) => { const t = tints.map(hslOf); return hslHex(hslOf(hex)[0], mean(t.map((x) => x[1])) * calm, mean(t.map((x) => x[2]))); };
+/** The site's own light surfaces and extra hues, derived from the app's light tokens. */
+export function siteLight(tokens) {
+  const p = tokens.palette.light, sc = tokens.scheme.light, st = tokens.stages;
+  const tints = [sc["--tint-mind"], sc["--tint-body"], sc["--tint-patterns"]];
+  const rose = tintLike(p.accent, tints), mint = tintLike(st.meno.light.primary, tints, MINT_CALM);
+  const band = (tint) => gainHex(p.card, tint, BAND_GAIN);
+  return {
+    "--band-sky": band(sc["--tint-mind"]), "--band-lilac": band(sc["--tint-body"]), "--band-peach": band(sc["--tint-patterns"]),
+    "--tint-rose": rose, "--tint-mint": mint, "--band-blush": band(rose), "--band-mint": band(mint),
+    "--soft": mixHex(p.soft, p.ink, SOFT_INK),
+    "--c-sea": st.meno.light.primary, "--c-iris": st.peri.light.primary, "--c-apricot": tokens.hues.apricot, "--c-sky": tokens.hues.sky,
+  };
+}
+/* ==== end LIGHT, "Colour blocks" ==== */
+
 /** The :root tokens (light, then dark by the visitor's system setting) and one [data-stage] rule per life stage. */
 export function tokensCss(tokens) {
   const { shape } = tokens;
@@ -45,8 +90,11 @@ export function tokensCss(tokens) {
     `@media (prefers-color-scheme:dark){:root{${decls(dark)}}${stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.dark)}}`).join("")}}`,
     // each life-stage card is tinted with its own stage's deeper (light-scheme) colours
     `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{--hue-p:${s.light.primary};--hue-a:${s.light.accent}}`).join("")}}`,
+    // LIGHT, "Colour blocks": the band colours and the extra hues, in the light scheme only
+    `@media (prefers-color-scheme:light){:root{${decls(siteLight(tokens))}}}`,
   ].join("\n");
 }
 
-/** The two theme-color values for the browser's own chrome: the paper of each scheme. */
-export const themeColors = (tokens) => ({ light: tokens.palette.light.paper, dark: siteDark(tokens)["--paper"] });
+/** The two theme-color values for the browser's own chrome: what the top of the page shows in each scheme (the header's
+    band in light, the paper in dark). */
+export const themeColors = (tokens) => ({ light: siteLight(tokens)["--band-sky"], dark: siteDark(tokens)["--paper"] });

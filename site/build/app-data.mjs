@@ -63,12 +63,16 @@ export async function loadAppData() {
     const base = constants.PALETTES.periods[0];
     const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
     const PALETTE_KEYS = ["primary", "accent", "paper", "card", "ink", "soft", "line"];
+    /* The light tones of two more of the app's stage palettes, for the website's light scheme (site/build/tokens.mjs
+       siteLight): found by id, so a renamed or removed palette stops the build instead of drifting. UI palettes only. */
+    const hue = (stage, id) => { const p = constants.PALETTES[stage].find((x) => x.id === id); if (!p) throw new Error(`[solia] the app has no "${id}" palette any more: update the website`); return p.primary; };
     cached = {
       tokens: {
         palette: { light: pick(base, PALETTE_KEYS), dark: pick(base.dark, PALETTE_KEYS), id: base.id },
         scheme: { light: { ...constants.SCHEME_TOKENS.light }, dark: { ...constants.SCHEME_TOKENS.dark } },
         shape: { ...constants.STYLE_SHAPE.soft },
         stages: Object.fromEntries(STAGES.map((s) => [s.key, palette(s)])),
+        hues: { apricot: hue("preg", "apricot"), sky: hue("periods", "sky") },
       },
       stages: STAGES.map((s) => ({ key: s.key, label: s.card, sub: onboarding.STAGE_CARDS.find(([l]) => l === s.card)[1], art: svg(art.default, { k: s.key }) })),
       icons: Object.fromEntries(ICONS.map((name) => [name, svg(icon.default, { name, size: 22 })])),

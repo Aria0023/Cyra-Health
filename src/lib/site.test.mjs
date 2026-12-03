@@ -20,6 +20,8 @@ import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } f
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
 import { siteDark, mixHex } from "../../site/build/tokens.mjs";
+import { siteLight, gainHex, hslOf, hslHex, tintLike, themeColors } from "../../site/build/tokens.mjs"; // LIGHT, "Colour blocks"
+import { contrastOf } from "./org.js"; // LIGHT, "Colour blocks": the app's own WCAG contrast check
 import { loadAppData, siteUrl } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
@@ -418,6 +420,36 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   for (const k of ["--wash-a", "--wash-b", "--wash-c"]) assert.match(lifted[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is the app's wash, stronger`);
   assert.ok(tokens.includes(`--paper:${lifted["--paper"]};--card:${lifted["--card"]}`), "the lift comes after the app's own dark tokens");
   for (const v of [lifted["--paper"], lifted["--card"], lifted["--edge"], lifted["--soft"]]) ui.add(v.toLowerCase());
+  // ==== LIGHT, "Colour blocks" (design/light-bold, 2026-12-03) ====
+  // the light scheme's bands are the app's own light tints pushed further from its white card; its rose and its soft teal
+  // get a tint made the way the app's are (their hue at the tints' own lightness and saturation); the solid tones are
+  // palette colours as the app has them. Nothing is typed by hand, and nothing is a data-viz colour.
+  const lit = siteLight(D.tokens), T = SCHEME_TOKENS.light, appTints = [T["--tint-mind"], T["--tint-body"], T["--tint-patterns"]];
+  assert.equal(gainHex("#FFFFFF", "#F0F0F0", 2), "#E1E1E1"); assert.equal(gainHex("#FFFFFF", "#808080", 3), "#000000", "a channel stays within 0..255");
+  assert.deepEqual(hslOf("#FF0000"), [0, 1, 0.5]); assert.equal(hslHex(120, 1, 0.5), "#00FF00"); assert.equal(hslHex(...hslOf(base.primary)), base.primary);
+  assert.equal(lit["--band-sky"], gainHex(base.card, T["--tint-mind"], 2.6));
+  assert.equal(lit["--band-lilac"], gainHex(base.card, T["--tint-body"], 2.6));
+  assert.equal(lit["--band-peach"], gainHex(base.card, T["--tint-patterns"], 2.6));
+  assert.equal(lit["--tint-rose"], tintLike(base.accent, appTints)); assert.equal(lit["--band-blush"], gainHex(base.card, lit["--tint-rose"], 2.6));
+  assert.equal(lit["--tint-mint"], tintLike(stage.meno.primary, appTints, 0.7)); assert.equal(lit["--band-mint"], gainHex(base.card, lit["--tint-mint"], 2.6));
+  const near = (a, b, by) => Math.abs(a - b) <= by;
+  assert.ok(near(hslOf(lit["--tint-rose"])[0], hslOf(base.accent)[0], 3), "the rose tint keeps the hue of the app's rose");
+  assert.ok(near(hslOf(lit["--tint-mint"])[0], hslOf(stage.meno.primary)[0], 3), "the mint tint keeps the hue of the app's soft teal");
+  for (const k of ["--tint-rose", "--tint-mint"]) assert.ok(near(hslOf(lit[k])[2], hslOf(T["--tint-body"])[2], 0.01), `${k} is as light as the app's own tints`);
+  assert.equal(lit["--soft"], mixHex(base.soft, base.ink, 0.3));
+  const byId = (st, id) => PALETTES[st].find((x) => x.id === id).primary;
+  assert.equal(lit["--c-sea"], stage.meno.primary); assert.equal(lit["--c-iris"], stage.peri.primary);
+  assert.equal(lit["--c-apricot"], byId("preg", "apricot")); assert.equal(lit["--c-sky"], byId("periods", "sky"));
+  const lightRule = `@media (prefers-color-scheme:light){:root{${Object.entries(lit).map(([k, v]) => `${k}:${v}`).join(";")}}}`;
+  assert.ok(tokens.includes(lightRule) && tokens.indexOf(lightRule) > tokens.indexOf(`--soft:${base.soft}`), "the light scheme's own tokens come after the app's, in the light scheme only");
+  assert.ok(!tokens.slice(tokens.indexOf(lightRule)).includes("prefers-color-scheme:dark"), "and the dark scheme is not touched by them");
+  assert.equal(themeColors(D.tokens).light, lit["--band-sky"], "the browser's own chrome matches the header's band");
+  // AA on every band: the ink, the quiet text and a link (the primary, 82% into the ink: site.css --primary-text); white on every solid tone
+  const bands = ["--band-sky", "--band-lilac", "--band-peach", "--band-blush", "--band-mint"];
+  for (const k of bands) for (const [name, c] of [["ink", base.ink], ["quiet text", lit["--soft"]], ["link", mixHex(base.ink, base.primary, 0.82)]]) assert.ok(contrastOf(c, lit[k]) >= 4.5, `${name} on ${k}: ${contrastOf(c, lit[k]).toFixed(2)}`);
+  for (const c of [base.primary, base.accent, lit["--c-sea"], lit["--c-iris"], lit["--c-apricot"], lit["--c-sky"], mixHex(base.primary, base.accent, 0.4)]) assert.ok(contrastOf("#FFFFFF", c) >= 4.5, `white on ${c}`);
+  for (const k of [...bands, "--tint-rose", "--tint-mint", "--soft"]) ui.add(lit[k].toLowerCase());
+  // ==== end LIGHT, "Colour blocks" ====
   for (const c of used) assert.ok(ui.has(c), `${c} in the site's CSS is not a UI token`);
   for (const c of used) assert.ok(!viz.has(c) || ui.has(c), `${c} is a data-viz colour`);
   assert.ok(!/--ramp-|--fam-/.test(CSS));
