@@ -23,29 +23,32 @@ export const washHex = (rgba) => `#${String(rgba).match(/\d+/g).slice(0, 3).map(
      the night    the app's dark paper (PALETTES, every palette's dark `paper`)
      the sky      five of the app's deeper colours, each at a share over the night (EVENING.sky)
      the glow     the Sunset style's own orange wash (STYLE_SKINS.sunset.dark)
-     the hues     the palettes' pastel dark-scheme colours for light marks on dark, and the same palettes' deeper
-                  light-scheme colours for tinted glass (--sky / --sky-deep and so on, named by palette id)
+     the hues     four more palettes' pastel dark-scheme primaries for light marks on dark, and the same palettes'
+                  deeper light-scheme primaries for the light inside dark glass (--sky / --sky-deep and so on, named
+                  by palette id), beside the brand's own two (--primary / --hue-p, --accent / --hue-a)
    UI palette and style tokens only: no data-viz ramp. The app itself is unchanged. */
 export const EVENING = Object.freeze({
-  // the sky, from the top of the page down: [what it is, the share of that app colour over the night]
-  sky: Object.freeze({ "--eve-1": ["the brand's periwinkle", 0.52], "--eve-2": ["the Sunset style's violet wash", 0.5], "--eve-3": ["the Aura style's accent", 0.58], "--eve-4": ["the Sunset style's rose wash", 0.5], "--eve-5": ["the Sunset style's rose wash", 0.57] }),
-  card: 0.2, // the brand's periwinkle in a solid dark surface (the privacy notice, the skip link)
+  // the sky, from the top of the page down: the share of an app colour over the night (which colour: siteDark below)
+  sky: Object.freeze({ "--eve-1": 0.56, "--eve-2": 0.56, "--eve-3": 0.62, "--eve-4": 0.55, "--eve-5": 0.62 }),
+  card: 0.2, // the brand's periwinkle in a solid dark surface (the skip link, a quiet button)
   soft: 0.75, // quiet text moves this far toward the ink, to keep AA on the sky
-  // the hues: [palette id, which of its two colours]
-  hues: Object.freeze({ periwinkle: ["periwinkle", "primary"], rose: ["rose", "primary"], sky: ["sky", "primary"], peach: ["sky", "accent"], lilac: ["lilac", "primary"], sage: ["lilac", "accent"], seafoam: ["seafoam", "primary"], apricot: ["apricot", "primary"] }),
+  // the hues, by palette id: its dark-scheme primary as --<id>, its light-scheme primary as --<id>-deep
+  hues: Object.freeze(["sky", "lilac", "seafoam", "apricot"]),
 });
 /** The site's own dark tokens, derived from the app's. */
 export function siteDark(tokens) {
   const p = tokens.palette, P = tokens.palettes, S = tokens.skins;
   const night = p.dark.paper;
+  // deep indigo: the brand's periwinkle; violet: the Sunset style's violet wash; magenta-rose: the Aura style's accent;
+  // warm plum, deeper then fuller: the Sunset style's rose wash
   const from = { "--eve-1": p.light.primary, "--eve-2": washHex(S.sunset.dark["--wash-c"]), "--eve-3": S.aura.light["--accent"], "--eve-4": washHex(S.sunset.dark["--wash-b"]), "--eve-5": washHex(S.sunset.dark["--wash-b"]) };
-  const sky = Object.fromEntries(Object.entries(EVENING.sky).map(([k, [, share]]) => [k, mixHex(night, from[k], share)]));
-  const hues = Object.fromEntries(Object.entries(EVENING.hues).flatMap(([name, [id, tone]]) => [[`--${name}`, P[id].dark[tone]], [`--${name}-deep`, P[id].light[tone]]]));
+  const sky = Object.fromEntries(Object.entries(EVENING.sky).map(([k, share]) => [k, mixHex(night, from[k], share)]));
+  const hues = Object.fromEntries(EVENING.hues.flatMap((id) => [[`--${id}`, P[id].dark.primary], [`--${id}-deep`, P[id].light.primary]]));
   return {
     // the top of the sky is the page's paper (and the browser's own chrome, themeColors below)
     "--paper": sky["--eve-1"], "--card": mixHex(night, p.light.primary, EVENING.card), "--soft": mixHex(p.dark.soft, p.dark.ink, EVENING.soft),
     "--night": night, ...sky, "--eve-glow": washHex(S.sunset.dark["--wash-a"]),
-    // the palette's light-scheme primary and accent: deeper and more saturated, for tinting dark surfaces
+    // the brand palette's light-scheme primary and accent: deeper and more saturated, for the light inside dark glass
     "--hue-p": p.light.primary, "--hue-a": p.light.accent,
     ...hues,
   };
@@ -63,7 +66,7 @@ export function tokensCss(tokens) {
     `:root{color-scheme:light dark;${decls(light)}}`,
     ...stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.light)}}`),
     `@media (prefers-color-scheme:dark){:root{${decls(dark)}}${stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.dark)}}`).join("")}}`,
-    // each life-stage card is tinted with its own stage's deeper (light-scheme) colours
+    // each life-stage card is lit with its own stage's deeper (light-scheme) colours
     `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{--hue-p:${s.light.primary};--hue-a:${s.light.accent}}`).join("")}}`,
   ].join("\n");
 }

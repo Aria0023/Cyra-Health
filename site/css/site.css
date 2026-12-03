@@ -301,25 +301,25 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .foot::before {
     content: ""; position: absolute; z-index: -1; inset: auto 0 100%; height: 22rem; pointer-events: none;
     background:
-      radial-gradient(ellipse 58% 100% at 50% 100%, color-mix(in srgb, var(--apricot) 62%, transparent) 0, transparent 72%) no-repeat 50% 100% / 100% 3rem,
-      radial-gradient(ellipse 84% 100% at 50% 100%, color-mix(in srgb, var(--eve-glow) 58%, transparent) 0, color-mix(in srgb, var(--eve-glow) 18%, transparent) 38%, transparent 74%) no-repeat 50% 100% / 100% 8rem,
-      radial-gradient(ellipse 120% 100% at 50% 100%, color-mix(in srgb, var(--eve-glow) 18%, transparent) 0, transparent 76%) no-repeat 50% 100% / 100% 22rem;
+      radial-gradient(ellipse 64% 100% at 50% 100%, color-mix(in srgb, var(--apricot) 64%, transparent) 0, transparent 72%) no-repeat 50% 100% / 100% 3rem,
+      radial-gradient(ellipse 90% 100% at 50% 100%, color-mix(in srgb, var(--eve-glow) 60%, transparent) 0, color-mix(in srgb, var(--eve-glow) 24%, transparent) 38%, transparent 76%) no-repeat 50% 100% / 100% 8rem,
+      radial-gradient(ellipse 130% 100% at 50% 100%, color-mix(in srgb, var(--eve-glow) 26%, transparent) 0, color-mix(in srgb, var(--eve-glow) 9%, transparent) 50%, transparent 80%) no-repeat 50% 100% / 100% 22rem;
   }
   /* light in the sky: a section has a soft pool of another hue than the sky behind it (and no band of its own); each
      pool fades out inside its section, so no edge shows where two sections meet */
   .band-tint { background: none; }
-  .hero { background: radial-gradient(ellipse 58% 44% at 100% 36%, color-mix(in srgb, var(--rose-deep) 46%, transparent) 0, transparent 72%) no-repeat; }
-  #stages { background: radial-gradient(ellipse 46% 40% at 92% 36%, color-mix(in srgb, var(--periwinkle-deep) 56%, transparent) 0, transparent 72%) no-repeat; }
+  .hero { background: radial-gradient(ellipse 58% 44% at 100% 36%, color-mix(in srgb, var(--hue-a) 46%, transparent) 0, transparent 72%) no-repeat; }
+  #stages { background: radial-gradient(ellipse 46% 40% at 92% 36%, color-mix(in srgb, var(--hue-p) 56%, transparent) 0, transparent 72%) no-repeat; }
   #features { background: radial-gradient(ellipse 66% 40% at 50% 46%, color-mix(in srgb, var(--eve-glow) 26%, transparent) 0, transparent 72%) no-repeat; }
   #pricing { background: radial-gradient(ellipse 50% 44% at 4% 42%, color-mix(in srgb, var(--lilac-deep) 52%, transparent) 0, transparent 72%) no-repeat; }
   /* the accent of each altitude */
-  #privacy { --primary: var(--lilac); --accent: var(--rose); }
-  #features { --primary: var(--rose); --accent: var(--peach); }
-  #pricing, .orgs, #questions, .close, .foot { --primary: var(--apricot); --accent: var(--rose); }
+  #privacy { --primary: var(--lilac); }
+  #features { --primary: var(--accent); }
+  #pricing, .orgs, #questions, .close, .foot { --primary: var(--apricot); }
   .slogan { color: var(--accent-text); }
 
   /* the hero: the phone against the indigo, in the last light, with the first stars around it */
-  .hero-art::before { width: min(620px, 136vw); background: radial-gradient(circle, color-mix(in srgb, var(--rose-deep) 80%, transparent) 0, color-mix(in srgb, var(--rose-deep) 62%, transparent) 34%, color-mix(in srgb, var(--eve-glow) 30%, transparent) 52%, color-mix(in srgb, var(--lilac-deep) 20%, transparent) 64%, transparent 74%); }
+  .hero-art::before { width: min(660px, 144vw); background: radial-gradient(circle, color-mix(in srgb, var(--hue-a) 82%, transparent) 0, color-mix(in srgb, var(--hue-a) 64%, transparent) 30%, color-mix(in srgb, var(--eve-glow) 32%, transparent) 46%, color-mix(in srgb, var(--lilac-deep) 22%, transparent) 58%, color-mix(in srgb, var(--lilac-deep) 8%, transparent) 66%, transparent 74%); }
   .hero-art::after {
     inset: -4% -14%; width: auto; aspect-ratio: auto; border-radius: 0;
     background:
@@ -344,21 +344,24 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   /* icon chips: a deep disc with a pastel mark, a different hue in turn */
   .chip-ico, .pro-list .chip-ico { background: color-mix(in srgb, var(--chip-deep, var(--hue-p)) 66%, var(--night)); color: color-mix(in srgb, var(--chip, var(--primary)) 80%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip, var(--primary)) 46%, transparent); }
   .points li:nth-child(3n+1), .trio li:nth-child(3n+1), .pro-list li:nth-child(4n+1) { --chip: var(--sky); --chip-deep: var(--sky-deep); }
-  .points li:nth-child(3n+2), .trio li:nth-child(3n+2), .pro-list li:nth-child(4n+2), .promises li:nth-child(2n) { --chip: var(--rose); --chip-deep: var(--rose-deep); }
+  .points li:nth-child(3n+2), .trio li:nth-child(3n+2), .pro-list li:nth-child(4n+2), .promises li:nth-child(2n) { --chip: var(--accent); --chip-deep: var(--hue-a); }
   .points li:nth-child(3n), .trio li:nth-child(3n), .pro-list li:nth-child(4n+3) { --chip: var(--apricot); --chip-deep: var(--apricot-deep); }
   .pro-list li:nth-child(4n), .promises li:nth-child(2n+1) { --chip: var(--seafoam); --chip-deep: var(--seafoam-deep); }
 
   /* glass panels: darker than the sky behind them, a light rim, a sheen along the top edge, and their own light inside */
   .vow {
     background:
-      radial-gradient(ellipse 75% 95% at 0 0, color-mix(in srgb, var(--periwinkle-deep) 72%, transparent) 0, transparent 70%),
-      radial-gradient(ellipse 70% 90% at 100% 100%, color-mix(in srgb, var(--rose-deep) 66%, transparent) 0, transparent 70%),
+      radial-gradient(ellipse 75% 95% at 0 0, color-mix(in srgb, var(--hue-p) 72%, transparent) 0, transparent 70%),
+      radial-gradient(ellipse 70% 90% at 100% 100%, color-mix(in srgb, var(--hue-a) 66%, transparent) 0, transparent 70%),
       var(--glass);
     border-color: var(--rim); box-shadow: var(--sheen), var(--drop);
   }
   .promises li { background: var(--tint); border-color: var(--edge); }
   .stage {
-    background: radial-gradient(ellipse 135% 105% at 0 0, color-mix(in srgb, var(--hue-p) 84%, transparent) 0, color-mix(in srgb, var(--hue-p) 34%, transparent) 52%, transparent 100%), var(--glass);
+    background:
+      radial-gradient(ellipse 135% 105% at 0 0, color-mix(in srgb, var(--hue-p) 84%, transparent) 0, color-mix(in srgb, var(--hue-p) 34%, transparent) 52%, transparent 100%),
+      radial-gradient(ellipse 80% 60% at 100% 100%, color-mix(in srgb, var(--hue-a) 44%, transparent) 0, transparent 72%),
+      var(--glass);
     border-color: color-mix(in srgb, var(--primary) 64%, transparent); box-shadow: var(--sheen), var(--drop);
   }
   .plan { background: var(--glass); border-color: var(--rim); box-shadow: var(--sheen), var(--drop); }
@@ -367,8 +370,8 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .plans > .plan:nth-child(3) { background: radial-gradient(ellipse 130% 90% at 0 0, color-mix(in srgb, var(--lilac-deep) 62%, transparent) 0, transparent 78%), var(--glass); }
   .pro {
     background:
-      radial-gradient(ellipse 120% 70% at 100% 0, color-mix(in srgb, var(--rose-deep) 68%, transparent) 0, transparent 75%),
-      radial-gradient(ellipse 120% 70% at 0 100%, color-mix(in srgb, var(--periwinkle-deep) 56%, transparent) 0, transparent 75%),
+      radial-gradient(ellipse 120% 70% at 100% 0, color-mix(in srgb, var(--hue-a) 68%, transparent) 0, transparent 75%),
+      radial-gradient(ellipse 120% 70% at 0 100%, color-mix(in srgb, var(--hue-p) 56%, transparent) 0, transparent 75%),
       var(--glass);
     border-color: var(--rim); box-shadow: var(--sheen), var(--drop);
   }
@@ -376,7 +379,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   /* phones: a night-dark frame with a light rim, standing in the glow of the section's accent */
   .phone { background: var(--night); border-color: color-mix(in srgb, var(--ink) 36%, transparent); box-shadow: 0 40px 64px -40px color-mix(in srgb, var(--night) 96%, transparent), 0 30px 70px -34px color-mix(in srgb, var(--primary) 60%, transparent); }
   /* the privacy notice floats over the page: a solid night panel */
-  .notice { background: color-mix(in srgb, var(--periwinkle-deep) 16%, var(--night)); border-color: var(--rim); }
+  .notice { background: color-mix(in srgb, var(--hue-p) 16%, var(--night)); border-color: var(--rim); }
 }
 
 /* The light scheme mirrors the app's light mode (owner, 2026-12-03: "mirror colors of app light mode", with more colour and

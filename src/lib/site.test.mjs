@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
-import { siteDark, mixHex } from "../../site/build/tokens.mjs";
+import { siteDark, mixHex, washHex, EVENING } from "../../site/build/tokens.mjs";
 import { loadAppData, siteUrl } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
@@ -27,7 +27,7 @@ import { tokensCss } from "../../site/build/tokens.mjs";
 import { claimsMarkdown, CLAIMS_FILE } from "../../site/build/claims.mjs";
 import { LABEL, plain } from "../../site/pages/copy.mjs";
 import { CSP } from "../../site/pages/layout.mjs";
-import { PALETTES, SCHEME_TOKENS, STYLE_SHAPE, stagePalettes, RAMPS, RAMPS_DARK, SOFT_RAMP, FAMILIES } from "./constants.js";
+import { PALETTES, SCHEME_TOKENS, STYLE_SHAPE, STYLE_SKINS, stagePalettes, RAMPS, RAMPS_DARK, SOFT_RAMP, FAMILIES } from "./constants.js";
 import { PRO_PRODUCTS, KEEP_LINE, CANCEL_LINES } from "./pricing.js";
 import { TRIAL_DAYS } from "./trial.js";
 import { webTiles } from "./plans.js";
@@ -406,18 +406,40 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   const viz = new Set([...Object.values(RAMPS), ...Object.values(RAMPS_DARK)].flat(Infinity).concat(SOFT_RAMP.light, SOFT_RAMP.dark, FAMILIES.flatMap((f) => Object.values(f).filter((v) => typeof v === "string" && v.startsWith("#")))).map((v) => String(v).toLowerCase()));
   const used = new Set((CSS.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
   const ui = new Set([...Object.values(PALETTES).flat().flatMap((p) => [...Object.values(p), ...Object.values(p.dark)]), ...Object.values(SCHEME_TOKENS.light), ...Object.values(SCHEME_TOKENS.dark)].filter((v) => typeof v === "string").flatMap((v) => v.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
-  // the site's lighter dark surfaces (2026-12-02) are the app's dark tokens mixed toward its own dark primary, nothing else
-  const lifted = siteDark(D.tokens);
-  assert.equal(lifted["--paper"], mixHex(base.dark.paper, base.dark.primary, 0.05));
-  assert.equal(lifted["--card"], mixHex(base.dark.card, base.dark.primary, 0.24));
-  assert.equal(lifted["--edge"], mixHex(SCHEME_TOKENS.dark["--edge"], base.dark.primary, 0.3));
-  assert.equal(lifted["--soft"], mixHex(base.dark.soft, base.dark.ink, 0.75));
-  assert.equal(lifted["--hue-p"], base.primary); assert.equal(lifted["--hue-a"], base.accent);
-  for (const [k, p] of Object.entries(stage)) assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${p.primary};--hue-a:${p.accent}}`), `${k}: its own deeper colours tint its card in dark`);
+  /* ==== EVENING SKY (design/dark-sunset): the site's dark scheme. Every value is an app UI colour or a pinned mix of two ==== */
+  const dark = siteDark(D.tokens);
+  const night = base.dark.paper, sunset = STYLE_SKINS.sunset, aura = STYLE_SKINS.aura;
+  const byId = Object.fromEntries(Object.values(PALETTES).flat().map((p) => [p.id, p]));
   assert.equal(mixHex("#000000", "#FFFFFF", 0.5), "#808080");
-  for (const k of ["--wash-a", "--wash-b", "--wash-c"]) assert.match(lifted[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is the app's wash, stronger`);
-  assert.ok(tokens.includes(`--paper:${lifted["--paper"]};--card:${lifted["--card"]}`), "the lift comes after the app's own dark tokens");
-  for (const v of [lifted["--paper"], lifted["--card"], lifted["--edge"], lifted["--soft"]]) ui.add(v.toLowerCase());
+  assert.equal(washHex("rgba(220,110,60,.36)"), "#DC6E3C");
+  // the sky, top to bottom: the brand's periwinkle, the Sunset style's violet wash, the Aura style's accent, the Sunset style's rose wash (twice), each over the app's dark paper
+  assert.equal(dark["--night"], night);
+  assert.equal(dark["--eve-1"], mixHex(night, base.primary, 0.56));
+  assert.equal(dark["--eve-2"], mixHex(night, washHex(sunset.dark["--wash-c"]), 0.56));
+  assert.equal(dark["--eve-3"], mixHex(night, aura.light["--accent"], 0.62));
+  assert.equal(dark["--eve-4"], mixHex(night, washHex(sunset.dark["--wash-b"]), 0.55));
+  assert.equal(dark["--eve-5"], mixHex(night, washHex(sunset.dark["--wash-b"]), 0.62));
+  assert.deepEqual(Object.keys(EVENING.sky), ["--eve-1", "--eve-2", "--eve-3", "--eve-4", "--eve-5"]);
+  assert.equal(dark["--eve-glow"], washHex(sunset.dark["--wash-a"]), "the horizon's glow is the Sunset style's orange wash");
+  assert.equal(dark["--paper"], dark["--eve-1"], "the page's paper (and the browser's chrome) is the top of the sky");
+  assert.equal(dark["--card"], mixHex(night, base.primary, 0.2));
+  assert.equal(dark["--soft"], mixHex(base.dark.soft, base.dark.ink, 0.75));
+  // the light inside the glass: the brand's two deeper colours, each stage's own on its card, and four more palettes by id
+  assert.equal(dark["--hue-p"], base.primary); assert.equal(dark["--hue-a"], base.accent);
+  for (const [k, p] of Object.entries(stage)) assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${p.primary};--hue-a:${p.accent}}`), `${k}: its own deeper colours light its card in dark`);
+  assert.deepEqual([...EVENING.hues], ["sky", "lilac", "seafoam", "apricot"]);
+  for (const id of EVENING.hues) { assert.equal(dark[`--${id}`], byId[id].dark.primary, `--${id}`); assert.equal(dark[`--${id}-deep`], byId[id].primary, `--${id}-deep`); }
+  assert.deepEqual(Object.keys(dark).sort(), ["--paper", "--card", "--soft", "--night", ...Object.keys(EVENING.sky), "--eve-glow", "--hue-p", "--hue-a", ...EVENING.hues.flatMap((id) => [`--${id}`, `--${id}-deep`])].sort(), "nothing else is generated");
+  assert.ok(tokens.includes(`--paper:${dark["--paper"]};--card:${dark["--card"]}`), "the evening sky comes after the app's own dark tokens");
+  // the page is the sky (all five colours, top to bottom, in the body's gradient), and at least four clearly different hues are on it
+  const darkCss = read("site/css/site.css").split("/* EVENING SKY")[1].split("/* The light scheme")[0];
+  assert.match(darkCss, /body \{\s*background:[^}]*linear-gradient\(180deg, var\(--eve-1\) 0, var\(--eve-2\) \d+%, var\(--eve-3\) \d+%, var\(--eve-4\) \d+%, var\(--eve-5\) 100%\)/);
+  for (const v of ["--eve-glow", "--night", "--hue-p", "--hue-a", ...EVENING.hues.flatMap((id) => [`--${id}`, `--${id}-deep`])]) assert.ok(darkCss.includes(`var(${v})`), `${v} is used by the dark scheme`);
+  const hueOf = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), max = Math.max(r, g, b), d = max - Math.min(r, g, b); return Math.round(60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4)); };
+  const skyHues = Object.keys(EVENING.sky).map((k) => hueOf(dark[k])).concat(hueOf(dark["--eve-glow"]));
+  assert.ok(skyHues[0] > 215 && skyHues[0] < 240 && skyHues[1] > 245 && skyHues[1] < 275 && skyHues[2] > 310 && skyHues[2] < 335 && skyHues[3] > 335 && skyHues[3] < 350 && skyHues[5] > 10 && skyHues[5] < 30, `indigo, violet, magenta, rose and an orange glow (${skyHues})`);
+  for (const v of [dark["--card"], dark["--soft"], ...Object.keys(EVENING.sky).map((k) => dark[k]), dark["--eve-glow"]]) ui.add(v.toLowerCase());
+  /* ==== end of EVENING SKY ==== */
   for (const c of used) assert.ok(ui.has(c), `${c} in the site's CSS is not a UI token`);
   for (const c of used) assert.ok(!viz.has(c) || ui.has(c), `${c} is a data-viz colour`);
   assert.ok(!/--ramp-|--fam-/.test(CSS));
