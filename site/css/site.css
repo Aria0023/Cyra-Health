@@ -268,44 +268,49 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
    different one from its neighbours (sapphire, amethyst, ruby, emerald, amber), and the icon chips are bright discs of
    the same five. Tokens only (site/build/tokens.mjs siteDark): --<gem> is the hue's deeper tone, the card's surface;
    --<gem>-lit its lighter tone, for the rim, the chips and small coloured words. A box says which gem it is with --gem
-   and --gem-lit (and --gem-2 when it blends into a second one); one recipe below cuts them all. Words on a gem are
-   white or near it, and site-axe measures every line for AA against the lightest pixel behind it. ==== */
+   and --gem-lit; one recipe below cuts them all. Words on a gem are white or near it, and site-axe measures every
+   line for AA against the lightest pixel behind it. ==== */
 @media (prefers-color-scheme: dark) {
   /* the page: no wash and no tinted bands, so the boxes carry all the colour */
   body { background: var(--paper); }
   .band-tint { background: none; }
 
   /* which gem each box is */
-  .vow { --gem: var(--emerald); --gem-lit: var(--emerald-lit); --gem-2: var(--sapphire); }
   .plans > .plan:nth-child(1) { --gem: var(--emerald); --gem-lit: var(--emerald-lit); }
   .plans > .plan:nth-child(2) { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
   .plans > .plan:nth-child(3) { --gem: var(--amethyst); --gem-lit: var(--amethyst-lit); }
   .pro { --gem: var(--amber); --gem-lit: var(--amber-lit); }
-  .cta > .soon:nth-child(odd) { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
-  .cta > .soon:nth-child(even) { --gem: var(--amethyst); --gem-lit: var(--amethyst-lit); }
-  .hero .phone { --gem: var(--amethyst); --gem-lit: var(--amethyst-lit); }
+  .hero .soon:nth-child(odd) { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
+  .hero .soon:nth-child(even) { --gem: var(--emerald); --gem-lit: var(--emerald-lit); }
+  .hero .phone { --gem: var(--edge); --gem-lit: var(--line); }
   .shots > .phone:nth-child(4n+1) { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
   .shots > .phone:nth-child(4n+2) { --gem: var(--ruby); --gem-lit: var(--ruby-lit); }
   .shots > .phone:nth-child(4n+3) { --gem: var(--emerald); --gem-lit: var(--emerald-lit); }
   .shots > .phone:nth-child(4n) { --gem: var(--amber); --gem-lit: var(--amber-lit); }
-  .doc .note { --gem: var(--sapphire); --gem-lit: var(--sapphire-lit); }
+  .doc .note { --gem: var(--ruby); --gem-lit: var(--ruby-lit); }
 
   /* the cut: the gem's own colour at the top left, deepening to the bottom right; a bright rim that catches the light
      at two corners; a line of light along the top edge; and a glow of the gem's colour on the page beneath */
-  .vow, .stage, .plan, .pro, .phone, .hero .soon, .close .soon, .doc .note {
+  .stage, .plan, .pro, .phone, .hero .soon, .doc .note {
     --gem-soft: color-mix(in srgb, var(--gem-ink) 84%, var(--gem-lit));
     border-color: transparent;
     background:
-      linear-gradient(150deg, color-mix(in srgb, var(--gem) 94%, var(--paper)) 0, color-mix(in srgb, var(--gem-2, var(--gem)) 58%, var(--paper)) 100%) padding-box,
+      linear-gradient(150deg, color-mix(in srgb, var(--gem) 94%, var(--paper)) 0, color-mix(in srgb, var(--gem) 58%, var(--paper)) 100%) padding-box,
       linear-gradient(150deg, color-mix(in srgb, var(--gem-lit) 90%, var(--gem)) 0, color-mix(in srgb, var(--gem-lit) 18%, var(--gem)) 52%, color-mix(in srgb, var(--gem-lit) 60%, var(--gem)) 100%) border-box;
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gem-lit) 38%, transparent), 0 26px 44px -30px color-mix(in srgb, var(--gem) 90%, transparent);
     color: var(--gem-soft);
   }
 
-  /* the privacy panel: emerald into sapphire */
-  .vow { background:
-      linear-gradient(125deg, color-mix(in srgb, var(--emerald) 94%, var(--paper)) 0, color-mix(in srgb, var(--sapphire) 84%, var(--paper)) 58%, color-mix(in srgb, var(--sapphire) 56%, var(--paper)) 100%) padding-box,
-      linear-gradient(125deg, color-mix(in srgb, var(--emerald-lit) 90%, var(--emerald)) 0, color-mix(in srgb, var(--sapphire-lit) 24%, var(--sapphire)) 50%, color-mix(in srgb, var(--sapphire-lit) 70%, var(--sapphire)) 100%) border-box; }
+  /* the privacy panel, the largest box: emerald into sapphire */
+  .vow {
+    --gem-lit: var(--emerald-lit); --gem-soft: color-mix(in srgb, var(--gem-ink) 84%, var(--emerald-lit));
+    border-color: transparent;
+    background:
+      linear-gradient(120deg, color-mix(in srgb, var(--emerald) 94%, var(--paper)) 0, color-mix(in srgb, var(--emerald) 86%, var(--paper)) 20%, color-mix(in srgb, var(--sapphire) 84%, var(--paper)) 74%, color-mix(in srgb, var(--sapphire) 60%, var(--paper)) 100%) padding-box,
+      linear-gradient(120deg, color-mix(in srgb, var(--emerald-lit) 90%, var(--emerald)) 0, color-mix(in srgb, var(--sapphire-lit) 24%, var(--sapphire)) 50%, color-mix(in srgb, var(--sapphire-lit) 70%, var(--sapphire)) 100%) border-box;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--emerald-lit) 38%, transparent), 0 34px 60px -40px color-mix(in srgb, var(--sapphire) 90%, transparent);
+    color: var(--gem-soft);
+  }
   .band .vow h2, .vow-fact { color: var(--gem-soft); }
   .vow-line { color: var(--gem-ink); }
   .vow a, .doc .note a { color: var(--gem-ink); }
@@ -317,48 +322,72 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   .stage h3 { color: var(--gem-ink); }
   .stage-sub { color: var(--gem-soft); }
 
+  /* what it does: each phone is a gem, and its name under it takes the gem's light */
+  .caps li:nth-child(4n+1) h3 { color: var(--sapphire-lit); }
+  .caps li:nth-child(4n+2) h3 { color: var(--ruby-lit); }
+  .caps li:nth-child(4n+3) h3 { color: var(--emerald-lit); }
+  .caps li:nth-child(4n) h3 { color: var(--amber-lit); }
+
   /* pricing */
   .plan h3, .plan-note, .plan-terms { color: var(--gem-soft); }
   .plan-price, .pro h3, .pro-list li { color: var(--gem-ink); }
   .plan-badge { background: var(--gem-lit); color: var(--paper); box-shadow: 0 6px 14px -8px var(--gem-lit); }
-  .plan-best { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gem-lit) 38%, transparent), 0 0 0 4px color-mix(in srgb, var(--gem-lit) 14%, transparent), 0 30px 50px -28px var(--gem); }
+  .plan-best { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gem-lit) 38%, transparent), 0 0 0 3px color-mix(in srgb, var(--gem-lit) 24%, transparent), 0 26px 56px -24px color-mix(in srgb, var(--gem-lit) 50%, transparent); }
 
-  /* the store tags */
-  .hero .soon, .close .soon { color: var(--gem-ink); }
-  .hero .soon::before, .close .soon::before { background: var(--gem-lit); }
+  /* the store tags, and the second store's button once the app is out */
+  .hero .soon { color: var(--gem-ink); }
+  .hero .soon::before { background: var(--gem-lit); }
+  .cta > .btn-primary:nth-child(even) { background: var(--emerald-lit); box-shadow: 0 8px 20px -10px var(--emerald-lit); }
+  .cta > .btn-primary:nth-child(even):hover { background: color-mix(in srgb, var(--emerald-lit) 88%, var(--ink)); }
 
-  /* icon chips: bright discs, the five gems in turn, with the page's own dark for the drawing */
-  .chip-ico { --chip: var(--sapphire-lit); background: linear-gradient(140deg, var(--chip) 0, color-mix(in srgb, var(--chip) 72%, var(--paper)) 130%); color: var(--paper); box-shadow: 0 10px 20px -12px var(--chip); }
-  .points li:nth-child(3n+1) .chip-ico { --chip: var(--emerald-lit); }
-  .points li:nth-child(3n+2) .chip-ico { --chip: var(--amber-lit); }
-  .points li:nth-child(3n) .chip-ico { --chip: var(--ruby-lit); }
+  /* icon chips: bright discs, the gems in turn, with the page's own dark for the drawing */
+  .chip-ico, .vow > .chip-ico { --chip: var(--sapphire-lit); background: linear-gradient(140deg, var(--chip) 0, color-mix(in srgb, var(--chip) 72%, var(--paper)) 130%); color: var(--paper); box-shadow: 0 10px 20px -12px var(--chip); }
+  .points li:nth-child(3n+1) .chip-ico { --chip: var(--amber-lit); }
+  .points li:nth-child(3n+2) .chip-ico { --chip: var(--ruby-lit); }
+  .points li:nth-child(3n) .chip-ico { --chip: var(--amethyst-lit); }
   .trio li:nth-child(3n+1) .chip-ico { --chip: var(--amethyst-lit); }
   .trio li:nth-child(3n+2) .chip-ico { --chip: var(--emerald-lit); }
-  .trio li:nth-child(3n) .chip-ico { --chip: var(--amber-lit); }
-  .vow > .chip-ico { --chip: var(--amber-lit); background: linear-gradient(140deg, var(--chip) 0, color-mix(in srgb, var(--chip) 72%, var(--paper)) 130%); color: var(--paper); box-shadow: 0 12px 24px -12px var(--chip); }
+  .trio li:nth-child(3n) .chip-ico { --chip: var(--ruby-lit); }
+  .vow > .chip-ico { --chip: var(--amber-lit); }
   .promises li:nth-child(odd) .chip-ico { --chip: var(--ruby-lit); }
   .promises li:nth-child(even) .chip-ico { --chip: var(--amber-lit); }
   /* on the Pro card: dark discs with the drawing in the gem's light */
   .pro-list .chip-ico { background: color-mix(in srgb, var(--paper) 60%, transparent); color: var(--gem-lit); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gem-lit) 36%, transparent); }
 
-  /* the hero: a ruby-to-amethyst disc behind the phone and a small amber one beside it, both solid, not a haze */
+  /* the hero: a ruby-to-amber disc behind the phone, with a faint ring of itself, and a small emerald one beside it;
+     solid shapes, not a haze */
   .slogan { color: var(--amber-lit); }
-  .hero-art::before { width: min(430px, 92vw); background: linear-gradient(160deg, var(--ruby) 0, color-mix(in srgb, var(--amethyst) 78%, var(--paper)) 100%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ruby-lit) 36%, transparent); }
-  .hero-art::after { width: min(104px, 24vw); right: max(2%, calc(50% - 232px)); top: 5%; background: linear-gradient(160deg, var(--amber-lit) 0, var(--amber) 100%); }
+  .hero-art::before { width: min(400px, 84vw, calc(100% + 2 * var(--gutter) - 28px)); background: linear-gradient(160deg, var(--ruby) 0, color-mix(in srgb, var(--amber) 88%, var(--paper)) 100%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ruby-lit) 36%, transparent), 0 0 0 12px color-mix(in srgb, var(--ruby) 20%, transparent); }
+  .hero-art::after { width: min(104px, 24vw); right: max(-2%, calc(50% - 222px)); top: 5%; background: linear-gradient(160deg, var(--emerald-lit) 0, var(--emerald) 100%); }
 
-  /* questions: each rule and arrow in a gem's light */
+  /* questions: each rule in a gem's light, and each arrow on a bright disc of it */
   .q { --q: var(--sapphire-lit); }
-  .q:nth-child(6n+2) { --q: var(--amethyst-lit); }
-  .q:nth-child(6n+3) { --q: var(--ruby-lit); }
-  .q:nth-child(6n+4) { --q: var(--amber-lit); }
-  .q:nth-child(6n+5) { --q: var(--emerald-lit); }
-  .q:nth-child(6n) { --q: var(--primary); }
-  .q, .q:last-child, .q:nth-last-child(2) { border-color: color-mix(in srgb, var(--q) 62%, var(--paper)); }
-  .q summary svg { color: var(--q); }
+  .q:nth-child(5n+2) { --q: var(--amethyst-lit); }
+  .q:nth-child(5n+3) { --q: var(--ruby-lit); }
+  .q:nth-child(5n+4) { --q: var(--amber-lit); }
+  .q:nth-child(5n) { --q: var(--emerald-lit); }
+  .q, .q:last-child, .q:nth-last-child(2) { border-color: color-mix(in srgb, var(--q) 70%, var(--paper)); }
+  .q summary svg { color: var(--paper); background: var(--q); border-radius: 50%; box-shadow: 0 0 0 5px var(--q); translate: -5px 0; }
+
+  /* the close: the headline and the stores on one more gem, ruby into amber, drawn behind them */
+  .close .wrap { position: relative; isolation: isolate; }
+  .close .wrap::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * clamp(28px, 3.4vw, 38px)) var(--gutter) calc(-1 * clamp(22px, 2.6vw, 28px)); border-radius: var(--r-big); border: 1px solid transparent;
+    background:
+      linear-gradient(120deg, color-mix(in srgb, var(--ruby) 94%, var(--paper)) 0, color-mix(in srgb, var(--amber) 86%, var(--paper)) 100%) padding-box,
+      linear-gradient(120deg, color-mix(in srgb, var(--ruby-lit) 90%, var(--ruby)) 0, color-mix(in srgb, var(--amber-lit) 24%, var(--amber)) 50%, color-mix(in srgb, var(--amber-lit) 70%, var(--amber)) 100%) border-box;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ruby-lit) 38%, transparent), 0 30px 50px -36px color-mix(in srgb, var(--amber) 90%, transparent); }
+  .band.close h2 { color: var(--gem-ink); }
+  .close .soon { background: color-mix(in srgb, var(--paper) 66%, transparent); border-color: color-mix(in srgb, var(--amber-lit) 42%, transparent); color: var(--gem-ink); }
+  .close .soon::before { background: var(--amber-lit); }
+  .close .soon:nth-child(odd)::before { background: var(--ruby-lit); }
+
+  /* section and page headings: the five gems as one short stroke above each */
+  .band:not(.close) > .wrap > h2, .lone h1, .doc h1 { position: relative; }
+  .band:not(.close) > .wrap > h2::before, .lone h1::before, .doc h1::before { content: ""; position: absolute; left: 0; top: -16px; width: 60px; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)); }
 
   /* the notice and the footer: neutral, with the five gems along one edge */
   .notice { border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)) border-box; box-shadow: var(--sh-lift); }
-  .foot { border-image: linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)) 1; }
+  .foot { border-top-color: transparent; background: linear-gradient(90deg, var(--sapphire-lit), var(--amethyst-lit), var(--ruby-lit), var(--amber-lit), var(--emerald-lit)) top / 100% 2px no-repeat; }
 }
 /* ==== end dark-jewel ==== */
 
