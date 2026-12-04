@@ -485,7 +485,7 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
 
 /* The light scheme's motion, CSS only and only for a visitor who has not asked for less: the pools of colour behind the
    hero and the privacy sheet drift slowly, the aura behind the phone turns, the "Best value" badge shimmers, and a box
-   lifts a little under the pointer. Decoration only: no words and no picture move on their own. With
+   (a stage, a plan, a phone, a promise, a question) lifts a little under the pointer. Decoration only: no words and no picture move on their own. With
    prefers-reduced-motion nothing here applies (e2e/site-wcag.spec.mjs), and the still page is the block above. */
 @media (prefers-color-scheme: light) and (prefers-reduced-motion: no-preference) {
   @keyframes glow-drift-a { to { transform: translate3d(7vw, 34px, 0) scale(1.12); } }
@@ -498,11 +498,11 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
   #privacy::after { animation: glow-drift-b 32s ease-in-out infinite alternate; }
   .hero-art::before { animation: glow-turn 48s linear infinite; }
   .plan-badge { animation: glow-sheen 9s linear infinite; }
-  .stage, .plan, .pro, .promises li, .shots .phone { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; }
+  .stage, .plan, .pro, .promises li, .q, .shots .phone { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; }
   @media (hover: hover) {
     .stage:hover, .plan:hover, .pro:hover { --lift: 36px; transform: translateY(-6px); }
     .shots .phone:hover { --lift: 46px; transform: translateY(-6px); }
-    .promises li:hover { transform: translateY(-3px); }
+    .promises li:hover, .q:hover { transform: translateY(-3px); }
   }
 }
 /* ---- end design/light-glow ---- */
