@@ -68,6 +68,10 @@ export async function loadAppData() {
        The website's light scheme paints its pastel mesh, glows and icon chips with them (tokens.mjs siteLight). */
     const SKIN_IDS = ["aura", "sky", "blush", "mint", "sunset"];
     const SKIN_KEYS = ["--primary", "--wash-a", "--wash-b", "--wash-c", "--tint-mind", "--tint-body", "--tint-patterns", "--tint-you", "--sh-card", "--sh-ico", "--ico-0", "--ico-1", "--ico-2", "--ico-3", "--ico-4", "--ico-ink"];
+    /* dark-dusk (the website's dark scheme, "Dusk with light cards"): six of the app's own UI palettes by id, each as
+       its deep light-scheme primary and its pastel dark-scheme primary, for the pastel cards and icon circles. */
+    const DUSK_HUES = [["periwinkle", "periods"], ["sky", "periods"], ["lavender", "peri"], ["seafoam", "peri"], ["rose", "preg"], ["apricot", "preg"]];
+    const hue = ([id, stage]) => { const p = constants.PALETTES[stage].find((x) => x.id === id); if (!p) throw new Error(`[solia] the app has no "${id}" palette any more: update the website`); return [id, { light: p.primary, dark: p.dark.primary }]; };
     cached = {
       tokens: {
         palette: { light: pick(base, PALETTE_KEYS), dark: pick(base.dark, PALETTE_KEYS), id: base.id },
@@ -75,6 +79,7 @@ export async function loadAppData() {
         shape: { ...constants.STYLE_SHAPE.soft },
         stages: Object.fromEntries(STAGES.map((s) => [s.key, palette(s)])),
         skins: Object.fromEntries(SKIN_IDS.map((id) => [id, pick(constants.STYLE_SKINS[id].light, SKIN_KEYS)])),
+        hues: Object.fromEntries(DUSK_HUES.map(hue)),
       },
       stages: STAGES.map((s) => ({ key: s.key, label: s.card, sub: onboarding.STAGE_CARDS.find(([l]) => l === s.card)[1], art: svg(art.default, { k: s.key }) })),
       icons: Object.fromEntries(ICONS.map((name) => [name, svg(icon.default, { name, size: 22 })])),
