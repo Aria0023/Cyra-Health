@@ -11,11 +11,16 @@ export const SITE_PAGES = [
   { id: "not-found", path: "/no-such-page", h1: "This page doesn't exist", status: 404 },
 ];
 
+/* The front page of the flags bundle (e2e/lib/serve.mjs FLAGS_BUILD_ENV), the one build with the launch-list form switched
+   on. Its address is process.env.E2E_FLAGS_SITE_URL, set by a spec's beforeAll (startFlagsServer). Same title as the
+   front page, so `sameTitleAs` tells the title check it is that page again. */
+export const SIGNUP_HOME = { id: "home-signup", path: "/?site=1", h1: /Tracking that lives on your device/, site: () => process.env.E2E_FLAGS_SITE_URL, sameTitleAs: "home" };
+
 export const WIDTHS = [390, 1280];
 export const SCHEMES = ["light", "dark"];
 
 /** Opens a site page and waits for its fonts and for every picture, lazy ones included. */
-export async function openSitePage(page, p, { site = process.env.E2E_SITE_URL } = {}) {
+export async function openSitePage(page, p, { site = p.site ? p.site() : process.env.E2E_SITE_URL } = {}) {
   const res = await page.goto(`${site}${p.path}`);
   expect(res.status(), p.path).toBe(p.status || 200);
   await expect(page.locator("h1")).toHaveText(p.h1);

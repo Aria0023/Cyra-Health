@@ -119,4 +119,8 @@ that change when each feature is turned on. `render.yaml`'s backend block and UR
 
 ## Website launch-list form
 
-Waits for the owner: it overrides the 2026-11-26 rule that the website requests nothing from another origin.
+Owner decision 2026-12-17: "Add it, switched off". Built: a plain form on the front page (`site/pages/home.mjs`
+launchList) posting `email` and the honeypot `company` to `POST /api/marketing/subscribe`, shown only in a build with
+`VITE_SITE_SIGNUP=on` and an https `VITE_API_BASE`; then the page's CSP `form-action` is that backend origin only. The
+owner's one written exception to the 2026-11-26 rule is recorded in docs/plans/website.md. Turn it on as step 6, after
+steps 1-5 above.
