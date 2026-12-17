@@ -15,7 +15,7 @@ const audit = async (page, name) => {
   const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const bad = r.violations.map((v) => `${v.id} (${v.impact}): ${v.help} — ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
   expect(bad, `${name}: axe violations`).toEqual([]);
-  const small = await page.evaluate(() => [...document.querySelectorAll("main button, main a.btn, main select, main input:not([type=checkbox]):not([type=file]):not([tabindex='-1']), main textarea, main summary, #nav a, .who button")]
+  const small = await page.evaluate(() => [...document.querySelectorAll("main button, main a.btn, main select, main input:not([type=checkbox]):not([tabindex='-1']), main textarea, main summary, #nav a, .who button")]
     .filter((el) => el.offsetParent !== null).map((el) => { const r = el.getBoundingClientRect(); return { t: el.textContent.trim().slice(0, 30) || el.id, h: r.height }; }).filter((x) => x.h < 44));
   expect(small, `${name}: targets under 44px`).toEqual([]);
 };
