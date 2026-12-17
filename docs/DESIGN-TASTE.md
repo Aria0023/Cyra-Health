@@ -17,13 +17,10 @@ It records what the owner has chosen and rejected. `CLAUDE.md` hard rules win ov
 - Website copy is brief. Say what it does, not how it works. Keep the images.
 - In messages to the owner, use plain words and **bold lead-ins**.
 
-## Motion (GSAP, Three.js)
-- Motion supports meaning: an entrance, a number counting up, a tap that answers back. No motion for decoration alone inside the app.
-- Everything animated must have a still version under `prefers-reduced-motion: reduce`, and must not block reading or tapping.
-- 3D is for the website's first screen only unless the owner says otherwise. It must pause when off screen and the page must read fine without it.
-- Libraries are bundled into our own files. Never load them from another company's server (the site makes no third-party requests).
-- Neither library is in the product until the owner approves it after seeing the demo. Adding one is a new dependency and needs a yes.
-- Budget: the website's first screen should stay fast on a mid-range phone. Measure the size before and after, and report it.
+## Motion
+- **No Three.js and no GSAP.** The owner saw a live demo of both on 2026-12-17 (3D spheres behind the website headline, staggered entrances, a self-drawing and a 3D cycle ring in the app) and rejected it. Do not propose them again unless the owner raises it.
+- Keep the gentle CSS motion the website already has. Anything animated needs a still version under `prefers-reduced-motion: reduce`.
+- The site makes no third-party requests, so nothing is ever loaded from another company's server.
 
 ## Always
 - Colours come from the tokens. UI palettes and data-viz ramps stay separate.
