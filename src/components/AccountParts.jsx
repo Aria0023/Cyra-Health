@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Card, Chip, Sheet } from "./ui/index.js";
+import { useEffect, useState } from "react";
+import { Card, Chip, Sheet, Switch } from "./ui/index.js";
 import Icon from "./Icon.jsx";
 import { noSave } from "./DataControls.jsx";
 import { passphraseLength } from "../lib/backup.js";
@@ -7,7 +7,8 @@ import { isEmail, ACCOUNT_COPY as C } from "../lib/account.js";
 import { ACCOUNT_LINES, accountLine } from "../lib/about.js";
 import { relDay } from "../lib/engine.js";
 import { t } from "../lib/i18n.js";
-import { SIGNIN_COPY as S, whoLine } from "../lib/signin.js";
+import { SIGNIN_COPY as S, whoLine, cardHoldsFor, deleteBodyFor } from "../lib/signin.js";
+import { NEWS_COPY as N } from "../lib/marketing.js";
 
 /* The optional account (calm R9): You → Plan & account and its two sheets. Shown only in a build that offers it (lib/cloudBackup.js
    ACCOUNTS_HERE: the cloudBackup flag and a server); otherwise YouScreen shows its plain "Your account" card (sign-in isn't switched on yet).
@@ -176,6 +177,40 @@ export function AccountSheet({ mode, onClose, onSubmit, onUse, onKeep, choice = 
 
 export { accountLine };
 
+/* News emails (2026-12-17, lib/marketing.js; only with the marketing flag, a server and sign-in): her choice as Solia Health's
+   server has it (GET /api/marketing/me with her sign-in, once when the card opens), and a switch that changes it (PUT, on her
+   tap only; the switch moves once the server confirms). An account without an email shows a plain line instead. */
+function NewsRow({ news }) {
+  const [st, setSt] = useState(null); // null while loading | { email, subscribed, canSubscribe } | "error"
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const load = () => { if (news.hasEmail === false) return; setSt(null); news.get().then(setSt, () => setSt("error")); };
+  useEffect(load, []); // eslint-disable-line
+  if (news.hasEmail === false) return <p className="hint newsline newsnone">{N.noEmail}</p>; // e.g. Facebook: nothing is asked
+  const flip = async (on) => {
+    setBusy(true); setErr("");
+    try { const r = await news.put(on); setSt(r); if (r.canSubscribe) news.ping?.(r.subscribed ? N.onSaid(r.email) : N.offSaid); }
+    catch { setErr(N.errSave); }
+    finally { setBusy(false); }
+  };
+  if (st === null) return <p className="hint newsline" role="status">{N.loading}</p>;
+  if (st === "error") return (
+    <div className="newsrow"><p className="hint newsline" role="alert">{N.loadErr}</p><button type="button" className="ghostbtn" onClick={load}>{N.retry}</button></div>
+  );
+  if (!st.canSubscribe) return <p className="hint newsline newsnone">{N.noEmail}</p>;
+  return (
+    <ul className="modlist newsrow">
+      <li className="modrow">
+        <div className="modrow-main">
+          <div className="modinfo"><b id="news-n">{N.switchName}</b><span className="hint" id="news-d">{N.switchHint(st.email)}</span></div>
+          <Switch checked={st.subscribed === true} disabled={busy} onChange={flip} labelledBy="news-n" describedBy="news-d" />
+        </div>
+        {err && <p className="errhint" role="alert">{err}</p>}
+      </li>
+    </ul>
+  );
+}
+
 /** You → Plan & account for the sign-in account (Task 1): who is signed in, Sign out and Delete account (with a confirm that says
     the log on this device isn't touched). si = { s: session, required, onSignOut, onDelete }; both handlers throw a
     plain-words error when the server can't confirm, and the card shows it. */
@@ -187,7 +222,8 @@ export function SignedInCard({ si }) {
   return (
     <Card id="you-signin" tint="you" icon="shield" eyebrow={S.eyebrow} title={S.cardTitle} level={2} className="youaccount signincard">
       <p className="acctwho"><b>{S.cardWho(whoLine(si.s))}</b></p>
-      <p className="hint">{S.cardHolds}</p>
+      <p className="hint">{cardHoldsFor(!!si.news)}</p>
+      {si.news && <NewsRow news={si.news} />}
       <div className="acctacts">
         <button type="button" className="ghostbtn signout" disabled={!!busy} onClick={() => run("out", si.onSignOut)}>{busy === "out" ? S.signingOut : S.signOut}</button>
       </div>
@@ -195,7 +231,7 @@ export function SignedInCard({ si }) {
         <button type="button" className="linkbtn danger acctdel" aria-expanded={false} aria-controls="signin-del" disabled={!!busy} onClick={() => setConfirm(true)}>{S.deleteAcct}</button>
       ) : (
         <div className="plaincard acctdelcard" id="signin-del" role="group" aria-labelledby="signin-del-h">
-          <p className="plain"><b id="signin-del-h">{S.deleteQ}</b> {S.deleteBody}{si.required ? S.deleteBodyRequired : ""}</p>
+          <p className="plain"><b id="signin-del-h">{S.deleteQ}</b> {deleteBodyFor(!!si.news)}{si.required ? S.deleteBodyRequired : ""}</p>
           <div className="acctacts">
             <button type="button" className="cta danger signindelgo" disabled={!!busy} onClick={() => run("del", si.onDelete)}>{busy === "del" ? S.deleting : S.deleteGo}</button>
             <button type="button" className="ghostbtn" disabled={!!busy} onClick={() => setConfirm(false)}>{S.cancel}</button>

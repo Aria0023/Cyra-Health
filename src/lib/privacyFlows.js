@@ -6,12 +6,13 @@
 
 import { TAP_COPY } from "./shopTaps.js";
 import { FEEDBACK_COPY } from "./feedback.js";
+import { USAGE_COPY } from "./usage.js";
 
-export const FLOW_IDS = Object.freeze(["reminders", "counts", "ai", "aiWeekly", "aiChat", "aiMeals", "wearables", "shopTaps", "feedback", "files", "cloud"]);
+export const FLOW_IDS = Object.freeze(["reminders", "counts", "usage", "ai", "aiWeekly", "aiChat", "aiMeals", "wearables", "shopTaps", "feedback", "files", "cloud"]);
 
 /**
  * @typedef {Object} FlowRow
- * @property {"reminders"|"counts"|"ai"|"aiWeekly"|"aiChat"|"aiMeals"|"wearables"|"shopTaps"|"feedback"|"files"|"cloud"} id
+ * @property {"reminders"|"counts"|"usage"|"ai"|"aiWeekly"|"aiChat"|"aiMeals"|"wearables"|"shopTaps"|"feedback"|"files"|"cloud"} id
  * @property {string} name
  * @property {"on"|"off"|"you"|"send"|"na"} state on: sending as configured; off: available, not sending; you: only when she makes one; send: only when she sends one; na: not in this build.
  * @property {null|"pending"|"unsupported"|"terraOff"|"demo"} note
@@ -33,6 +34,8 @@ export function flowRows(c = {}) {
     else rows.push({ id: "reminders", name: FLOW_COPY.names.remindersWeb, state: remOn ? "on" : "off", note: Array.isArray(rem.pending) && rem.pending.length ? "pending" : null });
   } else rows.push({ id: "reminders", name: FLOW_COPY.names.remindersWeb, state: "na", note: null });
   rows.push({ id: "counts", name: FLOW_COPY.names.counts, state: f.counts && c.server ? (c.research ? "on" : "off") : "na", note: null });
+  // 2026-12-17 (lib/usage.js): anonymous usage counts — the usage flag and a server; "on" while her switch (c.usageOn) is on.
+  rows.push({ id: "usage", name: FLOW_COPY.names.usage, state: f.usage && c.server ? (c.usageOn === true ? "on" : "off") : "na", note: null });
   rows.push({ id: "ai", name: FLOW_COPY.names.ai, state: f.ai && c.server ? (c.askAI ? "on" : "off") : "na", note: null });
   const ap = c.aiPlan || {}, apr = c.aiPrefs || {};
   rows.push({ id: "aiWeekly", name: FLOW_COPY.names.aiWeekly, state: f.ai && c.server && ap.weekly === true ? (apr.weekly === true ? "on" : "off") : "na", note: null });
@@ -61,7 +64,8 @@ export function otherConnections({ native = false, server = false, flags = {} } 
   if (!native) out.push("web");
   // 2026-11-19: every build with a server has at least one server flow, the feedback sheet in You → Help & about (lib/feedback.js).
   if (server) out.push("server");
-  if (server && flags.signin) out.push("signin");
+  // 2026-12-17 (lib/marketing.js): with the marketing flag the account line also names the news list ("signinNews").
+  if (server && flags.signin) out.push(flags.marketing ? "signinNews" : "signin");
   return out;
 }
 
@@ -71,7 +75,7 @@ export const FLOW_COPY = Object.freeze({
   shopTapsOffSaid: "Shop taps are no longer counted from this device.",
   shopTapsOnSaid: "Shop taps are now counted anonymously from this device.",
   states: Object.freeze({ on: "On", off: "Off", you: "When you make one", send: FEEDBACK_COPY.flowState }),
-  names: Object.freeze({ remindersWeb: "Browser reminders", remindersPhone: "Reminders", counts: "Weekly counts", ai: "Ask Solia Health's AI", aiWeekly: "Solia Health's weekly write-up", aiChat: "Chat about your log", aiMeals: "Meal photos", wearables: "Wearable connections", shopTaps: TAP_COPY.name, feedback: FEEDBACK_COPY.flowName, files: "Backups and files you make", cloud: "Cloud backup" }),
+  names: Object.freeze({ remindersWeb: "Browser reminders", remindersPhone: "Reminders", counts: "Weekly counts", usage: USAGE_COPY.flowName, ai: "Ask Solia Health's AI", aiWeekly: "Solia Health's weekly write-up", aiChat: "Chat about your log", aiMeals: "Meal photos", wearables: "Wearable connections", shopTaps: TAP_COPY.name, feedback: FEEDBACK_COPY.flowName, files: "Backups and files you make", cloud: "Cloud backup" }),
   /* 2026-11-25 (docs/plans/critique-fixes.md Task 4): the rows whose line had more than two sentences show ONE plain
      sentence (what goes, to whom, whether it is kept); the full line, word for word, opens first under the row's Details. */
   short: Object.freeze({
@@ -89,6 +93,7 @@ export const FLOW_COPY = Object.freeze({
     aiChat: "Each message you send: your question, your last few chat messages and the same summary. You see exactly what will be sent first. It goes through Solia Health's server to Anthropic, which keeps it for a limited time.",
     aiMeals: "Each photo you choose to send from Meal notes, made smaller on this device first, with nothing from your log. You see exactly what will be sent first. It goes through Solia Health's server to Anthropic, which keeps it for a limited time. Solia Health's server doesn't keep the photo or the answer.",
     wearables: "This device sends its Oura sign-in, or its Fitbit, Garmin or Whoop connection key, to Solia Health's server, which brings your readings back without saving them to disk. Terra, which connects Fitbit, Garmin and Whoop, keeps its own copy.",
+    usage: USAGE_COPY.flowLine,
     shopTaps: TAP_COPY.line,
     feedback: FEEDBACK_COPY.flowLine,
     files: "They go only where you save or send them. Solia Health's servers don't receive them.",
@@ -122,6 +127,7 @@ export const FLOW_COPY = Object.freeze({
     web: "Solia Health's app files come from Solia Health's website when you open or update it online. Like any request, that shows your device's internet address and browser type, and nothing about your health.",
     server: "Any request to Solia Health's server shows your device's internet address and app or browser type. Solia Health's own code doesn't keep the address.",
     signin: "Your Solia Health account: when you sign in, Solia Health's server keeps how you signed in, your email and your name if the service shared it, when you made the account and the last day you used your account (a date, not a time; the app tells the server the account is in use when it opens). Never your health log. Apple, Google or Facebook learns that you signed in to Solia Health. Sign out or delete the account in You → Plan & account.",
+    signinNews: "Your Solia Health account: when you sign in, Solia Health's server keeps how you signed in, your email and your name if the service shared it, when you made the account and the last day you used your account (a date, not a time; the app tells the server the account is in use when it opens). Never your health log. If you ask for news emails, it also keeps your account email on its news list, with the day you agreed, until you turn them off or delete the account. Apple, Google or Facebook learns that you signed in to Solia Health. Sign out, turn news emails off or delete the account in You → Plan & account.",
   }),
   detailsLabel: "Details",
 });

@@ -24,6 +24,8 @@ export function newApiState(over = {}) {
     tapStatus: 204, // POST /api/shop/tap (the anonymous shop tap count)
     feedbackStatus: 201, // POST /api/feedback (You → Help & about's feedback sheet)
     usage: null, // the GET /api/ai/usage answer ({ usage, resetsOn }), or null for 401
+    usageStatus: 204, // POST /api/usage/daily (anonymous usage counts, 2026-12-17): an empty answer
+    news: { email: "maya@example.com", subscribed: false }, // GET/PUT /api/marketing/me (the news list, 2026-12-17); email null = an account without one
     sent: [],
     ...over,
   };
@@ -61,6 +63,17 @@ export async function mockApi(target, state) {
     if (p === "/api/ai/meal" && state.meal) { const r = state.meal(body); return json(r.status, r.json); }
     if (p === "/api/promotions/active") return state.promotions == null ? json(404, { error: "not in the mock" }) : json(200, { version: 1, promotions: state.promotions });
     if (p === "/api/shop/tap" && method === "POST") return route.fulfill({ status: state.tapStatus || 204, headers: CORS }); // the anonymous tap count: an empty answer
+    if (p === "/api/usage/daily" && method === "POST") return route.fulfill({ status: state.usageStatus || 204, headers: CORS });
+    if (p === "/api/marketing/me" && (method === "GET" || method === "PUT")) {
+      if (req.headers().authorization !== `Bearer ${TOKEN}`) return json(401, { error: "not signed in" });
+      const n = state.news;
+      if (method === "PUT") {
+        if (!n.email) return json(409, { reason: "no-email" });
+        if (typeof body?.subscribed !== "boolean" || Object.keys(body).length !== 1) return json(400, { error: "bad body" });
+        n.subscribed = body.subscribed;
+      }
+      return json(200, n.email ? { email: n.email, subscribed: n.subscribed, canSubscribe: true } : { email: null, subscribed: false, canSubscribe: false, reason: "no-email" });
+    }
     if (p === "/api/feedback" && method === "POST") return json(state.feedbackStatus || 201, state.feedbackStatus && state.feedbackStatus >= 400 ? { error: "refused" } : { ok: true });
     const orgCfg = /^\/api\/orgs\/([a-z0-9-]+)\/config$/.exec(p);
     if (orgCfg && method === "GET") return state.orgs[orgCfg[1]] ? json(200, state.orgs[orgCfg[1]]) : json(404, { error: "unknown organization" });

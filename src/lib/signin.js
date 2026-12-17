@@ -159,3 +159,19 @@ export const SIGNIN_COPY = Object.freeze({
   youUnset: "Sign-in isn't switched on for this server yet. Until it is, your log lives on this device.",
   signInNow: "Sign in",
 });
+
+/* News emails (2026-12-17, docs/plans/email-list-usage.md, lib/marketing.js): only in a build with the marketing flag, a
+   server and sign-in, the lists of what the account keeps, holds and what deleting it removes name the news list too.
+   Every other build shows SIGNIN_COPY's sentences byte for byte. */
+export const SIGNIN_NEWS_COPY = Object.freeze({
+  sharedShort: "Signing in gives Solia Health's server an account (how you signed in, your email or name, and whether you asked for news emails), kept until you delete it, and never your health log.",
+  sharedNews: "If you ask for news emails (\"Email me news from Solia Health\"), the server also keeps your account email on its news list, with the day you agreed, until you turn them off in You → Plan & account or delete your account. Your address is never sold or shared, and your health log is never involved.",
+  sharedEmail: "With email, our email provider (Resend) delivers a 6-digit code to your address. The code works once, for 10 minutes. News emails, if you ask for them, go to your account email through the email service Solia Health uses to send them.",
+  cardHolds: "Your account holds how you sign in, your email and your name if the service shared it, whether you asked for news emails, and any feedback you sent with \"It's OK to reply to me\" on. Your health log stays on this device.",
+  deleteBody: "This deletes your account from Solia Health's server: your sign-in email, name and how you signed in, your monthly AI use counts, any feedback you sent with \"It's OK to reply to me\" on, and your email on the news list, if you asked for news emails. It can't be undone. It doesn't cancel a Pro subscription: cancel that in the App Store or Google Play. Your health log on this device isn't touched; to erase it too, use Delete everything.",
+});
+/** "What signing in shares": SIGNIN_COPY.shared, or with the news list (after the account line, and the email line extended). */
+export const sharedFor = (news = false) => (news ? [SIGNIN_COPY.shared[0], SIGNIN_NEWS_COPY.sharedNews, ...SIGNIN_COPY.shared.slice(1, 4), SIGNIN_NEWS_COPY.sharedEmail, ...SIGNIN_COPY.shared.slice(5)] : SIGNIN_COPY.shared);
+export const sharedShortFor = (news = false) => (news ? SIGNIN_NEWS_COPY.sharedShort : SIGNIN_COPY.sharedShort);
+export const cardHoldsFor = (news = false) => (news ? SIGNIN_NEWS_COPY.cardHolds : SIGNIN_COPY.cardHolds);
+export const deleteBodyFor = (news = false) => (news ? SIGNIN_NEWS_COPY.deleteBody : SIGNIN_COPY.deleteBody);

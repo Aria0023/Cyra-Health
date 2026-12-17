@@ -22,6 +22,7 @@ import { MEAL_COPY } from "../lib/mealPhoto.js";
 import { CalSwitch } from "../components/ai/MealPhoto.jsx";
 import { FLOW_COPY } from "../lib/privacyFlows.js";
 import { AccountCard, SignedInCard } from "../components/AccountParts.jsx";
+import UsageCard from "../components/UsageCard.jsx";
 import { PlanCardTiles } from "../components/PlanTiles.jsx";
 import { t } from "../lib/i18n.js";
 import { youAccountLine } from "../lib/signin.js";
@@ -53,10 +54,12 @@ import { YOU_PAGES, youPageOf, YOU_COPY, upgradeShown } from "../lib/youMenu.js"
    Calm R10 (compaction): each card is a title row, one summary line and its primary control; the longer explanations
    sit behind a Details ("How this works"), which keeps its text in the page while closed. Every sentence that moved is
    listed in docs/PRIVACY-AUDIT.md "Calm R10". Nothing on these pages sends anything anywhere; the feedback sheet Help
-   opens sends one request when she presses Send. */
+   opens sends one request when she presses Send. 2026-12-17 (docs/plans/email-list-usage.md), only in builds with those
+   flags: Plan & account's news email switch reads her choice from Solia Health's server (with her sign-in) when the page
+   opens and changes it on her tap; Privacy's "Share anonymous usage counts" card sends nothing itself. */
 /* The stage card's illustration (2026-11-25, critique-fixes Task 6): one calm picture per life stage, components/StageArt.jsx
    (tokens only, decorative). It replaced the shared rings-and-blob drawing. */
-export default function YouScreen({ acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, meals = null, dataSources = null, partner = null, learn = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null }) {
+export default function YouScreen({ acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, meals = null, dataSources = null, partner = null, learn = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null, usage = null }) {
   const offer = ai.offer || { any: false, weekly: false, chat: false, meals: false };
   const prefs = ai.prefs || { weekly: false, chat: false, labs: false };
   // Meal photos is on only while Meal notes is too (a photo is saved in a meal note); the row says what turning it on will do.
@@ -383,6 +386,8 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
       {/* ---- Privacy & your data: the privacy card and list exactly as before, the anonymous counts, the way to the AI's page ---- */}
       {on("privacy") && privacyCard}
       {on("privacy") && countsCard}
+      {/* 2026-12-17 (lib/usage.js): "Share anonymous usage counts", only with the usage flag and a server (App passes usage). */}
+      {on("privacy") && usage && <UsageCard usage={usage} />}
       {on("privacy") && (
         <div id="you-ai-link" className="plaincard youailink">
           <p className="hint">{YOU_COPY.aiLink}</p>

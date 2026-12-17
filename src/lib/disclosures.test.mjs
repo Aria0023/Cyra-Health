@@ -11,7 +11,10 @@ import {
   potsNeverSent, potsFixedLine, potsRemindersLine, fertPrivacyLine,
 } from "./disclosures.js";
 
-const ALL = parseFeatures("all"), DEF = parseFeatures(undefined), NONE = parseFeatures("none");
+/* 2026-12-17 (docs/plans/email-list-usage.md): "all" now also turns on usage and marketing. The pre-L4 pins below are for every
+   flag that existed before them (ALL); ALL_NEW (truly every flag) is pinned in its own test further down. */
+const ALL_NEW = parseFeatures("all"), DEF = parseFeatures(undefined), NONE = parseFeatures("none");
+const ALL = { ...ALL_NEW, usage: false, marketing: false };
 /* The shipping defaults before Task 2 turned wearables on (2026-11-12): the pins below were written for this set; DEF
    (with wearables) is checked against ALL's wearable sentences further down. */
 const DEF0 = parseFeatures("ai,webReminders,signin,deviceSync");
@@ -253,14 +256,16 @@ const OFF_RE = {
   signin: /Sign-in|Apple(?! Health)|Google|Facebook/,
   webReminders: /reminder/i,
   cloudBackup: /cloud/i,
+  usage: /usage/i, // 2026-12-17: anonymous usage counts
+  marketing: /news/i, // 2026-12-17: the news email list
 };
 test("disclosures: a feature that is off is never mentioned (each single flag off, each single flag on, web and phone)", () => {
   const configs = [];
   for (const n of FEATURE_NAMES) {
-    configs.push({ label: `all but ${n}`, f: { ...ALL, [n]: false } });
+    configs.push({ label: `all but ${n}`, f: { ...ALL_NEW, [n]: false } });
     configs.push({ label: `only ${n}`, f: parseFeatures(n) });
   }
-  configs.push({ label: "default", f: DEF }, { label: "none", f: NONE });
+  configs.push({ label: "default", f: DEF }, { label: "none", f: NONE }, { label: "all", f: ALL_NEW }, { label: "marketing without sign-in", f: { ...ALL_NEW, signin: false } });
   for (const { label, f } of configs) {
     for (const native of [false, true]) {
       for (const { name, text } of outputs(f, native)) {
@@ -292,4 +297,34 @@ test("disclosures: every output is a clean sentence in every configuration", () 
   }
   assert.ok(/[.)]$/.test(LEGACY_WEAR_LINE) && !/ {2}/.test(LEGACY_WEAR_LINE));
   assert.equal(LEGACY_WEAR_LINE, "Solia Health can't end a wearable connection from this version. If you connected Oura, Fitbit, Garmin or Whoop to Solia Health before, remove Solia Health in that account's connected apps (it may be listed as Cyra or Heard Health, and Fitbit, Garmin and Whoop may list it as Terra).");
+});
+
+/* 2026-12-17 (docs/plans/email-list-usage.md): with usage and marketing on, every list that says what the server keeps, what
+   sends, what a restore keeps and what deleting can't pull back names them; nothing else changes. */
+const NEWS = {
+  keeps: `${SIGNIN.keeps} If you ask for news emails, it keeps your account email on its news list, with the day you agreed, until you turn them off or delete your account.`,
+  three: "Three of them keep a little there while they're on. Browser reminders: this browser's push address and its encryption keys, your reminder days, time and time zone, and the last day a reminder went out. Fitbit/Garmin/Whoop sync: new readings, held up to 7 days until this device collects them. News emails: your account email on Solia Health's news list, with the day you agreed.",
+  stay: "News emails stay on until the server confirms you turned them off, so if it can't be reached, try again later.",
+  usage: "If you choose to share anonymous usage counts, they're added to daily usage totals that stay on the server, with no account or device id.",
+};
+test("disclosures: usage counts and news emails, with every flag on", () => {
+  assert.deepEqual(serverSees(ALL_NEW), [PRE.serverSees[0], SIGNIN.anon, NEWS.keeps, PRE.serverSees[3], NEWS.three, PRE.serverSees[5], NEWS.stay, PRE.serverSees[6], NEWS.usage, SIGNIN.memAll, PRE.serverSees[8]]);
+  assert.deepEqual(serverSees(ALL_NEW, false), PRE.serverSees.slice(0, 3), "no server: neither is offered");
+  assert.equal(consentDetails(ALL_NEW, false)[0], "Features that send something: weekly counts, anonymous usage counts, Solia Health's AI and wearable syncs. Each one tells you what it sends before you turn it on.");
+  assert.equal(consentDetails(ALL_NEW, false)[3], "Deleting can't pull back what already left: anonymous counts you shared stay counted, usage counts already sent stay in the daily totals, questions and meal photos already sent to Solia Health's AI stay with Anthropic for a limited time under its own terms, and readings Terra already collected stay under Terra's policy.");
+  assert.equal(restoreChanges(ALL_NEW)[0], "Your settings are replaced too, except this device's choices about weekly counts, anonymous usage counts, Solia Health's AI, browser reminders and appearance (light or dark, and the style).");
+  assert.equal(wipeMore(ALL_NEW, false)[1], `Anonymous counts you already shared stay counted. Usage counts already sent stay in the daily totals. ${PRE.wipeMoreWeb[1].replace("Anonymous counts you already shared stay counted. ", "")}`);
+  // news alone (with sign-in): it is the one choice that keeps something
+  const news = parseFeatures("signin,marketing");
+  const ss = serverSees(news);
+  assert.ok(ss.includes("A few optional choices send a little to Solia Health's server, and each one says exactly what before you turn it on."));
+  assert.ok(ss.includes("One of them keeps a little there while it's on. News emails: your account email on Solia Health's news list, with the day you agreed."));
+  assert.ok(ss.includes("Turning news emails off takes your email off the list once the server confirms it; if it can't be reached, they stay on until you try again."));
+  assert.ok(!ss.some((l) => /keeps asking/.test(l)), "no retry promise for the news list");
+  // usage alone
+  assert.deepEqual(serverSees(parseFeatures("usage")).slice(3), ["One optional choice sends a little to Solia Health's server, and it says exactly what before you turn it on.", NEWS.usage, PRE.serverSees[8]]);
+  // marketing without sign-in names no news (there is no account to hold it)
+  assert.ok(!serverSees(parseFeatures("marketing")).some((l) => /news/i.test(l)));
+  // the default build (both off) is unchanged
+  assert.ok(!JSON.stringify(outputs(DEF, false)).match(/usage|news/i));
 });
