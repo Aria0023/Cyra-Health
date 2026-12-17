@@ -217,3 +217,6 @@ input[type="date"], input[type="datetime-local"] { font: inherit; color: var(--i
 .fb-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; }
 .ready-sum { border-left: 6px solid var(--st-pending); }
 .ready-sum.ok { border-left-color: var(--st-published); }
+/* File pickers: the whole control is a 44px target (found by the 2026-12-17 test pass; they were 21px). */
+input[type="file"] { font: inherit; color: var(--ink); min-height: 44px; width: 100%; padding: 6px 0; }
+input[type="file"]::file-selector-button { font: 700 14px var(--ff-body); min-height: 32px; margin-right: 10px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
