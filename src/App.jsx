@@ -198,7 +198,7 @@ import { cleanShopCatalog, catalogDue, shopFor } from "./lib/shopCatalog.js";
 import { fetchShopCatalog, SHOP_LIVE } from "./lib/shopLive.js";
 import { sendShopTap, tapsOn } from "./lib/shopTaps.js";
 import { noteArea, usageDue, usagePending, usageAfterSend, usageBody, usagePlan, sendUsage, cleanUsageDays, previewAreas, USAGE_COPY } from "./lib/usage.js";
-import { getNews, putNews, sessionHasEmail, keepNewsAsk, takeNewsAsk, NEWS_COPY } from "./lib/marketing.js";
+import { getNews, putNews, sessionHasEmail, keepNewsAsk, newsAskOnLoad, wantsNews, NEWS_COPY } from "./lib/marketing.js";
 import AFFILIATES from "./config/affiliates.json";
 import YouScreen from "./screens/YouScreen.jsx";
 import CyclesScreen from "./screens/CyclesScreen.jsx";
@@ -562,7 +562,8 @@ export default function CyraDemo() {
   const SIGNIN_BUILD = signinInBuild(FEATURES, hasServer());
   // News emails (2026-12-17, lib/marketing.js): only with the marketing flag, a server and sign-in.
   const NEWS_LIVE = SIGNIN_BUILD && FEATURES.marketing === true;
-  const newsBox = NEWS_LIVE ? { on: newsAsk, set: setNewsAsk } : null;
+  // Unticking forgets any choice kept for a web redirect at once (lib/marketing.js).
+  const newsBox = NEWS_LIVE ? { on: newsAsk, set: (v) => { setNewsAsk(v); if (v !== true) keepNewsAsk(false); } } : null;
   const signMode = signinMode({ build: FEATURES.signin, server: hasServer(), config: signinCfg });
   const guest = guestState({ mode: signMode, signedIn: !!signin, start: guestStart, now: guestClock, seen: guestSeen });
   const guestWhen = guestStart ? guestDeadline(guestEndsAt(guestStart)) : "";
@@ -2726,12 +2727,13 @@ export default function CyraDemo() {
   const regRef = useRef(reg); regRef.current = reg;
   // A session arrived: keep it, fill in the Device step's name and email (never over what she typed, never in
   // Anonymous Mode) and, during registration, move on from "Create your account".
-  const adoptSession = (s) => {
+  const adoptSession = (s, { redirectAsk = false } = {}) => {
     if (!s) throw new Error("no session");
     signedOutHere.current = false;
     setSignin(s);
-    // News emails: a box ticked for this sign-in (kept in this tab across a web redirect) is applied once, then forgotten.
-    const askNews = NEWS_LIVE && (newsAskRef.current === true || takeNewsAsk());
+    // News emails: the box ticked on this page now, or (web redirect return only) the choice read back at load for this
+    // sign-in. The stored flag itself is never read here, so a stale one can't subscribe a later sign-in.
+    const askNews = NEWS_LIVE && wantsNews({ ticked: newsAskRef.current, redirectAsk });
     if (NEWS_LIVE) { setNewsAsk(false); keepNewsAsk(false); }
     setGuestStart(null); setGuestNoteNow(false); setCreateOpen(false); // signing in ends the guest window for good (lib/guest.js)
     if (phaseRef.current !== "app") {
@@ -2769,19 +2771,23 @@ export default function CyraDemo() {
     }
   };
   // Shared by both returns: the one-time code becomes a session on the accounts module.
-  const finishSocial = ({ code, verifier, error }) => {
+  const finishSocial = ({ code, verifier, error, redirectAsk = false }) => {
     if (error) { if (NEWS_LIVE) keepNewsAsk(false); ping(SIGNIN_COPY.errProvider); return; }
-    providerFinish(code, verifier).then((r) => adoptSession(sessionFrom(r))).catch(() => ping(SIGNIN_COPY.errProvider));
+    providerFinish(code, verifier).then((r) => adoptSession(sessionFrom(r), { redirectAsk }))
+      .catch(() => { if (NEWS_LIVE) keepNewsAsk(false); ping(SIGNIN_COPY.errProvider); });
   };
   const onEmailVerify = async (email, code) => adoptSession(sessionFrom(await emailVerify(email, code)));
   // A web return is finished once the record (if any) is loaded, so the phase is known: a new user lands on
   // registration's second step, an existing one in the app.
   const pendingOauth = useRef(null);
   useEffect(() => {
-    const m = /^#oauth(_error)?=(.+)$/.exec(window.location.hash || "");
+    const hash = window.location.hash || "";
+    // News box: a choice kept for a web redirect is read only on that redirect's return with a code; any other load forgets it.
+    const redirectAsk = NEWS_LIVE ? newsAskOnLoad(hash) : false;
+    const m = /^#oauth(_error)?=(.+)$/.exec(hash);
     if (!m) return;
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
-    if (SIGNIN_BUILD) pendingOauth.current = m[1] ? { error: true } : { code: decodeURIComponent(m[2]) }; // otherwise just dropped: no request
+    if (SIGNIN_BUILD) pendingOauth.current = m[1] ? { error: true } : { code: decodeURIComponent(m[2]), redirectAsk }; // otherwise just dropped: no request
   }, []); // eslint-disable-line
   useEffect(() => {
     if (!hydrated || !pendingOauth.current) return;

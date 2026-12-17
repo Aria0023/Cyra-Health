@@ -1,7 +1,8 @@
 /* The partner portal's Email list and Usage pages (docs/plans/email-list-usage.md), OWNER ONLY. Email list: the
    addresses people chose to give for news from Solia Health (the app's switch, or the website sign-up they confirmed),
    with a CSV export for the owner's email tool. Usage: anonymous daily usage totals, every number already masked by the
-   server (any sum under 10 arrives as "fewer than 10"; this page never sees the real number). Built with the DOM helpers
+   server (any sum under 10 arrives as "fewer than 10", others rounded to the nearest 5, and any that could reveal a hidden
+   one by subtraction as "hidden"; this page never sees the real number). Built with the DOM helpers
    portal.js hands over (textContent only, never innerHTML). Talks only to this origin's /api/marketing and /api/usage.
    Both modules are built switched off: when the server doesn't mount one, its page says so. */
 
@@ -30,7 +31,7 @@ export function listViews(L) {
     const redraw = (n) => renderEmailList(n).catch(fail);
     const rows = r.rows.filter((x) => !elStatus || x.status === elStatus);
     const del = (x) => h("button", { type: "button", class: "btn small danger", "aria-label": `Delete ${x.email}`, onclick: async () => {
-      if (!confirm(`Delete ${x.email} from the email list? Nothing about it is kept. If they asked to be removed, also remove them from your email tool.`)) return;
+      if (!confirm(`Delete ${x.email} from Solia Health's email list? If they asked to be removed, also remove them from your email tool.`)) return;
       try { await api("DELETE", `/api/marketing/${encodeURIComponent(x.id)}`); await redraw(`Deleted ${x.email}.`); } catch (err) { fail(err); }
     } }, "Delete");
     show("Email list",
@@ -55,7 +56,7 @@ export function listViews(L) {
         ? table("Addresses on the email list", ["Email", "Source", "Status", "Signed up", "Confirmed", h("span", { class: "sr-only" }, "Action")], rows.map((x) => h("tr", { "data-address": x.id, "data-status": x.status },
           h("th", { scope: "row" }, x.email), td(SOURCE_WORD[x.source] || x.source), td(STATUS_WORD[x.status] || x.status), td(fmtTime(x.consentAt)), td(x.confirmedAt ? fmtTime(x.confirmedAt) : "Not yet"), td(del(x)))))
         : h("p", { class: "note", "data-empty": "" }, r.rows.length ? "No addresses match this filter." : "Nobody has signed up yet."),
-      h("p", { class: "note" }, "The export holds subscribed addresses only, with the date and an unsubscribe link for each. A website sign-up nobody confirms is deleted after 48 hours. Unsubscribing deletes the address, and an account's address is deleted with the account. The list is never sold or shared, and nothing here says anything about anyone's health. Viewing, exporting and deleting are recorded in Activity, without the addresses."));
+      h("p", { class: "note" }, "The export holds subscribed addresses only, with the date and an unsubscribe link for each. A website sign-up nobody confirms is deleted after 48 hours. Unsubscribing deletes the address, and an account's address is deleted with the account. The list is never sold, and never shared for advertising, and nothing here says anything about anyone's health. Viewing, exporting and deleting are recorded in Activity, without the addresses."));
     if (note) tell(document.querySelector(".msgbox"), note);
   }
 
@@ -88,7 +89,7 @@ export function listViews(L) {
       h("details", { class: "panel guide" }, h("summary", {}, `The ${r.days} days as a table`),
         table("Devices per day", ["Day (UTC)", "Devices"], r.series.map((s) => h("tr", { "data-day": s.day }, h("th", { scope: "row" }, s.day), td(s.text, true))))),
       h("div", { class: "acts" }, h("button", { type: "button", class: "btn", onclick: () => download(`/api/usage/totals.csv?days=${usageDays}`, `solia-usage-${usageDays}d.csv`, box) }, "Export CSV")),
-      h("p", { class: "note" }, `Any number under ${num(r.small)} shows as "fewer than ${num(r.small)}", here and in the export, and totals are added up before they are hidden. A device that shares counts sends at most one message a day: its platform, app version, free or Pro, and which of these areas were opened the day before. The server keeps only one total per day for each of those, for 400 days; never the message, an id, an address or anything she logged. Each list is counted on its own: nothing here can be combined to pick anyone out.`));
+      h("p", { class: "note" }, `Any number under ${num(r.small)} shows as "fewer than ${num(r.small)}", here and in the export; every other number is rounded to the nearest 5; and a number that could be used to work out a hidden one by subtraction (from the total, the days or the other rows of a list) shows as "hidden". Totals are added up before they are rounded or hidden. A device that shares counts sends at most one message a day: its platform, app version, free or Pro, and which of these areas were opened on the last earlier day it used the app. The server keeps only one total per day for each of those, for 400 days; never the message, an id, an address or anything she logged. Each list is counted on its own: nothing here can be combined to pick anyone out.`));
   }
 
   return { renderEmailList, renderUsage };

@@ -1,7 +1,8 @@
 // Unit tests for the anonymous usage counts (docs/plans/email-list-usage.md, Feature 2): the body is exactly
 // { v, platform, version, plan, areas } (extra keys, wrong types, unknown areas, duplicates and too many refused, nothing
 // counted); the message is never stored: only { day, key, n } totals for the receive day, written on a timer and at
-// shutdown; 400 days kept; the owners' totals and CSV masked AFTER summing (9 → "fewer than 10", 10 → "10"); owner
+// shutdown; 400 days kept; the owners' totals and CSV masked AFTER summing (9 → "fewer than 10", 10 → "10"), rounded to
+// the nearest 5, and protected so no hidden number under 10 can be worked out by subtraction (brute force); owner
 // only; the production DATA_DIR guard; the rate limit; no IP address, header or body on disk or in the log.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +14,7 @@ import { JsonStore } from "../src/core/store.js";
 import * as accounts from "../src/modules/accounts/index.js";
 import * as shop from "../src/modules/shop/index.js";
 import * as usage from "../src/modules/usage/index.js";
-import { cleanDaily, keysOf, mergeDays, mask, totals, AREAS } from "../src/modules/usage/index.js";
+import { cleanDaily, keysOf, mergeDays, mask, totals, protect, roundShown, STEP, AREAS } from "../src/modules/usage/index.js";
 
 const DAY = 86_400_000;
 const T0 = Date.UTC(2026, 11, 17, 9, 30);
@@ -37,18 +38,88 @@ test("mask: 9 is \"fewer than 10\", 10 is \"10\"; totals mask after summing and 
   const rows = [{ day: "2026-12-16", key: "devices", n: 6 }, { day: "2026-12-17", key: "devices", n: 5 }, { day: "2026-12-16", key: "platform:ios", n: 6 }, { day: "2026-12-17", key: "platform:ios", n: 4 }, { day: "2026-12-17", key: "platform:web", n: 1 }, { day: "2026-12-17", key: "area:home", n: 10 }, { day: "2026-01-01", key: "devices", n: 500 }];
   const t = totals(rows, 7, "2026-12-17");
   assert.equal(t.from, "2026-12-11"); assert.equal(t.to, "2026-12-17"); assert.equal(t.small, 10);
-  assert.deepEqual(t.devices, { n: 11, text: "11" }, "outside the window is not counted; the sum is masked after summing");
+  // 11 devices, 10 on iPhone and 1 on the web: showing "10" for both the total and iPhone would let web's 1 be worked out
+  // (11 - 10), so iPhone is held back, and then the total too (iPhone "hidden" means 10 or more, and the total ≤ 12)
+  assert.deepEqual(t.devices, { n: null, text: "hidden", hidden: true }, "outside the window is not counted; held back so web's 1 can't be worked out");
   assert.equal(t.series.length, 7);
   assert.deepEqual(t.series.slice(-2), [{ day: "2026-12-16", n: null, text: "fewer than 10", fewerThan: 10 }, { day: "2026-12-17", n: null, text: "fewer than 10", fewerThan: 10 }]);
-  assert.deepEqual(t.dims.platform, [{ value: "ios", n: 10, text: "10" }, { value: "android", n: null, text: "fewer than 10", fewerThan: 10 }, { value: "web", n: null, text: "fewer than 10", fewerThan: 10 }], "shown first; masked ones in a fixed order");
+  assert.deepEqual(t.dims.platform, [{ value: "android", n: null, text: "fewer than 10", fewerThan: 10 }, { value: "ios", n: null, text: "hidden", hidden: true }, { value: "web", n: null, text: "fewer than 10", fewerThan: 10 }], "masked ones in a fixed order");
+  // with 6 more on the web there is nothing small to protect: rounded, 17 → 15 total, 10 → 10, 7 stays "fewer than 10"
+  const t2 = totals([...rows, { day: "2026-12-17", key: "devices", n: 6 }, { day: "2026-12-17", key: "platform:web", n: 6 }], 7, "2026-12-17");
+  assert.deepEqual(t2.devices, { n: 15, text: "15" }, "17 devices, rounded to the nearest 5");
+  assert.deepEqual(t2.dims.platform[0], { value: "ios", n: 10, text: "10" });
   assert.deepEqual(t.dims.areas[0], { value: "home", n: 10, text: "10" });
   assert.equal(t.dims.areas.length, AREAS.length);
-  assert.deepEqual(Object.keys(t), ["days", "from", "to", "small", "devices", "series", "dims"]);
+  assert.deepEqual(Object.keys(t), ["days", "from", "to", "small", "step", "devices", "series", "dims"]);
   assert.deepEqual(Object.keys(t.dims), ["platform", "version", "plan", "areas"]);
   assert.doesNotMatch(JSON.stringify(t), /"n":[1-9],|"n":[1-9]}/, "no number under 10 anywhere");
   // mergeDays adds and drops rows older than keepFrom
   const merged = mergeDays([{ day: "2025-01-01", key: "devices", n: 3 }, { day: "2026-12-17", key: "devices", n: 1 }], new Map([["2026-12-17|devices", 2], ["2026-12-17|plan:pro", 1]]), "2025-11-13");
   assert.deepEqual(merged, [{ day: "2026-12-17", key: "devices", n: 3 }, { day: "2026-12-17", key: "plan:pro", n: 1 }]);
+});
+
+test("rounding: every shown number is a multiple of 5 and at least 10; under 10 is never shown", () => {
+  for (let n = 10; n < 400; n++) { const r = roundShown(n); assert.equal(r % STEP, 0); assert.ok(r >= 10 && Math.abs(r - n) <= 2, `${n} → ${r}`); assert.deepEqual(mask(n), { n: r, text: String(r) }); }
+  for (let n = 0; n < 10; n++) assert.equal(mask(n).n, null);
+  assert.deepEqual([mask(12).n, mask(13).n, mask(17).n, mask(18).n, mask(103).n], [10, 15, 15, 20, 105]);
+});
+
+/* The onlooker, written independently of protect()/deduce(): every raw dataset consistent with what was published, by
+   brute force over every possible total and every way of splitting it. A shown r means a raw n ≥ 10 that rounds to r;
+   "fewer than 10" means 0..9; "hidden" means 10 or more. */
+const fits = (raw, c) => (c.n != null ? raw >= 10 && roundShown(raw) === c.n : c.hidden ? raw >= 10 : raw <= 9);
+function splits(t, k, out = [], cur = []) { if (k === 1) { out.push([...cur, t]); return out; } for (let a = 0; a <= t; a++) splits(t - a, k - 1, out, [...cur, a]); return out; }
+function possible(pub, sizes, tMax) {
+  const vals = sizes.map((k) => Array.from({ length: k }, () => new Set()));
+  for (let t = 0; t <= tMax; t++) {
+    if (!fits(t, pub.total)) continue;
+    const ok = sizes.map((k, i) => splits(t, k).filter((v) => v.every((x, j) => fits(x, pub.lists[i][j]))));
+    if (ok.some((l) => !l.length)) continue;
+    ok.forEach((l, i) => l.forEach((v) => v.forEach((x, j) => vals[i][j].add(x))));
+  }
+  return vals;
+}
+test("protect: no shown combination pins down a hidden number under 10 (brute force over every consistent dataset)", () => {
+  let seed = 7; const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+  const smallish = () => (rnd(3) === 0 ? rnd(10) : rnd(25));
+  let checked = 0, held = 0;
+  for (let run = 0; run < 400; run++) {
+    // two lists that each add up to the total (like platforms and plans): sizes 2..3
+    const sizes = [2 + rnd(2), 2 + rnd(2)];
+    const a = Array.from({ length: sizes[0] }, smallish);
+    const total = a.reduce((x, y) => x + y, 0);
+    if (total > 34) continue;
+    const b = splits(total, sizes[1]); const bv = b[rnd(b.length)];
+    const pub = protect(total, [a, bv]);
+    for (const c of [pub.total, ...pub.lists.flat()]) { assert.ok(c.n === null || (c.n >= 10 && c.n % 5 === 0)); if (c.hidden) held++; }
+    const vals = possible(pub, sizes, 45);
+    [a, bv].forEach((raw, i) => raw.forEach((x, j) => {
+      const c = pub.lists[i][j];
+      assert.ok(fits(x, c), "every published cell is literally true of the data");
+      if (c.fewerThan && x > 0) { checked++; assert.ok(vals[i][j].size >= STEP, `${JSON.stringify({ total, a, bv })}: cell ${i}.${j} (${x}) could only be ${[...vals[i][j]]}`); }
+    }));
+    assert.ok(fits(total, pub.total));
+  }
+  assert.ok(checked > 100 && held > 10, `${checked} hidden numbers checked, ${held} held back`);
+});
+
+test("totals: the window's total, the days and each list can't be subtracted to reveal a small number", () => {
+  // 7 days, 41 devices in all: iPhone 38, Android 3; all free; one version
+  const rows = [];
+  const days = ["2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"];
+  const per = [9, 6, 6, 6, 6, 4, 4];
+  days.forEach((day, i) => rows.push({ day, key: "devices", n: per[i] }, { day, key: "plan:free", n: per[i] }, { day, key: "version:BUILD 2026.10.07-D", n: per[i] }, { day, key: "platform:ios", n: i === 0 ? 6 : per[i] }));
+  rows.push({ day: days[0], key: "platform:android", n: 3 });
+  const t = totals(rows, 7, "2026-12-17");
+  const android = t.dims.platform.find((x) => x.value === "android"), ios = t.dims.platform.find((x) => x.value === "ios");
+  assert.equal(android.text, "fewer than 10");
+  // what an onlooker can say about Android from the total and iPhone ("hidden" means 10 or more)
+  const range = (c) => (c.n != null ? [c.n - 2, c.n + 2] : c.hidden ? [10, Infinity] : [0, 9]);
+  const [tl, th] = range(t.devices), [il, ih] = range(ios), [wl, wh] = range(t.dims.platform.find((x) => x.value === "web"));
+  const lo = Math.max(0, tl - ih - wh), hi = Math.min(9, th - il - wl);
+  assert.ok(hi - lo + 1 >= STEP, `Android could only be ${lo}..${hi}`);
+  assert.ok([t.devices, ...t.series, ...Object.values(t.dims).flat()].every((c) => c.n === null || (c.n >= 10 && c.n % 5 === 0)), "every shown number is rounded to 5 and at least 10");
+  assert.doesNotMatch(JSON.stringify(t), /"n":[1-9][,}]/, "no number under 10 anywhere");
 });
 
 /* ---------- the routes, in process ---------- */

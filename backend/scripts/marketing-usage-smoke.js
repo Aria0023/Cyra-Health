@@ -39,6 +39,7 @@ async function publicChecks(B) {
   assert(pages.every((p) => p[0] === 200 && p[1] === pages[0][1]), "marketing: the website form answers the same page whatever happened");
   assert(/default-src 'self'/.test(pages[0][2] || "") && !/<script|style=/.test(pages[0][1]), "marketing: the page has the portal's CSP and no inline script or style");
   assert((await call("GET", "/api/marketing/confirm?i=abcdefgh123&t=forged")).status === 400, "marketing: a forged confirm link → 400");
+  assert((await form(B, "/api/marketing/confirm", { i: "abcdefgh123", t: "forged" })).status === 400, "marketing: a forged confirm POST → 400");
   assert((await call("GET", "/api/marketing/me")).status === 401, "marketing: the app switch needs a sign-in");
   assert((await call("GET", "/api/marketing/list")).status === 401, "marketing: the list needs an owner");
 }
@@ -79,21 +80,25 @@ try {
   await waitFor(`${B}/health`);
   assert(/module mounted: marketing/.test(srv.log()) && /module mounted: usage/.test(srv.log()), "production with both listed: marketing and usage are mounted (after shop and accounts)");
   await publicChecks(B);
+  const owner = await portalIn(call, "owner@solia.example");
   // the website double opt-in
   const n0 = inbox.length;
   await form(B, "/api/marketing/subscribe", { email: "lea@example.com" });
-  await sleep(50);
-  const mail = inbox.slice(n0).find((m) => m.to[0] === "lea@example.com");
+  let mail = null; // the page is answered first; the mail follows
+  for (let i = 0; i < 50 && !mail; i++) { await sleep(50); mail = inbox.slice(n0).find((m) => m.to[0] === "lea@example.com"); }
   const confirm = /(http:\S+\/confirm\?\S+)/.exec(mail?.text || "")?.[1];
   assert(!!confirm && !mail.html && Object.keys(mail).sort().join() === "from,subject,text,to", "marketing: one text-only confirmation mail with the link");
-  const c = await fetch(confirm);
-  assert(c.status === 200 && /You&#39;re on the list/.test(await c.text()), "marketing: the link confirms");
+  const g = await fetch(confirm), gHtml = await g.text();
+  const pendingNow = (await (await call("GET", "/api/marketing/list", undefined, owner)).json()).rows.find((r) => r.email === "lea@example.com")?.status;
+  assert(g.status === 200 && /<button type="submit" class="btn primary">Confirm<\/button>/.test(gHtml) && pendingNow === "pending", "marketing: the link shows a Confirm button and changes nothing (link scanners)");
+  const cu = new URL(confirm);
+  const c = await form(B, "/api/marketing/confirm", { i: cu.searchParams.get("i"), t: cu.searchParams.get("t") });
+  assert(c.status === 200 && /You&#39;re on the list/.test(await c.text()), "marketing: pressing Confirm (POST) confirms");
   // the app switch
   const maya = await appIn(call, "maya@example.com");
   const on = await (await call("PUT", "/api/marketing/me", { subscribed: true }, maya.token)).json();
   assert(on.subscribed === true && on.email === "maya@example.com", "marketing: the app switch subscribes the account's own address");
   // the owner's list and CSV
-  const owner = await portalIn(call, "owner@solia.example");
   const list = await (await call("GET", "/api/marketing/list", undefined, owner)).json();
   assert(list.totals.subscribed === 2 && list.totals.app === 1 && list.totals.pending === 1, "marketing: the owner's list totals");
   const csv = await (await call("GET", "/api/marketing/list.csv", undefined, owner)).text();

@@ -10,8 +10,9 @@
    "omit"), no referrer, never cached.
 
    The box's choice must survive the web's full-page sign-in redirect, so a ticked box is written to this tab's
-   sessionStorage (NEWS_ASK_KEY = "1", nothing else) just before she leaves, and removed as soon as it is read back or the
-   sign-in is abandoned. A box left unticked writes nothing and sends nothing.
+   sessionStorage (NEWS_ASK_KEY = "1", nothing else) just before she leaves. It is read only on the load that returns from
+   that redirect with a code (newsAskOnLoad), and removed on every other load, when the box is unticked, and when the
+   sign-in fails, so a later sign-in with the box unticked never picks it up. A box left unticked writes nothing and sends nothing.
    Pure: no imports; the caller passes the server address, the token, fetch and the storage. */
 
 export const MARKETING_PATH = "/api/marketing/me";
@@ -62,12 +63,23 @@ export function keepNewsAsk(on, ss = typeof sessionStorage !== "undefined" ? ses
 export function takeNewsAsk(ss = typeof sessionStorage !== "undefined" ? sessionStorage : null) {
   try { if (!ss) return false; const v = ss.getItem(NEWS_ASK_KEY) === "1"; ss.removeItem(NEWS_ASK_KEY); return v; } catch { return false; }
 }
+/** At app load: the kept choice counts only when this load IS the return from a web sign-in redirect (`#oauth=<code>`).
+    Any other load (a failed or abandoned sign-in, Back from the provider, a reload) forgets it unread. Either way the
+    stored flag is gone afterwards. → true only for a successful-looking redirect return with the box ticked. */
+export function newsAskOnLoad(hash, ss = typeof sessionStorage !== "undefined" ? sessionStorage : null) {
+  if (typeof hash === "string" && /^#oauth=./.test(hash)) return takeNewsAsk(ss);
+  keepNewsAsk(false, ss);
+  return false;
+}
+/** Whether a sign-in that just finished should ask for news: the box ticked on this page right now, or (web redirect
+    return only) the choice read back by newsAskOnLoad for THIS sign-in. Nothing else counts. */
+export const wantsNews = ({ ticked = false, redirectAsk = false } = {}) => ticked === true || redirectAsk === true;
 
 export const NEWS_COPY = Object.freeze({
   box: "Email me news from Solia Health",
-  boxHint: "Optional. News and offers sent to your account email; unsubscribe any time. Never sold or shared, and your health log is never involved.",
+  boxHint: "Optional. News and offers sent to your account email; unsubscribe any time. Never sold, and never shared for advertising. Your health log is never involved.",
   switchName: "Email me news from Solia Health",
-  switchHint: (email) => `News and offers sent to ${email}. Turn it off any time; that takes your email off the list. Never sold or shared, and your health log is never involved.`,
+  switchHint: (email) => `News and offers sent to ${email}. Turn it off any time; that takes your email off the list. Never sold, and never shared for advertising. Your health log is never involved.`,
   noEmail: "Your sign-in didn't share an email address, so Solia Health has nowhere to send news.",
   loading: "Checking your news email choice…",
   loadErr: "Couldn't reach Solia Health's server to check your news email choice. Try again when you're online.",

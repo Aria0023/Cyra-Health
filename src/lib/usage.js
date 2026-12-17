@@ -116,14 +116,14 @@ export async function sendUsage(body, { base = "", fetchImpl = globalThis.fetch 
 export const USAGE_COPY = Object.freeze({
   title: "Anonymous usage counts",
   name: "Share anonymous usage counts",
-  hint: "Off unless you turn it on. Once a day at most: which main screens of Solia Health were opened the day before, the app version, web, iOS or Android, and Free or Pro. Nothing you log.",
+  hint: "Off unless you turn it on. Once a day at most: which main screens of Solia Health were opened on the last earlier day you used the app, the app version, web, iOS or Android, and Free or Pro. Nothing you log.",
   previewBtn: "See exactly what would be sent",
   sheetTitle: "What usage counts send",
   sheetLead: "Exactly this, at most once a day, and only while this is on:",
   plainLab: "In plain words",
   exactLab: "Exactly as sent",
   foot: "Nothing else: nothing from your log, no life stage, no style, theme or language, no date, no account, device id or sign-in, so Solia Health can't tell who sent it. Like any request, it shows your device's internet address and app or browser type; Solia Health's code uses the address only in memory, to limit repeated requests, and doesn't keep it.",
-  kept: "Solia Health's server adds one to each total for the day it arrives and keeps only those daily totals, for 400 days. It doesn't keep the message itself, and nobody sees a total under 10.",
+  kept: "Solia Health's server adds one to each total for the day it arrives and keeps only those daily totals, for 400 days. It doesn't keep the message itself. Nobody sees a total under 10, other totals are shown rounded to the nearest 5, and any total that could be used to work out a hidden one is hidden too.",
   turnOn: "Turn on",
   notNow: "Not now",
   close: "Close",
@@ -134,8 +134,8 @@ export const USAGE_COPY = Object.freeze({
   areaNames: Object.freeze({ home: "Home", body: "Body", mind: "Mind", patterns: "Patterns", you: "You", profile: "Your profile", privacy: "Privacy & your data", ai: "Solia Health's AI", plan: "Plan & account", app: "App settings", help: "Help & about", pro: "The Pro sheet", feedback: "The feedback sheet (opened)", settings: "The Settings sheet" }),
   // the privacy dashboard's row (lib/privacyFlows.js)
   flowName: "Anonymous usage counts",
-  flowLine: "Once a day at most, while it's on: which main screens were opened the day before, the app version, web, iOS or Android, and Free or Pro. No account, device id, date or anything you log goes with it.",
+  flowLine: "Once a day at most, while it's on: which main screens were opened on the last earlier day you used the app, the app version, web, iOS or Android, and Free or Pro. No account, device id, date or anything you log goes with it.",
   flowDetail1: "You see exactly what would be sent before you turn it on, in You → Privacy & your data. The request is sent without a cookie, a sign-in token or a referrer, even when you're signed in.",
-  flowDetail2: "Solia Health's server adds one to each total for the day it arrives and keeps only those daily totals, for 400 days. It doesn't keep the message, and nobody sees a total under 10.",
+  flowDetail2: "Solia Health's server adds one to each total for the day it arrives and keeps only those daily totals, for 400 days. It doesn't keep the message. Nobody sees a total under 10, other totals are shown rounded to the nearest 5, and any total that could be used to work out a hidden one is hidden too.",
   flowDetail3: "Like any request, it shows your device's internet address and app or browser type. Solia Health's own code uses the address only in memory, to limit repeated requests, and doesn't keep it.",
 });

@@ -24,13 +24,15 @@ drafts; backend, portal, app and website structure). Its main findings are resta
 
 ## Feature 1: marketing email list (backend module `marketing`)
 
-Opt-in only. Nothing is pre-ticked. Unsubscribe in one step. Removed with the account. Never sold or shared.
+Opt-in only. Nothing is pre-ticked. Unsubscribe in one step. Removed with the account. Never sold, and never shared
+for advertising (the owner's email tool and Resend hold copies only to send the mail).
 Mail itself is sent from the owner's chosen tool using the CSV export; this server sends only the website
 confirmation mail (Resend, text only, no tracking).
 
 Store `marketing_list` rows: `{ id, email (normalised), accountId|null, source: "app"|"website",
 status: "pending"|"subscribed", consent: "<version id>", consentAt, confirmedAt|null }`.
-Unsubscribe deletes the row (nothing kept). Pending rows expire after 48 hours. Account deletion removes rows with
+Unsubscribe deletes the row. Pending rows expire 48 hours after the FIRST sign-up (consentAt never moves; repeats
+re-send at most once per 15 minutes and at most 3 times, counted in memory). Account deletion removes rows with
 that accountId, and the deletion must have finished before DELETE /api/accounts/me answers.
 
 Routes (base `/api/marketing`):
@@ -41,9 +43,10 @@ Routes (base `/api/marketing`):
   `app-2026-12`), `false` deletes it. No email on the account → 409 `{ reason: "no-email" }`.
 - `POST /subscribe` (website form, `application/x-www-form-urlencoded`: `email`, honeypot `company`) → always the
   same small HTML page ("If that address can get mail, we've sent a link to confirm"), whatever happened, so nobody
-  can test which addresses are listed. Creates or refreshes a `pending` row (source website) and mails a confirm
-  link. A filled honeypot keeps nothing.
-- `GET /confirm?i=<id>&t=<token>` → HTML; pending → subscribed.
+  can test which addresses are listed; the page is sent BEFORE anything is looked up, saved or mailed, so its timing
+  can't tell either. Creates a `pending` row (source website) and mails a confirm link. A filled honeypot keeps nothing.
+- `GET /confirm?i=<id>&t=<token>` → HTML page with one Confirm button (changes nothing: mail scanners open links);
+  `POST /confirm` (form `i`, `t`) → pending → subscribed.
 - `GET /unsubscribe?i&t` → HTML page with one button; `POST /unsubscribe` (query or form `i`,`t`; also accepts the
   RFC 8058 one-click body `List-Unsubscribe=One-Click`) → deletes the row → HTML "You're off the list".
 - Tokens: HMAC-SHA256 over `purpose:id` with the server's `authSecret`, base64url, compared in constant time.
@@ -65,14 +68,16 @@ Opt-in (off by default), previewed before it can send, at most one message a day
 - `POST /api/usage/daily` body exactly `{ v: 1, platform: "ios"|"android"|"web", version: "<BUILD_STAMP>",
   plan: "free"|"pro", areas: [<allowlist ids>] }`. Any other key, value or type → 400 and nothing counted. No
   Authorization, no cookie (`credentials: "omit"`, `referrerPolicy: "no-referrer"`, `cache: "no-store"`).
-- Areas allowlist (opened on the previous local day, tab level and You pages only): `home, body, mind, patterns,
+- Areas allowlist (opened on the last earlier local day she used the app, tab level and You pages only): `home, body, mind, patterns,
   you, profile, privacy, ai, plan, app, help, pro, feedback, settings`. Max 14, no duplicates.
 - The server never stores the message. It adds 1 to `devices` and to each `dim:value` for its own UTC receive day,
   buffered in memory, merged with `store.apply("usage_days", …)` on a timer and at shutdown. Rows
   `{ day, key, n }`, kept 400 days (swept on every flush and at start).
 - Owner: `GET /api/usage/totals?days=7|30|90` → `{ days, devices: masked, series: [{ day, ...masked }],
   dims: { platform: [{ value, ...masked }], version, plan, areas } }`, sums masked AFTER summing (under 10 →
-  "fewer than 10"). No cross-tabulation is ever offered. `GET /api/usage/totals.csv` the same, masked.
+  "fewer than 10"), every shown number rounded to the nearest 5, and any number that would let a hidden one be worked
+  out by subtraction (the total, the days and each list add up to the same total) shown as "hidden". No
+  cross-tabulation is ever offered. `GET /api/usage/totals.csv` the same, masked.
 - Same production `DATA_DIR` guard (503) and in-memory IP rate limit.
 
 ## The app

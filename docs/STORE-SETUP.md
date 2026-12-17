@@ -264,7 +264,7 @@ but the request itself reaches the host, whose logs carry the IP address, so kee
       request logs) with App Functionality and **Analytics**; no new type or purpose is needed. Reread the answer and
       keep "Not used for tracking".
 - [ ] `PrivacyInfo.xcprivacy`, the `NSPrivacyCollectedDataTypeProductInteraction` comment: add the usage counts (version,
-      platform, free or pro, the tabs and You pages opened the day before; daily totals only; off until she turns it on),
+      platform, free or pro, the tabs and You pages opened on the last earlier day she used the app; daily totals only; off until she turns it on),
       and fix its Shop-tap line, which still says "On by default; her switch … turns it off" (opt-in since 2026-11-25).
       No new data type: the purposes already include Analytics.
 - [ ] Google Play → Data safety → App activity → **App interactions**: collected, not shared, optional, purpose

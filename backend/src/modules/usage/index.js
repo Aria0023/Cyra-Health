@@ -5,9 +5,11 @@
 //   POST /api/usage/daily        public, no sign-in: body EXACTLY { v: 1, platform: "ios"|"android"|"web",
 //                                version: "<BUILD_STAMP>", plan: "free"|"pro", areas: [<allowlist ids>] }.
 //                                Any other key, value or type → 400 and nothing is counted. → 204
-//   GET  /api/usage/totals       OWNER: ?days=7|30|90 → { days, from, to, small, devices, series: [{ day, ...m }],
-//                                dims: { platform: [{ value, ...m }], version, plan, areas } } where m = { n, text } and
-//                                n is null (text "fewer than 10") for any sum under 10. Sums are masked AFTER summing.
+//   GET  /api/usage/totals       OWNER: ?days=7|30|90 → { days, from, to, small, step, devices, series: [{ day, ...m }],
+//                                dims: { platform: [{ value, ...m }], version, plan, areas } } where m = { n, text }: n is
+//                                rounded to the nearest 5, or null with text "fewer than 10" for any sum under 10, or null
+//                                with text "hidden" for a number held back so a smaller one can't be worked out by
+//                                subtraction (protect()). Sums are rounded and masked AFTER summing.
 //   GET  /api/usage/totals.csv   OWNER: the same, masked: section,key,count
 //
 // Nothing about the message is stored: the server adds 1 to "devices" and to each "dim:value" for its own UTC receive
@@ -59,23 +61,97 @@ export function mergeDays(rows, counts, keepFrom) {
   for (let i = rows.length - 1; i >= 0; i--) if (!(rows[i].day >= keepFrom)) rows.splice(i, 1);
   return rows;
 }
-/** n → { n: n|null, text, fewerThan? } (orgs/stats.js masked(), renamed so a dimension's own `value` can sit beside it). */
-export const mask = (n) => { const x = masked(n); return x.value === null ? { n: null, text: x.text, fewerThan: x.fewerThan } : { n: x.value, text: x.text }; };
-/** rows → the masked totals for `days` days ending on `today`. Every number is summed first, then masked. */
+/* ---------- what the owner may see: rounded, and protected against working a hidden number out by subtraction ----------
+   Every number shown is rounded to the nearest STEP (5): 10, 15, 20, … A number under SMALL (10) is never shown ("fewer
+   than 10"). The window's device total, the days of the series, and the platforms, plans and versions each add up to the
+   same total, so an onlooker could subtract; protect() therefore works out, from the published numbers alone, what each
+   hidden number could be (every shown r means r-2..r+2, "fewer than 10" 0..9, "hidden" 10 or more), and while any hidden
+   number under 10 (other than 0) could be pinned down more closely than a shown one (fewer than STEP possible values),
+   it also hides the smallest shown number in that list ("hidden": held back so a smaller one can't be worked out), then
+   the total, then any other. Areas aren't a partition (one device opens several), so each is just rounded and masked. */
+export const STEP = 5;
+/** A shown number, rounded to the nearest STEP (never below SMALL for a number of SMALL or more). */
+export const roundShown = (n) => Math.max(SMALL, Math.round(n / STEP) * STEP);
+const SHOWN = (n) => ({ n: roundShown(n), text: String(roundShown(n)) });
+const SMALL_CELL = () => ({ n: null, text: `fewer than ${SMALL}`, fewerThan: SMALL });
+export const HIDDEN_TEXT = "hidden";
+const HELD = () => ({ n: null, text: HIDDEN_TEXT, hidden: true });
+/** n → { n, text } rounded, or { n: null, text: "fewer than 10", fewerThan: 10 } for any n under 10 (orgs/stats.js masked(),
+    renamed so a dimension's own `value` can sit beside it). */
+export const mask = (n) => (masked(n).value === null ? SMALL_CELL() : SHOWN(n));
+/** The values an onlooker can deduce for one published cell on its own: [lo, hi]. */
+export const cellRange = (c) => (c.n != null ? [Math.max(SMALL, c.n - 2), c.n + 2] : c.hidden ? [SMALL, Infinity] : [0, SMALL - 1]);
+/** From published cells only: the range each cell of each list could have, given that every list adds up to one total
+    whose own range is totalRange. → { total: [lo, hi], parts: [[ [lo, hi], … ], …] } (exact for this kind of sum). */
+export function deduce(totalRange, lists) {
+  let [lo, hi] = totalRange;
+  const boxes = lists.map((cells) => cells.map(cellRange));
+  for (const b of boxes) { lo = Math.max(lo, b.reduce((a, x) => a + x[0], 0)); hi = Math.min(hi, b.reduce((a, x) => a + x[1], 0)); }
+  const parts = boxes.map((b) => {
+    const sLo = b.reduce((a, x) => a + x[0], 0), sHi = b.reduce((a, x) => a + x[1], 0);
+    return b.map(([l, h]) => [Math.max(l, lo - (sHi - h)), Math.min(h, hi - (sLo - l))]);
+  });
+  return { total: [lo, hi], parts };
+}
+/** total and lists of numbers that each add up to it → { total: cell, lists: [[cell, …], …] }, rounded and protected.
+    A list whose numbers don't add up to the total (rows from before a key existed) is protected on its own. */
+export function protect(total, lists) {
+  const linked = lists.map((v) => v.reduce((a, x) => a + x, 0) === total);
+  const T = { cell: mask(total) };
+  const L = lists.map((v) => v.map((raw) => ({ raw, cell: mask(raw) })));
+  const hideSmallest = (cells) => { // by the SHOWN (rounded) number, then position: the choice never hints at more than is shown
+    const c = cells.filter((x) => x.cell.n != null).sort((x, y) => x.cell.n - y.cell.n || cells.indexOf(x) - cells.indexOf(y))[0];
+    if (!c) return false;
+    c.cell = HELD();
+    return true;
+  };
+  // the first list in which a hidden number 1..9 can be pinned to fewer than STEP possible values, or -1
+  const weak = () => {
+    const groups = [[cellRange(T.cell), L.map((_, i) => i).filter((i) => linked[i])], ...L.map((_, i) => i).filter((i) => !linked[i]).map((i) => [[0, Infinity], [i]])];
+    for (const [range, idx] of groups) {
+      const d = deduce(range, idx.map((i) => L[i].map((c) => c.cell)));
+      for (let k = 0; k < idx.length; k++) {
+        if (L[idx[k]].some((c, j) => c.cell.fewerThan && c.raw > 0 && d.parts[k][j][1] - d.parts[k][j][0] + 1 < STEP)) return idx[k];
+      }
+    }
+    return -1;
+  };
+  for (let guard = 0; guard < 10_000; guard++) {
+    const i = weak();
+    if (i < 0) break;
+    if (hideSmallest(L[i])) continue; // complementary suppression in that list
+    if (!linked[i]) break; // a list on its own with nothing left to show: nothing to subtract from
+    if (T.cell.n != null) { T.cell = HELD(); continue; }
+    if (!L.some((cells, k) => linked[k] && hideSmallest(cells))) break; // everything linked is hidden
+  }
+  return { total: T.cell, lists: L.map((cells) => cells.map((c) => c.cell)) };
+}
+/** rows → the protected totals for `days` days ending on `today`. Every number is summed first, then rounded and masked. */
 export function totals(rows, days, today) {
   const to = today, from = dayOf(Date.parse(`${today}T00:00:00Z`) - (days - 1) * DAY);
   const inWin = rows.filter((r) => r && typeof r.day === "string" && r.day >= from && r.day <= to && Number.isFinite(r.n));
   const sum = (pred) => inWin.filter(pred).reduce((a, r) => a + r.n, 0);
-  const series = [];
-  for (let t = Date.parse(`${from}T00:00:00Z`); t <= Date.parse(`${to}T00:00:00Z`); t += DAY) { const d = dayOf(t); series.push({ day: d, ...mask(sum((r) => r.day === d && r.key === "devices")) }); }
-  const dim = (prefix, known) => {
+  const dayList = [];
+  for (let t = Date.parse(`${from}T00:00:00Z`); t <= Date.parse(`${to}T00:00:00Z`); t += DAY) dayList.push(dayOf(t));
+  const valuesOf = (prefix, known) => {
     const values = new Set(known || []);
     for (const r of inWin) if (r.key.startsWith(`${prefix}:`)) values.add(r.key.slice(prefix.length + 1));
-    const out = [...values].map((value) => ({ value, ...mask(sum((r) => r.key === `${prefix}:${value}`)) }));
-    // shown numbers biggest first; masked ones after, in a fixed order, so the order never hints at a hidden number
-    return out.sort((a, b) => (a.n === null) - (b.n === null) || (b.n || 0) - (a.n || 0) || a.value.localeCompare(b.value));
+    return [...values].sort();
   };
-  return { days, from, to, small: SMALL, devices: mask(sum((r) => r.key === "devices")), series, dims: { platform: dim("platform", PLATFORMS), version: dim("version"), plan: dim("plan", PLANS), areas: dim("area", AREAS) } };
+  const dimNames = [["platform", "platform", PLATFORMS], ["version", "version"], ["plan", "plan", PLANS]];
+  const dimValues = dimNames.map(([, prefix, known]) => valuesOf(prefix, known));
+  const p = protect(sum((r) => r.key === "devices"), [
+    dayList.map((d) => sum((r) => r.day === d && r.key === "devices")),
+    ...dimNames.map(([, prefix], k) => dimValues[k].map((v) => sum((r) => r.key === `${prefix}:${v}`))),
+  ]);
+  const series = dayList.map((day, i) => ({ day, ...p.lists[0][i] }));
+  // shown numbers biggest first; hidden ones after, in a fixed order, so the order never hints at a hidden number
+  const order = (out) => out.sort((a, b) => (a.n === null) - (b.n === null) || (b.n || 0) - (a.n || 0) || a.value.localeCompare(b.value));
+  const dims = {};
+  dimNames.forEach(([name], k) => { dims[name] = order(dimValues[k].map((value, i) => ({ value, ...p.lists[k + 1][i] }))); });
+  const areaValues = valuesOf("area", AREAS);
+  dims.areas = order(areaValues.map((value) => ({ value, ...mask(sum((r) => r.key === `area:${value}`)) })));
+  return { days, from, to, small: SMALL, step: STEP, devices: p.total, series, dims: { platform: dims.platform, version: dims.version, plan: dims.plan, areas: dims.areas } };
 }
 const csvCell = (v) => { let s = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 

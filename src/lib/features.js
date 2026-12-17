@@ -37,7 +37,7 @@
 
    usage and marketing (2026-12-17, docs/plans/email-list-usage.md) are the ninth and tenth, both OFF by default and both
    need a server. usage → usage: "Share anonymous usage counts" (lib/usage.js), an opt-in that sends, at most once a day,
-   which of the app's main screens were opened the day before, the build, the platform and Free or Pro. marketing →
+   which of the app's main screens were opened on the last earlier day she used the app, the build, the platform and Free or Pro. marketing →
    marketing: the unticked "Email me news from Solia Health" box at sign-in and its switch in You → Plan & account
    (lib/marketing.js); it also needs sign-in. Both are turned on only once the backend has persistent storage.
 

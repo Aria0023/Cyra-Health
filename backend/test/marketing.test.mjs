@@ -63,7 +63,11 @@ const main = await boot({ storeDir: dir, config: baseConfig({ marketing: { signu
 const { ctx, B } = main;
 test.after(async () => { for (const fn of ctx.onShutdown) await fn(); main.srv.close(); });
 const req = (method, p, body, token, base = B) => fetch(`${base}${p}`, { method, redirect: "manual", headers: { ...(body !== undefined ? { "content-type": "application/json" } : {}), ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
-const form = (p, fields, base = B) => fetch(`${base}${p}`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fields).toString() });
+const form0 = (p, fields, base = B) => fetch(`${base}${p}`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fields).toString() });
+// the sign-up's saving and mailing happen after the page is sent: wait for them before looking at the inbox or the disk
+const form = async (p, fields, base = B, c = ctx) => { const r = await form0(p, fields, base); await r.clone().text(); await c.marketingSettled?.(); return r; };
+// confirming is a POST (the link's GET only shows the button)
+const confirmPost = (i, t = linkToken(SECRET, "confirm", i), base = B) => form("/api/marketing/confirm", { i, t }, base);
 async function portalSignIn(email) {
   await req("POST", "/api/shop/auth/start", { email });
   const code = /(\d{6})/.exec(inbox.filter((m) => m.to === email && /code/.test(m.subject)).at(-1)?.subject || "")?.[1];
@@ -141,19 +145,48 @@ test("POST /subscribe: the same page whatever happened; honeypot and invalid kee
   assert.deepEqual(Object.keys(lea), ROW_KEYS);
   assert.deepEqual({ ...lea, id: null }, { id: null, email: "lea@y.example", accountId: null, source: "website", status: "pending", consent: CONSENT.website, consentAt: new Date(T0).toISOString(), confirmedAt: null });
   assert.ok(!disk().some((r) => /bot@|not-an/.test(r.email)));
-  // again within 15 minutes: same page, no second mail; later: the row is refreshed and mailed again
+  // again within 15 minutes: same page, no second mail; later: mailed again, but the sign-up time stays the first one
   await form("/api/marketing/subscribe", { email: "lea@y.example" });
   assert.equal(inbox.length, before + 1);
   now = T0 + HOUR;
   await form("/api/marketing/subscribe", { email: "Lea@Y.example" });
   assert.equal(inbox.length, before + 2);
   assert.equal(disk().filter((r) => r.email === "lea@y.example").length, 1);
-  assert.equal(disk().find((r) => r.email === "lea@y.example").consentAt, new Date(T0 + HOUR).toISOString());
+  assert.equal(disk().find((r) => r.email === "lea@y.example").consentAt, new Date(T0).toISOString(), "the first sign-up's time: a repeat never extends the 48 hours");
   const raw = file("marketing_list");
   assert.doesNotMatch(raw, /127\.0\.0\.1|::1|ACME|company|user-agent|bot@/i, "no IP address, no body field");
 });
 
-test("GET /confirm: tampered tokens refused; pending → subscribed; links are HTML pages without inline code", async () => {
+test("POST /subscribe answers before anything is saved or mailed: a new address and a listed one look the same, in words and in time", async () => {
+  let release; const gate = new Promise((r) => { release = r; });
+  const realSend = mailer.send; let calls = 0;
+  mailer.send = async (...a) => { calls++; await gate; return realSend(...a); };
+  try {
+    const t0 = Date.now();
+    const fresh = await form0("/api/marketing/subscribe", { email: "timing-new@y.example" });
+    const freshHtml = await fresh.text();
+    const listed = await form0("/api/marketing/subscribe", { email: "maya@x.example" });
+    const listedHtml = await listed.text();
+    assert.equal(fresh.status, 200); assert.equal(listed.status, 200);
+    assert.equal(freshHtml, listedHtml, "the same page");
+    assert.ok(Date.now() - t0 < 2000);
+    await new Promise((r) => setTimeout(r, 50));
+    assert.equal(calls, 1, "the new address's mail is still being sent (the mailer hasn't resolved) — and the page was already answered");
+  } finally { release(); await ctx.marketingSettled(); mailer.send = realSend; }
+  assert.ok(inbox.some((m) => m.to === "timing-new@y.example"), "sent once the mailer resolved");
+  // a failing mailer: the page is the same, the fresh row is taken back, and the log has no address
+  const n = logs.length;
+  mailer.send = async () => { throw Object.assign(new Error("x"), { cat: "refused" }); };
+  try {
+    const r = await form("/api/marketing/subscribe", { email: "fails@y.example" });
+    assert.equal(r.status, 200); assert.match(await r.text(), /we&#39;ve sent a link to confirm/);
+  } finally { mailer.send = realSend; }
+  assert.ok(!disk().some((x) => x.email === "fails@y.example"));
+  assert.doesNotMatch(logs.slice(n).join("\n"), /@/);
+  await ctx.store.apply("marketing_list", (rows) => { const k = rows.findIndex((x) => x.email === "timing-new@y.example"); if (k >= 0) rows.splice(k, 1); });
+});
+
+test("GET /confirm only shows a button (link scanners change nothing); POST confirms; tampered tokens refused", async () => {
   const url = confirmLink("lea@y.example");
   assert.ok(url);
   const u = new URL(url), i = u.searchParams.get("i"), t = u.searchParams.get("t");
@@ -161,29 +194,51 @@ test("GET /confirm: tampered tokens refused; pending → subscribed; links are H
     const r = await req("GET", `/api/marketing/confirm${bad}`);
     assert.equal(r.status, 400, bad); PAGE_HEADERS(r);
   }
+  for (const bad of [{ i, t: `${t.slice(0, -2)}xx` }, { i }, { t }, { i, t: linkToken(SECRET, "unsubscribe", i) }]) {
+    const r = await form("/api/marketing/confirm", bad);
+    assert.equal(r.status, 400, JSON.stringify(bad)); PAGE_HEADERS(r);
+  }
   assert.equal(disk().find((r) => r.id === i).status, "pending");
   now = T0 + 2 * HOUR;
-  const r = await req("GET", local(url));
+  // the link itself (what a scanner opens): a page with one Confirm button, nothing changed
+  const g = await req("GET", local(url));
+  assert.equal(g.status, 200); PAGE_HEADERS(g);
+  const page = await g.text(); noInline(page);
+  assert.equal((page.match(/<button/g) || []).length, 1, "one button");
+  assert.match(page, /<form method="post" action="\/api\/marketing\/confirm">/);
+  assert.match(page, /<button type="submit" class="btn primary">Confirm<\/button>/);
+  assert.match(page, /never shares it for advertising/);
+  assert.equal(disk().find((x) => x.id === i).status, "pending", "GET changes nothing");
+  for (let k = 0; k < 3; k++) await req("GET", local(url));
+  assert.equal(disk().find((x) => x.id === i).status, "pending", "opening the link again changes nothing");
+  const r = await confirmPost(i, t);
   assert.equal(r.status, 200); PAGE_HEADERS(r);
   const html = await r.text(); noInline(html);
   assert.match(html, /You&#39;re on the list/);
+  assert.doesNotMatch(html, /never sold or shared|sells or shares/);
   assert.deepEqual({ status: disk().find((x) => x.id === i).status, confirmedAt: disk().find((x) => x.id === i).confirmedAt }, { status: "subscribed", confirmedAt: new Date(T0 + 2 * HOUR).toISOString() });
-  assert.equal((await req("GET", local(url))).status, 200, "confirming twice is harmless");
+  assert.equal((await confirmPost(i, t)).status, 200, "confirming twice is harmless");
   // a website sign-up for an address already on the list (here: once confirmed) mails nothing and keeps nothing more
   const n = inbox.length;
   await form("/api/marketing/subscribe", { email: "lea@y.example" });
   assert.equal(inbox.length, n); assert.equal(disk().filter((x) => x.email === "lea@y.example").length, 1);
 });
 
-test("pending rows expire after 48 hours", async () => {
+test("pending rows expire 48 hours after the FIRST sign-up; repeats re-send at most RESEND_MAX times and never extend it", async () => {
   now = T0 + 3 * HOUR;
+  const mails = () => inbox.filter((m) => m.to === "late@y.example").length;
   await form("/api/marketing/subscribe", { email: "late@y.example" });
   const url = confirmLink("late@y.example");
+  // she (or someone) signs up again and again: one mail per 15 minutes at most, RESEND_MAX in all
+  for (let h = 1; h <= 46; h++) { now = T0 + 3 * HOUR + h * HOUR; await form("/api/marketing/subscribe", { email: "late@y.example" }); }
+  assert.equal(mails(), marketing.RESEND_MAX, "no more mails after RESEND_MAX");
   now = T0 + 3 * HOUR + 47 * HOUR;
   await ctx.marketingSweep();
   assert.ok(disk().some((r) => r.email === "late@y.example"), "still there at 47 hours");
+  assert.equal(disk().find((r) => r.email === "late@y.example").consentAt, new Date(T0 + 3 * HOUR).toISOString());
   now = T0 + 3 * HOUR + 48 * HOUR + 1;
-  const r = await req("GET", local(url));
+  assert.equal((await req("GET", local(url))).status, 404, "the link's page says it expired");
+  const r = await confirmPost(new URL(url).searchParams.get("i"));
   assert.equal(r.status, 404); assert.match(await r.text(), /expired/);
   assert.ok(!disk().some((r) => r.email === "late@y.example"), "gone, nothing kept");
   assert.ok(disk().some((r) => r.email === "lea@y.example"), "a confirmed row never expires");
@@ -196,6 +251,7 @@ test("unsubscribe: the page with one button; POST deletes every row with that ad
   let r = await req("GET", `/api/marketing/unsubscribe?i=${lea.id}&t=${t}`);
   assert.equal(r.status, 200); PAGE_HEADERS(r);
   const html = await r.text(); noInline(html);
+  assert.match(html, /deleted from Solia Health&#39;s list/); assert.doesNotMatch(html, /nothing about it is kept/);
   assert.equal((html.match(/<button/g) || []).length, 1, "one button");
   assert.match(html, /<form method="post" action="\/api\/marketing\/unsubscribe">/);
   assert.equal(disk().find((x) => x.id === lea.id).status, "subscribed", "GET changes nothing (mail scanners follow links)");
@@ -211,7 +267,7 @@ test("unsubscribe: the page with one button; POST deletes every row with that ad
   // one-click (RFC 8058): i and t in the query, the body is List-Unsubscribe=One-Click
   await form("/api/marketing/subscribe", { email: "oneclick@y.example" });
   const oc = new URL(confirmLink("oneclick@y.example")).searchParams.get("i");
-  await req("GET", `/api/marketing/confirm?i=${oc}&t=${linkToken(SECRET, "confirm", oc)}`);
+  await confirmPost(oc);
   r = await fetch(`${B}/api/marketing/unsubscribe?i=${oc}&t=${linkToken(SECRET, "unsubscribe", oc)}`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: "List-Unsubscribe=One-Click" });
   assert.equal(r.status, 200);
   assert.ok(!disk().some((x) => x.email === "oneclick@y.example"));
@@ -230,7 +286,7 @@ test("the owners' list, delete and CSV: owner only, audited without addresses, f
   // a formula-looking address, confirmed, and one left pending
   await form("/api/marketing/subscribe", { email: "=sum@z.example" });
   const f = new URL(confirmLink("=sum@z.example")).searchParams.get("i");
-  await req("GET", `/api/marketing/confirm?i=${f}&t=${linkToken(SECRET, "confirm", f)}`);
+  await confirmPost(f);
   await form("/api/marketing/subscribe", { email: "waiting@z.example" });
   let r = await req("GET", "/api/marketing/list", undefined, owner);
   assert.equal(r.status, 200); assert.equal(r.headers.get("cache-control"), "no-store");
@@ -284,6 +340,19 @@ test("DELETE /api/accounts/me: her rows are gone BEFORE the answer; a failing aw
   ctx.onAccountDeleteAwait.splice(ctx.onAccountDeleteAwait.indexOf(slow), 1);
 });
 
+test("GET /me: a confirmed website sign-up with her account's address counts as subscribed; off removes it too", async () => {
+  const zoe = await appSignIn("zoe@x.example");
+  assert.equal((await (await req("GET", "/api/marketing/me", undefined, zoe.token)).json()).subscribed, false);
+  await form("/api/marketing/subscribe", { email: "Zoe@X.example" });
+  const id = new URL(confirmLink("zoe@x.example")).searchParams.get("i");
+  assert.equal((await (await req("GET", "/api/marketing/me", undefined, zoe.token)).json()).subscribed, false, "pending is not subscribed");
+  await confirmPost(id);
+  assert.deepEqual(await (await req("GET", "/api/marketing/me", undefined, zoe.token)).json(), { email: "zoe@x.example", subscribed: true, canSubscribe: true }, "matched by her account's address");
+  const r = await req("PUT", "/api/marketing/me", { subscribed: false }, zoe.token);
+  assert.equal((await r.json()).subscribed, false);
+  assert.ok(!disk().some((x) => x.email === "zoe@x.example"));
+});
+
 test("a later sign-in with a changed address moves her row to it", async () => {
   const ana = await appSignIn("ana@x.example");
   await req("PUT", "/api/marketing/me", { subscribed: true }, ana.token);
@@ -301,7 +370,7 @@ test("production without DATA_DIR: every route answers 503", async () => {
   const d2 = fs.mkdtempSync(path.join(os.tmpdir(), "marketing-nodisk-"));
   const b = await boot({ storeDir: d2, config: baseConfig(), env: {} });
   try {
-    for (const [m, p] of [["GET", "/api/marketing/me"], ["PUT", "/api/marketing/me"], ["POST", "/api/marketing/subscribe"], ["GET", "/api/marketing/confirm?i=abcdefgh&t=x"], ["GET", "/api/marketing/unsubscribe?i=abcdefgh&t=x"], ["POST", "/api/marketing/unsubscribe"], ["GET", "/api/marketing/list"], ["GET", "/api/marketing/list.csv"], ["DELETE", "/api/marketing/abcdefgh"]]) {
+    for (const [m, p] of [["GET", "/api/marketing/me"], ["PUT", "/api/marketing/me"], ["POST", "/api/marketing/subscribe"], ["GET", "/api/marketing/confirm?i=abcdefgh&t=x"], ["POST", "/api/marketing/confirm"], ["GET", "/api/marketing/unsubscribe?i=abcdefgh&t=x"], ["POST", "/api/marketing/unsubscribe"], ["GET", "/api/marketing/list"], ["GET", "/api/marketing/list.csv"], ["DELETE", "/api/marketing/abcdefgh"]]) {
       const r = await req(m, p, m === "GET" || m === "DELETE" ? undefined : {}, undefined, b.B);
       assert.equal(r.status, 503, `${m} ${p}`);
       assert.deepEqual(await r.json(), { error: "the email list needs persistent storage (DATA_DIR)" });

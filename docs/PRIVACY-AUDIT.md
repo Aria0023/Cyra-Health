@@ -3807,3 +3807,48 @@ same.
    in them has been collected. Confirm that is acceptable wording, or add the rows only when the feature goes live.
 9. **Usage counts:** confirm they are not personal information or consumer health data (no identifier; area ids such as
    "body" or "mind" are tab names, opened the previous day; daily totals only; the host still sees the IP address).
+
+## The email list and usage counts: review fixes (2026-12-17, docs/plans/email-list-usage.md)
+
+**FLAG FOR ATTORNEY REVIEW.** An independent review of the two opt-in features (both still switched OFF) found seven
+problems; all are fixed. No promise is weakened: three sentences said more than was true and are corrected, the rest
+gain detail.
+
+### Behaviour
+- **The sign-up box (app).** A ticked box kept in this tab across a web sign-in redirect is now read only on that
+  redirect's own return with a code, and forgotten on every other load, when the box is unticked, and when the sign-in
+  fails. Before, a failed or abandoned redirect left it behind, so a later sign-in with the box unticked still joined
+  the list.
+- **Usage totals.** Every number shown is rounded to the nearest 5 (under 10 still "fewer than 10"), and a number that
+  could be used to work out a hidden one by subtraction (the total, the days and the platforms, plans or versions each
+  add up to the same total) is shown as "hidden". Before, an exact total minus the shown rows gave the hidden one.
+- **Website sign-up.** The page is answered before anything is looked up, saved or mailed, so the response time no
+  longer tells whether an address is already on the list.
+- **Confirm link.** Opening it shows a page with one Confirm button; only pressing it (a POST) confirms. Email security
+  scanners that open links no longer confirm addresses nobody asked for. Unsubscribe already worked this way.
+- **Pending sign-ups.** Expire 48 hours after the first sign-up (a repeat no longer restarts the clock), with at most
+  3 confirmation mails in that time.
+- **The app switch** also shows "on" when her account's address is on the list from a confirmed website sign-up.
+
+### Every changed sentence, verbatim (old → new)
+- App sign-up box: "…unsubscribe any time. Never sold or shared, and your health log is never involved." →
+  "…unsubscribe any time. Never sold, and never shared for advertising. Your health log is never involved." (the
+  switch's hint the same). Why: the email service that sends the news holds a copy, so "never shared" was false; the
+  new words match privacy.html §5 ("never sell … never 'share' it for cross-context behavioral advertising").
+- What signing in shares: "Your address is never sold or shared, and your health log is never involved." →
+  "Your address is never sold, and never shared for advertising. Your health log is never involved."
+- Unsubscribe page: "…Your address is deleted from the list, and nothing about it is kept." → "…Your address is
+  deleted from Solia Health's list." Why: the owner's email tool may still hold an earlier export.
+- Confirmation mail and confirm page: "Solia Health never sells or shares this list." → "Solia Health never sells this
+  list, and never shares it for advertising."
+- Usage switch hint and the privacy dashboard row: "…which main screens … were opened the day before…" → "…opened on
+  the last earlier day you used the app…" Why: the app sends the latest earlier day she used it, which may be several
+  days back. privacy.html §3 "on the previous day" → "on the last earlier day you used the app" for the same reason.
+- Usage "kept" sentences (sheet and dashboard): "…and nobody sees a total under 10." → "…Nobody sees a total under 10,
+  other totals are shown rounded to the nearest 5, and any total that could be used to work out a hidden one is hidden
+  too." privacy.html §3: "Only Solia Health's owners see them, and any total under 10 is shown as "fewer than 10"." →
+  "Only Solia Health's owners see them; any total under 10 is shown as "fewer than 10", other totals are shown rounded
+  to the nearest 5, and a total that could be used to work out a hidden one is hidden too."
+- Portal (owners only): the Email list note "never sold or shared" → "never sold, and never shared for advertising";
+  the delete confirm drops "Nothing about it is kept."; the Usage note describes rounding and "hidden" and "the last
+  earlier day it used the app".

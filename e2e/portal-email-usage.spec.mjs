@@ -22,7 +22,15 @@ async function websiteSignUp(be, email, { confirm = true } = {}) {
   expect(r.status).toBe(200);
   const re = new RegExp(`"Confirm: news from Solia Health" for ${email.replace(/[.@+=]/g, "\\$&")}: (\\S+)`);
   await expect.poll(() => re.exec(be.log())?.[1] || null).not.toBeNull();
-  if (confirm) expect((await fetch(re.exec(be.log())[1])).status).toBe(200);
+  if (!confirm) return;
+  // the link (what a mail scanner opens) only shows a Confirm button; the POST confirms
+  const link = new URL(re.exec(be.log())[1]);
+  const g = await fetch(link);
+  expect(g.status).toBe(200);
+  expect(await g.text()).toContain('<button type="submit" class="btn primary">Confirm</button>');
+  const p = await fetch(`${be.url}/api/marketing/confirm`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ i: link.searchParams.get("i"), t: link.searchParams.get("t") }).toString() });
+  expect(p.status).toBe(200);
+  expect(await p.text()).toContain("You&#39;re on the list");
 }
 async function partnerPage(browser, be, owner) {
   await json(`${be.url}/api/shop/invites`, "POST", { email: "pat@oura.example", brandIds: ["oura"] }, owner);
@@ -73,7 +81,8 @@ test.describe("with both modules (development)", () => {
     let asked = "";
     page.once("dialog", (d) => { asked = d.message(); d.dismiss(); });
     await page.getByRole("button", { name: "Delete waiting@clinic.example" }).click();
-    expect(asked).toContain("Delete waiting@clinic.example from the email list?");
+    expect(asked).toContain("Delete waiting@clinic.example from Solia Health's email list?");
+    expect(asked).not.toContain("Nothing about it is kept");
     await expect(rows).toHaveCount(3);
     page.once("dialog", (d) => d.accept());
     await page.getByRole("button", { name: "Delete waiting@clinic.example" }).click();
@@ -125,12 +134,26 @@ test.describe("with both modules (development)", () => {
     await expect(page.locator('[data-value="android"] td')).toHaveText("fewer than 10");
     await expect(page.locator("figure.chart svg")).toHaveAttribute("aria-label", /Home 10/);
     await expect(page.locator("main")).toContainText('Any number under 10 shows as "fewer than 10"');
+    await expect(page.locator("main")).toContainText("every other number is rounded to the nearest 5");
+    await expect(page.locator("main")).toContainText("opened on the last earlier day it used the app");
     const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export CSV" }).click()]);
     expect(dl.suggestedFilename()).toBe("solia-usage-7d.csv");
     const csv = fs.readFileSync(await dl.path(), "utf8").trim().split(/\r\n/);
     expect(csv[0]).toBe("section,key,count");
     expect(csv).toContain("platform,ios,10");
     expect(csv).toContain("platform,android,fewer than 10");
+    // one Android device more: 11 in all, iPhone 10, Android 1. "10" for the total and for iPhone would give Android away
+    // (11 - 10), so iPhone and the total are held back as "hidden", and Android stays "fewer than 10"
+    // (the daily route allows 10 a minute per client: wait for the next minute)
+    test.setTimeout(180_000);
+    await expect.poll(async () => (await json(`${be.url}/api/usage/daily`, "POST", { ...DAILY, platform: "android" })).status, { timeout: 90_000, intervals: [10_000] }).toBe(204);
+    await page.reload();
+    await page.getByRole("group", { name: "Period" }).getByRole("button", { name: "Last 7 days" }).click();
+    await expect(page.locator('[data-value="android"] td')).toHaveText("fewer than 10");
+    await expect(page.locator('[data-value="ios"] td')).toHaveText("hidden");
+    await expect(page.locator('[data-stat="usage-devices"] b')).toHaveText("hidden");
+    const t11 = await (await json(`${be.url}/api/usage/totals?days=7`, "GET", undefined, owner)).json();
+    expect([t11.devices, ...t11.series, ...Object.values(t11.dims).flat()].every((c) => c.n === null || (c.n >= 10 && c.n % 5 === 0))).toBe(true);
     const partner = await partnerPage(browser, be, owner);
     await expect(partner.page.getByRole("navigation", { name: "Portal" }).getByRole("link", { name: "Usage" })).toHaveCount(0);
     expect((await json(`${be.url}/api/usage/totals`, "GET", undefined, partner.token)).status).toBe(403);

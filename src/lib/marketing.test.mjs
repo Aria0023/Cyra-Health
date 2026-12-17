@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { MARKETING_PATH, NEWS_ASK_KEY, cleanNewsState, getNews, putNews, sessionHasEmail, keepNewsAsk, takeNewsAsk, NEWS_COPY } from "./marketing.js";
+import { MARKETING_PATH, NEWS_ASK_KEY, cleanNewsState, getNews, putNews, sessionHasEmail, keepNewsAsk, takeNewsAsk, newsAskOnLoad, wantsNews, NEWS_COPY } from "./marketing.js";
 
 const TOKEN = "tok.sig";
 const answer = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
@@ -64,9 +64,34 @@ test("marketing: the ticked box survives a redirect in this tab's sessionStorage
   assert.equal(takeNewsAsk(null), false);
 });
 
+test("marketing: a kept choice counts only on the redirect return with a code; every other load forgets it", () => {
+  const m = new Map();
+  const ss = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
+  // ticked, then the exchange failed or she pressed Back: the next load has no #oauth= code → forgotten unread
+  for (const hash of ["", "#", "#oauth_error=denied", "#restored", "#oauth="]) {
+    keepNewsAsk(true, ss);
+    assert.equal(newsAskOnLoad(hash, ss), false, `load with ${JSON.stringify(hash)}`);
+    assert.equal(m.size, 0, `flag cleared on ${JSON.stringify(hash)}`);
+  }
+  // the redirect's own return: read once
+  keepNewsAsk(true, ss);
+  assert.equal(newsAskOnLoad("#oauth=abc", ss), true);
+  assert.equal(m.size, 0);
+  assert.equal(newsAskOnLoad("#oauth=abc", ss), false, "read once");
+  // a return with nothing kept
+  assert.equal(newsAskOnLoad("#oauth=abc", ss), false);
+  assert.equal(newsAskOnLoad("#oauth=abc", null), false);
+  // the sign-in decision: only the box ticked now, or the choice read back for this redirect
+  assert.equal(wantsNews({ ticked: false, redirectAsk: false }), false, "an unticked email sign-in never subscribes");
+  assert.equal(wantsNews({}), false);
+  assert.equal(wantsNews({ ticked: true }), true);
+  assert.equal(wantsNews({ redirectAsk: true }), true);
+  assert.equal(wantsNews({ ticked: "true", redirectAsk: 1 }), false, "only literal true counts");
+});
+
 test("marketing: copy says what it means, and the module never uses the registration email", () => {
   assert.equal(NEWS_COPY.box, "Email me news from Solia Health");
-  for (const w of [/unsubscribe any time/, /[Nn]ever sold or shared/, /health log is never involved/, /account email/]) assert.match(NEWS_COPY.boxHint, w);
+  for (const w of [/unsubscribe any time/, /Never sold, and never shared for advertising/, /health log is never involved/, /account email/]) assert.match(NEWS_COPY.boxHint, w);
   assert.equal(sessionHasEmail({ email: "" }), false);
   assert.equal(sessionHasEmail({ email: "a@b.example" }), true);
   const src = readFileSync(new URL("./marketing.js", import.meta.url), "utf8");

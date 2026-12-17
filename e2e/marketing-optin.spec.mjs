@@ -5,6 +5,8 @@
    - ticked, the email sign-in is followed by exactly one PUT /api/marketing/me {"subscribed":true} with her sign-in;
      ticked before a Google redirect, the choice survives the page change (this tab's sessionStorage) and is applied once;
      ticked with Facebook (no email) nothing is sent;
+   - ticked before a redirect whose exchange FAILS (or that she abandons): a later sign-in with the box unticked sends
+     nothing, and the kept flag is gone (it is read only on the redirect's own return);
    - You → Plan & account reads her choice (one GET with her sign-in) and the switch round-trips with PUTs. */
 import { test, expect } from "@playwright/test";
 import { register, emailSignIn } from "./lib/onboard.mjs";
@@ -30,7 +32,7 @@ test("unticked by default: signing in sends nothing to the news list; the switch
   await toSignIn(page);
   await expect(page.locator(".signin-list .signinbtn")).toHaveText(["Continue with Apple", "Continue with Google", "Continue with Facebook", "Continue with email"]);
   await expect(box(page)).toHaveAttribute("aria-checked", "false");
-  await expect(page.locator(".signin-news-d")).toHaveText("Optional. News and offers sent to your account email; unsubscribe any time. Never sold or shared, and your health log is never involved.");
+  await expect(page.locator(".signin-news-d")).toHaveText("Optional. News and offers sent to your account email; unsubscribe any time. Never sold, and never shared for advertising. Your health log is never involved.");
   await expect(page.locator(".signin-sharedshort")).toContainText("whether you asked for news emails");
   await emailSignIn(page);
   await page.waitForTimeout(500);
@@ -116,4 +118,37 @@ test("ticked before a Google redirect: kept in this tab, applied once after the 
   await expect(page2.locator("#you-signin")).toContainText("Your sign-in didn't share an email address, so Solia Health has nowhere to send news.");
   await expect(page2.locator("#you-signin").getByRole("switch")).toHaveCount(0);
   expect(news(fb), "nothing is asked for an account without an email").toEqual([]);
+});
+
+test("a failed redirect sign-in leaves nothing behind: a later email sign-in with the box unticked sends nothing", async ({ page }) => {
+  const state = newApiState();
+  await mockApi(page, state);
+  // the provider exchange fails once (last route wins)
+  let failed = 0;
+  await page.route("**/api/accounts/provider", (route) => { failed++; return route.fulfill({ status: 500, headers: { "access-control-allow-origin": "*", "content-type": "application/json" }, body: "{}" }); });
+  await toSignIn(page);
+  await box(page).click();
+  await page.getByRole("button", { name: "Continue with Google" }).click();
+  await expect.poll(() => failed).toBe(1);
+  await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
+  expect(await page.evaluate(() => sessionStorage.getItem("solia.newsAsk")), "the failed sign-in forgets the kept choice").toBeNull();
+  await expect(box(page)).toHaveAttribute("aria-checked", "false");
+  await emailSignIn(page);
+  await page.waitForTimeout(800);
+  expect(news(state), "unticked: nothing is sent").toEqual([]);
+
+  // a stale flag from an abandoned redirect (Back from the provider) is dropped on any load that isn't the return
+  const page2 = await page.context().newPage();
+  const st2 = newApiState();
+  await mockApi(page2, st2);
+  await page2.goto(`${srv.url}/`);
+  await page2.evaluate(() => { indexedDB.deleteDatabase("cyra"); sessionStorage.setItem("solia.newsAsk", "1"); });
+  await page2.goto(`${srv.url}/?fresh`);
+  await page2.getByRole("button", { name: "Get started" }).click();
+  await expect(page2.getByRole("heading", { name: "Create your account" })).toBeVisible();
+  expect(await page2.evaluate(() => sessionStorage.getItem("solia.newsAsk")), "forgotten on a load that isn't the return").toBeNull();
+  await expect(box(page2)).toHaveAttribute("aria-checked", "false");
+  await emailSignIn(page2);
+  await page2.waitForTimeout(800);
+  expect(news(st2), "unticked: nothing is sent").toEqual([]);
 });

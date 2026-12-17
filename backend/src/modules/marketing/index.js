@@ -1,6 +1,7 @@
 // The marketing email list (docs/plans/email-list-usage.md, Feature 1; owner request 2026-12-17). OPT-IN ONLY: nothing
 // is pre-ticked, a row exists only after she turned the app switch on or confirmed a website sign-up from her inbox.
-// Unsubscribe is one step and keeps nothing. Never sold or shared. The mail itself is sent from the owner's chosen
+// Unsubscribe is one step and deletes the address from the list. Never sold, and never shared for advertising (the
+// owner's email tool and Resend hold copies only to send the mail). The mail itself is sent from the owner's chosen
 // tool with the CSV export; this server sends only the website confirmation mail (Resend, text only, no tracking).
 // An email address is not health data, but the fact of using the app can be: treat this list as private.
 //
@@ -8,8 +9,12 @@
 //   PUT    /api/marketing/me             app (Bearer): body exactly { subscribed: boolean } → the same shape. The address
 //                                        is the ACCOUNT's (normalised), never read from the body. No email → 409.
 //   POST   /api/marketing/subscribe      the website form (urlencoded: email, honeypot company) → always the same HTML
-//                                        page, whatever happened, so nobody can learn which addresses are listed
-//   GET    /api/marketing/confirm        ?i=&t= → HTML; pending → subscribed
+//                                        page, whatever happened, so nobody can learn which addresses are listed. The
+//                                        page is sent FIRST; saving and mailing happen after it, so the time it takes
+//                                        doesn't tell either (a new address waits for nothing an old one doesn't)
+//   GET    /api/marketing/confirm        ?i=&t= → HTML page with one "Confirm" button; changes nothing (mail scanners
+//                                        open links)
+//   POST   /api/marketing/confirm        i, t (form) → pending → subscribed
 //   GET    /api/marketing/unsubscribe    ?i=&t= → HTML page with one button
 //   POST   /api/marketing/unsubscribe    i, t (query or form; RFC 8058 "List-Unsubscribe=One-Click" body accepted) →
 //                                        every row with that address is deleted → HTML "You're off the list"
@@ -20,7 +25,9 @@
 // What is stored ("marketing_list"): { id, email (normalised), accountId|null, source: "app"|"website",
 //   status: "pending"|"subscribed", consent: "<version id>", consentAt, confirmedAt|null }. Nothing else: no IP address,
 //   no user agent, no request body. Unsubscribing deletes the row (and any other row with the same address).
-// Retention: a pending row is deleted 48 hours after the sign-up (on every request, at start and hourly). A row with an
+// Retention: a pending row is deleted 48 hours after the FIRST sign-up for it (consentAt never moves; on every request,
+//   at start and hourly); until then a repeated sign-up re-sends the mail at most once per 15 minutes and at most
+//   RESEND_MAX times (counted in memory only), and after it a new sign-up starts afresh. A row with an
 //   accountId is deleted with the account, and the deletion has finished before DELETE /api/accounts/me answers (an
 //   awaited account-delete hook, accounts/index.js).
 // Links: HMAC-SHA256 over "purpose:id" with the server's AUTH_SECRET, base64url, compared in constant time.
@@ -46,9 +53,13 @@ export const PENDING_MS = 48 * 3_600_000;
 export const LIST_MAX = 100_000;
 export const PENDING_MAX = 5_000;
 const RESEND_GAP_MS = 15 * 60_000; // a pending address gets at most one confirmation mail per 15 minutes
+export const RESEND_MAX = 3; // and at most this many in its 48 hours
 export const NO_DISK = "the email list needs persistent storage (DATA_DIR)";
 // The portal page's headers, except that the unsubscribe page's one button may post to this origin.
 export const PAGE_CSP = PORTAL_CSP.replace("form-action 'none'", "form-action 'self'");
+/** The words about sharing, used on every page and mail (true of the build: the owner's email tool and Resend hold copies
+    only to send the mail; the legal drafts say the same). */
+export const NOT_SOLD = "Solia Health never sells this list, and never shares it for advertising.";
 const ID_RE = /^[A-Za-z0-9_-]{8,40}$/;
 
 /** The link token for `purpose` ("confirm" | "unsubscribe") and a row id. */
@@ -104,7 +115,9 @@ export function mount(router, ctx, { clock = Date.now, sweepMs = 3_600_000, mail
 
   /* ---------- retention: pending rows expire after 48 hours ---------- */
   const expired = (r) => r.status !== "subscribed" && !(Date.parse(r.consentAt) > clock() - PENDING_MS);
+  const sent = new Map(); // pending row id → { at, n }: when and how often its confirmation was mailed (memory only)
   async function sweep() {
+    for (const [id, x] of sent) if (x.first <= clock() - PENDING_MS) sent.delete(id);
     try {
       if (!(await store.find(COLL, expired)).length) return 0;
       return await store.apply(COLL, (rows) => { let n = 0; for (let i = rows.length - 1; i >= 0; i--) if (expired(rows[i])) { rows.splice(i, 1); n++; } return n; });
@@ -164,7 +177,8 @@ export function mount(router, ctx, { clock = Date.now, sweepMs = 3_600_000, mail
   /* ---------- the app's switch (her account's own address) ---------- */
   const view = async (acct) => {
     const email = isEmail(normEmail(acct.email)) ? normEmail(acct.email) : null;
-    const subscribed = !!(await store.findOne(COLL, (r) => r.accountId === acct.id && r.status === "subscribed"));
+    // her account's row, or a row with her account's address (e.g. a website sign-up she confirmed): either way she gets mail
+    const subscribed = !!(await store.findOne(COLL, (r) => r.status === "subscribed" && (r.accountId === acct.id || (!!email && r.email === email))));
     return email ? { email, subscribed, canSubscribe: true } : { email: null, subscribed, canSubscribe: false, reason: "no-email" };
   };
   const signedIn = async (req, res) => {
@@ -199,39 +213,59 @@ export function mount(router, ctx, { clock = Date.now, sweepMs = 3_600_000, mail
   });
 
   /* ---------- the website form: double opt-in, the same answer whatever happened ---------- */
-  router.post("/subscribe", limited(L.signup, true), async (req, res) => {
+  // The sign-up's work, done AFTER the page is sent. Errors are logged as a fixed category, never with the address.
+  async function signUp(email) {
+    await sweep();
+    const now = clock();
+    const r = await store.apply(COLL, (rows) => {
+      if (rows.some((x) => x.email === email && x.status === "subscribed")) return null; // already on the list: nothing to do
+      const p = rows.find((x) => x.email === email && x.source === "website" && x.status === "pending");
+      if (p) { // a repeat within its 48 hours: consentAt stays the first sign-up's, so the row still expires on time
+        const s = sent.get(p.id);
+        if (s && (s.at > now - RESEND_GAP_MS || s.n >= RESEND_MAX)) return null;
+        return { id: p.id, fresh: false };
+      }
+      if (rows.length >= LIST_MAX || rows.filter((x) => x.status === "pending").length >= PENDING_MAX) return null;
+      const row = { id: crypto.randomBytes(12).toString("base64url"), email, accountId: null, source: "website", status: "pending", consent: CONSENT.website, consentAt: new Date(now).toISOString(), confirmedAt: null };
+      rows.push(row);
+      return { id: row.id, fresh: true };
+    });
+    if (!r) return;
+    const s = sent.get(r.id) || { first: now, at: 0, n: 0 };
+    sent.set(r.id, { first: s.first, at: now, n: s.n + 1 });
+    try {
+      await mail.send(email, "Confirm: news from Solia Health",
+        `Someone (we hope you) asked to get news from Solia Health at this address.\n\nTo confirm, open this link within 48 hours and press Confirm:\n${link("confirm", r.id)}\n\nIf it wasn't you, ignore this email: nothing is kept unless you confirm, and the request is deleted 48 hours after it was first made.\n\n${NOT_SOLD}`);
+    } catch (e) {
+      console.warn(`[cyra] marketing: confirmation not sent (${String(e?.cat || "network").slice(0, 60)})`);
+      if (r.fresh) { sent.delete(r.id); await store.apply(COLL, (rows) => { const i = rows.findIndex((x) => x.id === r.id && x.status === "pending"); if (i >= 0) rows.splice(i, 1); }); }
+    }
+  }
+  const inflight = new Set();
+  ctx.marketingSettled = async () => { while (inflight.size) await Promise.allSettled([...inflight]); }; // tests
+  router.post("/subscribe", limited(L.signup, true), (req, res) => {
     const b = req.body && typeof req.body === "object" ? req.body : {};
     const email = normEmail(b.email);
     const honeypot = typeof b.company === "string" ? b.company.trim() : b.company != null;
-    if (!honeypot && isEmail(email) && mail.ready) {
-      try {
-        await sweep();
-        const now = clock();
-        const r = await store.apply(COLL, (rows) => {
-          if (rows.some((x) => x.email === email && x.status === "subscribed")) return null; // already on the list: nothing to do
-          const p = rows.find((x) => x.email === email && x.source === "website" && x.status === "pending");
-          if (p) { if (Date.parse(p.consentAt) > now - RESEND_GAP_MS) return null; p.consentAt = new Date(now).toISOString(); return { id: p.id, fresh: false }; }
-          if (rows.length >= LIST_MAX || rows.filter((x) => x.status === "pending").length >= PENDING_MAX) return null;
-          const row = { id: crypto.randomBytes(12).toString("base64url"), email, accountId: null, source: "website", status: "pending", consent: CONSENT.website, consentAt: new Date(now).toISOString(), confirmedAt: null };
-          rows.push(row);
-          return { id: row.id, fresh: true };
-        });
-        if (r) {
-          try {
-            await mail.send(email, "Confirm: news from Solia Health",
-              `Someone (we hope you) asked to get news from Solia Health at this address.\n\nTo confirm, open this link within 48 hours:\n${link("confirm", r.id)}\n\nIf it wasn't you, ignore this email: nothing is kept unless the link is opened, and the request is deleted after 48 hours.\n\nSolia Health never sells or shares this list.`);
-          } catch (e) {
-            console.warn(`[cyra] marketing: confirmation not sent (${String(e?.cat || "network").slice(0, 60)})`);
-            if (r.fresh) await store.apply(COLL, (rows) => { const i = rows.findIndex((x) => x.id === r.id && x.status === "pending"); if (i >= 0) rows.splice(i, 1); });
-          }
-        }
-      } catch { console.warn("[cyra] marketing: a sign-up could not be saved"); }
-    }
+    // The same page, sent before anything is looked up, saved or mailed: neither its words nor its timing can tell
+    // whether the address was new, pending, already listed, invalid or a bot's.
     sendPage(res, 200, "Check your inbox", SENT);
+    if (honeypot || !isEmail(email) || !mail.ready) return;
+    const job = signUp(email).catch(() => console.warn("[cyra] marketing: a sign-up could not be saved")).finally(() => inflight.delete(job));
+    inflight.add(job);
   });
 
+  // GET only shows a button (an email security scanner that opens the link changes nothing); POST confirms.
+  const linkArgs = (req) => { const b = req.body && typeof req.body === "object" ? req.body : {}; return [String(req.query.i || b.i || ""), String(req.query.t || b.t || "")]; };
   router.get("/confirm", limited(L.link, true), async (req, res) => {
-    const i = String(req.query.i || ""), t = String(req.query.t || "");
+    const [i, t] = linkArgs(req);
+    if (!tokenOk(secret, "confirm", i, t)) return sendPage(res, 400, "That link doesn't work", BAD_LINK);
+    const row = await store.findOne(COLL, (r) => r.id === i);
+    if (!row || expired(row)) return sendPage(res, 404, "That link has expired", BAD_LINK);
+    sendPage(res, 200, "Confirm news from Solia Health", ["Press Confirm to get news from Solia Health at this address. Every email has a one-step unsubscribe link.", NOT_SOLD], { action: `${basePath}/confirm`, i, t, label: "Confirm" });
+  });
+  router.post("/confirm", limited(L.link, true), async (req, res) => {
+    const [i, t] = linkArgs(req);
     if (!tokenOk(secret, "confirm", i, t)) return sendPage(res, 400, "That link doesn't work", BAD_LINK);
     await sweep();
     const done = await store.apply(COLL, (rows) => {
@@ -243,19 +277,19 @@ export function mount(router, ctx, { clock = Date.now, sweepMs = 3_600_000, mail
       }
       return true;
     });
+    sent.delete(i);
     if (!done) return sendPage(res, 404, "That link has expired", BAD_LINK);
-    sendPage(res, 200, "You're on the list", ["Thank you: you'll get news from Solia Health at this address.", "Every email has a one-step unsubscribe link. Solia Health never sells or shares this list."]);
+    sendPage(res, 200, "You're on the list", ["Thank you: you'll get news from Solia Health at this address.", `Every email has a one-step unsubscribe link. ${NOT_SOLD}`]);
   });
 
   const unsubForm = (i, t) => ({ action: `${basePath}/unsubscribe`, i, t, label: "Unsubscribe" });
   router.get("/unsubscribe", limited(L.link, true), (req, res) => {
     const i = String(req.query.i || ""), t = String(req.query.t || "");
     if (!tokenOk(secret, "unsubscribe", i, t)) return sendPage(res, 400, "That link doesn't work", ["This unsubscribe link isn't complete. Copy the whole link from the email, or turn the switch off in the app under You → Plan & account."]);
-    sendPage(res, 200, "Unsubscribe", ["Stop getting news from Solia Health at this address? Your address is deleted from the list, and nothing about it is kept."], unsubForm(i, t));
+    sendPage(res, 200, "Unsubscribe", ["Stop getting news from Solia Health at this address? Your address is deleted from Solia Health's list."], unsubForm(i, t));
   });
   router.post("/unsubscribe", limited(L.link, true), async (req, res) => {
-    const b = req.body && typeof req.body === "object" ? req.body : {};
-    const i = String(req.query.i || b.i || ""), t = String(req.query.t || b.t || "");
+    const [i, t] = linkArgs(req);
     if (!tokenOk(secret, "unsubscribe", i, t)) return sendPage(res, 400, "That link doesn't work", ["This unsubscribe link isn't complete. Copy the whole link from the email, or turn the switch off in the app under You → Plan & account."]);
     await store.apply(COLL, (rows) => {
       const row = rows.find((r) => r.id === i);

@@ -1,7 +1,7 @@
 /* axe-core on the portal's Email list and Usage pages (docs/plans/email-list-usage.md), light and dark, phone and wide,
    against a real development backend (e2e/lib/portal.mjs): both pages empty, with data (a pending and a subscribed
    address, a long one; usage totals above and below 10 with the chart and the day table open), an error message, the
-   website sign-up and unsubscribe pages the server writes, and both pages on a server that doesn't mount them. Every
+   website sign-up, confirm and unsubscribe pages the server writes, and both pages on a server that doesn't mount them. Every
    target is checked at 44px. */
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -78,6 +78,10 @@ for (const scheme of ["light", "dark"]) {
       expect(resp.status()).toBe(200);
       await expect.poll(() => /for lea@clinic\.example: (\S+)/.exec(be.log())?.[1] || null).not.toBeNull();
       await sp.goto(/for lea@clinic\.example: (\S+)/.exec(be.log())[1]);
+      // the link only shows a Confirm button (mail scanners open links); pressing it confirms
+      await expect(sp.getByRole("heading", { level: 1, name: "Confirm news from Solia Health" })).toBeVisible();
+      await audit(sp, `confirm page ${scheme}`);
+      await sp.getByRole("button", { name: "Confirm" }).click();
       await expect(sp.getByRole("heading", { level: 1, name: "You're on the list" })).toBeVisible();
       await audit(sp, `confirmed page ${scheme}`);
       await sp.close();
@@ -106,6 +110,8 @@ for (const scheme of ["light", "dark"]) {
       await expect.poll(() => /for lea@clinic\.example: (\S+)/.exec(be2.log())?.[1] || null).not.toBeNull();
       const confirm = new URL(/for lea@clinic\.example: (\S+)/.exec(be2.log())[1]);
       await p2.goto(confirm.href);
+      await p2.getByRole("button", { name: "Confirm" }).click();
+      await expect(p2.getByRole("heading", { level: 1, name: "You're on the list" })).toBeVisible();
       await portalSignIn(p2, be2, OWNER, "Overview");
       const owner = await p2.evaluate(() => JSON.parse(sessionStorage.getItem("solia.portal")).token);
       const csv = await (await json(`${be2.url}/api/marketing/list.csv`, "GET", undefined, owner)).text();
