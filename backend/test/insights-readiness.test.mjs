@@ -28,12 +28,12 @@ const on = { configured: true, missing: [] };
 
 test("readinessRows: everything set and in shape is Ready, and no value is in the rows", () => {
   const rows = readinessRows({ env: FULL, config: prod, rc: on, impact: on, storage: { dirSet: true, writable: true, before: true } });
-  assert.deepEqual(rows.map((r) => r.id), ["auth-secret", "admin-key", "owners", "email", "signin-apple", "signin-google", "signin-facebook", "ai", "subscriptions", "impact", "oura", "storage", "modules"]);
-  assert.deepEqual(rows.filter((r) => r.status !== "ready"), []);
+  assert.deepEqual(rows.map((r) => r.id), ["auth-secret", "admin-key", "owners", "email", "signin-apple", "signin-google", "signin-facebook", "ai", "subscriptions", "impact", "oura", "storage", "modules", "marketing", "usage"]);
+  assert.deepEqual(rows.filter((r) => r.status !== "ready").map((r) => r.id), ["marketing", "usage"], "built switched off: not mounted in production");
   assert.ok(rows.findIndex((r) => r.id === "signin-apple") < rows.findIndex((r) => r.id === "signin-google"), "Apple first");
   assert.deepEqual(rows.filter((r) => r.required).map((r) => r.id), ["auth-secret", "admin-key", "owners", "email", "signin-apple", "ai", "storage", "modules"]);
   const s = readinessSummary(rows);
-  assert.equal(s.line, "13 of 13 ready. Nothing needed for launch is missing.");
+  assert.equal(s.line, "13 of 15 ready. Nothing needed for launch is missing.");
   assert.doesNotMatch(JSON.stringify(rows), /SECRETVALUE|solia\.example|proj1234/);
   for (const r of rows) for (const v of r.vars) assert.deepEqual(Object.keys(v), ["name", "set"]);
 });
@@ -47,7 +47,7 @@ test("readinessRows: nothing set names the exact variables; the summary lists wh
   assert.deepEqual(r.subscriptions.vars.map((v) => v.name), ["REVENUECAT_SECRET_KEY", "REVENUECAT_PROJECT_ID"]);
   assert.equal(r.modules.status, "problem");
   assert.match(r.modules.detail, /Not mounted: oauth, accounts, integrations, shop, portal, subscriptions, insights, feedback, settings, orgs\./);
-  assert.equal(readinessSummary(rows).line, "0 of 13 ready. Needed for launch: Sign-in secret, Admin key, Owners, Email, Sign in with Apple, AI, Storage, Modules.");
+  assert.equal(readinessSummary(rows).line, "0 of 15 ready. Needed for launch: Sign-in secret, Admin key, Owners, Email, Sign in with Apple, AI, Storage, Modules.");
 });
 
 test("readinessRows: half-set groups and bad shapes are Problems, described without the value", () => {
@@ -123,7 +123,7 @@ test("GET /readiness: owner only; statuses, the summary, modules and the app's s
     assert.doesNotMatch(raw, /SECRETVALUE|proj1234/, "no secret value, whole or in part");
     const rows = byId(r.rows);
     assert.equal(rows.storage.status, "not-set-up", "first start with this folder: not confirmed yet");
-    assert.equal(r.summary.line, "12 of 14 ready. Needed for launch: Storage.");
+    assert.equal(r.summary.line, "12 of 16 ready. Needed for launch: Storage.");
     assert.deepEqual(r.modules.mounted, [...PRODUCTION_MODULES]);
     assert.deepEqual([r.app.lastSeenAt, r.app.tracked, r.email, r.production], ["2026-11-19T09:00:00.000Z", true, "ready", true]);
     assert.deepEqual(r.app.vars, JSON.parse(JSON.stringify(APP_SIDE)));
@@ -165,3 +165,18 @@ test("the two live checks: a test email to the signed-in owner only, and the sto
 });
 
 test.after(async () => { for (const fn of ctx.onShutdown) await fn(); srv.close(); });
+
+test("readinessRows: the email list and usage counts say whether they are mounted and whether DATA_DIR is set", () => {
+  const withBoth = { production: true, modules: [...PRODUCTION_MODULES, "marketing", "usage"] };
+  let r = byId(readinessRows({ env: FULL, config: prod, storage: { dirSet: true, writable: true, before: true } }));
+  for (const id of ["marketing", "usage"]) { assert.equal(r[id].status, "not-set-up", id); assert.match(r[id].detail, /^Turned off: ".+" isn't listed under "modules" in backend\/config\/app\.json/); assert.equal(r[id].required, false); assert.deepEqual(r[id].vars, [{ name: "DATA_DIR", set: true }]); }
+  r = byId(readinessRows({ env: FULL, config: withBoth, storage: { dirSet: true, writable: true, before: true } }));
+  for (const id of ["marketing", "usage"]) { assert.equal(r[id].status, "ready", id); assert.match(r[id].detail, /^Turned on, and DATA_DIR is set\.$/); }
+  r = byId(readinessRows({ env: { ...FULL, DATA_DIR: "", RESEND_API_KEY: "" }, config: withBoth, storage: { dirSet: false, writable: true, before: false } }));
+  for (const id of ["marketing", "usage"]) { assert.equal(r[id].status, "problem", id); assert.match(r[id].detail, /answers 503 until it is/); }
+  r = byId(readinessRows({ env: { ...FULL, RESEND_API_KEY: "" }, config: withBoth, storage: { dirSet: true, writable: true, before: true } }));
+  assert.match(r.marketing.detail, /Website sign-ups can't be confirmed until RESEND_API_KEY and EMAIL_FROM are set/);
+  r = byId(readinessRows({ env: { DATA_DIR: "" }, config: { production: false, modules: ["marketing", "usage"] }, storage: { dirSet: false } }));
+  assert.equal(r.usage.status, "ready"); assert.match(r.usage.detail, /development/);
+  assert.doesNotMatch(JSON.stringify(r), /SECRETVALUE/);
+});

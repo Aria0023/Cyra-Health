@@ -455,6 +455,37 @@ The portal's owner-only business tools (docs/plans/portal-subscriptions.md). Nev
   other route answers 403. Every change is in the portal's audit log. Tests: `npm test` (`test/subscriptions.test.mjs`)
   and `npm run smoke:subscriptions`.
 
+## Email list and usage counts (`src/modules/marketing/`, `src/modules/usage/`) — built switched OFF
+
+Owner request 2026-12-17 (docs/plans/email-list-usage.md). Both are in `config/app-dev.json` (development loads every
+module) but **not** in `config/app.json` or `PRODUCTION_MODULES`: Render's free plan has no disk, so every restart would
+erase the list (unsubscribes included) and the totals. In production without `DATA_DIR` every route of both answers
+503 `{ error: "... needs persistent storage (DATA_DIR)" }`. Each has its own body parser in `server.js` (never logs a
+body), in-memory per-client rate limits (the server stores no IP address), and writes only with `store.apply()`.
+
+- **marketing** — opt-in email list, rows `{ id, email, accountId|null, source: app|website, status: pending|subscribed,
+  consent, consentAt, confirmedAt }` in `marketing_list`. App (Bearer): `GET /api/marketing/me` and `PUT /api/marketing/me
+  { subscribed }` (the account's own address only; 409 `reason: "no-email"` without one). Website:
+  `POST /api/marketing/subscribe` (urlencoded `email`, honeypot `company`) always answers the same HTML page and mails a
+  confirmation link (text only); `GET /confirm`, `GET` + `POST /unsubscribe` (RFC 8058 one-click accepted) are HTML pages
+  with the portal's security headers. Links are HMAC-SHA256 over `purpose:id` with `AUTH_SECRET`. Pending rows expire
+  after 48 hours; unsubscribing deletes every row with that address; an account's rows are deleted before
+  `DELETE /api/accounts/me` answers (the awaited `ctx.onAccountDeleteAwait` hook). Owner: `GET /list`, `GET /list.csv`
+  (confirmed only: `email,source,subscribed_at,unsubscribe_url`, formula cells prefixed with `'`), `DELETE /:id`, each
+  in the audit log (never with an address).
+- **usage** — `POST /api/usage/daily` body exactly `{ v: 1, platform, version, plan: free|pro, areas: [...] }` (anything
+  else 400, nothing counted). The message is never stored: `{ day, key, n }` totals per UTC receive day in `usage_days`,
+  written every 10 s and at shutdown, kept 400 days. Owner: `GET /api/usage/totals?days=7|30|90` and `.csv`, every sum
+  masked after summing (under 10 → "fewer than 10"), no cross-tabulation.
+
+**Turning it on** (docs/plans/email-list-usage.md): (1) Render: upgrade cyra-backend to a paid instance, add a disk at
+`/var/data`, set `DATA_DIR=/var/data`; (2) add `"marketing"` and `"usage"` to `modules` in `config/app.json`, after
+`shop` and `accounts`; (3) set `RESEND_API_KEY` and `EMAIL_FROM` with open and click tracking off for the sending domain;
+(4) the static site's `VITE_FEATURES` gains `usage,marketing`; (5) the attorney approves and the policy is published
+before the first address is collected. The portal's Readiness page shows both rows. Tests: `npm test`
+(`test/marketing.test.mjs`, `test/usage.test.mjs`) and `npm run smoke:marketing-usage` (also
+`BASE=http://127.0.0.1:<port>` for the public checks against a running server).
+
 ## Development-only modules
 - **Agent (`src/modules/agent/`)** — task + shared tool registry + pluggable
   reasoning provider (`providers/rules.js`, deterministic, the default;
