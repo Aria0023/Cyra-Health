@@ -1,6 +1,10 @@
 # Render blueprint — the static site (the website at "/" and the web app under /app/) plus the backend it proxies through.
-# In Render: New > Blueprint, point at your repo, then paste secrets under each
-# service's Environment tab (sync: false entries are never read from this file).
+# DOCUMENTATION, NOT WHAT CREATED THE LIVE SERVICES (checked 2026-12-17): the two live services were made by hand in the
+# Render dashboard. The static site is "Cyra-health" (https://cyra-health.onrender.com) and the backend is
+# https://cyra-backend-w4y3.onrender.com. Do not apply this file as a new Blueprint without a dry run first: it could
+# create a second static site and a second backend instead of adopting the live ones, and every value written here
+# would overwrite the live value. Secrets (sync: false entries) are never read from this file: paste them under each
+# service's Environment tab.
 services:
   - type: web
     name: cyra-health
@@ -13,8 +17,10 @@ services:
         value: "22"
       # Also where the Shop downloads its published catalog (GET /api/shop/catalog, edited in the partner portal at
       # <backend>/portal/); without it the app shows the catalog it was built with.
+      # The live backend's real address (Render added the -w4y3 suffix; cyra-backend.onrender.com is not it). Baked in at
+      # build time: change it, then rebuild. Phone builds need the same value in .env.local before npm run cap:sync.
       - key: VITE_API_BASE
-        value: https://cyra-backend.onrender.com
+        value: https://cyra-backend-w4y3.onrender.com
       # Sign-in is required by default (VITE_REQUIRE_SIGNIN unset = "true"); set "false" to offer it with a skip.
       - key: VITE_REQUIRE_SIGNIN
         value: "true"
@@ -25,6 +31,14 @@ services:
       # VITE_FEATURES unset = the shipping defaults (Ask Cyra's AI, browser reminders, sign-in, wearables, and deviceSync: the on-phone
       # Apple Health / Health Connect sources in the phone app, no server module). To offer more (wearables, counts,
       # signin, cloudBackup; .env.example), set it here AND add the matching module to backend/config/app.json.
+      # 2026-12-17 (docs/plans/email-list-usage.md): two more flags, both OFF unless listed, both needing the backend:
+      #   usage     = "Share anonymous usage counts" (You → Privacy & your data; off for her until she turns it on after
+      #               a preview; module usage)
+      #   marketing = the email list (an unticked box at account creation and a switch in You → Plan & account;
+      #               module marketing)
+      # Do NOT list them until the backend has a persistent disk (see cyra-backend below, "Turning on") and the attorney
+      # has approved the published Privacy Policy. Then the value is the full list, e.g.
+      #   ai,webReminders,signin,deviceSync,wearables,usage,marketing
       # Published Terms and Privacy Policy (https://…), linked from the consent step. Public, not
       # secret, but set per deployment: paste them under this service's Environment tab.
       # Unset = the build warns and the app says the documents "aren't published yet". When set, the build fetches each URL and fails unless it serves a document.
@@ -100,16 +114,43 @@ services:
         source: /app/*
         destination: /app/index.html
 
+  # The backend AS IT RUNS TODAY (Render dashboard, checked 2026-12-17): https://cyra-backend-w4y3.onrender.com, the
+  # free plan, no persistent disk, no root directory (so the commands start with "cd backend &&"; never set rootDir to
+  # backend while keeping them, there is no backend/backend), and no health check path set yet. Every commit to main
+  # redeploys it. On the free plan every stored file (accounts, portal edits, feedback, settings...) is erased on each
+  # deploy or restart, which is why the email list and the usage counts are built switched OFF.
+  #
+  # Turning on the email list and usage counts (owner, in this order; docs/plans/email-list-usage.md):
+  #   1. Settings → Instance type: Free → Starter (a disk needs a paid instance).
+  #   2. Disks → Add disk: name cyra-data, mount path /var/data, size 1 GB. A service with a disk runs as one instance.
+  #   3. Environment → DATA_DIR=/var/data (the disk's mount path exactly).
+  #   4. Settings → Health Check Path → /health (answers {ok:true} and touches no data).
+  #   5. Environment → RESEND_API_KEY (secret) and EMAIL_FROM (a sender on a domain verified in Resend); in Resend turn
+  #      open and click tracking OFF for that domain. ADMIN_EMAILS: the owners' addresses, so someone can sign in to
+  #      <backend>/portal/ and see the Email list and Usage pages.
+  #   6. backend/config/app.json: add "marketing" and "usage" to "modules" (after shop and accounts).
+  #   7. Deploy, open the portal → Readiness → storage check; after a second deploy the Storage row must say the data
+  #      written before the restart is still there.
+  #   8. Only then: the static site's VITE_FEATURES gains usage,marketing (above), and the attorney-approved policy is
+  #      published before the first address is collected.
+  # Without DATA_DIR in production both modules answer 503 to everything, so nothing can be collected and lost.
   - type: web
     name: cyra-backend
     runtime: node
-    rootDir: backend
-    buildCommand: npm install
-    startCommand: npm start
-    healthCheckPath: /health
+    plan: free  # live today; Starter when turning on (step 1)
+    # rootDir: (empty, as live) — the commands below change into backend/ themselves.
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    # healthCheckPath: /health   # not set live yet (step 4)
+    # disk:                      # none live yet (step 2)
+    #   name: cyra-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
     envVars:
+      # The live value could not be read (2026-12-17). Node 20 reached end of life in April 2026; 22 is what the static
+      # site uses and what this machine tests with. Set 22 in Render unless the live value is already 22 or later.
       - key: NODE_VERSION
-        value: "20"
+        value: "22"
       # Production: with no return allowlist, web sign-in/connect returns are refused rather than open to any site.
       - key: NODE_ENV
         value: production
@@ -189,7 +230,9 @@ services:
         sync: false
       - key: VAPID_SUBJECT
         sync: false
-      # Where the backend keeps data/push.json (web reminder subscriptions), data/accounts.json and
+      # Where the backend keeps data/marketing_list.json (the email list: address, where she joined, consent version and
+      # time; only when the marketing module is listed) and data/usage_days.json (the anonymous daily usage totals, kept
+      # 400 days; only when the usage module is listed), data/push.json (web reminder subscriptions), data/accounts.json and
       # data/account_sessions.json (sign-in accounts: on an ephemeral disk every account is lost on each deploy, so set
       # this to a persistent disk before launch), data/shop_taps.json (the anonymous shop tap totals) and
       # data/insights_*.json (the uploaded Amazon totals), the partner portal's data/shop_*.json and data/shop-images/ (brands,
@@ -199,5 +242,6 @@ services:
       # instance's own disk, which Render wipes on every deploy and restart. Set it to a persistent
       # disk's mount path (a disk needs a paid instance) once one is attached; until then, those
       # files are lost on each deploy.
+      # Live today: unset (no disk). Set /var/data together with the disk (step 3 above).
       - key: DATA_DIR
         sync: false

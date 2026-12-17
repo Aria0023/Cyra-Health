@@ -3610,3 +3610,200 @@ wording, no change to what is free.
 - New: "Your first 7 days include all logging and tracking; Pro adds the extras."
 - Old: "…the first 7 days include everything, …" (Help, builds without the free-week limit)
 - New: "…the first 7 days include all logging and tracking, …"
+
+## The email list and anonymous usage counts: legal drafts, store answers and hosting (2026-12-17, docs/plans/email-list-usage.md)
+
+**FLAG FOR ATTORNEY REVIEW.** Owner request 2026-12-17: "Emails for marketing and whatever else we can gather unidentified
+information for analytics in future that doesn't violate our mantra." Two opt-in features are built (backend modules
+`marketing` and `usage`, app flags `marketing` and `usage`), and **both ship switched OFF**: the flags are not in
+`VITE_FEATURES`, the modules are not in `backend/config/app.json`, and in production each module answers 503 to every
+request while `DATA_DIR` is unset. The live backend is on Render's free plan with no disk, so nothing can be kept yet.
+The policy wording below is written so that it is true both before and after the owner turns them on: each new item
+says it applies "if this version of the app has it turned on".
+
+### What changed
+- **The email list (marketing).** Opt-in only: an unticked box at account creation, or a switch in You → Plan & account,
+  using the signed-in account's own address (read by the server from the account; never the optional email typed on the
+  device, which stays device-only). A website sign-up exists in the backend (confirmed by an emailed link; unconfirmed
+  rows deleted after 48 hours) but the website has no form: that waits for the owner (docs/WEBSITE-COMPLIANCE.md).
+- **What the server keeps:** address (normalised), source (app or website), consent version, consent time, confirm time,
+  and the account id for app sign-ups. Unsubscribe deletes the row; nothing is kept. Account deletion removes rows with
+  that account id. Never sold or shared. The server sends only the website confirmation mail (Resend, text only); news
+  mail is sent from the owner's own email tool using the portal's CSV export (confirmed rows only).
+- **Who sees it:** Solia Health's owners, in the portal's Email list page; every owner action is audited.
+- **Anonymous usage counts (usage).** Off until she turns it on after a preview of the exact message; at most one
+  message a day; body exactly `{ v, platform, version, plan: free|pro, areas }` (areas = tab-level and You-page ids opened
+  the previous local day); no Authorization, no cookie, no referrer. The server never stores the message: it adds 1 to
+  `devices` and to each `dim:value` for its own receive day, kept 400 days; owners see sums masked under 10 ("fewer than
+  10"), with no cross-tabulation. The message never carries style, theme, language, life stage or install age, so
+  `privacy.html` §2 ("Your settings, theme and app lock PIN" never sent) stays true unchanged.
+
+### Every changed sentence, verbatim (old → new)
+
+`public/legal/privacy.html`
+1. Short version, last sentence.
+   - Old: "The one usage count we keep ourselves is an anonymous total of how often each product in "Shop by need" is
+     opened: it records which product, never who, and you can turn it off (Section 3)."
+   - New: "Our own server keeps some totals that name no one, described in Section 3. Two of them are counted from your
+     device only if you turn them on: an anonymous total of how often each product in "Shop by need" is opened, which
+     records which product, never who; and, if this version of the app has them turned on, anonymous daily usage
+     counts. We send you news by email only if you join our email list, and you can leave it at any time (Section 3)."
+   - Why: "the one usage count" was false with a second count, and already loose (AI daily totals, organization join
+     totals and account counts exist, all described in §3). "you can turn it off" also implied a default-on count.
+2. §3 table, new row "Anonymous usage counts (off until you turn them on, and only if this version of the app has them turned on)".
+   - What is sent: "At most once a day, and only after the app has shown you the exact message it will send: the app version, whether you use the web, iOS or Android app, whether you have Pro or not, and which of these parts of the app you opened on the previous day: the Home, Body, Mind, Patterns and You tabs, and the pages under You for your profile, privacy, AI, plan, app, help, Pro, feedback and settings. Nothing else: no account, sign-in token, cookie, device identifier, date, life stage, settings, theme or language, and nothing you logged. It is sent without your sign-in."
+   - Who receives it, and how long: "Our server does not store the message. It adds one to the number of devices that reported that day and one to the total for each value in the message (for example "iOS" or "Mind"), so it keeps only one total per value per day, with nothing that connects one value to another. Daily totals are kept for 400 days, then deleted. Only Solia Health's owners see them, and any total under 10 is shown as "fewer than 10". Like any request, it shows your device's internet address, which our software uses only in memory to limit repeated requests and does not store. Totals cannot be traced back to you or removed for one person. Turning the switch off stops the messages."
+3. §3 table, new row "Our email list (optional, only if this version of the app has it turned on)".
+   - What is sent: "Nothing is sent unless you ask to join. In the app you join with a box or switch that is never ticked for you (when you create your account, or in You → Plan & account); the app then asks our server to add the email address of your Solia Health account, the one you signed in with, never the optional email you can type into your profile on the device. An account with no email address (for example one made with Facebook) cannot join. If our website offers a sign-up form, you type your address there and we email you a link; you are added only after you press that link."
+   - Who receives it, and how long: "Kept on our server: your email address, where you joined (the app or the website), which version of the consent wording you agreed to, and when you agreed (and, for the website, when you confirmed). If you joined from the app, the entry is linked to your account. An address typed on the website that is not confirmed within 48 hours is deleted. You can leave at any time with the unsubscribe link in every email, or in the app with the same switch; leaving deletes your entry from our list at once, and we keep no record of it. Deleting your account deletes the entry made from the app; an entry made on the website is not linked to an account, so use its unsubscribe link or ask us. Our email provider, Resend, delivers the email that confirms a website sign-up. To send our news, we copy the confirmed addresses (address, where you joined, date and your unsubscribe link) to [EMAIL MARKETING SERVICE], which holds them as our service provider only to deliver our emails, and we replace that copy with a fresh one before each send, so an address that has left the list is not mailed again. Our emails do not track whether you open them or which links you press. [Owner: before the first send, confirm that open and click tracking are off in both email services and that the copy is replaced before each send. Attorney: confirm this row before any address is collected.] We never sell the list, never share it for advertising and never upload it to an advertising platform."
+4. §4 How we use information.
+   - Old: "We use the limited information that reaches us only to: provide the features you turn on; keep your
+     purchases working; …"
+   - New: "We use the limited information that reaches us only to: provide the features you turn on; send you our news
+     by email if you join our email list; count, in totals that name no one, which parts of the app are used, if you
+     turn on usage counts; keep your purchases working; …" (the rest unchanged)
+5. §5 Service providers.
+   - Old: "Render (hosting), Resend (delivers email sign-in codes), Anthropic (AI Features you turn on, including Meal
+     photos), …"
+   - New: "Render (hosting), Resend (delivers email sign-in codes and the email that confirms a sign-up to our email list
+     made on our website), [EMAIL MARKETING SERVICE] (sends our news emails to the addresses on our email list, only if
+     you join it), Anthropic (AI Features you turn on, including Meal photos), …"
+6. §5 Shops you choose to visit. **Fixes a sentence that was already false** (the count has been opt-in since 2026-11-25:
+   `src/lib/record.js` `shopTapsOn`, false or missing = off; `src/lib/privacyFlows.js:47-48`).
+   - Old: "When you open a link, it opens in your browser. Unless you turn it off (You → Privacy & your data → "Count my
+     shop taps anonymously"), opening a product also tells our server which product was opened: …"
+   - New: "When you open a link, it opens in your browser. This count is off until you turn it on. If you turn it on
+     (You → Privacy & your data → "Count my shop taps anonymously"), opening a product also tells our server which
+     product was opened: …"
+7. §6 What we never do, third bullet.
+   - Old: "Our own server keeps one anonymous count, the Shop tap totals described in Section 3, only if you turn it on,
+     and you can turn it off again."
+   - New: "Our own server receives two anonymous counts from the app, each only if you turn it on, and you can turn
+     either off again: the Shop tap totals and, if this version of the app has them turned on, the daily usage counts,
+     both described in Section 3."
+   - The first sentence ("no advertising, crash-reporting or third-party analytics or tracking software") is unchanged
+     and stays true: the usage counts are first-party, with no SDK.
+8. §10 Your choices, new bullet: "Leave our email list at any time with the unsubscribe link in any of our emails or,
+   in the app, in You → Plan & account. Your entry is deleted from our list at once."
+9. §10 Delete your account.
+   - Old: "the account record and every session are removed from our server at once."
+   - New: "the account record and every session, and the entry on our email list that you made from the app (if any),
+     are removed from our server at once." (The backend brief requires the list removal to finish before
+     `DELETE /api/accounts/me` answers; the backend agent must keep that true.)
+10. §11 CCPA table, Identifiers row.
+   - Old: "IP address, sign-in email and account id, anonymous app user id, or your account number while signed in (for
+     purchases), hashed email (backup account), push address | You, your device, sign-in providers | Provide features,
+     sign-in, security | Render, Resend, RevenueCat"
+   - New: "… push address, the email address on our email list (only if you join it) | You, your device, sign-in
+     providers | Provide features, sign-in, security; our news emails, only if you join our email list | Render,
+     Resend, RevenueCat; [EMAIL MARKETING SERVICE] (email list only)"
+11. §11 CCPA table, Personal records row.
+   - Old: "Your sign-in email and the name a provider sends, kept in your account | You, Apple, Google, Facebook |
+     Sign-in | Render, Resend (email code only)"
+   - New: "Your sign-in email and the name a provider sends, kept in your account; the email address on our email list,
+     only if you join it | You, Apple, Google, Facebook | Sign-in; our news emails, only if you join our email list |
+     Render, Resend (sign-in codes, and the email that confirms a website sign-up to our email list), [EMAIL MARKETING
+     SERVICE] (email list only)"
+12. §13 counsel note.
+   - Old: "[Counsel: confirm age rules; an age gate is not yet built.]"
+   - New: "[Counsel: confirm age rules; an age gate is not yet built. Also confirm whether anyone under 18 may join our
+     email list.]"
+
+`public/legal/health-data.html`
+13. §1 table, new row: "Your email address on our email list, which can show that you use a reproductive and women's
+    health app (only if you join the list, where this version of the app has it turned on)" | "To send you the news
+    emails you asked for, until you leave the list."
+14. §1 use.
+   - Old: "We do not use it for advertising, and we never collect precise location or set geofences around health care
+     facilities."
+   - New: "We do not use it for advertising, except that, if you join our email list, we send our own news to the
+     address you gave us; we never use consumer health data to target ads, and never give it to advertisers or upload it
+     to an advertising platform. [Counsel: confirm whether sending our own news emails to people on the list is
+     "advertising" or "marketing" under the Acts, and the consent wording it needs.] We never collect precise location
+     or set geofences around health care facilities."
+   - Why: §1's own definition says even the fact of using the app can be consumer health data, so a mailing list of
+     its users, used for our news, made the flat "We do not use it for advertising" false when the list is on. This is
+     a narrowing the feature forces; the attorney may prefer to restrict the list instead.
+15. §3 processors, two new entries: "Resend, Inc.: delivers the email that confirms a sign-up to our email list made on
+    our website (and sign-in codes), with your email address only." and "[EMAIL MARKETING SERVICE]: sends our news emails
+    to the addresses on our email list, only if you join it, with your email address and your unsubscribe link only."
+    (The list had no email service at all, which was already short for sign-in codes.)
+16. §4 consent, new sentence after "collection then stops.": "For our email list, you can also leave with the
+    unsubscribe link in any of our emails, which deletes your address from our list at once." (A website subscriber
+    has no Settings.)
+17. §4 counsel note. **Fixes a sentence that was already false.**
+   - Old: "(… a product identifier with nothing that identifies a person or device, counted by default with a switch to
+     turn it off) are not consumer health data under the Acts; if they are, the count must become opt-in."
+   - New: "(… counted only after the user turns the count on, off by default since 2026-11-25) are not consumer health
+     data under the Acts. Also confirm the same for the optional anonymous daily usage counts (…). Also confirm the
+     consent for our email list (…): an unticked box or switch in the app, or a website form confirmed by email; whether
+     that meets the Acts' consent standard …, and whether a separate consent screen is needed."
+
+`public/legal/terms.html`
+18. "Electronic communications", new last sentence: "This does not sign you up for our news emails: we send those only
+    if you join our email list, and you can leave it at any time (see the Privacy Policy)." (So the consent to
+    electronic notices cannot be read as consent to marketing.)
+
+Not changed, checked: privacy.html §2 list (the usage message carries none of it), "This website" (pinned by
+`src/lib/site.test.mjs:631-639`; the site does not change), §6 "never sell / never share", §11 "Shine the Light", §12
+("we do none of these": sending our own news to subscribers is not sale, targeted advertising or profiling, but see the
+counsel items), terms §6 "Your account holds how you sign in, your sign-in email and your name" (the list entry is
+separate from the account record).
+
+### Store declarations
+Nothing changes while both flags are off. `docs/STORE-SETUP.md` §10 lists what changes when each is turned on: Email
+Address gains "Developer's Advertising or Marketing" (App Store) / "Marketing" (Play); Product Interaction already has
+Analytics on iOS, and Play's App interactions gains Analytics. `ios/App/App/PrivacyInfo.xcprivacy` is not changed (the
+features are off); two of its comments are already stale (email: "No account record is kept"; shop taps: "On by
+default").
+
+### Already false elsewhere, noted and NOT changed here (outside this task's files)
+- `site/ads.mjs:143-145` → `docs/marketing/ADS.md:13-15`: "no ad network code, no tracking pixel and no analytics on the
+  website or in the app." Becomes false the day `usage` is turned on ("no analytics … in the app" has no "third-party"
+  qualifier), and "That is the whole plan" is strained by an email list. Change it (and regenerate ADS.md with
+  `npm run site:ads`) in the release that turns `usage` on, e.g. "no third-party analytics", with the owner's approval.
+- `README.md:112-113` "the one usage count is the anonymous Shop tap total (a product id only, on by default, her switch
+  turns it off …)": already false (opt-in since 2026-11-25) and false again with usage counts.
+- `docs/MONETIZATION.md:11` "Cyra has no analytics, advertising or tracking code.": false once `usage` is on.
+- Website `/delete-account/` (`site/pages/delete.mjs:48-62`): "what is deleted" lacks the email-list entry and "daily
+  totals that name no one" lacks the usage totals once the features are on; `src/lib/site.test.mjs:572` pins exactly two
+  "kept 400 days", so that test changes in the same release.
+- `health-data.html` §1 row "The fact that you have an account … linked to an email hash, push address or anonymous
+  purchase id": the account itself holds the sign-in email, not a hash (only the backup account uses a hash). Predates
+  this change; for the attorney.
+- `docs/PRIVACY-AUDIT.md` historic lines 123 ("Cyra sends no email …") and 132 ("There are no email or analytics
+  vendors."), and the Play notes (~173-182, "held for up to 5 minutes", "there is no account"): stale history; left as
+  history, superseded by this entry and STORE-SETUP.md §10.
+
+### Hosting (render.yaml, .env.example)
+`render.yaml` is documentation: the live services were made in the dashboard. Its `cyra-backend` block now describes
+the live service (https://cyra-backend-w4y3.onrender.com, `plan: free`, no root directory with `cd backend && …`
+commands, no disk, no health check path) and lists the turn-on steps (Starter plan, 1 GB disk at /var/data,
+`DATA_DIR=/var/data`, health check `/health`, `RESEND_API_KEY`, `EMAIL_FROM` with open/click tracking off,
+`ADMIN_EMAILS`, the two modules in `backend/config/app.json`, a storage check, then the flags). `NODE_VERSION` is
+documented as "22" (Node 20 is end of life; the live value could not be read). The static site's `VITE_API_BASE` is
+now the real `-w4y3` host, and the `VITE_FEATURES` comment lists `usage` and `marketing`. `.env.example` documents the
+same.
+
+### For counsel and the owner (open; nothing may be collected until these are settled)
+1. **The policies are drafts, "not in effect".** No address may be collected (app or website) until the Privacy Policy
+   and the Consumer Health Data Policy with these rows are approved and published (CCPA notice at collection). The
+   `[EMAIL MARKETING SERVICE]` placeholder must name the owner's chosen tool.
+2. **Commercial email (CAN-SPAM):** every news email needs the company's legal name and a valid postal address
+   (`[COMPANY LEGAL NAME]`, `[MAILING ADDRESS]` are still placeholders) and a working unsubscribe (the CSV carries each
+   row's `unsubscribe_url`; the server accepts RFC 8058 one-click).
+3. **Washington My Health My Data Act (and Nevada, Connecticut):** whether an email list of a reproductive-health app's
+   users is consumer health data; the consent wording for the app's box and switch and for a website form; whether a
+   separate consent screen is needed; whether "advertising" in health-data.html §1 covers our own news emails.
+4. **Minimum age:** no age gate exists; whether users under 18 (or 13-17 with permission) may be on the list.
+5. **Whether app users' account emails may be marketed to at all**, given the sign-in and registration copy (the
+   optional registration email is promised device-only and is never used; only the account address, with her tick).
+6. **The email providers and their tracking settings:** Resend (confirmation mail) and the owner's news tool. The
+   policy says our emails do not track opens or clicks: open and click tracking must be OFF in both, and the copy at
+   the news tool must be replaced with a fresh export before each send (the policy says so). The provider's own
+   retention of addresses and suppression lists needs a look.
+7. **The website sign-up** is an owner decision that overrides the 2026-11-26 rule (docs/WEBSITE-COMPLIANCE.md).
+8. **CCPA "In the past 12 months"** table: the new entries say "only if you join it"; while the feature is off nothing
+   in them has been collected. Confirm that is acceptable wording, or add the rows only when the feature goes live.
+9. **Usage counts:** confirm they are not personal information or consumer health data (no identifier; area ids such as
+   "body" or "mind" are tab names, opened the previous day; daily totals only; the host still sees the IP address).

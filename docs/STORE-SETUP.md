@@ -235,3 +235,42 @@ Render deploys it.
 - [ ] **The official store badges**, if you want them instead of the text buttons (section 8).
 - [ ] **The backend.** The website and the web app work without it. Sign-in, the AI features, meal photos, feedback, the
       portal and organizations need the backend deployed (`render.yaml`, service `cyra-backend`) with its keys.
+
+## 10. When the email list or the usage counts are turned on (2026-12-17, docs/plans/email-list-usage.md)
+
+Both features are built switched OFF (`VITE_FEATURES` does not list `marketing` or `usage`), so **nothing changes in
+either store's answers today**. Change the answers below in the same release that turns a feature on, and not before:
+a label must describe the build that is live. `ios/App/App/PrivacyInfo.xcprivacy` is deliberately not changed yet; the
+changes it needs are listed here.
+
+**The email list (`marketing`).** The account's email address is used for a second purpose: our own news emails, only
+for someone who ticks the box or turns on the switch.
+- [ ] App Store Connect → App Privacy → **Email Address**: keep "Linked to the user" and "Not used for tracking", and
+      add the purpose **Developer's Advertising or Marketing** next to App Functionality.
+- [ ] `PrivacyInfo.xcprivacy`, the `NSPrivacyCollectedDataTypeEmailAddress` entry: add
+      `NSPrivacyCollectedDataTypePurposeDeveloperAdvertising` to its purposes, and rewrite the comment above it, which is
+      already stale: it describes only the 5-minute social sign-in hand-off and says "No account record is kept", but the
+      account module keeps the sign-in email on the account. The new comment should name the account and the list.
+- [ ] Google Play → Data safety → Personal info → **Email address**: collected; purposes Account management **and Marketing**
+      (the marketing purpose optional to the user); not shared (the email services act as service providers); can be
+      deleted (unsubscribe deletes the list entry; deleting the account deletes it too). The Play notes in
+      `docs/PRIVACY-AUDIT.md` ("held for up to 5 minutes", "there is no account") are already stale and should be
+      rewritten in the same pass.
+- [ ] Neither store: "Used for tracking" stays No. The list is never uploaded to an ad platform (site/ads.mjs rules).
+
+**The anonymous usage counts (`usage`).** The message carries no identifier and the server keeps only daily totals,
+but the request itself reaches the host, whose logs carry the IP address, so keep the existing conservative answers.
+- [ ] App Store Connect → App Privacy → **Product Interaction**: already declared (Linked to the user, for the host's
+      request logs) with App Functionality and **Analytics**; no new type or purpose is needed. Reread the answer and
+      keep "Not used for tracking".
+- [ ] `PrivacyInfo.xcprivacy`, the `NSPrivacyCollectedDataTypeProductInteraction` comment: add the usage counts (version,
+      platform, free or pro, the tabs and You pages opened the day before; daily totals only; off until she turns it on),
+      and fix its Shop-tap line, which still says "On by default; her switch … turns it off" (opt-in since 2026-11-25).
+      No new data type: the purposes already include Analytics.
+- [ ] Google Play → Data safety → App activity → **App interactions**: collected, not shared, optional, purpose
+      **Analytics** (in addition to whatever it already lists).
+- [ ] The manifest's `NSPrivacyTracking` stays false with no tracking domains: neither feature tracks across apps or
+      sites, and no SDK is added.
+
+**Both:** the Privacy Policy URL field must point at the published, attorney-approved policy that has the "Our email
+list" and "Anonymous usage counts" rows before either flag is listed (see `docs/PRIVACY-AUDIT.md`, 2026-12-17).
