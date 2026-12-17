@@ -5,7 +5,15 @@
    line of text on every page must reach WCAG AA against the worst pixel behind it. */
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { SITE_PAGES, WIDTHS, SCHEMES, openSitePage } from "./lib/site.mjs";
+import { SITE_PAGES as DEFAULT_PAGES, SIGNUP_HOME, WIDTHS, SCHEMES, openSitePage } from "./lib/site.mjs";
+import { startFlagsServer } from "./lib/serve.mjs";
+
+/* Every website page, plus the front page of the one build with the launch-list form switched on (owner, 2026-12-17;
+   e2e/lib/serve.mjs FLAGS_BUILD_ENV), so the form is audited like everything else. */
+const SITE_PAGES = [...DEFAULT_PAGES, SIGNUP_HOME];
+let flags;
+test.beforeAll(async () => { test.setTimeout(240_000); flags = await startFlagsServer(); process.env.E2E_FLAGS_SITE_URL = flags.site; });
+test.afterAll(async () => { await flags?.stop(); });
 import { measuredContrast } from "./lib/contrast.mjs";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"];
@@ -51,19 +59,21 @@ for (const width of WIDTHS) {
   test(`website light at ${width}px with motion on: text keeps AA contrast and nothing scrolls sideways at any moment of the drift`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
-    await openSitePage(page, SITE_PAGES[0]);
-    expect(await page.evaluate(() => document.getAnimations().length), "the light scheme moves").toBeGreaterThan(3);
-    for (const at of [0, 0.25, 0.5, 0.75, 1]) {
-      await page.evaluate((t) => {
-        for (const a of document.getAnimations()) { a.pause(); a.currentTime = a.effect.getComputedTiming().duration * t; }
-        // at once (with motion on the page scrolls smoothly): measured at the end of the page, where the notice lies over no text
-        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
-      }, at);
-      expect(await page.evaluate(() => document.querySelector("footer").getBoundingClientRect().bottom <= document.getElementById("notice").getBoundingClientRect().top + 1), "the notice is clear of the page while contrast is measured").toBe(true);
-      const contrast = await measuredContrast(page);
-      expect(contrast.checked, "lines of text measured").toBeGreaterThan(15);
-      expect(contrast.failures.map((f) => `${f.ratio}:1 (needs ${f.need}) "${f.text}" ${f.tag}`), `light ${width} at ${at} of the drift: text below AA contrast, measured`).toEqual([]);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), `light ${width} at ${at} of the drift: sideways scroll`).toBe(false);
+    for (const home of [DEFAULT_PAGES[0], SIGNUP_HOME]) {
+      await openSitePage(page, home);
+      expect(await page.evaluate(() => document.getAnimations().length), "the light scheme moves").toBeGreaterThan(3);
+      for (const at of [0, 0.25, 0.5, 0.75, 1]) {
+        await page.evaluate((t) => {
+          for (const a of document.getAnimations()) { a.pause(); a.currentTime = a.effect.getComputedTiming().duration * t; }
+          // at once (with motion on the page scrolls smoothly): measured at the end of the page, where the notice lies over no text
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+        }, at);
+        expect(await page.evaluate(() => document.querySelector("footer").getBoundingClientRect().bottom <= document.getElementById("notice").getBoundingClientRect().top + 1), "the notice is clear of the page while contrast is measured").toBe(true);
+        const contrast = await measuredContrast(page);
+        expect(contrast.checked, "lines of text measured").toBeGreaterThan(15);
+        expect(contrast.failures.map((f) => `${f.ratio}:1 (needs ${f.need}) "${f.text}" ${f.tag}`), `${home.id} light ${width} at ${at} of the drift: text below AA contrast, measured`).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), `light ${width} at ${at} of the drift: sideways scroll`).toBe(false);
+      }
     }
   });
 }

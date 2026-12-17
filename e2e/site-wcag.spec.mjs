@@ -4,7 +4,15 @@
    link text out of context; text for pictures; 44px targets.
    bypassCSP lets the test add its own override style sheets (text size, text spacing): nothing else is loaded. */
 import { test, expect } from "@playwright/test";
-import { SITE_PAGES, openSitePage } from "./lib/site.mjs";
+import { SITE_PAGES as DEFAULT_PAGES, SIGNUP_HOME, openSitePage } from "./lib/site.mjs";
+import { startFlagsServer } from "./lib/serve.mjs";
+
+/* Every website page, plus the front page of the one build with the launch-list form switched on (owner, 2026-12-17;
+   e2e/lib/serve.mjs FLAGS_BUILD_ENV), so the form is audited like everything else. */
+const SITE_PAGES = [...DEFAULT_PAGES, SIGNUP_HOME];
+let flags;
+test.beforeAll(async () => { test.setTimeout(240_000); flags = await startFlagsServer(); process.env.E2E_FLAGS_SITE_URL = flags.site; });
+test.afterAll(async () => { await flags?.stop(); });
 
 test.use({ bypassCSP: true });
 
@@ -218,7 +226,7 @@ test("the document basics, link text, text for pictures and 44px targets on ever
         };
       });
       expect(r.lang, p.id).toBe("en");
-      if (width === 390) { expect(titles.has(r.title), `${p.id}: the title "${r.title}" is used by another page`).toBe(false); titles.add(r.title); }
+      if (width === 390 && !p.sameTitleAs) { expect(titles.has(r.title), `${p.id}: the title "${r.title}" is used by another page`).toBe(false); titles.add(r.title); }
       expect(r.h1, p.id).toBe(1);
       expect(r.landmarks, `${p.id}: one header, one main, one footer`).toEqual([1, 1, 1]);
       expect(r.navs.every(Boolean) && new Set(r.navs).size === r.navs.length, `${p.id}: every nav has its own label`).toBe(true);

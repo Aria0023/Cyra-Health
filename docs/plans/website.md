@@ -80,6 +80,16 @@ Rules for the copy:
   me?" answer says exactly that, plus the true caveat that the hosting provider (Render) receives the usual request
   details such as IP address, like any web host. Add a unit or e2e test that fails if any site page references
   another origin or sets a cookie, so the claim stays true.
+  **One written exception (owner, 2026-12-17: "Add it, switched off").** The launch-list email form
+  (`site/pages/home.mjs` launchList) may post to the project's own backend, and only there: only that form, only on the
+  front page, only to `<VITE_API_BASE>/api/marketing/subscribe`, and only in a build with `VITE_SITE_SIGNUP=on` and an
+  https `VITE_API_BASE` (`site/build/app-data.mjs` launchAction). Then, and only then, that page's CSP has
+  `form-action <backend origin>` instead of `form-action 'none'`; every other directive stays (no connect-src, nothing
+  loaded from elsewhere). It is a plain form with no script: nothing is requested until she presses the button, and the
+  site stores nothing. Default builds (the live site today) have no form. Turn-on order: backend on a paid plan with a
+  disk and `DATA_DIR`, `marketing` in `backend/config/app.json`, Resend set up with open and click tracking off, the
+  attorney-approved Privacy Policy published, then the switch. Pinned by `src/lib/site.test.mjs` (both states) and
+  `e2e/site.spec.mjs`, `e2e/site-axe.spec.mjs`, `e2e/site-wcag.spec.mjs` (the flags bundle has it on).
 - Bold lead-ins (`<strong>`) on explanatory paragraphs, as in the app.
 - Preserve 44px targets, focus styles, AA contrast, a skip link, landmarks, one h1 per page, reduced-motion.
   axe clean on every site page, light and dark, at 390 and 1280 px wide.

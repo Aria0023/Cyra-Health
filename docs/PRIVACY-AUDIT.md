@@ -3852,3 +3852,26 @@ gain detail.
 - Portal (owners only): the Email list note "never sold or shared" → "never sold, and never shared for advertising";
   the delete confirm drops "Nothing about it is kept."; the Usage note describes rounding and "hidden" and "the last
   earlier day it used the app".
+
+## The website's launch-list form, built switched off (2026-12-17, docs/plans/website.md)
+
+Flag for attorney review. Owner decision 2026-12-17: "Add it, switched off". The website gains a small email form on its
+front page (`site/pages/home.mjs` launchList) that appears only in a build with `VITE_SITE_SIGNUP=on` and an https
+`VITE_API_BASE`; the live site has no form until the owner turns it on (after the backend disk, the `marketing` module,
+Resend with tracking off and the attorney-approved policy). It is the owner's one written exception to the 2026-11-26
+rule that the site requests nothing from another origin: only this form, only to our own backend, only when on.
+
+- `public/legal/privacy.html` §3 "This website", second paragraph. Added (true with the form off and on): "If this
+  website shows a form to join our email list and you submit it, your browser sends the address you typed to our server
+  (and, like any connection, your IP address), as described under "Our email list" in the table above; the form stores
+  nothing on your device." Nothing removed; the draft banner and every earlier sentence of the section are unchanged
+  ("sets no cookies, stores nothing in your browser and loads nothing from any other company" stays true: a form she
+  submits loads nothing and stores nothing).
+- New website words, shown only when switched on: "Email address" (label), "Join the launch list" (the button: the
+  consent action), "We'll email a link to confirm. News about Solia Health only. Unsubscribe any time. Never sold, never
+  shared for advertising." and a "Privacy Policy" link. Attorney: confirm this as the consent wording (Washington My
+  Health My Data Act; CCPA notice at collection), and "never shared for advertising" (the policy's own words) rather than
+  a bare "never shared", since confirmed addresses are copied to `[EMAIL MARKETING SERVICE]` as a service provider.
+- Unchanged and still true in both states: the notice bar "No cookies. No trackers. This website stores nothing on your
+  device." and the Questions answer "These pages set no cookies and load nothing from other sites."
+

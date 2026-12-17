@@ -53,6 +53,14 @@ services:
       # Leave it unset on Render's own address: the build reads RENDER_EXTERNAL_URL by itself. Set it with a custom domain.
       - key: VITE_SITE_URL
         sync: false
+      # The website's launch-list form (owner 2026-12-17, docs/plans/website.md): "on" (exactly) adds a small email form to
+      # the front page that posts to VITE_API_BASE's /api/marketing/subscribe, and lets that one origin in the page's
+      # form-action. Unset or anything else = no form, and the site requests nothing from another origin. Turn it on LAST:
+      # (1) cyra-backend on Starter with its disk and DATA_DIR, (2) "marketing" in backend/config/app.json, (3) Resend set
+      # up (RESEND_API_KEY, EMAIL_FROM) with open and click tracking off, (4) the attorney-approved Privacy Policy
+      # published; then set it here and rebuild. Public, not a secret.
+      - key: VITE_SITE_SIGNUP
+        sync: false
       - key: VITE_APP_STORE_URL
         sync: false
       - key: VITE_PLAY_STORE_URL

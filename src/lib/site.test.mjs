@@ -20,13 +20,13 @@ import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } f
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
 import { siteDark, mixHex, duskStops, DUSK, siteLight, stageLight, pastelOf, meshTop, themeColors } from "../../site/build/tokens.mjs";
-import { loadAppData, siteUrl } from "../../site/build/app-data.mjs";
+import { loadAppData, siteUrl, launchAction } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
 import { tokensCss } from "../../site/build/tokens.mjs";
 import { claimsMarkdown, CLAIMS_FILE } from "../../site/build/claims.mjs";
 import { LABEL, plain } from "../../site/pages/copy.mjs";
-import { CSP } from "../../site/pages/layout.mjs";
+import { CSP, cspFor } from "../../site/pages/layout.mjs";
 import { PALETTES, SCHEME_TOKENS, STYLE_SHAPE, STYLE_SKINS, stagePalettes, RAMPS, RAMPS_DARK, SOFT_RAMP, FAMILIES } from "./constants.js";
 import { PRO_PRODUCTS, KEEP_LINE, CANCEL_LINES } from "./pricing.js";
 import { TRIAL_DAYS } from "./trial.js";
@@ -312,6 +312,87 @@ test("download buttons: unset says Coming soon and links nowhere; set links the 
   // the support address appears only when set
   assert.ok(!HOME.includes("mailto:"));
   assert.ok(withLinks({ supportEmail: "help@solia.example", supportHref: "mailto:help@solia.example?subject=Solia%20Health%20support" }).includes('<a href="mailto:help@solia.example?subject=Solia%20Health%20support">help@solia.example</a>'));
+});
+
+/* The launch list (owner, 2026-12-17: "Add it, switched off"; docs/plans/website.md, the one written exception to
+   "requests nothing from another origin"). Off unless the build has VITE_SITE_SIGNUP=on AND an https VITE_API_BASE. */
+const LAUNCH_ORIGIN = "https://api.solia.example";
+const LAUNCH_ACTION = `${LAUNCH_ORIGIN}/api/marketing/subscribe`;
+const withLaunch = (action) => renderPages({ ...D, launch: { action } });
+
+test("launch list: the switch needs both values, and only a bare https origin; the repository's default is off", () => {
+  assert.deepEqual(D.launch, { action: "" }, "the repository's defaults: no form");
+  assert.equal(launchAction("on", LAUNCH_ORIGIN), LAUNCH_ACTION);
+  assert.equal(launchAction(" on ", `${LAUNCH_ORIGIN}/`), LAUNCH_ACTION, "a trailing slash is the same origin");
+  for (const [on, base] of [
+    ["", LAUNCH_ORIGIN], [undefined, LAUNCH_ORIGIN], ["true", LAUNCH_ORIGIN], ["ON", LAUNCH_ORIGIN], ["1", LAUNCH_ORIGIN], ["off", LAUNCH_ORIGIN], // the address alone never turns it on
+    ["on", ""], ["on", undefined], ["on", "http://api.solia.example"], ["on", "//api.solia.example"], ["on", "api.solia.example"], ["on", "https://localhost"],
+    ["on", "https://api.solia.example/v1"], ["on", "https://api.solia.example?x=1"], ["on", "https://api.solia.example#x"], ["on", "https://user:pw@api.solia.example"], ["on", "javascript:alert(1)"],
+  ]) assert.equal(launchAction(on, base), "", `${on} + ${base}: off`);
+  // off: no form, no input, no off-origin action, the strict policy on every page (byte for byte the same pages)
+  for (const { rel, html } of PAGES) {
+    assert.ok(!/<form\b|<input\b|<label\b|\saction="/.test(html), `${rel}: a form while the switch is off`);
+    assert.ok(html.includes(`content="${CSP}"`) && CSP.endsWith("form-action 'none'"), `${rel}: form-action 'none'`);
+  }
+  assert.deepEqual(withLaunch("").map((p) => p.html), PAGES.map((p) => p.html), "an empty action renders exactly the default pages");
+  assert.equal(cspFor(""), CSP);
+});
+
+test("launch list on: one plain form on the front page, posting to our backend only, and the policy allows exactly that origin", () => {
+  const pages = withLaunch(LAUNCH_ACTION);
+  const home = pages.find((p) => p.rel === "index.html").html;
+  // every other page is unchanged
+  for (const p of pages.filter((x) => x.rel !== "index.html")) assert.equal(p.html, page(p.rel).html, `${p.rel} changes`);
+  // exactly one form, in the closing band, after the store lines
+  assert.equal((home.match(/<form\b/g) || []).length, 1);
+  const form = home.slice(home.indexOf("<form"), home.indexOf("</form>") + 7);
+  assert.ok(home.indexOf("<form") > home.indexOf('id="close-h"') && home.indexOf("<form") < home.indexOf("<footer"), "in the closing band");
+  assert.ok(form.startsWith(`<form class="launch" method="post" action="${LAUNCH_ACTION}" enctype="application/x-www-form-urlencoded" accept-charset="utf-8">`), form.slice(0, 200));
+  // the fields: the backend reads `email` and the honeypot `company` (backend/src/modules/marketing/index.js POST /subscribe)
+  const inputs = [...form.matchAll(/<input\b[^>]*>/g)].map((m) => m[0]);
+  assert.deepEqual(inputs.map((i) => i.match(/\sname="([^"]+)"/)[1]), ["email", "company"]);
+  assert.match(read("backend/src/modules/marketing/index.js"), /router\.post\("\/subscribe"[\s\S]*?b\.email[\s\S]*?b\.company/, "the backend reads those two names");
+  const email = inputs[0];
+  for (const a of ['id="launch-email"', 'type="email"', 'autocomplete="email"', " required", 'aria-describedby="launch-note"']) assert.ok(email.includes(a), `email input: ${a}`);
+  assert.ok(form.includes('<label for="launch-email">Email address</label>'), "the label is tied to the input");
+  assert.ok(form.includes('<p class="fine" id="launch-note">'), "the note it describes");
+  assert.ok(!/placeholder=|autofocus|checked/.test(form), "no placeholder, no autofocus, nothing pre-ticked");
+  // the honeypot: hidden from everyone (display:none, never off-screen), out of the Tab order, never filled by the browser
+  assert.match(form, /<div class="launch-hp" hidden><label for="launch-company">Leave this empty<\/label> <input id="launch-company" name="company" type="text" tabindex="-1" autocomplete="off"><\/div>/);
+  assert.match(CSS, /\.launch-hp, \.launch-hp\[hidden\] \{ display: none; \}/);
+  // one submit button, its words the consent action; the sentence under it, with the policy link
+  assert.deepEqual([...form.matchAll(/<button\b[^>]*>([^<]*)<\/button>/g)].map((m) => [m[0].includes('type="submit"'), m[1]]), [[true, "Join the launch list"]]);
+  assert.equal(plain(form.match(/<p class="fine" id="launch-note">[\s\S]*?<\/p>/)[0]), "We'll email a link to confirm. News about Solia Health only. Unsubscribe any time. Never sold, never shared for advertising. Privacy Policy");
+  assert.ok(form.includes('<a href="/legal/privacy.html">Privacy Policy</a>'));
+  assert.ok(!/<script/.test(form) && !/\son[a-z]+=/.test(form), "no script");
+  // the policy: form-action is exactly the backend's origin; nothing else changes
+  const meta = home.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)[1];
+  assert.equal(meta, CSP.replace("form-action 'none'", `form-action ${LAUNCH_ORIGIN}`));
+  assert.equal(meta, cspFor(LAUNCH_ORIGIN));
+  const dirs = (p) => Object.fromEntries(p.split("; ").map((d) => [d.split(" ")[0], d]));
+  const on = dirs(meta), off = dirs(CSP);
+  assert.deepEqual(Object.keys(on), Object.keys(off), "the same directives");
+  for (const k of Object.keys(off)) if (k !== "form-action") assert.equal(on[k], off[k], k);
+  assert.equal(on["form-action"], `form-action ${LAUNCH_ORIGIN}`);
+  assert.ok(!("connect-src" in on) && on["default-src"] === "default-src 'none'", "still no fetch or XHR to anywhere");
+  // every other reference on the page is still this origin; the only one that leaves it is the form's action
+  const away = [...home.matchAll(/\s(href|src|srcset|action|data|poster)="([^"]*)"/g)].filter(([, , u]) => !(u.startsWith("/") && !u.startsWith("//")) && !u.startsWith("#") && !u.startsWith("mailto:"));
+  assert.deepEqual(away.map(([, a, u]) => `${a}=${u}`), [`action=${LAUNCH_ACTION}`]);
+  // every word is in the register with a real source (the register test covers the default pages)
+  const claims = pages.find((p) => p.rel === "index.html").claims;
+  for (const t of ["Email address", "Join the launch list", "Leave this empty"]) assert.ok(claims.some((c) => c.text === t), t);
+  let rest = plain(form);
+  for (const c of [...claims].sort((a, b) => b.text.length - a.text.length)) rest = rest.split(c.text).join(" ");
+  assert.equal(rest.replace(/[\s.,;:()→]+/g, ""), "", "the form shows no word outside the register");
+  for (const c of claims.filter((x) => plain(form).includes(x.text))) if (c.source !== LABEL) for (const part of c.source.split(/; (?![^()]*\))/)) assert.ok(fs.existsSync(path.join(ROOT, part.split(/[ :,]/)[0])), part);
+  const note = claims.find((c) => c.text.startsWith("We'll email a link to confirm."));
+  assert.ok(note && note.source.includes("backend/src/modules/marketing/index.js") && note.source.includes("public/legal/privacy.html"));
+  // the sentence is literally what the backend and the policy say
+  const policy = plain(read("public/legal/privacy.html"));
+  assert.ok(policy.includes("We never sell the list, never share it for advertising"));
+  assert.ok(read("backend/src/modules/marketing/index.js").includes("To confirm, open this link within 48 hours"));
+  // the copy rules still hold with the form shown
+  assert.ok(!/guarantee|\bbest\b(?! value)|consent/i.test(plain(form)));
 });
 
 test("prices, plan lines and the cancel and keep lines are the app's own, never retyped", () => {

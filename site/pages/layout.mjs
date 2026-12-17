@@ -5,6 +5,10 @@ import { LABEL, escAttr } from "./copy.mjs";
 /* Nothing but this site's own files may load, and no form can post anywhere: the browser enforces "requests nothing from
    another origin" even if a later edit slips a link in. */
 export const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'";
+/* The one written exception (owner, 2026-12-17, docs/plans/website.md): when the build turns the launch-list form on
+   (site/build/app-data.mjs launchAction), the front page's policy lets a form post to our own backend's origin, and to
+   nothing else. Every other directive is unchanged: still no connect-src, no script, style or font from elsewhere. */
+export const cspFor = (formOrigin = "") => (formOrigin ? CSP.replace("form-action 'none'", `form-action ${formOrigin}`) : CSP);
 
 const SRC_BRAND = "docs/brand/README.md the product's name";
 
@@ -13,14 +17,14 @@ export const hrefFor = (ctx, page, fallback) => (ctx.pages.includes(page) ? `/${
 
 /* On the front page go.js comes first in <head>, before the stylesheet and the font preloads: someone who already uses the
    app is sent on as early as the browser can run a script, and nothing has been drawn yet. */
-export function head(ctx, c, { title, titleSource = LABEL, description, redirect = false, noindex = false, extra = "" }) {
+export function head(ctx, c, { title, titleSource = LABEL, description, redirect = false, noindex = false, extra = "", formOrigin = "" }) {
   const { theme, assets } = ctx;
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta http-equiv="Content-Security-Policy" content="${escAttr(cspFor(formOrigin))}">
 ${redirect ? `<script src="${assets.go}"></script>\n` : ""}<meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="${theme.light}" media="(prefers-color-scheme: light)">
