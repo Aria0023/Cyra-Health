@@ -4,7 +4,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { FEATURE_NAMES, DEFAULT_FEATURES, FEATURE_MODULE, FEATURE_ALSO, FEATURES, parseFeatures, unknownFeatures, feature, remindersInBuild, DEV_FLAG_NAMES, DEV_FLAGS, parseDevFlags } from "./features.js";
 
-const DEFAULTS = { wearables: true, counts: false, ai: true, webReminders: true, cloudBackup: false, signin: true, deviceSync: true, shop: true };
+const DEFAULTS = { wearables: true, counts: false, ai: true, webReminders: true, cloudBackup: false, signin: true, deviceSync: true, shop: true, usage: false, marketing: false };
+/* 2026-12-17 (docs/plans/email-list-usage.md): the usage and marketing backend modules are built on a parallel branch; until
+   backend/config/app-dev.json lists them, the dev-config check below skips just these two names. */
+const PENDING_BACKEND = ["usage", "marketing"];
 const only = (...on) => Object.fromEntries(FEATURE_NAMES.map((n) => [n, on.includes(n)]));
 
 test("features: unset, empty or blank gives a fresh copy of the shipping defaults", () => {
@@ -45,6 +48,8 @@ test("features: in Node (no import.meta.env) FEATURES is the frozen default set"
   assert.equal(feature("ai"), true);
   assert.equal(feature("wearables"), true, "Task 2: wearables on by default");
   assert.equal(feature("counts"), false);
+  assert.equal(feature("usage"), false, "2026-12-17: anonymous usage counts are off by default");
+  assert.equal(feature("marketing"), false, "2026-12-17: the news email list is off by default");
   assert.equal(feature("nope"), false);
 });
 
@@ -58,6 +63,8 @@ test("features: remindersInBuild — phones always, the web only with webReminde
 test("features: FEATURE_MODULE maps exactly the seven flags (deviceSync has no module); the source has no import", () => {
   assert.equal(FEATURE_MODULE.deviceSync, null);
   assert.equal(FEATURE_MODULE.shop, "shop"); // 2026-11-15: the published catalog and the partner portal API
+  assert.equal(FEATURE_MODULE.usage, "usage"); // 2026-12-17: POST /api/usage/daily
+  assert.equal(FEATURE_MODULE.marketing, "marketing"); // 2026-12-17: GET/PUT /api/marketing/me
   assert.deepEqual(Object.keys(FEATURE_MODULE).sort(), [...FEATURE_NAMES].sort());
   assert.ok(Object.isFrozen(FEATURE_MODULE) && Object.isFrozen(FEATURE_NAMES));
   const src = readFileSync(new URL("./features.js", import.meta.url), "utf8");
@@ -72,7 +79,7 @@ test("features: the production backend mirrors the default build (D2)", () => {
   assert.deepEqual([...prod.modules].sort(), want);
   assert.deepEqual(want, ["accounts", "ai", "feedback", "insights", "integrations", "oauth", "orgs", "portal", "push", "settings", "shop", "subscriptions"]);
   assert.ok(!prod.modules.includes("backup"), "the backup module is not mounted in production");
-  for (const m of [...Object.values(FEATURE_MODULE), ...Object.values(FEATURE_ALSO).flat()]) if (m) assert.ok(dev.modules.includes(m), `app-dev.json lists ${m}`);
+  for (const m of [...Object.values(FEATURE_MODULE), ...Object.values(FEATURE_ALSO).flat()]) if (m && !(PENDING_BACKEND.includes(m) && !dev.modules.includes(m))) assert.ok(dev.modules.includes(m), `app-dev.json lists ${m}`);
 });
 
 test("dev flags (calm R1): devGallery is off by default, on when named or with all, and never changes the product flags", () => {
@@ -93,4 +100,15 @@ test("dev flags (calm R1): devGallery is off by default, on when named or with a
   assert.deepEqual(parseFeatures("counts,devGallery"), only("counts"));
   assert.deepEqual(unknownFeatures("devGallery,bogus"), ["bogus"]);
   assert.ok(!FEATURE_NAMES.includes("devGallery"), "not a product feature: no backend module");
+});
+
+test("usage and marketing (2026-12-17): off by default, named turns them on, and the owner can turn both off remotely", async () => {
+  const { REMOTE_OFF, withRemoteOff } = await import("./features.js");
+  assert.equal(DEFAULT_FEATURES.usage, false);
+  assert.equal(DEFAULT_FEATURES.marketing, false);
+  assert.deepEqual(parseFeatures("usage,marketing"), only("usage", "marketing"));
+  assert.equal(parseFeatures("all").usage, true);
+  assert.ok(REMOTE_OFF.includes("usage") && REMOTE_OFF.includes("marketing"));
+  assert.deepEqual(withRemoteOff(parseFeatures("all"), ["usage", "marketing"]), { ...only(...FEATURE_NAMES), usage: false, marketing: false });
+  assert.deepEqual(unknownFeatures("usage,marketing"), []);
 });

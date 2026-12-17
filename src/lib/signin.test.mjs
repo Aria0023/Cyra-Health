@@ -66,3 +66,22 @@ test("signin: while sign-in is off the skip says \"Continue for now\" and You sa
   assert.equal(youAccountLine("optional"), SIGNIN_COPY.noneLine);
   assert.match(SIGNIN_COPY.youNone, /^Sign-in isn't switched on in this version yet\./);
 });
+
+test("news emails (2026-12-17): the account lists name the news list only when it's offered; nothing is removed", async () => {
+  const { SIGNIN_COPY: S, SIGNIN_NEWS_COPY: N, sharedFor, sharedShortFor, cardHoldsFor, deleteBodyFor } = await import("./signin.js");
+  assert.equal(sharedFor(false), S.shared);
+  assert.equal(sharedShortFor(false), S.sharedShort);
+  assert.equal(cardHoldsFor(false), S.cardHolds);
+  assert.equal(deleteBodyFor(false), S.deleteBody);
+  const list = sharedFor(true);
+  assert.equal(list.length, S.shared.length + 1);
+  assert.equal(list[0], S.shared[0]);
+  assert.match(list[1], /news list/);
+  assert.ok(list[5].startsWith(S.shared[4]), "the email provider line keeps its words and adds the news emails");
+  for (const s of S.shared.filter((_, i) => i !== 4)) assert.ok(list.includes(s), `kept: ${s}`);
+  assert.match(cardHoldsFor(true), /whether you asked for news emails/);
+  assert.match(cardHoldsFor(true), /and any feedback you sent with "It's OK to reply to me" on/);
+  assert.match(deleteBodyFor(true), /your email on the news list/);
+  assert.match(deleteBodyFor(true), /isn't touched/);
+  assert.ok(!/anonymous|we don't know who you are/i.test(JSON.stringify(N)));
+});

@@ -78,6 +78,9 @@ const STAYS = {
   terra: "your Fitbit, Garmin or Whoop account stays connected until you remove Solia Health (it may be listed as Cyra, Heard Health or Terra) in that account's connected apps; until then Terra keeps sending that account's new readings to Solia Health's server, where each day waits up to 7 days for a device that will never collect it and is then deleted",
   reminders: "Solia Health's server keeps this browser's push address and its keys, the reminder days and time you chose, your time zone and the last day it sent a reminder, until the browser's push service reports the address gone (no reminder will be shown here)",
 };
+// 2026-12-17 (lib/marketing.js): with the news list in this build, what stays with the account names it too.
+const STAYS_ACCOUNT_NEWS = "your Solia Health account (how you signed in, your email and name, and your email on the news list if you asked for news emails) stays on Solia Health's server; sign in again the same way and delete it in You → Plan & account";
+const staysFor = (name) => (name === "account" && FEATURES.marketing && FEATURES.signin ? STAYS_ACCOUNT_NEWS : STAYS[name]);
 const andList = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
 
 /* The Delete everything confirm: the question card, then, when the server steps couldn't all be confirmed, the
@@ -98,7 +101,7 @@ export function WipeConfirm({ onWipe, keepsWeekNote = false, onCancel, panelId =
     return (
       <div className="plaincard" id={panelId} style={{ marginTop: 10 }} role="alert">
         <p className="plain"><b>Your check-ins, notes and settings haven't been deleted.</b>{blocked.ended.length ? ` Already done: ${andList(blocked.ended.map((k) => ENDED[k]).filter(Boolean))}.` : ""} {["network", "refused", "nokey"].map((kind) => { const steps = blocked.failed.filter((f) => f.kind === kind).map((f) => f.name); return steps.length ? failLine(kind, steps) : ""; }).filter(Boolean).join(" ")} Or delete on this device anyway.</p>
-        <p className="rfoot" style={{ marginTop: 0 }}>If you delete anyway, {andList(blocked.failed.map((f) => STAYS[f.name]).filter(Boolean))}.</p>
+        <p className="rfoot" style={{ marginTop: 0 }}>If you delete anyway, {andList(blocked.failed.map((f) => staysFor(f.name)).filter(Boolean))}.</p>
         {blocked.failed.some((f) => f.kind !== "nokey") && <button className="cta" disabled={wiping} onClick={() => runWipe({})}>{wiping ? "Trying…" : "Try again"}</button>}
         <button className="cta stopbtn" disabled={wiping} onClick={() => runWipe({ force: true })}>{wiping ? "Deleting…" : "Delete on this device anyway"}</button>
         <button className="ghostbtn" disabled={wiping} onClick={() => { setBlocked(null); onCancel?.(); }}>Keep my data</button>

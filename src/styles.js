@@ -487,6 +487,8 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .socialbtn:disabled { opacity:.6; }
 .signin { display:grid; gap:12px; margin-top:14px; }
 .signin-list { display:grid; gap:10px; }
+.signin-news { display:grid; gap:6px; } .signin-news .consentopt { min-height:48px; align-items:center; } .signin-news-d { margin:0 2px; }
+.newsrow .errhint, .newsrow .newsline { margin:8px 0 0; } .usage-look { min-height:44px; margin-top:6px; }
 .signinbtn { min-height:52px; display:flex; align-items:center; justify-content:center; gap:10px; width:100%; border:1.5px solid var(--line); background:var(--card); border-radius:var(--r-card); padding:12px 16px; font:700 16px var(--ff-body); color:var(--ink); cursor:pointer; }
 .signinbtn.apple { background:var(--ink); color:var(--paper); border-color:var(--ink); }
 .signinbtn:disabled { opacity:.55; cursor:not-allowed; }

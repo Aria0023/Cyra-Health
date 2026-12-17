@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
 import Details from "./Details.jsx";
 import { Sheet } from "./ui/index.js";
-import { PROVIDERS, SIGNIN_COPY as C, canSkip, skipLabel, cleanCode, isEmailAddress, whoLine } from "../lib/signin.js";
+import { PROVIDERS, SIGNIN_COPY as C, canSkip, skipLabel, cleanCode, isEmailAddress, whoLine, sharedFor, sharedShortFor } from "../lib/signin.js";
+import { NEWS_COPY } from "../lib/marketing.js";
 import { GUEST_COPY as G } from "../lib/guest.js";
 
 /* The sign-in choices (Task 1): Apple, Google, Facebook, then email, in that order (Apple first: App Store). Used as
@@ -14,8 +15,11 @@ import { GUEST_COPY as G } from "../lib/guest.js";
    passes `guest` ({ hours, story, onTry }) and the step also offers "Try it first", a real skip, with the whole story in
    one line. The gate and the in-app "Create your account" sheet (GuestCreateSheet) never pass it: no skip there.
    Nothing here sends anything by itself: onProvider / onEmailStart / onEmailVerify (App.jsx) make the requests, each
-   after her tap. The email and the code live only in this component's state until she sends them. */
-export default function SignInStep({ mode, providers = {}, busy = null, signedIn = null, onProvider, onEmailStart, onEmailVerify, onSkip, onRetry, guest = null }) {
+   after her tap. The email and the code live only in this component's state until she sends them.
+   News emails (2026-12-17, lib/marketing.js): with `news` ({ on, set }, only in a build with the marketing flag, a server and
+   sign-in) an UNTICKED box "Email me news from Solia Health" sits above the choices, with one plain sentence on what it
+   means. Ticking it sends nothing: App.jsx applies it once, after the sign-in it was ticked for (PUT /api/marketing/me). */
+export default function SignInStep({ mode, providers = {}, busy = null, signedIn = null, onProvider, onEmailStart, onEmailVerify, onSkip, onRetry, guest = null, news = null }) {
   const uid = useId();
   const [emailOpen, setEmailOpen] = useState(false);
   const [email, setEmail] = useState("");
@@ -64,6 +68,15 @@ export default function SignInStep({ mode, providers = {}, busy = null, signedIn
       )}
       {live && (
         <>
+          {news && (
+            <div className="signin-news">
+              <button type="button" role="checkbox" aria-checked={news.on === true} aria-describedby={`${uid}-news-d`} className={`consentopt ${news.on === true ? "on" : ""}`} disabled={!!busy || working} onClick={() => news.set(news.on !== true)}>
+                <span className="ckbox" aria-hidden="true">{news.on === true ? "✓" : ""}</span>
+                <span><b>{NEWS_COPY.box}</b></span>
+              </button>
+              <p className="hint signin-news-d" id={`${uid}-news-d`}>{NEWS_COPY.boxHint}</p>
+            </div>
+          )}
           <div className="signin-list" role="group" aria-label={C.title}>
             {PROVIDERS.map(([id, label]) => (
               <button key={id} type="button" className={`signinbtn ${id}`} disabled={!!busy || working || providers[id] !== true} aria-describedby={providers[id] !== true ? `${uid}-${id}-off` : undefined} onClick={() => onProvider(id, label)}>
@@ -115,10 +128,10 @@ export default function SignInStep({ mode, providers = {}, busy = null, signedIn
           <button type="button" className="ghostbtn" disabled={!!busy || working} onClick={() => { guest.onTry?.(); onSkip?.(); }}>{G.tryFirst}</button>
         </div>
       )}
-      {mode !== "none" && <p className="hint signin-sharedshort">{C.sharedShort}</p>}
+      {mode !== "none" && <p className="hint signin-sharedshort">{sharedShortFor(!!news)}</p>}
       {mode !== "none" && (
         <Details label={C.sharedLab}>
-          <ul>{C.shared.map((s) => <li key={s}>{s}</li>)}</ul>
+          <ul>{sharedFor(!!news).map((s) => <li key={s}>{s}</li>)}</ul>
         </Details>
       )}
     </div>
