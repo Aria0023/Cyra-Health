@@ -35,13 +35,19 @@
    (only) for an anonymous daily total, unless she turned it off (lib/shopTaps.js). Off, the shop and every link to it
    are gone, and no tap is sent.
 
+   usage and marketing (2026-12-17, docs/plans/email-list-usage.md) are the ninth and tenth, both OFF by default and both
+   need a server. usage → usage: "Share anonymous usage counts" (lib/usage.js), an opt-in that sends, at most once a day,
+   which of the app's main screens were opened on the last earlier day she used the app, the build, the platform and Free or Pro. marketing →
+   marketing: the unticked "Email me news from Solia Health" box at sign-in and its switch in You → Plan & account
+   (lib/marketing.js); it also needs sign-in. Both are turned on only once the backend has persistent storage.
+
    Pure, with NO imports: Node (unit tests, vite.config.js) imports this file, where import.meta.env is
    undefined; the optional chaining below keeps it importable there, and Vite still inlines the value. */
 
-export const FEATURE_NAMES = Object.freeze(["wearables", "counts", "ai", "webReminders", "cloudBackup", "signin", "deviceSync", "shop"]);
-export const DEFAULT_FEATURES = Object.freeze({ wearables: true, counts: false, ai: true, webReminders: true, cloudBackup: false, signin: true, deviceSync: true, shop: true });
+export const FEATURE_NAMES = Object.freeze(["wearables", "counts", "ai", "webReminders", "cloudBackup", "signin", "deviceSync", "shop", "usage", "marketing"]);
+export const DEFAULT_FEATURES = Object.freeze({ wearables: true, counts: false, ai: true, webReminders: true, cloudBackup: false, signin: true, deviceSync: true, shop: true, usage: false, marketing: false });
 /** The backend module each server feature needs; null for a feature that never touches a server (deviceSync). */
-export const FEATURE_MODULE = Object.freeze({ wearables: "integrations", counts: "pulse", ai: "ai", webReminders: "push", cloudBackup: "backup", signin: "accounts", deviceSync: null, shop: "shop" });
+export const FEATURE_MODULE = Object.freeze({ wearables: "integrations", counts: "pulse", ai: "ai", webReminders: "push", cloudBackup: "backup", signin: "accounts", deviceSync: null, shop: "shop", usage: "usage", marketing: "marketing" });
 /** Further backend modules a server feature also needs: sign-in with Apple, Google or Facebook runs through oauth; the
     shop's partner portal page (where its catalog is edited) is the portal module, and the portal's subscriptions part
     (promotions the app downloads with GET /api/promotions/active, Pro grants, partner codes) is the subscriptions module;
@@ -100,7 +106,7 @@ export function parseDevFlags(raw) {
    sign-in, the on-device sources and the encrypted backup never are (someone could be cut off from her account or her
    backup). The list comes from the copy of the app config this device last downloaded (lib/appConfigBoot.js puts it on
    globalThis.__soliaAppConfig before this module runs), so a change applies from the next start of the app. */
-export const REMOTE_OFF = Object.freeze(["ai", "shop", "wearables", "webReminders", "counts"]);
+export const REMOTE_OFF = Object.freeze(["ai", "shop", "wearables", "webReminders", "counts", "usage", "marketing"]);
 /** flags with the names in `off` (only REMOTE_OFF names) turned off; never turns anything on. */
 export const withRemoteOff = (flags, off) => {
   const out = { ...flags };

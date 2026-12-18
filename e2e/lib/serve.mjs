@@ -27,6 +27,14 @@ export const BUILD_ENV = Object.freeze({ VITE_DEMO_WEARABLES: "true", VITE_DEMO_
 export const API_BASE = "https://api.solia.test";
 export const API_DIST = process.env.E2E_API_DIST || "dist-e2e-api";
 export const API_BUILD_ENV = Object.freeze({ VITE_API_BASE: API_BASE, VITE_FEATURES: "proDev", VITE_SITE_URL: "", RENDER_EXTERNAL_URL: "", CYRA_SKIP_POLICY_FETCH: "1" });
+/* The third bundle (dist-e2e-flags/, 2026-12-17, docs/plans/email-list-usage.md): the API bundle's shipping defaults plus the
+   two features that are off by default, usage and marketing, for e2e/usage*.spec.mjs and e2e/marketing-optin*.spec.mjs. Built
+   on demand by those specs (startFlagsServer below), once per Playwright run, so every other spec's builds are unchanged.
+   It is also the one bundle whose website has the launch-list form switched on (VITE_SITE_SIGNUP=on, posting to API_BASE;
+   owner 2026-12-17, docs/plans/website.md), for the on-state checks in e2e/site*.spec.mjs; the other two bundles prove it is
+   absent by default, and absent with VITE_API_BASE alone. */
+export const FLAGS_DIST = process.env.E2E_FLAGS_DIST || "dist-e2e-flags";
+export const FLAGS_BUILD_ENV = Object.freeze({ ...API_BUILD_ENV, VITE_FEATURES: "wearables,ai,webReminders,signin,deviceSync,shop,usage,marketing,proDev", VITE_SITE_SIGNUP: "on" });
 const npx = process.platform === "win32" ? "npx.cmd" : "npx";
 
 const run = (cmd, args, env) => new Promise((resolve, reject) => {
@@ -66,10 +74,24 @@ export async function buildRootApp({ distName = ROOT_DIST, env = BUILD_ENV } = {
   return dist;
 }
 
+/** The flags bundle, built at most once per Playwright run (globalSetup's E2E_RUN_ID, written next to the build), then served.
+    Resolves { url, site, stop } like startServer. */
+export async function startFlagsServer() {
+  const dist = path.join(ROOT, FLAGS_DIST);
+  const mark = path.join(dist, ".e2e-run");
+  const run = process.env.E2E_RUN_ID || "";
+  const fresh = run && fs.existsSync(mark) && fs.readFileSync(mark, "utf8") === run && fs.existsSync(path.join(dist, "app", "index.html"));
+  if (fresh) { const s = await serveStatic({ root: dist }); return { url: `${s.url}/app`, site: s.url, stop: s.stop }; }
+  const out = await startServer({ distName: FLAGS_DIST, env: FLAGS_BUILD_ENV });
+  if (run) fs.writeFileSync(mark, run);
+  return out;
+}
+
 /* Playwright globalSetup: start, publish the URL, return the teardown. */
 export default async function globalSetup() {
   const a = await startServer();
   const b = await startServer({ distName: API_DIST, env: API_BUILD_ENV });
+  process.env.E2E_RUN_ID = String(Date.now());
   process.env.E2E_URL = a.url;
   process.env.E2E_API_URL = b.url;
   process.env.E2E_SITE_URL = a.site;

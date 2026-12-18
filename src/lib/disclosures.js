@@ -28,6 +28,11 @@ const on = (list) => list.filter(Boolean);
 /** What Delete everything also does, or "" when nothing: "turns off reminders and disconnects Oura and Fitbit/Garmin/Whoop". */
 export const deleteAlso = (f, native) => on([remindersInBuild(native, f) && "turns off reminders", f.wearables && "disconnects Oura and Fitbit/Garmin/Whoop"]).join(" and ");
 
+/* 2026-12-17 (docs/plans/email-list-usage.md): the news list (marketing flag, with sign-in) and anonymous usage counts (usage flag). */
+export const NEWS_KEEPS = "If you ask for news emails, it keeps your account email on its news list, with the day you agreed, until you turn them off or delete your account.";
+const NEWS_ITEM = "News emails: your account email on Solia Health's news list, with the day you agreed.";
+const NUM = ["", "One", "Two", "Three"];
+
 /* ---------- registration, step 1: "What Cyra's server sees" ---------- */
 /** The bullets. With no server (VITE_API_BASE unset) no optional choice can reach one, so only the
     three that hold in every build remain. */
@@ -38,20 +43,27 @@ export function serverSees(f, server = true, accounts = false) {
     "An encrypted backup keeps your name, email and other sign-up answers, except your ZIP and age band.",
     signin ? "Anonymous Mode keeps your name and email off this device's record. Your account still has the email you signed in with, if the service shared one." : "Anonymous Mode skips your name and email entirely.",
     signin
-      ? `If you sign in, Solia Health's server keeps your account: how you signed in, your email and your name if the service shares it, and the last day you used your account. It keeps no profile of you: no age, health history or check-ins. If you use Pro's AI, it also counts how many questions and meal photos you sent this month, never what they said or showed. If you send feedback from You → Help & about with "It's OK to reply to me" on, it keeps that message with your account.${accounts ? " If you also make the optional backup account, it keeps your encrypted backup, which it can't read, and a one-way hash of that email." : ""}`
+      ? `If you sign in, Solia Health's server keeps your account: how you signed in, your email and your name if the service shares it, and the last day you used your account. It keeps no profile of you: no age, health history or check-ins. If you use Pro's AI, it also counts how many questions and meal photos you sent this month, never what they said or showed. If you send feedback from You → Help & about with "It's OK to reply to me" on, it keeps that message with your account.${f.marketing ? ` ${NEWS_KEEPS}` : ""}${accounts ? " If you also make the optional backup account, it keeps your encrypted backup, which it can't read, and a one-way hash of that email." : ""}`
       : accounts && server
       ? "Solia Health's servers keep no profile of you in either mode: no age, health history or check-ins. If you later make the optional account, they keep only your encrypted backup, which they can't read, and a one-way hash of your email."
       : "Solia Health's servers keep no account and no profile of you in either mode: no age, health history or check-ins.",
   ];
   if (!server) return out;
-  const n = [f.counts, f.ai, f.webReminders, f.wearables, f.signin].filter(Boolean).length;
+  const news = !!f.marketing && signin;
+  const n = [f.counts, f.ai, f.webReminders, f.wearables, f.signin, f.usage, news].filter(Boolean).length;
   if (n >= 2) out.push("A few optional choices send a little to Solia Health's server, and each one says exactly what before you turn it on.");
   else if (n === 1) out.push("One optional choice sends a little to Solia Health's server, and it says exactly what before you turn it on.");
   const keep = on([
     f.webReminders && "Browser reminders: this browser's push address and its encryption keys, your reminder days, time and time zone, and the last day a reminder went out.",
     f.wearables && "Fitbit/Garmin/Whoop sync: new readings, held up to 7 days until this device collects them.",
   ]);
-  if (keep.length === 2) {
+  if (news) {
+    // News emails also keep a little while they're on; turning them off doesn't retry by itself, so that is said apart.
+    const all = [...keep, NEWS_ITEM];
+    out.push(all.length === 1 ? `${n >= 2 ? "One of them keeps" : "It keeps"} a little there while it's on. ${all[0]}` : `${NUM[all.length]} of them keep a little there while they're on. ${all.join(" ")}`);
+    if (keep.length) out.push(`Turning one off erases it from Solia Health's server. If the server can't be reached then, Solia Health keeps asking until it confirms${f.wearables ? ", and Delete everything tells you if anything stays connected." : "."}`);
+    out.push(keep.length ? "News emails stay on until the server confirms you turned them off, so if it can't be reached, try again later." : "Turning news emails off takes your email off the list once the server confirms it; if it can't be reached, they stay on until you try again.");
+  } else if (keep.length === 2) {
     out.push(`Two of them keep a little there while they're on. ${keep.join(" ")}`);
     out.push("Turning one off erases it from Solia Health's server. If the server can't be reached then, Solia Health keeps asking until it confirms, and Delete everything tells you if anything stays connected.");
   } else if (keep.length === 1) {
@@ -59,6 +71,7 @@ export function serverSees(f, server = true, accounts = false) {
     out.push(`Turning it off erases it from Solia Health's server. If the server can't be reached then, Solia Health keeps asking until it confirms${f.wearables ? ", and Delete everything tells you if anything stays connected." : "."}`);
   }
   if (f.counts) out.push("If you choose to share weekly counts, they're added to anonymous weekly totals that stay on the server.");
+  if (f.usage) out.push("If you choose to share anonymous usage counts, they're added to daily usage totals that stay on the server, with no account or device id.");
   if (f.signin && f.wearables) out.push("Signing in with Apple, Google or Facebook, and Oura connect, leave what the service sent there in memory for 5 minutes at most, until this device collects it.");
   else if (f.signin) out.push("Signing in with Apple, Google or Facebook leaves what the service sent there in memory for 5 minutes at most, until your account is made.");
   else if (f.wearables) out.push("Oura connect leaves your Oura access there for 5 minutes at most.");
@@ -77,7 +90,7 @@ export function consentDeleteFact(f, native) {
 
 /** "The details" under the consent card (nulls dropped). */
 export function consentDetails(f, native) {
-  const send = on([f.counts && "weekly counts", f.ai && "Solia Health's AI", f.wearables && "wearable syncs"]);
+  const send = on([f.counts && "weekly counts", f.usage && "anonymous usage counts", f.ai && "Solia Health's AI", f.wearables && "wearable syncs"]);
   const li1 = send.length >= 2 ? `Features that send something: ${andList(send)}. Each one tells you what it sends before you turn it on.`
     : send.length === 1 ? `A feature that sends something: ${send[0]}. It tells you what it sends before you turn it on.` : null;
   const li2 = "Taking it out yourself means a doctor summary you open in email or copy, an appointment PDF, POTS report or spreadsheet you save or share, which isn't locked, or a backup file you save, which stays locked with your passphrase.";
@@ -85,7 +98,7 @@ export function consentDetails(f, native) {
     : f.wearables ? "If Delete everything can't confirm that Oura and Fitbit/Garmin/Whoop are disconnected, Solia Health tells you what did and didn't happen, and keeps your record on this device until you choose."
     : f.webReminders && !native ? "If Delete everything can't confirm that reminders are off, Solia Health tells you what did and didn't happen, and keeps your record on this device until you choose."
     : null;
-  const gone = on([f.counts && "anonymous counts you shared stay counted", f.ai && "questions and meal photos already sent to Solia Health's AI stay with Anthropic for a limited time under its own terms", f.wearables && "readings Terra already collected stay under Terra's policy"]);
+  const gone = on([f.counts && "anonymous counts you shared stay counted", f.usage && "usage counts already sent stay in the daily totals", f.ai && "questions and meal photos already sent to Solia Health's AI stay with Anthropic for a limited time under its own terms", f.wearables && "readings Terra already collected stay under Terra's policy"]);
   const li4 = gone.length ? `Deleting can't pull back what already left: ${oxfordList(gone)}.` : null;
   return on([li1, li2, li3, li4]);
 }
@@ -105,7 +118,7 @@ export const GUEST_RESTORE_LINE = "If you're trying Solia Health as a guest, a r
 
 /** "What a restore changes". This device's choices are kept whatever the server: they are settings on this device. */
 export function restoreChanges(f) {
-  const keep = on([f.counts && "weekly counts", f.ai && "Solia Health's AI", f.webReminders && "browser reminders", "appearance (light or dark, and the style)"]);
+  const keep = on([f.counts && "weekly counts", f.usage && "anonymous usage counts", f.ai && "Solia Health's AI", f.webReminders && "browser reminders", "appearance (light or dark, and the style)"]);
   return on([
     `Your settings are replaced too, except this device's choices about ${andList(keep)}.`,
     f.wearables && "If the backup has Oura or Fitbit/Garmin/Whoop connected, that connection comes back on this device marked not confirmed, because it may have been ended since the backup was made. It counts as connected again once Solia Health confirms it through its server: Oura on a Sync that works (checked straight away, and removed from this device if it no longer works), Fitbit/Garmin/Whoop when readings arrive. A Fitbit/Garmin/Whoop connection you ended after the backup can't send readings, so tap Disconnect to remove it. One this device is still waiting to see disconnected isn't restored. A connection this device has now for the same service is replaced, so remove Solia Health in that account if you want it ended.",
@@ -139,7 +152,7 @@ export function wipeMore(f, native) {
     : f.ai ? "Questions and meal photos already sent to Solia Health's AI stay with Anthropic for a limited time under its own terms."
     : f.wearables ? "Readings Terra already collected stay under Terra's policy."
     : null;
-  const li2 = on([f.counts && "Anonymous counts you already shared stay counted.", tail]).join(" ") || null;
+  const li2 = on([f.counts && "Anonymous counts you already shared stay counted.", f.usage && "Usage counts already sent stay in the daily totals.", tail]).join(" ") || null;
   // Passive tracking S3: the on-phone sources are offered by deviceSync (lib/wearables.js SOURCES), so this line follows that flag.
   const li3 = native && f.deviceSync ? "Apple Health or Health Connect access stays on until you turn it off in your phone's settings." : null;
   return on([li1, li2, li3, "Report files you already saved or shared aren't on this device's record. Delete them wherever you put them."]);

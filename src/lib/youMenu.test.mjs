@@ -44,7 +44,7 @@ test("every card id on You has exactly one page, and every page has a card", () 
   assert.equal(pageOfSection("nope"), null);
   // every id="you-…" card in the app's source is mapped (ids built at run time or inside a card are listed here)
   const INNER = ["you-ai-disclosure", "you-store-line", "you-promo", "you-plans-lab", "you-getinapp", "you-row", "you-upgrade", "you-back", "you-voice-"];
-  const files = ["screens/YouScreen.jsx", "components/AccountParts.jsx", "components/DataSourcesCard.jsx", "components/Feedback.jsx", "components/Learn.jsx", "components/PartnerShare.jsx", "components/Shop.jsx"];
+  const files = ["screens/YouScreen.jsx", "components/AccountParts.jsx", "components/DataSourcesCard.jsx", "components/Feedback.jsx", "components/Learn.jsx", "components/PartnerShare.jsx", "components/Shop.jsx", "components/UsageCard.jsx"];
   for (const f of files) {
     const src = readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
     for (const m of src.matchAll(/\bid="(you-[a-z-]+)"/g)) if (!INNER.some((x) => m[1].startsWith(x))) assert.ok(SECTION_PAGE[m[1]], `${f}: ${m[1]} has no page in SECTION_PAGE`);

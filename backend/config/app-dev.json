@@ -27,7 +27,9 @@
     "insights",
     "feedback",
     "settings",
-    "orgs"
+    "orgs",
+    "marketing",
+    "usage"
   ],
   "opsConsole": true,
   "storage": {

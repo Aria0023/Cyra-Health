@@ -1,7 +1,7 @@
 /* The front page (docs/plans/website.md Task 2), section by section in the brief's order. Wherever the app already has
    the sentence, the page uses the app's own string (ctx.d, read by site/build/app-data.mjs); the rest is written here
    and names the file that makes it true. No testimonials, numbers of users, ratings, awards or health promises. */
-import { LABEL } from "./copy.mjs";
+import { LABEL, escAttr } from "./copy.mjs";
 import { head, header, footer, phone, iconChip, hrefFor } from "./layout.mjs";
 import { headSeo, softwareApplication } from "../build/seo.mjs";
 
@@ -248,6 +248,28 @@ ${q("q-tracking", "Does the website track me?", "site/pages/layout.mjs CSP; src/
 </section>`;
 }
 
+/* The launch list (owner, 2026-12-17: "Add it, switched off"). Shown only when the build turns it on
+   (site/build/app-data.mjs launchAction: VITE_SITE_SIGNUP=on and an https VITE_API_BASE); otherwise nothing at all, and
+   the page is byte for byte the page without it. A plain form, no script: she types her address and presses the button,
+   and the browser posts it to our own backend (POST /api/marketing/subscribe, urlencoded `email` and the honeypot
+   `company`), which answers with its own page and emails a confirm link. Nothing is stored on her device by the site.
+   The honeypot is display:none (never off-screen: e2e/site-wcag.spec.mjs counts every visible input in the Tab order). */
+const SRC_LIST = "backend/src/modules/marketing/index.js";
+const SRC_POLICY = "public/legal/privacy.html (Our email list)";
+function launchList(ctx, c) {
+  const { action } = ctx.d.launch || {};
+  if (!action) return "";
+  return `<form class="launch" method="post" action="${escAttr(action)}" enctype="application/x-www-form-urlencoded" accept-charset="utf-8">
+<label for="launch-email">${c.t("Email address", LABEL)}</label>
+<div class="launch-row">
+<input id="launch-email" name="email" type="email" autocomplete="email" required maxlength="254" spellcheck="false" autocapitalize="off" aria-describedby="launch-note">
+<button type="submit" class="btn btn-primary">${c.t("Join the launch list", `${SRC_LIST} POST /subscribe (nothing is kept unless she presses the emailed link); ${SRC_POLICY}`)}</button>
+</div>
+<p class="fine" id="launch-note">${c.h("We'll email a link to confirm. News about Solia Health only. Unsubscribe any time. Never sold, never shared for advertising. <a href=\"/legal/privacy.html\">Privacy Policy</a>", `${SRC_LIST} POST /subscribe (the confirm email), GET /confirm, POST /unsubscribe (one step, deletes the entry); ${SRC_POLICY}: "We never sell the list, never share it for advertising"`)}</p>
+<div class="launch-hp" hidden><label for="launch-company">${c.t("Leave this empty", LABEL)}</label> <input id="launch-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+</form>`;
+}
+
 /* The page closes on its headline and the two stores (the same tags or buttons as the hero; never the web app). A plain
    block, not a named region: its heading repeats the hero's, and two regions may not share a name (axe landmark-unique). */
 function closing(ctx, c) {
@@ -255,7 +277,7 @@ function closing(ctx, c) {
 <div class="wrap">
 <h2 id="close-h">${c.t(HERO_HEADLINE, "src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone)")}</h2>
 ${storeButtons(ctx, c)}
-</div>
+${launchList(ctx, c)}</div>
 </div>`;
 }
 
@@ -265,7 +287,7 @@ export function homePage(ctx, c) {
   const ld = softwareApplication(ctx, { description: HOME_DESCRIPTION.text });
   if (ld.offers) c.attr(ld.offers.description, "src/lib/trial.js TRIAL_DAYS (a free week, no purchase); src/lib/pricing.js PRO_PRODUCTS (Pro is an optional subscription in the stores)");
   const seo = headSeo(ctx, c, { path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION.text, jsonLd: ld });
-  return `${head(ctx, c, { title: HOME_TITLE, titleSource: HOME_SOURCE, description: HOME_DESCRIPTION, redirect: true, extra: banner + seo })}
+  return `${head(ctx, c, { title: HOME_TITLE, titleSource: HOME_SOURCE, description: HOME_DESCRIPTION, redirect: true, extra: banner + seo, formOrigin: d.launch?.action ? new URL(d.launch.action).origin : "" })}
 <body>
 ${header(ctx, c, { home: true })}
 <main id="content">

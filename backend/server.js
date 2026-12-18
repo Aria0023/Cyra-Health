@@ -83,6 +83,16 @@ app.use("/api/feedback", express.json({ limit: "8kb" }), (err, req, res, next) =
   console.warn(`[cyra] feedback: ${String(err.type || "bad body").slice(0, 40)}`);
   res.status(err.status === 413 ? 413 : 400).json({ error: "body could not be read" });
 });
+// The email list (docs/plans/email-list-usage.md): email addresses, so the same care. Its own parsers (8 kB JSON for the
+// app's switch, 4 kB urlencoded for the website form and the one-click unsubscribe), and a parse failure never reaches
+// Express's default handler. Anonymous usage counts: a tiny fixed body, 2 kB. Only the error type is logged.
+const ownParser = (name) => (err, req, res, next) => {
+  if (!err) return next();
+  console.warn(`[cyra] ${name}: ${String(err.type || "bad body").slice(0, 40)}`);
+  res.status(err.status === 413 ? 413 : 400).json({ error: "body could not be read" });
+};
+app.use("/api/marketing", express.json({ limit: "8kb" }), express.urlencoded({ extended: false, limit: "4kb" }), ownParser("marketing"));
+app.use("/api/usage", express.json({ limit: "2kb" }), ownParser("usage"));
 // All of these ignore application/octet-stream bodies, so the backup module's own raw parser gets those bytes untouched.
 app.use(express.json({ verify: keepRaw }));
 app.use(express.urlencoded({ extended: false })); // Apple Sign-In posts its callback as a form

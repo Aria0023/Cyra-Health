@@ -8,7 +8,13 @@
 //                         portal's owner-only totals, and feedback, the app's "Send feedback" and its portal inbox, since 2026-11-19; settings, the portal's App settings and the app's GET /api/app-config, and orgs, organizations (public config and join; owner-only writes), since 2026-11-25; VITE_FEATURES
 //                         unset, src/lib/features.js). pulse and backup stay in the code and
 //                         are mounted by listing them there, for a build whose
-//                         VITE_FEATURES turns them on. ADMIN_KEY and AUTH_SECRET come
+//                         VITE_FEATURES turns them on. marketing (the opt-in email list) and usage
+//                         (anonymous daily usage counts) are in the code and in app-dev.json but
+//                         deliberately NOT in PRODUCTION_MODULES or app.json (owner request
+//                         2026-12-17, docs/plans/email-list-usage.md): they are turned on by
+//                         listing them in app.json, after shop and accounts, once DATA_DIR is a
+//                         persistent disk (without it, every route of theirs answers 503 in
+//                         production). ADMIN_KEY and AUTH_SECRET come
 //                         from the environment only, and the server refuses to start
 //                         when either is unset or a demo value.
 //   any other NODE_ENV  → config/app-dev.json: every module, the ops console and

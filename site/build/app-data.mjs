@@ -30,6 +30,20 @@ export function siteUrl(...candidates) {
   return "";
 }
 
+/** The website's launch-list form (owner, 2026-12-17: "Add it, switched off"; docs/plans/website.md, the one exception to
+    "requests nothing from another origin"): the address it posts to, or "" for no form. Both values are needed:
+    VITE_SITE_SIGNUP must be exactly "on" (Render always has VITE_API_BASE, so the address alone never turns it on) and
+    VITE_API_BASE must be a bare https origin (no path, query, fragment or credentials). Anything else: "", no form. */
+export function launchAction(on, apiBase) {
+  if (String(on ?? "").trim() !== "on") return "";
+  const s = String(apiBase ?? "").trim().replace(/\/+$/, "");
+  try {
+    const u = new URL(s);
+    if (u.protocol === "https:" && u.hostname.includes(".") && !u.username && !u.password && u.pathname === "/" && !u.search && !u.hash && !s.includes("?") && !s.includes("#")) return `${u.origin}/api/marketing/subscribe`;
+  } catch { /* not an address */ }
+  return "";
+}
+
 /* This helper server only loads modules for Node (ssrLoadModule); it serves no browser, so it needs no dependency
    pre-bundling. The React plugin asks for some anyway; without this, closing the server can cancel that work mid-way and
    esbuild prints "The build was canceled" into the build log. */
@@ -52,6 +66,7 @@ export async function loadAppData() {
       "/src/lib/shop.js", "/src/lib/devices.js", "/src/lib/learn.js", "/src/lib/home.js", "/src/lib/guide.js", "/src/lib/onboarding.js", "/src/lib/mind.js",
       "/src/lib/org.js", "/src/components/StageArt.jsx", "/src/components/Icon.jsx", "/src/components/BrandMark.jsx", "/src/lib/purchase.js", "/src/locales/en-ui.js",
     ].map(load));
+    const env = loadEnv("production", ROOT, "VITE_");
     const svg = (C, props) => renderToStaticMarkup(React.createElement(C, props));
     const F = features.DEFAULT_FEATURES;
     const en = ui.default || ui.EN_UI || Object.values(ui)[0];
@@ -121,7 +136,8 @@ export async function loadAppData() {
       legalDraft,
       feedback: { send: feedback.FEEDBACK_COPY.sendFeedback, problem: feedback.FEEDBACK_COPY.reportProblem, warn: feedback.FEEDBACK_COPY.warn, line: feedback.FEEDBACK_COPY.flowLine },
       store: { restoreWeb: purchase.STORE_LINES.restoreWeb, restoredNone: purchase.STORE_LINES.restoredNone },
-      site: { url: siteUrl(loadEnv("production", ROOT, "VITE_").VITE_SITE_URL, process.env.RENDER_EXTERNAL_URL) },
+      site: { url: siteUrl(env.VITE_SITE_URL, process.env.RENDER_EXTERNAL_URL) },
+      launch: { action: launchAction(env.VITE_SITE_SIGNUP, env.VITE_API_BASE) },
     };
     return cached;
   } finally { await vite.close(); }

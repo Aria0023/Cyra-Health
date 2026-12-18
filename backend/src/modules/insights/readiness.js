@@ -111,6 +111,20 @@ export function readinessRows({ env = {}, config = {}, rc = null, impact = null,
     status: missing.length ? STATUS.problem : STATUS.ready,
     detail: missing.length ? `Not mounted: ${missing.join(", ")}. List ${missing.length === 1 ? "it" : "them"} under "modules" in backend/config/app.json.` : `All ${PRODUCTION_MODULES.length} production modules are mounted${config.production ? "" : " (a development server mounts more)"}.` });
 
+  // The two features built switched off (docs/plans/email-list-usage.md): mounted or not, and whether they can keep data.
+  // Each needs DATA_DIR on a persistent disk first; in production without it every route of theirs answers 503.
+  for (const [id, label, mod, what] of [
+    ["marketing", "Email list", "marketing", "The opt-in marketing email list: the app's \"Email me news\" switch, the website sign-up with its confirmation email, one-step unsubscribe, and the portal's Email list page."],
+    ["usage", "Usage counts", "usage", "Anonymous daily usage counts the app sends only when she turns them on (platform, version, free or Pro, and which areas were opened), shown on the portal's Usage page with any number under 10 hidden."]]) {
+    const on = mounted.includes(mod), dirSet = !!st.dirSet;
+    add({ id, label, what, vars: vars(["DATA_DIR"]),
+      status: !on ? STATUS.off : dirSet ? STATUS.ready : config.production ? STATUS.problem : STATUS.ready,
+      detail: !on ? `Turned off: "${mod}" isn't listed under "modules" in backend/config/app.json. Turn it on only after DATA_DIR is a persistent disk (docs/plans/email-list-usage.md, "Turning it on").`
+        : dirSet ? `Turned on, and DATA_DIR is set.${id === "marketing" && mailSt !== STATUS.ready ? " Website sign-ups can't be confirmed until RESEND_API_KEY and EMAIL_FROM are set." : ""}`
+          : config.production ? "Turned on, but DATA_DIR isn't set: every one of its routes answers 503 until it is, so nothing can be lost on a restart."
+            : "Turned on (development): DATA_DIR isn't set, so it keeps its data in the server's own folder." });
+  }
+
   for (const r of extra || []) if (r && r.id) add(r);
   return rows;
 }

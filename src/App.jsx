@@ -197,6 +197,8 @@ import { shopCategories, cleanShopHint, SHOP_PAGE_COPY } from "./lib/shop.js";
 import { cleanShopCatalog, catalogDue, shopFor } from "./lib/shopCatalog.js";
 import { fetchShopCatalog, SHOP_LIVE } from "./lib/shopLive.js";
 import { sendShopTap, tapsOn } from "./lib/shopTaps.js";
+import { noteArea, usageDue, usagePending, usageAfterSend, usageBody, usagePlan, sendUsage, cleanUsageDays, previewAreas, USAGE_COPY } from "./lib/usage.js";
+import { getNews, putNews, sessionHasEmail, keepNewsAsk, newsAskOnLoad, wantsNews, NEWS_COPY } from "./lib/marketing.js";
 import AFFILIATES from "./config/affiliates.json";
 import YouScreen from "./screens/YouScreen.jsx";
 import CyclesScreen from "./screens/CyclesScreen.jsx";
@@ -208,7 +210,7 @@ import { NavPill } from "./components/ui/index.js";
 import { localTabs, localItems, localPractice } from "./locales/index.js";
 import { cleanLocale, setLocale, resolveLocale, applyDocumentLocale, getLocale, pickerShown, availableLocales } from "./lib/i18n.js";
 import { TABS, viewsOf, tabOf, viewForTab, parseRoute, routeOf, logItemsFor, segmentOf } from "./lib/routes.js";
-import { isYouPage, youRowId, pageOfSection } from "./lib/youMenu.js";
+import { isYouPage, youRowId, pageOfSection, youPageOf } from "./lib/youMenu.js";
 import { voiceSupported } from "./lib/voice.js";
 import AskScreen from "./screens/AskScreen.jsx";
 import MindTodayScreen from "./screens/MindTodayScreen.jsx";
@@ -495,6 +497,16 @@ export default function CyraDemo() {
   const [mealCardPrep, setMealCardPrep] = useState(false);
   const [askSeed, setAskSeed] = useState(null);
   const [shopTapsOff, setShopTapsOff] = useState(false); // 2026-11-19: the old opt-out key; kept so older records load, no longer read (2026-11-25)
+  /* Anonymous usage counts (2026-12-17, lib/usage.js): her switch (opt-in), the last send day and the places opened. All
+     device-only and never in a backup; nothing is noted or sent unless the usage flag, a server and her switch are on. */
+  const USAGE_LIVE = FEATURES.usage && hasServer();
+  const [usageOn, setUsageOn] = useState(false);
+  const [usageLastSend, setUsageLastSend] = useState(null);
+  const [usageDays, setUsageDays] = useState(null);
+  const usageOnRef = useRef(usageOn); usageOnRef.current = usageOn;
+  // News emails (2026-12-17, lib/marketing.js): the sign-in step's unticked box, kept only until the sign-in it was ticked for.
+  const [newsAsk, setNewsAsk] = useState(false);
+  const newsAskRef = useRef(newsAsk); newsAskRef.current = newsAsk;
   const [shopTapsOn, setShopTapsOn] = useState(false); // 2026-11-25 (lib/shopTaps.js, critique-fixes Task 3): "Count my shop taps anonymously" turned ON on this device (opt-in)
   const [practiceOpen, setPracticeOpen] = useState(null); // { id, need } | null
   const [proOpen, setProOpen] = useState(false);
@@ -548,6 +560,10 @@ export default function CyraDemo() {
   const [guestClock, setGuestClock] = useState(() => Date.now());
   const [createOpen, setCreateOpen] = useState(false);
   const SIGNIN_BUILD = signinInBuild(FEATURES, hasServer());
+  // News emails (2026-12-17, lib/marketing.js): only with the marketing flag, a server and sign-in.
+  const NEWS_LIVE = SIGNIN_BUILD && FEATURES.marketing === true;
+  // Unticking forgets any choice kept for a web redirect at once (lib/marketing.js).
+  const newsBox = NEWS_LIVE ? { on: newsAsk, set: (v) => { setNewsAsk(v); if (v !== true) keepNewsAsk(false); } } : null;
   const signMode = signinMode({ build: FEATURES.signin, server: hasServer(), config: signinCfg });
   const guest = guestState({ mode: signMode, signedIn: !!signin, start: guestStart, now: guestClock, seen: guestSeen });
   const guestWhen = guestStart ? guestDeadline(guestEndsAt(guestStart)) : "";
@@ -686,6 +702,7 @@ export default function CyraDemo() {
   const logOk = canLog({ gateOn: TRIAL_GATE, owned: proOwnedNow, startIso: trialStart || todayIso, todayIso });
   logOkRef.current = logOk;
   const planNow = planBadge({ owned: proOwnedNow, guest, gateOn: TRIAL_GATE, startIso: trialStart || todayIso, todayIso });
+  const planKeyRef = useRef(planNow.key); planKeyRef.current = planNow.key; // usage counts send only "free" or "pro" (lib/usage.js usagePlan)
   const trialNow = trialLine({ gateOn: TRIAL_GATE, owned: proOwnedNow, startIso: trialStart || todayIso, todayIso });
   // The free week starts the first day she is in the app with a stage (a new registration, or the first launch of this
   // version for someone already registered). It is kept in her record, so a restored backup keeps its start.
@@ -1020,6 +1037,14 @@ export default function CyraDemo() {
   const curNavTab = tabOf(curTab, navOpts) || "home";
   const lastByTab = useRef({});
   useEffect(() => { lastByTab.current[curNavTab] = curTab; }, [curTab, curNavTab]);
+  /* Anonymous usage counts (2026-12-17, lib/usage.js): while her switch is on, the places open now are noted for today:
+     the tab (never its segments or views), the You page, the Pro sheet, the feedback sheet and the header's Settings sheet.
+     noteArea drops anything outside USAGE_AREAS (Devices & reminders, the Shop, Learn, POTS...). Nothing is noted while off. */
+  const usageHere = [curNavTab, isYouPage(curTab) ? youPageOf(curTab)?.id : null, proOpen ? "pro" : null, feedbackKind ? "feedback" : null, showSettings ? "settings" : null].filter(Boolean);
+  useEffect(() => {
+    if (!USAGE_LIVE || !usageOn || !hydrated || phase !== "app" || !stage || wipingRef.current) return;
+    setUsageDays((d) => usageHere.reduce((n, a) => noteArea(n, a, todayIso), d));
+  }, [usageOn, hydrated, phase, stage, todayIso, usageHere.join(",")]); // eslint-disable-line
   // A view this experience doesn't have (Cycles after a change to Menopause & beyond, say) falls back to Home.
   useEffect(() => { if (stage && !tabOf(curTab, navOpts)) goTab("home"); }, [stage, stageName, curTab]); // eslint-disable-line
   const focusHead = useRef(false);
@@ -1827,8 +1852,8 @@ export default function CyraDemo() {
   };
 
   /* ---------- on-device persistence ---------- */
-  const setters = { palIdx: setPalIdx, relationship: setRelationship, connLog: setConnLogRaw, cadence: setCadence, quietHours: setQuietHours, quickMode: setQuickMode, meds: setMedsRaw, medLog: setMedLogRaw, appts: setApptsRaw, journal: setJournalRaw, wearSources: setWearSources, wearData: setWearData, acct: setAcct, research: setResearch, stage: setStage, stageName: setStageName, welcome: setWelcome, days: setDaysRaw, pregLog: setPregLogRaw, pulseQueue: setPulseQueue, pulseSent: setPulseSent, pulseLastSend: setPulseLastSend, pulseRev: setPulseRev, askAI: setAskAI, regAnswers: setRegAnswers, kickTally: (v) => setKickTally(v && typeof v.day === "string" && Number.isFinite(v.n) ? { day: v.day, n: v.n } : null), terraOff: (v) => setTerraOff(cleanTerraOff(v)), lastBackupAt: (v) => setLastBackupAt(typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null), reminders: (v) => { const rev = Number.isFinite(v?.rev) ? v.rev : 0; adoptedRemRev.current = rev; setReminders({ enabled: !!v?.enabled, status: "off", endpoint: typeof v?.endpoint === "string" ? v.endpoint : null, pending: cleanPending(v?.pending), rev }); }, pots: (v) => setPots(cleanPots(v)), installHint: (v) => setInstallHint((cur) => mergeInstallHint(cleanInstallHint(v), cur)), appearance: (v) => setAppearance(cleanAppearance(v)), uiStyle: (v) => setUiStyle(cleanStyle(v)), visitQuestions: (v) => setVisitQuestionsRaw(cleanQuestions(v)), uiLocale: (v) => setUiLocale(cleanLocale(v)), cycleFlags: (v) => setCycleFlags(cleanCycleFlags(v)), symPrefs: (v) => setSymPrefs(cleanSymPrefs(v)), fertSigns: (v) => setFertSigns(cleanFertPrefs(v)), modules: (v) => setModules(cleanModules(v)), homeTiles: (v) => setHomeTiles(cleanHomeTiles(v)), bodyLog: (v) => setBodyLogRaw(cleanBodyLog(v)), labs: (v) => setLabsRaw(cleanLabs(v)), bodyPrefs: (v) => setBodyPrefs(cleanBodyPrefs(v)), moodLog: (v) => setMoodLogRaw(cleanMoodLog(v)), practiceLog: (v) => setPracticeLog(cleanPracticeLog(v)), practiceFavs: (v) => setPracticeFavs(cleanPracticeFavs(v)), practiceHaptics: (v) => setPracticeHaptics(v === true), experiments: (v) => setExperimentsRaw(cleanExperiments(v)), aiPrefs: (v) => setAiPrefs(cleanAiPrefs(v)), aiChat: (v) => setAiChat(cleanAiChat(v)), aiWeekly: (v) => setAiWeekly(cleanAiWeekly(v)), cloudAccount: (v) => setCloudAccount(cleanCloudAccount(v)), homeStepSkip: (v) => setHomeStepSkip(v && typeof v.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.day) && typeof v.id === "string" ? { day: v.day, id: v.id } : null), exportLog: (v) => setExportLog(v && typeof v.month === "string" && /^\d{4}-\d{2}$/.test(v.month) && Number.isInteger(v.n) && v.n >= 0 ? { month: v.month, n: v.n } : null), nightSkips: (v) => setNightSkips(cleanNightSkips(v)), confirmations: (v) => setConfirmations(cleanConfirmations(v)), trackStats: (v) => setTrackStats(cleanTrackStats(v)), signin: (v) => setSignin((cur) => cur || cleanSignin(v)), devicesHint: (v) => setDevicesHint(cleanDevicesHint(v)), practiceVoice: (v) => setPracticeVoice(v === true), shopTapsOff: (v) => setShopTapsOff(v === true), shopTapsOn: (v) => setShopTapsOn(v === true), askCardOff: (v) => setAskCardOff(v === true), shopHint: (v) => setShopHint(cleanShopHint(v)), trialStart: (v) => setTrialStart(cleanTrialStart(v)), guide: (v) => setGuide(cleanGuide(v)), partnerShare: (v) => setPartnerShare(cleanPartnerShare(v)), glucoseLog: (v) => setGlucoseLog(cleanGlucoseLog(v)), proChip: (v) => setProChip(cleanProChip(v)), shopCatalog: (v) => setShopCatalog(cleanShopCatalog(v)), promos: (v) => setPromos(cleanPromoCache(v)), promoHidden: (v) => setPromoHidden(cleanPromoHidden(v)), guestStart: (v) => setGuestStart(cleanGuestTime(v)), guestSeen: (v) => setGuestSeen(cleanGuestTime(v)), guestNote: (v) => setGuestNote(cleanGuestNote(v)), homeMore: (v) => setHomeMore(v === true), org: (v) => setOrg(cleanOrgRecord(v)), mealCardOff: (v) => setMealCardOff(cleanMealCardOff(v)) };
-  const values = { palIdx, relationship, connLog, cadence, quietHours, quickMode, meds, medLog, appts, journal, wearSources, wearData, acct, research, stage, stageName, welcome, days, pregLog, pulseQueue, pulseSent, pulseLastSend, pulseRev, askAI, regAnswers, reminders, terraOff, kickTally, pots, lastBackupAt, installHint, appearance, cycleFlags, symPrefs, fertSigns, exportLog, modules, homeTiles, homeStepSkip, bodyLog, labs, bodyPrefs, moodLog, practiceLog, practiceFavs, practiceHaptics, experiments, aiPrefs, aiChat, aiWeekly, cloudAccount, uiLocale, uiStyle, visitQuestions, nightSkips, confirmations, trackStats, signin, devicesHint, practiceVoice, shopTapsOff, askCardOff, shopHint, trialStart, guide, partnerShare, glucoseLog, proChip, shopCatalog, promos, promoHidden, guestStart, guestSeen, guestNote, homeMore, shopTapsOn, org, mealCardOff };
+  const setters = { palIdx: setPalIdx, relationship: setRelationship, connLog: setConnLogRaw, cadence: setCadence, quietHours: setQuietHours, quickMode: setQuickMode, meds: setMedsRaw, medLog: setMedLogRaw, appts: setApptsRaw, journal: setJournalRaw, wearSources: setWearSources, wearData: setWearData, acct: setAcct, research: setResearch, stage: setStage, stageName: setStageName, welcome: setWelcome, days: setDaysRaw, pregLog: setPregLogRaw, pulseQueue: setPulseQueue, pulseSent: setPulseSent, pulseLastSend: setPulseLastSend, pulseRev: setPulseRev, askAI: setAskAI, regAnswers: setRegAnswers, kickTally: (v) => setKickTally(v && typeof v.day === "string" && Number.isFinite(v.n) ? { day: v.day, n: v.n } : null), terraOff: (v) => setTerraOff(cleanTerraOff(v)), lastBackupAt: (v) => setLastBackupAt(typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null), reminders: (v) => { const rev = Number.isFinite(v?.rev) ? v.rev : 0; adoptedRemRev.current = rev; setReminders({ enabled: !!v?.enabled, status: "off", endpoint: typeof v?.endpoint === "string" ? v.endpoint : null, pending: cleanPending(v?.pending), rev }); }, pots: (v) => setPots(cleanPots(v)), installHint: (v) => setInstallHint((cur) => mergeInstallHint(cleanInstallHint(v), cur)), appearance: (v) => setAppearance(cleanAppearance(v)), uiStyle: (v) => setUiStyle(cleanStyle(v)), visitQuestions: (v) => setVisitQuestionsRaw(cleanQuestions(v)), uiLocale: (v) => setUiLocale(cleanLocale(v)), cycleFlags: (v) => setCycleFlags(cleanCycleFlags(v)), symPrefs: (v) => setSymPrefs(cleanSymPrefs(v)), fertSigns: (v) => setFertSigns(cleanFertPrefs(v)), modules: (v) => setModules(cleanModules(v)), homeTiles: (v) => setHomeTiles(cleanHomeTiles(v)), bodyLog: (v) => setBodyLogRaw(cleanBodyLog(v)), labs: (v) => setLabsRaw(cleanLabs(v)), bodyPrefs: (v) => setBodyPrefs(cleanBodyPrefs(v)), moodLog: (v) => setMoodLogRaw(cleanMoodLog(v)), practiceLog: (v) => setPracticeLog(cleanPracticeLog(v)), practiceFavs: (v) => setPracticeFavs(cleanPracticeFavs(v)), practiceHaptics: (v) => setPracticeHaptics(v === true), experiments: (v) => setExperimentsRaw(cleanExperiments(v)), aiPrefs: (v) => setAiPrefs(cleanAiPrefs(v)), aiChat: (v) => setAiChat(cleanAiChat(v)), aiWeekly: (v) => setAiWeekly(cleanAiWeekly(v)), cloudAccount: (v) => setCloudAccount(cleanCloudAccount(v)), homeStepSkip: (v) => setHomeStepSkip(v && typeof v.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.day) && typeof v.id === "string" ? { day: v.day, id: v.id } : null), exportLog: (v) => setExportLog(v && typeof v.month === "string" && /^\d{4}-\d{2}$/.test(v.month) && Number.isInteger(v.n) && v.n >= 0 ? { month: v.month, n: v.n } : null), nightSkips: (v) => setNightSkips(cleanNightSkips(v)), confirmations: (v) => setConfirmations(cleanConfirmations(v)), trackStats: (v) => setTrackStats(cleanTrackStats(v)), signin: (v) => setSignin((cur) => cur || cleanSignin(v)), devicesHint: (v) => setDevicesHint(cleanDevicesHint(v)), practiceVoice: (v) => setPracticeVoice(v === true), shopTapsOff: (v) => setShopTapsOff(v === true), shopTapsOn: (v) => setShopTapsOn(v === true), usageOn: (v) => setUsageOn(v === true), usageLastSend: (v) => setUsageLastSend(typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null), usageDays: (v) => setUsageDays(cleanUsageDays(v)), askCardOff: (v) => setAskCardOff(v === true), shopHint: (v) => setShopHint(cleanShopHint(v)), trialStart: (v) => setTrialStart(cleanTrialStart(v)), guide: (v) => setGuide(cleanGuide(v)), partnerShare: (v) => setPartnerShare(cleanPartnerShare(v)), glucoseLog: (v) => setGlucoseLog(cleanGlucoseLog(v)), proChip: (v) => setProChip(cleanProChip(v)), shopCatalog: (v) => setShopCatalog(cleanShopCatalog(v)), promos: (v) => setPromos(cleanPromoCache(v)), promoHidden: (v) => setPromoHidden(cleanPromoHidden(v)), guestStart: (v) => setGuestStart(cleanGuestTime(v)), guestSeen: (v) => setGuestSeen(cleanGuestTime(v)), guestNote: (v) => setGuestNote(cleanGuestNote(v)), homeMore: (v) => setHomeMore(v === true), org: (v) => setOrg(cleanOrgRecord(v)), mealCardOff: (v) => setMealCardOff(cleanMealCardOff(v)) };
+  const values = { palIdx, relationship, connLog, cadence, quietHours, quickMode, meds, medLog, appts, journal, wearSources, wearData, acct, research, stage, stageName, welcome, days, pregLog, pulseQueue, pulseSent, pulseLastSend, pulseRev, askAI, regAnswers, reminders, terraOff, kickTally, pots, lastBackupAt, installHint, appearance, cycleFlags, symPrefs, fertSigns, exportLog, modules, homeTiles, homeStepSkip, bodyLog, labs, bodyPrefs, moodLog, practiceLog, practiceFavs, practiceHaptics, experiments, aiPrefs, aiChat, aiWeekly, cloudAccount, uiLocale, uiStyle, visitQuestions, nightSkips, confirmations, trackStats, signin, devicesHint, practiceVoice, shopTapsOff, askCardOff, shopHint, trialStart, guide, partnerShare, glucoseLog, proChip, shopCatalog, promos, promoHidden, guestStart, guestSeen, guestNote, homeMore, shopTapsOn, org, mealCardOff, usageOn, usageLastSend, usageDays };
   const valuesRef = useRef(values); valuesRef.current = values;
   const stored = (k) => (k === "reminders" ? { enabled: !!reminders.enabled, endpoint: reminders.endpoint || null, pending: cleanPending(reminders.pending), rev: reminders.rev || 0 } : values[k]);
   const snapshot = () => ({ v: RECORD_VERSION, savedAt: new Date().toISOString(), phase: "app", ...Object.fromEntries(PERSISTED.map((k) => [k, stored(k)])) });
@@ -1949,6 +1974,8 @@ export default function CyraDemo() {
         // Sign-in (Task 1): a session another tab made is kept, so a tab opened before it can't sign her out by saving.
         const si = cleanSignin(latest?.signin);
         if (!out.signin && si && !signedOutHere.current) { out = { ...out, signin: si }; setSignin(si); }
+        // Usage counts (2026-12-17): a later send day another tab stored wins, so a stale tab can't make a second send possible.
+        if (typeof latest?.usageLastSend === "string" && (!out.usageLastSend || latest.usageLastSend > out.usageLastSend)) { const ud = usageAfterSend(out.usageDays, latest.usageLastSend); out = { ...out, usageLastSend: latest.usageLastSend, usageDays: ud }; setUsageLastSend(latest.usageLastSend); setUsageDays(ud); }
         const pm = mergePots(latest && latest.v === RECORD_VERSION ? latest.pots : undefined, out.pots, potsBase.current);
         if (!samePots(pm, out.pots)) { const mine = out.pots; out = { ...out, pots: pm }; setPots((cur) => (cur === mine ? pm : mergePots(pm, cur, mine))); }
       }
@@ -2035,6 +2062,34 @@ export default function CyraDemo() {
     };
     try { if (locks?.request) await locks.request("cyra-pulse-flush", run); else await run(); } catch { /* tried again on a later launch */ }
   };
+  /* Anonymous usage counts (2026-12-17, lib/usage.js): at most one message a local day from this browser (or this phone
+     app install), never on the day the places were opened. Inside a Web Lock shared by every tab of this browser the
+     stored record is read again and the send day is written BEFORE the request, so neither a reload nor a second tab can
+     send it twice. Nothing is sent if, at that moment, the stored switch is off or Delete everything has started. A
+     browser without Web Locks sends nothing; the phone app has a single web view. Called once per launch and whenever the
+     app becomes visible again. */
+  const usageBodyNow = (areas) => usageBody({ platform: isNative() ? platform() : "web", plan: usagePlan(planKeyRef.current), areas });
+  const flushUsage = async () => {
+    if (!API_BASE || !FEATURES.usage) return;
+    const locks = typeof navigator !== "undefined" ? navigator.locks : null;
+    if (!locks?.request && !isNative()) return;
+    const run = async () => {
+      if (wipingRef.current || !usageOnRef.current) return;
+      const cur = await storage.load().catch(() => null);
+      const today = localDay();
+      if (!cur || cur.v !== RECORD_VERSION || cur.phase !== "app" || cur.usageOn !== true) return;
+      if (!usageDue({ on: true, lastSend: cur.usageLastSend ?? null, today, days: cur.usageDays })) return;
+      const body = usageBodyNow(usagePending(cur.usageDays, today)?.areas);
+      if (!body || wipingRef.current) return;
+      await storage.save({ ...cur, usageLastSend: today, usageDays: usageAfterSend(cur.usageDays, today), savedAt: new Date().toISOString() });
+      if (wipingRef.current || !usageOnRef.current) return;
+      setUsageLastSend(today); setUsageDays((d) => usageAfterSend(d, today));
+      await sendUsage(body, { base: API_BASE });
+    };
+    try { if (locks?.request) await locks.request("solia-usage", run); else await run(); } catch { /* tried again later */ }
+  };
+  // Her switch (You → Privacy & your data; turning it on first shows exactly what would be sent). Off forgets the places noted.
+  const setUsage = (on) => { setUsageOn(on === true); if (on !== true) setUsageDays(null); ping(on === true ? USAGE_COPY.onSaid : USAGE_COPY.offSaid); };
   /* Once per launch, after the record is loaded: send a due weekly-counts queue, collect
      Terra readings waiting on the server, and ask the server again to forget any reminder
      address it couldn't be told to forget before. */
@@ -2043,6 +2098,7 @@ export default function CyraDemo() {
     if (!hydrated || launched.current) return;
     launched.current = true;
     flushPulse();
+    flushUsage();
     drainTerraNow();
     retryPushForget();
     retryTerraOff();
@@ -2055,14 +2111,14 @@ export default function CyraDemo() {
   useEffect(() => {
     // Hidden, closed or sent to the background: a save still waiting on its 400 ms timer is written now.
     // The app lock (L10) watches the same events through lockHooks (hide is idempotent: both of a pair may fire).
-    const onVisible = () => { if (document.visibilityState === "visible") { lockHooks.current.show(); syncDay(); drainTerraNow(); retryPushForget(); retryTerraOff(); checkForUpdate(); } else { flushSave(); lockHooks.current.hide(); } };
+    const onVisible = () => { if (document.visibilityState === "visible") { lockHooks.current.show(); syncDay(); flushUsage(); drainTerraNow(); retryPushForget(); retryTerraOff(); checkForUpdate(); } else { flushSave(); lockHooks.current.hide(); } };
     const onPageHide = () => { flushSave(); lockHooks.current.hide(); };
     const onPageShow = (e) => { syncDay(); if (e?.persisted) lockHooks.current.show(); };
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("pagehide", onPageHide);
     // Back from the background, a restored page or a focused window: the day may have changed.
     window.addEventListener("pageshow", onPageShow); window.addEventListener("focus", syncDay);
-    const sub = isNative() ? CapApp.addListener("appStateChange", (st) => { if (st?.isActive) { lockHooks.current.show(); syncDay(); drainTerraNow(); retryTerraOff(); } else { flushSave(); lockHooks.current.hide(); } }) : null;
+    const sub = isNative() ? CapApp.addListener("appStateChange", (st) => { if (st?.isActive) { lockHooks.current.show(); syncDay(); flushUsage(); drainTerraNow(); retryTerraOff(); } else { flushSave(); lockHooks.current.hide(); } }) : null;
     // Local midnight while the app stays open. Checked at least once a minute, because a timer
     // doesn't count the time a device spends asleep and the clock or time zone can change.
     let dayTimer = null;
@@ -2192,7 +2248,7 @@ export default function CyraDemo() {
     const restoreRem = isNative() ? !!saved.reminders?.enabled : !!reminders.enabled; // phone: scheduled on the phone, no server
     const rem = { enabled: restoreRem, endpoint: reminders.endpoint || null, pending: cleanPending(reminders.pending), rev: reminders.rev || 0 };
     setRem((x) => ({ ...x, enabled: restoreRem })); // this browser's own push addresses stay as they are
-    const keep = { research, pulseQueue, pulseSent, pulseLastSend, pulseRev, askAI, terraOff: cleanTerraOff(terraOff), lastBackupAt, installHint, appearance, uiLocale, uiStyle, exportLog, homeStepSkip, practiceHaptics, aiPrefs, aiChat, aiWeekly, cloudAccount: account || cloudAccount, signin, devicesHint, practiceVoice, shopTapsOff, askCardOff, shopHint, guide, proChip, shopCatalog, promos, promoHidden, guestSeen, guestNote, homeMore, shopTapsOn, org, mealCardOff };
+    const keep = { research, pulseQueue, pulseSent, pulseLastSend, pulseRev, askAI, terraOff: cleanTerraOff(terraOff), lastBackupAt, installHint, appearance, uiLocale, uiStyle, exportLog, homeStepSkip, practiceHaptics, aiPrefs, aiChat, aiWeekly, cloudAccount: account || cloudAccount, signin, devicesHint, practiceVoice, shopTapsOff, askCardOff, shopHint, guide, proChip, shopCatalog, promos, promoHidden, guestSeen, guestNote, homeMore, shopTapsOn, org, mealCardOff, usageOn, usageLastSend, usageDays };
     if (account) setCloudAccount(account);
     await storage.save({ ...Object.fromEntries(PERSISTED.filter((k) => k in saved).map((k) => [k, saved[k]])), pots: restoredPots, wearSources: wear, cycleFlags: restoredFlags, symPrefs: restoredPrefs, fertSigns: restoredFert, modules: restoredModules, homeTiles: restoredTiles, ...restoredBody, ...keep, reminders: rem, v: RECORD_VERSION, savedAt: new Date().toISOString(), phase: "app" });
     applyReminders(restoreRem, saved.cadence || cadence, saved.quietHours || quietHours, { prompt: isNative() });
@@ -2488,6 +2544,7 @@ export default function CyraDemo() {
     if (startOver || pulseSent?.week === weekKey()) await storage.setHold(weekKey()); // this week's flags already went (or may have) from this device
     else await storage.dropStaleHold(weekKey());
     keepAppConfig(null); // the kept copy of the app settings goes too (it is downloaded again at the next start)
+    if (NEWS_LIVE) keepNewsAsk(false); // a news box ticked in this tab and not yet applied goes too
     try { await storage.clear(); }
     catch (e) {
       // What already happened stays applied: reminders are off, ended connections are gone.
@@ -2670,10 +2727,14 @@ export default function CyraDemo() {
   const regRef = useRef(reg); regRef.current = reg;
   // A session arrived: keep it, fill in the Device step's name and email (never over what she typed, never in
   // Anonymous Mode) and, during registration, move on from "Create your account".
-  const adoptSession = (s) => {
+  const adoptSession = (s, { redirectAsk = false } = {}) => {
     if (!s) throw new Error("no session");
     signedOutHere.current = false;
     setSignin(s);
+    // News emails: the box ticked on this page now, or (web redirect return only) the choice read back at load for this
+    // sign-in. The stored flag itself is never read here, so a stale one can't subscribe a later sign-in.
+    const askNews = NEWS_LIVE && wantsNews({ ticked: newsAskRef.current, redirectAsk });
+    if (NEWS_LIVE) { setNewsAsk(false); keepNewsAsk(false); }
     setGuestStart(null); setGuestNoteNow(false); setCreateOpen(false); // signing in ends the guest window for good (lib/guest.js)
     if (phaseRef.current !== "app") {
       const first = firstNameOf(s);
@@ -2681,6 +2742,13 @@ export default function CyraDemo() {
       setPhase("register"); setRegStep((n) => (n === 0 ? 1 : n));
     }
     ping(SIGNIN_COPY.signedIn(whoLine(s)));
+    if (askNews) applyNewsAsk(s);
+  };
+  const applyNewsAsk = (s) => {
+    if (!sessionHasEmail(s)) { ping(NEWS_COPY.askNoEmail); return; }
+    putNews(s.token, true, { base: API_BASE })
+      .then((r) => ping(r.subscribed ? NEWS_COPY.onSaid(r.email) : NEWS_COPY.askNoEmail))
+      .catch(() => ping(NEWS_COPY.askFailed));
   };
   const startSocial = async (id, label) => {
     if (!SIGNIN_BUILD) return;
@@ -2696,25 +2764,30 @@ export default function CyraDemo() {
         return;
       }
       if (phaseRef.current === "app") await settleSaves(); // the page is about to unload: what she logged is saved first
+      if (NEWS_LIVE) keepNewsAsk(newsAskRef.current === true); // the news box survives the redirect only in this tab, only if ticked
       window.location.assign(`${API_BASE}/api/oauth/${id}/start?return=${encodeURIComponent(window.location.origin + window.location.pathname)}`);
     } catch {
       ping(`Couldn't open ${label} sign-in. Try again in a moment.`); setSocialBusy(null);
     }
   };
   // Shared by both returns: the one-time code becomes a session on the accounts module.
-  const finishSocial = ({ code, verifier, error }) => {
-    if (error) { ping(SIGNIN_COPY.errProvider); return; }
-    providerFinish(code, verifier).then((r) => adoptSession(sessionFrom(r))).catch(() => ping(SIGNIN_COPY.errProvider));
+  const finishSocial = ({ code, verifier, error, redirectAsk = false }) => {
+    if (error) { if (NEWS_LIVE) keepNewsAsk(false); ping(SIGNIN_COPY.errProvider); return; }
+    providerFinish(code, verifier).then((r) => adoptSession(sessionFrom(r), { redirectAsk }))
+      .catch(() => { if (NEWS_LIVE) keepNewsAsk(false); ping(SIGNIN_COPY.errProvider); });
   };
   const onEmailVerify = async (email, code) => adoptSession(sessionFrom(await emailVerify(email, code)));
   // A web return is finished once the record (if any) is loaded, so the phase is known: a new user lands on
   // registration's second step, an existing one in the app.
   const pendingOauth = useRef(null);
   useEffect(() => {
-    const m = /^#oauth(_error)?=(.+)$/.exec(window.location.hash || "");
+    const hash = window.location.hash || "";
+    // News box: a choice kept for a web redirect is read only on that redirect's return with a code; any other load forgets it.
+    const redirectAsk = NEWS_LIVE ? newsAskOnLoad(hash) : false;
+    const m = /^#oauth(_error)?=(.+)$/.exec(hash);
     if (!m) return;
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
-    if (SIGNIN_BUILD) pendingOauth.current = m[1] ? { error: true } : { code: decodeURIComponent(m[2]) }; // otherwise just dropped: no request
+    if (SIGNIN_BUILD) pendingOauth.current = m[1] ? { error: true } : { code: decodeURIComponent(m[2]), redirectAsk }; // otherwise just dropped: no request
   }, []); // eslint-disable-line
   useEffect(() => {
     if (!hydrated || !pendingOauth.current) return;
@@ -2803,7 +2876,7 @@ export default function CyraDemo() {
 
   /* The privacy dashboard's rows (L10, lib/privacyFlows.js): each flow this build can use, with its live state from the
      flags, the plan, the server setting, the platform and her settings. */
-  const flows = useMemo(() => flowRows({ native: isNative(), server: hasServer(), flags: { wearables: feature("wearables"), counts: feature("counts"), ai: feature("ai"), webReminders: feature("webReminders"), cloudBackup: feature("cloudBackup"), signin: feature("signin"), shop: feature("shop") }, shopTapsOn, planCloud: can("cloudBackup", planLive), cloudOn: !!cloudAccount.acct, reminderSupport: reminderSupport(), reminders, research, askAI, aiPlan: { weekly: can("aiPatternReports", planLive), chat: can("aiChat", planLive), meals: can("aiMealPhotos", planLive) && mealsOffered }, aiPrefs, wearLive: Object.entries(wearSources).filter(([k, v]) => VIA_SERVER.has(k) && v && !v.demo).length, terraOff: terraOff.length, demoWear: DEMO_WEARABLES }), [reminders, research, askAI, aiPrefs, wearSources, terraOff, cloudAccount, planLive, shopTapsOn, mealsOffered]); // eslint-disable-line
+  const flows = useMemo(() => flowRows({ native: isNative(), server: hasServer(), flags: { wearables: feature("wearables"), counts: feature("counts"), ai: feature("ai"), webReminders: feature("webReminders"), cloudBackup: feature("cloudBackup"), signin: feature("signin"), shop: feature("shop"), usage: feature("usage"), marketing: feature("marketing") }, shopTapsOn, usageOn, planCloud: can("cloudBackup", planLive), cloudOn: !!cloudAccount.acct, reminderSupport: reminderSupport(), reminders, research, askAI, aiPlan: { weekly: can("aiPatternReports", planLive), chat: can("aiChat", planLive), meals: can("aiMealPhotos", planLive) && mealsOffered }, aiPrefs, wearLive: Object.entries(wearSources).filter(([k, v]) => VIA_SERVER.has(k) && v && !v.demo).length, terraOff: terraOff.length, demoWear: DEMO_WEARABLES }), [reminders, research, askAI, aiPrefs, wearSources, terraOff, cloudAccount, planLive, shopTapsOn, mealsOffered, usageOn]); // eslint-disable-line
 
   if (!hydrated) {
     // Start over runs the same clean-up as Delete everything, minus the wearable disconnects:
@@ -2853,7 +2926,7 @@ export default function CyraDemo() {
                 daysLogged={stage === "preg" ? Object.keys(pregLog).length : days.length} lastBackupAt={lastBackupAt} todayIso={todayIso} offlineCopy={offlineReady} legacyWear={legacyWear} onHandoff={holdLock} />
             </>
           ) : null}>
-          <SignInStep mode={signMode} providers={signinCfg?.providers || {}} busy={socialBusy} signedIn={signin} onProvider={startSocial} onEmailStart={emailStart} onEmailVerify={onEmailVerify} onRetry={askSigninConfig} />
+          <SignInStep mode={signMode} providers={signinCfg?.providers || {}} busy={socialBusy} signedIn={signin} onProvider={startSocial} onEmailStart={emailStart} onEmailVerify={onEmailVerify} onRetry={askSigninConfig} news={newsBox} />
         </SignInGate>
       </Shell>
     );
@@ -2873,7 +2946,7 @@ export default function CyraDemo() {
       <Shell {...shell} toast={toast} repaint={repaint}>
         <RegisterScreen reg={reg} setReg={setReg} regStep={regStep} setRegStep={setRegStep} regTouched={regTouched} setRegTouched={setRegTouched} cadence={cadence} setCadence={setCadence} finishReg={finishReg} onBackToSplash={() => setPhase("splash")} scheme={scheme}
           org={org} orgJoin={hasServer() && !org ? <OrgCodeField id="reg-org-code" onJoin={joinByCode} /> : null}
-          signinStep={FEATURES.signin ? { mode: signMode, providers: signinCfg?.providers || {}, busy: socialBusy, signedIn: signin, onProvider: startSocial, onEmailStart: emailStart, onEmailVerify, onRetry: askSigninConfig,
+          signinStep={FEATURES.signin ? { mode: signMode, providers: signinCfg?.providers || {}, busy: socialBusy, signedIn: signin, onProvider: startSocial, onEmailStart: emailStart, onEmailVerify, onRetry: askSigninConfig, news: newsBox,
             guest: canTryFirst(signMode, GUEST_HOURS) ? { hours: GUEST_HOURS, story: guestStoryNow, onTry: () => setGuestStart((g) => g || new Date().toISOString()) } : null } : null} />
         {orgOffer && orgOffer.slug !== orgId && <OrgJoinSheet offer={orgOffer} onJoin={joinOffered} onClose={() => setOrgOffer(null)} />}
       </Shell>
@@ -3371,7 +3444,8 @@ export default function CyraDemo() {
       pots={{ pots, onOn: potsOn, onOff: potsOff }} fertRow={fertRow} install={installOffer} planUnlocked={proOn} proOwned={proOwnedNow} storeReady={STORE.available} onPro={() => setProOpen(true)}
       ai={{ available: aiAvailable, on: askAI, set: setAskAI, offer, prefs: aiPrefs, setPref: setAiPref, mealNotesOn: mealsHere, mealWay: mealWay.state, onMealsOn: () => (mealWay.state === "signin" ? mealSignIn() : setMealOnOpen("you")) }} onRestore={onRestore} storeLine={store.line || (isNative() ? null : webPriceLine(webRefs(appCfg)))} refs={webRefs(appCfg)} meals={mealsOffered ? { on: mealsHere, photosInBuild: FEATURES.ai && hasServer(), onToggle: () => { const on = !mealsHere; setBodyPrefs((p) => cleanBodyPrefs({ ...p, mealsOn: on })); ping(on ? "Meal notes on" : "Meal notes off. What you noted is kept"); } } : null} language={pickerShown() ? { value: uiLocale, options: availableLocales(), set: (v) => setUiLocale(cleanLocale(v)) } : null}
       guest={guest === "in" ? { youLine: GUEST_COPY.youLine(guestNear({ start: guestStart, now: guestClock, seen: guestSeen }) ? guestWhen : null), story: guestStoryNow, createLabel: GUEST_COPY.create, onCreate: () => setCreateOpen(true) } : null}
-      signMode={signMode} store={STORE} native={isNative()} promo={promoNow} onHidePromo={hidePromo} proUntil={proUntilNow} signedIn={signin ? { s: signin, required: REQUIRE_SIGNIN, onSignOut: signOutAccount, onDelete: deleteSignedInAccount } : null}
+      signMode={signMode} store={STORE} native={isNative()} promo={promoNow} onHidePromo={hidePromo} proUntil={proUntilNow} signedIn={signin ? { s: signin, required: REQUIRE_SIGNIN, onSignOut: signOutAccount, onDelete: deleteSignedInAccount, news: NEWS_LIVE ? { hasEmail: sessionHasEmail(signin), get: () => getNews(signin.token, { base: API_BASE }), put: (on) => putNews(signin.token, on, { base: API_BASE }), ping } : null } : null}
+      usage={USAGE_LIVE ? { on: usageOn, set: setUsage, preview: () => usageBodyNow(previewAreas(usageDays, todayIso, usageHere)) } : null}
       account={ACCOUNTS_HERE ? { can: ACCOUNTS.available(), acct: cloudAccount.acct, sync: cloudSync, todayIso, onCreate: () => setAcctSheet("create"), onSignIn: () => setAcctSheet("signin"), onBackup: () => backupToCloud(), onSignOut: signOut, onDelete: deleteAccount, onUseBackup: resolveUseBackup, onKeepDevice: resolveKeepDevice, onPro: () => setProOpen(true) } : null}
       dataSources={SOURCES_HERE || sourcesModel.rows.length ? <DataSourcesCard m={sourcesModel} busy={wearBusy} onDevices={openDevices} onConnect={connectWear} onPause={pauseSource} onDisconnect={disconnectAny} onPrefer={preferSource} onDemo={setDemo} /> : null}
       partner={partnerShown ? <PartnerCard onOpen={() => setPartnerOpen(true)} /> : null}
@@ -3508,7 +3582,7 @@ export default function CyraDemo() {
       {proOpen && <ProSheet gateOn={TRIAL_GATE} report={stage !== "preg"} unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={(o) => setProOwnedNow(o)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} freeDays={TRIAL_GATE && !proOwnedNow ? trialDaysLeft(trialStart || todayIso, todayIso) : 0} onClose={() => setProOpen(false)} />}
       {mealOnOpen && mealWay.state === "off" && <MealTurnOnSheet alsoNotes={bodyPrefs.mealsOn !== true} showCal={aiPrefs.showCal === true} onClose={() => setMealOnOpen(null)}
         onConfirm={(cal) => { const from = mealOnOpen; turnOnMeals(cal); setMealOnOpen(null); focusSel(from === "card" ? ["#body-mealphotos .mealphoto-btn", "#body-mealphotos-t"] : ['#you-ai [data-ai="meals"] [role="switch"]']); }} />}
-      {createOpen && (guest === "in" || (signMode === "optional" && !signin)) && <GuestCreateSheet sub={guest === "in" ? null : SIGNIN_COPY.sub} onClose={() => setCreateOpen(false)} step={{ mode: signMode, providers: signinCfg?.providers || {}, busy: socialBusy, signedIn: signin, onProvider: startSocial, onEmailStart: emailStart, onEmailVerify, onRetry: askSigninConfig }} />}
+      {createOpen && (guest === "in" || (signMode === "optional" && !signin)) && <GuestCreateSheet sub={guest === "in" ? null : SIGNIN_COPY.sub} onClose={() => setCreateOpen(false)} step={{ mode: signMode, providers: signinCfg?.providers || {}, busy: socialBusy, signedIn: signin, onProvider: startSocial, onEmailStart: emailStart, onEmailVerify, onRetry: askSigninConfig, news: newsBox }} />}
       {trialSheet && !proOpen && <ProSheet gateOn={TRIAL_GATE} report={stage !== "preg"} trialOver unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={(o) => setProOwnedNow(o)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} onClose={() => setTrialSheet(false)} />}
       {acctSheetView}
       {evSendOpen && <AiSendSheet kind="evidence" body={evSendOpen.body} lines={evSendOpen.lines} busy={evBusy} onSend={sendEvidence} onClose={() => setEvSendOpen(null)} />}

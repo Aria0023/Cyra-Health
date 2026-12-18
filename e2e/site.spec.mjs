@@ -3,8 +3,8 @@
    own strict policy blocks nothing it needs. Plus the basics a marketing page must not get wrong: one h1, landmarks, a
    skip link, sized pictures that load, 44px targets, no sideways scroll, links that go somewhere. */
 import { test, expect } from "@playwright/test";
-import { SITE_PAGES, WIDTHS, openSitePage } from "./lib/site.mjs";
-import { SITE_ADDRESS } from "./lib/serve.mjs";
+import { SITE_PAGES, SIGNUP_HOME, WIDTHS, openSitePage } from "./lib/site.mjs";
+import { SITE_ADDRESS, API_BASE, startFlagsServer } from "./lib/serve.mjs";
 
 const SITE = () => process.env.E2E_SITE_URL;
 
@@ -182,3 +182,65 @@ test("search and sharing: canonical, the card and its 1200x630 image, no rating 
   expect(await (await request.get(`${other}/robots.txt`)).text()).toBe("# Solia Health\nUser-agent: *\nAllow: /\n");
 });
 
+
+/* The launch list (owner, 2026-12-17: "Add it, switched off"; docs/plans/website.md). Off in the default bundle and in the
+   bundle that has a backend address but no switch; on only in the flags bundle (VITE_SITE_SIGNUP=on, e2e/lib/serve.mjs). */
+test.describe("launch list", () => {
+  let srv;
+  test.beforeAll(async () => { test.setTimeout(240_000); srv = await startFlagsServer(); process.env.E2E_FLAGS_SITE_URL = srv.site; });
+  test.afterAll(async () => { await srv?.stop(); });
+
+  test("off by default and with the backend address alone; on, a plain form that posts her typed address to our backend only", async ({ page, context }) => {
+    const policy = () => page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+    for (const site of [process.env.E2E_SITE_URL, process.env.E2E_API_SITE_URL]) {
+      for (const p of SITE_PAGES) { await openSitePage(page, p, { site }); await expect(page.locator("form, input"), `${p.id}: a form while switched off`).toHaveCount(0); expect(await policy()).toMatch(/form-action 'none'$/); }
+    }
+    // switched on: one form, at the end of the front page, its parts named and in order
+    const origin = new URL(srv.site).origin;
+    const requests = [];
+    page.on("request", (r) => { if (!r.url().startsWith("data:")) requests.push(r); });
+    await openSitePage(page, SIGNUP_HOME);
+    expect(await policy()).toBe(`default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; manifest-src 'self'; base-uri 'none'; form-action ${API_BASE}`);
+    const form = page.locator("form");
+    await expect(form).toHaveCount(1);
+    await expect(form).toHaveAttribute("method", "post");
+    await expect(form).toHaveAttribute("action", `${API_BASE}/api/marketing/subscribe`);
+    const email = page.getByLabel("Email address");
+    await expect(email).toBeVisible();
+    await expect(email).toHaveAttribute("type", "email");
+    await expect(email).toHaveAttribute("autocomplete", "email");
+    await expect(email).toHaveAccessibleDescription(/We'll email a link to confirm\. News about Solia Health only\. Unsubscribe any time\. Never sold, never shared for advertising\./);
+    await expect(page.locator('input[name="company"]'), "the honeypot is hidden from everyone").toBeHidden();
+    const join = page.getByRole("button", { name: "Join the launch list" });
+    await expect(join).toBeVisible();
+    expect((await join.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await expect(form.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/legal/privacy.html");
+    // the keyboard reaches the address, then the button
+    await email.focus();
+    await page.keyboard.press("Tab");
+    await expect(join).toBeFocused();
+    // nothing has left the site yet: loading the page asks nothing of the backend
+    expect(requests.map((r) => r.url()).filter((u) => !u.startsWith(origin)), "requests before submitting").toEqual([]);
+    // an address the browser can't accept is never sent
+    await email.fill("not an address");
+    await join.click();
+    expect(await email.evaluate((el) => el.validity.valid)).toBe(false);
+    expect(requests.map((r) => r.url()).filter((u) => !u.startsWith(origin))).toEqual([]);
+    // a real one: one POST, urlencoded, exactly the two fields, no cookie, no referrer; answered here by the test
+    let sent = null;
+    await page.route(`${API_BASE}/api/marketing/subscribe`, async (route) => {
+      const r = route.request();
+      sent = { method: r.method(), type: r.headers()["content-type"], body: r.postData(), cookie: r.headers().cookie, referer: r.headers().referer };
+      await route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: "<!doctype html><title>Check your inbox</title><h1>Check your inbox</h1>" });
+    });
+    await email.fill("her@solia.example");
+    await Promise.all([page.waitForURL(`${API_BASE}/api/marketing/subscribe`), join.click()]);
+    await expect(page.locator("h1")).toHaveText("Check your inbox");
+    expect(sent).toEqual({ method: "POST", type: "application/x-www-form-urlencoded", body: "email=her%40solia.example&company=", cookie: undefined, referer: undefined });
+    expect(requests.map((r) => r.url()).filter((u) => !u.startsWith(origin)), "the one request that left the site").toEqual([`${API_BASE}/api/marketing/subscribe`]);
+    expect(await context.cookies(), "no cookie anywhere").toEqual([]);
+    // and the site itself kept nothing
+    await openSitePage(page, SIGNUP_HOME);
+    expect(await page.evaluate(async () => [localStorage.length, sessionStorage.length, document.cookie, (await indexedDB.databases()).length, (await caches.keys()).length])).toEqual([0, 0, "", 0, 0]);
+  });
+});

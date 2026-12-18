@@ -190,8 +190,19 @@ export function mount(router, ctx, { clock = Date.now, sweepMs = 30_000, sender 
   // Other modules may listen for a sign-in or a deleted account (subscriptions: a Pro grant queued for her email is applied
   // on her first sign-in). Hooks get the account id and sign-in email only, run after the answer is decided, never block
   // or fail a sign-in, and log only a fixed category.
-  ctx.onAccountSignIn ||= []; ctx.onAccountDelete ||= [];
+  // The delete hook gets { id } only (the account row is gone by then).
+  // onAccountDeleteAwait (2026-12-17, docs/plans/email-list-usage.md): hooks whose deletion must have FINISHED before
+  // DELETE /me answers (the marketing list: "removed with the account"). They run after her sessions are removed and
+  // before the account row is, each bounded by deleteHookMs (5 s); if one fails or times out the answer is 500 and the
+  // account is kept, so she can sign in again and retry. The other hooks keep running after the answer is decided.
+  ctx.onAccountSignIn ||= []; ctx.onAccountDelete ||= []; ctx.onAccountDeleteAwait ||= [];
   const runHooks = (list, arg) => { for (const fn of list || []) Promise.resolve().then(() => fn(arg)).catch(() => console.warn("[cyra] accounts: a sign-in hook failed")); };
+  const hookMs = cfg.deleteHookMs || 5_000;
+  const runAwaited = (list, arg) => Promise.all((list || []).map((fn) => {
+    let t;
+    const late = new Promise((_, reject) => { t = setTimeout(() => reject(new Error("timeout")), hookMs); t.unref?.(); });
+    return Promise.race([Promise.resolve().then(() => fn(arg)), late]).finally(() => clearTimeout(t));
+  }));
   const oauthProviders = () => { try { return ctx.oauth?.configured?.() || {}; } catch { return {}; } };
 
   /** Notes today (UTC) as the account's last day of use: one write a day at most, a date and nothing else. */
@@ -299,6 +310,8 @@ export function mount(router, ctx, { clock = Date.now, sweepMs = 30_000, sender 
     const w = await who(req);
     if (!w) return res.status(401).json({ error: "not signed in" });
     await store.remove("account_sessions", (r) => r.accountId === w.acct.id);
+    try { await runAwaited(ctx.onAccountDeleteAwait, { id: w.acct.id }); }
+    catch { console.warn("[cyra] accounts: data linked to an account could not be deleted"); return res.status(500).json({ error: "your account couldn't be deleted — sign in again and retry" }); }
     await store.remove("accounts", (a) => a.id === w.acct.id);
     runHooks(ctx.onAccountDelete, { id: w.acct.id });
     await store.remove("ai_usage", (r) => typeof r.id === "string" && r.id.startsWith(`${w.acct.id}:`));
