@@ -352,8 +352,9 @@ If the stores are limited to the US, most rows below become N/A.
 
 ## Part 3. Policy sentences that may not be literally true of the build
 
-Each item quotes the sentence, gives the evidence, and suggests a correction. **Corrections are not made here:** this
-task changes no policy text. Under the project's rule a fix makes the sentence true; it never weakens a privacy claim.
+Each item quotes the sentence, gives the evidence, and suggests a correction. This analysis itself changed no policy
+text; the owner then approved the text-only fixes (2026-12-19), and each item's *Status* line says whether it was fixed
+in that commit or what it still needs (every changed sentence, old → new: `docs/PRIVACY-AUDIT.md`, 2026-12-19). Under the project's rule a fix makes the sentence true; it never weakens a privacy claim.
 
 1. **Cloud backup retention.** `public/legal/privacy.html:75`: "Kept until you delete it, and deleted automatically
    365 days after you last saved it."
@@ -363,12 +364,14 @@ task changes no policy text. Under the project's rule a fix makes the sentence t
    not in `app.json` modules), but the policy describes it as offered "with an account".
    *Fix:* make the sentence match the code (90 days for the backup, 365 for the backup account), or change the config.
    The policy's shorter number is the safer one for users, who might otherwise lose a backup they expect to be kept.
+   *Status (2026-12-19):* **Fixed (this commit), with a correction to the evidence:** the 90-day `ttlDays` applies only to the id-and-token scaffold, which the app does not call (`src/lib/cloudBackup.js:11`); the app's cloud backup is the account backup (`src/lib/account.js:77`), kept 365 days after the last write (`backup/index.js:192`) and removed by the sweep (`:281-287`). The backup row's "365 days after you last saved it" is therefore true and unchanged; the backup-account row now states the same 365-day deletion, and the backup row says "where offered".
 
 2. **"email hash" in the health-data table.** `public/legal/health-data.html:32`: "…linked to an email hash, push address
    or anonymous purchase id".
    *Evidence:* the sign-in account stores the sign-in email itself (`privacy.html:73`); only the backup account uses a
    hash (`privacy.html:74`). Already noted in `docs/PRIVACY-AUDIT.md:3772-3774`.
    *Fix:* "linked to your sign-in email and account, a push address, or an anonymous purchase id".
+   *Status (2026-12-19):* **Fixed (this commit):** now "linked to your sign-in account and its email (if it has one), a one-way hash of your email for a backup account, a push address, or an anonymous purchase id (or, while you are signed in, your account number)".
 
 3. **"No third party is contacted when you simply use the app."** `privacy.html:115`.
    *Evidence:* on phone builds with a store key, the app starts RevenueCat at every launch (`src/App.jsx:518` →
@@ -378,12 +381,14 @@ task changes no policy text. Under the project's rule a fix makes the sentence t
    *Fix (keeping the claim strong):* "…no advertising or analytics company is contacted. On the phone apps, the
    subscription service RevenueCat is contacted when the app starts, with an anonymous id only (see 'Pro and tips')."
    Or start the store only when the plans sheet opens. Verify on a device.
+   *Status (2026-12-19):* **Fixed (this commit):** the sentence now says no advertising, analytics or tracking company is contacted, no third party is contacted when you simply use the web app (`storeFor` gives the web no store), and on the phone apps RevenueCat is asked at each start with an anonymous id or, while signed in, the account number (`src/App.jsx:992`). A device check of what the library sends stays open (N4).
 
 4. **What AI chat sends.** `privacy.html:70`: "The question you type (up to 500 characters), or a summary of your log…"
    *Evidence:* chat sends the question **and** up to 6 earlier chat messages (hers and the AI's) **and** the summary
    (`backend/src/modules/ai/tasks.js:131-137`; in-app copy `src/lib/privacyFlows.js:93` already says this correctly).
    *Fix:* "The question you type (up to 500 characters); a summary of your log…; or, in chat, your message with your
    last few chat messages and that summary."
+   *Status (2026-12-19):* **Fixed (this commit):** the row now lists the chat body (message, up to 6 earlier messages, the summary) and the "Ask with evidence" body.
 
 5. **"Ask with evidence" and web search.** `privacy.html:70`, `:103`; `health-data.html:46` name Anthropic as the only
    recipient of AI questions.
@@ -393,22 +398,26 @@ task changes no policy text. Under the project's rule a fix makes the sentence t
    *Fix:* after confirming with Anthropic, add "To find sources, Anthropic may run web searches based on your question
    through its search provider; no account details are included", or confirm that the contract treats this as Anthropic's
    own processing.
+   *Status (2026-12-19):* **Fixed (this commit), wording pending confirmation:** `privacy.html` §3 and §5 and `health-data.html` §3 now say Anthropic may run web searches based on what she sends, with no account details (`evidence.js` sends only the question and the optional summary), each marked "[confirm with Anthropic's terms before publishing]".
 
 6. **"Under contracts."** `privacy.html:103` ("Service providers that process information for us under contract") and
    `health-data.html:44` ("processors who handle it for us under contracts that limit them…").
    *Evidence:* **Assumed — confirm with owner:** no processor agreements are signed (`docs/legal/README.md`, counsel item
    6; `docs/PRIVACY-AUDIT.md:58`).
    *Fix:* sign the agreements before the policy takes effect (M2). The sentence then becomes true without changing it.
+   *Status (2026-12-19):* **Open — needs the signed processor agreements (M2).** Wording unchanged.
 
 7. **AI training.** `privacy.html:116`: "we do not allow our AI provider to do so under our agreement [confirm…]".
    *Evidence:* the placeholder is still there. Commercial API terms generally exclude training on customer content
    [verify], but the policy points to "our agreement", which must exist and must cover images.
    *Fix:* confirm in the signed agreement (M2), then remove the placeholder.
+   *Status (2026-12-19):* **Open — needs the signed Anthropic agreement (M2).** Wording unchanged.
 
 8. **"We follow them, including … CMIA … CCPA … My Health My Data Act."** `privacy.html:47`.
    *Evidence:* the CMIA authorization question, the consent question and the rights process are open (M3, M4, M6).
    *Fix:* make it true by launch, or let the attorney choose softer wording, such as "these laws apply to us and this
    policy explains how we meet them".
+   *Status (2026-12-19):* **Open — needs the attorney's decisions on M3, M4 and M6.** Wording unchanged.
 
 9. **CCPA "In the past 12 months" table** (`privacy.html:148-158`) lists categories such as weekly-count flags, the backup
    hash and email-list addresses.
@@ -416,6 +425,7 @@ task changes no policy text. Under the project's rule a fix makes the sentence t
    launched, so nothing has been collected in the past 12 months. Already flagged in `docs/PRIVACY-AUDIT.md:3806-3807`.
    *Fix:* the attorney chooses between "categories we collect when you use these features" and adding rows only when a
    feature goes live (S12).
+   *Status (2026-12-19):* **Open — needs the attorney's choice of wording (S12).** Wording unchanged.
 
 10. **Health-data table lists features that are not live.** `health-data.html:30` (weekly counts) and `:34` (encrypted
     backup).
@@ -423,6 +433,7 @@ task changes no policy text. Under the project's rule a fix makes the sentence t
     `backup`) are not loaded in production (`backend/config/app.json:5-18`).
     *Fix:* this is conservative (it over-discloses), but add "where offered" to both rows, as the Privacy Policy does
     (`privacy.html:74`, `:79`) (S12).
+    *Status (2026-12-19):* **Fixed (this commit):** both rows say "where offered".
 
 11. **Retention on a server with no disk.** `privacy.html:73` ("Stored on our server until you delete the account"),
     `:80` (feedback "Kept for 365 days"), `:84` (Pro grants kept "until it is revoked").
@@ -430,22 +441,26 @@ task changes no policy text. Under the project's rule a fix makes the sentence t
     `:148`; `backend/src/core/store.js:84-85`). Data is kept for **less** time than stated. This is not a privacy harm,
     but the sentence is not literally true, and users lose their accounts on every deploy.
     *Fix:* move to persistent storage before launch (S7), which makes the sentences true as written.
+    *Status (2026-12-19):* **Open — needs persistent storage (S7).** Wording unchanged.
 
 12. **Response promises without a process.** `privacy.html:143` ("We will confirm receipt within 10 business days and
     respond within 45 days"); `health-data.html:66`.
     *Evidence:* the privacy email is a placeholder; there is no tool to act on an emailed deletion request
     (`docs/STORE-SETUP.md:226-227`).
     *Fix:* build the process (M6). No change to the wording is needed.
+    *Status (2026-12-19):* **Open — needs the rights-request process (M6).** Wording unchanged.
 
 13. **Breach promise without a plan.** `privacy.html:172`: "we will notify you and the authorities as required by law,
     including the FTC Health Breach Notification Rule".
     *Evidence:* no incident-response plan in `docs/` (Assumed).
     *Fix:* write the plan (M7).
+    *Status (2026-12-19):* **Open — needs the incident-response plan (M7).** Wording unchanged.
 
 14. **"No third-party analytics or tracking code"** (`privacy.html:21`, `:115`). *Likely true:* RevenueCat is a
     subscription service, not an analytics or tracking SDK. However, it keeps purchase events that it uses for
     subscription charts. *Fix:* ask the attorney to confirm, and check that RevenueCat's device-identifier collection
     stays off (it is off unless `collectDeviceIdentifiers` is called; no such call in `src/lib/purchase.js`) (N4).
+    *Status (2026-12-19):* **Checked (this commit), no edit:** `src/lib/purchase.js` calls no `collectDeviceIdentifiers`, attribution or attribute setter, and `src/lib/purchase.test.mjs:143` fails if one is added. Attorney confirmation still open.
 
 Sentences checked and found **true** (no action): no location or geofences (`privacy.html:96`, `:117`; no location
 permission); website sets no cookies and loads nothing from others (`privacy.html:94`; `docs/WEBSITE-COMPLIANCE.md:17`);

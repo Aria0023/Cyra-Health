@@ -78,3 +78,20 @@ test("the privacy pages say what the build does and promise nothing it can't kee
       assert.ok(!bad.test(s.replace(/cannot guarantee the security/gi, "")), `${f}: ${bad}`);
   }
 });
+
+test("the policy sentences corrected on 2026-12-19 stay true of the build (docs/legal/PRIVACY-GAP-ANALYSIS.md Part 3)", () => {
+  const p = text(read("privacy.html")), h = text(read("health-data.html"));
+  // the app's cloud backup is the account backup: backend backup module accountTtlDays 365 after the last write
+  assert.match(p, /deleted automatically 365 days after you last saved it/);
+  assert.match(p, /deleted automatically 365 days after you last saved a backup with it/);
+  // chat sends the message, up to 6 earlier messages and the summary (backend ai/tasks.js)
+  assert.match(p, /in chat, your message \(up to 500 characters\) with your last few messages in that chat \(up to 6/);
+  // "Ask with evidence" uses the provider's web search; the wording waits for Anthropic's terms
+  for (const s of [p, h]) assert.match(s, /may run web searches based on what you send/);
+  // phone builds start RevenueCat at launch (src/lib/purchase.js startStore); the web build has no store
+  assert.doesNotMatch(p, /no third party is contacted when you simply use the app\b/);
+  assert.match(p, /On the iPhone and Android apps, each time the app starts it asks RevenueCat/);
+  assert.doesNotMatch(h, /email hash/);
+  assert.match(h, /anonymous weekly counts, where offered/);
+  assert.match(h, /Your encrypted backup \(where offered\)/);
+});

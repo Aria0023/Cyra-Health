@@ -3875,3 +3875,61 @@ rule that the site requests nothing from another origin: only this form, only to
 - Unchanged and still true in both states: the notice bar "No cookies. No trackers. This website stores nothing on your
   device." and the Questions answer "These pages set no cookies and load nothing from other sites."
 
+
+## Policy sentences made literally true (2026-12-19, docs/legal/PRIVACY-GAP-ANALYSIS.md Part 3)
+
+Flag for attorney review. Owner decision 2026-12-19: fix the policy sentences that are not literally true of the build,
+text only, no behavior change, and never weaken a privacy claim. Both pages keep their "Draft, not in effect" banners.
+Every changed sentence, old → new:
+
+- `public/legal/privacy.html` §3, "AI questions and write-ups", What is sent (gap item 4; `backend/src/modules/ai/tasks.js:136`,
+  `:181` keeps at most 6 earlier messages, role user or assistant; `backend/src/modules/ai/evidence.js` `validateEvidence`):
+  "The question you type (up to 500 characters), or a summary of your log that has no dates, notes or anything that
+  names you." → "The question you type (up to 500 characters); or a summary of your log that has no dates, notes or
+  anything that names you; or, in chat, your message (up to 500 characters) with your last few messages in that chat
+  (up to 6, yours and the AI's replies) and that summary; or, for "Ask with evidence", your question and, only if you
+  tick it, that summary."
+- `public/legal/privacy.html` §3, "AI questions and write-ups", Who receives it (gap item 5; `evidence.js` sends only the
+  question and the optional summary: no account id, email or metadata). Added after the retention placeholder: "To find
+  sources for "Ask with evidence", Anthropic may run web searches based on what you send; no account details are
+  included. [confirm with Anthropic's terms before publishing]"
+- `public/legal/privacy.html` §5, Service providers: "Anthropic (AI Features you turn on, including Meal photos)" →
+  "Anthropic (AI Features you turn on, including Meal photos; for "Ask with evidence" it may run web searches based on
+  what you send, with no account details [confirm with Anthropic's terms before publishing])".
+- `public/legal/privacy.html` §3, "Backup account (where offered)", Who receives it (gap item 1): "The hash and token are
+  kept until you delete the backup account or it expires." → "The hash and token are kept until you delete the backup
+  account, or until it is deleted automatically 365 days after you last saved a backup with it."
+- `public/legal/privacy.html` §3, the cloud backup row's name: "Encrypted cloud backup (optional, with an account)" →
+  "Encrypted cloud backup (optional, with an account, where offered)" (off in production: `src/lib/features.js`,
+  backup module not in `backend/config/app.json` modules). Its retention sentence "Kept until you delete it, and deleted
+  automatically 365 days after you last saved it." is **unchanged, because it is true**: the app's only cloud backup is
+  the account backup (`src/lib/cloudBackup.js` "the app uses cloudAccounts"; `src/lib/account.js:77`
+  `/api/backup/account`), whose row expires `accountTtlDays` (365) after the last write and is removed by the hourly
+  sweep (`backend/src/modules/backup/index.js:68`, `:192`, `:281-287`; `backend/config/app.json:48`). The 90-day
+  `ttlDays` applies only to the id-and-token scaffold (`cloudBackup` in `src/lib/cloudBackup.js`), which the app does
+  not call. Gap item 1's premise was wrong on this point.
+- `public/legal/privacy.html` §6, What we never do (gap item 3; `src/App.jsx:518` → `src/lib/purchase.js:74-83`
+  `startStore`; `:992` `linkAccount` while signed in; `storeFor` gives the web no store, so the web app never contacts
+  RevenueCat): "The app contains no advertising, crash-reporting or third-party analytics or tracking software, and fonts
+  are built in, so no third party is contacted when you simply use the app." → "The app contains no advertising,
+  crash-reporting or third-party analytics or tracking software, and fonts are built in, so no advertising, analytics or
+  tracking company is contacted when you use the app, and no third party is contacted when you simply use the web app.
+  On the iPhone and Android apps, each time the app starts it asks RevenueCat, which manages Pro subscriptions for
+  Apple's and Google's stores, whether you have Pro; that request carries an anonymous app user id (or, while you are
+  signed in, your account number) and nothing you log (see "Pro and tips" in Section 3)." The rest of the bullet is
+  unchanged. Attorney: confirm on a device what the RevenueCat library sends at start (gap N4).
+- `public/legal/health-data.html` §1, accounts row (gap item 2): "…linked to an email hash, push address or anonymous
+  purchase id" → "…linked to your sign-in account and its email (if it has one), a one-way hash of your email for a
+  backup account, a push address, or an anonymous purchase id (or, while you are signed in, your account number)".
+- `public/legal/health-data.html` §1 (gap item 10): "Life-stage group and yes/no symptom flags (anonymous weekly counts)"
+  → "… (anonymous weekly counts, where offered)"; "Your encrypted backup" → "Your encrypted backup (where offered)".
+- `public/legal/health-data.html` §3, Anthropic bullet (gap item 5). Added: "To find sources for "Ask with evidence",
+  Anthropic may run web searches based on what you send; no account details are included. [confirm with Anthropic's
+  terms before publishing]"
+
+Checked, no edit: RevenueCat device-identifier collection stays off: `src/lib/purchase.js` calls no
+`collectDeviceIdentifiers`, attribution or attribute setter, and `src/lib/purchase.test.mjs:143` fails if one is added
+(gap item 14). No other "no third party is contacted" claim exists in the app UI, the website, its claims register
+(`site/pages/copy.mjs`, `docs/plans/website-claims.md`) or `docs/STORE-SETUP.md`; "no third-party analytics or tracking
+code" (`site/ads.mjs`, privacy.html short version) stays true. Left for the attorney, contracts or new processes (wording
+unchanged): gap items 6, 7, 8, 9, 11, 12, 13. `src/lib/legal.test.mjs` now pins the corrected sentences.
