@@ -1702,7 +1702,7 @@ pass on the new dark cards (unit tests).
 > fade of their domain tint and a hairline in a deeper shade of the same hue; no hard bands.
 
 You → Appearance → **Style** is a small visual picker: five radio cards, each a live mini preview drawn in that style
-(wordmark, a chip, a button and a card corner). **Soft** stays the default. A style changes type, shape, density,
+(wordmark, a chip, a button and a card corner). **Soft** was the default until 2026-12-20; the owner then made **Aura** the default for new devices (a device that already saved a style keeps it). A style changes type, shape, density,
 surfaces and motion; it never changes layout, components, content or behaviour, and there is no per-screen style code
 (Shell puts `data-style` on `.cy`; only the picker's preview cards carry their own `data-style`). The choice is the
 device preference `uiStyle` ("soft" | "mono" | "bloom" | "clear" | "journal"; anything else reads as Soft, lib/appearance.js

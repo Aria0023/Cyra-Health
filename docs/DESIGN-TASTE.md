@@ -8,7 +8,7 @@ It records what the owner has chosen and rejected. `CLAUDE.md` hard rules win ov
 - **Never monotone.** Every card or box needs its own gentle shade or another cue so the eye can separate it from its neighbours.
 - **Website by day:** Pastel glow (pastel mesh, frosted cards, gradient icon chips).
 - **Website by night:** Dusk with light cards (periwinkle-violet into rose-plum page, light cards). Night must not read as dark, flat or one colour.
-- **App:** Soft is the default. Nine styles stay. Bloom is gone and does not come back.
+- **App:** Aura is the default (owner request 2026-12-20; was Soft). Nine styles stay. Bloom is gone and does not come back.
 - **Rejected:** Cream, Bold contrast, heavy saturated blocks, flat grey or single-hue screens.
 
 ## Layout and words

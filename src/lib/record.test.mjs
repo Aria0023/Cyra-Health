@@ -538,7 +538,7 @@ test("uiStyle (skins): the record accepts the nine styles, and the withdrawn Blo
   const { STYLE_KEYS, cleanStyle } = await import("./appearance.js");
   assert.deepEqual(STYLE_KEYS, ["soft", "mono", "clear", "journal", "aura", "sky", "blush", "mint", "sunset"]);
   for (const k of [...STYLE_KEYS, "bloom"]) assert.deepEqual(validateRecord(appRecord({ uiStyle: k })), [], k);
-  assert.equal(cleanStyle("bloom"), "soft");
+  assert.equal(cleanStyle("bloom"), "aura");
   for (const bad of ["Bloom", "paper", "", null]) assert.equal(validateRecord(appRecord({ uiStyle: bad })).length, 1, String(bad));
 });
 

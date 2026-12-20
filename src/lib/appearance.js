@@ -28,9 +28,9 @@ export const STYLES = [
   ["sunset", "Sunset", "Orange to violet"],
 ];
 export const STYLE_KEYS = STYLES.map(([k]) => k);
-export const DEFAULT_STYLE = "soft";
+export const DEFAULT_STYLE = "aura"; // owner request 2026-12-20: new devices start on Aura (was Soft)
 /* Aura, Sky, Blush, Mint and Sunset (2026-11-19, to test with users) follow the owner's reference screens: a pastel gradient behind frosted cards.
-   Anything that isn't one of the nine keys (missing, an old record, a typo) reads as Soft. */
+   Anything that isn't one of the nine keys (missing, an old record, a typo, the withdrawn Bloom) reads as the default, Aura. */
 export const cleanStyle = (v) => (STYLE_KEYS.includes(v) ? v : DEFAULT_STYLE);
 export const SYSTEM_DARK_QUERY = "(prefers-color-scheme: dark)";
 /* The scheme on screen: printing → light; then her explicit choice; else the device setting. */
