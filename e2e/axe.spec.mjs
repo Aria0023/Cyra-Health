@@ -68,7 +68,7 @@ test("the Pro sheet: the store's prices, the trial, the renewal terms and tips (
     await expect(sheet.locator(".plantile").first()).toContainText("Yearly");
     await expect(sheet.locator(".plantile").first()).toContainText("7-day free trial");
     await expect(sheet.locator(".protrialline")).toHaveCount(0); // 2026-11-25 (critique-fixes Task 5): the trial is said on the yearly tile only
-    await expect(sheet.locator("#pro-terms")).toContainText("Free for 7 days, then $100.00 a year. Renews every year until you cancel.");
+    await expect(sheet.locator("#pro-terms")).toContainText("Free for 7 days, then $45.95 a year. Renews every year until you cancel.");
     await expect(sheet.locator("#pro-terms")).toContainText("Cancel any time in Settings");
     await expect(sheet.getByRole("button", { name: /\$9\.99/ })).toBeVisible();
     await audit(page, `Pro sheet, yearly picked, ${scheme}`);
@@ -89,7 +89,7 @@ test("the Pro sheet on the web sells nothing: the two plan tiles and the price i
   await page.locator("#you-plan").getByRole("button", { name: "See what Pro adds" }).click();
   const sheet = page.locator("#pro-sheet");
   await expect(sheet.locator(".protrialline")).toHaveCount(0); // 2026-11-25 (critique-fixes Task 5): the trial is said on the yearly tile only
-  await expect(sheet.locator(".plantile")).toHaveText([/Yearly.*Best value.*\$100 a year.*About \$8\.33 a month.*7-day free trial/, /Monthly.*\$9\.95 a month/]);
+  await expect(sheet.locator(".plantile")).toHaveText([/Yearly.*Best value.*\$45\.95 a year.*About \$3\.82 a month.*7-day free trial/, /Monthly.*\$9\.95 a month/]);
   await expect(sheet.getByText("Coming soon to the App Store and Google Play")).toBeVisible();
   await expect(sheet.getByRole("button", { name: /free trial|Subscribe|App Store|Google Play/ })).toHaveCount(0);
   await audit(page, "Pro sheet on the web");

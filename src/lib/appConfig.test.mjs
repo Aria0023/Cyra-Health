@@ -38,11 +38,11 @@ test("withRemoteOff only turns features off, and only the allowed ones", () => {
 });
 
 test("the web's reference prices: the owner's when set, else the built-in ones", () => {
-  assert.deepEqual(webTiles().map((t) => t.price), ["$100 a year", "$9.95 a month"]);
+  assert.deepEqual(webTiles().map((t) => t.price), ["$45.95 a year", "$9.95 a month"]);
   assert.deepEqual(planTiles({ where: "web", refs: { monthly: "$8.95", annual: "$90" } }).map((t) => t.price), ["$90 a year", "$8.95 a month"]);
   assert.equal(planTiles({ where: "web", refs: webRefs(good) })[0].note, "About $7.50 a month");
   assert.equal(webPriceLine(null), WEB_PRICE_LINE);
-  assert.equal(webPriceLine({ monthly: "$8.95", annual: null }), "Pro is $8.95 a month or $100 a year in the iPhone and Android apps.");
+  assert.equal(webPriceLine({ monthly: "$8.95", annual: null }), "Pro is $8.95 a month or $45.95 a year in the iPhone and Android apps.");
   // a phone never shows a reference price, whatever the owner set
   assert.deepEqual(planTiles({ where: "store", offer: null, refs: { monthly: "$1", annual: "$2" } }), []);
 });
@@ -57,7 +57,7 @@ test("the app and the backend agree on what may be set", () => {
   assert.deepEqual([...server.STYLE_KEYS], [...STYLE_KEYS]);
   assert.equal(server.ANNOUNCE_MAX, ANNOUNCE_MAX);
   // whatever the server's checks accept, the app's cleaner keeps
-  const { patch } = server.cleanSettings({ featuresOff: ["ai"], defaultStyle: "mint", defaultPalette: 2, announcement: { on: true, text: "Hello." }, helpLines: ["One."], prices: { monthly: "$9.95", annual: "$100" } });
+  const { patch } = server.cleanSettings({ featuresOff: ["ai"], defaultStyle: "mint", defaultPalette: 2, announcement: { on: true, text: "Hello." }, helpLines: ["One."], prices: { monthly: "$9.95", annual: "$45.95" } });
   const pub = server.publicConfig(patch, "2026-11-25T09:30:00.000Z");
   assert.deepEqual(cleanAppConfig(pub), pub);
 });

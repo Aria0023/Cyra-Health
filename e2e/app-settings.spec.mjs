@@ -29,7 +29,7 @@ test.describe("portal", () => {
     // a bad price is refused by the server and nothing is saved
     await page.getByLabel("Monthly (for example $9.95)").fill("9.95");
     await page.getByRole("button", { name: "Save prices" }).click();
-    await expect(page.getByRole("alert")).toContainText("The monthly price must look like $9.95 or $100.");
+    await expect(page.getByRole("alert")).toContainText("The monthly price must look like $9.95 or $45.95.");
     await page.getByLabel("Monthly (for example $9.95)").fill("$8.95");
     await page.getByRole("button", { name: "Save prices" }).click();
     await expect(page.locator(".msgbox .ok")).toHaveText("Prices saved.");

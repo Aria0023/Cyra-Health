@@ -60,13 +60,13 @@ export function settingsViews(L) {
 
     /* web reference prices */
     const pm = textIn("set-price-m", v.prices.monthly || "", { placeholder: "$9.95", inputmode: "decimal", "aria-describedby": "set-price-warn" });
-    const pa = textIn("set-price-a", v.prices.annual || "", { placeholder: "$100", inputmode: "decimal", "aria-describedby": "set-price-warn" });
+    const pa = textIn("set-price-a", v.prices.annual || "", { placeholder: "$45.95", inputmode: "decimal", "aria-describedby": "set-price-warn" });
     const priceForm = h("form", { class: "panel", novalidate: true, "aria-labelledby": "set-price-h" },
       h("h2", { id: "set-price-h" }, "Web reference prices"),
       h("p", { class: "err", id: "set-price-warn" }, "These must match the prices in App Store Connect and Play Console. The web only names them (\"in the iPhone and Android apps\"); nothing is sold on the web, and phones always show the store's own price. Leave a box empty for the built-in price."),
       h("p", { class: "note" }, "The free trial's length is set in App Store Connect and Play Console, not here."),
       field("set-price-m", "Monthly (for example $9.95)", pm),
-      field("set-price-a", "Yearly (for example $100)", pa),
+      field("set-price-a", "Yearly (for example $45.95)", pa),
       h("div", { class: "acts" }, h("button", { type: "submit", class: "btn primary" }, "Save prices")));
     priceForm.addEventListener("submit", (e) => { e.preventDefault(); save({ prices: { monthly: pm.value.trim() || null, annual: pa.value.trim() || null } }, "Prices saved."); });
 

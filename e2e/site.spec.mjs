@@ -85,10 +85,10 @@ test("the front page: skip link, section links, questions by keyboard, every lin
   await page.keyboard.press("Enter");
   await expect(q).not.toHaveAttribute("open", "");
   // the pricing is the app's
-  await expect(page.locator("#pricing .plan-price")).toHaveText(["7 days free", "$100 a year", "$9.95 a month"]);
+  await expect(page.locator("#pricing .plan-price")).toHaveText(["7 days free", "$45.95 a year", "$9.95 a month"]);
   await expect(page.locator("#pricing")).toContainText("Prices are set by the App Store and Google Play and can differ by country");
   await expect(page.locator("#pricing")).toContainText("Cancel any time in the App Store or Google Play.");
-  await expect(page.locator("#pricing .plan-terms")).toHaveText(["Free for 7 days, then $100 a year. Renews every year until you cancel.", "Renews every month until you cancel."]);
+  await expect(page.locator("#pricing .plan-terms")).toHaveText(["Free for 7 days, then $45.95 a year. Renews every year until you cancel.", "Renews every month until you cancel."]);
   // every link on every page answers
   const seen = new Set();
   for (const p of SITE_PAGES) {

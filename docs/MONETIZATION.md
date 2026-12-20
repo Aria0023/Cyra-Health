@@ -36,7 +36,9 @@ countdown or upgrade button, and a dev build (proDev) says it is a test build. R
 
 ## 1a. Owner decision D4 (2026-11-12): Pro is sold in the phone apps
 
-- **Price:** $9.95 a month or $100 a year (about $8.33 a month, two months free), with a 7-day free trial on the yearly plan only.
+- **Price:** $9.95 a month or $45.95 a year (about $3.83 a month, about 62% less than 12 months at $9.95 = $119.40), with a
+  7-day free trial on the yearly plan only. (Owner decision 2026-12-20: the yearly price is $45.95, was $100 with "about
+  $8.33 a month, two months free"; the web tile says "About $3.82 a month" because `perMonthOf` rounds down.)
   Optional one-time tips ("Support Solia Health"): $1.99, $4.99, $9.99. A tip unlocks nothing and never changes the plan.
 - **Where:** iPhone and Android, through the App Store and Google Play, via RevenueCat's Capacitor plugin
   (`src/lib/purchase.js`; the decision record and product ids are `src/lib/pricing.js`; setup is `docs/STORE-SETUP.md`).
@@ -93,8 +95,9 @@ Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js
 
 - **You → Plan** and the **top of the Pro sheet** show two tiles side by side (stacked under 360px; `components/PlanTiles.jsx`,
   `lib/plans.js`): "Yearly" (marked "Best value", "About … a month", the "7-day free trial" badge) and "Monthly".
-- **Web:** the US reference prices ($100 a year, about $8.33 a month; $9.95 a month), the sheet's one line "Try Pro free for 7 days
-  on the yearly plan, then $100 a year in the iPhone and Android apps. Cancel any time.", and "Get Solia Health Pro in the app"
+- **Web:** the US reference prices ($45.95 a year, about $3.82 a month; $9.95 a month; yearly price changed 2026-12-20, was
+  $100), the sheet's one line "Try Pro free for 7 days
+  on the yearly plan, then $45.95 a year in the iPhone and Android apps. Cancel any time." (removed 2026-11-25, critique-fixes), and "Get Solia Health Pro in the app"
   with App Store / Google Play buttons from `VITE_APP_STORE_URL` / `VITE_PLAY_STORE_URL`; while unset, plain text "Coming soon to
   the App Store and Google Play" (never a dead button). Nothing is sold on the web.
 - **Phones:** only the store's own prices (pricing.js rules); no tiles until the store answers; the trial badge and the trial line

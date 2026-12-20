@@ -22,7 +22,7 @@ function fakePlugin({ owned = false, buy = "ok", restore = owned, offerings = tr
     calls,
     async configure(a) { calls.push(["configure", a]); },
     async getCustomerInfo() { calls.push(["getCustomerInfo"]); return { customerInfo: owned ? PRO_INFO : NO_INFO }; },
-    async getOfferings() { calls.push(["getOfferings"]); return { current: offerings ? { availablePackages: [pkg("MONTHLY", "solia_pro_monthly", "$9.95", 9.95), pkg("ANNUAL", "solia_pro_annual", "$100.00", 100)] } : null }; },
+    async getOfferings() { calls.push(["getOfferings"]); return { current: offerings ? { availablePackages: [pkg("MONTHLY", "solia_pro_monthly", "$9.95", 9.95), pkg("ANNUAL", "solia_pro_annual", "$45.95", 45.95)] } : null }; },
     async getProducts(a) { calls.push(["getProducts", a]); return { products: a.productIdentifiers.map((id, i) => ({ identifier: id, priceString: ["$1.99", "$4.99", "$9.99"][i], price: 1 })) }; },
     async purchasePackage(a) {
       calls.push(["purchasePackage", a]);
@@ -66,7 +66,7 @@ test("loadOffer returns the store's own prices; buyPro buys a plan and opens Pro
   const plugin = fakePlugin();
   const s = storeFor({ platform: "android", plugin, apiKey: "goog_pub" });
   const offer = await loadOffer(s, { tipIds: TIP_PRODUCTS.map((x) => x.id) });
-  assert.equal(offer.plans.annual.priceString, "$100.00");
+  assert.equal(offer.plans.annual.priceString, "$45.95");
   assert.equal(offer.plans.monthly.priceString, "$9.95");
   assert.deepEqual(offer.tips.map((x) => x.id), TIP_PRODUCTS.map((x) => x.id));
   const b = await buyPro(s, "annual", offer);
@@ -118,7 +118,7 @@ test("ownsPro reads only an active pro entitlement; the sync default owns nothin
 
 test("pricing: the owner's prices, store prices on phones, honest terms", () => {
   assert.equal(PRO_PRODUCTS.monthly.ref, "$9.95");
-  assert.equal(PRO_PRODUCTS.annual.ref, "$100");
+  assert.equal(PRO_PRODUCTS.annual.ref, "$45.95");
   assert.equal(PRO_PRODUCTS.annual.trialDays, 7);
   assert.match(WEB_PRICE_LINE, /in the iPhone and Android apps/);
   const a = planLines("annual", { priceString: "€32,99", price: 32.99 });
@@ -131,7 +131,7 @@ test("pricing: the owner's prices, store prices on phones, honest terms", () => 
   assert.equal(m.note, null);
   assert.equal(planLines("annual", {}), null, "no store price → no line at all");
   assert.equal(perMonthOf(29.99, "$29.99"), "$2.49");
-  assert.equal(perMonthOf(100, "$100.00"), "$8.33");
+  assert.equal(perMonthOf(45.95, "$45.95"), "$3.82");
   assert.equal(perMonthOf(29.99, "29.99"), null, "no currency symbol → no claim");
   for (const k of ["app-store", "play"]) assert.match(CANCEL_LINES[k], /Cancel any time/);
   assert.match(KEEP_LINE, /nothing you logged is changed or deleted, and you can always open, export or delete it/);
@@ -152,7 +152,7 @@ test("purchase.js imports nothing, stores nothing, has no network of its own, se
 function rcPlugin({ promo = true, info = NO_INFO, anonymous = false } = {}) {
   const p = fakePlugin();
   const pkg = (type, id, priceString, price) => ({ identifier: `$rc_${type.toLowerCase()}`, packageType: type, product: { identifier: id, priceString, price } });
-  p.getOfferings = async () => { p.calls.push(["getOfferings"]); return { current: { availablePackages: [pkg("ANNUAL", "solia_pro_annual", "$100.00", 100)] }, all: promo ? { spring_clinic: { identifier: "spring_clinic", availablePackages: [pkg("ANNUAL", "solia_pro_annual_spring", "$79.99", 79.99)] } } : {} }; };
+  p.getOfferings = async () => { p.calls.push(["getOfferings"]); return { current: { availablePackages: [pkg("ANNUAL", "solia_pro_annual", "$45.95", 45.95)] }, all: promo ? { spring_clinic: { identifier: "spring_clinic", availablePackages: [pkg("ANNUAL", "solia_pro_annual_spring", "$79.99", 79.99)] } } : {} }; };
   p.logIn = async (a) => { p.calls.push(["logIn", a]); return { customerInfo: info, created: false }; };
   p.logOut = async () => { p.calls.push(["logOut"]); return { customerInfo: NO_INFO }; };
   p.isAnonymous = async () => ({ isAnonymous: anonymous });
@@ -205,7 +205,7 @@ test("loadOffer with a promotion's offering: its own packages and the store's pr
   assert.equal(o.plans.monthly, undefined);
   assert.deepEqual(await loadOffer(store, { offeringId: "gone" }), { ok: false, plans: {}, tips: [] });
   assert.deepEqual(await loadOffer(store, { offeringId: "__proto__" }), { ok: false, plans: {}, tips: [] });
-  assert.equal((await loadOffer(store)).plans.annual.priceString, "$100.00", "no id: the current offering as before");
+  assert.equal((await loadOffer(store)).plans.annual.priceString, "$45.95", "no id: the current offering as before");
 });
 
 test("redeemCode: Apple's sheet on iPhone (else Apple's redeem page), Google Play's page on Android, nothing on the web", async () => {
