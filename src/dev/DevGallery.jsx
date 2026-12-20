@@ -20,7 +20,7 @@ const demoPkg = (type, id, priceString, price) => ({ identifier: `$rc_${type.toL
 const DEMO_PLUGIN = {
   configure: async () => {},
   getCustomerInfo: async () => ({ customerInfo: { entitlements: { active: {} } } }),
-  getOfferings: async () => ({ current: { availablePackages: [demoPkg("MONTHLY", "solia_pro_monthly", "$9.95", 9.95), demoPkg("ANNUAL", "solia_pro_annual", "$100.00", 100)] },
+  getOfferings: async () => ({ current: { availablePackages: [demoPkg("MONTHLY", "solia_pro_monthly", "$9.95", 9.95), demoPkg("ANNUAL", "solia_pro_annual", "$45.95", 45.95)] },
     // a promotion's own offering (portal subscriptions Task 3): a yearly product whose store offer is a 1-month free trial
     all: { spring_demo: { identifier: "spring_demo", availablePackages: [{ identifier: "$rc_annual", packageType: "ANNUAL", product: { identifier: "solia_pro_annual_spring", priceString: "$89.99", price: 89.99, introPrice: { price: 0, priceString: "Free", periodUnit: "MONTH", periodNumberOfUnits: 1, cycles: 1 } } }] } } }),
   logIn: async () => ({ customerInfo: { entitlements: { active: {} } }, created: false }),

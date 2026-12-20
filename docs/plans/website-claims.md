@@ -84,9 +84,9 @@ section. Nothing else changes.
 | No card, and nothing to cancel. | src/lib/trial.js (the week is counted on the device; no purchase is involved) |
 | Best value | src/lib/plans.js PLANS_COPY.best |
 | Yearly | src/lib/pricing.js planLines; src/lib/plans.js webTiles |
-| $100 a year | src/lib/pricing.js PRO_PRODUCTS (the US reference price); src/lib/plans.js webTiles |
-| About $8.33 a month | src/lib/pricing.js perMonthOf; src/lib/plans.js webTiles |
-| Free for 7 days, then $100 a year. Renews every year until you cancel. | src/lib/pricing.js planLines (terms, with the reference price: the trial, then the price, and that it renews); src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |
+| $45.95 a year | src/lib/pricing.js PRO_PRODUCTS (the US reference price); src/lib/plans.js webTiles |
+| About $3.82 a month | src/lib/pricing.js perMonthOf; src/lib/plans.js webTiles |
+| Free for 7 days, then $45.95 a year. Renews every year until you cancel. | src/lib/pricing.js planLines (terms, with the reference price: the trial, then the price, and that it renews); src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |
 | Monthly | src/lib/pricing.js planLines; src/lib/plans.js webTiles |
 | $9.95 a month | src/lib/pricing.js PRO_PRODUCTS (the US reference price); src/lib/plans.js webTiles |
 | Renews every month until you cancel. | src/lib/pricing.js planLines (terms, with the reference price: the trial, then the price, and that it renews); src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |

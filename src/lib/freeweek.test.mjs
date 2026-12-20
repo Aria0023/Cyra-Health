@@ -15,7 +15,7 @@ function mockStore({ yearlyTrial = 7 } = {}) {
   const pkg = (type, id, priceString, price, intro) => ({ identifier: `$rc_${type.toLowerCase()}`, packageType: type, product: { identifier: id, priceString, price, ...(intro ? { introPrice: { price: 0, periodUnit: "DAY", periodNumberOfUnits: intro } } : {}) } });
   const plugin = {
     async configure() {}, async getCustomerInfo() { return { customerInfo: { entitlements: { active: {} } } }; },
-    async getOfferings() { return { current: { availablePackages: [pkg("MONTHLY", "solia_pro_monthly", "$9.95", 9.95, 0), pkg("ANNUAL", "solia_pro_annual", "$100.00", 100, yearlyTrial)] } }; },
+    async getOfferings() { return { current: { availablePackages: [pkg("MONTHLY", "solia_pro_monthly", "$9.95", 9.95, 0), pkg("ANNUAL", "solia_pro_annual", "$45.95", 45.95, yearlyTrial)] } }; },
     async getProducts() { return { products: [] }; },
     async purchasePackage() { return { customerInfo: PRO_INFO }; },
   };

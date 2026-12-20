@@ -101,7 +101,7 @@ export function cleanSettings(body) {
     const out = {};
     for (const k of ["monthly", "annual"]) {
       const p = v[k] == null || v[k] === "" ? null : String(v[k]).trim();
-      if (p !== null && !PRICE_RE.test(p)) return { status: 400, error: `the ${k} price must look like $9.95 or $100` };
+      if (p !== null && !PRICE_RE.test(p)) return { status: 400, error: `the ${k} price must look like $9.95 or $45.95` };
       out[k] = p;
     }
     patch.prices = out;

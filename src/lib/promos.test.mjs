@@ -76,5 +76,5 @@ test("no price without the store: a phone shows a banner only with the store's o
 test("planLines: a promotion's offering names the trial its store product has, never the regular plan's", () => {
   assert.equal(planLines("annual", { priceString: "$89.99", price: 89.99, trialDays: 30 }).button, "Start 30-day free trial");
   assert.equal(planLines("annual", { priceString: "$89.99", price: 89.99, trialDays: 0 }).button, "Subscribe for $89.99 a year");
-  assert.equal(planLines("annual", { priceString: "$100.00", price: 100 }).button, "Start 7-day free trial", "unchanged without it");
+  assert.equal(planLines("annual", { priceString: "$45.95", price: 45.95 }).button, "Start 7-day free trial", "unchanged without it");
 });

@@ -11,7 +11,7 @@ import { PlanTiles, GetInApp } from "./PlanTiles.jsx";
 import { TRIAL_COPY } from "../lib/trial.js";
 import { TERMS_URL, PRIVACY_URL, POLICY_LINKS_READY, TIP_URL, APP_STORE_ID, openExternal } from "../lib/links.js";
 
-/* "What Pro adds" (calm R5, plan §7 "Premium (Pro)"; owner decision D4: $9.95 a month or $100 a year, 7-day free
+/* "What Pro adds" (calm R5, plan §7 "Premium (Pro)"; owner decision D4, yearly price 2026-12-20: $9.95 a month or $45.95 a year, 7-day free
    trial on the yearly plan, optional tips). One calm sheet, opened only when she taps "See what Pro adds" or a Pro
    chip: never on its own, never blocking anything free, no countdown and no pressure words.
 

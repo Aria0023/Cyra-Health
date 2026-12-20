@@ -1,5 +1,8 @@
 # Owner request, 2026-11-15: no "No account needed", visible plans + trial, a distinct Shop page
 
+> 2026-12-20: the yearly price is now $45.95 (about $3.83 a month; the app shows "About $3.82"), not the $100 / $8.33
+> named below (owner decision, `src/lib/pricing.js`). This brief is kept as written.
+
 Owner's words: "still says no account needed, i dont see subscriptions, trial 7 days, etc. also Shop by need ...
 i want seperate section that shows real products/friendly calm but distinct, maybe seperate tab that opens up"
 

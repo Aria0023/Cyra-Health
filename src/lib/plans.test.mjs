@@ -13,7 +13,7 @@ test("plans: the web's tiles are Yearly (best value, 7-day free trial) then Mont
   const t = planTiles({ where: "web" });
   assert.deepEqual(t, webTiles());
   assert.deepEqual(t.map((x) => x.id), ["annual", "monthly"]);
-  assert.deepEqual(t[0], { id: "annual", title: "Yearly", price: "$100 a year", note: "About $8.33 a month", trial: "7-day free trial on yearly, starts when you subscribe", trialDays: 7, best: true });
+  assert.deepEqual(t[0], { id: "annual", title: "Yearly", price: "$45.95 a year", note: "About $3.82 a month", trial: "7-day free trial on yearly, starts when you subscribe", trialDays: 7, best: true });
   assert.deepEqual(t[1], { id: "monthly", title: "Monthly", price: "$9.95 a month", note: null, trial: null, trialDays: 0, best: false });
 });
 

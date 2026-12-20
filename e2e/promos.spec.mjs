@@ -59,7 +59,7 @@ test("a phone (pretend store): the banner lists only the store's prices for the 
   await gotoGallery(page, { stage: "peri", scheme: "light", style: "soft" });
   await page.getByRole("button", { name: "Open the Pro sheet (pretend store)" }).click();
   let sheet = page.locator("#pro-sheet");
-  await expect(sheet.locator(".plantile").first()).toContainText("$100.00 a year");
+  await expect(sheet.locator(".plantile").first()).toContainText("$45.95 a year");
   await expect(sheet.locator(".promobanner")).toHaveCount(0);
   await sheet.getByRole("button", { name: "Done" }).click();
   await page.getByRole("button", { name: "Open the Pro sheet with a promotion (pretend store)" }).click();
