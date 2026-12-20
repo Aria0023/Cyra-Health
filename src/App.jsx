@@ -1199,13 +1199,21 @@ export default function CyraDemo() {
   const orgWhy = (why) => (why === "code" ? ORG_COPY.badCode : why === "unknown" ? ORG_COPY.badLink : why === "server" ? ORG_COPY.noServer : ORG_COPY.offline);
   const applyOrg = (cfg) => {
     setOrg(cfg);
+    /* Aura (the default since 2026-12-20) paints its own colours over the organization's; Soft wears them. On joining,
+       a device still on the default that hasn't picked a look in this session moves to Soft so the clinic's colours show. */
+    if (!styleTouched.current) setUiStyle((cur) => (cleanStyle(cur) === DEFAULT_STYLE ? "soft" : cur));
     const ok = cfg.stages.map((x) => ORG_STAGES[x]);
     setReg((r) => { const stages = (r.stages || []).filter((l) => ok.includes(l)); return { ...r, stages, stage: r.stage && ok.includes(r.stage) ? r.stage : stages[0] || null }; });
     ping(ORG_COPY.joined(cfg.name));
   };
   const joinByCode = async (code) => { const r = await joinOrg({ code }, signinRef.current?.token || null); if (!r.ok) return orgWhy(r.why); applyOrg(r.cfg); return null; };
   const joinOffered = async () => { const o = orgOffer; if (!o) return null; const r = await joinOrg({ slug: o.slug }, signinRef.current?.token || null); if (!r.ok) return orgWhy(r.why); setOrgOffer(null); applyOrg(r.cfg); return null; };
-  const leaveOrgNow = () => { leaveOrg(signinRef.current?.token || null); setOrg(null); ping(ORG_COPY.left); };
+  const leaveOrgNow = () => {
+    leaveOrg(signinRef.current?.token || null); setOrg(null);
+    /* "Solia Health's own look is back": the Soft that joining put on (applyOrg) returns to the default, unless she picked a look herself in this session. */
+    if (!styleTouched.current) setUiStyle((cur) => (cleanStyle(cur) === "soft" ? DEFAULT_STYLE : cur));
+    ping(ORG_COPY.left);
+  };
   // A ?org=<slug> link: its public config is asked for (nothing is counted), the link is taken out of the address bar,
   // and "Join <name>?" opens. Nothing is joined until she presses Join.
   useEffect(() => {

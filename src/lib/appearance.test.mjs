@@ -320,8 +320,8 @@ test("v2 soft ramp (R1): ordinal, single hue, separate from UI palettes, arrives
 /* ---------- Mono style (Solia): a device preference, one token layer, AA in both schemes ---------- */
 test("Mono style: Soft is the default; anything unknown reads as Soft", () => {
   assert.deepEqual(STYLES.map(([k]) => k), ["soft", "mono", "clear", "journal", "aura", "sky", "blush", "mint", "sunset"]);
-  assert.equal(DEFAULT_STYLE, "soft");
-  for (const v of [undefined, null, "", "Mono", "dark", 1, "Bloom", "bloom", "clear ", "paper", "__proto__", {}, ["clear"]]) assert.equal(cleanStyle(v), "soft");
+  assert.equal(DEFAULT_STYLE, "aura");
+  for (const v of [undefined, null, "", "Mono", "dark", 1, "Bloom", "bloom", "clear ", "paper", "__proto__", {}, ["clear"]]) assert.equal(cleanStyle(v), "aura");
   for (const k of ["soft", "mono", "clear", "journal", "aura", "sky", "blush", "mint", "sunset"]) assert.equal(cleanStyle(k), k);
   for (const [, name, note] of STYLES) { assert.ok(name && note && note.length <= 22, name); }
 });
