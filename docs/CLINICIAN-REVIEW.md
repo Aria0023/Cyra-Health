@@ -1088,18 +1088,44 @@ Help & about → Learn ("Health topics from MedlinePlus"), from "More on … fro
 cycle, fertile, irregular and peri, and under an answer from Ask's written library when her question names a topic (matched
 on the device). Never under an urgent answer. Free for everyone.
 
-**State of the bundled text: PLACEHOLDERS.** The build session could not reach medlineplus.gov, so no NLM text has been
-imported yet. Every topic in `src/lib/medlineplusData.js` is a placeholder ("Placeholder: this summary is waiting for the U.S.
-National Library of Medicine's text, which is added when the app is built.") with the expected title and page address,
-unconfirmed. Placeholders are listed only in QA builds (VITE_FEATURES devGallery); a shipping build lists none, so the
-section stays hidden until the import has been run. After running it, please review the imported summaries here: the text
-is NLM's, but which topics are offered, where, and how they sit beside the app's own lines is ours.
+**State of the bundled text: IMPORTED (real NLM text, no placeholders).** Imported on 2026-12-21 from NLM's official health
+topics XML `mplus_topics_2026-12-19.xml` (generated 12/19/2026, 2,033 topics). The XML carries no per-topic review date, so
+each summary is dated "Text as of December 19, 2026" (the file's date). Shipping builds now show the section. The text is
+NLM's word for word; only whole sections are left out where long (a heading always with its answer, a sentence ending ":"
+always with its whole list), and the sheet then says "Shortened here. The full topic is on MedlinePlus.gov.". NLM's own
+closing source line (for example "NIH: National Institute of Child Health and Human Development") is shown under the credit.
+Please review which topics are offered, where, and how they sit beside the app's own lines; the full bundled text is in
+`src/lib/medlineplusData.js`.
 
-Topics wanted (the import skips any without an English MedlinePlus health topic of that title): Menstruation; Period Pain;
-heavy bleeding (Heavy Menstrual Bleeding / Abnormal Uterine Bleeding / Vaginal Bleeding, first found); Premenstrual Syndrome;
-Endometriosis; Polycystic Ovary Syndrome; Menopause; Hot Flashes or Perimenopause (if a topic exists); Birth Control (general
-information; the app still says it is not a contraceptive); Pregnancy; Infertility; Iron Deficiency Anemia or Anemia;
-Insomnia; Sleep Disorders; Uterine Fibroids.
+| Topic id | MedlinePlus health topic used | Page | Shortened |
+| --- | --- | --- | --- |
+| menstruation | Menstruation | https://medlineplus.gov/menstruation.html | yes |
+| periodpain | Period Pain | https://medlineplus.gov/periodpain.html | yes |
+| heavybleeding | Vaginal Bleeding (the XML has no "Heavy Menstrual Bleeding" or "Abnormal Uterine Bleeding" topic) | https://medlineplus.gov/vaginalbleeding.html | no |
+| pms | Premenstrual Syndrome | https://medlineplus.gov/premenstrualsyndrome.html | yes |
+| endometriosis | Endometriosis | https://medlineplus.gov/endometriosis.html | yes |
+| pcos | Polycystic Ovary Syndrome | https://medlineplus.gov/polycysticovarysyndrome.html | yes |
+| menopause | Menopause | https://medlineplus.gov/menopause.html | yes |
+| birthcontrol | Birth Control (only "What is birth control?": the next section's list of methods is a table, so the summary stops before it) | https://medlineplus.gov/birthcontrol.html | yes |
+| pregnancy | Pregnancy | https://medlineplus.gov/pregnancy.html | yes |
+| infertility | Infertility | https://medlineplus.gov/infertility.html | yes |
+| anemia | Anemia (no "Iron Deficiency Anemia" health topic) | https://medlineplus.gov/anemia.html | no |
+| insomnia | Insomnia | https://medlineplus.gov/insomnia.html | yes |
+| sleepdisorders | Sleep Disorders | https://medlineplus.gov/sleepdisorders.html | yes |
+| fibroids | Uterine Fibroids | https://medlineplus.gov/uterinefibroids.html | yes |
+
+Not imported: Hot flashes / perimenopause (no English health topic titled "Hot Flashes" or "Perimenopause"; the Menopause
+summary covers perimenopause).
+
+For the reviewer:
+- **Pregnancy** opens with NLM's "You're going to have a baby! It's an exciting time…". Owner decision 2026-12-21: it is
+  offered only in the pregnancy experience (listed there first, and matched by Ask only for her), never to someone in
+  another stage, trying to conceive, or after a loss. The text can't be reworded. Please confirm that's enough.
+- **The "you have" rule.** The app refuses any summary that tells her she has a condition (lib/medlineplus.js
+  `MEDLINE_BANNED`). One narrow exception: a conditional "if you have <condition>" (NLM's "If you have PCOS, you usually
+  have at least two of these problems:", "If you have anemia, your blood does not carry enough oxygen…") describes the
+  condition rather than telling her she has it. Every other banned phrase still applies inside an "if".
+- NLM's text is kept as published, typos included ("PMDD much less common than PMS." in Premenstrual Syndrome).
 
 The app's own lines around each summary:
 - Credit: Source: MedlinePlus.gov, U.S. National Library of Medicine
@@ -1108,5 +1134,7 @@ The app's own lines around each summary:
 - Leaves Solia Health and opens medlineplus.gov in your browser. MedlinePlus sees that visit; nothing from your log is sent.
 - Solia Health isn't affiliated with or endorsed by the National Library of Medicine.
 - List lead: Short summaries from the U.S. National Library of Medicine, built into the app. Reading one sends nothing.
-- Placeholder note (QA builds only): Not the real summary yet. The National Library of Medicine's text replaces this when the app is built.
-- Status: Awaiting clinician sign-off (placement and app lines now; the imported text once imported)
+- Under the credit, NLM's closing source line when the summary has one (e.g. "NIH: National Heart, Lung, and Blood Institute")
+- Shortened here. The full topic is on MedlinePlus.gov.
+- Placeholder note (QA builds only, and only with a placeholder data file; none is bundled now): Not the real summary yet. The National Library of Medicine's text replaces this when the app is built.
+- Status: Awaiting clinician sign-off

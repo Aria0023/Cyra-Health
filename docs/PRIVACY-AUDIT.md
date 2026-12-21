@@ -4091,8 +4091,9 @@ fallback.
   phone). It opens only when she taps it, carries nothing from Solia Health in the address, and sends no referrer. The
   sheet says so beside it. medlineplus.gov then sees that visit as any website would: her IP address, browser and which
   topic page she opened.
-- **State.** The bundled file is placeholders (the session could not reach medlineplus.gov); placeholders are listed only
-  in QA builds (devGallery), so a shipping build shows no MedlinePlus section until the import has been run.
+- **State.** Imported 2026-12-21 from NLM's `mplus_topics_2026-12-19.xml`: 14 topics, real NLM text, shown in shipping
+  builds. (Placeholders, if a data file ever holds them, are listed only in QA builds with devGallery.) The import
+  script's own download runs through curl when HTTPS_PROXY is set, at build time only; the app still makes no request.
 
 ### Every new user-visible sentence, verbatim
 - "Short summaries from the U.S. National Library of Medicine, built into the app. Reading one sends nothing." (true: the

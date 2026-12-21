@@ -52,7 +52,7 @@ export default function AskScreen({ org, stage, askQ, setAskQ, runAsk, askBusy, 
   const paragraphs = askOut ? String(askOut.answer || "").split(/\n\s*\n/) : [];
   const evidence = askOut?.source_note ? askOut.source_note.split(/;\s*/).filter(Boolean) : [];
   // MedlinePlus (2026-12-21): built-in summaries for the topics her question names, matched on this device; never under an urgent answer.
-  const medline = askOut && !askOut.urgent && askOut.source !== "error" ? medlineForQuestion(askOut.question) : [];
+  const medline = askOut && !askOut.urgent && askOut.source !== "error" ? medlineForQuestion(askOut.question, undefined, stage) : [];
 
   // Land on the answer: the section top inside the viewport, then focus on the section itself so a
   // screen reader reads the card from its badge. Smooth only when the OS allows motion.

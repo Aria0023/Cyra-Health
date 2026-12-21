@@ -41,11 +41,14 @@ function MedlineBody({ t }) {
     <>
       {t.placeholder && <p className="mpnote" role="note"><span className="uchip u-visit">{M.placeholder}</span> {M.placeholderNote}</p>}
       <div className="learnbody mpbody" data-medline={t.id}>
-        {medlineBlocks(t).map((b, i) => (b.ul ? <ul key={i} className="mplist">{b.ul.map((li) => <li key={li}>{li}</li>)}</ul> : <p key={i}>{b.p}</p>))}
+        {medlineBlocks(t).map((b, i) => (b.h ? <h3 key={i} className="mph3">{b.h}</h3>
+          : b.ul ? <ul key={i} className="mplist">{b.ul.map((li, j) => <li key={j}>{li.t}{li.sub.length > 0 && <ul className="mplist mpsub">{li.sub.map((x, k) => <li key={k}>{x}</li>)}</ul>}</li>)}</ul>
+          : <p key={i}>{b.p}</p>))}
       </div>
       {t.trimmed && <p className="hint mptrim">{M.trimmed}</p>}
       <div className="mpcredit">
         <p className="mpsrc">{M.credit}</p>
+        {t.by && <p className="mpmeta mpby">{M.by(t.by)}</p>}
         <p className="mpmeta"><span className="mpurl">{t.url}</span><br />{medlineDateLine(t)}</p>
       </div>
       {ok && (

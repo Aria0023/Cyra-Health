@@ -5,11 +5,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MEDLINEPLUS_TOPICS, MEDLINEPLUS_IMPORT } from "./medlineplusData.js";
 import {
-  MEDLINE_COPY, MEDLINE_CREDIT, MEDLINE_WANTED, MEDLINE_IDS, MEDLINE_BANNED, MEDLINE_NOT_PD, MEDLINE_PREVIEW,
+  MEDLINE_COPY, MEDLINE_CREDIT, MEDLINE_WANTED, MEDLINE_IDS, MEDLINE_BANNED, MEDLINE_NOT_PD, MEDLINE_PREVIEW, medlineBanned,
   medlineShown, medlineOf, medlineFor, medlineForLearn, medlineForQuestion, medlineBlocks, medlineDate, medlineDateLine, medlineUrlOk,
 } from "./medlineplus.js";
 import { LEARN_IDS } from "./learn.js";
-import { summaryBlocks, trimBlocks, parseTopicsXml, pickTopics, renderModule, isoDate, MAX_BLOCKS } from "../../scripts/medlineplus-import.mjs";
+import { summaryBlocks, trimBlocks, splitAttribution, parseTopicsXml, pickTopics, renderModule, isoDate, MAX_BLOCKS, MAX_CHARS } from "../../scripts/medlineplus-import.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (p) => fs.readFileSync(path.resolve(here, p), "utf8");
@@ -24,7 +24,14 @@ test("every bundled summary has its page address on medlineplus.gov, the credit,
     assert.ok(medlineUrlOk(t.url), `${t.id}: https medlineplus.gov address`);
     assert.ok(t.title && t.title.length < 80, `${t.id}: a title`);
     assert.ok(Array.isArray(t.summary) && t.summary.length >= 1 && t.summary.length <= MAX_BLOCKS, `${t.id}: 1 to ${MAX_BLOCKS} blocks`);
-    assert.ok(t.summary.join(" ").length <= 1600, `${t.id}: a few paragraphs at most`);
+    assert.ok(t.summary.join("").length <= MAX_CHARS || t.summary.length <= 12, `${t.id}: a few paragraphs at most`);
+    // never ends on a heading, a lead-in without its list, or a question with no answer after it
+    const last = t.summary[t.summary.length - 1];
+    assert.ok(!last.startsWith("## ") && !/:$/.test(last) && !/\?$/.test(last), `${t.id}: ends on "${last.slice(-60)}"`);
+    for (let i = 0; i < t.summary.length; i++) if (/:$/.test(t.summary[i])) assert.match(t.summary[i + 1] || "", /^(• |◦ )/, `${t.id}: "${t.summary[i].slice(-40)}" has its list`);
+    assert.doesNotMatch(t.summary.join("\n"), / [,.;:!?)]/, `${t.id}: no space before punctuation`);
+    if (t.trimmed !== false) assert.equal(t.trimmed, true);
+    if (t.by != null) assert.match(t.by, /^[A-Z][\w .,&'-]*: /, `${t.id}: attribution line`);
     if (t.placeholder) {
       assert.equal(MEDLINEPLUS_IMPORT.state, "placeholder", "placeholders only in a placeholder file");
       assert.match(t.summary[0], /^Placeholder:/, `${t.id}: clearly marked`);
@@ -42,7 +49,7 @@ test("no banned diagnostic wording and nothing that isn't NLM's public-domain te
   const own = Object.values(MEDLINE_COPY).filter((v) => typeof v === "string" && v !== MEDLINE_COPY.notEndorsed).join(" ");
   for (const t of MEDLINEPLUS_TOPICS) {
     const s = [t.title, ...t.summary].join(" ");
-    assert.doesNotMatch(s, MEDLINE_BANNED, t.id);
+    assert.equal(medlineBanned(s), null, t.id);
     assert.doesNotMatch(s, MEDLINE_NOT_PD, t.id);
   }
   assert.doesNotMatch(own, MEDLINE_BANNED);
@@ -55,6 +62,14 @@ test("no banned diagnostic wording and nothing that isn't NLM's public-domain te
   assert.match("This means you have PCOS.", MEDLINE_BANNED);
   assert.match("You have endometriosis.", MEDLINE_BANNED);
   assert.doesNotMatch("If you have heavy bleeding, talk to your health care provider.", MEDLINE_BANNED);
+  // the one exception: a conditional "if you have <condition>" describes it, it doesn't tell her she has it (NLM's PCOS and
+  // Anemia summaries); the statement itself, and every other phrase inside an "if", still count
+  assert.equal(medlineBanned("If you have PCOS, you usually have at least two of these problems:"), null);
+  assert.equal(medlineBanned("To find out if you have PCOS, your provider:"), null);
+  assert.equal(medlineBanned("If you have anemia, your blood does not carry enough oxygen."), null);
+  assert.equal(medlineBanned("You have PCOS."), "You have PCOS");
+  assert.equal(medlineBanned("If this means you have PCOS, take 50 mg."), "this means you have");
+  assert.equal(medlineBanned("Sadly you have endometriosis if you have pain."), "you have endometriosis");
 });
 
 test("placeholders are listed only in a preview (QA) build; the shipping list carries only imported text", () => {
@@ -72,10 +87,11 @@ test("the wanted list covers the topics the app tracks, and every Learn link poi
   assert.deepEqual(medlineForLearn("irregular", true).map((t) => t.id), ["pcos"]);
 });
 
-test("medlineFor lists each shown topic once, her stage's first", () => {
+test("medlineFor lists each shown topic once (Pregnancy only in her pregnancy), her stage's first", () => {
   for (const o of [{ stage: "periods" }, { stage: "periods", ttc: true }, { stage: "peri" }, { stage: "peri", meno: true }, { stage: "preg" }, { stage: "periods", pcos: true }]) {
     const ids = medlineFor(o, true).map((t) => t.id);
-    assert.deepEqual([...ids].sort(), medlineShown(true).map((t) => t.id).sort(), JSON.stringify(o));
+    const want = medlineShown(true).map((t) => t.id).filter((id) => o.stage === "preg" || id !== "pregnancy");
+    assert.deepEqual([...ids].sort(), want.sort(), JSON.stringify(o));
   }
   assert.equal(medlineFor({ stage: "preg" }, true)[0].id, "pregnancy");
   assert.equal(medlineFor({ stage: "peri" }, true)[0].id, "menopause");
@@ -93,7 +109,8 @@ test("an Ask question brings up at most two named topics, matched on the device"
 });
 
 test("blocks group list items; dates never shift; only medlineplus.gov opens", () => {
-  assert.deepEqual(medlineBlocks({ summary: ["Intro:", "• a", "• b", "After."] }), [{ p: "Intro:" }, { ul: ["a", "b"] }, { p: "After." }]);
+  assert.deepEqual(medlineBlocks({ summary: ["## What is it?", "Intro:", "• a", "◦ a1", "◦ a2", "• b", "After."] }),
+    [{ h: "What is it?" }, { p: "Intro:" }, { ul: [{ t: "a", sub: ["a1", "a2"] }, { t: "b", sub: [] }] }, { p: "After." }]);
   assert.equal(medlineDate("2026-03-04"), "March 4, 2026");
   assert.equal(medlineDate("2026-13-01"), null);
   assert.equal(medlineUrlOk("https://medlineplus.gov/pcos.html"), true);
@@ -129,22 +146,44 @@ test("the import script parses the official XML shape, keeps English NLM text, r
   const why = Object.fromEntries(skipped.map((s) => [s.id, s.why]));
   assert.match(why.menopause, /copyright/);
   assert.match(why.insomnia, /not on https:\/\/medlineplus\.gov/);
-  assert.match(why.pregnancy, /MEDLINE_BANNED/);
-  assert.match(why.pcos, /no English health topic/);
+  assert.match(why.pregnancy, /must never show: "This means you have"/);
+  assert.match(why.pcos, /no English health topic titled "Polycystic Ovary Syndrome"/);
+  // every wanted topic is either imported or named with a reason
+  assert.deepEqual([...topics.map((t) => t.id), ...skipped.map((x) => x.id)].sort(), [...MEDLINE_IDS].sort());
   // the module it writes loads and has the same shape as the bundled one
   const src = renderModule({ topics, xmlDate: parsed.date, xmlFile: "mplus_topics_2026-03-14.xml", importedAt: "2026-03-15" });
   assert.match(src, /state: "imported"/);
   assert.match(src, /^\/\* GENERATED by scripts\/medlineplus-import\.mjs/);
 });
 
-test("summaries are cut only at a block boundary, never on a list's lead-in", () => {
+test("text: headings kept, no space left where a link was, nested lists kept as sub-items, attribution split off", () => {
   assert.deepEqual(summaryBlocks("&lt;p&gt;A&lt;/p&gt;"), ["A"]);
+  const html = `<h3>What is it? </h3><p><a href="https://medlineplus.gov/menstruation.html">Menstruation</a>, or a <a href="x">period</a>. Avoid <b>caffeine</b>, too.</p><ul><li><strong>Eat well.</strong> A variety of:<ul><li>Fruits</li><li>Vegetables</li></ul></li><li>Rest</li></ul><p>NIH: National Institute of Example Studies</p>`;
+  const b = summaryBlocks(html.replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+  assert.deepEqual(b, ["## What is it?", "Menstruation, or a period. Avoid caffeine, too.", "• Eat well. A variety of:", "◦ Fruits", "◦ Vegetables", "• Rest", "NIH: National Institute of Example Studies"]);
+  assert.deepEqual(splitAttribution(b), { blocks: b.slice(0, -1), by: "NIH: National Institute of Example Studies" });
+  assert.deepEqual(splitAttribution(["A sentence. Another."]), { blocks: ["A sentence. Another."], by: null });
+});
+
+test("trims keep whole units: a heading with its answer, a lead-in with its whole list; never stop on a list we couldn't read", () => {
   const long = Array.from({ length: 10 }, (_, i) => `Paragraph ${i} ${"x".repeat(300)}`);
   const cut = trimBlocks(long);
-  assert.ok(cut.trimmed && cut.blocks.length >= 1 && cut.blocks.join("").length <= 1400);
+  assert.ok(cut.trimmed && cut.blocks.length >= 1 && cut.blocks.join("").length <= MAX_CHARS);
   assert.deepEqual(trimBlocks(["a", "b"]), { blocks: ["a", "b"], trimmed: false });
-  const lead = trimBlocks(["x".repeat(700), "Signs include:", "y".repeat(800)]);
-  assert.deepEqual(lead.blocks, ["x".repeat(700)]);
+  // a lead-in whose list is too long to fit goes, list and all
+  const lead = trimBlocks(["x".repeat(700), "Causes can include:", ...Array.from({ length: 8 }, (_, i) => `• cause ${i} ${"y".repeat(120)}`)]);
+  assert.deepEqual(lead, { blocks: ["x".repeat(700)], trimmed: true });
+  // a lead-in that fits keeps every item
+  const fits = trimBlocks(["Intro.", "Causes can include:", "• A", "• B", "• C", "z".repeat(1490)]);
+  assert.deepEqual(fits.blocks, ["Intro.", "Causes can include:", "• A", "• B", "• C"]);
+  // a heading never ends a summary: it comes with its answer, or not at all
+  const head = trimBlocks(["## What is it?", "y".repeat(1000), "## What else?", "z".repeat(800)]);
+  assert.deepEqual(head.blocks, ["## What is it?", "y".repeat(1000)]);
+  // Birth Control's shape: a lead-in whose list is a table (nothing readable after it) stops the summary before its heading
+  const table = trimBlocks(["## What is birth control?", "Answer.", "## What are the types?", "There are several types:", "## What else?", "More."]);
+  assert.deepEqual(table, { blocks: ["## What is birth control?", "Answer."], trimmed: true });
+  // a lone heading with nothing under it is never kept
+  assert.deepEqual(trimBlocks(["Intro.", "## Empty?", "## Next?", "Text."]).blocks, ["Intro."]);
 });
 
 test("the summary is registered for clinician review and the privacy audit, and the policy says what a tap does", () => {
@@ -154,4 +193,14 @@ test("the summary is registered for clinician review and the privacy audit, and 
   assert.ok(audit.includes("## MedlinePlus summaries built into the app"));
   assert.match(privacy, /MedlinePlus/);
   assert.match(privacy, /opens medlineplus\.gov in your browser/);
+});
+
+test("Pregnancy is offered only in the pregnancy experience (owner decision 2026-12-21)", () => {
+  for (const stage of ["periods", "peri", "post"]) {
+    assert.ok(!medlineFor({ stage }, true).some((t) => t.id === "pregnancy"), stage);
+    assert.ok(!medlineFor({ stage, ttc: true }, true).some((t) => t.id === "pregnancy"), stage + " ttc");
+    assert.ok(!medlineForQuestion("is this a sign of pregnancy?", true, stage).some((t) => t.id === "pregnancy"), stage + " ask");
+  }
+  assert.equal(medlineFor({ stage: "preg" }, true)[0].id, "pregnancy");
+  assert.ok(medlineForQuestion("second trimester sleep", true, "preg").some((t) => t.id === "pregnancy"));
 });

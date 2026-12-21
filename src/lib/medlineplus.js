@@ -27,6 +27,7 @@ export const MEDLINE_COPY = Object.freeze({
   notEndorsed: "Solia Health isn't affiliated with or endorsed by the National Library of Medicine.",
   updated: (label, date) => `${label || "Last updated"} ${date}`,
   noDate: "Date not added yet",
+  by: (by) => by, // NLM's own closing source line, as published (e.g. "NIH: National Heart, Lung, and Blood Institute")
   foot: "This is general information, not a diagnosis. Your clinician can tell you what it means for you.",
   trimmed: "Shortened here. The full topic is on MedlinePlus.gov.",
   open: "Read the full topic on MedlinePlus.gov",
@@ -80,11 +81,17 @@ export function medlineDate(iso) {
 /** The date line under a summary. */
 export const medlineDateLine = (t) => (t && medlineDate(t.updated) ? MEDLINE_COPY.updated(t.dateLabel, medlineDate(t.updated)) : MEDLINE_COPY.noDate);
 
-/** A summary's blocks: [{ p: text } | { ul: [text] }]; lines starting "• " are list items, grouped. */
+/** A summary's blocks: [{ h: text } | { p: text } | { ul: [{ t: text, sub: [text] }] }]. "## " lines are NLM's section
+    headings (such as "What is PCOS?"), "• " lines list items (grouped into one list), "◦ " lines a nested list's items
+    under the item before them. */
 export function medlineBlocks(t) {
   const out = [];
   for (const s of (t && t.summary) || []) {
-    if (s.startsWith("• ")) { const last = out[out.length - 1]; if (last && last.ul) last.ul.push(s.slice(2)); else out.push({ ul: [s.slice(2)] }); }
+    const last = out[out.length - 1];
+    if (s.startsWith("• ")) { const item = { t: s.slice(2), sub: [] }; if (last && last.ul) last.ul.push(item); else out.push({ ul: [item] }); }
+    else if (s.startsWith("◦ ") && last && last.ul) last.ul[last.ul.length - 1].sub.push(s.slice(2));
+    else if (s.startsWith("◦ ")) out.push({ ul: [{ t: s.slice(2), sub: [] }] });
+    else if (s.startsWith("## ")) out.push({ h: s.slice(3) });
     else out.push({ p: s });
   }
   return out;
@@ -93,31 +100,47 @@ export function medlineBlocks(t) {
 /** Only https pages on medlineplus.gov may be opened. */
 export const medlineUrlOk = (url) => { try { const u = new URL(url); return u.protocol === "https:" && u.hostname === "medlineplus.gov"; } catch { return false; } };
 
+/* Owner decision 2026-12-21: NLM's Pregnancy summary opens "You're going to have a baby!", which can land badly for
+   someone trying to conceive or after a loss, and NLM's text can't be reworded. So it is offered only in the pregnancy
+   experience: never listed, matched by Ask, or shown under an explainer for any other stage. */
+export const PREG_ONLY = Object.freeze(["pregnancy"]);
+export const stageOk = (id, stage) => !PREG_ONLY.includes(id) || stage === "preg";
+
 /** You → Learn's list, her stage's topics first (every shown topic is always listed once). */
 export function medlineFor({ stage = "periods", ttc = false, meno = false, pcos = false } = {}, preview = MEDLINE_PREVIEW) {
   const first = stage === "preg" ? ["pregnancy", "anemia", "insomnia"]
     : stage === "peri" ? (meno ? ["menopause", "hotflashes", "insomnia", "sleepdisorders"] : ["menopause", "hotflashes", "heavybleeding", "insomnia"])
-    : ttc ? ["infertility", "pregnancy", "menstruation"]
+    : ttc ? ["infertility", "menstruation"]
     : ["menstruation", "periodpain", "heavybleeding", "pms", "endometriosis"];
   if (pcos && !first.includes("pcos")) first.unshift("pcos");
   const shown = medlineShown(preview);
-  const ids = [...first, ...MEDLINE_IDS.filter((id) => !first.includes(id))];
+  const ids = [...first, ...MEDLINE_IDS.filter((id) => !first.includes(id))].filter((id) => stageOk(id, stage));
   return ids.map((id) => shown.find((t) => t.id === id)).filter(Boolean);
 }
 
 /** The shown topics that sit under a Learn explainer. */
-export const medlineForLearn = (learnId, preview = MEDLINE_PREVIEW) => MEDLINE_WANTED.filter((w) => w.learn.includes(learnId)).map((w) => medlineOf(w.id, preview)).filter(Boolean);
+export const medlineForLearn = (learnId, preview = MEDLINE_PREVIEW, stage) => MEDLINE_WANTED.filter((w) => w.learn.includes(learnId) && stageOk(w.id, stage)).map((w) => medlineOf(w.id, preview)).filter(Boolean);
 
 /** Up to two shown topics her Ask question names (matched on this device; nothing is sent). */
-export function medlineForQuestion(question, preview = MEDLINE_PREVIEW) {
+export function medlineForQuestion(question, preview = MEDLINE_PREVIEW, stage) {
   const q = String(question || "").slice(0, 500);
   if (!q.trim()) return [];
-  return MEDLINE_WANTED.filter((w) => w.ask.test(q)).map((w) => medlineOf(w.id, preview)).filter(Boolean).slice(0, 2);
+  return MEDLINE_WANTED.filter((w) => w.ask.test(q) && stageOk(w.id, stage)).map((w) => medlineOf(w.id, preview)).filter(Boolean).slice(0, 2);
 }
 
 /* Words a summary must never contain: a diagnosis or instruction aimed at her. NLM's own text says things like "if you
    have heavy bleeding, talk to your provider", which is fine; these are the statements the app must never make. The import
    script refuses a topic that matches. */
 export const MEDLINE_BANNED = /\b(you have (been diagnosed|endometriosis|pcos|polycystic|anemia|fibroids|insomnia|infertility)|this means you have|you (definitely|probably) have|your diagnosis is|diagnosed by (this|the) app|take \d+\s*mg)\b/i;
+/* The one exception, and only for "you have <condition>": a conditional "if you have …" (NLM's "If you have PCOS, you
+   usually have…", "To find out if you have PCOS, your provider…", "If you have anemia, your blood…") describes the
+   condition and doesn't tell her she has it. Every other banned phrase still applies inside an "if" clause. (No
+   lookbehind in the pattern: Safari before 16.4 can't parse it.) */
+const IF_YOU_HAVE = /\bif you have (?=(been diagnosed|endometriosis|pcos|polycystic|anemia|fibroids|insomnia|infertility)\b)/gi;
+/** The banned phrase in text, or null. */
+export function medlineBanned(text) {
+  const m = String(text || "").replace(IF_YOU_HAVE, "if-you-have ").match(MEDLINE_BANNED);
+  return m ? m[0] : null;
+}
 /* Marks of text that is not NLM's public-domain summary. */
 export const MEDLINE_NOT_PD = /A\.D\.A\.M|ASHP|©|copyright|all rights reserved/i;

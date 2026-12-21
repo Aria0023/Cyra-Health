@@ -1,6 +1,6 @@
-/* MedlinePlus summaries (2026-12-21, lib/medlineplus.js). Demo build, which carries the devGallery flag, so the bundled
-   placeholder topics are listed (a shipping build lists only imported NLM text). Opening a summary sends nothing; only her
-   tap on the link opens medlineplus.gov, in a new tab with no opener and no referrer. */
+/* MedlinePlus summaries (2026-12-21, lib/medlineplus.js), against the imported NLM text (mplus_topics_2026-12-19.xml).
+   Opening a summary sends nothing; only her tap on the link opens medlineplus.gov, in a new tab with no opener and no
+   referrer. */
 import { test, expect } from "@playwright/test";
 import { register } from "./lib/onboard.mjs";
 import { gotoTab, gotoYou, gotoSegment } from "./lib/nav.mjs";
@@ -26,10 +26,15 @@ test("You → Learn lists MedlinePlus topics; a summary shows the credit, addres
   await sec.getByRole("button", { name: /Endometriosis/ }).click();
   const sheet = page.getByRole("dialog", { name: "Endometriosis" });
   await expect(sheet).toBeVisible();
-  await expect(sheet.locator(".mpnote")).toContainText("Placeholder");
+  await expect(sheet.locator(".mpnote")).toHaveCount(0); // real NLM text, no placeholder
+  await expect(sheet.getByRole("heading", { level: 3, name: "What is endometriosis?" })).toBeVisible();
+  await expect(sheet.locator(".mpbody")).toContainText("Endometriosis is a disease in which tissue like the lining of the uterus grows in other places");
+  await expect(sheet.locator(".mplist").first().locator("li")).toHaveCount(5); // the lead-in keeps its whole list
+  await expect(sheet).toContainText("Shortened here. The full topic is on MedlinePlus.gov.");
   await expect(sheet).toContainText("Source: MedlinePlus.gov, U.S. National Library of Medicine");
+  await expect(sheet).toContainText("NIH: National Institute of Child Health and Human Development");
   await expect(sheet).toContainText("https://medlineplus.gov/endometriosis.html");
-  await expect(sheet).toContainText("Date not added yet");
+  await expect(sheet).toContainText("Text as of December 19, 2026");
   await expect(sheet).toContainText("This is general information, not a diagnosis.");
   await expect(sheet).toContainText("Leaves Solia Health and opens medlineplus.gov in your browser. MedlinePlus sees that visit; nothing from your log is sent.");
   await expect(sheet).toContainText("isn't affiliated with or endorsed by the National Library of Medicine");
@@ -38,7 +43,7 @@ test("You → Learn lists MedlinePlus topics; a summary shows the credit, addres
   await expect(link).toHaveAttribute("rel", "noopener noreferrer");
   await expect(link).toHaveAttribute("target", "_blank");
   expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/medline-summary-1.png` });
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/medline-real-1.png` });
   expect(mp, "nothing goes to MedlinePlus before her tap").toEqual([]);
   const [tab] = await Promise.all([ctx.waitForEvent("page"), link.click()]);
   await tab.waitForLoadState();
@@ -60,8 +65,13 @@ test("the matching Learn explainer and an answer from Ask's library offer the su
   await gotoYou(page, "Help & about");
   await page.locator("#you-learn").getByRole("button", { name: /Irregular cycles and PCOS basics/ }).click();
   await page.locator("#learn-sheet").getByRole("button", { name: "More on Polycystic Ovary Syndrome from MedlinePlus" }).click();
-  await expect(page.getByRole("dialog", { name: "Polycystic Ovary Syndrome" })).toContainText("https://medlineplus.gov/polycysticovarysyndrome.html");
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/medline-summary-2.png` });
+  const pcos = page.getByRole("dialog", { name: "Polycystic Ovary Syndrome" });
+  await expect(pcos).toContainText("https://medlineplus.gov/polycysticovarysyndrome.html");
+  await expect(pcos.getByRole("heading", { level: 3, name: "What is polycystic ovary syndrome (PCOS)?" })).toBeVisible();
+  await expect(pcos).toContainText("If you have PCOS, you usually have at least two of these problems:");
+  await expect(pcos.locator(".mplist li")).toHaveCount(3);
+  await expect(pcos).toContainText("This is general information, not a diagnosis.");
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/medline-real-2.png` });
   await page.locator("#learn-sheet").getByRole("button", { name: /^Close/ }).click();
   await gotoTab(page, "Mind"); await gotoSegment(page, "Journey");
   const ask = page.locator("#ask");
