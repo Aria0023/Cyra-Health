@@ -8,9 +8,9 @@ app's words never go further than that. Branch `feat/import-history`.
 
 | Source | File she picks | What comes in | How sure |
 | --- | --- | --- | --- |
-| Clue, current export | `measurements.json` from the unzipped download | Period days with flow (light, medium, heavy), spotting | **Agreed by four open-source readers. Not checked against a real file.** |
+| Clue, current export | the zip Clue sends (opened in the app with her password), or `measurements.json` from the unzipped download | Period days with flow (light, medium, heavy), spotting | **Agreed by four open-source readers. Not checked against a real file.** |
 | Clue, older Android backup | `ClueBackup.cluedata` | Period days with flow, spotting | **Best effort.** One converter confirms the outer shape; the fields come from readers written without a sample. |
-| Flo | the `.json` file from the unzipped download | Period days (start to end of each period). No flow level. | **Agreed by three open-source readers. Not checked against a real file.** |
+| Flo | the zip, or the `.json` file from the unzipped download | Period days (start to end of each period). No flow level. | **Agreed by three open-source readers. Not checked against a real file.** |
 | Any app, or her own list | a `.csv` with a `date` column | Period days, optional flow | **Reliable.** Solia's own documented format. |
 | Apple Health | (not built) | | Out of scope for now; see "Later". |
 
@@ -118,15 +118,46 @@ would mean inventing a severity. Other kinds of entry are counted, and the previ
 - **Limits.** 20 MB; dates from 1990-01-01 to today; at most 6,000 days and 400,000 entries per file; one day per
   date (a period day beats spotting; otherwise the first wins).
 - **Never crashes on a strange file.** Anything not recognised: "We couldn't read this file. Nothing was changed."
-  with the CSV path. A zip: "Unzip it first, then choose the file inside."
+  with the CSV path. A zip this can't open: "Unzip it on your phone or computer, then choose the files inside."
 - **Free for everyone.** It is not behind Pro and not behind the free week's logging guard (it never changes a day
   she logged).
 
-### Zip files
+### Zip files (opened on the device since 2026-12-21, `src/lib/zipRead.js`)
 
-Both vendors send a password-protected zip. The browser's `DecompressionStream` can inflate a zip entry but cannot
-decrypt one, and there is no zip library in the app, so no unzip was built (and no dependency added). She unzips
-with her phone or computer and picks the JSON file. The app recognises a zip by its first bytes and says what to do.
+Both vendors send a password-protected zip. The app now opens it itself, so she no longer has to unzip first:
+
+- **How.** She picks the `.zip`. If it is locked the app asks for "the password the other app gave you", decrypts
+  with the traditional PKWARE cipher ("ZipCrypto") written in `zipRead.js`, and inflates with the platform's
+  `DecompressionStream("deflate-raw")`. No library was added. The bytes and the password stay in the page's memory
+  for as long as the password step is open; neither is saved, logged or sent, and no request is made (pinned by
+  `e2e/import-history.spec.mjs`).
+- **Checked against a real file.** One real Clue download (the owner's, December 2026) was opened with this code:
+  a ZipCrypto zip, deflate, sizes in data descriptors, 13 JSON files. That download held **no tracking file**, because
+  nothing had been logged in that account. So the zip layout and the 13 non-tracking files are confirmed; the
+  tracking file's format (`measurements.json`) is still unconfirmed, and the app still says "beta". No value from
+  that download is in the code, the tests or this document; every fixture is synthetic.
+- **What a Clue download holds, and what is read.** `appstore`, `consents`, `consumables`, `cycle_settings`, `devices`,
+  `integrations`, `notifications`, `playstore`, `pregnancy`, `profile`, `push`, `user`, `userModeEvents` (all `.json`),
+  plus the tracking file when something was logged. Read: period days (the tracking file, found by its content, not
+  its name) and the **due date** in `pregnancy.json` (`[{ dueDate, endReason, createdAt, updatedAt }]`). Everything
+  else is recognised only by its key names so the app can say "This is a Clue download"; no value in those files
+  (email, name, year of birth, device and advertising identifiers, push token, consents, purchases) is read into the
+  record, shown or kept. The preview says: "We read only period days and your due date; everything else in the
+  download is ignored."
+- **The due date.** Offered only on registration's pregnancy step while the due-date field is empty; only a
+  pregnancy with no `endReason`; only inside the field's own bounds (`dueDateBounds`); never set until she taps
+  "Use this due date" or ticks "Also set my due date to …". The You card is not shown in pregnancy, so nothing is
+  offered there.
+- **Several loose files.** The picker takes several files at once (the unzipped folder); they are read like the zip.
+- **Limits and refusals.** 20 MB for what she picks; at most 200 entries; 20 MB per entry and 40 MB in all once
+  inflated (enforced while inflating, not from the header); CRC-32 checked on every entry; entry names with `..`, a
+  leading slash, a backslash, a drive letter or a control character refuse the whole zip; only `.json`, `.cluedata`,
+  `.csv` and `.txt` entries are opened. A wrong password: "That password didn't open the file." AES-encrypted,
+  zip64 or multi-disk zips, and web views without `DecompressionStream("deflate-raw")` (iOS before 16.4, Android
+  WebView before 103): "We couldn't open this zip file here. Unzip it on your phone or computer, then choose the
+  files inside." A truncated zip: "This zip file looks damaged or incomplete."
+- **Not verified.** Flo's zip (no sample; if it uses AES she gets the "unzip it" line), and the password step on a
+  real phone.
 
 ## Imported days in the rest of the app
 

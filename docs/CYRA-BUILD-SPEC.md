@@ -509,7 +509,14 @@ Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinic
   The Clue and Flo mappings come from open-source readers and are not checked against a real export, so the app says
   "beta". Free for everyone; no new tab; no new record key; no network.
 - **Where.** Registration's cycle step ("Coming from another app? Bring your history", closed until opened, never
-  required) and a card on You → Privacy & your data (`#you-history`; not in pregnancy).
+  required) and a card on You → Privacy & your data (`#you-history`; not in pregnancy). Registration's pregnancy
+  step has the same toggle, for the due date below.
+- **Zips (2026-12-21, `lib/zipRead.js`).** The vendor's password-protected zip is opened on the device: she picks the
+  zip and types the password; traditional ZipCrypto and deflate only, no library, nothing saved or sent. A zip this
+  can't open (AES, zip64, a web view without `DecompressionStream`) gets "unzip it first". From a Clue download only
+  period days and, on the pregnancy step with an empty due-date field, the due date of a pregnancy that has not
+  ended are read; every other file is ignored, and a download with no period days says "This is a Clue download,
+  but it has no logged period days in it." Limits and refusals: docs/plans/import-history.md "Zip files".
 - **Flow.** Pick a file → preview (periods found and their date range, period and spotting days, the format it was read
   as, days to add, days she already has, a "Left out" list) → "Add N days to my log" or Cancel. Then "Undo this import"
   for as long as the app stays open. Any unreadable file: "We couldn't read this file. Nothing was changed."

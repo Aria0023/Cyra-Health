@@ -4194,3 +4194,43 @@ sex, feeling unwell and tags. The pregnancy test sits in Fertility signs, under 
 **For counsel.** Sexual activity and pregnancy-test results are sensitive health data under several US state laws; they
 are stored only on the device and in user-held encrypted backups. Confirm the privacy policy's description of "what
 you log" needs no new category.
+
+## Bring your history: the other app's zip is opened on the device (2026-12-21, src/lib/zipRead.js)
+
+### What changed
+- **App.** The file picker on "Bring your history" now takes the password-protected zip Clue (or Flo) sends, or
+  several unzipped files at once. A locked zip shows one more step: "Password for the zip file".
+- **Where the zip and the password go.** Nowhere. The bytes are read by `FileReader` in the page and decrypted and
+  inflated by `src/lib/zipRead.js`, a pure module (no network, no storage; pinned by a unit test that reads the
+  sources of `zipRead.js`, `importHistory.js` and `ImportHistory.jsx`, and by `e2e/import-history.spec.mjs`, which
+  records every request while a locked zip is opened and finds none). The password is typed into a field with
+  `autocomplete="off"`, held in component state while that step is open, and never written to the record, to
+  storage or to a log. The zip's bytes are held in memory for the same time and dropped on success, Cancel or
+  leaving the page.
+- **What is read from a Clue download.** Period days, as before, and one new thing: the due date in
+  `pregnancy.json`, offered only on registration's pregnancy step while the due-date field is empty, for a
+  pregnancy the file does not mark as ended, and set only when she taps "Use this due date" or ticks "Also set my
+  due date to …". The other files in the download hold account details, device and advertising identifiers, a push
+  token, consents and purchases. They are recognised by key names only, so the app can say what she picked; none
+  of their values is read into the record, shown or kept (a unit test checks that no such value reaches the result).
+- **What is new in the record.** Nothing. The due date goes into the existing optional sign-up answer.
+- **No new third party, no new dependency.**
+
+### Every new user-visible sentence about privacy, verbatim
+- "Type the password the other app gave you with your download. It is used on this device to open the file, and it
+  is not saved or sent anywhere." (true: see "Where the zip and the password go")
+- "The file is opened on this device and never uploaded." (true: as above)
+- "We read only period days and your due date; everything else in the download is ignored." (true: `readDownload`
+  returns days from the tracking file and `due` from the pregnancy file; other files contribute only "this is a
+  Clue download")
+- "Reads Clue and Flo exports (beta), zipped or not, or a simple CSV list of dates." (replaces the sentence without
+  "zipped or not"; "beta" stays because the tracking file's format is still unchecked against a real one)
+- "That password didn't open the file. Check it and try again. Nothing was changed." / "We couldn't open this zip
+  file here. … Nothing was changed." / "This zip file looks damaged or incomplete. … Nothing was changed." /
+  "This is a Clue download, but it has no logged period days in it. Nothing was changed." (true: no error path
+  calls `onApply` or sets the due date)
+
+### For counsel
+- The legal pages need no change: privacy.html already says history brought from another app is read on the device.
+  Confirm that reading a due date from the download, on the device and only when she asks, needs no further notice.
+

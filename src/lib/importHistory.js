@@ -19,6 +19,10 @@
    tests or tags. Other kinds of entry are counted (by their kind's name only) so the preview can say what was left
    out. Free text in the file is never kept, shown or returned.
 
+   A whole download (readDownload): the vendor's zip, opened on the device by lib/zipRead.js, or several loose files.
+   From a Clue download only two things are read: period days (the tracking file) and the due date of a pregnancy
+   that has not ended (pregnancy.json; checked against the layout of one real download, which held no tracking file).
+
    Each day brought in is { date, sym: {}, period, flow, src: "import" }. The marker keeps these days out of
    everything that counts check-ins (engine isImported): they feed cycles and predictions, never symptom patterns.
    A day she later edits is saved by the check-in form as her own entry, without the marker.
@@ -38,7 +42,7 @@ export const IMPORT_LIMITS = Object.freeze({
 /** The CSV she can fill in herself (the template the app hands her). */
 export const CSV_TEMPLATE = "date,flow\n2026-01-03,medium\n2026-01-04,heavy\n2026-01-05,light\n2026-01-31,\n2026-02-01,spotting\n";
 export const CSV_TEMPLATE_NAME = "solia-period-history-template.csv";
-export const ACCEPT = ".json,.cluedata,.csv,.txt,application/json,text/csv,text/plain";
+export const ACCEPT = ".zip,.json,.cluedata,.csv,.txt,application/zip,application/json,text/csv,text/plain";
 
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -206,6 +210,68 @@ export function parseImport(text, { todayIso } = {}) {
       return { ok: false, reason: "unknown" };
     }
     return parseCsv(body, todayIso);
+  } catch {
+    return { ok: false, reason: "unknown" };
+  }
+}
+
+/* ---------- A whole download (a zip opened by lib/zipRead.js, or several loose files picked together) ---------- */
+
+/* The files of a Clue data download that hold no tracking, recognised by their shape (checked against a real
+   download's layout, 2026-12-21; names alone are never trusted, except the empty cycle_settings.json, which has no
+   shape). Only the fact that a file is one of these is used; nothing in them is read, kept or shown, with one
+   exception: the due date in the pregnancy file (dueIn below). Account details, device and advertising identifiers,
+   push tokens, consents and purchases are never looked at beyond the key names listed here. */
+const CLUE_META_KEYS = ["Consents", "Transactions", "Purchases", "Notifications", "Token", "profileData", "analyticsId", "Balances"];
+const CLUE_META_ITEM_KEYS = ["dueDate", "mode", "adjustId", "integrationName", "appBuildName"];
+function clueMeta(json, name) {
+  if (isObj(json)) {
+    if (CLUE_META_KEYS.some((k) => has(json, k))) return true;
+    return Object.keys(json).length === 0 && /(^|\/)cycle_settings\.json$/i.test(String(name || ""));
+  }
+  if (Array.isArray(json)) return json.length > 0 && json.every(isObj) && CLUE_META_ITEM_KEYS.some((k) => json.every((it) => has(it, k)));
+  return false;
+}
+/* The due date in Clue's pregnancy file: [{ dueDate: "YYYY-MM-DD", endReason: null | "...", createdAt, updatedAt }].
+   Only a pregnancy that has not ended (endReason null or absent) is read; of several, the one made last. */
+function dueIn(json) {
+  if (!Array.isArray(json) || !json.length || !json.every((it) => isObj(it) && has(it, "dueDate"))) return null;
+  const live = json.filter((it) => it.endReason == null && dayOf(it.dueDate));
+  if (!live.length) return null;
+  live.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+  return dayOf(live[live.length - 1].dueDate);
+}
+
+/**
+ * Every file of a download → what it holds. files: [{ name, text }]. Never throws.
+ * → the parseImport result of the file with the most days (ok: true), plus `due` and `download: true`;
+ * | { ok: false, reason: "clue-empty", due } when the files are a Clue download with no period days in it;
+ * | the single file's own parseImport failure otherwise ("unknown" when several files and none is recognised).
+ * due: a due date found in a Clue download ("YYYY-MM-DD") that lies inside `dueBounds` ({ min, max }, the same
+ * bounds the due-date field uses), else null. The caller decides whether to offer it (pregnancy stage, none set).
+ */
+export function readDownload(files, { todayIso, dueBounds = null } = {}) {
+  try {
+    const list = (Array.isArray(files) ? files : []).filter((f) => isObj(f) && typeof f.text === "string");
+    if (!list.length) return { ok: false, reason: "empty" };
+    let best = null, firstFail = null, meta = 0, due = null, big = false;
+    for (const f of list) {
+      const r = parseImport(f.text, { todayIso });
+      if (r.ok) { if (!best || r.days.length > best.days.length) best = r; continue; }
+      if (r.reason === "too-big") big = true;
+      if (!firstFail) firstFail = r;
+      if (r.reason !== "unknown" && r.reason !== "none") continue;
+      let json = null;
+      try { json = JSON.parse(f.text.replace(/^\uFEFF/, "").trim()); } catch { continue; }
+      if (!clueMeta(json, f.name)) continue;
+      meta++;
+      const d = dueIn(json);
+      if (d && (!dueBounds || (d >= dueBounds.min && d <= dueBounds.max))) due = d;
+    }
+    if (best) return { ...best, due, download: list.length > 1 || meta > 0 };
+    if (big) return { ok: false, reason: "too-big" };
+    if (meta > 0) return { ok: false, reason: "clue-empty", due };
+    return list.length === 1 ? firstFail : { ok: false, reason: firstFail && firstFail.reason === "none" ? "none" : "unknown" };
   } catch {
     return { ok: false, reason: "unknown" };
   }

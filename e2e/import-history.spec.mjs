@@ -5,6 +5,7 @@ import { test, expect } from "@playwright/test";
 import { register } from "./lib/onboard.mjs";
 import { gotoTab, gotoYou, gotoSegment } from "./lib/nav.mjs";
 import { mockApi, newApiState } from "./lib/api.mjs";
+import { makeZip } from "./lib/zipfix.mjs";
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const ago = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return iso(d); };
@@ -50,7 +51,7 @@ test("onboarding: 'Coming from another app?' is optional, previews before saving
   await toggle.click();
   const panel = page.locator("#reg-history");
   await expect(panel).toContainText("The file is read on this device and never uploaded.");
-  await expect(panel).toContainText("Reads Clue and Flo exports (beta), or a simple CSV list of dates.");
+  await expect(panel).toContainText("Reads Clue and Flo exports (beta), zipped or not, or a simple CSV list of dates.");
   const seen = requests(page);
   await panel.getByLabel("Your export file").setInputFiles(clueFile());
   // the preview: nothing saved yet
@@ -155,7 +156,9 @@ test("a file that can't be read says so calmly and changes nothing; the CSV path
     [text("photo.json", "{ this is not json", "application/json"), "We couldn't read this file. Nothing was changed. You can also put your dates in a CSV file: see \"How to get your file\"."],
     [text("random.txt", "hello there\nnothing to see", "text/plain"), "We couldn't read this file. Nothing was changed."],
     [json("other.json", { some: "other app", entries: [1, 2, 3] }), "We couldn't read this file. Nothing was changed."],
-    [{ name: "ClueDataDownload.zip", mimeType: "application/zip", buffer: Buffer.from([0x50, 0x4b, 0x03, 0x04, 0x14, 0, 0, 0, 8, 0]) }, "This is a zip file. Unzip it first, then choose the file inside. Nothing was changed."],
+    [{ name: "ClueDataDownload.zip", mimeType: "application/zip", buffer: Buffer.from([0x50, 0x4b, 0x03, 0x04, 0x14, 0, 0, 0, 8, 0]) }, "This zip file looks damaged or incomplete. Download it again, then try once more. Nothing was changed."],
+    [{ name: "aes.zip", mimeType: "application/zip", buffer: Buffer.from(makeZip([{ name: "measurements.json", text: "[]", method: 99, flags: 1 }])) }, "We couldn't open this zip file here. Unzip it on your phone or computer, then choose the files inside. Nothing was changed."],
+    [json("user.json", { email: "someone@example.com", firstName: "Example", analyticsId: "x" }), "This is a Clue download, but it has no logged period days in it. Nothing was changed."],
     [json("measurements.json", [{ type: "pain", date: ago(3), value: [{ option: "headache" }] }]), "We read this file but found no period days in it. Nothing was changed."],
     [text("empty.csv", ""), "We couldn't read this file. Nothing was changed."],
   ];
@@ -231,4 +234,96 @@ test("imported history alone (no check-ins yet): predictions and cycles use it, 
   await gotoSegment(page, "Report");
   await expect(page.locator(".viewpanel main h1")).toBeVisible();
   expect(errors, "no page error anywhere").toEqual([]);
+});
+
+/* ---------- Clue's own download: a password-protected zip, opened on the device (2026-12-21, src/lib/zipRead.js) ---------- */
+const ZIP_PW = "s3cr&t^Pass$word";
+/* The layout of a real Clue download (file and key names only); every value is invented. */
+const clueMeta = (dueDate) => ({
+  "consents.json": { Consents: [], ConsentsUpdateHistory: [] },
+  "cycle_settings.json": {},
+  "devices.json": [{ adjustId: "x", platform: "ios", appBuildName: "1" }],
+  "pregnancy.json": [{ dueDate, endReason: null, createdAt: "2026-12-01", updatedAt: "2026-12-01" }],
+  "profile.json": { profileData: { birth_year: 1990 } },
+  "user.json": { email: "someone@example.com", firstName: "Example", analyticsId: "x" },
+  "userModeEvents.json": [{ mode: "pregnancy", createdAt: "2026-12-01" }],
+});
+const clueZip = (files, password = ZIP_PW) => ({ name: "ClueDataDownload.zip", mimeType: "application/zip", buffer: Buffer.from(makeZip(Object.entries(files).map(([name, v]) => ({ name, text: JSON.stringify(v), password, descriptor: true })))) });
+const ahead = (n) => ago(-n);
+
+test("a locked Clue zip: asks for the password, refuses a wrong one, then shows what it found; no request is made", async ({ page }) => {
+  const requests = [];
+  await register(page, { stage: "Perimenopause", pcos: "no" });
+  await gotoYou(page, "Privacy & your data");
+  page.on("request", (r) => { if (!r.url().startsWith("data:") && !r.url().startsWith("blob:")) requests.push(r.url()); });
+  const card = page.locator("#you-history");
+  const tracking = JSON.parse(clueFile().buffer.toString());
+  await card.getByLabel("Your export file").setInputFiles(clueZip({ ...clueMeta(ahead(90)), "measurements.json": tracking }));
+  const lock = card.getByRole("region", { name: "This zip file is locked" });
+  await expect(lock).toBeVisible();
+  const pw = lock.getByLabel("Password for the zip file");
+  await expect(pw).toHaveAttribute("type", "password");
+  await expect(pw).toHaveAttribute("autocomplete", "off");
+  await lock.getByRole("button", { name: "Open the file" }).click();
+  await expect(lock.getByRole("alert")).toHaveText("Type the password to open the file.");
+  await pw.fill("not-the-password");
+  await lock.getByRole("button", { name: "Open the file" }).click();
+  await expect(lock.getByRole("alert")).toHaveText("That password didn't open the file. Check it and try again. Nothing was changed.");
+  await expect(pw).toHaveAttribute("aria-invalid", "true");
+  await pw.fill(ZIP_PW);
+  await pw.press("Enter");
+  const found = card.getByRole("region", { name: "What we found" });
+  await expect(found).toContainText("3 periods");
+  await expect(found).toContainText("Read as a Clue export (beta).");
+  await expect(found).toContainText("We read only period days and your due date; everything else in the download is ignored.");
+  await expect(found).not.toContainText(/someone@example\.com|Example|1990|due date to/); // nothing else is shown; no due date outside pregnancy
+  await found.getByRole("button", { name: /^Add 13 days to my log$/ }).click();
+  await expect(card.getByRole("status")).toContainText("Added 13 days.");
+  // the password is gone from the page, and nothing was sent
+  await expect(card.locator("input[type=password]")).toHaveCount(0);
+  expect(requests, "requests made while importing").toEqual([]);
+  // Cancel at the password step changes nothing and forgets the file
+  await card.getByLabel("Your export file").setInputFiles(clueZip({ ...clueMeta(ahead(90)), "measurements.json": tracking }));
+  await card.getByRole("region", { name: "This zip file is locked" }).getByRole("button", { name: "Cancel" }).click();
+  await expect(card.getByLabel("Your export file")).toBeVisible();
+  await expect(card.locator("input[type=password]")).toHaveCount(0);
+});
+
+test("a Clue zip with nothing tracked says so; several loose files picked together work like the zip", async ({ page }) => {
+  await register(page, { stage: "My Cycle", pcos: "no" });
+  await gotoYou(page, "Privacy & your data");
+  const card = page.locator("#you-history");
+  await card.getByLabel("Your export file").setInputFiles(clueZip(clueMeta(ahead(90)), ""));
+  await expect(card.getByRole("alert")).toHaveText("This is a Clue download, but it has no logged period days in it. Nothing was changed.");
+  const loose = Object.entries({ ...clueMeta(ahead(90)), "measurements.json": JSON.parse(clueFile().buffer.toString()) }).map(([name, v]) => json(name, v));
+  await card.getByLabel("Your export file").setInputFiles(loose);
+  await expect(card.getByRole("region", { name: "What we found" })).toContainText("3 periods");
+});
+
+test("registering as pregnant: the due date in a Clue download is offered, and only set when she says so", async ({ page }) => {
+  await page.goto(`${process.env.E2E_URL}/`);
+  await page.getByRole("button", { name: "Get started" }).click();
+  await page.getByRole("button", { name: "Continue for now" }).click();
+  await page.locator(".stagecard", { hasText: "Pregnant" }).first().click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  const due = page.getByLabel("When is your baby due? (optional)");
+  await expect(due).toHaveValue("");
+  await page.getByRole("button", { name: "Coming from another app? Bring your history" }).click();
+  const panel = page.locator("#reg-history");
+  await panel.getByLabel("Your export file").setInputFiles(clueZip(clueMeta(ahead(90))));
+  await panel.getByLabel("Password for the zip file").fill(ZIP_PW);
+  await panel.getByRole("button", { name: "Open the file" }).click();
+  const found = panel.getByRole("region", { name: "What we found" });
+  await expect(found).toContainText("This is a Clue download, but it has no logged period days in it.");
+  await expect(found).toContainText("It does hold a due date:");
+  await expect(found).toContainText("If your midwife or doctor gives you a different date, use theirs.");
+  await expect(due).toHaveValue(""); // nothing is set until she says so
+  await found.getByRole("button", { name: "Use this due date" }).click();
+  await expect(due).toHaveValue(ahead(90));
+  await expect(panel.getByRole("status")).toContainText("Your due date is set.");
+  // an ended pregnancy is never offered
+  await due.fill("");
+  await panel.getByLabel("Your export file").setInputFiles(clueZip({ ...clueMeta(ahead(90)), "pregnancy.json": [{ dueDate: ahead(90), endReason: "ended" }] }, ""));
+  await expect(panel.getByRole("alert")).toHaveText("This is a Clue download, but it has no logged period days in it. Nothing was changed.");
 });
