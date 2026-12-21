@@ -538,9 +538,9 @@ Owner and due dates are suggestions; "Launch" means before the policies take eff
 ### Should fix (12)
 | ID | Gap | Fix | Owner | Due | Status |
 |---|---|---|---|---|---|
-| S1 | CalOPPA "Do Not Track" sentence missing | Add: "Our website and app do not track you across sites, so they respond the same way whether or not your browser sends a Do Not Track signal." | Attorney | Launch | [ ] |
+| S1 | CalOPPA "Do Not Track" sentence missing | Add: "Our website and app do not track you across sites, so they respond the same way whether or not your browser sends a Do Not Track signal." | Attorney | Launch | [ ] Drafted 2026-12-21 in `privacy.html` (#p-dnt); attorney to confirm |
 | S2 | CCPA table incomplete | Add feedback text, meal photo as visual information, partner-supplied email as a source, account login as sensitive personal information, org membership; retention per category | Attorney | Launch | [ ] |
-| S3 | Nevada items missing from `health-data.html` | Add: no third party collects data over time and across sites; how to review or change data; how material changes are announced | Attorney | Launch | [ ] |
+| S3 | Nevada items missing from `health-data.html` | Add: no third party collects data over time and across sites; how to review or change data; how material changes are announced | Attorney | Launch | [ ] Drafted 2026-12-21 in `health-data.html` (#h-third, #h-review, section 7); attorney to confirm |
 | S4 | Homepage link prominence (MHMDA) | Also link the health-data policy in the front-page privacy panel | Build (with attorney's view) | Launch | [ ] |
 | S5 | Clinic patient-email grants | Decide the basis (patient consent, BAA) and the notice before the first clinic grant | Attorney | Before first clinic | [ ] |
 | S6 | Store disclosures | Update `PrivacyInfo.xcprivacy` comments, the App Privacy label, Play Data safety, the Health apps declaration and the Health Connect declaration | Owner + build | Store submission | [ ] |

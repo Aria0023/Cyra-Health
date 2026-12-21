@@ -45,6 +45,11 @@ protection beyond the documents is structural:
 - `[COUNTY]` for court venue (where the company is based)
 - `[DMCA AGENT NAME]`, and register the agent with the U.S. Copyright Office (copyright.gov/dmca-directory, $6)
 - `[EFFECTIVE DATE]` on every page
+- `[COUNTRIES WHERE OUR SERVER AND EACH PROVIDER HANDLE DATA]` in the Privacy Policy, Section 5 (the Render region of
+  the backend, and where Anthropic, Resend, RevenueCat, Terra, Oura and the email service process data)
+
+A topic-by-topic comparison with another period tracker's published policies, and the holes it found, is in
+`POLICY-CROSSREF.md`.
 
 ## Counsel: decide or confirm
 
