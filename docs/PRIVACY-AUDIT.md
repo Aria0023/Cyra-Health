@@ -4115,3 +4115,58 @@ fallback.
 ### For counsel
 - Confirm the §5 bullet. A visit to a topic page (for example the PCOS page) tells NLM's site, under its own policy, that
   someone at that IP address read about that topic; the app says this beside the link.
+
+## Bring your history: period days read from another app's export, on the device (2026-12-21, docs/plans/import-history.md)
+
+### What changed
+- **App.** Registration's cycle step gains "Coming from another app? Bring your history", and You → Privacy & your data
+  gains a "Bring your history" card (`src/components/ImportHistory.jsx`). She picks a file another period app exported
+  (Clue or Flo JSON, or a CSV list of dates); the app shows what it found and adds the period days only when she taps
+  Add.
+- **Where the file goes.** Nowhere. The file input hands the file to `FileReader` in the page; its text goes to
+  `src/lib/importHistory.js`, a pure module with no network and no storage call (pinned by a unit test that reads both
+  sources, and by `e2e/import-history.spec.mjs`, which records every request during an import and finds none). The
+  file itself is not copied or kept; only the period days she confirms are written into her record, where they are
+  stored, backed up and deleted like any other day.
+- **What is read from the file.** Dates of period days and spotting, and a flow level from Clue and CSV files. Nothing
+  else is kept: symptoms, moods, temperatures, tests and notes are counted and dropped. The preview can name up to six
+  kinds of entry it left out; those are the file's own type names ("pain", "feelings"), only when they are a plain
+  word of at most 30 letters, never a value and never note text.
+- **What is new in the record.** A day brought in carries `src: "import"` (documented and validated in
+  `src/lib/record.js`). No new record key. Nothing new leaves the device: these days are in the encrypted backup she
+  may save, as every day is. They are not check-ins, so they add nothing to the weekly counts (`contribute()` runs on a
+  saved check-in only) and are excluded from the AI summary's `daysLogged` and symptom counts; the summary's cycle
+  lengths, which she previews before sending, do use the imported period starts.
+- **The CSV template.** "Get a CSV template" writes a five-line example file on the device (`lib/files.js saveFile`,
+  as the report downloads do). It holds made-up dates and none of her data.
+- **No new third party.** No logo, link or request to Clue or Flo. The app names them in words only.
+
+### Every new user-visible sentence about privacy, verbatim
+- "Have your periods in another app? Bring them here. The file is read on this device and never uploaded." (true: see
+  "Where the file goes")
+- "Only period days come in. Notes and other free text are never read into your log." (true: no text field of the file
+  is ever written to an entry; `entryOf` builds each entry from the date, a boolean and a flow id)
+- "Nothing is saved until you add it." (true: the preview holds the parsed days in component state only)
+- "We couldn't read this file. Nothing was changed." / "... Nothing was changed." on every error (true: an error path
+  never calls `onApply`)
+- "{n} days already have an entry in your log. They stay exactly as they are." (true: `applyImport` skips any date she
+  has an entry for, and a unit test checks the very same objects come back)
+- "Reads Clue and Flo exports (beta), or a simple CSV list of dates." and "Clue and Flo don't publish their file
+  formats, so reading them is in beta." (true: the mappings come from open-source readers and were not checked against a
+  real export; docs/plans/import-history.md lists each source)
+- privacy.html Section 3, one added sentence (below).
+
+### Claims checked against the build
+- Splash "Your health log lives on this device" and consent "Nothing about your health leaves this device unless you
+  turn on a feature that sends it, or take it out yourself.": still true; an import sends nothing.
+- "What can leave this device" (lib/privacyFlows.js): no new row, because nothing leaves.
+- The website (`site/pages/`, claims register): unchanged; `node site/build/claims.mjs --check` passes. The website
+  does not mention this feature.
+- `public/legal/privacy.html` §3 now also says what happens to a file she brings in.
+
+### For counsel
+- Confirm the §3 sentence. An export from another app can hold more than the app reads (notes, sexual activity,
+  pregnancy flags); it is read in the page's memory and dropped, never stored or sent.
+- The names "Clue" and "Flo" are used in plain words to say which files can be read (no logos, no claim of
+  partnership or endorsement). Confirm that wording is acceptable.
+

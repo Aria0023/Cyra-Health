@@ -23,6 +23,7 @@ import SignInStep from "../components/SignInStep.jsx";
 import { signinOff } from "../lib/signin.js";
 import { t } from "../lib/i18n.js";
 import { stepCopy } from "../locales/index.js";
+import ImportHistory from "../components/ImportHistory.jsx";
 
 /* Phase 2: registration (L11, spec §4.2) — phase-first, 4 steps (3 for Menopause & beyond), routed by
    lib/onboarding.js regSteps(primary stage): Stage (pick all that fit) → Device → Cycle (My Cycle, Trying to conceive, Perimenopause) |
@@ -54,7 +55,7 @@ import { stepCopy } from "../locales/index.js";
 // The icon beside each data fact on the consent step (decorative; the sentence is unchanged).
 const FACT_ICONS = ["lock", "share", "heart", "clipboard", "trash", "file"];
 
-export default function RegisterScreen({ reg, setReg, regStep, setRegStep, regTouched, setRegTouched, cadence, setCadence, finishReg, onBackToSplash, scheme = "light", signinStep = null, org = null, orgJoin = null }) {
+export default function RegisterScreen({ reg, setReg, regStep, setRegStep, regTouched, setRegTouched, cadence, setCadence, finishReg, onBackToSplash, scheme = "light", signinStep = null, org = null, orgJoin = null, history = null }) {
   const steps = regSteps(reg.stage, { signin: !!signinStep });
   const key = steps[Math.min(regStep, steps.length - 1)];
   // A build with sign-in and a server has accounts: the Device step's "There's no Solia Health account" can't be said there.
@@ -64,6 +65,7 @@ export default function RegisterScreen({ reg, setReg, regStep, setRegStep, regTo
   const uid = useId();
   const labId = (k) => `${uid}-${k}`;
   const [dir, setDir] = useState("fwd"); // which way the step slides in
+  const [histOpen, setHistOpen] = useState(false); // "Coming from another app?" on the cycle step
   const headRef = useRef(null);
   // Each step opens at the top with its heading focused (preventScroll, so the smooth scroll owns the motion).
   useEffect(() => {
@@ -191,6 +193,13 @@ export default function RegisterScreen({ reg, setReg, regStep, setRegStep, regTo
           <ChipRow id={labId("cycleLen")} label={t("onb.typicalCycleLength")} options={CYCLE_LENS} value={reg.cycleLen} onPick={(v) => rup("cycleLen", v)} bad={bad("cycleLen")} />
           <p className="lab">{t("onb.firstDayOfYourLast")}</p>
           <input className="inp" type="date" aria-label={t("onb.firstDayOfYourLast2")} value={reg.lastPeriod} onChange={(e) => rup("lastPeriod", e.target.value)} />
+          {/* Bring your history (2026-12-21): optional and closed until she opens it; the step continues without it. */}
+          {history && (
+            <>
+              <button type="button" className="ghostbtn quiet" aria-expanded={histOpen} aria-controls="reg-history" onClick={() => setHistOpen((v) => !v)}>{t("imp.onbToggle")}</button>
+              <div id="reg-history" className="plaincard reghistory" hidden={!histOpen}>{histOpen && <ImportHistory {...history} idp="reg-imp" level={2} />}</div>
+            </>
+          )}
         </>
       )}
 

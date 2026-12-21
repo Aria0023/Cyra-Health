@@ -148,6 +148,9 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @property {"neg"|"pos"} [opk] ovulation (LH) test result (L7); absent means not tested.
  * @property {number} [bbt] basal body temperature in °C, 34–40, at most 3 decimals (L7); absent when not logged.
  *   On the device and in backups only; never in weekly counts, Ask or the doctor email.
+ * @property {"import"} [src] set only on a day brought in from another app's export (lib/importHistory.js): the entry
+ *   then holds date, sym {}, period and flow and nothing else. It counts for cycles and predictions, never as a
+ *   check-in (engine isImported). The check-in form saves an edited day without it.
  */
 
 /**
@@ -440,6 +443,7 @@ function dayEntryProblems(d, p) {
   if (d.period !== undefined && typeof d.period !== "boolean") out.push(`${p}.period: expected true or false, got ${show(d.period)}`);
   out.push(...pickProblems(d, p, "flow", FLOW), ...pickProblems(d, p, "disch", DISCHARGE), ...pickProblems(d, p, "odor", ODOR), ...pickProblems(d, p, "bodyOdor", BODYODOR));
   out.push(...fertProblems(d, p));
+  if (d.src !== undefined && d.src !== "import") out.push(`${p}.src: expected "import" or nothing, got ${show(d.src)}`);
   return out;
 }
 const daysRule = (v, p) => {

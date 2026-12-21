@@ -21,6 +21,7 @@ import { AI_COPY, ASK_COPY } from "../lib/aiFeatures.js";
 import { MEAL_COPY } from "../lib/mealPhoto.js";
 import { CalSwitch } from "../components/ai/MealPhoto.jsx";
 import { FLOW_COPY } from "../lib/privacyFlows.js";
+import ImportHistory from "../components/ImportHistory.jsx";
 import { AccountCard, SignedInCard } from "../components/AccountParts.jsx";
 import UsageCard from "../components/UsageCard.jsx";
 import { PlanCardTiles } from "../components/PlanTiles.jsx";
@@ -398,6 +399,13 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
 
       {/* ---- Privacy & your data: the privacy card and list exactly as before, the anonymous counts, the way to the AI's page ---- */}
       {on("privacy") && privacyCard}
+      {/* Bring your history (2026-12-21, components/ImportHistory.jsx): period days from another app's export, read on this
+          device; free for everyone. Not in pregnancy, whose log is a different one. */}
+      {on("privacy") && stage !== "preg" && sp.history && (
+        <Card id="you-history" tint="body" icon="calendar" eyebrow={t("imp.eyebrow")} title={t("imp.title")} level={2} className="youhistory">
+          <ImportHistory {...sp.history} todayIso={sp.todayIso} onPick={sp.onHandoff} idp="you-imp" />
+        </Card>
+      )}
       {on("privacy") && countsCard}
       {/* 2026-12-17 (lib/usage.js): "Share anonymous usage counts", only with the usage flag and a server (App passes usage). */}
       {on("privacy") && usage && <UsageCard usage={usage} />}

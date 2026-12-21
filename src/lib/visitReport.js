@@ -22,7 +22,7 @@
    Nothing is diagnosed: every string is checked by the unit tests against banned wording, the
    header and footer say "observations, not a diagnosis", and the file name and /Title are
    neutral (cyra-summary-{date}.pdf, "Cyra report"). */
-import { dayScore, isPeriodDay, isExcluded, cycleSummary, lensLabel, scoreRgb, addDays } from "./engine.js";
+import { dayScore, isPeriodDay, isImported, isExcluded, cycleSummary, lensLabel, scoreRgb, addDays } from "./engine.js";
 import { fmtDay, fmtDayY, fmtRange, tickAt } from "./potsReport.js";
 import { RAMPS } from "./constants.js";
 import { cyclesFrom } from "./record.js";
@@ -88,7 +88,7 @@ export function visitModel({ days = [], ins, ids = [], stage, stageName = "", na
   const pfrom = addDays(today, -(2 * WINDOW - 1)), pto = addDays(from, -1);
   const sorted = ins.sorted || [];
   const n = ins.last30.length;
-  const prev = sorted.filter((d) => d.date >= pfrom && d.date <= pto);
+  const prev = sorted.filter((d) => d.date >= pfrom && d.date <= pto && !isImported(d)); // days brought in from another app are not check-ins
   const prevN = prev.length, prevOk = prevN >= COMPARE_MIN;
   const cleanName = String(name || "").trim().slice(0, 60);
 
@@ -117,7 +117,8 @@ export function visitModel({ days = [], ins, ids = [], stage, stageName = "", na
   const by = new Map(sorted.filter((d) => d.date >= from && d.date <= to).map((d) => [d.date, d]));
   const points = Array.from({ length: WINDOW }, (_, i) => {
     const iso = addDays(from, i), e = by.get(iso) || null;
-    return { iso, score: e ? Math.round(dayScore(e, ids, scale) * 100) : null, period: isPeriodDay(e) };
+    const s = e ? dayScore(e, ids, scale) : null;
+    return { iso, score: s == null ? null : Math.round(s * 100), period: isPeriodDay(e) };
   });
   const ps = periodSummary(sorted, ids, null, today, WINDOW, scale);
   const loggedPts = points.filter((p) => p.score != null);

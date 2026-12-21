@@ -933,6 +933,11 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .datastat { display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:13px; line-height:1.4; margin:0 0 10px; padding:9px 12px; border-radius:var(--r-inner); background:color-mix(in srgb, var(--accent) 10%, var(--card)); border-left:3px solid var(--accent); color:var(--ink); }
 .flab { display:block; margin:0 0 9px; font-size:var(--fs-sm); font-weight:700; color:var(--soft); line-height:1.3; }
 .flab > span { display:block; margin-bottom:4px; }
+/* Bring your history (2026-12-21, components/ImportHistory.jsx): tokens only. */
+.imphist .hint { margin:0 0 10px; } .imphist .imphead { font:var(--label-wght) var(--fs-md) var(--ff-label); margin:0 0 6px; color:var(--ink); } .imphist .impfound { margin:0 0 4px; font-size:var(--fs-md); line-height:1.5; }
+.imphist .impfacts { margin:0 0 6px; } .imphist .impsaid { margin:0 0 10px; padding:10px 12px; border-radius:var(--r-inner); background:var(--tint-body); color:var(--ink); font-size:var(--fs-sm); line-height:1.5; }
+.imphist .impundo { margin:0 0 12px; } .imphist .impundo .ghostbtn { margin-top:0; } .imphist .imphead:focus-visible, .imphist .impsaid:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
+.reghistory { margin-top:10px; } .reghistory[hidden] { display:none; }
 .flab .inp { margin-bottom:0; }
 .palopt { border-color:var(--line); }
 .palopt.on { border-color:var(--primary); background:color-mix(in srgb, var(--primary) 8%, var(--card)); }

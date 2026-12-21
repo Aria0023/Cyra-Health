@@ -81,7 +81,8 @@ seriously by a clinician. Every feature serves that.
   note?: string, // her day note, trimmed, ≤ 280 (UTF-16 units), absent when empty; on the device and in backups; reaches a file only through the Report's "Include my notes" tick (the appointment PDF, L9)
   cm?: "dry"|"sticky"|"creamy"|"watery"|"eggwhite", // cervical mucus (L7); written only when set
   opk?: "neg"|"pos",          // ovulation (LH) test result (L7); absent = not tested
-  bbt?: number                // basal body temperature in °C, 34–40, at most 3 decimals (L7); written only when set
+  bbt?: number,               // basal body temperature in °C, 34–40, at most 3 decimals (L7); written only when set
+  src?: "import"              // only on a day brought in from another app's export (§3.5l): date, sym {}, period and flow, nothing else
 }
 ```
 Every field except `date` and `sym` may be absent in older records (the demo seed writes only date, sleepQ, period and sym); `sym` keys are ids from any symptom library with values 0–3; there is at most one entry per date (`upsertDay`). The `DayEntry` typedef in src/lib/record.js is the working definition; later features add their fields here.
@@ -500,6 +501,24 @@ Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinic
   1.5× or +0.2, same way round in both halves); lately (last 3 cycles against 3 before, 20+ logged days each). Every
   association also passes a binomial chance guard at 0.05 split across everything checked. Never in Menopause for the
   cycle and lately parts. Full rules and wording: docs/plans/pro-insights.md.
+
+### 3.5l Bring your history (2026-12-21, `lib/importHistory.js`, `components/ImportHistory.jsx`; docs/plans/import-history.md)
+
+- **What.** Period days from another app's export, read on the device: Clue (`measurements.json`, and the older
+  `.cluedata`, best effort), Flo (`operationalData.cycles`) and a CSV with a `date` column and an optional `flow` column.
+  The Clue and Flo mappings come from open-source readers and are not checked against a real export, so the app says
+  "beta". Free for everyone; no new tab; no new record key; no network.
+- **Where.** Registration's cycle step ("Coming from another app? Bring your history", closed until opened, never
+  required) and a card on You → Privacy & your data (`#you-history`; not in pregnancy).
+- **Flow.** Pick a file → preview (periods found and their date range, period and spotting days, the format it was read
+  as, days to add, days she already has, a "Left out" list) → "Add N days to my log" or Cancel. Then "Undo this import"
+  for as long as the app stays open. Any unreadable file: "We couldn't read this file. Nothing was changed."
+- **Rules (normative).** Only period days, spotting and a plain flow level come in (Clue `very_heavy` → Heavy, never
+  Flooding; Flo: no flow level). Never symptoms, notes or any free text. A date that already has an entry is never
+  changed. Limits: 20 MB, 1990-01-01 to today, 6,000 days, Flo periods of at most 20 days.
+- **The marker.** Each day is `{ date, sym: {}, period, flow, src: "import" }`. Such a day counts for cycles and
+  predictions and never as a check-in (`engine.js isImported`): no day reading, not in any logged-day or symptom count,
+  never a side of a comparison in "What's affecting me". The check-in form saves an edited day without the marker.
 
 ### 3.5k Auto-tracked: the passive-tracking spike (S1–S3, `lib/signals.js`, `lib/sources.js`; docs/PASSIVE-TRACKING-PLAN.md v2)
 

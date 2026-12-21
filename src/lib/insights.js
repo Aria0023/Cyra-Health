@@ -1,4 +1,4 @@
-import { dayScore, fmt, localDay, isRoughNight, sleepLink, SLEEP_LINK, addDays as engineAddDays } from "./engine.js";
+import { dayScore, fmt, localDay, isRoughNight, isImported, sleepLink, SLEEP_LINK, addDays as engineAddDays } from "./engine.js";
 import { SYM_FAMILY } from "./constants.js";
 
 /* On-device summaries and links (L8). Pure functions over the check-in record: no React, no state, no storage, no
@@ -42,7 +42,7 @@ export const SUMMARY = Object.freeze({
 export function periodSummary(sorted, ids, labels, todayIso, n, scale = ids.length) {
   const from = addDays(todayIso, -(n - 1)), to = todayIso;
   const prevFrom = addDays(from, -n), prevTo = addDays(from, -1);
-  const list = Array.isArray(sorted) ? sorted : [];
+  const list = (Array.isArray(sorted) ? sorted : []).filter((e) => !isImported(e)); // days brought in from another app are not check-ins
   const cur = list.filter((e) => inRange(e, from, to)), prev = list.filter((e) => inRange(e, prevFrom, prevTo));
   const compareMin = (SUMMARY[n] || { compareMin: Math.max(1, Math.ceil(n / 3)) }).compareMin;
   const scoreOf = (e) => dayScore(e, ids, scale);
@@ -212,7 +212,7 @@ export const NEED_STARTS_LINE = "By cycle day: two logged period starts are need
     as { kind: "sleep", id, label, fam, l (engine sleepLink), advice, askId } | { kind: "cycle", id, label, fam, k
     (cycleDayCluster), advice, askId }, in candidate order, for the Patterns cards (lib/patterns.js). */
 export function patternFindings({ sorted, ids, labels, starts, todayIso, energyId = null, cycles = true, days = 60 }) {
-  const list = Array.isArray(sorted) ? sorted : [];
+  const list = (Array.isArray(sorted) ? sorted : []).filter((e) => !isImported(e)); // days brought in from another app are not check-ins
   const labelOf = (id) => (labels && labels[id]) || id;
   const from = addDays(todayIso, -(days - 1));
   const rank = (rows, pool) => pool

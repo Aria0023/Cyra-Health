@@ -28,7 +28,7 @@
    counted from each logged period start; no cycle phase is named, because a log alone does not show when ovulation happened.
    Charts use the data-viz soft ramp (constants.js SOFT_RAMP, never a UI palette colour): two steps far apart in
    lightness, and every bar carries its number, so a greyscale print reads the same. */
-import { cycleStarts, isExcluded, isRoughNight, daysBetween, addDays, hex2rgb } from "./engine.js";
+import { cycleStarts, isExcluded, isRoughNight, isImported, daysBetween, addDays, hex2rgb } from "./engine.js";
 import { ALL_SYM, GSYM, SOFT_RAMP } from "./constants.js";
 import { cleanBodyLog, cleanLabs, labText, LAB_KINDS, mealCounts, pcosLabel } from "./bodylog.js";
 import { cleanMoodLog, MOODS } from "./mind.js";
@@ -413,7 +413,7 @@ export function starterQuestions({ range, symptoms, cycles, daily, meds, pcos, g
 export function detailedModel({ days = [], stage = "periods", stageName = "", today, months = DEFAULT_PERIOD, cycleFlags = {}, meds = [], medLog = {}, bodyLog = {}, moodLog = {}, labs = [], mealsOn = false, pcosOn = false, pots = null, glucose = null, glucoseUnit = "mg/dL", wear = null, questions = null, writeUp = null, paper = "a4", symIds = null } = {}) {
   const range = periodRange(today, months);
   const sorted = (Array.isArray(days) ? days : []).filter((e) => isObj(e) && typeof e.date === "string" && ISO.test(e.date) && e.date <= today).slice().sort((a, b) => a.date.localeCompare(b.date));
-  const win = sorted.filter((e) => e.date >= range.from);
+  const win = sorted.filter((e) => e.date >= range.from && !isImported(e)); // her check-ins; days brought in from another app count for cycles only
   const logged = new Set(win.map((e) => e.date)).size;
   const stageWords = lifeStage(stage, stageName);
   const menopause = stageWords === "Menopause";

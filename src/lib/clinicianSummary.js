@@ -16,7 +16,7 @@
    - No scores on page 1 (the day score lives in the detailed pages, as before).
    - Her name only when she ticks "Include my name" (default off); notes and meal notes only when ticked.
    - Every printed character is WinAnsi (pdf.js winAnsi); the Report screen warns when something would print as "?". */
-import { cycleStarts, cycleSpans, daysBetween, isExcluded, isRoughNight, addDays } from "./engine.js";
+import { cycleStarts, cycleSpans, daysBetween, isExcluded, isRoughNight, isImported, addDays } from "./engine.js";
 import { ALL_SYM, GSYM } from "./constants.js";
 import { LAB_KINDS, labText, cleanBodyLog, cleanLabs } from "./bodylog.js";
 import { cleanMoodLog, moodLabel } from "./mind.js";
@@ -144,7 +144,7 @@ function treatmentsPart(meds, sorted, starts, topSym, today, here) {
         if (before.length && since.length) row.compares.push({ what: "Cycle length", before: `${Math.round(avg(before))} d avg (${plural(before.length, "cycle")})`, since: `${Math.round(avg(since))} d avg (${plural(since.length, "cycle")})` });
       }
       if (topSym) {
-        const b = sorted.filter((e) => e.date >= bFrom && e.date <= bTo), a = sorted.filter((e) => e.date >= s && e.date <= aTo);
+        const b = sorted.filter((e) => e.date >= bFrom && e.date <= bTo && !isImported(e)), a = sorted.filter((e) => e.date >= s && e.date <= aTo && !isImported(e));
         if (b.length >= TRY_MIN && a.length >= TRY_MIN) {
           const hit = (xs) => xs.filter((e) => isObj(e.sym) && e.sym[topSym.id] > 0).length;
           row.compares.push({ what: `${topSym.label} days`, before: `${hit(b)} of ${b.length} logged`, since: `${hit(a)} of ${a.length} logged` });
@@ -200,7 +200,7 @@ export function summaryModel({ days = [], stage = "periods", stageName = "", pco
   const sorted = (Array.isArray(days) ? days : []).filter((e) => isObj(e) && typeof e.date === "string" && ISO.test(e.date) && e.date <= today).slice().sort((a, b) => a.date.localeCompare(b.date));
   const first = sorted.length ? sorted[0].date : today;
   const from = addDays(today, -(PERIOD_DAYS - 1)) > first ? addDays(today, -(PERIOD_DAYS - 1)) : first;
-  const win = sorted.filter((e) => e.date >= from);
+  const win = sorted.filter((e) => e.date >= from && !isImported(e)); // her check-ins; days brought in from another app count for cycles only
   const logged = new Set(win.map((e) => e.date)).size;
   const stageWords = lifeStage(stage, stageName);
   const here = stage !== "preg" && stageWords !== "Menopause";

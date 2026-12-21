@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { famColor } from "../lib/constants.js";
-import { localDay, isPeriodDay, sevDots, fmt, fmtRange } from "../lib/engine.js";
+import { localDay, isPeriodDay, isImported, sevDots, fmt, fmtRange } from "../lib/engine.js";
 import { cleanNote } from "../lib/daylog.js";
 import Icon from "../components/Icon.jsx";
 import Details from "../components/Details.jsx";
@@ -89,12 +89,16 @@ export default function CalendarScreen({ pred, predWhy = null, cyc = null, onCyc
             </div>
             {e ? (
               <>
+                {isImported(e) ? (
+                  <p className="dayline">{isPeriodDay(e) ? t("cal.period") : e.flow === "spot" ? `${t("cal.spotting")} · ` : ""}{t("cal.broughtIn")}</p>
+                ) : <>
                 {loggedSyms.length ? (
                   <ul className="pday-s">
                     {loggedSyms.map((id) => <li key={id} style={{ "--fc": famColor(id) }}>{symMap[id]} <span className="sevd" aria-label={t("cal.of3", { v0: e.sym[id] })}>{sevDots(e.sym[id])}</span></li>)}
                   </ul>
                 ) : <p className="dayline">{t("cal.noSymptoms")}</p>}
                 <p className="dayline">{isPeriodDay(e) ? t("cal.period") : ""}{t("cal.sleep")} {e.sleepQ}</p>
+                </>}
                 {fertOn && fertParts(e, tempUnit).length > 0 && <p className="dayline fertline">{t("cal.fertilitySigns", { v0: fertParts(e, tempUnit).join(" · ") })}</p>}
                 {cleanNote(e.note) && <p className="dayline noteline"><b>{t("cal.note")}</b> {cleanNote(e.note)}</p>}
               </>
