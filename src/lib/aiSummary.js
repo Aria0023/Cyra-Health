@@ -16,7 +16,7 @@
    SUMMARY_VOCAB, every number finite and 0–1000, and the JSON must hold nothing date-, email- or ZIP-shaped. App.jsx
    refuses to send a summary checkSummary() finds a problem with (it cannot happen with this builder).
    The same object is shown verbatim in "What Cyra will send" and sent as is (JSON.stringify of the shown object). */
-import { cycleStarts, cycleSpans, isRoughNight, addDays, daysBetween } from "./engine.js";
+import { cycleStarts, cycleSpans, isRoughNight, isImported, addDays, daysBetween } from "./engine.js";
 import { ALL_SYM, GSYM } from "./constants.js";
 import { PCOS_DAY, LAB_KINDS, GLUCOSE_UNITS, HBA1C_UNITS, WAIST_UNITS, cleanBodyLog, cleanLabs, mealCounts } from "./bodylog.js";
 import { FEELINGS, MOODS, cleanMoodLog } from "./mind.js";
@@ -89,7 +89,7 @@ export function buildSummary({ stage = "periods", stageName = "", entries = [], 
   const inW = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= from && d <= today;
   const labels = stage === "preg" ? GSYM : ALL_SYM;
   const sorted = (Array.isArray(entries) ? entries : []).filter((e) => isObj(e) && typeof e.date === "string").slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  const win = sorted.filter((e) => inW(e.date));
+  const win = sorted.filter((e) => inW(e.date) && !isImported(e)); // her check-ins; days brought in from another app count for cycle lengths only
   out.daysLogged = new Set(win.map((e) => e.date)).size;
 
   // Cycles (not in pregnancy or menopause): lengths in days, today's cycle day, cycle-day buckets.

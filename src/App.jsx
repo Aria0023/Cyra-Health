@@ -67,7 +67,7 @@ import { flushSync } from "react-dom";
    ================================================================ */
 
 import { SYMS, GSYM, ALL_SYM, ENERGY_ID, SCORE_SCALE, stagePalettes, SYM_FAMILY, PRENATAL, vizVars, rampOf } from "./lib/constants.js";
-import { seed, fmt, addDays, routeIntake, insights, predict, whyNoPrediction, cycleSummary, cleanCycleFlags, toggleExclude, periodHead, basisLine, symBurden, scoreLabel, dayScore, isPeriodDay, trimesterOf, foldQuick, scoreRgb, scoreColorOf, inkOn } from "./lib/engine.js";
+import { seed, fmt, addDays, routeIntake, insights, predict, whyNoPrediction, cycleSummary, cleanCycleFlags, toggleExclude, periodHead, basisLine, symBurden, scoreLabel, dayScore, isPeriodDay, isImported, trimesterOf, foldQuick, scoreRgb, scoreColorOf, inkOn } from "./lib/engine.js";
 import { DEFAULT_APPEARANCE, DEFAULT_STYLE, SYSTEM_DARK_QUERY, cleanAppearance, cleanStyle, resolveScheme, paletteFor, paletteVars, applyDocumentScheme } from "./lib/appearance.js";
 import { API_BASE, hasServer } from "./lib/api.js";
 import { DEMO_WEARABLES, VIA_SERVER, SOURCES, SOURCES_HERE, SERVER_IDS, connectSource, syncSource, disconnectSource, drainTerra, disconnectHelp } from "./lib/wearables.js";
@@ -181,6 +181,7 @@ import SplashScreen from "./screens/SplashScreen.jsx";
 import LockScreen from "./screens/LockScreen.jsx";
 import RecordUnavailableScreen from "./screens/RecordUnavailableScreen.jsx";
 import RegisterScreen from "./screens/RegisterScreen.jsx";
+import { applyImport, undoImport } from "./lib/importHistory.js";
 import IntakeScreen from "./screens/IntakeScreen.jsx";
 import HomeScreen from "./screens/HomeScreen.jsx";
 import { windowDays } from "./components/PatternCharts.jsx";
@@ -400,6 +401,13 @@ export default function CyraDemo() {
   const [appTab, setAppTab] = useState("patterns");
   const [days, setDaysRaw] = useState(() => (DEMO_SEED ? seed() : []));
   const setDays = useMemo(() => guardLog(setDaysRaw), []);
+  /* Bring your history (2026-12-21, lib/importHistory.js): period days from another app's export, read on this device.
+     Free for everyone, so it uses the raw setter (the free week's guard is for logging, and this never changes a day she
+     logged). lastImport is this session's undo: the entries the last import added; it is never saved. */
+  const [lastImport, setLastImport] = useState(null);
+  const addHistory = (add) => { const r = applyImport(days, add); if (r.added.length) { setDaysRaw(r.days); setLastImport(r.added); } return r.added.length; };
+  const undoHistory = () => { const r = undoImport(days, lastImport); if (r.removed) setDaysRaw(r.days); setLastImport(null); return r; };
+  const historyProps = { days, onApply: addHistory, onUndo: undoHistory, lastCount: lastImport ? lastImport.length : 0 };
   const [draft, setDraft] = useState({});
   const [dayNote, setDayNote] = useState(""); // the check-in form's day note (L6), saved on the entry as note
   const [sleepQ, setSleepQ] = useState(null);
@@ -994,7 +1002,7 @@ export default function CyraDemo() {
   const promoMoment = proOpen || trialSheet || curTab === "youplan"; // the plan card is on You → Plan & account
   // The one promotion for her, decided on this device from her own record: her stage, and "new" = her record's first date
   // (the free week's start, or an earlier logged day) within the last 14 days. Nobody with Pro sees one.
-  const firstDay = days.reduce((m, d) => (d && typeof d.date === "string" && d.date < m ? d.date : m), trialStart || todayIso);
+  const firstDay = days.reduce((m, d) => (d && typeof d.date === "string" && d.date < m && !isImported(d) ? d.date : m), trialStart || todayIso); // history brought in from another app doesn't make her an old user
   const promoNow = PROMOS_LIVE && promos ? promoFor(promos.list, { platform: isNative() ? platform() : "web", stage: promoStageOf({ stage, ttc, meno: isMeno }), isNew: isNewUser(firstDay, todayIso), nowMs: Date.now(), hidden: promoHidden, owned: proOwnedNow }) : null;
   useEffect(() => { if (PROMOS_LIVE && hydrated && phase === "app" && promoMoment && promosDue(promos)) refreshPromos(); }, [hydrated, phase, promoMoment]); // eslint-disable-line react-hooks/exhaustive-deps
   // Signed in: RevenueCat is told her opaque account id (never her email), so a free Pro grant reaches her; signed out
@@ -1761,7 +1769,7 @@ export default function CyraDemo() {
   const milestonesFor = (daysArr) => {
     const di = daysArr === days ? ins : insights(daysArr, symIds);
     const ms = [];
-    const total = stage === "preg" ? Object.keys(pregLog).length : di.sorted.length;
+    const total = stage === "preg" ? Object.keys(pregLog).length : di.checkins.length; // her own check-ins (days brought in from another app aren't tracking milestones)
     ms.push({ done: total >= 7, label: "First week tracked" });
     ms.push({ done: total >= 30, label: "A full month of data" });
     if (stage === "periods") {
@@ -1822,7 +1830,7 @@ export default function CyraDemo() {
     }
     // Honest first run: before 3 check-ins the card counts the gap and names what unlocks it.
     // calm R3: no countdown to a first insight; the calm empty state instead.
-    if (days.length < 3) return { empty: true, text: EMPTY_LINE };
+    if (ins.checkins.length < 3) return { empty: true, text: EMPTY_LINE };
     /* L8: the strongest new finding (one that qualifies today but didn't 7 days ago), else a daily rotation through the
        three strongest (lib/insights.js homePick). The perimenopause variability marker ranks first (tier 0). */
     const cands = [
@@ -2224,6 +2232,7 @@ export default function CyraDemo() {
   /* A checked backup record → this device (the file restore, and calm R9's restore from the account, which passes the
      signed-in `account` state: this device then keeps that instead of its own cloudAccount). */
   const applyRestore = async (saved, { account = null } = {}) => {
+    setLastImport(null); // the record is being replaced: the session's import undo no longer applies
     /* Oura / Terra connections in the backup may have been ended since it was made. One whose
        Terra disconnect this device is already asking for is left out; the others come back
        unconfirmed (pending + restored): they don't count as connected until a Sync gets
@@ -2966,7 +2975,7 @@ export default function CyraDemo() {
   if (phase === "register") {
     return (
       <Shell {...shell} toast={toast} repaint={repaint}>
-        <RegisterScreen reg={reg} setReg={setReg} regStep={regStep} setRegStep={setRegStep} regTouched={regTouched} setRegTouched={setRegTouched} cadence={cadence} setCadence={setCadence} finishReg={finishReg} onBackToSplash={() => setPhase("splash")} scheme={scheme}
+        <RegisterScreen reg={reg} setReg={setReg} regStep={regStep} setRegStep={setRegStep} regTouched={regTouched} setRegTouched={setRegTouched} cadence={cadence} setCadence={setCadence} finishReg={finishReg} onBackToSplash={() => setPhase("splash")} scheme={scheme} history={{ ...historyProps, todayIso, onPick: holdLock }}
           org={org} orgJoin={hasServer() && !org ? <OrgCodeField id="reg-org-code" onJoin={joinByCode} /> : null}
           signinStep={FEATURES.signin ? { mode: signMode, providers: signinCfg?.providers || {}, busy: socialBusy, signedIn: signin, onProvider: startSocial, onEmailStart: emailStart, onEmailVerify, onRetry: askSigninConfig, news: newsBox,
             guest: canTryFirst(signMode, GUEST_HOURS) ? { hours: GUEST_HOURS, story: guestStoryNow, onTry: () => setGuestStart((g) => g || new Date().toISOString()) } : null } : null} />
@@ -3002,7 +3011,7 @@ export default function CyraDemo() {
     storageDriver, onExport: exportBackup, onImport: importBackup, onWipe: wipeDevice, keepsWeekNote, reminders, reminderSupport: reminderSupport(), onReminders: (on) => applyReminders(on),
     research, setResearch: setSharing, stage, stageName, pots, onPotsOn: potsOn, onPotsOff: potsOff, offlineCopy: offlineReady, appearance, onAppearance: chooseAppearance, uiStyle, onStyle: chooseStyle, legacyWear,
     palette: orgId === "cyra" ? { stage, stageName, palIdx, setPalIdx: choosePalette, scheme } : null, // the stage palette (2026-11-25: was the header's palette button)
-    flows, flowCtx: { native: isNative(), server: hasServer(), stage, onShopTaps: (on) => { setShopTapsOn(on); ping(on ? FLOW_COPY.shopTapsOnSaid : FLOW_COPY.shopTapsOffSaid); } }, lock: lockApi, potsOn: potsTab && potsOk, onHandoff: holdLock,
+    flows, flowCtx: { native: isNative(), server: hasServer(), stage, onShopTaps: (on) => { setShopTapsOn(on); ping(on ? FLOW_COPY.shopTapsOnSaid : FLOW_COPY.shopTapsOffSaid); } }, lock: lockApi, potsOn: potsTab && potsOk, onHandoff: holdLock, history: historyProps,
   };
   // On the You tab the same controls are cards on the page, so the sheet is not drawn there (one copy of every id on screen).
   const settingsSheet = showSettings && !(stage && curNavTab === "you") && <SettingsSheet {...settingsProps} install={installOffer} focusTo={settingsFocus} fertRow={fertRow} onDevices={FEATURES.deviceSync || FEATURES.wearables ? () => { setShowSettings(false); openDevices(); } : null} />;
@@ -3060,7 +3069,7 @@ export default function CyraDemo() {
       ttc={!!ttc} more={homeMore} setMore={setHomeMore} announcement={appCfg?.announcement || null}
       tiles={homeTileIds.map((id) => ({ ...TILE_CATALOG.find((t) => t.id === id), logged: tileLogged(id, tileCtx) }))} onTile={(id) => pickLog(id)}
       tilePicker={{ choices: TILE_CATALOG.filter((t) => tileAvail.includes(t.id)), chosen: homeTileIds, custom: homeTiles != null, set: (ids) => setHomeTiles(ids == null ? null : cleanHomeTiles(ids)) }}
-      step={homeStepSkip && homeStepSkip.day === todayIso ? null : gettingStarted(guide, { startIso: trialStart || todayIso, todayIso, preg: stage === "preg", meno: isMeno, logged: days.length > 0 || Object.keys(pregLog || {}).length > 0, periodKnown: days.some((d) => d && d.period) || !!(regAnswers && regAnswers.lastPeriod), practiced: Array.isArray(practiceLog) && practiceLog.length > 0, backedUp: !!lastBackupAt }) || (stage !== "preg" && experimentStep(experiments, todayIso)) || smallStep({ stage, entry: todayEntryNow, pcosOn: pcosHere, todayIso, skip: homeStepSkip })}
+      step={homeStepSkip && homeStepSkip.day === todayIso ? null : gettingStarted(guide, { startIso: trialStart || todayIso, todayIso, preg: stage === "preg", meno: isMeno, logged: ins.checkins.length > 0 || Object.keys(pregLog || {}).length > 0, periodKnown: days.some((d) => d && d.period) || !!(regAnswers && regAnswers.lastPeriod), practiced: Array.isArray(practiceLog) && practiceLog.length > 0, backedUp: !!lastBackupAt }) || (stage !== "preg" && experimentStep(experiments, todayIso)) || smallStep({ stage, entry: todayEntryNow, pcosOn: pcosHere, todayIso, skip: homeStepSkip })}
       onStep={(a) => { if (a.hideGuide) { setGuide((g) => ({ ...cleanGuide(g), off: true })); ping("Getting started is hidden. You can bring it back in You → App settings."); return; } if (a.view) { showView(a.view); return; } if (a.exp) { setExperiments((s) => markDay(s, todayIso, a.exp === "done")); ping(a.exp === "done" ? "Ticked for today" : "Unticked for today"); focusSel([".stepcard .stepgo"]); } else if (a.practice) setPracticeOpen({ id: a.practice, need: null }); else if (a.log) pickLog(a.log); else if (a.go) goTab(a.go); else if (a.open === "appts") setShowAppts(true); }}
       onSkipStep={() => { const st = (stage !== "preg" && experimentStep(experiments, todayIso)) || smallStep({ stage, entry: todayEntryNow, pcosOn: pcosHere, todayIso }); setHomeStepSkip({ day: todayIso, id: st ? st.id : "" }); ping("Okay, not today"); }}
       bodyRail={bodySteps({ entry: todayEntryNow, moveCount: tileCtx.moveCount, moveMin: potsMoves ? 0 : moveToday.min, preg: stage === "preg", sleepH: tileCtx.sleepH, auto: autoModel && autoModel.fresh ? { confirmed: autoModel.confirmed } : null })}
@@ -3391,9 +3400,9 @@ export default function CyraDemo() {
     const cards = rankCards([
       stage === "peri" && !isMeno ? spreadCard({ variability: ins.variability, lens: cyc.lens6 || [] }) : null,
       ...(found ? sleepCards(found.links) : []), ...(found ? cycleCards(found.links) : []),
-      ...(pcosHere ? pcosCards({ entries: ins.sorted, bodyLog, todayIso, lens: (cyc.lens6 || []).map((x) => x.len) }) : []),
+      ...(pcosHere ? pcosCards({ entries: ins.checkins, bodyLog, todayIso, lens: (cyc.lens6 || []).map((x) => x.len) }) : []),
       ...(mealsHere ? mealCards({ bodyLog, todayIso }) : []),
-      ...(signals ? wearCards({ nightly: signals.nightly, base: signals.base, entries: ins.sorted, moodLog, topSym: ins.counts[0] || null, energyId: ENERGY_ID, todayIso }) : []),
+      ...(signals ? wearCards({ nightly: signals.nightly, base: signals.base, entries: ins.checkins, moodLog, topSym: ins.counts[0] || null, energyId: ENERGY_ID, todayIso }) : []),
       ...trialCards({ meds, scoreOn, usual: usualOf(sixty || []), todayIso }),
       stage === "periods" ? topCard(ins.counts[0]) : null,
     ].filter(Boolean));
@@ -3403,11 +3412,11 @@ export default function CyraDemo() {
     const lf = lastFinished(exS, wk.from);
     const weekly = {
       week: wk,
-      counts: countWords(weekCounts({ entries: ins.sorted, moodLog, bodyLog, practiceLog, from: wk.from, to: wk.to })),
+      counts: countWords(weekCounts({ entries: ins.checkins, moodLog, bodyLog, practiceLog, from: wk.from, to: wk.to })),
       notes: [...(signals && signals.review ? [signals.review] : []), ...cards.filter((c) => c.status === "supported" && c.kind !== "marker").slice(0, 2).map((c) => c.sentence)],
       running, skipped: exS.skip === wk.key,
-      offer: running ? null : pickExperiment({ signals: weekSignals({ entries: ins.sorted, moodLog, bodyLog, from: wk.from, to: wk.to }), pcosOn: pcosHere, state: exS, weekKey: wk.key, todayIso }),
-      last: lf && experimentOf(lf.id) ? { x: experimentOf(lf.id), target: lf.target, done: lf.days.length, fu: experimentFollowUp(lf, { entries: ins.sorted, moodLog, bodyLog }) } : null,
+      offer: running ? null : pickExperiment({ signals: weekSignals({ entries: ins.checkins, moodLog, bodyLog, from: wk.from, to: wk.to }), pcosOn: pcosHere, state: exS, weekKey: wk.key, todayIso }),
+      last: lf && experimentOf(lf.id) ? { x: experimentOf(lf.id), target: lf.target, done: lf.days.length, fu: experimentFollowUp(lf, { entries: ins.checkins, moodLog, bodyLog }) } : null,
     };
     const body = bodyRing(sixty || []), mind = mindRing(moodLog, todayIso);
     // Pro "What's affecting me" (lib/affecting.js): built only with Pro, so the locked card never reads her log

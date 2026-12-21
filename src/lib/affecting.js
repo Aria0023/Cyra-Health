@@ -17,10 +17,10 @@
    result must be (a Bonferroni split; the number itself is never shown). "Lined up with", never causes, verdicts or
    grades; no named cycle phase, no fertile window, no safe days.
 
-   Reads: date, sym, sleepQ (through nightOf), period and flow of each check-in; moodLog mood and energy; bodyLog sleep
+   Reads: date, sym, sleepQ (through nightOf), period, flow and the import marker of each check-in; moodLog mood and energy; bodyLog sleep
    hours, movement and (PCOS on) chips; meds names and medLog ticks. Never reads a day note, journal, fertility signs
    (cm, opk, bbt), discharge or odour, weight, meal notes or photos, device or glucose readings. */
-import { addDays, daysBetween, nightOf, cycleStarts, cycleSpans, median, fmt } from "./engine.js";
+import { addDays, daysBetween, nightOf, cycleStarts, cycleSpans, median, fmt, isImported } from "./engine.js";
 import { bodyDay, moveTotals } from "./bodylog.js";
 import { MODULES, MODULE_FRAMING } from "./modules.js";
 import { questionSides } from "./patterns.js";
@@ -148,9 +148,12 @@ export function judgePair(hi, lo, rules = AFFECT_RULES) {
  */
 export function affectingModel({ entries = [], ids = null, labels = ALL_SYM, stage = "periods", stageName = "", todayIso, moodLog = {}, bodyLog = {}, meds = [], medLog = {}, pcosOn = false, rules: over = {} } = {}) {
   const R = { ...AFFECT_RULES, ...over };
-  const sorted = (Array.isArray(entries) ? entries : []).filter((e) => isObj(e) && typeof e.date === "string" && e.date <= todayIso)
-    .map((e) => ({ date: e.date, sym: isObj(e.sym) ? e.sym : {}, sleepQ: e.sleepQ, period: e.period, flow: e.flow })) // the only fields read
+  const every = (Array.isArray(entries) ? entries : []).filter((e) => isObj(e) && typeof e.date === "string" && e.date <= todayIso)
+    .map((e) => ({ date: e.date, sym: isObj(e.sym) ? e.sym : {}, sleepQ: e.sleepQ, period: e.period, flow: e.flow, src: e.src })) // the only fields read
     .sort((a, b) => a.date.localeCompare(b.date));
+  // Days brought in from another app (lib/importHistory.js) carry period days only. They place her cycles (`every`),
+  // and are never counted as logged days: not for a symptom, not for flow, not on either side of a comparison.
+  const sorted = every.filter((e) => !isImported(e));
   const byDate = new Map(sorted.map((e) => [e.date, e]));
   const labelOf = (id) => (labels && labels[id]) || ALL_SYM[id] || id;
   const pool = (Array.isArray(ids) && ids.length ? ids : Object.keys(ALL_SYM)).filter((id) => Object.prototype.hasOwnProperty.call(labels || ALL_SYM, id) || ALL_SYM[id]);
@@ -166,7 +169,7 @@ export function affectingModel({ entries = [], ids = null, labels = ALL_SYM, sta
     .filter((o) => o.c > 0).sort((a, b) => b.c - a.c || a.i - b.i).slice(0, n).map((o) => o.id);
 
   /* ---- 1. cycle-timed ---- */
-  const starts = cyclesHere ? cycleStarts(sorted) : [];
+  const starts = cyclesHere ? cycleStarts(every) : [];
   const spans = cyclesHere ? cycleSpans(starts).filter((s) => s.counted) : [];
   const recentSpans = spans.slice(-R.cycles);
   if (cyclesHere) {
@@ -329,7 +332,9 @@ export function affectingModel({ entries = [], ids = null, labels = ALL_SYM, sta
     }
     const heavy = (rows) => rows.filter((e) => e.period && (e.flow === "heavy" || e.flow === "flood")).length;
     const h1 = heavy(rR), h0 = heavy(rB), flood = rR.some((e) => e.period && e.flow === "flood");
-    if (h1 >= R.heavyMin && h1 >= h0 + 2) {
+    // not while either side holds days brought in from another app: flow there was logged elsewhere, or not at all
+    const mixed = every.some((e) => isImported(e) && e.date >= before[0].start && e.date < recent[recent.length - 1].next);
+    if (!mixed && h1 >= R.heavyMin && h1 >= h0 + 2) {
       obs.push({ key: "lately:heavy", kind: "lately", ids: ["flow"], topic: "What's changed lately", observation: true, safety: flood ? SAFETY.flood : null,
         say: (P) => `Heavy flow or flooding was logged on ${h1} ${dayW(h1)} in ${P} last ${R.lately} cycles, against ${h0} in the ${R.lately} before.`,
         lines: ["An observation from the flow you logged, not an association."], strength: 0.3, consistency: 1 });

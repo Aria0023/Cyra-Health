@@ -153,6 +153,10 @@ bookkeeping), `DEVICE_PREFS` (display preferences of this device), `RECORD` (wha
 takes over: PERSISTED minus DEVICE_ONLY and `reminders`) and `NOT_IN_BACKUP` (deleted before a backup
 is encrypted). `backupCopy()` is the whole backup transform.
 
+A day in `days` brought in from another app's export (`lib/importHistory.js`, docs/plans/import-history.md) carries
+`src: "import"` and holds only date, `sym: {}`, `period` and `flow`. It counts for cycles and predictions and never as a
+check-in (`engine.js isImported`). Reading the file happens in the page and makes no request.
+
 | Key | What it is | Class | In the backup file | A restore applies it | Other open tabs take it over |
 |---|---|---|---|---|---|
 | `days` | check-ins (cycle, peri, meno) | health log | yes | yes | yes |

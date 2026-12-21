@@ -75,6 +75,10 @@ const isoBefore = (today, n) => { const d = typeof today === "string" ? new Date
 /* A period day for cycle maths: spotting alone (flow "spot") never starts or extends a period,
    including days an earlier version saved as period days. */
 export const isPeriodDay = (d) => !!d && !!d.period && d.flow !== "spot";
+/* A day brought in from another app's export (lib/importHistory.js, `src: "import"`): it holds a period day or
+   spotting and nothing else. It counts for cycles and predictions like any period day, and never as a check-in:
+   no day reading, and no place in anything that counts logged days or symptoms. */
+export const isImported = (d) => !!d && d.src === "import";
 /** The night a day's entry records (L8): "rough" | "good" | null (unknown).
     - A day's entry records the night BEFORE it: Today labels the sleep pills "Last night", so a day pairs with its own
       answer (the same reading as potsPatterns.js sleepPoor).
@@ -161,19 +165,20 @@ export function sleepLink(entries, id, { from = null, to = null, ...min } = {}) 
 export function insights(days, ids, today = new Date()) {
   const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date));
   const from = isoBefore(today, 29);
-  const last30 = sorted.filter((d) => d.date >= from);
+  const checkins = sorted.filter((d) => !isImported(d)); // her own check-ins: everything but days brought in from another app
+  const last30 = checkins.filter((d) => d.date >= from);
   const counts = ids.map((id) => ({ id, label: ALL_SYM[id], days: last30.filter((d) => d.sym[id] > 0).length, strong: last30.filter((d) => d.sym[id] >= 2).length })).sort((a, b) => b.days - a.days);
   const roughNights = last30.filter(isRoughNight).length;
   const from60 = isoBefore(today, 59);
   const okRatio = (l) => (l.ok ? l.ratio : null);
-  const hfMult = okRatio(sleepLink(sorted, "hf", { from: from60 }));
-  const hfMult30 = okRatio(sleepLink(sorted, "hf", { from }));
+  const hfMult = okRatio(sleepLink(checkins, "hf", { from: from60 }));
+  const hfMult30 = okRatio(sleepLink(checkins, "hf", { from }));
   const starts = cycleStarts(sorted);
   const lens = cycleLens(starts);
   const variability = lens.length >= 2 ? Math.max(...lens) - Math.min(...lens) : null;
   const lens30 = cycleLens(starts.filter((d) => d >= from));
   const variability30 = lens30.length >= 2 ? Math.max(...lens30) - Math.min(...lens30) : null;
-  return { sorted, last30, counts, roughNights, hfMult, hfMult30, lens: lens.slice(-6), variability, lens30, variability30, starts, cycles: cycleSpans(starts) };
+  return { sorted, checkins, last30, counts, roughNights, hfMult, hfMult30, lens: lens.slice(-6), variability, lens30, variability30, starts, cycles: cycleSpans(starts) };
 }
 
 /** The intake's stage routing (spec §4.3; moved here from App.jsx in L7): the four answers { preg, age, per, vms }
@@ -408,7 +413,7 @@ export const symBurden = (symObj, ids, scale = ids.length) => {
 };
 export const scoreLabel = (s) => s > 0.82 ? "A really good day" : s > 0.64 ? "A good day" : s > 0.46 ? "A mixed day" : s > 0.28 ? "A hard day" : "A rough day";
 export const dayScore = (entry, ids, scale = ids.length) => {
-  if (!entry) return null;
+  if (!entry || isImported(entry)) return null; // a day brought in from another app has no reading
   const sc = entry.scales || {};
   return 1 - Math.min(1, symBurden(entry.sym || {}, ids, scale) * 0.5 + ((sc.fatigue || 0) / 10) * 0.2 + ((sc.pain || 0) / 10) * 0.2 + ((10 - (sc.moodq ?? 5)) / 10) * 0.1);
 };
