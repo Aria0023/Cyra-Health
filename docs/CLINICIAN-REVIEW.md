@@ -1240,3 +1240,22 @@ result a pregnancy, reads a day as safe or unsafe, or says what to do after a mi
 ### daymore.sym.lmp (shown while "Breast lump or change" has a severity; chip "Next visit")
 - Text: Most breast lumps are not cancer, and breasts often feel lumpier before a period. A lump that is new, or still there after your next period, should be checked by a clinician, so book a visit rather than wait.
 - Status: Awaiting clinician sign-off
+
+## The cycle wheel on Home (2026-12-21; src/lib/cycleWheel.js, components/CycleWheel.jsx)
+Home's ring for a cycle the app predicts: one slice per cycle day, from the first day of her last period to the last day her next period is likely to start. It draws only what she logged and what the existing prediction already says (the same likely-start range and estimated fertile window as the Calendar); no new calculation and no new claim. She can move through the days; the centre and a caption describe the selected day.
+- Under the wheel, today: Period expected in about N days (±H)
+- In the likely-start range: Period likely any day now
+- Past it: Later than your usual range
+- A day in the likely-start range: Your next period is likely to start around here (an estimate)
+- A day in the fertile window: In your estimated fertile window
+- Legend: Period logged; Estimated fertile window; Next period likely to start; Today; A day you logged
+- Other day lines: Nothing logged. Nothing logged yet today. Nothing predicted for this day. Spotting logged.
+- In "The same as text": These are estimates, not a guarantee. Not contraception.
+- Status: Awaiting clinician sign-off
+
+## Kick counter: saving as she taps (2026-12-21; src/lib/pregnancy.js, components/KickCounter.jsx)
+The counter now opens from Home's Kicks tile and the "+" sheet as well as Body → Logs, and every tap is saved at once. The reduced-movement line (preg.kicks above) is unchanged and always shown; no threshold is stated.
+- Every tap is saved on this device as you go. You can come back and add more all day.
+- Kept with today as you tap.
+- Undo last tap
+- Status: Awaiting clinician sign-off

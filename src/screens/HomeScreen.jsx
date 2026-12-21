@@ -13,6 +13,7 @@ import { InstallTip } from "../components/Pwa.jsx";
 import { LearnLink } from "../components/Learn.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Card, QuickTile, StepRail, Ring, Chip, EmptyNote, Sheet } from "../components/ui/index.js";
+import { CycleWheelDial, CycleWheelPanel } from "../components/CycleWheel.jsx";
 import { dateEyebrow, greeting, TILES_MIN, TILES_MAX } from "../lib/home.js";
 import { MODULE_FRAMING } from "../lib/modules.js";
 import { t, fmtDate, fmtNumber } from "../lib/i18n.js";
@@ -64,7 +65,7 @@ const delta = (a, b, goodUp = true) => { const d = b - a; if (d === 0) return <s
 export default function HomeScreen({
   guest = null, acct, stage, stageName, goTab, todayIso, homeInsight, patternsCard = null, wearInsights, milestones, justReached = null, nextUp, pulse,
   todayEntry = null, scoreIds = [], scoreLabels = {},
-  hero, tiles = [], onTile, tilePicker = null, step = null, onStep, onSkipStep, bodyRail = [], mindRail = [],
+  hero, wheel = null, tiles = [], onTile, tilePicker = null, step = null, onStep, onSkipStep, bodyRail = [], mindRail = [],
   recap, showRecap, setShowRecap,
   showWear, setShowWear, wearSources, terraOffCount = 0, terraRow = true, connectWear, disconnectWear, wearConfirm, setWearConfirm, wearBusy, wearData, wAvg,
   showMeds, setShowMeds, meds, medLog, medEffects, setMedLog, newMed, setNewMed, setMeds, ping,
@@ -82,6 +83,10 @@ export default function HomeScreen({
   const connectedCount = Object.values(wearSources).filter((w) => w && !w.pending).length;
   const allDemo = wearData.length > 0 && wearData.every((r) => r.demo);
   const [picking, setPicking] = useState(false);
+  // The cycle wheel's selected day (null = today). A new day or a new cycle falls back to today.
+  const [wheelSel, setWheelSel] = useState(null);
+  const wheelDay = wheel ? (wheelSel != null && wheelSel >= 1 && wheelSel <= wheel.model.len ? wheelSel : wheel.model.today) : null;
+  useEffect(() => { setWheelSel(null); }, [todayIso, wheel?.model.len, wheel?.model.days[0]?.iso]);
   // Today's line under the hero once today is logged: sleep and the two strongest symptoms, in words (no score).
   const todayLine = (() => {
     // Passive tracking S2: a confirmed auto-tracked night shows on the line even before today's check-in (no entry is written).
@@ -172,8 +177,11 @@ export default function HomeScreen({
             <circle className="heroblob-c" cx="268" cy="196" r="9" />
             <circle className="heroblob-c" cx="44" cy="74" r="6" />
           </svg>
-          <Ring value={hero.value} center={hero.center} sub={hero.sub} size={176} stroke={13} tone={hero.tone} className="heroring" />
+          {/* A cycle with a prediction: the cycle wheel (one slice per day; she can move through the days). Otherwise the plain ring. */}
+          {wheel ? <CycleWheelDial model={wheel.model} sel={wheelDay} onSel={setWheelSel} center={hero.center} sub={hero.sub} />
+            : <Ring value={hero.value} center={hero.center} sub={hero.sub} size={176} stroke={13} tone={hero.tone} className="heroring" />}
         </div>
+        {wheel && <CycleWheelPanel model={wheel.model} lines={wheel.lines} sel={wheelDay} onSel={setWheelSel} onOpenDay={wheel.onOpenDay} />}
         {hero.action ? (
           <button type="button" className="heroline" onClick={() => goTab(hero.action)}>
             <span className="heroline-ico" aria-hidden="true"><Icon name="calendar" size={16} /></span>

@@ -16,7 +16,7 @@ import { cleanGlucoseLog } from "./glucose.js";
 import { localDay, isPeriodDay, cycleStarts, cycleSpans, cleanCycleFlags } from "./engine.js";
 import { PALETTES, CADENCE, FLOW, DISCHARGE, ODOR, BODYODOR, RELATIONSHIP, INTIMACY, AFTER } from "./constants.js";
 import { cleanSymPrefs, NOTE_MAX } from "./daylog.js";
-import { isKickSession, KICK_SESSIONS_MAX } from "./pregnancy.js";
+import { isKickSession, isKickRun, KICK_SESSIONS_MAX } from "./pregnancy.js";
 import { cleanFert, cleanFertPrefs } from "./fertility.js";
 import { moreProblems, APPT_KIND_IDS } from "./dayMore.js";
 import { cleanModules } from "./modules.js";
@@ -238,7 +238,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
 /** @typedef {{date: string, temp: number|null, rhr: number|null, hrv: number|null, sleep: number|null, sourceId?: string, demo?: boolean}} WearRow one wake day from one source (lib/signals.js reads these; no intraday series). */
 /** @typedef {{day: string, stage: "periods"|"preg"|"peri", byDay?: Object<string, string[]>, events: string[]}} PulseQueue byDay: flags per local day (lib/pulse.js); events is their union; an older queue has no byDay. */
 /** @typedef {{week: string, keys: string[]}} PulseSent keys are "stage|event". */
-/** @typedef {{day: string, n: number}} KickTally */
+/** @typedef {{day: string, n: number, sessions?: {at: string, n: number, mins: number}[], run?: {start: number, n: number}}} KickTally run: a timed count in progress (start in ms, 0–9 counted so far), kept so it survives closing the app. */
 
 /* ======================= version and migration ======================= */
 
@@ -581,7 +581,7 @@ export const RULES = Object.freeze({
     return out;
   },
   terraOff: (v, p) => (Array.isArray(v) ? [] : [`${p}: expected a list, got ${show(v)}`]),
-  kickTally: (v, p) => (v === null ? [] : isObj(v) && isIso(v.day) && isCount(v.n) ? kickSessionProblems(v.sessions, `${p}.sessions`) : [`${p}: expected null or { day: YYYY-MM-DD, n: a whole number ≥ 0 }, got ${show(v)}`]),
+  kickTally: (v, p) => (v === null ? [] : isObj(v) && isIso(v.day) && isCount(v.n) ? [...kickSessionProblems(v.sessions, `${p}.sessions`), ...(v.run === undefined || isKickRun(v.run) ? [] : [`${p}.run: expected a timed count { start: ms, n: 0–9 }, got ${show(v.run)}`])] : [`${p}: expected null or { day: YYYY-MM-DD, n: a whole number ≥ 0 }, got ${show(v)}`]),
   // The POTS add-on: its deeper shape is lib/pots.js cleanPots's job (a pots whose v is not 1 is valid and locked).
   pots: objectRule,
   lastBackupAt: isoOrNullRule,
@@ -717,3 +717,9 @@ export function phaseOf(stage, stageName) {
 export function daysLogged({ stage, days, pregLog } = {}) {
   return stage === "preg" ? Object.keys(pregLog || {}).length : (Array.isArray(days) ? days.length : 0);
 }
+
+/* Autosave timing: a write waits SAVE_QUIET ms for the changes to settle, but changes that keep
+   coming (steady taps on the kick counter) can hold it back SAVE_MAX_WAIT ms at most. `since` is
+   when the oldest change not yet written was made. */
+export const SAVE_QUIET = 400, SAVE_MAX_WAIT = 1500;
+export const saveDelay = (since, now) => Math.max(0, Math.min(SAVE_QUIET, SAVE_MAX_WAIT - (now - since)));

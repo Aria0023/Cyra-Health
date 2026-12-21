@@ -268,6 +268,7 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .pregfill { height:100%; background:linear-gradient(90deg,var(--accent),var(--primary)); }
 .kickrow { display:flex; gap:10px; align-items:stretch; margin-bottom:12px; }
 .kickcard .kickrow { margin-bottom:0; } .kickcard .section-lab { margin-top:0; }
+.kicksheet .cta.cta-kick { min-height:64px; font-size:18px; }
 .cta.cta-kick { background:color-mix(in srgb, var(--primary) 12%, var(--card)); color:var(--primary); border:1.5px solid var(--primary); }
 .kickcount { display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--card); border:1px solid var(--line); border-radius:var(--r-card); padding:6px 16px; }
 .kickcount b { font-family:var(--ff-num); font-size:20px; color:var(--primary); } .kickcount span { font-size:10.5px; color:var(--soft); }
@@ -278,6 +279,9 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .kickbtn { min-height:44px; width:100%; padding:10px 14px; border-radius:var(--r-inner); border:1.5px solid var(--primary); background:transparent; color:var(--primary); font:inherit; font-weight:600; font-size:var(--fs-sm); cursor:pointer; }
 .kickrun { margin:0 0 8px; font-size:var(--fs-sm); color:var(--ink); } .kickrun b { font-family:var(--ff-num); color:var(--primary); margin-right:6px; }
 .kicklist { list-style:none; margin:4px 0 6px; padding:0; font-size:var(--fs-sm); color:var(--ink); } .kicklist li { padding:4px 0; } .kicklist span { font-family:var(--ff-num); color:var(--soft); margin-right:8px; }
+.kickundo { display:inline-flex; align-items:center; gap:6px; min-height:44px; margin-top:4px; }
+.kicksaved { margin:6px 0 0; }
+.kicksheet .kickcard { padding:0; } .kickopen { display:inline-flex; align-items:center; gap:6px; min-height:44px; margin-top:8px; }
 .kickwarn { margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:var(--fs-sm); line-height:1.5; color:var(--ink); font-weight:600; }
 .pregnodue .linkbtn { padding-left:0; }
 .duefrom { margin-top:4px; } .duefrom [id$="-lmp"] { border:1px solid var(--line); border-top:0; border-radius:0 0 var(--r-inner) var(--r-inner); padding:10px 13px; }
@@ -1291,6 +1295,44 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .heroring { position:relative; flex:none; width:176px; }
 .heroring .ringwrap { border-radius:50%; background:radial-gradient(circle, var(--card) 0 61%, transparent 62%); box-shadow:0 18px 40px -22px color-mix(in srgb, var(--primary) 70%, transparent); }
 .heroring .ringmid b { font-size:40px; font-weight:520; letter-spacing:-.015em; }
+/* The cycle wheel (2026-12-21, components/CycleWheel.jsx): the hero ring with one slice per cycle day. Period and
+   fertile colours are the Calendar's (--primary, --accent); each kind also has its own shape. */
+.heroring.herowheel { width:204px; }
+.herowheel .cw-dial { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.herowheel .cw-dial:focus-visible { outline:3px solid var(--primary); outline-offset:5px; }
+.herowheel .ringwrap { background:radial-gradient(circle, var(--card) 0 55%, transparent 56%); }
+.cw-seg { stroke-linecap:butt; }
+.cw-track { stroke:color-mix(in srgb, var(--primary) 26%, var(--card)); }
+.cw-track.is-future { stroke:color-mix(in srgb, var(--ink) 11%, var(--card)); }
+.cw-period { stroke:var(--primary); }
+.cw-fertile { stroke:var(--accent); }
+.cw-predicted { stroke:var(--primary); stroke-dasharray:2 2.4; }
+.cw-dot { fill:var(--soft); }
+.cw-today { fill:var(--card); stroke:var(--ink); stroke-width:3; }
+.cw-sel { stroke:var(--ink); }
+.cw-day { animation:cw-in 420ms var(--ease-std) both; animation-delay:calc(var(--i) * 14ms); }
+@keyframes cw-in { from { opacity:0; } to { opacity:1; } }
+.herowheel .ringmid b { font-size:38px; }
+.cw-panel { margin:6px auto 2px; max-width:340px; }
+.cw-ctl { display:grid; grid-template-columns:44px minmax(0, 1fr) 44px; align-items:center; gap:6px; }
+.cw-step { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; padding:0; }
+.cw-step:disabled { opacity:.4; cursor:default; }
+.cw-step:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.cw-prev { transform:rotate(90deg); } .cw-next { transform:rotate(-90deg); }
+.cw-cap { margin:0; min-height:44px; display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:var(--fs-sm); line-height:1.35; color:var(--soft); }
+.cw-cap b { color:var(--ink); font-size:var(--fs-md); font-weight:650; }
+.cw-acts { margin:2px 0 0; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px; } .cw-acts .linkbtn { min-height:44px; font-size:var(--fs-sm); }
+.cw-legend { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; font-size:12px; line-height:1.3; color:var(--soft); }
+.cw-legend li { display:inline-flex; align-items:center; gap:6px; }
+.cw-key { flex:none; display:inline-block; width:16px; height:10px; border-radius:2px; box-sizing:border-box; }
+.cw-key-period { background:var(--primary); }
+.cw-key-fertile { height:5px; background:var(--accent); }
+.cw-key-predicted { background:repeating-linear-gradient(90deg, var(--primary) 0 3px, transparent 3px 6px); }
+.cw-key-today { width:12px; height:12px; border-radius:50%; background:var(--card); border:2.5px solid var(--ink); }
+.cw-key-dot { width:6px; height:6px; border-radius:50%; background:var(--soft); margin:0 3px; }
+.cw-panel .morewrap { margin-top:2px; } .cw-lines { text-align:left; margin:6px 0 0; padding-left:18px; font-size:var(--fs-sm); line-height:1.5; color:var(--ink); }
+@media (max-width:359px) { .heroring.herowheel { width:188px; } .herowheel .ringmid b { font-size:34px; } }
+
 .heroring .ringmid span { font-size:var(--fs-md); color:var(--soft); margin-top:4px; }
 .homehero[data-kind="meno"] .heroring .ringmid b { font-size:44px; }
 .homehero[data-kind="meno"] .heroring .ringmid span { max-width:110px; line-height:1.25; font-size:var(--fs-sm); }

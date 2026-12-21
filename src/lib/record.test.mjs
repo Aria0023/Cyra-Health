@@ -233,7 +233,10 @@ test("validateRecord: timed kick counts on a pregnancy day and on today's tally 
   assert.deepEqual(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kicks: 12 } }, kickTally: { day: "2026-12-01", n: 12 } })), []);
   assert.equal(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kickSessions: [{ at: "25:00", n: 10, mins: 1 }] } } })).length, 1);
   assert.equal(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kickSessions: "x" } } })).length, 1);
-  assert.equal(validateRecord(appRecord({ kickTally: { day: "2026-12-01", n: 1, sessions: [{ at: "09:00", n: 99, mins: 1 }] } })).length, 1);
+  assert.equal(validateRecord(appRecord({ kickTally: { day: "2026-12-01", n: 1, sessions: [{ at: "09:00", n: 99, mins: 1 }] } })).length, 1);  // A timed count in progress rides in the tally (it survives closing the app), and a kick-only entry is a valid day
+  assert.deepEqual(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, scales: {}, kicks: 3 } }, kickTally: { day: "2026-12-01", n: 3, run: { start: 1798000000000, n: 3 } } })), []);
+  assert.equal(validateRecord(appRecord({ kickTally: { day: "2026-12-01", n: 3, run: { start: 1798000000000, n: 10 } } })).length, 1);
+  assert.equal(validateRecord(appRecord({ kickTally: { day: "2026-12-01", n: 3, run: "x" } })).length, 1);
 });
 test("validateRecord: regAnswers.dueDate is \"\" or YYYY-MM-DD (L11); absent is fine", () => {
   assert.deepEqual(validateRecord(appRecord({ regAnswers: { stage: "Pregnant" } })), []);
@@ -601,4 +604,11 @@ test("mealCardOff: device-only, never in a backup, true or false; a record from 
   }
   const copy = backupCopy(appRecord({ mealCardOff: true }));
   assert.ok(!("mealCardOff" in copy), "hiding the card on this device never travels in a backup");
+});
+
+test("autosave waits for changes to settle, but never longer than the cap", async () => {
+  const { saveDelay, SAVE_QUIET, SAVE_MAX_WAIT } = await import("./record.js");
+  assert.equal(saveDelay(1000, 1000), SAVE_QUIET);
+  assert.equal(saveDelay(1000, 1000 + SAVE_MAX_WAIT - 100), 100);
+  assert.equal(saveDelay(1000, 1000 + SAVE_MAX_WAIT + 5000), 0);
 });
