@@ -72,5 +72,27 @@ test("AI isn't part of the free week or a store free trial: the Pro sheet says s
   assert.match(sheet, /\{!owned && ai && <p className="hint proaipaid" id="pro-ai-paid">\{AI_PAID_ONLY\}<\/p>\}/);
   const app = readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
   assert.match(app, /const planLive = planFor\(DEV_FLAGS, proOwnedNow, proPaidNow\);/);
-  assert.equal((app.match(/aiWaiting=\{aiWaitsForPayment\(planLive\)\}/g) || []).length, 2);
+  // the two Pro sheets and Ask (2026-12-21: Ask's "Also ask" line waits for the first payment too)
+  assert.equal((app.match(/aiWaiting=\{aiWaitsForPayment\(planLive\)\}/g) || []).length, 3);
+  assert.match(app, /askPro: askAiPro, aiWaiting: aiWaitsForPayment\(planLive\)/, "You → Solia Health's AI gets the same two facts");
+});
+
+test("Ask's \"Also ask Solia Health's AI\" fallback is paying Pro only (2026-12-21); the library's answers stay free", () => {
+  const app = readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
+  assert.match(app, /const askAiPro = can\("aiAsk", planLive\);/);
+  // without paid Pro the question is answered from the library on this device and nothing is sent
+  assert.match(app, /if \(local\.matched \|\| !useAI \|\| !aiAvailable \|\| !askAiPro\) \{/);
+  assert.match(app, /offerAI: !local\.matched && !useAI && aiAvailable && askAiPro/);
+  assert.match(app, /const r = await askAi\(\{ question \}, signinRef\.current\?\.token \|\| null\);/);
+  assert.match(app, /r\.why === "pro" \? AI_COPY\.proPaid/);
+  assert.ok(!app.includes('apiPost("/api/ai/ask"'), "Ask's AI goes only through lib/aiClient.js askAi");
+  const ask = readFileSync(new URL("../screens/AskScreen.jsx", import.meta.url), "utf8");
+  assert.match(ask, /const aiOn = aiAvailable && aiPro;/);
+  assert.match(ask, /\{aiAvailable && !aiPro && \(/);
+  assert.match(ask, /\{aiWaiting \? AI_COPY\.waiting : AI_COPY\.askLocked\}/);
+  assert.match(ask, /\{aiOn && \(\s*<>\s*<button role="checkbox"/);
+  assert.match(ask, /\{askOut\.offerAI && aiOn && \(/);
+  const you = readFileSync(new URL("../screens/YouScreen.jsx", import.meta.url), "utf8");
+  assert.match(you, /\{ai\.askPro \? \(/);
+  assert.match(you, /\{ai\.aiWaiting \? AI_COPY\.waiting : AI_COPY\.askLocked\}/);
 });

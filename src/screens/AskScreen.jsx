@@ -6,6 +6,9 @@ import { STARTERS } from "../lib/askStarters.js";
 import { copyText } from "../lib/clipboard.js";
 import { reduceMotion } from "../lib/motion.js";
 import { t } from "../lib/i18n.js";
+import { Chip } from "../components/ui/index.js";
+import { AI_COPY } from "../lib/aiFeatures.js";
+import { PLAN_COPY } from "../lib/about.js";
 
 /* Ask: free-text question → plain-language evidence answer with named source,
    one question to bring to the doctor, and urgent-flag routing. Cyra's written
@@ -25,7 +28,11 @@ let landedOn = null;
 
 /* calm R5: `embedded` renders it as the "Ask Cyra" section of Mind → Journey (a section named by an h2, inside the
    Journey page's main) instead of a page of its own. Every control, sentence and behaviour is the same. */
-export default function AskScreen({ org, stage, askQ, setAskQ, runAsk, askBusy, askOut, askAI, setAskAI, aiAvailable, potsOn = false, ping, embedded = false }) {
+/* 2026-12-21: the AI fallback is paying Pro only (plan aiAsk). aiPro: she has it; without it the switch is replaced by
+   one calm line with the Pro chip and "See what Pro adds" (onPro opens the Pro sheet), or, during a store free trial
+   (aiWaiting), the line that AI unlocks with the first payment. The library's answers stay free either way. */
+export default function AskScreen({ org, stage, askQ, setAskQ, runAsk, askBusy, askOut, askAI, setAskAI, aiAvailable, aiPro = false, aiWaiting = false, onPro, potsOn = false, ping, embedded = false }) {
+  const aiOn = aiAvailable && aiPro;
   const Wrap = embedded ? "section" : "main";
   const outRef = useRef(null);
   const starters = [...(STARTERS[stage] || STARTERS.peri), ...(potsOn ? STARTERS.pots : [])];
@@ -64,7 +71,7 @@ export default function AskScreen({ org, stage, askQ, setAskQ, runAsk, askBusy, 
   return (
     <Wrap className={embedded ? "askpart" : undefined} id={embedded ? "ask" : undefined} aria-labelledby={embedded ? "ask-h" : undefined}>
       {embedded ? <h2 className="journeyh askh" id="ask-h"><span className="ibadge" data-tint="mind" aria-hidden="true"><Icon name="sparkle" size={18} /></span>{t("ask.ask", { name: org.title || org.name })}</h2> : <h1 className="disp">{t("ask.ask", { name: org.title || org.name })}</h1>}
-      <p className="hint">{t("ask.plainLanguageAnswersFromCyras")}{aiAvailable && t("ask.ifYouTurnOnCyras")}</p>
+      <p className="hint">{t("ask.plainLanguageAnswersFromCyras")}{aiOn && t("ask.ifYouTurnOnCyras")}</p>
       <div className={askOut ? "askstart" : "askstart askintro"}>
         <p className="section-lab">{t("ask.tryAsking")}</p>
         {startRow}
@@ -72,7 +79,13 @@ export default function AskScreen({ org, stage, askQ, setAskQ, runAsk, askBusy, 
       <label htmlFor="ask-q" className="section-lab">{t("ask.yourQuestion")}</label>
       <textarea id="ask-q" className="inp" rows={3} maxLength={500} style={{ resize: "none", fontFamily: "inherit" }} placeholder={stage === "preg" ? t("ask.eGIsItSafe") : stage === "periods" ? t("ask.eGWhyAreMy") : t("ask.eGDoesHormoneTherapy")} value={askQ} onChange={(e) => setAskQ(e.target.value)} onKeyDown={onKey} />
       {askQ.length > 400 && <p className="rfoot askcount" aria-live="polite">{t("ask.500Characters", { length: askQ.length })}</p>}
-      {aiAvailable && (
+      {aiAvailable && !aiPro && (
+        <div className="askpro" id="ask-ai-pro">
+          <p className="hint"><Chip variant="pro" /> {aiWaiting ? AI_COPY.waiting : AI_COPY.askLocked}</p>
+          {!aiWaiting && onPro && <button type="button" className="ghostbtn" aria-haspopup="dialog" onClick={onPro}>{PLAN_COPY.see}</button>}
+        </div>
+      )}
+      {aiOn && (
         <>
           <button role="checkbox" aria-checked={!!askAI} aria-describedby="ask-ai-disclosure" className={`consentopt ${askAI ? "on" : ""}`} style={{ marginBottom: 6 }} onClick={() => setAskAI(!askAI)}>
             <span className="ckbox" aria-hidden="true">{askAI ? "✓" : ""}</span>
@@ -108,10 +121,10 @@ export default function AskScreen({ org, stage, askQ, setAskQ, runAsk, askBusy, 
                 {startRow}
               </div>
             )}
-            {askOut.offerAI && (
+            {askOut.offerAI && aiOn && (
               <>
                 <p className="rfoot" style={{ marginTop: 10 }}>{t("ask.cyrasAiCanTryQuestions")}</p>
-                {aiAvailable && !askAI && (
+                {aiOn && !askAI && (
                   <>
                     {/* One tap does both: it turns the visible, persisted opt-in on and sends this one question. The override is needed because runAsk would otherwise read the saved choice from before this render and return the unmatched card again. */}
                     <button type="button" className="ghostbtn" onClick={() => { setAskAI(true); runAsk(askOut.question, { ai: true }); }}>{t("ask.askCyrasAiAboutThis")}</button>
@@ -127,7 +140,7 @@ export default function AskScreen({ org, stage, askQ, setAskQ, runAsk, askBusy, 
           </div>
         )}
       </section>
-      <p className="rfoot" style={{ marginTop: 14 }}>{aiAvailable
+      <p className="rfoot" style={{ marginTop: 14 }}>{aiOn
         ? t("ask.questionsTheLibraryAnswersStay")
         : t("ask.questionsAreAnsweredOnThis")}</p>
     </Wrap>

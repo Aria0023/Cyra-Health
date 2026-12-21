@@ -1,6 +1,7 @@
 // Monthly AI allowance (owner decision 2026-11-15; counts lowered 2026-12-21): each person gets at most `limits[kind]`
-// answers per calendar month (UTC). Defaults: 10 "Ask with evidence" questions, 40 chat messages, 4 weekly write-ups and
-// 20 meal photos a month; config.ai.monthly overrides any of them.
+// answers per calendar month (UTC). Defaults: 10 "Ask with evidence" questions, 40 chat messages, 4 weekly write-ups,
+// 20 meal photos and 20 Ask AI answers (the "Also ask Solia Health's AI" fallback, its own kind "ask" since 2026-12-21)
+// a month; config.ai.monthly overrides any of them.
 //
 // Paying customers only (owner decision 2026-12-20): those caps are for a signed-in account that is PAYING for Pro
 // (proStatus.js: a paid RevenueCat period or an active portal grant). Any other signed-in account (the 7-day free week,
@@ -37,13 +38,13 @@
 import crypto from "crypto";
 import { costOf, usageTotals, DEFAULT_PRICES } from "./spend.js";
 
-export const DEFAULT_MONTHLY = Object.freeze({ evidence: 10, chat: 40, weekly: 4, meal: 20 });
+export const DEFAULT_MONTHLY = Object.freeze({ evidence: 10, chat: 40, weekly: 4, meal: 20, ask: 20 });
 /** Not paying yet (free week, store free trial): no AI (owner decision 2026-12-20). */
-export const TRIAL_MONTHLY = Object.freeze({ evidence: 0, chat: 0, weekly: 0, meal: 0 });
+export const TRIAL_MONTHLY = Object.freeze({ evidence: 0, chat: 0, weekly: 0, meal: 0, ask: 0 });
 /** Monthly AI spend budget per account, USD, by plan (owner decision 2026-12-21; see the header). */
 export const DEFAULT_BUDGET_USD = Object.freeze({ monthly: 4, annual: 1.6, grant: 1.6 });
 /** A conservative ceiling for ONE request of each kind, in the units spend.js costOf reads: the output is the call's
-    max_tokens (evidence.js 8000, meal.js 4000, tasks.js weekly and chat 4000), the searches evidence's max_uses (5), and
+    max_tokens (evidence.js 8000, meal.js 4000, tasks.js weekly, chat and ask 4000), the searches evidence's max_uses (5), and
     the input a generous allowance for the system prompt, her body (capped at 16 kB) and, for evidence, the search
     results. A long evidence search can continue (pause_turn) and cost more; what it really cost is still charged after. */
 export const MAX_REQUEST = Object.freeze({
@@ -51,6 +52,7 @@ export const MAX_REQUEST = Object.freeze({
   chat: Object.freeze({ input: 6000, output: 4000, searches: 0 }),
   weekly: Object.freeze({ input: 6000, output: 4000, searches: 0 }),
   meal: Object.freeze({ input: 4000, output: 4000, searches: 0 }),
+  ask: Object.freeze({ input: 2000, output: 4000, searches: 0 }),
 });
 const r4 = (v) => Math.round(Number(v || 0) * 10_000) / 10_000;
 

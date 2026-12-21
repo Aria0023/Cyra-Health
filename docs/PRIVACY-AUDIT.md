@@ -4016,3 +4016,62 @@ unchanged): gap items 6, 7, 8, 9, 11, 12, 13. `src/lib/legal.test.mjs` now pins 
 - VERIFY BEFORE GO-LIVE: RevenueCat's v1 subscriber response fields (`entitlements[ent].expires_date`,
   `grace_period_expires_date`, `product_identifier`; `subscriptions[product].period_type`, `store`) and the Capacitor
   SDK's `EntitlementInfo.periodType` were written without access to RevenueCat's docs.
+
+## Ask's "Also ask" AI fallback: paying Pro only and counted (2026-12-21, docs/MONETIZATION.md §1f)
+
+### What changed
+- **Server.** `POST /api/ai/ask` now follows the same rules as the other AI routes (`backend/src/modules/ai/index.js`
+  METERED, `usage.js` kind `ask`): with an Anthropic key set it needs sign-in where sign-in exists (401), a paying Pro
+  account (402 `pro-required` in the free week or a store free trial), 20 a month, and room in the account's monthly
+  spend budget (refused before the call; ceiling $0.088). The account's month row (`ai_usage`) gains an `ask` count and
+  the estimated cost goes into its `spend`; the question itself is still never stored or logged. A red-flag question is
+  still answered at once, and a server without a key still answers from the written library, unmetered.
+- **App.** `src/lib/plan.js` entitlement `aiAsk` (in `AI_FEATURES`, so off in the free plan and while a store trial
+  waits for payment). `App.jsx` runAsk sends nothing without it and now goes through `lib/aiClient.js` `askAi`, which adds
+  her session token (Authorization header) while she is signed in; the body is still `{ question }`. Without paid Pro,
+  Ask (Mind → Journey) and You → Solia Health's AI show the Pro chip with "With Pro, Solia Health's AI can also try
+  questions the library can't answer. The library's answers stay free." and "See what Pro adds", or during a store free
+  trial "AI unlocks once your first payment goes through." The on-device library's answers stay free.
+
+### Every changed user-visible sentence, verbatim (old → new)
+- Ask footer (`src/locales/en-ui.js` ask.questionsTheLibraryAnswersStay): "Questions the library answers stay on this
+  device. If you turn on Solia Health's AI, only questions the library can't answer are sent, and never with your name
+  or account." → "Questions the library answers stay on this device. If you turn on Solia Health's AI (part of Pro), only
+  questions the library can't answer are sent. While you're signed in, your sign-in goes with them so they count toward
+  your monthly AI allowance." (The old "never with … account" would be false now that the token goes with it.)
+- "Exactly what's sent" (`src/components/Details.jsx` AiFacts, on Ask, You → Solia Health's AI and the privacy flows):
+  "The question you typed (up to 500 characters) is sent. Your name, account and life stage don't go with it." → "The
+  question you typed (up to 500 characters) is sent. Your life stage and your log don't go with it. While you're signed
+  in, your sign-in goes with it so it counts toward your monthly AI allowance."; "Solia Health doesn't keep your
+  question. Anthropic keeps it for a limited time under its own terms." → "Solia Health doesn't keep your question, only
+  how many your account asked this month and their estimated cost (deleted with your account). Anthropic keeps the
+  question for a limited time under its own terms."
+- Privacy flows, "Ask Solia Health's AI" (`src/lib/privacyFlows.js` FLOW_COPY ai): "Only a question you type, and only
+  when Solia Health's written library can't answer it. It goes through Solia Health's server to Anthropic, which keeps
+  it for a limited time." → "Only a question you type, and only when Solia Health's written library can't answer it
+  (part of Pro). It goes through Solia Health's server to Anthropic, which keeps it for a limited time; while you're
+  signed in, your sign-in goes with it so it counts toward your monthly AI allowance."
+- New (`src/lib/aiFeatures.js` AI_COPY): askLocked "With Pro, Solia Health's AI can also try questions the library
+  can't answer. The library's answers stay free."; waiting "AI unlocks once your first payment goes through."; limitAsk
+  "You've asked this month's {n} AI questions, so nothing was sent. They start again on {date}." Ask's answer card also
+  reuses the existing proPaid ("AI unlocks once your first payment goes through. Nothing was sent."), signin ("Sign in to
+  use Solia Health's AI. Nothing was sent."), limitBudget and, for a guest, GUEST_COPY.ai ("Create an account to use
+  this. Nothing was sent.").
+- privacy.html §3 AI row, first column: "AI questions and write-ups (opt-in)" → "AI questions and write-ups (opt-in, for
+  paying Pro subscribers)". Second column: "The question you type (up to 500 characters); …" → "The question you type
+  (up to 500 characters), for Ask's "Also ask" option when our written library on your device has no answer (questions
+  the library answers never leave your device); …"; "The app shows you exactly what will be sent before you send it." →
+  "The app shows you exactly what will be sent before you send it (for the "Also ask" option, the app explains what is
+  sent next to the switch). While you are signed in, your sign-in goes with each request so it can be counted toward
+  your monthly allowance."
+
+Checked, no edit: `src/lib/disclosures.js` already says "If you use Pro's AI, it also counts how many questions and meal
+photos you sent this month and roughly what they cost, never what they said or showed." (now true of Ask too); the
+account-deletion sentence ("your monthly AI use counts and their estimated cost") covers the new `ask` count;
+`AI_DISCLOSURE` (Ask's switch) is unchanged and still true; the website and its claims register say nothing about Ask's
+fallback.
+
+### For counsel
+- Before this change Ask's fallback questions reached our server without any account link. Now, while she is signed
+  in, the request carries her session token, so our server knows which account asked (it keeps only a count and an
+  estimated cost per month, never the text). The sentences above say so; please confirm the privacy policy row.

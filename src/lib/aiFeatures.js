@@ -83,6 +83,10 @@ export const AI_COPY = Object.freeze({
   limitWeekly: (n, date) => `You've had this month's ${n} write-ups, so nothing was sent. They start again on ${monthDay(date)}.`,
   limitBudget: (date) => `You've used this month's AI allowance, so nothing was sent. It starts again on ${monthDay(date)}.`,
   proPaid: "AI unlocks once your first payment goes through. Nothing was sent.",
+  // Ask's "Also ask" fallback is paying Pro only (2026-12-21); the written library's answers stay free.
+  askLocked: "With Pro, Solia Health's AI can also try questions the library can't answer. The library's answers stay free.",
+  waiting: "AI unlocks once your first payment goes through.",
+  limitAsk: (n, date) => `You've asked this month's ${n} AI questions, so nothing was sent. They start again on ${monthDay(date)}.`,
   leftChat: (u) => `Up to ${Math.max(0, u.limit - u.used)} of ${u.limit} chat messages left this month.`,
   leftWeekly: (u) => `Up to ${Math.max(0, u.limit - u.used)} of ${u.limit} write-ups left this month.`,
   noAnswer: "No answer came back from Solia Health's AI, and it isn't counted as one of this month's. Try again later.",

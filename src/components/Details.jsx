@@ -52,8 +52,8 @@ export function CountsFacts({ stage = null }) {
 export function AiFacts() {
   return (
     <ul>
-      <li>The question you typed (up to 500 characters) is sent. Your name, account and life stage don't go with it.</li>
-      <li>Solia Health doesn't keep your question. Anthropic keeps it for a limited time under its own terms.</li>
+      <li>The question you typed (up to 500 characters) is sent. Your life stage and your log don't go with it. While you're signed in, your sign-in goes with it so it counts toward your monthly AI allowance.</li>
+      <li>Solia Health doesn't keep your question, only how many your account asked this month and their estimated cost (deleted with your account). Anthropic keeps the question for a limited time under its own terms.</li>
     </ul>
   );
 }

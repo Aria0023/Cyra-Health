@@ -37,7 +37,10 @@ const cfg = JSON.parse(fs.readFileSync("config/app-dev.json")); cfg.ai = { ...cf
 const cfgW = { ...cfg, ai: { ...cfg.ai, timeoutMs: undefined } }; fs.writeFileSync("config/app.ai-test-w.json", JSON.stringify(cfgW));
 const start = (port, env) => spawn("node", ["server.js"], { env: { ...process.env, PORT: String(port), NODE_ENV: "", ...env }, stdio: ["ignore", "ignore", "inherit"] });
 const rules = start(3101, { ANTHROPIC_API_KEY: "" });
-const live = start(3102, { ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_BASE_URL: "http://127.0.0.1:3999", CORS_ORIGIN: "https://app.example" });
+// 2026-12-21: ask is metered like the other AI tasks, so the live server takes the signed-out config (counted in memory);
+// `gated` keeps the default (sign-in required where sign-in exists) to prove a signed-out ask is refused before any call.
+const live = start(3102, { ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_BASE_URL: "http://127.0.0.1:3999", CORS_ORIGIN: "https://app.example", CYRA_CONFIG: "config/app.ai-test-w.json" });
+const gated = start(3112, { ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_BASE_URL: "http://127.0.0.1:3999" });
 // calm R8: a server whose every output line is captured, to prove no summary or question is ever logged
 let logged = "";
 const watched = spawn("node", ["server.js"], { env: { ...process.env, PORT: "3110", NODE_ENV: "", ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_BASE_URL: "http://127.0.0.1:3999", CYRA_CONFIG: "config/app.ai-test-w.json" }, stdio: ["ignore", "pipe", "pipe"] });
@@ -64,6 +67,12 @@ try {
   r = await j(await post(R, "/api/ai/ask", { question: "What is the best color for a nursery?" }));
   assert(r.urgent === false && /don't have a written answer/.test(r.answer) && /Solia Health's AI wasn't available/.test(r.answer) && r.ask_your_doctor, "ask: unknown topic → honest no-answer naming Solia Health's AI");
   let s = await post(R, "/api/ai/ask", { question: "" }); assert(s.status === 400, "ask: empty question → 400");
+
+  // 2026-12-21: on a server where sign-in exists, a signed-out ask is refused (401) and nothing reaches Anthropic
+  await waitFor("http://127.0.0.1:3112/health");
+  const seenBefore = seen.length;
+  s = await post("http://127.0.0.1:3112", "/api/ai/ask", { question: "Why are my cramps worse some months?" });
+  assert(s.status === 401 && (await j(s)).error === "sign-in-required" && seen.length === seenBefore, "ask: signed out where sign-in exists → 401, nothing sent to Anthropic");
 
   // SDK path against the mock
   r = await j(await post(L, "/api/ai/ask", { question: "Why are my cramps worse some months?", name: "LEAK", entries: [{ date: "2026-01-01" }], email: "leak@example.com" }));
@@ -170,5 +179,5 @@ try {
   // nothing she sent is in the server's output
   await new Promise((res) => setTimeout(res, 300));
   assert(!/LEAK|cyra-summary|Cramps|cramps|chest pain|Maya/.test(logged), `logs carry no summary, question or body (${logged.split("\n").filter((l) => /ai/.test(l)).join(" / ").slice(0, 200)})`);
-} finally { watched.kill(); rules2.kill(); rules.kill(); live.kill(); quick.kill(); mock.close(); fs.rmSync("config/app.ai-test.json", { force: true }); fs.rmSync("config/app.ai-test-w.json", { force: true }); }
+} finally { watched.kill(); rules2.kill(); rules.kill(); live.kill(); gated.kill(); quick.kill(); mock.close(); fs.rmSync("config/app.ai-test.json", { force: true }); fs.rmSync("config/app.ai-test-w.json", { force: true }); }
 console.log(process.exitCode ? "AI SMOKE: FAILURES" : "AI SMOKE: all passed");

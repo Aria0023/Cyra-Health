@@ -283,7 +283,7 @@ test("source grep: no network, storage or contribute path reads the fertility fi
     for (const w of ["fetch(", "apiPost", "apiFetch", "contribute(", "localStorage", "sessionStorage", "indexedDB"]) assert.ok(!code.includes(w), `${f} mentions ${w}`);
   }
   const app = read("App.jsx");
-  assert.equal(app.split('apiPost("/api/ai/ask", { question })').length - 1, 1, "the AI request body is { question }");
+  assert.equal(app.split('askAi({ question }, signinRef.current?.token || null)').length - 1, 1, "the AI request body is { question } (with her sign-in token in a header since 2026-12-21)");
   const today = stripComments(read("screens/TodayScreen.jsx"));
   const calls = [...today.matchAll(/contribute\(([^;]*?)\);/g)].map((m) => m[1]);
   assert.equal(calls.length, 1, "one contribute( call");

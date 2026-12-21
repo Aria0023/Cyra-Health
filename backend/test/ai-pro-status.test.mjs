@@ -137,6 +137,18 @@ test("the route: a store-trial account gets 402 pro-required and nothing goes to
   assert.equal(u.plan, "trial"); assert.deepEqual(u.usage.evidence, { used: 0, limit: 0 }); assert.equal(u.budgetUsed, 0);
   const p = await (await fetch(`${B}/api/ai/usage`, { headers: { authorization: "Bearer paid" } })).json();
   assert.equal(p.plan, "paid"); assert.deepEqual(p.usage.chat, { used: 0, limit: 40 });
+  // Ask's AI fallback follows the same rules (2026-12-21): trial → 402, nothing forwarded; signed out → 401
+  const ask = (auth) => fetch(`${B}/api/ai/ask`, { method: "POST", headers: { "content-type": "application/json", ...(auth ? { authorization: auth } : {}) }, body: JSON.stringify({ question: "Why are my cramps worse some months?" }) });
+  let a = await ask("Bearer trial");
+  assert.equal(a.status, 402); assert.deepEqual(await a.json(), { error: "pro-required", kind: "ask" });
+  assert.equal((await ask(null)).status, 401);
+  assert.equal(forwarded, 0, "nothing went to Anthropic");
+  // paying: forwarded once (the stand-in fails, so the written library answers: not counted, the spend nothing billed)
+  a = await ask("Bearer paid");
+  const body = await a.json();
+  assert.equal(a.status, 200); assert.equal(body.provider, "rules"); assert.equal(body.degraded, true);
+  assert.equal(forwarded, 1);
+  assert.deepEqual(p.usage.ask, { used: 0, limit: 20 });
   assert.equal(typeof ctx.aiProOnly.readiness, "function");
   s.closeAllConnections(); mock.closeAllConnections();
   await new Promise((x) => s.close(x)); await new Promise((x) => mock.close(x));

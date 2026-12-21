@@ -516,7 +516,7 @@ export const UI = {
   "ask.cyrasAiCanTryQuestions": "Solia Health's AI can try questions the library can't answer. To use it, tick \"Also ask Solia Health's AI when the library has no answer\" above and ask again.",
   "ask.askCyrasAiAboutThis": "Ask Solia Health's AI about this",
   "ask.plainLanguageEducationNotMedical": "Plain-language education, not medical advice or diagnosis.",
-  "ask.questionsTheLibraryAnswersStay": "Questions the library answers stay on this device. If you turn on Solia Health's AI, only questions the library can't answer are sent, and never with your name or account.",
+  "ask.questionsTheLibraryAnswersStay": "Questions the library answers stay on this device. If you turn on Solia Health's AI (part of Pro), only questions the library can't answer are sent. While you're signed in, your sign-in goes with them so they count toward your monthly AI allowance.",
   "ask.questionsAreAnsweredOnThis": "Questions are answered on this device from Solia Health's written library and aren't sent anywhere.",
   "connect.painOrDrynessWithIntimacy": "Pain or dryness with intimacy is one of the most common — and most treatable — things people never mention. Vaginal estrogen, moisturizers, and lubricants have strong evidence. This is worth saying out loud at your next visit.",
   "connect.researchFoundThatWhenThe": "Research found that when the mental load falls mostly on one partner, their desire tends to drop — it's one of the strongest predictors, stronger than hormone levels. Worth a conversation about who carries what.",

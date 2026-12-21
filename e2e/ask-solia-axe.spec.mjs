@@ -4,7 +4,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { register } from "./lib/onboard.mjs";
-import { gotoTab, gotoGallery, gotoYou } from "./lib/nav.mjs";
+import { gotoTab, gotoGallery, gotoYou, gotoSegment } from "./lib/nav.mjs";
 import { mockApi, newApiState } from "./lib/api.mjs";
 import { settled } from "./lib/settle.mjs";
 
@@ -57,6 +57,26 @@ for (const scheme of ["light", "dark"]) {
       await audit(page, `gallery, Ask Solia states ${style} ${scheme}`);
       await targets(page, '[id^="dg-ask-"] button, [id^="dg-ask-"] textarea, #dg-writeup button', `gallery Ask Solia ${style} ${scheme}`);
     }
+    await ctx.close();
+  });
+}
+
+/* 2026-12-21: Ask's "Also ask Solia Health's AI" fallback (paying Pro only): the Journey section with the switch on and
+   the answer card showing a server refusal ("AI unlocks once your first payment goes through"). */
+for (const scheme of ["light", "dark"]) {
+  test(`Journey's Ask with the AI fallback refused for an unpaid trial, ${scheme}`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", colorScheme: scheme });
+    const page = await ctx.newPage();
+    await mockApi(page, newApiState({ ask: () => ({ status: 402, json: { error: "pro-required", kind: "ask" } }) }));
+    await register(page, { url: process.env.E2E_API_URL, stage: "Perimenopause", signin: "email" });
+    await gotoTab(page, "Mind"); await gotoSegment(page, "Journey");
+    const ask = page.locator("#ask");
+    await ask.getByRole("checkbox", { name: "Also ask Solia Health's AI when the library has no answer" }).click();
+    await ask.getByLabel("Your question").fill("Tell me about quokkas");
+    await ask.getByRole("button", { name: "Ask", exact: true }).click();
+    await expect(ask.locator(".askcard")).toContainText("AI unlocks once your first payment goes through.");
+    await audit(page, `Journey's Ask, AI refused ${scheme}`);
+    await targets(page, "#ask .consentopt, #ask .cta", `Journey's Ask ${scheme}`);
     await ctx.close();
   });
 }

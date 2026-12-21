@@ -68,6 +68,15 @@ export async function askEvidence(body, token = null) {
   } catch (e) { return why(e, { nosources: true }); }
 }
 
+/** Ask's AI fallback (paying Pro only, 2026-12-21): POST { question } when the on-device library has no answer and she
+    turned on "Also ask". Signed in, it carries her session token so the server counts it (20 a month, within her plan's
+    spend budget). → { ok: true, data } | { ok: false, why: "unset" | "busy" | "offline" | "signin" | "pro" | "limit" | "short" | "error" }. */
+export async function askAi(body, token = null) {
+  try {
+    return { ok: true, data: await postAi("/api/ai/ask", body, token, 15000) };
+  } catch (e) { return e?.status === 400 ? { ok: false, why: "short" } : why(e); }
+}
+
 /** Meal photos (Pro; docs/plans/meal-photos.md): POST the shown body, { image: { media_type, data } } and nothing else.
     → { ok: true, data } | { ok: false, why: "unset" | "busy" | "offline" | "signin" | "limit" | "toobig" | "notimage" | "error" }.
     Reading a photo takes longer than a chat answer, so this waits up to 40 seconds. */

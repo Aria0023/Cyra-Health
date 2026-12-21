@@ -217,9 +217,14 @@ on "Also ask Cyra's AI when the library has no answer" and the library has no
 match. The question is forwarded to Anthropic verbatim (trimmed to 500
 characters) — free text carries whatever she typed; the app sends no stage, and
 a stage, if a caller sends one, must be one of a fixed list of labels. Unknown
-fields are dropped, never forwarded. Nothing is stored; the per-address rate
+fields are dropped, never forwarded. The question is never stored; the per-address rate
 limit (20 a minute) keeps only a salted hash of the address, for about a minute
-(60-65 s).
+(60-65 s). Since 2026-12-21 ask is metered like the other AI tasks (`ai/usage.js` kind
+`ask`): with a key set, it is for paying Pro accounts only (402 `pro-required` otherwise),
+needs sign-in where sign-in exists (401), counts 20 a month and is refused before it runs if
+it could pass the account's monthly spend budget; the account's month row keeps only the
+count and the estimated cost. A red-flag question is still answered at once, and a server
+without a key answers from the library unmetered.
 The system prompt forbids diagnosis and dosing and requires an urgent flag for
 red-flag symptoms. With `ANTHROPIC_API_KEY` set the proxy calls Claude
 (`claude-opus-5-5` by default, structured JSON output, server-side refusal

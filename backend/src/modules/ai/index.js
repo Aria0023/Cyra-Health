@@ -11,7 +11,8 @@
 // answers questions from its on-device evidence library first and calls this only
 // when the person has turned on "Also ask Cyra's AI when the library has no answer"
 // and the library has no match. The question text is forwarded to Anthropic verbatim
-// (trimmed to 500 characters): free text carries whatever she typed. This module
+// (trimmed to 500 characters): free text carries whatever she typed. 2026-12-21: ask is metered like the other AI tasks
+// (usage.js kind "ask": paying Pro only, 20 a month, within the spend budget), so the app sends her session token with it. This module
 // stores no question, answer or summary. The one thing it keeps is the monthly allowance (usage.js): how many evidence
 // questions, chat messages and weekly write-ups each signed-in account has had this month (counts only), and
 // GET /api/ai/usage reports them. 2026-12-20: the allowance is for paying Pro customers only (proStatus.js asks
@@ -113,8 +114,10 @@ export function mount(router, ctx, { rc: rcOpt = null, clock = Date.now } = {}) 
     statusOf: (id) => pro.status(id), prices: async () => (ctx.aiPricesNow ? await ctx.aiPricesNow() : basePrices), clock });
   ctx.aiProOnly = pro;
   ctx.aiMeter = meter;
-  // The monthly allowance applies to the paid tasks only; the free "ask" (with its rules fallback) is not counted.
-  const METERED = new Set(["weekly", "chat"]);
+  // The monthly allowance applies to every AI task. 2026-12-21 (owner decision: no AI in the free version): "ask" (the app's
+  // "Also ask Solia Health's AI" fallback) is metered too, as its own kind: paying Pro only, counted, within the spend
+  // budget. Without a key it still answers from the written library (its rules fallback), which is not AI and not counted.
+  const METERED = new Set(["weekly", "chat", "ask"]);
   // Shared with the insights module (the owners' weekly report): present only when a key is set, so "no key" is a plain
   // template there. Read at call time, so the mount order of the two modules doesn't matter.
   // Spend totals (spend.js, docs/plans/launch-tools.md Task 2): what each answered request used, summed per UTC day and
@@ -128,7 +131,7 @@ export function mount(router, ctx, { rc: rcOpt = null, clock = Date.now } = {}) 
   // Whether this server can reach Cyra's AI at all (the app shows "AI isn't set up on this server yet" when not).
   router.get("/status", (req, res) => { res.set("cache-control", "no-store"); res.json({ ready: !!client }); });
 
-  // This month's allowance for the person asking: { usage: { evidence|chat|weekly|meal: { used, limit } }, plan, budgetUsed,
+  // This month's allowance for the person asking: { usage: { evidence|chat|weekly|meal|ask: { used, limit } }, plan, budgetUsed,
   // resetsOn } (plan "paid" | "trial"; each limit is the one that applies to her; budgetUsed a share, never dollars).
   router.get("/usage", async (req, res) => {
     res.set("cache-control", "no-store");

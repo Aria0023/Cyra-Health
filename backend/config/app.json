@@ -28,14 +28,16 @@
       "evidence": 10,
       "chat": 40,
       "weekly": 4,
-      "meal": 20
+      "meal": 20,
+      "ask": 20
     },
     "trialMonthly": {
       "_note": "Signed-in accounts that are NOT paying yet (the 7-day free week, a store free trial): no AI (owner decision 2026-12-20). A number above 0 here would allow that many a month.",
       "evidence": 0,
       "chat": 0,
       "weekly": 0,
-      "meal": 0
+      "meal": 0,
+      "ask": 0
     },
     "monthlyBudgetUsd": {
       "_note": "Per-account monthly AI spend budget in USD by plan (owner decision 2026-12-21; ai/usage.js). About half of each plan's net after the store's 15%: monthly $9.95 nets $8.46, yearly $45.95 nets $3.25 a month. A portal Pro grant, and any plan the server can't verify, get the yearly (lowest) budget.",

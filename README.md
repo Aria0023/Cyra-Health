@@ -27,10 +27,10 @@ Guidance only, never diagnosis or medical advice.
     Meal photos, the detailed doctor report and, where offered, the encrypted account backup.
   - AI is Pro only and for paying customers only: it is not part of the free week, and not part of the yearly plan's
     free trial until the first payment goes through. A paying account gets up to 10 evidence questions, 40 chat
-    messages, 4 write-ups and 20 meal photos a month, within a monthly AI spend budget for its plan ($4.00 monthly,
-    $1.60 yearly), so no subscriber costs more in AI than the plan brings in. One exception remains, for the owner to
-    decide: Ask's optional "Also ask Cyra's AI when the library has no answer" (a short answer when the on-device
-    library has none, off until turned on) is still free and not counted (docs/MONETIZATION.md §1f).
+    messages, 4 write-ups, 20 meal photos and 20 Ask AI answers a month, within a monthly AI spend budget for its plan
+    ($4.00 monthly, $1.60 yearly), so no subscriber costs more in AI than the plan brings in. That includes Ask's
+    optional "Also ask Solia Health's AI when the library has no answer": it is Pro only like the rest, while the
+    on-device library's answers stay free for everyone (docs/MONETIZATION.md §1f).
 - Language support: every screen string goes through `t()` (src/lib/i18n.js) with an English catalogue
   (src/locales/en.js). Dates and numbers are formatted with Intl, `<html lang>`/`dir` follow the language. Only
   English ships, so the You → Language picker stays hidden until a second complete catalogue is added.
@@ -65,11 +65,12 @@ reminders, so it makes no request at launch). Each item names its flag:
   counts each tally in one write and keeps only weekly totals (its rate limiter holds a
   salted hash of the client address in memory for about a minute); it shows a number once
   50 or more contributions are in.
-- **"Also ask Cyra's AI"** (`ai`; off by default, per device): Ask Cyra answers from an evidence
-  library on the device first. Only when this is on and the library has no answer does the
-  typed question go to Cyra's server, with no life stage, name or log. The server forwards
-  the text as typed to Anthropic, which keeps it under its own terms (a server without an
-  Anthropic key answers from the same library instead).
+- **"Also ask Cyra's AI"** (`ai`; paying Pro only since 2026-12-21; off by default, per device): Ask Cyra
+  answers from an evidence library on the device first, free for everyone. Only when this is on and the library
+  has no answer does the typed question go to Cyra's server, with no life stage or log; while she is signed in her
+  session token goes with it so the server can count it (20 a month, within her plan's spend budget). The server
+  forwards the text as typed to Anthropic, which keeps it under its own terms (a server without an Anthropic key
+  answers from the same library instead). Without paid Pro, Ask shows a Pro line instead of the switch.
 - **Cyra's weekly write-up and chat** (`ai`, Pro, both off until she turns them on in You → Cyra's AI): each
   send first opens "What Cyra will send", which shows the exact request body. It holds the question (chat) and a
   pseudonymized summary of her last 8 weeks (counts, averages, cycle-day buckets; no dates, notes, name, email,
