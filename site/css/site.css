@@ -188,6 +188,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .pro-list li { display: flex; gap: 12px; align-items: center; font-weight: 700; line-height: 1.3; }
 .pro-list .chip-ico { width: 36px; height: 36px; background: var(--card); }
 .pro-list .chip-ico svg { width: 18px; height: 18px; }
+.pro-note { margin-top: 12px; color: var(--soft); font-size: .95rem; line-height: 1.4; }
 .terms { margin-top: 16px; font-size: .96rem; line-height: 1.5; color: var(--soft); }
 @media (min-width: 700px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1060px) { .pricing { grid-template-columns: minmax(0, 3fr) minmax(0, 1.05fr); } }

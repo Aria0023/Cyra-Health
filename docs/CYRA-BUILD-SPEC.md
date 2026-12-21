@@ -364,7 +364,7 @@ of `config/app.json` until the owner adds a persistent disk and enables it.
   gets "Add from a photo" (a plain file input, `accept="image/*" capture="environment"`). The picture is redrawn on a
   canvas on the device (at most 1024 px on the long side, JPEG 0.8, so no EXIF), shown in "What Solia Health will
   send", and posted only on Send as `{ image: { media_type, data } }` and nothing else (`POST /api/ai/meal`,
-  `backend/src/modules/ai/meal.js`: never stored or logged; counts only: `ai_usage.meal`, default 60 a month, and spend
+  `backend/src/modules/ai/meal.js`: never stored or logged; counts only: `ai_usage.meal`, default 20 a month for a paying Pro account (2026-12-21; docs/MONETIZATION.md §1f), and spend
   kind `meal`). The answer (foods, a portion guess and a calorie RANGE each, how sure) can be edited, trimmed or
   discarded; what she saves is `meal.est = { items: [{ name, portion, low, high }], sure }`, labelled "Estimated from a
   photo", on the device and in backups. The photo is never kept. "Show calorie estimates" off (the default since

@@ -3,8 +3,11 @@
    "What Cyra will send". The POST body is exactly the object she was shown; nothing is added here.
    aiStatus() asks the server whether Cyra's AI is set up (GET, no body, nothing about her).
    Monthly allowance (owner decision 2026-11-15; backend ai/usage.js): when she is signed in, each request carries her
-   session token (Authorization: Bearer) so the server can count it against her month: 30 evidence questions, 100 chat
-   messages, 6 write-ups, 60 meal photos. The body is unchanged. A delivered answer returns { usage: { kind, used, limit, resetsOn } }. */
+   session token (Authorization: Bearer) so the server can count it against her month: for a paying Pro account (2026-12-21)
+   10 evidence questions, 40 chat messages, 4 write-ups and 20 meal photos, within a monthly spend budget for her plan. The
+   body is unchanged. A delivered answer returns { usage: { kind, used, limit, resetsOn } }. Reaching the budget is a 429
+   "monthly-limit" with reason "budget" (→ why "limit", budget: true). AI is for paying customers only (2026-12-20): an
+   account in the free week or a store free trial gets 402 "pro-required" (→ why "pro"). */
 import { apiFetch } from "./api.js";
 
 const authHead = (token) => (typeof token === "string" && token ? { authorization: `Bearer ${token}` } : {});
@@ -17,7 +20,8 @@ async function postAi(path, body, token, timeoutMs) {
 /** The server's error for a failed request → the app's reason (with the month's limit and reset date when it applies). */
 function why(e, extra = {}) {
   if (e?.status === 401 && e?.body?.error === "sign-in-required") return { ok: false, why: "signin" };
-  if (e?.status === 429 && e?.body?.error === "monthly-limit") return { ok: false, why: "limit", limit: Number(e.body.limit) || 0, resetsOn: String(e.body.resetsOn || "") };
+  if (e?.status === 402 && e?.body?.error === "pro-required") return { ok: false, why: "pro" };
+  if (e?.status === 429 && e?.body?.error === "monthly-limit") return { ok: false, why: "limit", limit: Number(e.body.limit) || 0, resetsOn: String(e.body.resetsOn || ""), ...(e.body.reason === "budget" ? { budget: true } : {}) };
   if (e?.status === 503) return { ok: false, why: "unset" };
   if (e?.status === 429) return { ok: false, why: "busy" };
   if (extra.nosources && e?.status === 502) return { ok: false, why: "nosources" };

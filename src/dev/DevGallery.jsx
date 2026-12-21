@@ -137,7 +137,7 @@ export default function DevGallery() {
             mealCardState). Illustrative: the buttons do nothing here and nothing is sent. */}
         <h2 className="section-lab">Meal photos card, each state</h2>
         {["noserver", "signin", "pro", "off", "on"].map((st) => (
-          <MealPhotosCard key={st} id={`dg-meal-${st}`} title={`Meal photos (${st})`} state={st} showCal={false} left={st === "on" ? "56 of 60 meal photos left this month." : null} onSignIn={() => {}} onPro={() => {}} onTurnOn={() => {}} onFile={() => {}} onCal={() => {}} onHide={() => {}} />
+          <MealPhotosCard key={st} id={`dg-meal-${st}`} title={`Meal photos (${st})`} state={st} showCal={false} left={st === "on" ? "Up to 16 of 20 meal photos left this month." : null} onSignIn={() => {}} onPro={() => {}} onTurnOn={() => {}} onFile={() => {}} onCal={() => {}} onHide={() => {}} />
         ))}
 
         {/* 2026-12-03: the Report's "Detailed report" card (Pro) without Pro and with it. Illustrative: "See Pro" does nothing

@@ -49,9 +49,20 @@ export const DEV_PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro-dev", aiPat
     account's encrypted backup, the first paid server feature: docs/MONETIZATION.md D3) is part of Pro; it also needs the
     build's cloudBackup flag and a server with the backup module (lib/cloudBackup.js). */
 export const PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro", aiPatternReports: true, extraCustomisation: true, aiChat: true, cloudBackup: true, aiEvidence: true, aiMealPhotos: true, detailedReport: true });
-/** The plan for this build's dev flags ({ proDev }) and whether a store purchase of Pro is owned (`owned`, from
-    lib/purchase.js; only a real true counts): DEV_PRO_PLAN when proDev is on, PRO_PLAN when owned, else PLAN. */
-export const planFor = (devFlags = {}, owned = false) => (devFlags && devFlags.proDev === true ? DEV_PRO_PLAN : owned === true ? PRO_PLAN : PLAN);
+/** The AI parts of Pro: for paying customers only (owner decision 2026-12-20). Not part of the 7-day free week (which
+    never opens a plan feature: lib/trial.js only lets her keep logging), and not part of a store free trial or intro
+    offer until the first payment goes through (lib/purchase.js paidPro). The server checks the same (backend
+    ai/proStatus.js, 402 "pro-required"). */
+export const AI_FEATURES = Object.freeze(["aiPatternReports", "aiChat", "aiEvidence", "aiMealPhotos"]);
+/** Pro owned but not paid yet (a store free trial): everything in Pro but its AI. */
+export const PRO_UNPAID_PLAN = Object.freeze({ ...PRO_PLAN, tier: "pro-unpaid", ...Object.fromEntries(AI_FEATURES.map((k) => [k, false])) });
+/** The plan for this build's dev flags ({ proDev }), whether a store purchase of Pro is owned (`owned`, from
+    lib/purchase.js; only a real true counts) and whether it is paid (`paid`, lib/purchase.js paidPro; only a real false
+    holds AI back): DEV_PRO_PLAN when proDev is on, PRO_PLAN when owned and paid, PRO_UNPAID_PLAN when owned in a free
+    trial, else PLAN. */
+export const planFor = (devFlags = {}, owned = false, paid = true) => (devFlags && devFlags.proDev === true ? DEV_PRO_PLAN : owned === true ? (paid === false ? PRO_UNPAID_PLAN : PRO_PLAN) : PLAN);
+/** Pro is on but its AI waits for the first payment (the line the Pro sheet shows: AI_AFTER_PAYMENT in ProSheet.jsx). */
+export const aiWaitsForPayment = (plan) => plan === PRO_UNPAID_PLAN;
 export const PLAN_FEATURES = Object.freeze(["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "detailedReport"]);
 
 /** Whether `feature` is available on `plan`. The PDF export is free core (off only when a plan

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { storeFor, startStore, loadOffer, buyPro, restorePurchases, sendTip, ownsPro, proOwned, STORE_LINES, STORE_KINDS, proUntil, linkAccount, unlinkAccount, redeemCode, appleRedeemUrl, playRedeemUrl, CODE_LINES } from "./purchase.js";
+import { storeFor, startStore, loadOffer, buyPro, restorePurchases, sendTip, ownsPro, proOwned, STORE_LINES, STORE_KINDS, proUntil, paidPro, linkAccount, unlinkAccount, redeemCode, appleRedeemUrl, playRedeemUrl, CODE_LINES } from "./purchase.js";
 import { PRO_PRODUCTS, TIP_PRODUCTS, ENTITLEMENT, WEB_PRICE_LINE, planLines, perMonthOf, CANCEL_LINES, KEEP_LINE } from "./pricing.js";
 import { planFor, PLAN, PRO_PLAN, DEV_PRO_PLAN, can } from "./plan.js";
 
@@ -54,7 +54,7 @@ test("storeFor: only a phone with the plugin and a key has a store; the web neve
 test("startStore configures once, anonymously, and reads the entitlement", async () => {
   const plugin = fakePlugin({ owned: true });
   const s = storeFor({ platform: "ios", plugin, apiKey: "appl_pub" });
-  assert.deepEqual(await startStore(s), { ok: true, owned: true, until: null });
+  assert.deepEqual(await startStore(s), { ok: true, owned: true, paid: true, until: null });
   await startStore(s);
   const conf = plugin.calls.filter(([n]) => n === "configure");
   assert.equal(conf.length, 1, "configured once");
@@ -169,7 +169,7 @@ test("linkAccount: RevenueCat logIn with the opaque account id only; anything el
   }
   assert.ok(!plugin.calls.some(([n]) => n === "logIn"), "no logIn for a refused id");
   const r = await linkAccount(store, "acct_email_0001");
-  assert.deepEqual(r, { ok: true, owned: true, until: "2027-02-15T10:00:00.000Z" });
+  assert.deepEqual(r, { ok: true, owned: true, paid: true, until: "2027-02-15T10:00:00.000Z" });
   const login = plugin.calls.filter(([n]) => n === "logIn");
   assert.deepEqual(login, [["logIn", { appUserID: "acct_email_0001" }]], "only the id, nothing else");
   assert.deepEqual(plugin.calls.find(([n]) => n === "configure")[1], { apiKey: "appl_test" }, "configure is still anonymous");
@@ -221,4 +221,11 @@ test("redeemCode: Apple's sheet on iPhone (else Apple's redeem page), Google Pla
   assert.deepEqual(await redeemCode(android, { platform: "android", code: "no good!" }), { ok: false, how: "none", line: CODE_LINES.badCode });
   assert.equal(playRedeemUrl("a&b=c"), null, "nothing but a code goes in the link");
   assert.deepEqual(await redeemCode(storeFor({ platform: "web" }), { platform: "web", code: "X" }), { ok: false, how: "none", line: CODE_LINES.web });
+});
+
+test("paidPro: AI is for paying customers only, so a store free trial or intro offer isn't paid yet; a missing periodType is", () => {
+  const info = (periodType) => ({ entitlements: { active: { pro: { isActive: true, store: "APP_STORE", ...(periodType === undefined ? {} : { periodType }) } } } });
+  assert.deepEqual(["NORMAL", "PREPAID", "TRIAL", "INTRO", "trial", undefined].map((p) => paidPro(info(p))), [true, true, false, false, false, true]);
+  assert.equal(paidPro({ entitlements: { active: { pro: { isActive: true, store: "PROMOTIONAL", periodType: "NORMAL" } } } }), true, "a portal grant");
+  assert.equal(paidPro(null), false); assert.equal(paidPro({ entitlements: { active: {} } }), false);
 });

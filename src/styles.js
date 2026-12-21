@@ -1626,6 +1626,8 @@ button.heroline { cursor:pointer; transition:transform var(--t-fast) var(--ease-
 .prolist-d { display:block; font-size:var(--fs-sm); color:var(--soft); margin-top:2px; }
 .profree { margin:0 0 6px; font-size:var(--fs-sm); color:var(--ink); }
 .pronote { margin:0 0 12px; }
+.proaipaid { margin:10px 0 0; }
+.proaiwait { margin:0 0 12px; }
 .proplans { margin:4px 0 12px; }
 /* The free week (lib/trial.js): one calm line on Home and in You, and the lead line of "Your free week is over". */
 .trialbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; margin:0 0 12px; padding:6px 6px 6px 14px; border:1px solid var(--line); border-radius:var(--r-inner); background:var(--card); font-size:var(--fs-sm); color:var(--ink); }

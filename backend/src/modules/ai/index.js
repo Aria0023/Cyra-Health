@@ -14,7 +14,9 @@
 // (trimmed to 500 characters): free text carries whatever she typed. This module
 // stores no question, answer or summary. The one thing it keeps is the monthly allowance (usage.js): how many evidence
 // questions, chat messages and weekly write-ups each signed-in account has had this month (counts only), and
-// GET /api/ai/usage reports them. The client address is used only in memory for the rate limit, as
+// GET /api/ai/usage reports them. 2026-12-20: the allowance is for paying Pro customers only (proStatus.js asks
+// RevenueCat, with her account number only, and remembers the answer in memory for 10 minutes; nothing on disk).
+// 2026-12-21: each account also has a monthly spend budget by plan; her row adds what her requests cost (usage.js). The client address is used only in memory for the rate limit, as
 // a salted hash (salt changes daily) that is dropped about a minute (60-65 s) after the
 // last request. welcome / route / insight are no longer mounted — the app makes its
 // welcome and life-stage routing on the device, so POST /api/ai/{welcome,route,insight}
@@ -39,8 +41,10 @@ import { TASKS } from "./tasks.js";
 import { mountEvidence } from "./evidence.js";
 import { mountMeal } from "./meal.js";
 import { rateLimiter } from "../../core/memory.js";
-import { usageMeter, limitsFrom } from "./usage.js";
-import { spendRecorder } from "./spend.js";
+import { usageMeter, limitsFrom, trialLimitsFrom, budgetsFrom } from "./usage.js";
+import { spendRecorder, cleanPrices } from "./spend.js";
+import { proChecker } from "./proStatus.js";
+import { revenueCat } from "../subscriptions/revenuecat.js";
 
 export const basePath = "/api/ai";
 
@@ -90,14 +94,25 @@ export async function writeText(client, model, { system, prompt, maxTokens = 400
   return response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
 }
 
-export function mount(router, ctx) {
+export function mount(router, ctx, { rc: rcOpt = null, clock = Date.now } = {}) {
   const { config } = ctx;
   const model = process.env.AI_MODEL || config.ai?.model || "claude-opus-5-5";
   const key = process.env.ANTHROPIC_API_KEY;
   const timeout = Number(config.ai?.timeoutMs) > 0 ? Number(config.ai.timeoutMs) : 12_000;
   const client = key ? new Anthropic({ apiKey: key, timeout, maxRetries: 0 }) : null;
   const allow = rateLimiter({ perMinute: config.ai?.perMinute || 20 });
-  const meter = usageMeter({ store: ctx.store, who: (req) => (ctx.accountWho ? ctx.accountWho(req) : null), signinReady: () => !!ctx.accountSigninReady?.(), requireSignin: config.ai?.signinRequired !== false, limits: limitsFrom(config.ai?.monthly) });
+  // 2026-12-20 / 2026-12-21 (owner decisions): AI is for paying customers only, within a monthly spend budget by plan.
+  // proStatus.js asks RevenueCat (5-second limit; the answer kept in memory 10 minutes) whether a signed-in account is in
+  // a paid Pro period and on which plan; usage.js applies the counts (config.ai.monthly, or config.ai.trialMonthly when
+  // not paying: none by default) and the budget (config.ai.monthlyBudgetUsd), priced like the portal's AI costs page
+  // (ctx.aiPricesNow, an owner's edit, else config.ai.prices). ctx.aiProOnly / ctx.aiMeter feed the portal.
+  const pro = proChecker({ rc: rcOpt || revenueCat({ timeoutMs: 5000 }), store: ctx.store, clock });
+  const basePrices = cleanPrices(config.ai?.prices);
+  const meter = usageMeter({ store: ctx.store, who: (req) => (ctx.accountWho ? ctx.accountWho(req) : null), signinReady: () => !!ctx.accountSigninReady?.(), requireSignin: config.ai?.signinRequired !== false,
+    limits: limitsFrom(config.ai?.monthly), trialLimits: trialLimitsFrom(config.ai?.trialMonthly), budgets: budgetsFrom(config.ai?.monthlyBudgetUsd),
+    statusOf: (id) => pro.status(id), prices: async () => (ctx.aiPricesNow ? await ctx.aiPricesNow() : basePrices), clock });
+  ctx.aiProOnly = pro;
+  ctx.aiMeter = meter;
   // The monthly allowance applies to the paid tasks only; the free "ask" (with its rules fallback) is not counted.
   const METERED = new Set(["weekly", "chat"]);
   // Shared with the insights module (the owners' weekly report): present only when a key is set, so "no key" is a plain
@@ -113,13 +128,14 @@ export function mount(router, ctx) {
   // Whether this server can reach Cyra's AI at all (the app shows "AI isn't set up on this server yet" when not).
   router.get("/status", (req, res) => { res.set("cache-control", "no-store"); res.json({ ready: !!client }); });
 
-  // This month's allowance for the person asking: { usage: { evidence|chat|weekly|meal: { used, limit } }, resetsOn }.
+  // This month's allowance for the person asking: { usage: { evidence|chat|weekly|meal: { used, limit } }, plan, budgetUsed,
+  // resetsOn } (plan "paid" | "trial"; each limit is the one that applies to her; budgetUsed a share, never dollars).
   router.get("/usage", async (req, res) => {
     res.set("cache-control", "no-store");
     if (!allow(req.ip)) return res.status(429).json({ error: "too many requests — try again in a minute" });
     const u = await meter.usage(req);
     if (!u.ok) return res.status(u.status).json(u.body);
-    res.json({ usage: u.usage, resetsOn: u.resetsOn });
+    res.json({ usage: u.usage, plan: u.plan, budgetUsed: u.budgetUsed, resetsOn: u.resetsOn });
   });
 
   // Task 3, "Ask with evidence" (Pro): its own client (a web-searching answer takes longer than the 12 s ask: 60 s, one
@@ -149,7 +165,7 @@ export function mount(router, ctx) {
       const gate = METERED.has(name) ? await meter.check(req, name) : null;
       if (gate && !gate.ok) return res.status(gate.status).json(gate.body);
       try {
-        const out = await callClaude(client, model, task, input.value, (u) => spend.record(name, u));
+        const out = await callClaude(client, model, task, input.value, (u) => { spend.record(name, u); gate?.charge(u); });
         const usage = gate ? await gate.commit() : undefined;
         res.json({ provider: model, ...out, ...(usage ? { usage } : {}) });
       } catch (e) {
@@ -157,7 +173,7 @@ export function mount(router, ctx) {
         if (!task.fallback) { console.warn(`[cyra] ai/${name}: ${kind} — no answer`); return res.status(502).json({ error: "no-answer" }); }
         console.warn(`[cyra] ai/${name}: ${kind} — serving rules fallback`);
         res.json({ provider: "rules", degraded: true, ...task.fallback(input.value) });
-      }
+      } finally { gate?.end?.(); }
     });
   }
 }

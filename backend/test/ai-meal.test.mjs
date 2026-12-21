@@ -134,7 +134,7 @@ test("POST /api/ai/meal: a non-image, extra fields and bad bodies are refused be
   assert.deepEqual(onDisk(), []);
 });
 
-test("POST /api/ai/meal: the photo goes to Anthropic as one image block; the answer is cleaned; only the counts are stored", async () => {
+test("POST /api/ai/meal: the photo goes to Anthropic as one image block; the answer is cleaned; only the counts and the cost are stored", async () => {
   const r = await post(img(PHOTO)), raw = await r.text(), out = JSON.parse(raw);
   assert.equal(r.status, 200); assert.equal(r.headers.get("cache-control"), "no-store");
   assert.deepEqual(out, { provider: "claude-opus-5-5", food: true, sure: "medium", total: { low: 380, high: 560 }, items: [{ name: "Zebracorn porridge", portion: "about 1 cup", low: 300, high: 420 }, { name: "Quoxberry jam", portion: "2 spoonfuls", low: 80, high: 140 }], usage: { kind: "meal", used: 1, limit: 2, resetsOn: out.usage.resetsOn } });
@@ -155,7 +155,8 @@ test("POST /api/ai/meal: the photo goes to Anthropic as one image block; the ans
   assert.deepEqual(files.map(([f]) => f).sort(), ["ai_spend.json", "ai_usage.json"]);
   const usage = JSON.parse(files.find(([f]) => f === "ai_usage.json")[1]), spend = JSON.parse(files.find(([f]) => f === "ai_spend.json")[1]);
   assert.equal(usage.length, 1); assert.match(usage[0].id, /^acct_aaaaaaaaaaaaaaaaaaaa:\d{4}-\d{2}$/); assert.equal(usage[0].meal, 1);
-  assert.deepEqual(Object.keys(usage[0]).sort(), ["id", "meal"]);
+  assert.deepEqual(Object.keys(usage[0]).sort(), ["id", "meal", "spend"]);
+  assert.equal(usage[0].spend, 0.01, "what the photo cost (1500 input x $4 + 200 output x $20 per million tokens), a dollar total only");
   assert.equal(spend.length, 1);
   assert.deepEqual({ ...spend[0], day: "d" }, { day: "d", kind: "meal", requests: 1, input: 1500, output: 200, cacheWrite: 0, cacheRead: 0, searches: 0 });
   const all = files.map(([, t]) => t).join("\n");

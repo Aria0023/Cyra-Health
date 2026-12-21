@@ -15,7 +15,7 @@ section. Nothing else changes.
 
 ## /
 
-94 claims, 14 labels.
+95 claims, 14 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -96,6 +96,7 @@ section. Nothing else changes.
 | A weekly write-up and chat | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
 | Meal photos | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
 | A detailed doctor report | src/components/ProSheet.jsx proAddsFor (PRO_REPORT); src/lib/plan.js PRO_PLAN.detailedReport; src/lib/detailedReport.js (made on the device; Patterns → Report, every life stage but Pregnancy) |
+| Pro's AI features start with your first payment: they aren't part of the free week or a free trial. | src/components/ProSheet.jsx AI_PAID_ONLY; src/lib/plan.js AI_FEATURES and PRO_UNPAID_PLAN (no AI in the free week or a store free trial); src/lib/purchase.js paidPro; backend/src/modules/ai/proStatus.js and usage.js (402 pro-required) |
 | Cancel any time in the App Store or Google Play. | src/lib/pricing.js CANCEL_LINES |
 | Prices are set by the App Store and Google Play and can differ by country. | src/lib/pricing.js (header: on a phone only the store's price is shown, and the web names the US reference price); src/lib/plans.js planTiles; docs/STORE-SETUP.md |
 | Clinics and employers: your own version. Admins see totals only, never anyone's log. | src/lib/org.js (cleanOrgConfig, orgTheme), ORG_COPY.totals; backend/src/modules/orgs/stats.js (masked); backend/test/orgs-stats.test.mjs; e2e/orgs.spec.mjs |

@@ -100,6 +100,9 @@ RevenueCat entitlement id: **`pro`** (both subscriptions attach to it; the tips 
 
 - [ ] iOS: a **Sandbox tester** account (App Store Connect → Users and Access → Sandbox), or a StoreKit
       configuration file in Xcode. Buy monthly, buy yearly (trial), cancel, Restore purchases, a tip.
+- [ ] Buy yearly (its 7-day trial): Pro turns on, but the AI features stay closed and the Pro sheet says "AI unlocks once
+      your first payment goes through." Buy monthly: the AI features open. (AI is for paying customers only; the server
+      checks the same with `REVENUECAT_SECRET_KEY`: "Connect RevenueCat to the backend" below.)
 - [ ] Android: add yourself as a **license tester** (Play Console → Settings → License testing) and use
       an internal testing track.
 - [ ] Check the Pro sheet shows the store's price (try another country's sandbox account: the currency
@@ -118,7 +121,7 @@ Both are required by Apple's App Store review (and Google Play asks for in-app a
       account: Pro turns on.
 - [ ] **Delete my account is two taps from You → Plan & account.** While signed in: You → Plan & account → "Delete account", then
       "Delete my account". Between the two taps the app says what is deleted (the account on Solia Health's server:
-      sign-in email, name and how she signed in, her monthly AI use counts, any feedback she allowed a reply to), that
+      sign-in email, name and how she signed in, her monthly AI use counts and their estimated cost, any feedback she allowed a reply to), that
       it can't be undone, that it does not cancel a Pro subscription (that is done in the App Store or Google Play),
       and that the health log on the device is not touched (Delete everything erases that). Nothing is deleted before
       the second tap.
@@ -141,6 +144,10 @@ the price the store returns.
 - [ ] Render → **cyra-backend** (the web service, never the static site) → Environment:
       `REVENUECAT_SECRET_KEY` = that key, `REVENUECAT_PROJECT_ID` = the project id (Project settings → General, or the
       id in the dashboard's URL), `REVENUECAT_ENTITLEMENT` = `pro`. Save; Render redeploys.
+      The same two variables let the AI module tell a paying Pro account from the free week or a store free trial
+      (`backend/src/modules/ai/proStatus.js`, 2026-12-20). Without them every signed-in account gets the paying AI caps
+      with the lowest spend budget, and the portal's Readiness page says "Trial AI limits not active: RevenueCat not
+      configured".
 - [ ] If Pro grants fail with "RevenueCat refused the key", the promotional-grant endpoints are API v1: create a v1
       secret key too and set it as `REVENUECAT_V1_SECRET_KEY`.
 - [ ] **Before go-live, check every endpoint in `backend/src/modules/subscriptions/revenuecat.js` against RevenueCat's

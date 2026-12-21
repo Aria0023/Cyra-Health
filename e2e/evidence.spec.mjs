@@ -63,7 +63,7 @@ test("monthly allowance: questions left shows after sign-in and updates; at the 
   await register(page, { url: process.env.E2E_API_URL, stage: "Perimenopause", signin: "email" });
   await gotoTab(page, "Mind"); await gotoSegment(page, "Journey");
   const card = page.locator("#ai-evidence");
-  await expect(card.locator(".evleft")).toHaveText("2 of 30 questions left this month.");
+  await expect(card.locator(".evleft")).toHaveText("Up to 2 of 30 questions left this month.");
   expect(state.sent.find((r) => r.path === "/api/ai/usage")?.auth).toMatch(/^Bearer /);
   const ask = async (q) => {
     await card.getByLabel("Your question").fill(q);
@@ -72,11 +72,11 @@ test("monthly allowance: questions left shows after sign-in and updates; at the 
   };
   await ask("Do non-hormonal treatments help hot flashes?");
   await expect(card.locator(".evsrcs li")).toHaveCount(3);
-  await expect(card.locator(".evleft")).toHaveText("1 of 30 questions left this month.");
+  await expect(card.locator(".evleft")).toHaveText("Up to 1 of 30 questions left this month.");
   expect(state.sent.filter((r) => r.path === "/api/ai/evidence").every((r) => /^Bearer /.test(r.auth || ""))).toBe(true);
   await ask("Does magnesium help sleep in perimenopause?");
   await expect(card.locator(".evnote")).toHaveText("You've asked this month's 30 questions, so nothing was sent. They start again on December 1.");
-  await expect(card.locator(".evleft")).toHaveText("0 of 30 questions left this month.");
+  await expect(card.locator(".evleft")).toHaveText("Up to 0 of 30 questions left this month.");
 });
 
 test("Ask with evidence: preview, send only what was shown, numbered sources; a red flag is never sent", async ({ page }) => {

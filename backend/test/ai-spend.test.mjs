@@ -11,6 +11,7 @@ import { JsonStore } from "../src/core/store.js";
 import * as accounts from "../src/modules/accounts/index.js";
 import * as shop from "../src/modules/shop/index.js";
 import * as insights from "../src/modules/insights/index.js";
+import { usageMeter } from "../src/modules/ai/usage.js";
 import { spendRecorder, usageTotals, costOf, cleanPrices, DEFAULT_PRICES, SPEND_KINDS } from "../src/modules/ai/spend.js";
 import { spendReport, budgetState, alertDue, alertEmail, costBetween } from "../src/modules/insights/spend.js";
 import { buildTotals, numbersText, weekOf } from "../src/modules/insights/weekly.js";
@@ -89,7 +90,7 @@ test("budgetState, alertDue and the alert's words", () => {
   assert.equal(alertDue("warn", { p100: "x" }), null, "after the 100% email (budget raised since) no 80% email follows this month");
   const m = alertEmail("p80", { month: "2026-11", estimateUsd: 81.5, projectedUsd: 240, budgetUsd: 100 });
   assert.equal(m.subject, "Solia Health: the AI cost estimate has passed 80% of this month's budget");
-  for (const s of ["$81.50", "$100.00", "$240.00", "Estimate only", "Anthropic's console is the bill of record.", "Nothing is switched off when the budget is passed. The per-person monthly caps remain the hard limit."]) assert.ok(m.text.includes(s), s);
+  for (const s of ["$81.50", "$100.00", "$240.00", "Estimate only", "Anthropic's console is the bill of record.", "Nothing is switched off when this budget is passed. Each account's monthly caps and spend budget remain the hard limit."]) assert.ok(m.text.includes(s), s);
 });
 
 test("the weekly report's numbers carry the estimate", () => {
@@ -139,15 +140,19 @@ test("GET /ai-costs: owner only; an estimate with its prices; editing prices and
   for (const [m, p, b] of [["GET", "/api/insights/ai-costs"], ["GET", "/api/insights/ai-costs.csv"], ["PUT", "/api/insights/ai-costs/prices", { inputPerMTok: 1 }], ["PUT", "/api/insights/ai-costs/budget", { usd: 1 }]]) {
     assert.equal((await req(m, p, b, partner)).status, 403, p); assert.equal((await req(m, p, b)).status, 401, p);
   }
-  await store.insert("ai_usage", { id: "acct_aaaaaaaaaaaaaaaaaaaa:2026-11", evidence: 1, chat: 2, weekly: 0 });
+  ctx.aiMeter = usageMeter({ store }); // what the ai module sets: the per-account budgets and the capped count
+  await store.insert("ai_usage", { id: "acct_aaaaaaaaaaaaaaaaaaaa:2026-11", evidence: 1, chat: 2, weekly: 0, capped: 1 });
   await store.insert("ai_usage", { id: "acct_bbbbbbbbbbbbbbbbbbbb:2026-11", evidence: 0, chat: 1, weekly: 0 });
   await store.insert("ai_usage", { id: "acct_aaaaaaaaaaaaaaaaaaaa:2026-10", evidence: 9, chat: 9, weekly: 9 });
   ctx.aiSpend.record("chat", { input_tokens: 2 * M, output_tokens: 0.1 * M }); // $8 + $2 = $10
   const res = await req("GET", "/api/insights/ai-costs", undefined, owner), raw = await res.text(), v = JSON.parse(raw);
   assert.deepEqual([v.estimate, v.month, v.estimateUsd, v.people, v.perPersonUsd, v.budget.level, v.prices.editedAt, v.prices.modelDiffers, v.model], [true, "2026-11", 10, 2, 5, "none", null, false, "claude-opus-5-5"]);
   assert.equal(v.estimateLine, "Estimate only: token totals multiplied by the prices shown. Anthropic's console is the bill of record.");
-  assert.equal(v.noShutoffLine, "Nothing is switched off when the budget is passed. The per-person monthly caps remain the hard limit.");
+  assert.equal(v.noShutoffLine, "Nothing is switched off when this budget is passed. Each account's monthly caps and spend budget remain the hard limit.");
   assert.doesNotMatch(raw, /acct_|@/, "no account id and no address");
+  assert.deepEqual(v.accounts.budgetsUsd, { monthly: 4, annual: 1.6, grant: 1.6 });
+  assert.deepEqual(v.accounts.capped, { value: null, fewerThan: 10, text: "fewer than 10" }, "one capped account: masked");
+  assert.deepEqual(await ctx.aiPricesNow(), { ...DEFAULT_PRICES }, "the ai module prices with this page's prices");
   for (const bad of [{ inputPerMTok: "4" }, { inputPerMTok: -1 }, { model: "x" }, {}, { inputPerMTok: 1e9 }]) assert.equal((await req("PUT", "/api/insights/ai-costs/prices", bad, owner)).status, 400, JSON.stringify(bad));
   const p = await (await req("PUT", "/api/insights/ai-costs/prices", { inputPerMTok: 5 }, owner)).json();
   assert.deepEqual([p.prices.inputPerMTok, p.prices.outputPerMTok, p.prices.editedAt, p.estimateUsd], [5, 20, "2026-11-10T12:00:00.000Z", 12]);

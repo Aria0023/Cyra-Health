@@ -67,7 +67,7 @@ test("Delete my account: two taps from You → Plan & account, after saying exac
   await first.click();
   const confirm = page.locator("#signin-del");
   await expect(confirm).toContainText("Delete your Solia Health account?");
-  await expect(confirm).toContainText("This deletes your account from Solia Health's server: your sign-in email, name and how you signed in, your monthly AI use counts, and any feedback you sent with \"It's OK to reply to me\" on.");
+  await expect(confirm).toContainText("This deletes your account from Solia Health's server: your sign-in email, name and how you signed in, your monthly AI use counts and their estimated cost, and any feedback you sent with \"It's OK to reply to me\" on.");
   await expect(confirm).toContainText("It can't be undone.");
   await expect(confirm).toContainText("It doesn't cancel a Pro subscription: cancel that in the App Store or Google Play.");
   await expect(confirm).toContainText("Your health log on this device isn't touched; to erase it too, use Delete everything.");

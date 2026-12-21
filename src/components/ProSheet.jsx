@@ -39,6 +39,12 @@ export const PRO_MEAL = Object.freeze(["bowl", "Meal photos, only if you turn th
    server and no build flag. It is offered on Patterns → Report, which every life stage but Pregnancy has, so the line
    shows wherever she has that screen (`report`), in builds with and without a server. */
 export const PRO_REPORT = Object.freeze(["clipboard", "A detailed doctor report", "A longer PDF for your appointment, covering up to 12 months: cycles, symptoms, sleep, mood, movement and what you're taking, with questions to ask. Made on this device; nothing is sent to make it. Part of Pro, never a separate charge."]);
+/* 2026-12-20 (owner decision): Pro's AI is for paying customers only. It is not part of the 7-day free week, and a store
+   free trial (the yearly plan's 7 days) opens everything in Pro but the AI until the first payment goes through (lib/plan.js
+   PRO_UNPAID_PLAN; the server checks the same: backend ai/proStatus.js). AI_PAID_ONLY sits under the list wherever the AI
+   lines show and Pro isn't on; AI_WAITING when Pro is on in its free trial. */
+export const AI_PAID_ONLY = "Pro's AI features start with your first payment: they aren't part of the free week or a free trial.";
+export const AI_WAITING = "AI unlocks once your first payment goes through.";
 export const PRO_PLANNED = Object.freeze(["Your own experiments, beyond the starter ones", "Medicine and supplement reminders"]);
 export const FREE_KEEPS = "Free stays free: logging, the calendar, cycles, every pattern Solia Health finds, your weekly review, every guided practice with its voice guide, safety guidance and the basic doctor-ready PDF.";
 /* The free week (lib/trial.js, owner decision 2026-11-12), only where the gate is on (a store to pay in, or the dev flag
@@ -61,7 +67,7 @@ const PLANS_LAB = "Pro plans";
 export const CODE_COPY = Object.freeze({ lab: "Have a code?", open: "Have a code?", codeLab: "Your code", redeemPlay: "Redeem in Google Play" });
 export const untilLine = (iso) => { try { return `Pro until ${new Date(iso).toLocaleDateString(undefined, { dateStyle: "long" })}`; } catch { return ""; } };
 
-export default function ProSheet({ onClose, unlocked = false, owned = false, ai = false, cloud = false, gateOn = false, report = false, trialOver = false, store = null, native = false, onOwned, onRestore, ping, promo = null, onHidePromo = null, until = null, onCodeDone = null, refs = null, freeDays = 0 }) {
+export default function ProSheet({ onClose, unlocked = false, owned = false, ai = false, cloud = false, gateOn = false, report = false, trialOver = false, store = null, native = false, onOwned, onRestore, ping, promo = null, onHidePromo = null, until = null, onCodeDone = null, refs = null, freeDays = 0, aiWaiting = false }) {
   const selling = !!(store && store.available) && !owned;
   const [offer, setOffer] = useState(null); // null while the store hasn't answered
   const [pick, setPick] = useState("annual");
@@ -108,7 +114,7 @@ export default function ProSheet({ onClose, unlocked = false, owned = false, ai 
     const r = await buyPro(store, pick, shown);
     if (!live.current) return;
     setBusy(false);
-    if (r.owned) onOwned?.(true);
+    if (r.owned) onOwned?.(true, r.paid === true); // paid: false for a store free trial (its AI waits for the first payment)
     ping?.(r.line);
   };
   const tip = async (id) => {
@@ -126,6 +132,7 @@ export default function ProSheet({ onClose, unlocked = false, owned = false, ai 
     <Sheet id="pro-sheet" title={owned ? t("pro.proIsOn") : trialOver ? TRIAL_COPY.sheetTitle : t("pro.whatProAdds")} onClose={onClose} closeLabel={t("pro.closeWhatProAdds")} className="prosheet">
       {trialOver && !owned && <p className="protrial">{TRIAL_COPY.sheetBody}</p>}
       {owned && until && <p className="prountil">{untilLine(until)}</p>}
+      {owned && aiWaiting && ai && <p className="hint proaiwait" id="pro-ai-waiting">{AI_WAITING}</p>}
       <PromoBanner banner={banner} onHide={onHidePromo} idPrefix="prosheet-promo" />
       {!owned && tiles.length > 0 && (
         <div className="proplanstop">
@@ -145,6 +152,7 @@ export default function ProSheet({ onClose, unlocked = false, owned = false, ai 
           <li key={tv}><span className="prolist-ico" aria-hidden="true"><Icon name={icon} size={16} /></span><span><b>{tv}</b><span className="prolist-d">{d}</span></span></li>
         ))}
       </ul>
+      {!owned && ai && <p className="hint proaipaid" id="pro-ai-paid">{AI_PAID_ONLY}</p>}
       <p className="section-lab proplanned-lab" id="pro-planned">{t("pro.plannedForProNotIn")}</p>
       <ul className="proplanned" aria-labelledby="pro-planned">{PRO_PLANNED.map((tv) => <li key={tv}>{tv}</li>)}</ul>
       <p className="profree">{freeKeepsFor(gateOn)}</p>

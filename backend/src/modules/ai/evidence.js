@@ -110,7 +110,7 @@ export function mountEvidence(router, { client, model, allow, meter = null, onUs
     const gate = meter ? await meter.check(req, "evidence") : null;
     if (gate && !gate.ok) return res.status(gate.status).json(gate.body);
     try {
-      const out = await askWithEvidence(client, model, input.value, { onUsage });
+      const out = await askWithEvidence(client, model, input.value, { onUsage: (u) => { onUsage?.(u); gate?.charge?.(u); } });
       if (out.refused) { console.warn(`[cyra] ai/evidence: model declined (${out.category})`); return res.json({ provider: model, refused: true, answer: "", sources: [] }); }
       if (!out.sources.length || !out.answer) { console.warn(`[cyra] ai/evidence: no sources${out.searchError ? ` (search: ${out.searchError})` : ""}`); return res.status(502).json({ error: "no-sources", searchError: out.searchError }); }
       const usage = gate ? await gate.commit() : undefined;
@@ -119,6 +119,6 @@ export function mountEvidence(router, { client, model, allow, meter = null, onUs
       const kind = e instanceof Anthropic.RateLimitError ? "rate-limited" : e instanceof Anthropic.AuthenticationError ? "bad API key" : e instanceof Anthropic.APIConnectionTimeoutError ? "timed out" : e instanceof Anthropic.APIConnectionError ? "connection error" : e instanceof Anthropic.APIError ? `API ${e.status}` : e?.constructor?.name || "error";
       console.warn(`[cyra] ai/evidence: ${kind} — no answer`);
       res.status(502).json({ error: "no-answer" });
-    }
+    } finally { gate?.end?.(); }
   });
 }

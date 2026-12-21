@@ -7,6 +7,9 @@ would be gated, and the rules every paid feature must follow. The architecture i
 
 ## 1. Where things stand
 
+(History: this section describes the first builds. What is on sale now is in §1a to §1f: a free week, then Pro at
+$9.95 a month or $45.95 a year, with AI for paying customers only.)
+
 This build has one plan, Free, and no way to buy another: there is no paywall, no upgrade prompt, no
 purchase code and no entitlement check over the network (`src/lib/plan.js`). Cyra has no analytics,
 advertising or tracking code. The app calls none of the backend's partner, referral, affiliate or
@@ -79,8 +82,9 @@ countdown or upgrade button, and a dev build (proDev) says it is a test build. R
 ## 1c. Owner decision 2026-11-12: a free week, then Pro to keep logging
 
 Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js`:
-- Everyone gets 7 days of the whole app with saving, counted on the device from the first day in the app
-  (`trialStart`, in the record and in backups). No card, no account.
+- Everyone gets 7 days of all logging and tracking with saving, counted on the device from the first day in the app
+  (`trialStart`, in the record and in backups). No card, no account. The free week never opens a Pro feature, and
+  Pro's AI is not part of it (§1f).
 - After that, without Pro, the health-log setters in `App.jsx` (`guardLog`) refuse any new or changed entry and open
   "Your free week is over". Load, restore, cross-tab adoption and Delete everything use the raw setters.
 - Always free, whatever the plan: opening and reading what she logged, every export (PDF, spreadsheet, encrypted
@@ -119,6 +123,37 @@ Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js
   lists "A detailed doctor report".
 - Without Pro, Patterns → Report shows one card line and "See Pro" (the same sheet as every other Pro part): no
   interruption, no countdown. During the free week it follows the plan, like the other Pro features.
+
+## 1f. Owner decisions 2026-12-20 and 2026-12-21: AI for paying customers only, within a spend budget
+
+- **No AI until she pays.** Pro's AI (Ask with evidence, the weekly write-up, chat, Meal photos: `src/lib/plan.js`
+  `AI_FEATURES`) is not part of the 7-day free week, and not part of the yearly plan's 7-day store trial until the first
+  payment goes through. In the app: `lib/purchase.js` `paidPro` (RevenueCat `periodType` not TRIAL / INTRO) →
+  `planFor(devFlags, owned, paid)` returns `PRO_UNPAID_PLAN` (everything in Pro but the AI); the Pro sheet says "AI
+  unlocks once your first payment goes through." and, where Pro isn't on, "Pro's AI features start with your first
+  payment: they aren't part of the free week or a free trial." (also on the website's pricing). On the server:
+  `backend/src/modules/ai/proStatus.js` asks RevenueCat (`GET /v1/subscribers/{account}`, the account number only;
+  answer kept in memory 10 minutes, nothing on disk) whether the account is in a paid period, or has an active portal
+  grant; anyone else gets `config.ai.trialMonthly` (0 of everything) and a 402 `pro-required`.
+- **Counts for paying accounts (lowered 2026-12-21):** 10 Ask with evidence questions, 40 chat messages, 4 weekly
+  write-ups, 20 meal photos per calendar month (`config.ai.monthly`, `backend/src/modules/ai/usage.js` DEFAULT_MONTHLY).
+- **Spend budget per account per month** (`config.ai.monthlyBudgetUsd`): monthly plan $4.00, yearly plan $1.60, a
+  portal Pro grant $1.60; a plan the server can't verify (RevenueCat not set up, or not answering) gets $1.60, never
+  unlimited. Why: after the stores' 15% the monthly plan nets $8.46 a month and the yearly $3.25 a month; each budget is
+  about half, leaving room for hosting, email, refunds and store prices that differ by country and currency. Each
+  answered request's real cost (the API's reported tokens and web searches × the AI costs page's prices) is added to her
+  month's `ai_usage` row as `spend`. A request is refused BEFORE it runs when spend so far + her running requests + a
+  ceiling for that kind would pass the budget. Ceilings at the configured prices ($4 / $20 per million input / output
+  tokens, $10 per 1000 searches): Ask with evidence $0.33 (8000 output, 30000 input, 5 searches), chat and weekly
+  $0.104 each (4000 output, 6000 input), a meal photo $0.096 (4000 output, 4000 input).
+- **Worst case per account per month:** the budget, plus at most what one request costs beyond its ceiling (a long
+  evidence search that continues past one turn). Without the budget, the counts alone at the ceilings would allow about
+  $9.70 (10 × 0.33 + 40 × 0.104 + 4 × 0.104 + 20 × 0.096), more than the yearly plan brings in. A store free trial and the
+  free week cost $0 in AI. The portal's AI costs page shows the budgets and how many accounts reached theirs this month
+  (a count; "fewer than 10" below 10).
+- **Not covered:** the free "Also ask Cyra's AI when the library has no answer" fallback (`POST /api/ai/ask`) is still
+  open to everyone, signed out too, limited only by the per-address rate limit (20 a minute). It is short (300 output
+  tokens, low effort), but it is AI in the free version; turning it off or making it Pro is an owner decision.
 
 ## 2. The free core, forever
 
@@ -165,10 +200,11 @@ pattern insights are free core, so the sheet's old "Every pattern" line was remo
 the free-forever sentence. The AI write-up and chat follow §6: off by default, her switch, the exact payload shown before
 every send, a pseudonymized summary only (docs/PRIVACY-AUDIT.md "Calm R8").
 
-## 3. Paid extension points (none active)
+## 3. Paid extension points (the entitlements in `src/lib/plan.js`)
 
-Every entitlement below is off or unlimited in this build. Nothing reads them yet except the unit
-tests.
+Every entitlement below is off on the free plan and on in `PRO_PLAN` (what a store purchase or a portal grant unlocks),
+except that `PRO_UNPAID_PLAN` (Pro in a store free trial) keeps the AI ones off (§1f). `pdfExportsPerMonth` stays
+unlimited.
 
 | Entitlement | Free value | What a paid tier could add | Hook | Slice |
 |---|---|---|---|---|

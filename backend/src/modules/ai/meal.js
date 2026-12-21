@@ -131,12 +131,12 @@ export function mountMeal(router, { client, model, allow, meter = null, onUsage 
     const gate = meter ? await meter.check(req, "meal") : null;
     if (gate && !gate.ok) return res.status(gate.status).json(gate.body);
     try {
-      const out = await readMeal(client, model, input.value, { onUsage });
+      const out = await readMeal(client, model, input.value, { onUsage: (u) => { onUsage?.(u); gate?.charge?.(u); } });
       const usage = gate ? await gate.commit() : undefined;
       res.json({ provider: model, ...out, ...(usage ? { usage } : {}) });
     } catch (e) {
       console.warn(`[cyra] ai/meal: ${errorKind(e)} — no answer`);
       res.status(502).json({ error: "no-answer" });
-    }
+    } finally { gate?.end?.(); }
   });
 }

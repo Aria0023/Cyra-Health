@@ -3,7 +3,8 @@
    What is sent: only her typed question, plus the pseudonymized summary of her log (lib/aiSummary.js) if she ticks
    "Include a summary of my log". She sees this exact body in "What Solia Health will send" before every send. A red-flag
    question is answered on this device (lib/askLibrary.js RED_FLAGS) and never sent. The server keeps no question or
-   answer, only how many questions each signed-in account asked this month (the monthly allowance). */
+   answer, only how many questions each signed-in account asked this month and roughly what they cost (the monthly allowance
+   and spend budget; for paying Pro customers only, 2026-12-20). */
 import { monthDay } from "./aiFeatures.js";
 
 /** The sites the server lets the search use, in words (the server's EVIDENCE_DOMAINS, said for people). */
@@ -42,7 +43,7 @@ export const EVIDENCE_COPY = Object.freeze({
   sendLines: (summary) => [
     ["Who answers", `Claude, made by Anthropic, through Solia Health's server. Anthropic's search provider runs the search, only on ${EVIDENCE_SITES}.`],
     ["Summary of your log", summary ? "Included, shown in full below." : "Not included."],
-    ["Kept", "Solia Health's server never keeps the question. It keeps how many questions you asked this month, and a daily total of how much AI processing everyone's requests used together, which isn't linked to you. Anthropic keeps the request for a limited time under its own terms."],
+    ["Kept", "Solia Health's server never keeps the question. It keeps how many questions you asked this month and roughly what they cost, and a daily total of how much AI processing everyone's requests used together, which isn't linked to you. Anthropic keeps the request for a limited time under its own terms."],
   ],
   sourcesLab: "Sources",
   opensIn: "opens in a new tab",
@@ -53,7 +54,9 @@ export const EVIDENCE_COPY = Object.freeze({
   tooMany: "Too many questions in a minute. Wait a moment and try again.",
   signin: "Sign in to ask with evidence. Nothing was sent.",
   limit: (n, date) => `You've asked this month's ${n} questions, so nothing was sent. They start again on ${monthDay(date)}.`,
-  left: (u) => `${Math.max(0, u.limit - u.used)} of ${u.limit} questions left this month.`,
+  limitBudget: (date) => `You've used this month's AI allowance, so nothing was sent. It starts again on ${monthDay(date)}.`,
+  proPaid: "AI unlocks once your first payment goes through. Nothing was sent.",
+  left: (u) => `Up to ${Math.max(0, u.limit - u.used)} of ${u.limit} questions left this month.`,
   noSources: "No sources could be found for that just now, so there's no answer. Try asking it another way.",
   refused: "This one can't be answered here. Please ask your clinician.",
   noAnswer: "No answer came back. Try again in a moment.",

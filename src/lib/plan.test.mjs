@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FREE_PLAN, PLAN, PLAN_FEATURES, DEV_PRO_PLAN, PRO_PLAN, planFor, can, monthKey, exportsUsed, exportsLeft, noteExport } from "./plan.js";
+import { FREE_PLAN, PLAN, PLAN_FEATURES, DEV_PRO_PLAN, PRO_PLAN, PRO_UNPAID_PLAN, AI_FEATURES, aiWaitsForPayment, planFor, can, monthKey, exportsUsed, exportsLeft, noteExport } from "./plan.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1");
@@ -137,4 +137,14 @@ test("the detailed report is part of Pro (and of the QA unlock), never of the fr
   assert.equal(can("detailedReport", PRO_PLAN), true);
   assert.equal(can("detailedReport", DEV_PRO_PLAN), true);
   for (const p of [FREE_PLAN, PRO_PLAN, DEV_PRO_PLAN]) { assert.equal(can("pdfExport", p), true); assert.equal(p.pdfExportsPerMonth, null); }
+});
+
+test("AI is for paying customers only: Pro in a store free trial has everything but the AI; the free plan has none of it", () => {
+  assert.equal(planFor({}, true, false), PRO_UNPAID_PLAN);
+  assert.equal(planFor({}, true, true), PRO_PLAN);
+  assert.equal(planFor({}, false, false), PLAN);
+  assert.equal(planFor({ proDev: true }, true, false), DEV_PRO_PLAN, "the dev unlock stays the dev unlock");
+  for (const f of AI_FEATURES) { assert.equal(can(f, PRO_UNPAID_PLAN), false, f); assert.equal(can(f, PRO_PLAN), true, f); assert.equal(can(f, PLAN), false, f); }
+  for (const f of PLAN_FEATURES.filter((x) => !AI_FEATURES.includes(x))) assert.equal(can(f, PRO_UNPAID_PLAN), can(f, PRO_PLAN), f);
+  assert.equal(aiWaitsForPayment(PRO_UNPAID_PLAN), true); assert.equal(aiWaitsForPayment(PRO_PLAN), false); assert.equal(aiWaitsForPayment(PLAN), false);
 });

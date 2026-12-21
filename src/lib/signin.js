@@ -145,7 +145,7 @@ export const SIGNIN_COPY = Object.freeze({
   signedOutToast: "Signed out. Your log stays on this device.",
   deleteAcct: "Delete account",
   deleteQ: "Delete your Solia Health account?",
-  deleteBody: "This deletes your account from Solia Health's server: your sign-in email, name and how you signed in, your monthly AI use counts, and any feedback you sent with \"It's OK to reply to me\" on. It can't be undone. It doesn't cancel a Pro subscription: cancel that in the App Store or Google Play. Your health log on this device isn't touched; to erase it too, use Delete everything.",
+  deleteBody: "This deletes your account from Solia Health's server: your sign-in email, name and how you signed in, your monthly AI use counts and their estimated cost, and any feedback you sent with \"It's OK to reply to me\" on. It can't be undone. It doesn't cancel a Pro subscription: cancel that in the App Store or Google Play. Your health log on this device isn't touched; to erase it too, use Delete everything.",
   deleteBodyRequired: " To keep using Solia Health afterwards, you'll be asked to sign in again, which makes a new account.",
   deleteGo: "Delete my account",
   deleting: "Deleting…",
@@ -168,7 +168,7 @@ export const SIGNIN_NEWS_COPY = Object.freeze({
   sharedNews: "If you ask for news emails (\"Email me news from Solia Health\"), the server also keeps your account email on its news list, with the day you agreed, until you turn them off in You → Plan & account or delete your account. Your address is never sold, and never shared for advertising. Your health log is never involved.",
   sharedEmail: "With email, our email provider (Resend) delivers a 6-digit code to your address. The code works once, for 10 minutes. News emails, if you ask for them, go to your account email through the email service Solia Health uses to send them.",
   cardHolds: "Your account holds how you sign in, your email and your name if the service shared it, whether you asked for news emails, and any feedback you sent with \"It's OK to reply to me\" on. Your health log stays on this device.",
-  deleteBody: "This deletes your account from Solia Health's server: your sign-in email, name and how you signed in, your monthly AI use counts, any feedback you sent with \"It's OK to reply to me\" on, and your email on the news list, if you asked for news emails. It can't be undone. It doesn't cancel a Pro subscription: cancel that in the App Store or Google Play. Your health log on this device isn't touched; to erase it too, use Delete everything.",
+  deleteBody: "This deletes your account from Solia Health's server: your sign-in email, name and how you signed in, your monthly AI use counts and their estimated cost, any feedback you sent with \"It's OK to reply to me\" on, and your email on the news list, if you asked for news emails. It can't be undone. It doesn't cancel a Pro subscription: cancel that in the App Store or Google Play. Your health log on this device isn't touched; to erase it too, use Delete everything.",
 });
 /** "What signing in shares": SIGNIN_COPY.shared, or with the news list (after the account line, and the email line extended). */
 export const sharedFor = (news = false) => (news ? [SIGNIN_COPY.shared[0], SIGNIN_NEWS_COPY.sharedNews, ...SIGNIN_COPY.shared.slice(1, 4), SIGNIN_NEWS_COPY.sharedEmail, ...SIGNIN_COPY.shared.slice(5)] : SIGNIN_COPY.shared);

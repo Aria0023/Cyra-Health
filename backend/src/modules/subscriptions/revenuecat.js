@@ -10,7 +10,8 @@
 //   v1  POST /v1/subscribers/{app_user_id}/entitlements/{entitlement}/promotional        body { duration }
 //   v1  POST /v1/subscribers/{app_user_id}/entitlements/{entitlement}/revoke_promotionals
 //   v1  GET  /v1/subscribers/{app_user_id}                                    whether the entitlement is active (2026-11-25,
-//                                                                            an organization dashboard's Pro count only)
+//                                                                            an organization dashboard's Pro count only), and
+//                                                                            (2026-12-20) whether it is PAID, for AI access
 //
 // Secrets: REVENUECAT_SECRET_KEY (a secret API key, server only: never in the app, never logged, never sent anywhere but
 // RevenueCat's API host) and REVENUECAT_PROJECT_ID. If RevenueCat's v1 endpoints refuse the v2 key, set
@@ -22,6 +23,9 @@
 
 export const RC_DEFAULT_BASE = "https://api.revenuecat.com";
 export const RC_ENV = Object.freeze({ key: "REVENUECAT_SECRET_KEY", project: "REVENUECAT_PROJECT_ID", entitlement: "REVENUECAT_ENTITLEMENT", v1Key: "REVENUECAT_V1_SECRET_KEY", base: "REVENUECAT_API_BASE" });
+
+/** Pro's two store products (src/lib/pricing.js PRO_PRODUCTS ids; docs/STORE-SETUP.md). */
+export const RC_PRODUCTS = Object.freeze({ monthly: "solia_pro_monthly", annual: "solia_pro_annual" });
 
 /** The durations RevenueCat's v1 promotional call accepts that the portal offers, with their portal labels. */
 export const RC_DURATIONS = Object.freeze({ weekly: "1 week", monthly: "1 month", three_month: "3 months", six_month: "6 months", yearly: "1 year", lifetime: "Lifetime" });
@@ -109,6 +113,35 @@ export function revenueCat({ env = process.env, fetchImpl = globalThis.fetch, ti
       const e = j?.subscriber?.entitlements?.[entitlement];
       if (!e || typeof e !== "object") return false;
       return e.expires_date == null || (typeof e.expires_date === "string" && Date.parse(e.expires_date) > now);
+    },
+    /** Whether this app user's entitlement is active AND paid (2026-12-20, owner decision: AI is for paying customers
+        only; backend/src/modules/ai/proStatus.js) → { active, paid, period, plan }. Nothing from the answer is kept.
+        plan (2026-12-21, the per-account AI spend budget): "monthly" | "annual" (the entitlement's product id, a Google
+        Play "id:base-plan" read by its id) | "grant" (a promotional entitlement, store "promotional" or an rc_promo_
+        product) | "unknown".
+        VERIFY BEFORE GO-LIVE against RevenueCat's API v1 "Get or create a subscriber" docs:
+          subscriber.entitlements[entitlement] { expires_date (null = never), grace_period_expires_date, product_identifier }
+          subscriber.subscriptions[product_identifier] { period_type "normal" | "trial" | "intro", store ("promotional" for
+            a portal grant, which RevenueCat reports with period_type "normal") }
+          subscriber.non_subscriptions[product_identifier] [ … ]  a one-time purchase, which is paid.
+        period: "normal" | "trial" | "intro" | "unknown" (no matching subscription row). Only "trial" and "intro" are not
+        paid yet; "unknown" counts as paid, so a response shape we didn't foresee never takes AI away from a payer. */
+    async proStatus(appUserId, now = Date.now()) {
+      if (!APP_USER_RE.test(String(appUserId))) throw new RcError("not an account id");
+      const j = await call("GET", RC_PATHS.subscriber(appUserId), { secret: v1Key });
+      const sub = j?.subscriber;
+      const e = sub?.entitlements?.[entitlement];
+      if (!e || typeof e !== "object") return { active: false, paid: false, period: "none", plan: "unknown" };
+      const until = [e.expires_date, e.grace_period_expires_date].filter((x) => typeof x === "string").map((x) => Date.parse(x)).filter((t) => !Number.isNaN(t));
+      const active = e.expires_date == null || until.some((t) => t > now);
+      if (!active) return { active: false, paid: false, period: "none", plan: "unknown" };
+      const pid = typeof e.product_identifier === "string" ? e.product_identifier : "";
+      const s = pid && sub?.subscriptions && typeof sub.subscriptions === "object" ? sub.subscriptions[pid] : null;
+      const raw = s && typeof s.period_type === "string" ? s.period_type.toLowerCase() : null;
+      const period = raw === "normal" || raw === "trial" || raw === "intro" ? raw : "unknown";
+      const base = pid.split(":")[0];
+      const plan = (s && String(s.store || "").toLowerCase() === "promotional") || base.startsWith("rc_promo_") ? "grant" : base === RC_PRODUCTS.monthly ? "monthly" : base === RC_PRODUCTS.annual ? "annual" : "unknown";
+      return { active: true, paid: period !== "trial" && period !== "intro", period, plan };
     },
     /** Revokes every promotional grant of the entitlement for this app user (RevenueCat has no per-grant revoke). */
     async revoke(appUserId) {
