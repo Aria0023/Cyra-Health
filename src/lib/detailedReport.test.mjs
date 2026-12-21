@@ -535,3 +535,31 @@ test("rule-based questions: thresholds, reused wording, and the CBT-I night-swea
   assert.ok(under.includes("I marked 7 rough nights in this period. Could we talk about my sleep?"));
   assert.deepEqual(ASK_RULES, { crampsStrong: 6, heavyDays: 3, spread: 7, hfDays: 8, roughNights: 8, sweatsDays: 3 });
 });
+
+test("the question from her strongest pattern skips a topic an earlier question already asks about", () => {
+  const rows = { range: { from: "2026-09-04", to: TODAY }, symptoms: { rows: [], logged: 0 }, cycles: { shown: true, stats: { n: 3, min: 26, max: 35, spread: 9, long: 0 } }, daily: { sleepRough: 0 }, meds: { rows: [] }, pcos: null, glucose: null };
+  const item = (key, ids, first) => ({ key, ids, first });
+  const cramps = item("cycle:before:crm", ["crm"], "Cramps (moderate or strong) came in the 3 days before my period in 5 of my last 6 cycles.");
+  const heavy = item("lately:heavy", ["flow"], "Heavy flow or flooding was logged on 6 days in my last 3 cycles, against 2 in the 3 before.");
+  const sleep = item("next:rough:mood", ["moodLow"], "Days after a rough night lined up with a low mood face more often: 8 of 10 days, against 2 of 12 after a good night.");
+  const flashes = item("next:hf:night", ["hf"], "Days with moderate or strong hot flashes were followed by a rough night more often: 7 of 9, against 2 of 14 after other days.");
+  const spread = item("lately:spread", ["cycle"], "My last 3 cycles ran 24, 31 and 38 days, a 14-day spread; the 3 before ran 27, 28 and 29, a 2-day spread.");
+  const head = item("cycle:before:hda", ["hda"], "Headaches (moderate or strong) came in the 3 days before my period in 5 of my last 6 cycles.");
+  const pats = (qs) => qs.filter((x) => x.startsWith("In my log, "));
+  const sig = { crmStrong: 7, heavy: 4, flood: 0, hfDays: 9, nsDays: 0 };
+  // cramps asked via endometriosis: the next strongest finding, headaches
+  let qs = starterQuestions({ ...rows, signals: { ...sig, heavy: 0 }, affect: { items: [cramps, head] } });
+  assert.deepEqual(pats(qs), ["In my log, headaches (moderate or strong) came in the 3 days before my period in 5 of my last 6 cycles. What could be behind that?"], qs.join(" | "));
+  qs = starterQuestions({ ...rows, signals: { ...sig, crmStrong: 0 }, affect: { items: [heavy, cramps] } });
+  assert.deepEqual(pats(qs), ["In my log, cramps (moderate or strong) came in the 3 days before my period in 5 of my last 6 cycles. What could be behind that?"], "cramps not asked yet, so it may be");
+  qs = starterQuestions({ ...rows, daily: { sleepRough: 9 }, signals: { crmStrong: 0, heavy: 0, flood: 0, hfDays: 0, nsDays: 0 }, affect: { items: [sleep, head] } });
+  assert.ok(pats(qs)[0].startsWith("In my log, headaches"), qs.join(" | "));
+  qs = starterQuestions({ ...rows, peri: true, signals: { crmStrong: 0, heavy: 0, flood: 0, hfDays: 9, nsDays: 0 }, affect: { items: [flashes, spread, head] } });
+  assert.ok(pats(qs)[0].startsWith("In my log, headaches"), "hot flashes (HRT) and cycle spread (perimenopause) already asked: " + qs.join(" | "));
+  // every finding already covered: no pattern question at all
+  qs = starterQuestions({ ...rows, signals: { ...sig, hfDays: 0 }, affect: { items: [cramps, heavy] } });
+  assert.deepEqual(pats(qs), []);
+  // nothing covered: the strongest one, as before
+  qs = starterQuestions({ ...rows, signals: { crmStrong: 0, heavy: 0, flood: 0, hfDays: 0, nsDays: 0 }, affect: { items: [cramps, head] } });
+  assert.ok(pats(qs)[0].startsWith("In my log, cramps"));
+});

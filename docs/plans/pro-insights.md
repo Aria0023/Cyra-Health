@@ -115,7 +115,7 @@ Safety lines where a pattern touches a red flag (reused where the app already ha
     you consider?" (Report screen script);
   - 8+ rough nights → "I marked N rough nights in this period. Could I be referred for CBT-I?" (askLibrary; with night
     sweats logged on 3+ days: "…, and are my night sweats part of why I'm not sleeping?");
-  - the strongest pattern worth discussing → "In my log, {pattern in first person}. What could be behind that?";
+  - the strongest pattern worth discussing whose topic no earlier question already asks about (cramps via endometriosis, heavy flow via iron, sleep via CBT-I, hot flashes via hormone therapy, cycle spread via perimenopause; lib/detailedReport.js patternTopics), else none → "In my log, {pattern in first person}. What could be behind that?";
   - then the existing starters (top symptom, PCOS long cycles, what she's taking), then the follow-up.
 - The free one-page Appointment PDF is unchanged.
 

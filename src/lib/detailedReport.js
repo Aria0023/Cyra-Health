@@ -353,20 +353,44 @@ function glucosePart(glucose, unit, months, range) {
 /* ---------- "Questions to ask": starters drawn from the counts, each a question, never advice ---------- */
 /** The starter questions for a model's sections (at most STARTERS_MAX, the last always Q_FOLLOW_UP). She can edit,
     remove or replace every one before the file is made; nothing here says what a count means. */
+/** The topics a "What's affecting me" item is about, in the terms of the rule-based questions above it: cramps (Q_ENDO),
+    heavy flow (Q_HEAVY), cycle lengths (Q_PERI), hot flashes (Q_HRT), sleep and night sweats (Q_CBTI). */
+export function patternTopics(item) {
+  const ids = item && Array.isArray(item.ids) ? item.ids : [], key = item && typeof item.key === "string" ? item.key : "";
+  const t = new Set();
+  if (ids.includes("crm")) t.add("cramps");
+  if (ids.includes("flow")) t.add("heavy");
+  if (ids.includes("cycle")) t.add("cycle");
+  if (ids.includes("hf")) t.add("flashes");
+  if (ids.includes("ns")) t.add("sweats");
+  if (ids.includes("slp") || key.startsWith("next:rough:") || key.startsWith("next:sleepH:") || key.endsWith(":night")) t.add("sleep");
+  return t;
+}
+/** Her strongest pattern whose topic no earlier question in the list already asks about, or null. */
+export function patternPick(items, covered) {
+  for (const it of Array.isArray(items) ? items : []) if (![...patternTopics(it)].some((x) => covered.has(x))) return it;
+  return null;
+}
+
 export function starterQuestions({ range, symptoms, cycles, daily, meds, pcos, glucose, signals = null, peri = false, affect = null }) {
   const out = [];
+  const covered = new Set();
   const sg = signals || { crmStrong: 0, heavy: 0, flood: 0, hfDays: 0, nsDays: 0 };
   const R = ASK_RULES;
   // red flags first: heavy flow, then pain that limits days
-  if (sg.heavy >= R.heavyDays || sg.flood > 0) out.push(Q_HEAVY(sg.heavy));
-  if (sg.crmStrong >= R.crampsStrong) out.push(Q_ENDO(sg.crmStrong));
+  if (sg.heavy >= R.heavyDays || sg.flood > 0) { out.push(Q_HEAVY(sg.heavy)); covered.add("heavy"); }
+  if (sg.crmStrong >= R.crampsStrong) { out.push(Q_ENDO(sg.crmStrong)); covered.add("cramps"); }
   const top = symptoms.rows[0];
   const range2 = cycles.shown && cycles.stats && cycles.stats.n >= 2 && cycles.stats.spread > 0;
-  if (peri && range2 && cycles.stats.spread >= R.spread) out.push(Q_PERI(cycles.stats.min, cycles.stats.max));
-  if (peri && sg.hfDays >= R.hfDays) out.push(Q_HRT);
+  if (peri && range2 && cycles.stats.spread >= R.spread) { out.push(Q_PERI(cycles.stats.min, cycles.stats.max)); covered.add("cycle"); }
+  if (peri && sg.hfDays >= R.hfDays) { out.push(Q_HRT); covered.add("flashes"); }
   const rough = daily.sleepRough;
-  if (rough >= R.roughNights) out.push(Q_CBTI(rough, sg.nsDays >= R.sweatsDays));
-  const pq = affect && affect.items.length ? patternQuestion(affect.items[0]) : null;
+  if (rough >= R.roughNights) {
+    const sweats = sg.nsDays >= R.sweatsDays;
+    out.push(Q_CBTI(rough, sweats)); covered.add("sleep"); if (sweats) covered.add("sweats");
+  }
+  // her strongest pattern as a question, unless its topic is already asked above: then the next strongest that isn't
+  const pq = affect && affect.items.length ? patternQuestion(patternPick(affect.items, covered)) : null;
   if (pq) out.push(pq);
   if (top) out.push(`I logged ${top.label.toLowerCase()} on ${top.days} of the ${plural(symptoms.logged, "day")} I logged between ${fmtDay(range.from)} and ${fmtDayY(range.to)}. What could be behind it?`);
   if (range2 && !(peri && cycles.stats.spread >= R.spread)) out.push(`My cycles in this period ranged from ${cycles.stats.min} to ${cycles.stats.max} days. What do you make of that range?`);
