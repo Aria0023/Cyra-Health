@@ -1,4 +1,5 @@
 import CycleList from "../components/CycleList.jsx";
+import CycleStats from "../components/CycleStats.jsx";
 import Details from "../components/Details.jsx";
 import { Card, EmptyNote } from "../components/ui/index.js";
 import { MODULES, MODULE_FRAMING, longCycleCount, sourcesOf } from "../lib/modules.js";
@@ -12,7 +13,7 @@ import { SIGNAL_COPY, RISE } from "../lib/signals.js";
    PCOS module on (calm R4, plan §7): a card above the list counts cycles longer than 35 days among her finished ones.
    Solia C (readability): a big number + label, one calm line (long cycles are part of the pattern, not mistakes), and
    the guideline's definition and its source behind "What counts as long" and "Source". Counts only; never a verdict. */
-export default function CyclesScreen({ cyc, stage, onUse, pcosOn = false, lens = [], marks = null, ttc = false }) {
+export default function CyclesScreen({ cyc, stage, onUse, pcosOn = false, lens = [], marks = null, ttc = false, stats = null }) {
   const rows = cyc?.rows || [];
   const P = MODULES.pcos;
   const m = (lens || []).filter((x) => Number.isFinite(x)).length;
@@ -38,6 +39,8 @@ export default function CyclesScreen({ cyc, stage, onUse, pcosOn = false, lens =
           </Details>
         </Card>
       )}
+      {/* Cycle statistics (spec §6.2b): the typical cycle, variation, typical period and the flow by period day. */}
+      {(rows.length > 0 || cyc?.current) && <CycleStats stats={stats} />}
       {rows.length > 0 || cyc?.current
         ? <Card className="cyclespage" tint="body" icon="calendar" eyebrow={cyc.pending ? t("cycles.unusual", { pending: cyc.pending, v1: cyc.pending === 1 ? "looks" : "look" }) : t("cycles.newestFirst")} title={t("cycles.cycleLengths")} level={2}>
             <CycleList cyc={cyc} peri={stage === "peri"} onUse={onUse} marks={marks} />

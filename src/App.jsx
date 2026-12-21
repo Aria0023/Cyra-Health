@@ -206,6 +206,7 @@ import { getNews, putNews, sessionHasEmail, keepNewsAsk, newsAskOnLoad, wantsNew
 import AFFILIATES from "./config/affiliates.json";
 import YouScreen from "./screens/YouScreen.jsx";
 import CyclesScreen from "./screens/CyclesScreen.jsx";
+import { cycleStats, trendSeries } from "./lib/cycleStats.js";
 import LogSheet from "./components/LogSheet.jsx";
 import BodyLog from "./components/BodyLog.jsx";
 import { SleepSheet, MoveSheet, MedsSheet, WeightSheet, PcosSheet, MealsSheet, fmtDay as shortDay } from "./components/BodySheets.jsx";
@@ -3430,6 +3431,7 @@ export default function CyraDemo() {
         timeline={isMeno ? null : cycleTimeline({ rows: cyc.rows, current: cyc.current, sorted: ins.sorted, expected: pred ? pred.center : null, pcosOn: pcosHere, todayIso })}
         rings={{ body, mind, hero: { title: hero.kind === "cycle" || hero.kind === "long" ? "Cycle" : hero.kind === "meno" ? "Last period" : "Today", value: hero.value, center: hero.center, sub: hero.sub }, inputs: ringInputs({ body, mind, cycle: cycleLine }) }}
         cards={cards} checked={found ? found.checked : []} weekly={weekly}
+        trends={trendSeries({ entries: ins.sorted, bodyLog, todayIso, fertOn, tempUnit, wear: wearOn && wearData.length ? wearData.filter((m) => m && typeof nightSkips[m.date] !== "string") : null })}
         onStart={(id) => { setExperiments((s) => startExperiment(s, id, todayIso)); ping("Experiment started. Tick the days you do it on Home."); focusSel([".wrexp"]); }}
         onSkip={() => { setExperiments((s) => skipWeek(s, wk.key)); ping("Skipped for this week"); focusSel([".wrexp"]); }}
         onPractice={(id) => openPractice(id)} onPro={() => setProOpen(true)}
@@ -3586,7 +3588,7 @@ export default function CyraDemo() {
             {appIs("cal") && (
               <CalendarScreen pred={pred} predWhy={predWhy} cyc={cyc} onCycles={() => showView("cycles")} stage={stage} isMeno={isMeno} days={days} symIds={symIds} symMap={symMap} dayScore={scoreDay} scoreColor={scoreColor} scoreInk={scoreInk} scoreLabel={scoreLabel} todayIso={todayIso} selDay={selDay} setSelDay={setSelDay} onEdit={startEdit} fertOn={fertOn} tempUnit={tempUnit} mealLine={mealsHere ? (iso) => mealDayWords(bodyLog, iso) : null} ttc={!!ttc} />
             )}
-            {appIs("cycles") && <CyclesScreen cyc={cyc} stage={stage} onUse={setCycleUse} pcosOn={pcosHere} lens={ins.lens} marks={signals ? signals.marks : null} ttc={ttc} />}
+            {appIs("cycles") && <CyclesScreen cyc={cyc} stage={stage} onUse={setCycleUse} stats={cycleStats({ sorted: ins.sorted, starts: ins.starts, cycles: ins.cycles, flags: cycleFlags })} pcosOn={pcosHere} lens={ins.lens} marks={signals ? signals.marks : null} ttc={ttc} />}
             {appIs("patterns") && patternsView()}
             {appIs("report") && <ReportScreen ins={ins} lens6={cyc.lens6} stage={stage} stageName={stageName} buildEmail={buildEmail} ping={ping} showTable={showTable} setShowTable={setShowTable} potsOn={potsTab && potsOk} todayIso={todayIso} appt={upcoming[0] || null} daysUntil={daysUntil} goTab={goTab} setShowAppts={setShowAppts} scoreOn={scoreOn} scoreColor={scoreColor} scheme={scheme} fert={ttc && fertOn ? { unit: tempUnit } : null} buildVisit={buildVisit} pdfLeft={pdfLeft} onPdfMade={onPdfMade} pdfLimit={PLAN.pdfExportsPerMonth} onHandoff={holdLock} mealsK={mealsHere ? mealCounts(bodyLog, addDays(todayIso, -29), todayIso).notes : 0}
               buildSummary={buildClinician} hasName={!!firstName} accentHex={(stagePal || orgUi.theme).primary} questions={visitQuestions} setQuestions={setVisitQuestions}

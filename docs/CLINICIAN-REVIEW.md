@@ -1138,3 +1138,15 @@ The app's own lines around each summary:
 - Shortened here. The full topic is on MedlinePlus.gov.
 - Placeholder note (QA builds only, and only with a placeholder data file; none is bundled now): Not the real summary yet. The National Library of Medicine's text replaces this when the app is built.
 - Status: Awaiting clinician sign-off
+
+## Cycle statistics and trends (2026-12-21; src/lib/cycleStats.js, components/CycleStats.jsx, components/Trends.jsx)
+Counts and medians from her own log, shown on Body → Cycles and Patterns. No verdict, no normal range, no advice.
+- Figures: Typical cycle (median length), Variation (longest minus shortest), Typical period (median count of logged period days), each over the cycles the prediction uses.
+- Flow through your period: the usual flow level she logged on each day of her period.
+- Your trends: sleep hours, the Pain scale, basal temperature (fertility signs on), resting heart rate and night temperature from a connected device. Weight is never charted and there is no BMI.
+- The typical cycle and typical period are medians: the middle value, so one odd cycle does not pull them.
+- They use the same cycles as your predictions: your last six finished cycles of 15 to 120 days, minus any you left out.
+- A period day is a day you logged bleeding heavier than spotting. Days brought in from another app count too.
+- These describe your own log. They are not a diagnosis and not a forecast.
+- Appointment PDF line: Period length: typically N days logged (range A–B, over M cycles).
+- Status: Awaiting clinician sign-off

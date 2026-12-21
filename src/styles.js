@@ -1138,6 +1138,28 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .twobar-track i { display:block; height:100%; border-radius:var(--r-pill); background:var(--fc); transform-origin:left; animation:cy-grow 600ms var(--ease-std) both; }
 .twobar-row.other .twobar-track i { background:color-mix(in srgb, var(--fc) 42%, var(--card)); }
 /* Soft-ramp bars and sparklines (the dev gallery and later charts). */
+/* Cycle statistics and trends (spec §6.2b): figures in the number face; bars and lines take data-viz colours only (--soft-*, --fam-*). */
+.cstats { display:grid; grid-template-columns:repeat(auto-fit, minmax(96px, 1fr)); gap:10px; margin:4px 0 8px; }
+.cstat { margin:0; padding:10px 12px; border-radius:var(--r-chip); background:color-mix(in srgb, var(--primary) 7%, var(--card)); border:1px solid var(--line); }
+.cstat dt { font-size:var(--fs-xs); font-weight:700; color:var(--soft); }
+.cstat dd { margin:4px 0 0; }
+.cstat-n { font:600 30px/1 var(--ff-num); color:var(--primary-text); }
+.cstat-u { font-size:var(--fs-sm); font-weight:600; }
+.cstat-sub { display:block; margin-top:3px; font-size:var(--fs-xs); color:var(--soft); line-height:1.35; }
+.cflow { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+.cflow-h, .trend-h { margin:0 0 2px; font:700 var(--fs-md, 15px)/1.3 var(--ff-body); color:var(--ink); }
+.cflowbars { list-style:none; display:flex; align-items:flex-end; gap:6px; margin:10px 0 4px; padding:0; }
+.cflowbars li { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.cflowbar { display:flex; align-items:flex-end; justify-content:center; width:100%; height:72px; }
+.cflowbar i { display:block; width:100%; max-width:30px; border-radius:6px 6px 3px 3px; background:var(--soft-2); }
+.cflowbar i.s1 { background:var(--soft-1); } .cflowbar i.s3 { background:var(--soft-3); } .cflowbar i.s4 { background:var(--soft-4); }
+.cflow-lab { font-size:11px; font-weight:700; color:var(--ink); text-align:center; line-height:1.2; overflow-wrap:anywhere; }
+.cflow-day { font-size:11px; color:var(--soft); white-space:nowrap; }
+.trendseg { margin:10px 0 12px; }
+.trend-unit { font-weight:500; font-size:var(--fs-xs); color:var(--soft); }
+.trendsvg { display:block; width:100%; height:auto; margin:6px 0 4px; overflow:visible; }
+.trend-grid { stroke:var(--line); stroke-width:1; }
+.trend-ax { font:500 10px var(--ff-body); fill:var(--soft); }
 .softbars { display:flex; align-items:flex-end; gap:5px; height:56px; }
 .softbars i { flex:1; border-radius:6px 6px 3px 3px; background:var(--soft-2); }
 .softbars i.s1 { background:var(--soft-1); } .softbars i.s3 { background:var(--soft-3); } .softbars i.s4 { background:var(--soft-4); }
