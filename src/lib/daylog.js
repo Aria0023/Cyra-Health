@@ -10,7 +10,7 @@
 
    The tracked list (trackedIds: the library plus what she added, hidden ones included) is what every insight,
    chart, calendar card, report row and the doctor email runs on, so hiding a chip never hides what she logged. */
-import { SYM, PSYM, GSYM } from "./constants.js";
+import { SYM, PSYM, GSYM, XSYM } from "./constants.js";
 
 export const STAGE_LIB = Object.freeze({ periods: PSYM, peri: SYM, preg: GSYM });
 const STAGE_IDS = Object.freeze(["periods", "peri", "preg"]);
@@ -20,11 +20,14 @@ const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const plain = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 const libOf = (stage) => (typeof stage === "string" && has(STAGE_LIB, stage) ? STAGE_LIB[stage] : null);
 
+/** The extra symptoms (constants.js XSYM): in neither library, addable in both stages. */
+export const EXTRA_IDS = Object.freeze(Object.keys(XSYM));
 /** The ids of the other stage's library that this stage's library lacks (what "Add from the … list" offers):
-    periods → hf, ns, fog, slp, ach, dry, pal, anx, itc; peri → crm, blo, ten, acn, bak, nau, cra; any other → []. */
+    periods → hf, ns, fog, slp, ach, dry, pal, anx, itc; peri → crm, blo, ten, acn, bak, nau, cra; then, for both,
+    the extra symptoms (ovp, urg, brn, lmp); any other → []. */
 export function borrowable(stage) {
-  if (stage === "periods") return Object.keys(SYM).filter((id) => !has(PSYM, id));
-  if (stage === "peri") return Object.keys(PSYM).filter((id) => !has(SYM, id));
+  if (stage === "periods") return [...Object.keys(SYM).filter((id) => !has(PSYM, id)), ...EXTRA_IDS];
+  if (stage === "peri") return [...Object.keys(PSYM).filter((id) => !has(SYM, id)), ...EXTRA_IDS];
   return [];
 }
 

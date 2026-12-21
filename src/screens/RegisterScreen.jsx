@@ -11,6 +11,7 @@ import { reduceMotion } from "../lib/motion.js";
 import { paletteFor } from "../lib/appearance.js";
 import { localDay } from "../lib/engine.js";
 import { stageCardsFor, ORG_COPY } from "../lib/org.js";
+import DueFromPeriod from "../components/DueFromPeriod.jsx";
 import { REG_STAGE, STAGE_LABELS, STEP_COPY, CYCLE_LENS, PCOS_ANSWERS, regSteps, missingFor, dueDateBounds, toggleStage, primaryStage, cleanStages, stageSummary } from "../lib/onboarding.js";
 import { MODULE_FRAMING } from "../lib/modules.js";
 import { IBadge } from "../components/ui/index.js";
@@ -208,6 +209,14 @@ export default function RegisterScreen({ reg, setReg, regStep, setRegStep, regTo
           <p className="lab" id={labId("due")}>{t("onb.whenIsYourBabyDue")}</p>
           <input className="inp" type="date" aria-labelledby={labId("due")} min={b.min} max={b.max} value={reg.dueDate} onChange={(e) => rup("dueDate", e.target.value)} />
           <p className="rfoot">{t("onb.notSureYetLeaveIt")}</p>
+          <DueFromPeriod idp="reg-due" todayIso={localDay()} onDue={(d) => rup("dueDate", d)} />
+          {/* A Clue download holds her due date (2026-12-21, lib/importHistory.js readDownload): offered while the field is empty. */}
+          {history && (
+            <>
+              <button type="button" className="ghostbtn quiet" aria-expanded={histOpen} aria-controls="reg-history" onClick={() => setHistOpen((v) => !v)}>{t("imp.onbToggle")}</button>
+              <div id="reg-history" className="plaincard reghistory" hidden={!histOpen}>{histOpen && <ImportHistory {...history} idp="reg-imp" level={2} due={{ wanted: !reg.dueDate, onSet: (d) => rup("dueDate", d) }} />}</div>
+            </>
+          )}
         </>
       )}
 

@@ -16,7 +16,10 @@ import { cleanGlucoseLog } from "./glucose.js";
 import { localDay, isPeriodDay, cycleStarts, cycleSpans, cleanCycleFlags } from "./engine.js";
 import { PALETTES, CADENCE, FLOW, DISCHARGE, ODOR, BODYODOR, RELATIONSHIP, INTIMACY, AFTER } from "./constants.js";
 import { cleanSymPrefs, NOTE_MAX } from "./daylog.js";
+import { isKickSession, isKickRun, KICK_SESSIONS_MAX } from "./pregnancy.js";
 import { cleanFert, cleanFertPrefs } from "./fertility.js";
+import { moreProblems, APPT_KIND_IDS } from "./dayMore.js";
+import { ROADMAP_IDS, PLAN_STATUSES, isTime } from "./schedule.js";
 import { cleanModules } from "./modules.js";
 import { cleanHomeTiles } from "./home.js";
 import { cleanBodyLog, cleanLabs, cleanBodyPrefs } from "./bodylog.js";
@@ -57,6 +60,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @property {Med[]} meds [record] What I'm trying.
  * @property {Object<string, Object<string, boolean>>} medLog [record] taken / not taken, by local day then med id.
  * @property {Appt[]} appts [record] appointments.
+ * @property {boolean} [planRemind] [record] lib/schedule.js (2026-12-21): phone reminders for scheduled things and the care roadmap; off until she turns it on.
  * @property {Object<string, string>} journal [record] journal text by local day.
  * @property {Object<string, Object>} wearSources [record] wearable connections by source id (a restore brings them back unconfirmed). Passive tracking S1 (lib/sources.js): an entry may carry `prefer` (the metrics this source is the preferred one for), `paused` (true: not synced) and `lastSync` (ms of its last good sync).
  * @property {WearRow[]} wearData [record] daily wearable readings: one row per wake day and source; never an intraday series (backupCopy strips any `series` / `samples` field).
@@ -148,6 +152,13 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @property {"neg"|"pos"} [opk] ovulation (LH) test result (L7); absent means not tested.
  * @property {number} [bbt] basal body temperature in °C, 34–40, at most 3 decimals (L7); absent when not logged.
  *   On the device and in backups only; never in weekly counts, Ask or the doctor email.
+ * @property {"neg"|"pos"} [ptest] pregnancy test result (lib/dayMore.js); absent means not tested.
+ * @property {"taken"|"late"|"missed"} [pill] the daily pill check (lib/dayMore.js); absent means not answered.
+ * @property {"protected"|"unprotected"|"withdrawal"} [sex] sex that day (lib/dayMore.js); absent when not logged.
+ * @property {string[]} [unwell] feeling unwell: 1+ distinct UNWELL ids in list order (lib/dayMore.js); absent when not logged.
+ * @property {string[]} [tags] her own tags: 1–6 distinct tags of 1–24 characters (lib/dayMore.js cleanTags); absent when none.
+ *   These five are on the device and in backups only; never in weekly counts, a partner message, Ask, the AI summary
+ *   or the doctor summary.
  * @property {"import"} [src] set only on a day brought in from another app's export (lib/importHistory.js): the entry
  *   then holds date, sym {}, period and flow and nothing else. It counts for cycles and predictions, never as a
  *   check-in (engine isImported). The check-in form saves an edited day without it.
@@ -158,6 +169,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @typedef {Object} PregEntry
  * @property {Object<string, 0|1|2|3>} sym severity by pregnancy symptom id (GSYM).
  * @property {number} [kicks] kicks counted that day, an integer ≥ 0.
+ * @property {{at: string, n: number, mins: number}[]} [kickSessions] timed counts of 10 movements that day (lib/pregnancy.js): start "HH:MM", movements 1–10, whole minutes 0–720; at most 8.
  * @property {{fatigue?: number, pain?: number, moodq?: number, stress?: number}} [scales] each 0–10.
  * @property {string|null} [odor] ODOR id.
  * @property {string|null} [bodyOdor] BODYODOR id.
@@ -223,12 +235,12 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  *  Registration answers plus Settings → About you (L11). dueDate: "" or YYYY-MM-DD (Pregnant only; drives the week). name and email are absent in Anonymous Mode.
  *  pcos (calm R2): the optional "Living with PCOS?" answer (My Cycle, Trying to conceive, Perimenopause), null when not picked. */
 /** @typedef {{id: number|string, name: string, kind: string, started: string}} Med What I'm trying: started is YYYY-MM-DD. */
-/** @typedef {{id?: number|string, date: string, who: string, note: string}} Appt */
+/** @typedef {{id?: number|string, date: string, who: string, note: string, kind?: string, status?: string, time?: string, plan?: string}} Appt kind: an optional APPT_KINDS id (lib/dayMore.js); absent when not chosen. lib/schedule.js (2026-12-21): status "done" | "skip" (absent = still scheduled), time "HH:MM" (optional), plan = the care-roadmap item this entry marks (constants.js PRENATAL id). All three absent on older records. */
 /** @typedef {{closeness?: number, desire?: number, friction?: number, load?: number, intimacy?: string|null, after?: string|null}} ConnEntry scales 0–10; intimacy an INTIMACY id, after an AFTER id. */
 /** @typedef {{date: string, temp: number|null, rhr: number|null, hrv: number|null, sleep: number|null, sourceId?: string, demo?: boolean}} WearRow one wake day from one source (lib/signals.js reads these; no intraday series). */
 /** @typedef {{day: string, stage: "periods"|"preg"|"peri", byDay?: Object<string, string[]>, events: string[]}} PulseQueue byDay: flags per local day (lib/pulse.js); events is their union; an older queue has no byDay. */
 /** @typedef {{week: string, keys: string[]}} PulseSent keys are "stage|event". */
-/** @typedef {{day: string, n: number}} KickTally */
+/** @typedef {{day: string, n: number, sessions?: {at: string, n: number, mins: number}[], run?: {start: number, n: number}}} KickTally run: a timed count in progress (start in ms, 0–9 counted so far), kept so it survives closing the app. */
 
 /* ======================= version and migration ======================= */
 
@@ -317,7 +329,7 @@ export function migrate(raw, { version = RECORD_VERSION, steps = MIGRATIONS } = 
    device has seen as a guest) and guestNote (the day Home last showed the guest line) are device-only, never in a backup.
    mealCardOff (2026-11-26, lib/mealPhoto.js) is true once she hides the Body tab's "Meal photos" card: device-only and
    never in a backup. */
-export const PERSISTED = Object.freeze(["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays"]);
+export const PERSISTED = Object.freeze(["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays", "planRemind"]);
 /* Per-device choices a restored backup never overrides: sharing counts and asking the AI
    are consents given on this device; terraOff is this device's unfinished disconnects;
    lastBackupAt is the local day this device last made a backup (a date, nothing about her
@@ -442,7 +454,7 @@ function dayEntryProblems(d, p) {
   if (d.sleepQ !== undefined && d.sleepQ !== null && !SLEEP_Q.includes(d.sleepQ)) out.push(`${p}.sleepQ: expected good, fair or poor, got ${show(d.sleepQ)}`);
   if (d.period !== undefined && typeof d.period !== "boolean") out.push(`${p}.period: expected true or false, got ${show(d.period)}`);
   out.push(...pickProblems(d, p, "flow", FLOW), ...pickProblems(d, p, "disch", DISCHARGE), ...pickProblems(d, p, "odor", ODOR), ...pickProblems(d, p, "bodyOdor", BODYODOR));
-  out.push(...fertProblems(d, p));
+  out.push(...fertProblems(d, p), ...moreProblems(d, p, show));
   if (d.src !== undefined && d.src !== "import") out.push(`${p}.src: expected "import" or nothing, got ${show(d.src)}`);
   return out;
 }
@@ -459,10 +471,13 @@ const daysRule = (v, p) => {
   });
   return out;
 };
+/* Timed kick counts (2026-12-21): absent, or at most KICK_SESSIONS_MAX well-formed sessions. */
+const kickSessionProblems = (v, p) => (v === undefined || (Array.isArray(v) && v.length <= KICK_SESSIONS_MAX && v.every(isKickSession)) ? [] : [`${p}: expected up to ${KICK_SESSIONS_MAX} timed counts { at: "HH:MM", n: 1–10, mins: 0–720 }, got ${show(v)}`]);
 const pregEntryProblems = (e, p) => {
   if (!isObj(e)) return [`${p}: expected a pregnancy entry, got ${show(e)}`];
   const out = [...symProblems(e.sym, `${p}.sym`), ...scalesProblems(e.scales, `${p}.scales`), ...noteProblems(e, p)];
   if (e.kicks !== undefined && !isCount(e.kicks)) out.push(`${p}.kicks: expected a whole number ≥ 0, got ${show(e.kicks)}`);
+  out.push(...kickSessionProblems(e.kickSessions, `${p}.kickSessions`));
   out.push(...pickProblems(e, p, "odor", ODOR), ...pickProblems(e, p, "bodyOdor", BODYODOR));
   return out;
 };
@@ -487,6 +502,10 @@ const apptProblems = (a, p) => {
   const out = [...isoProblem(a.date, `${p}.date`)];
   if (typeof a.who !== "string") out.push(`${p}.who: expected text, got ${show(a.who)}`);
   if (typeof a.note !== "string") out.push(`${p}.note: expected text, got ${show(a.note)}`);
+  if (has(a, "kind") && a.kind !== undefined && !APPT_KIND_IDS.includes(a.kind)) out.push(`${p}.kind: expected ${listWords(APPT_KIND_IDS)} or nothing, got ${show(a.kind)}`);
+  if (has(a, "status") && a.status !== undefined && !PLAN_STATUSES.includes(a.status)) out.push(`${p}.status: expected "done", "skip" or nothing, got ${show(a.status)}`);
+  if (has(a, "time") && a.time !== undefined && !isTime(a.time)) out.push(`${p}.time: expected HH:MM or nothing, got ${show(a.time)}`);
+  if (has(a, "plan") && a.plan !== undefined && !ROADMAP_IDS.includes(a.plan)) out.push(`${p}.plan: expected a care-roadmap item id or nothing, got ${show(a.plan)}`);
   return out;
 };
 const wearRowProblems = (r, p) => {
@@ -524,6 +543,8 @@ export const RULES = Object.freeze({
   meds: listRule(medProblems, "medications"),
   medLog: byDayRule((e, p) => (isObj(e) ? Object.keys(e).filter((k) => typeof e[k] !== "boolean").map((k) => `${p}.${k}: expected true or false, got ${show(e[k])}`) : [`${p}: expected taken (true / false) by medication id, got ${show(e)}`]), "medication days"),
   appts: listRule(apptProblems, "appointments"),
+  // lib/schedule.js: "Remind me on this phone" for scheduled things and the care roadmap. Absent on older records (off).
+  planRemind: (v, p) => (v === undefined ? [] : boolRule(v, p)),
   journal: byDayRule((e, p) => stringRule(e, p), "journal text"),
   wearSources: wearSourcesRule,
   wearData: listRule(wearRowProblems, "wearable rows"),
@@ -567,7 +588,7 @@ export const RULES = Object.freeze({
     return out;
   },
   terraOff: (v, p) => (Array.isArray(v) ? [] : [`${p}: expected a list, got ${show(v)}`]),
-  kickTally: (v, p) => (v === null || (isObj(v) && isIso(v.day) && isCount(v.n)) ? [] : [`${p}: expected null or { day: YYYY-MM-DD, n: a whole number ≥ 0 }, got ${show(v)}`]),
+  kickTally: (v, p) => (v === null ? [] : isObj(v) && isIso(v.day) && isCount(v.n) ? [...kickSessionProblems(v.sessions, `${p}.sessions`), ...(v.run === undefined || isKickRun(v.run) ? [] : [`${p}.run: expected a timed count { start: ms, n: 0–9 }, got ${show(v.run)}`])] : [`${p}: expected null or { day: YYYY-MM-DD, n: a whole number ≥ 0 }, got ${show(v)}`]),
   // The POTS add-on: its deeper shape is lib/pots.js cleanPots's job (a pots whose v is not 1 is valid and locked).
   pots: objectRule,
   lastBackupAt: isoOrNullRule,
@@ -703,3 +724,9 @@ export function phaseOf(stage, stageName) {
 export function daysLogged({ stage, days, pregLog } = {}) {
   return stage === "preg" ? Object.keys(pregLog || {}).length : (Array.isArray(days) ? days.length : 0);
 }
+
+/* Autosave timing: a write waits SAVE_QUIET ms for the changes to settle, but changes that keep
+   coming (steady taps on the kick counter) can hold it back SAVE_MAX_WAIT ms at most. `since` is
+   when the oldest change not yet written was made. */
+export const SAVE_QUIET = 400, SAVE_MAX_WAIT = 1500;
+export const saveDelay = (since, now) => Math.max(0, Math.min(SAVE_QUIET, SAVE_MAX_WAIT - (now - since)));

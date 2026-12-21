@@ -268,9 +268,23 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .pregfill { height:100%; background:linear-gradient(90deg,var(--accent),var(--primary)); }
 .kickrow { display:flex; gap:10px; align-items:stretch; margin-bottom:12px; }
 .kickcard .kickrow { margin-bottom:0; } .kickcard .section-lab { margin-top:0; }
+.kicksheet .cta.cta-kick { min-height:64px; font-size:18px; }
 .cta.cta-kick { background:color-mix(in srgb, var(--primary) 12%, var(--card)); color:var(--primary); border:1.5px solid var(--primary); }
 .kickcount { display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--card); border:1px solid var(--line); border-radius:var(--r-card); padding:6px 16px; }
 .kickcount b { font-family:var(--ff-num); font-size:20px; color:var(--primary); } .kickcount span { font-size:10.5px; color:var(--soft); }
+/* Pregnancy (2026-12-21): the timed count of 10 movements under the kick counter, the reduced-movement line, the
+   "add your due date" card and the due-date-from-last-period helper. UI colours only. */
+.kicktimed { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+.kicktimed .hint { margin:0 0 8px; }
+.kickbtn { min-height:44px; width:100%; padding:10px 14px; border-radius:var(--r-inner); border:1.5px solid var(--primary); background:transparent; color:var(--primary); font:inherit; font-weight:600; font-size:var(--fs-sm); cursor:pointer; }
+.kickrun { margin:0 0 8px; font-size:var(--fs-sm); color:var(--ink); } .kickrun b { font-family:var(--ff-num); color:var(--primary); margin-right:6px; }
+.kicklist { list-style:none; margin:4px 0 6px; padding:0; font-size:var(--fs-sm); color:var(--ink); } .kicklist li { padding:4px 0; } .kicklist span { font-family:var(--ff-num); color:var(--soft); margin-right:8px; }
+.kickundo { display:inline-flex; align-items:center; gap:6px; min-height:44px; margin-top:4px; }
+.kicksaved { margin:6px 0 0; }
+.kicksheet .kickcard { padding:0; } .kickopen { display:inline-flex; align-items:center; gap:6px; min-height:44px; margin-top:8px; }
+.kickwarn { margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:var(--fs-sm); line-height:1.5; color:var(--ink); font-weight:600; }
+.pregnodue .linkbtn { padding-left:0; }
+.duefrom { margin-top:4px; } .duefrom [id$="-lmp"] { border:1px solid var(--line); border-top:0; border-radius:0 0 var(--r-inner) var(--r-inner); padding:10px 13px; }
 .inp { width:100%; border:1px solid var(--line); background:var(--card); border-radius:var(--r-ctl); padding:11px 13px; font:500 13.5px var(--ff-body); color:var(--ink); margin-bottom:9px; }
 .splash { padding-top:32px; text-align:left; }
 .splashmark { font-family:var(--ff-display); font-weight:600; font-size:44px; }
@@ -682,6 +696,22 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .shelfc.done { display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:10px; padding:8px 14px; }
 .shelfc.done .shead { display:contents; } .shelfc.done .sbrand { order:1; white-space:nowrap; } .shelfc.done .sname { order:2; font-size:var(--fs-md); font-family:inherit; font-weight:600; margin:0; } .shelfc.done .ppill { order:3; } .shelfc.done .hint { display:none; }
 .shelfc.now { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent); }
+/* lib/schedule.js (2026-12-21): a roadmap card's details and the shared done / schedule / skip controls (components/PlanActions.jsx). */
+.plancard.st-done, .plancard.st-skip { background:color-mix(in srgb, var(--card) 70%, var(--bg)); }
+.plancard .disclosure.more { margin-top:8px; }
+.planwhen { font-size:var(--fs-md); font-weight:600; color:var(--ink); margin:8px 0 2px; line-height:1.45; }
+.planopen { font-size:var(--fs-sm); line-height:1.5; color:var(--ink); border-left:3px solid var(--line); padding:2px 0 2px 10px; margin:8px 0; }
+.planwhere { margin:10px 0 0; padding-top:8px; border-top:1px solid var(--line); }
+.planwhere .shoplink { min-height:44px; }
+.planact { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+.planline { font-size:var(--fs-md); font-weight:700; color:var(--ink); margin:0 0 8px; }
+.planform { margin-top:10px; display:grid; gap:6px; }
+.planform .lab { margin:4px 0 0; }
+.plancal { margin-top:10px; }
+.plancheck { display:flex; align-items:center; gap:10px; min-height:44px; font-size:var(--fs-md); color:var(--ink); cursor:pointer; }
+.plancheck input { width:20px; height:20px; flex:0 0 auto; accent-color:var(--primary); }
+.apptremind { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
+.apptitem .disclosure.more { margin:0 0 6px; }
 .shelfc .linkbtn.plan { min-height:44px; margin:0 0 -10px; font-size:var(--fs-sm); }
 .rsec.tri { display:flex; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:2px solid var(--line); padding-bottom:4px; margin:14px 0 8px; } .rsec.tri.now { border-color:var(--primary); color:var(--primary-text); } .rsec.tri .tricount { letter-spacing:0; text-transform:none; font-weight:600; }
 /* ---- accessibility ---- */
@@ -1018,6 +1048,15 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .daycard .dayline.noteline { white-space:pre-wrap; overflow-wrap:anywhere; }
 /* L7 fertility signs (decision D6): Today's group, the Calendar marks and legend, the Patterns card. Existing tokens only
    (no FAMILIES or RAMPS colours), no motion; every target uses the existing 44px .mc / .linkbtn / .takebtn / .inp rules. */
+/* More about today (components/DayMore.jsx): UI chrome only. */
+.daymore [role=group] { margin-bottom:12px; }
+.daymore .tagrow { display:flex; gap:8px; align-items:center; margin-top:8px; }
+.daymore .tagrow .inp { flex:1; min-width:0; margin:0; }
+.daymore .advice-alone, .ptestrow .advice-alone { margin-top:8px; }
+.ptestrow { margin-bottom:10px; }
+.symsearch { margin:6px 0 4px; }
+.symsearch .inp { margin:0; }
+.apptkind { margin:8px 0 10px; }
 .fertsigns { margin:var(--stack) 0; }
 .fertsigns > .section-lab { margin:0 0 2px; }
 .fertsigns .fertsub { font-size:var(--fs-sm); margin:0 0 10px; }
@@ -1138,6 +1177,28 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .twobar-track i { display:block; height:100%; border-radius:var(--r-pill); background:var(--fc); transform-origin:left; animation:cy-grow 600ms var(--ease-std) both; }
 .twobar-row.other .twobar-track i { background:color-mix(in srgb, var(--fc) 42%, var(--card)); }
 /* Soft-ramp bars and sparklines (the dev gallery and later charts). */
+/* Cycle statistics and trends (spec §6.2b): figures in the number face; bars and lines take data-viz colours only (--soft-*, --fam-*). */
+.cstats { display:grid; grid-template-columns:repeat(auto-fit, minmax(96px, 1fr)); gap:10px; margin:4px 0 8px; }
+.cstat { margin:0; padding:10px 12px; border-radius:var(--r-chip); background:color-mix(in srgb, var(--primary) 7%, var(--card)); border:1px solid var(--line); }
+.cstat dt { font-size:var(--fs-xs); font-weight:700; color:var(--soft); }
+.cstat dd { margin:4px 0 0; }
+.cstat-n { font:600 30px/1 var(--ff-num); color:var(--primary-text); }
+.cstat-u { font-size:var(--fs-sm); font-weight:600; }
+.cstat-sub { display:block; margin-top:3px; font-size:var(--fs-xs); color:var(--soft); line-height:1.35; }
+.cflow { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+.cflow-h, .trend-h { margin:0 0 2px; font:700 var(--fs-md, 15px)/1.3 var(--ff-body); color:var(--ink); }
+.cflowbars { list-style:none; display:flex; align-items:flex-end; gap:6px; margin:10px 0 4px; padding:0; }
+.cflowbars li { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.cflowbar { display:flex; align-items:flex-end; justify-content:center; width:100%; height:72px; }
+.cflowbar i { display:block; width:100%; max-width:30px; border-radius:6px 6px 3px 3px; background:var(--soft-2); }
+.cflowbar i.s1 { background:var(--soft-1); } .cflowbar i.s3 { background:var(--soft-3); } .cflowbar i.s4 { background:var(--soft-4); }
+.cflow-lab { font-size:11px; font-weight:700; color:var(--ink); text-align:center; line-height:1.2; overflow-wrap:anywhere; }
+.cflow-day { font-size:11px; color:var(--soft); white-space:nowrap; }
+.trendseg { margin:10px 0 12px; }
+.trend-unit { font-weight:500; font-size:var(--fs-xs); color:var(--soft); }
+.trendsvg { display:block; width:100%; height:auto; margin:6px 0 4px; overflow:visible; }
+.trend-grid { stroke:var(--line); stroke-width:1; }
+.trend-ax { font:500 10px var(--ff-body); fill:var(--soft); }
 .softbars { display:flex; align-items:flex-end; gap:5px; height:56px; }
 .softbars i { flex:1; border-radius:6px 6px 3px 3px; background:var(--soft-2); }
 .softbars i.s1 { background:var(--soft-1); } .softbars i.s3 { background:var(--soft-3); } .softbars i.s4 { background:var(--soft-4); }
@@ -1250,6 +1311,44 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .heroring { position:relative; flex:none; width:176px; }
 .heroring .ringwrap { border-radius:50%; background:radial-gradient(circle, var(--card) 0 61%, transparent 62%); box-shadow:0 18px 40px -22px color-mix(in srgb, var(--primary) 70%, transparent); }
 .heroring .ringmid b { font-size:40px; font-weight:520; letter-spacing:-.015em; }
+/* The cycle wheel (2026-12-21, components/CycleWheel.jsx): the hero ring with one slice per cycle day. Period and
+   fertile colours are the Calendar's (--primary, --accent); each kind also has its own shape. */
+.heroring.herowheel { width:204px; }
+.herowheel .cw-dial { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.herowheel .cw-dial:focus-visible { outline:3px solid var(--primary); outline-offset:5px; }
+.herowheel .ringwrap { background:radial-gradient(circle, var(--card) 0 55%, transparent 56%); }
+.cw-seg { stroke-linecap:butt; }
+.cw-track { stroke:color-mix(in srgb, var(--primary) 26%, var(--card)); }
+.cw-track.is-future { stroke:color-mix(in srgb, var(--ink) 11%, var(--card)); }
+.cw-period { stroke:var(--primary); }
+.cw-fertile { stroke:var(--accent); }
+.cw-predicted { stroke:var(--primary); stroke-dasharray:2 2.4; }
+.cw-dot { fill:var(--soft); }
+.cw-today { fill:var(--card); stroke:var(--ink); stroke-width:3; }
+.cw-sel { stroke:var(--ink); }
+.cw-day { animation:cw-in 420ms var(--ease-std) both; animation-delay:calc(var(--i) * 14ms); }
+@keyframes cw-in { from { opacity:0; } to { opacity:1; } }
+.herowheel .ringmid b { font-size:38px; }
+.cw-panel { margin:6px auto 2px; max-width:340px; }
+.cw-ctl { display:grid; grid-template-columns:44px minmax(0, 1fr) 44px; align-items:center; gap:6px; }
+.cw-step { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; padding:0; }
+.cw-step:disabled { opacity:.4; cursor:default; }
+.cw-step:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.cw-prev { transform:rotate(90deg); } .cw-next { transform:rotate(-90deg); }
+.cw-cap { margin:0; min-height:44px; display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:var(--fs-sm); line-height:1.35; color:var(--soft); }
+.cw-cap b { color:var(--ink); font-size:var(--fs-md); font-weight:650; }
+.cw-acts { margin:2px 0 0; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px; } .cw-acts .linkbtn { min-height:44px; font-size:var(--fs-sm); }
+.cw-legend { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; font-size:12px; line-height:1.3; color:var(--soft); }
+.cw-legend li { display:inline-flex; align-items:center; gap:6px; }
+.cw-key { flex:none; display:inline-block; width:16px; height:10px; border-radius:2px; box-sizing:border-box; }
+.cw-key-period { background:var(--primary); }
+.cw-key-fertile { height:5px; background:var(--accent); }
+.cw-key-predicted { background:repeating-linear-gradient(90deg, var(--primary) 0 3px, transparent 3px 6px); }
+.cw-key-today { width:12px; height:12px; border-radius:50%; background:var(--card); border:2.5px solid var(--ink); }
+.cw-key-dot { width:6px; height:6px; border-radius:50%; background:var(--soft); margin:0 3px; }
+.cw-panel .morewrap { margin-top:2px; } .cw-lines { text-align:left; margin:6px 0 0; padding-left:18px; font-size:var(--fs-sm); line-height:1.5; color:var(--ink); }
+@media (max-width:359px) { .heroring.herowheel { width:188px; } .herowheel .ringmid b { font-size:34px; } }
+
 .heroring .ringmid span { font-size:var(--fs-md); color:var(--soft); margin-top:4px; }
 .homehero[data-kind="meno"] .heroring .ringmid b { font-size:44px; }
 .homehero[data-kind="meno"] .heroring .ringmid span { max-width:110px; line-height:1.25; font-size:var(--fs-sm); }

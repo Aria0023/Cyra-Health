@@ -1,3 +1,6 @@
+import { APPT_KINDS, apptKindLabel } from "../lib/dayMore.js";
+import PlanActions from "../components/PlanActions.jsx";
+import { PLAN_COPY, setAppt, calendarEvent, roadmapItem, timeLabel, skippedAppts } from "../lib/schedule.js";
 import { SAVED_LINE } from "../lib/saved.js";
 import { fmt } from "../lib/engine.js";
 import { SOURCES, SOURCES_HERE, DEMO_WEARABLES } from "../lib/wearables.js";
@@ -12,6 +15,7 @@ import { InstallTip } from "../components/Pwa.jsx";
 import { LearnLink } from "../components/Learn.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Card, QuickTile, StepRail, Ring, Chip, EmptyNote, Sheet } from "../components/ui/index.js";
+import { CycleWheelDial, CycleWheelPanel } from "../components/CycleWheel.jsx";
 import { dateEyebrow, greeting, TILES_MIN, TILES_MAX } from "../lib/home.js";
 import { MODULE_FRAMING } from "../lib/modules.js";
 import { t, fmtDate, fmtNumber } from "../lib/i18n.js";
@@ -61,13 +65,14 @@ const SLEPT = { good: "well", fair: "so-so", poor: "poorly" };
 const delta = (a, b, goodUp = true) => { const d = b - a; if (d === 0) return <span className="flat">{t("home.unchanged")}</span>; const good = goodUp ? d > 0 : d < 0; return <span className={good ? "up" : "down"}>{d > 0 ? "+" : ""}{d}</span>; };
 
 export default function HomeScreen({
+  onAddDue = () => {},
   guest = null, acct, stage, stageName, goTab, todayIso, homeInsight, patternsCard = null, wearInsights, milestones, justReached = null, nextUp, pulse,
   todayEntry = null, scoreIds = [], scoreLabels = {},
-  hero, tiles = [], onTile, tilePicker = null, step = null, onStep, onSkipStep, bodyRail = [], mindRail = [],
+  hero, wheel = null, tiles = [], onTile, tilePicker = null, step = null, onStep, onSkipStep, bodyRail = [], mindRail = [],
   recap, showRecap, setShowRecap,
   showWear, setShowWear, wearSources, terraOffCount = 0, terraRow = true, connectWear, disconnectWear, wearConfirm, setWearConfirm, wearBusy, wearData, wAvg,
   showMeds, setShowMeds, meds, medLog, medEffects, setMedLog, newMed, setNewMed, setMeds, ping,
-  showAppts, setShowAppts, upcoming, past, daysUntil, setAppts, newAppt, setNewAppt,
+  showAppts, setShowAppts, upcoming, past, daysUntil, setAppts, newAppt, setNewAppt, appts = [], onCalendar, remind = false, onRemind = null,
   showJournal, setShowJournal, journal, jDraft, setJDraft, setJournal,
   potsCard = null,
   installTip = null,
@@ -81,6 +86,11 @@ export default function HomeScreen({
   const connectedCount = Object.values(wearSources).filter((w) => w && !w.pending).length;
   const allDemo = wearData.length > 0 && wearData.every((r) => r.demo);
   const [picking, setPicking] = useState(false);
+  const [apptOpen, setApptOpen] = useState(null); // the appointment whose options are open
+  // The cycle wheel's selected day (null = today). A new day or a new cycle falls back to today.
+  const [wheelSel, setWheelSel] = useState(null);
+  const wheelDay = wheel ? (wheelSel != null && wheelSel >= 1 && wheelSel <= wheel.model.len ? wheelSel : wheel.model.today) : null;
+  useEffect(() => { setWheelSel(null); }, [todayIso, wheel?.model.len, wheel?.model.days[0]?.iso]);
   // Today's line under the hero once today is logged: sleep and the two strongest symptoms, in words (no score).
   const todayLine = (() => {
     // Passive tracking S2: a confirmed auto-tracked night shows on the line even before today's check-in (no entry is written).
@@ -171,10 +181,13 @@ export default function HomeScreen({
             <circle className="heroblob-c" cx="268" cy="196" r="9" />
             <circle className="heroblob-c" cx="44" cy="74" r="6" />
           </svg>
-          <Ring value={hero.value} center={hero.center} sub={hero.sub} size={176} stroke={13} tone={hero.tone} className="heroring" />
+          {/* A cycle with a prediction: the cycle wheel (one slice per day; she can move through the days). Otherwise the plain ring. */}
+          {wheel ? <CycleWheelDial model={wheel.model} sel={wheelDay} onSel={setWheelSel} center={hero.center} sub={hero.sub} />
+            : <Ring value={hero.value} center={hero.center} sub={hero.sub} size={176} stroke={13} tone={hero.tone} className="heroring" />}
         </div>
+        {wheel && <CycleWheelPanel model={wheel.model} lines={wheel.lines} sel={wheelDay} onSel={setWheelSel} onOpenDay={wheel.onOpenDay} />}
         {hero.action ? (
-          <button type="button" className="heroline" onClick={() => goTab(hero.action)}>
+          <button type="button" className="heroline" onClick={() => (hero.action === "due" ? onAddDue() : goTab(hero.action))}>
             <span className="heroline-ico" aria-hidden="true"><Icon name="calendar" size={16} /></span>
             <span className="heroline-txt"><b>{hero.line}</b><span>{hero.note}</span>{hero.note2 && <span className="heroline-more">{hero.note2}</span>}</span>
             <Icon name="arrow-right" size={16} className="heroline-go" />
@@ -445,12 +458,27 @@ export default function HomeScreen({
       {showAppts && (
         <div className="bodypanel detached" id="home-appts">
           <p className="ptitle">{t("home.appointments")}</p>
-          {upcoming.map((a) => (
-            <div className="medrow" key={a.id}>
-              <div className="medinfo"><b>{a.who || t("home.appointment")}</b><span>{fmt(a.date)} {t("home.in")} {daysUntil(a.date)} {t("home.day")}{daysUntil(a.date) === 1 ? "" : "s"}</span></div>
-              {daysUntil(a.date) <= 7 && stage !== "preg" && <button className="takebtn on" onClick={() => goTab("report")}>{t("home.prepReport")}</button>}
-            </div>
-          ))}
+          {upcoming.map((a) => {
+            const title = a.who || roadmapItem(a.plan)?.label || apptKindLabel(a.kind) || t("home.appointment");
+            const optOpen = apptOpen === a.id;
+            return (
+              <div key={a.id} className="apptitem">
+                <div className="medrow">
+                  <div className="medinfo"><b>{title}</b><span>{a.who && apptKindLabel(a.kind) ? `${apptKindLabel(a.kind)} · ` : ""}{fmt(a.date)}{a.time ? ` · ${timeLabel(a.time)}` : ""} {t("home.in")} {daysUntil(a.date)} {t("home.day")}{daysUntil(a.date) === 1 ? "" : "s"}</span></div>
+                  {daysUntil(a.date) <= 7 && stage !== "preg" && <button className="takebtn on" onClick={() => goTab("report")}>{t("home.prepReport")}</button>}
+                </div>
+                <button type="button" className="disclosure more" aria-expanded={optOpen} aria-controls={`appt-opt-${a.id}`} onClick={() => setApptOpen(optOpen ? null : a.id)}><span>{optOpen ? "Hide options" : `Options for ${title}`}</span><Icon name="chevron" className="chev" /></button>
+                <div id={`appt-opt-${a.id}`} hidden={!optOpen}>
+                  {optOpen && <PlanActions idp={`appt-${a.id}`} status="sched" entry={a} todayIso={todayIso}
+                    onDone={(d) => setAppts((x) => setAppt(x, a.id, { status: "done", date: d }))}
+                    onSchedule={(d, tm) => setAppts((x) => setAppt(x, a.id, { date: d, time: tm || null }))}
+                    onSkip={() => setAppts((x) => setAppt(x, a.id, { status: "skip" }))}
+                    onCalendar={onCalendar ? (named) => onCalendar(calendarEvent({ entry: a, named })) : null}
+                    words={{ done: PLAN_COPY.apptDone, skip: PLAN_COPY.apptSkip }} />}
+                </div>
+              </div>
+            );
+          })}
           {past.filter((a) => !a.note).map((a) => (
             <div className="plaincard" key={a.id} style={{ margin: "8px 0" }}>
               <b style={{ fontSize: 13.5 }}>{a.who || t("home.appointment")} · {fmt(a.date)}</b>
@@ -459,11 +487,32 @@ export default function HomeScreen({
             </div>
           ))}
           {past.filter((a) => a.note).slice(0, 3).map((a) => <div className="medrow" key={a.id}><div className="medinfo"><b>{a.who || t("home.appointment")} · {fmt(a.date)}</b><span>{a.note}</span></div></div>)}
+          {skippedAppts(appts).slice(0, 3).map((a) => (
+            <div className="medrow" key={a.id}>
+              <div className="medinfo"><b>{a.who || apptKindLabel(a.kind) || t("home.appointment")} · {fmt(a.date)}</b><span>{PLAN_COPY.apptSkippedHead}</span></div>
+              <button type="button" className="takebtn" onClick={() => setAppts((x) => setAppt(x, a.id, { status: null }))}>{PLAN_COPY.apptBack}</button>
+            </div>
+          ))}
           <p className="lab" style={{ margin: "10px 0 6px" }}>{t("home.addAnAppointment")}</p>
           {newAppt.note && <p className="hint apptnote" style={{ margin: "0 0 6px" }}>{t("home.for", { note: newAppt.note })}</p>}
           <input className="inp" type="date" aria-label={t("home.appointmentDate")} value={newAppt.date} onChange={(e) => setNewAppt((x) => ({ ...x, date: e.target.value }))} />
           <input className="inp" placeholder={t("home.withWhomOptional")} aria-label={t("home.withWhomOptional")} value={newAppt.who} onChange={(e) => setNewAppt((x) => ({ ...x, who: e.target.value }))} />
-          <button className="cta" onClick={() => { if (!newAppt.date) return ping("Pick a date"); setAppts((x) => [...x, { id: Date.now(), ...newAppt, note: newAppt.note || "" }]); setNewAppt({ date: "", who: "", note: "" }); ping(stage === "preg" ? "Added — it shows on Home under Coming up" : "Added — it shows on Home, with a prompt to prep your report in the week before"); }}>{t("home.add")}</button>
+          <div role="group" aria-labelledby="appt-kind-lab" className="apptkind">
+            <p className="section-lab" id="appt-kind-lab">Kind of visit (optional)</p>
+            <div className="wrapchips">
+              {APPT_KINDS.map(([v, l]) => <button key={v} type="button" aria-pressed={newAppt.kind === v} className={`minichip ${newAppt.kind === v ? "on" : ""}`} onClick={() => setNewAppt((x) => ({ ...x, kind: x.kind === v ? null : v }))}>{l}</button>)}
+            </div>
+          </div>
+          <button className="cta" onClick={() => { if (!newAppt.date) return ping("Pick a date"); setAppts((x) => [...x, { id: Date.now(), date: newAppt.date, who: newAppt.who, note: newAppt.note || "", ...(newAppt.kind ? { kind: newAppt.kind } : {}) }]); setNewAppt({ date: "", who: "", note: "", kind: null }); ping(stage === "preg" ? "Added — it shows on Home under Coming up" : "Added — it shows on Home, with a prompt to prep your report in the week before"); }}>{t("home.add")}</button>
+          {/* The day-before reminder switch (lib/schedule.js). Pregnancy has it on the roadmap; every other stage has it here. */}
+          {stage !== "preg" && onRemind && (
+            <div className="planremind apptremind" role="group" aria-labelledby="appt-remind-lab">
+              <p className="section-lab" id="appt-remind-lab">{PLAN_COPY.remindApptTitle}</p>
+              {isNative()
+                ? <><label className="plancheck"><input type="checkbox" checked={remind} onChange={(e) => onRemind(e.target.checked)} /><span>{PLAN_COPY.remindLab}</span></label><p className="rfoot">{PLAN_COPY.remindApptHow}</p></>
+                : <p className="rfoot">{PLAN_COPY.remindWeb}</p>}
+            </div>
+          )}
         </div>
       )}
 

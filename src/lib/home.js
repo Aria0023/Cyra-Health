@@ -35,6 +35,8 @@ export function heroModel({ stage, isMeno = false, pred = null, predWhy = null, 
   const today = new Date(todayIso + "T12:00:00");
   const calm = { center: String(today.getDate()), sub: fmtDate(today, { month: "long" }) };
   if (stage === "preg") {
+    // No due date: the ring shows today's date and asks for one; no week is invented (2026-12-21).
+    if (pregWeek == null) return { kind: "preg", value: 0, ...calm, line: "Add your due date", note: "Your week shows here once it's in You → Profile", tone: "primary", action: "due" };
     const left = Math.max(0, 40 - pregWeek);
     return { kind: "preg", value: clamp01(pregWeek / 40), center: `Week ${pregWeek}`, sub: tri ? `${tri} trimester` : "", line: dueDate ? `Due ${dueDate}` : "Your due date", note: left > 0 ? `About ${left} week${left === 1 ? "" : "s"} to go` : "Any day now", tone: "primary", action: null };
   }
@@ -63,6 +65,8 @@ export function heroModel({ stage, isMeno = false, pred = null, predWhy = null, 
 export const TILE_CATALOG = Object.freeze(LOG_ITEMS.map((t) => Object.freeze({ ...t })));
 export const TILE_IDS = Object.freeze(TILE_CATALOG.map((t) => t.id));
 export const DEFAULT_TILES = Object.freeze(["symptoms", "sleep", "mood", "move"]);
+/* Pregnancy (2026-12-21): Kicks comes first, so the counter is one tap from Home all day. */
+export const PREG_TILES = Object.freeze(["kicks", "symptoms", "sleep", "mood"]);
 export const TILES_MIN = 2, TILES_MAX = 4;
 
 /** Her saved choice, cleaned: 2–4 distinct known ids in her order, else null (null = Cyra's default set). */
@@ -74,13 +78,14 @@ export function cleanHomeTiles(v) {
 }
 
 /** The tiles to draw: her choice (or the default) limited to the loggers this stage has, topped up to the minimum
-    (to four for the default) from the default order, then the rest of what is available. */
-export function homeTiles(saved, availableIds) {
+    (to four for the default) from the default order, then the rest of what is available. `defaults` is the stage's own
+    default set (PREG_TILES in pregnancy). */
+export function homeTiles(saved, availableIds, defaults = DEFAULT_TILES) {
   const avail = TILE_IDS.filter((id) => availableIds.includes(id));
   const mine = cleanHomeTiles(saved);
-  const out = (mine || DEFAULT_TILES).filter((id) => avail.includes(id));
+  const out = (mine || defaults).filter((id) => avail.includes(id));
   const want = mine ? Math.max(TILES_MIN, Math.min(out.length, TILES_MAX)) : TILES_MAX;
-  for (const id of [...DEFAULT_TILES, ...avail]) { if (out.length >= want) break; if (avail.includes(id) && !out.includes(id)) out.push(id); }
+  for (const id of [...defaults, ...DEFAULT_TILES, ...avail]) { if (out.length >= want) break; if (avail.includes(id) && !out.includes(id)) out.push(id); }
   return out.slice(0, TILES_MAX);
 }
 
@@ -88,7 +93,7 @@ const anyOn = (o) => !!o && Object.values(o).some((v) => (typeof v === "number" 
 /** Whether today already has this kind of entry (the tile's "Logged" chip). ctx: { entry, medDay, moveCount, pcosIds,
     sleepH (hours from the body log, calm R4), pcosDay (the PCOS logger's chips today), moodDay (today's Mind check-in, calm R5),
     mealCount (today's meal notes, only while Meal notes is on) }. */
-export function tileLogged(id, { entry = null, medDay = null, moveCount = 0, pcosIds = [], sleepH = null, pcosDay = [], moodDay = null, mealCount = 0 } = {}) {
+export function tileLogged(id, { entry = null, medDay = null, moveCount = 0, pcosIds = [], sleepH = null, pcosDay = [], moodDay = null, mealCount = 0, kicks = 0 } = {}) {
   const sym = entry?.sym || {};
   switch (id) {
     case "symptoms": return anyOn(sym);
@@ -100,6 +105,7 @@ export function tileLogged(id, { entry = null, medDay = null, moveCount = 0, pco
     case "note": return !!entry?.note;
     case "pcos": return (Array.isArray(pcosDay) && pcosDay.length > 0) || pcosIds.some((k) => (sym[k] || 0) > 0);
     case "meals": return mealCount > 0;
+    case "kicks": return kicks > 0;
     default: return false;
   }
 }

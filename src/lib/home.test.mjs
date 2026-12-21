@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
-  heroModel, TILE_IDS, DEFAULT_TILES, cleanHomeTiles, homeTiles, tileLogged, bodySteps, mindSteps, railStates,
+  heroModel, TILE_IDS, DEFAULT_TILES, PREG_TILES, cleanHomeTiles, homeTiles, tileLogged, bodySteps, mindSteps, railStates,
   STEPS, smallStep, weekTrend, sparkPoints, cycleBuckets, pcosCycleCand, EMPTY_LINE, lastPeriodDay, PCOS_SIGNAL_IDS,
 } from "./home.js";
 import { addDays } from "./engine.js";
@@ -26,6 +26,9 @@ test("hero: cycle day, phase and the prediction range", () => {
 test("hero: pregnancy week, menopause count or calm state, long gap, no data", () => {
   const p = heroModel({ stage: "preg", pregWeek: 23, tri: "second", dueDate: "Feb 18, 2027", todayIso: T });
   assert.deepEqual([p.center, p.sub, p.line, p.note], ["Week 23", "second trimester", "Due Feb 18, 2027", "About 17 weeks to go"]);
+  // No due date: no week is invented; the ring shows today's date and asks for one.
+  const nd = heroModel({ stage: "preg", pregWeek: null, tri: "", dueDate: "", todayIso: T });
+  assert.deepEqual([nd.kind, nd.value, nd.center, nd.line], ["preg", 0, "29", "Add your due date"]); assert.ok(!/week \d/i.test(`${nd.center} ${nd.sub} ${nd.note}`));
   const m = heroModel({ stage: "peri", isMeno: true, lastPeriodIso: "2026-09-29", todayIso: T });
   assert.equal(m.center, "30"); assert.equal(m.sub, "days since your last period");
   const c = heroModel({ stage: "peri", isMeno: true, lastPeriodIso: null, todayIso: T });
@@ -60,6 +63,13 @@ test("tiles: cleaning, defaults, availability, top-up", () => {
   assert.deepEqual(homeTiles(null, all.filter((x) => x !== "move" && x !== "pcos")), ["symptoms", "sleep", "mood", "period"]);
   assert.deepEqual(homeTiles(null, ["symptoms", "mood", "meds", "note"]), ["symptoms", "mood", "meds", "note"]); // pregnancy
   assert.deepEqual(homeTiles(["note", "mood"], all), ["note", "mood"]);
+  // Pregnancy (2026-12-21): Kicks is the first default tile, so the counter is one tap from Home; her own choice still wins
+  const pregAvail = ["symptoms", "sleep", "mood", "move", "meds", "note", "kicks"];
+  assert.deepEqual(homeTiles(null, pregAvail, PREG_TILES), ["kicks", "symptoms", "sleep", "mood"]);
+  assert.deepEqual(homeTiles(["note", "mood"], pregAvail, PREG_TILES), ["note", "mood"]);
+  assert.deepEqual(homeTiles(null, all.filter((x) => x !== "kicks"), PREG_TILES), ["symptoms", "sleep", "mood", "move"]); // no kick logger: the usual four
+  assert.equal(tileLogged("kicks", { kicks: 3 }), true);
+  assert.equal(tileLogged("kicks", {}), false);
   assert.deepEqual(homeTiles(["pcos", "move"], ["symptoms", "sleep", "mood", "note"]), ["symptoms", "sleep"]); // both gone: topped up to 2
 });
 test("tiles: Logged per kind", () => {

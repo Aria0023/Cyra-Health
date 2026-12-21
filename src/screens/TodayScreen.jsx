@@ -5,7 +5,9 @@ import Details from "../components/Details.jsx";
 import Icon from "../components/Icon.jsx";
 import SymptomSheet from "../components/SymptomSheet.jsx";
 import DayNote from "../components/DayNote.jsx";
-import { SYMS, PSYM, READS, famColor } from "../lib/constants.js";
+import { SYMS, PSYM, XSYM, READS, famColor } from "../lib/constants.js";
+import Advice from "../components/Advice.jsx";
+import { MORE_FORM_EMPTY, MORE_COPY, moreEntryFields } from "../lib/dayMore.js";
 import { fmt, sevDots, foldQuick, periodHead } from "../lib/engine.js";
 import { upsertDay } from "../lib/record.js";
 import { chipLayout, cleanNote } from "../lib/daylog.js";
@@ -37,8 +39,10 @@ import { t } from "../lib/i18n.js";
    before Body signals in the quick, full and edit forms. The save writes cm / opk / bbt on the entry from the form state
    (fert, lib/fertility.js fertEntryFields) whether or not the group is shown, so a day saved while it was shown keeps
    them when edited after it's hidden; a temperature that isn't a reading stops the save. The fertility group never
-   reaches contribute(): it gets { sym, sleepQ, flow } only. */
-export default function TodayScreen({ onPots = null, pred, stage, welcome, editDate, onEndEdit, setDraft, setSleepQ, scoreMeter, quickMode, expanded = false, setExpanded = () => {}, quickCheckin, savedToday = false, yesterdayIso = null, yesterdayLogged = true, onEditDay = null, symPrefs = {}, setSymPrefs = () => {}, dayNote = "", setDayNote = () => {}, symMap, draft, sleepQ, scaleSection, bodySection, todayIso, editPeriod, setEditPeriod, scales, flow, disch, odor, bodyOdor, days = [], setDays, onSaved = null, ping, setAppTab, research, contribute, fertSection = null, fert = FERT_FORM_EMPTY, tempUnit = "C", fertOn = false, logTop = null, sleepHours = null, onSleepHours = null }) {
+   reaches contribute(): it gets { sym, sleepQ, flow } only.
+   More about today (lib/dayMore.js): moreSection (components/DayMore.jsx) follows Body signals; the save writes
+   ptest / pill / sex / unwell / tags from the form state (`moreForm`) and they never reach contribute() either. */
+export default function TodayScreen({ onPots = null, pred, stage, welcome, editDate, onEndEdit, setDraft, setSleepQ, scoreMeter, quickMode, expanded = false, setExpanded = () => {}, quickCheckin, savedToday = false, yesterdayIso = null, yesterdayLogged = true, onEditDay = null, symPrefs = {}, setSymPrefs = () => {}, dayNote = "", setDayNote = () => {}, symMap, draft, sleepQ, scaleSection, bodySection, todayIso, editPeriod, setEditPeriod, scales, flow, disch, odor, bodyOdor, days = [], setDays, onSaved = null, ping, setAppTab, research, contribute, fertSection = null, fert = FERT_FORM_EMPTY, tempUnit = "C", fertOn = false, moreSection = null, moreForm = MORE_FORM_EMPTY, logTop = null, sleepHours = null, onSleepHours = null }) {
   // The quick card is on screen: quick mode, not an edit, not expanded for this visit. Everything that
   // depends on "which form is this" (hint, chips, the peri sleep pills, what contribute() sends) keys on it.
   const quickCard = quickMode && !editDate && !expanded;
@@ -108,6 +112,9 @@ export default function TodayScreen({ onPots = null, pred, stage, welcome, editD
                   <div id="sym-more" hidden={!moreOpen}>{moreOpen && <div className="chips morechips" role="group" aria-label={t("body.moreSymptoms")}>{more.map(chip)}</div>}</div>
                 </>
               )}
+              {/* Two of the extra symptoms carry a line of guidance while they hold a value (lib/dayMore.js MORE_COPY). */}
+              {(draft.brn || 0) > 0 && <Advice urgency="now" alone>{MORE_COPY.brn}</Advice>}
+              {(draft.lmp || 0) > 0 && <Advice urgency="visit" alone>{MORE_COPY.lmp}</Advice>}
             </>
           )}
         </>
@@ -133,6 +140,7 @@ export default function TodayScreen({ onPots = null, pred, stage, welcome, editD
       {!quickCard && scaleSection}
       {fertSection}
       {bodySection}
+      {moreSection}
       <DayNote key={editDate || "today"} value={dayNote} onChange={setDayNote} label={editDate ? t("body.noteFor", { v0: fmt(editDate) }) : t("body.noteForToday")} />
       <div className="stopbar savebar"><button className="cta" onClick={() => {
         const target = editDate || todayIso;
@@ -146,12 +154,12 @@ export default function TodayScreen({ onPots = null, pred, stage, welcome, editD
         const mapped = foldQuick(draft, stage);
         const fromQuick = mapped.__q || {};
         delete mapped.__q;
-        const sym = { ...Object.fromEntries([...SYMS, ...Object.keys(PSYM)].map((k) => [k, 0])), ...mapped };
+        const sym = { ...Object.fromEntries([...SYMS, ...Object.keys(PSYM), ...Object.keys(XSYM)].map((k) => [k, 0])), ...mapped };
         // Spotting alone is not a period day; an edit keeps the day's own "Period day" switch.
         const bleeding = !!flow && flow !== "spot";
         // Her day note (D7) is kept on the entry, trimmed, and only when there is one. It never goes to contribute().
         const note = cleanNote(dayNote);
-        const entry = { date: target, sleepQ: sleepQ || "fair", period: editDate ? !!editPeriod : bleeding, scales: { ...scales }, flow, disch, odor, bodyOdor, sym, ...(note ? { note } : {}), ...fo.fields };
+        const entry = { date: target, sleepQ: sleepQ || "fair", period: editDate ? !!editPeriod : bleeding, scales: { ...scales }, flow, disch, odor, bodyOdor, sym, ...(note ? { note } : {}), ...fo.fields, ...moreEntryFields(moreForm) };
         const next = upsertDay(days, entry);
         // After the free week without Pro the save is refused (App.jsx guardLog opens the plans), and nothing else happens.
         if (setDays((d) => upsertDay(d, entry)) === false) return;

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { PatternsCard, ChartSoon, windowDays } from "../components/PatternCharts.jsx";
 import { INSIGHT_STARTERS } from "../lib/askStarters.js";
 import FertilitySummary from "../components/FertilitySummary.jsx";
+import Trends from "../components/Trends.jsx";
 import Details from "../components/Details.jsx";
 import Icon from "../components/Icon.jsx";
 import { Card, Ring, Sheet, EmptyNote } from "../components/ui/index.js";
@@ -26,7 +27,7 @@ import { t } from "../lib/i18n.js";
    Everything is worked out on this device on render (App.jsx), never saved or sent. */
 export default function PatternsScreen({
   ins, symIds, symMap, isMeno = false, todayIso, potsOn = false, popIso = null, onGo, onAsk, onPots = null, scoreScale, fert = null,
-  timeline = null, rings, cards = [], checked = [], weekly = null, onStart, onSkip, onPractice, onPro, onHistory, onReport, aiWriteUp = null, aiWriteUpFirst = false, aiEvidence = null, historyLabel = "History", affecting = null,
+  timeline = null, rings, cards = [], checked = [], weekly = null, onStart, onSkip, onPractice, onPro, onHistory, onReport, aiWriteUp = null, aiWriteUpFirst = false, aiEvidence = null, historyLabel = "History", affecting = null, trends = [],
 }) {
   const [all, setAll] = useState(false);
   const [view, setView] = useState(null);
@@ -105,6 +106,8 @@ export default function PatternsScreen({
           </ChartSoon>
         ) : <PatternsCard days={days} ids={symIds} labels={symMap} starts={starts} sorted={ins.sorted} todayIso={todayIso} popIso={popIso} allowCycle={!isMeno} scale={scoreScale} />}
       </Card>
+      {/* Your trends (spec §6.2b): one line chart at a time for sleep hours, pain, basal temperature and wearable readings. */}
+      <Trends topics={trends} />
       {/* Trying to conceive with fertility signs shown (L7): this cycle's signs, an observation only. */}
       {fert && <FertilitySummary days={ins.sorted} starts={ins.starts} todayIso={todayIso} unit={fert.unit} onLog={() => onGo("today")} />}
 

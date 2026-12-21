@@ -509,7 +509,14 @@ Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinic
   The Clue and Flo mappings come from open-source readers and are not checked against a real export, so the app says
   "beta". Free for everyone; no new tab; no new record key; no network.
 - **Where.** Registration's cycle step ("Coming from another app? Bring your history", closed until opened, never
-  required) and a card on You → Privacy & your data (`#you-history`; not in pregnancy).
+  required) and a card on You → Privacy & your data (`#you-history`; not in pregnancy). Registration's pregnancy
+  step has the same toggle, for the due date below.
+- **Zips (2026-12-21, `lib/zipRead.js`).** The vendor's password-protected zip is opened on the device: she picks the
+  zip and types the password; traditional ZipCrypto and deflate only, no library, nothing saved or sent. A zip this
+  can't open (AES, zip64, a web view without `DecompressionStream`) gets "unzip it first". From a Clue download only
+  period days and, on the pregnancy step with an empty due-date field, the due date of a pregnancy that has not
+  ended are read; every other file is ignored, and a download with no period days says "This is a Clue download,
+  but it has no logged period days in it." Limits and refusals: docs/plans/import-history.md "Zip files".
 - **Flow.** Pick a file → preview (periods found and their date range, period and spotting days, the format it was read
   as, days to add, days she already has, a "Left out" list) → "Add N days to my log" or Cancel. Then "Undo this import"
   for as long as the app stays open. Any unreadable file: "We couldn't read this file. Nothing was changed."
@@ -577,6 +584,27 @@ no background job, no CGM.
   flags and `SOURCES_HERE` says whether any source exists in this build. Dev gallery: the card in all five styles and the
   notification mock. Tests: `notifications.test.mjs`, `sw.test.mjs`, `autoTracked.test.mjs`, `features.test.mjs`,
   `disclosures.test.mjs`, backend `push-smoke.js`, e2e `auto.spec.mjs` S3.
+
+### 3.5m More about today, extra symptoms, birth control, appointment kinds (2026-12-21, `lib/dayMore.js`, `components/DayMore.jsx`)
+
+- **Day fields (cycle and perimenopause check-in; all optional, all free; no new record key).** `ptest` (neg / pos; a
+  "Pregnancy test" row inside Fertility signs, after the ovulation test, wherever that group shows), `pill` (taken / late /
+  missed; "Today's pill", only while About you says Pill or the day already holds an answer), `sex` (protected /
+  unprotected / withdrawal), `unwell` (cold, fever, uti, stomach, injury, other; any number) and `tags` (her own, 1–6 a
+  day, 24 characters each; the chips offered are the 12 most recently used, read from her days). The last four sit in a
+  "More about today" panel after Body signals; it starts open when the day holds a value. Shown on the Logs card (a "More"
+  row, only when set) and the Calendar day card ("Also logged:").
+- **Never.** These fields never enter the day score, predictions, insights, weekly counts, the partner message, Solia's AI
+  or its summary, or the doctor summary. A positive test never changes her stage; the line under it points to a clinician
+  and to You → Change stage. The missed-pill line points to the leaflet, a pharmacist or a clinician and gives no rules.
+- **Extra symptoms (`constants.js XSYM`).** Ovulation pain, Bladder urgency, Burning when peeing, Breast lump or change:
+  in no stage's default list and outside `SCORE_SCALE`. She adds one from "Your symptoms" → "More you can track"
+  (`daylog.js borrowable`); it is then tracked like any other. Burning when peeing and Breast lump or change show one
+  guidance line while they hold a value. "Your symptoms" has a search box that filters every list in the sheet.
+- **Birth control (About you).** None, Pill, Hormonal IUD, Copper IUD, Implant, Shot, Patch, Ring, Barrier, Prefer not to
+  say. An older stored "IUD" or "Implant/shot" is kept as stored and stays selectable; it is never rewritten.
+- **Appointments.** An optional `kind` (OB/GYN, Cervical screening (Pap), STI check, GP or family doctor, Other).
+- **Later.** Pill, period and fertile-window reminders (the pill check is stored so a reminder can read today's answer).
 
 ## 4. APPLICATION FLOW (state machine)
 
@@ -1288,6 +1316,25 @@ length ≤ 120; the running cycle has no length.
 menopause transition and must trigger the corresponding advice. It counts every cycle, including ones she left out of
 predictions (D5); where it lists lengths, left-out ones are labelled "(left out of predictions)".
 
+### 6.2b Cycle statistics and trends (2026-12-21; src/lib/cycleStats.js)
+Free, cycle and perimenopause stages, worked out on render and never stored or sent.
+- **Cycle statistics** (Body → Cycles, above the list; `components/CycleStats.jsx`): Typical cycle (the median length,
+  rounded), Variation (longest minus shortest, from 2 cycles) and Typical period (the median count of logged period
+  days; spotting is not a period day), all over the cycles §6.2 predicts from: the last up-to-6 counted cycles she has
+  not left out. One basis line ("Based on your last N cycles."); with no finished cycle the card says what is needed.
+  Days brought in from another app count as period days.
+- **Flow through your period**: for period days 1–10, the median flow level (Spotting … Flooding, ties to the heavier)
+  across those cycles' periods that carry a flow level; a day fewer than half of them reached is dropped. Bars take the
+  soft ramp (`--soft-1..4`); each bar shows its day and flow as text, and "The same as text" lists them.
+- **Your trends** (Patterns, under the 60-day chart; `components/Trends.jsx`): one line chart at a time over the last
+  60 days for sleep hours (`bodyLog.sleepH`), the Pain scale, basal temperature (only with fertility signs shown) and a
+  connected wearable's resting heart rate and night temperature (skipped nights left out; only while this build shows
+  wearables). A topic is charted from 3 values and is absent with none. One series, one axis, the topic's family colour
+  (`--fam-*`); the chart is an image named with its summary and every value is listed as text. Weight is never charted
+  (§3.5b) and there is no BMI. Words describe what was logged; never a score, a normal range or advice.
+- **Appointment PDF**: the Cycles section adds one line, "Period length: typically N days logged (range A–B, over M
+  cycles)." (`periodLine`); absent when no period day sits in a kept cycle.
+
 ### 6.3 Day score (drives all color)
 ```
 burden = min(1, symptomBurden*0.5 + (fatigue/10)*0.2 + (pain/10)*0.2 + ((10-moodq)/10)*0.1)
@@ -1350,6 +1397,27 @@ Always display: this is the standard low-risk schedule; the provider's plan gove
 **Source of truth (UI M1).** The table lives once, as `PRENATAL` in `src/lib/constants.js` (`{ tri, items:[{ w, from, to,
 label, note, when? }] }`), read by MilestonesScreen, `engine.roadmapAdvice()` and the pregnancy Home insight ("Next up on
 your care roadmap: {label} around week {from}", the first item with `from >= week` and `from <= 42`).
+
+**Her own marks (2026-12-21, `src/lib/schedule.js`; owner request).** No item is ever marked done by the week. Each
+item has a stable `id` and a `kind` (visit, scan, test, vaccine, vitamin, habit) and opens to its note, its usual weeks,
+the dates those weeks fall on for her (`windowDates`, from her due date; none for "any week" and after-birth items or
+with no due date), "Your care team's schedule wins", and one shared control (`components/PlanActions.jsx`): **done**
+(with the day, today by default), **scheduled** (day and optional time) or **skipped** (reversible). Her mark is an
+entry in the record's `appts` list with `plan: <id>` (`status` "done" | "skip", `time` "HH:MM", all optional; older
+records stay valid), on the device and in encrypted backups only. States: done · skipped · scheduled · in window ·
+coming up (opens within 4 weeks) · **not marked** (its usual weeks have passed with no mark; calm wording, never
+"overdue") · later. Home → Appointments uses the same control in every stage: It happened / It didn't happen / change
+day or time; done and skipped entries leave Upcoming, and a skipped one can be put back.
+**Phone calendar.** "Add to my calendar" builds a standard .ics file on the device (`buildIcs`) and hands it to the
+share sheet (phone) or downloads it (web). The entry is called "Appointment" unless she ticks "Use its real name",
+because calendars sync to clouds and shared calendars; the app sends nothing. A timed entry carries no time zone.
+**Reminders (phone only, opt-in, one switch: record key `planRemind`).** `planReminders` → local notifications
+3000–3011 (`notifications.js schedulePlanReminders`): the day before anything scheduled, at her check-in reminder
+time (18:00 without one); and in pregnancy, the day an unmarked item's usual weeks begin and 3 days before they end.
+Done and skipped items never remind; the words never name the item. The web app has no such reminder (a web push
+would have to go through the server); it offers the calendar file instead.
+**Where to get it.** Only the folate item: plain text ("From a pharmacy…") and, when the Shop is on, a link to the
+Shop's pregnancy shelf (the Shop carries its own evidence and affiliate labels). Never worded as advice.
 
 **Derived advice rule.** `roadmapAdvice(week)` (pure, `src/lib/engine.js`, tested in `milestones.test.mjs`): with
 `open` = items whose window holds the week and `next` = the first item whose `from` is later (and ≤ 42, so the

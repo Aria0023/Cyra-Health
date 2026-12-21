@@ -23,6 +23,10 @@ import { isNative, LocalNotifications } from "./native.js";
 import { whenActive, WORKER_URL } from "./pwa.js";
 import { CONFIRM_ID, CONFIRM_ACTION_TYPE, CONFIRM_ACTIONS, CONFIRM_TITLE, CONFIRM_TEXT, CONFIRM_AT, confirmDueAt } from "./confirmNight.js";
 import { PARTNER_NOTIFY } from "./partner.js";
+import { PLAN_NOTIFY } from "./schedule.js";
+
+const PLAN_IDS = Array.from({ length: PLAN_NOTIFY.max }, (_, i) => PLAN_NOTIFY.baseId + i);
+const isPlanId = (id) => id >= PLAN_NOTIFY.baseId && id < PLAN_NOTIFY.baseId + PLAN_NOTIFY.max;
 
 export const NUDGE_TIME = { morning: [9, 0], midday: [12, 30], evening: [19, 0] };
 /** The phone reminder's body. Passive tracking S2: while a source synced in the last 36 h App.jsx passes lib/autoTracked.js
@@ -95,9 +99,9 @@ async function cancelAll({ timeoutMs = 15000, known = [], server = true, all = f
   const ln = native();
   if (ln) {
     const pending = await ln.getPending().catch(() => ({ notifications: [] }));
-    // The confirm-night and partner-update notifications are their own switches: a reminder change leaves them alone.
-    const ids = new Set([...REMINDER_IDS, ...(pending.notifications || []).map((n) => n.id).filter((id) => all || (id !== CONFIRM_ID && id !== PARTNER_NOTIFY.id))]);
-    if (all) { ids.add(CONFIRM_ID); ids.add(PARTNER_NOTIFY.id); partnerSeen = null; }
+    // The confirm-night, partner-update and plan notifications are their own switches: a reminder change leaves them alone.
+    const ids = new Set([...REMINDER_IDS, ...(pending.notifications || []).map((n) => n.id).filter((id) => all || (id !== CONFIRM_ID && id !== PARTNER_NOTIFY.id && !isPlanId(id)))]);
+    if (all) { ids.add(CONFIRM_ID); ids.add(PARTNER_NOTIFY.id); partnerSeen = null; for (const id of PLAN_IDS) ids.add(id); planSeen = null; }
     await ln.cancel({ notifications: [...ids].map((id) => ({ id })) });
     return { active: false, pending: [] };
   }
@@ -223,6 +227,35 @@ export async function schedulePartnerReminder(atMs, { prompt = false } = {}) {
   await ln.schedule({ notifications: [{ id: PARTNER_NOTIFY.id, title: PARTNER_NOTIFY.title, body: PARTNER_NOTIFY.body, schedule: { at: new Date(atMs), allowWhileIdle: true }, isExactNotification: false }] });
   partnerSeen = atMs;
   return { scheduled: true };
+}
+
+/* ---------- Plan reminders (lib/schedule.js planReminders): scheduled things and the care roadmap (phone only) ---------- */
+let planSeen = null; // what this app last scheduled, so re-applying the same list does nothing
+/** Replaces the plan notifications with `list` ([{ id, atMs, body }], from planReminders; empty cancels them all).
+    Their words never name an item. Phone only; resolves { scheduled, blocked? }. prompt: ask for permission. */
+export async function schedulePlanReminders(list, { prompt = false } = {}) {
+  const ln = native();
+  if (!ln) return { scheduled: false, unsupported: true };
+  const items = (Array.isArray(list) ? list : []).filter((r) => r && isPlanId(r.id) && Number.isFinite(r.atMs));
+  const key = JSON.stringify(items.map((r) => [r.id, r.atMs, r.body]));
+  if (!items.length) {
+    if (planSeen !== "[]") await ln.cancel({ notifications: PLAN_IDS.map((id) => ({ id })) }).catch(() => {});
+    planSeen = "[]";
+    return { scheduled: false };
+  }
+  if (planSeen === key) return { scheduled: true, same: true };
+  const perm = await (prompt ? ln.requestPermissions() : ln.checkPermissions()).catch(() => ({ display: "denied" }));
+  if (perm.display !== "granted") return { scheduled: false, blocked: true };
+  await ln.cancel({ notifications: PLAN_IDS.map((id) => ({ id })) }).catch(() => {});
+  await ln.schedule({ notifications: items.map((r) => ({ id: r.id, title: PLAN_NOTIFY.title, body: r.body, schedule: { at: new Date(r.atMs), allowWhileIdle: true }, isExactNotification: false })) });
+  planSeen = key;
+  return { scheduled: true };
+}
+/** Asks for notification permission (phone). Resolves true when it is granted. */
+export async function askNotifyPermission() {
+  const ln = native();
+  if (!ln) return false;
+  try { return (await ln.requestPermissions()).display === "granted"; } catch { return false; }
 }
 
 function toKey(b64u) { const pad = "=".repeat((4 - (b64u.length % 4)) % 4); const raw = atob((b64u + pad).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(raw, (c) => c.charCodeAt(0)); }

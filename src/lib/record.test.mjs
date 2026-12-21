@@ -33,7 +33,7 @@ const DEFAULTS = () => ({
   bodyLog: {}, labs: [], bodyPrefs: { weightOn: false, weightUnit: null, glucoseUnit: null, hba1cUnit: null, waistUnit: null },
   moodLog: {}, practiceLog: [], practiceFavs: [], practiceHaptics: false, experiments: { active: null, skip: null, past: [] },
   aiPrefs: { weekly: false, chat: false, labs: false }, aiChat: [], aiWeekly: null, cloudAccount: { rev: 0, acct: null }, uiLocale: null, uiStyle: "soft", visitQuestions: [],
-  nightSkips: {}, confirmations: {}, trackStats: { confirmed: 0, fast: 0, tooks: [], sourceSince: null, firstConfirm: null }, signin: null, devicesHint: null, practiceVoice: false, shopTapsOff: false, askCardOff: false, shopHint: { home: null, coach: true }, trialStart: null, guide: { seen: [], off: false, replay: null }, partnerShare: { pick: ["next", "today"], remind: false }, glucoseLog: { apps: [], connectedAt: null, lastSync: null, days: {} }, proChip: null, shopCatalog: null, promos: null, promoHidden: [], guestStart: null, guestSeen: null, guestNote: null, homeMore: false, shopTapsOn: false, org: null, mealCardOff: false, usageOn: false, usageLastSend: null, usageDays: null,
+  nightSkips: {}, confirmations: {}, trackStats: { confirmed: 0, fast: 0, tooks: [], sourceSince: null, firstConfirm: null }, signin: null, devicesHint: null, practiceVoice: false, shopTapsOff: false, askCardOff: false, shopHint: { home: null, coach: true }, trialStart: null, guide: { seen: [], off: false, replay: null }, partnerShare: { pick: ["next", "today"], remind: false }, glucoseLog: { apps: [], connectedAt: null, lastSync: null, days: {} }, proChip: null, shopCatalog: null, promos: null, promoHidden: [], guestStart: null, guestSeen: null, guestNote: null, homeMore: false, shopTapsOn: false, org: null, mealCardOff: false, usageOn: false, usageLastSend: null, usageDays: null, planRemind: false,
 });
 const appRecord = (over = {}) => {
   const d = { ...DEFAULTS(), ...over };
@@ -109,7 +109,7 @@ test("migrate: a missing, throwing or non-advancing step returns the input (all 
 
 test("key lists are the ones App.jsx used before L3 (pinned)", () => {
   // Copied from src/App.jsx at HEAD before L3 (L1 added installHint, L2 added appearance and DEVICE_PREFS); L5 appended cycleFlags, L6 symPrefs and L7 fertSigns (record keys: in RECORD and in backups); calm R1 appended modules (record, in backups); calm R3 appended homeTiles (record, in backups) and homeStepSkip (device-only, not in backups); calm R4 appended bodyLog, labs and bodyPrefs (record, in backups); calm R5 appended moodLog, practiceLog, practiceFavs (record, in backups) and practiceHaptics (device-only, not in backups); calm R6 appended experiments (record, in backups); calm R8 appended aiPrefs (device-only consent, in the file, never applied), aiChat and aiWeekly (device-only, not in backups); doctor report v2 appended visitQuestions (record, in backups).
-  assert.deepEqual([...PERSISTED], ["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays"]);
+  assert.deepEqual([...PERSISTED], ["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays", "planRemind"]);
   assert.deepEqual([...DEVICE_ONLY], ["research", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "terraOff", "lastBackupAt", "installHint", "exportLog", "homeStepSkip", "practiceHaptics", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "guide", "proChip", "shopCatalog", "promos", "promoHidden", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays"]);
   assert.deepEqual([...DEVICE_PREFS], ["appearance", "uiLocale", "uiStyle"]);
   assert.deepEqual([...NOT_IN_BACKUP], ["lastBackupAt", "installHint", "exportLog", "homeStepSkip", "practiceHaptics", "aiChat", "aiWeekly", "cloudAccount", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "guide", "proChip", "shopCatalog", "promos", "promoHidden", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays", "appearance", "uiLocale", "uiStyle"]);
@@ -227,6 +227,17 @@ test("validateRecord: an app-shaped record has no problems", () => {
   assert.deepEqual(validateRecord(full), []);
 });
 
+test("validateRecord: timed kick counts on a pregnancy day and on today's tally (2026-12-21)", () => {
+  const ok = { at: "21:40", n: 10, mins: 35 };
+  assert.deepEqual(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kicks: 12, kickSessions: [ok] } }, kickTally: { day: "2026-12-01", n: 12, sessions: [ok] } })), []);
+  assert.deepEqual(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kicks: 12 } }, kickTally: { day: "2026-12-01", n: 12 } })), []);
+  assert.equal(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kickSessions: [{ at: "25:00", n: 10, mins: 1 }] } } })).length, 1);
+  assert.equal(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kickSessions: "x" } } })).length, 1);
+  assert.equal(validateRecord(appRecord({ kickTally: { day: "2026-12-01", n: 1, sessions: [{ at: "09:00", n: 99, mins: 1 }] } })).length, 1);  // A timed count in progress rides in the tally (it survives closing the app), and a kick-only entry is a valid day
+  assert.deepEqual(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, scales: {}, kicks: 3 } }, kickTally: { day: "2026-12-01", n: 3, run: { start: 1798000000000, n: 3 } } })), []);
+  assert.equal(validateRecord(appRecord({ kickTally: { day: "2026-12-01", n: 3, run: { start: 1798000000000, n: 10 } } })).length, 1);
+  assert.equal(validateRecord(appRecord({ kickTally: { day: "2026-12-01", n: 3, run: "x" } })).length, 1);
+});
 test("validateRecord: regAnswers.dueDate is \"\" or YYYY-MM-DD (L11); absent is fine", () => {
   assert.deepEqual(validateRecord(appRecord({ regAnswers: { stage: "Pregnant" } })), []);
   assert.deepEqual(validateRecord(appRecord({ regAnswers: { stage: "Pregnant", dueDate: "" } })), []);
@@ -455,7 +466,7 @@ test("daysLogged", () => {
 
 // record.js may import only these pure leaf modules. A later slice may add one (L6 './daylog.js',
 // L7 './fertility.js'); none of them may import record.js back.
-const RECORD_IMPORTS = ["./guide.js", "./guest.js", "./trial.js", "./signin.js", "./engine.js", "./constants.js", "./daylog.js", "./fertility.js", "./modules.js", "./partner.js", "./glucose.js", "./home.js", "./bodylog.js", "./mind.js", "./experiments.js", "./aiFeatures.js", "./account.js", "./i18n.js", "./visitQuestions.js", "./sources.js", "./shopCatalog.js", "./promos.js", "./shop.js", "./org.js", "./usage.js"];
+const RECORD_IMPORTS = ["./dayMore.js", "./schedule.js", "./guide.js", "./guest.js", "./trial.js", "./signin.js", "./engine.js", "./constants.js", "./daylog.js", "./pregnancy.js", "./fertility.js", "./modules.js", "./partner.js", "./glucose.js", "./home.js", "./bodylog.js", "./mind.js", "./experiments.js", "./aiFeatures.js", "./account.js", "./i18n.js", "./visitQuestions.js", "./sources.js", "./shopCatalog.js", "./promos.js", "./shop.js", "./org.js", "./usage.js"];
 const importsOf = (code) => [...code.matchAll(/^\s*import\b[^;]*?\bfrom\s*["']([^"']+)["']/gm)].map((m) => m[1]);
 
 test("layering and no I/O", () => {
@@ -593,4 +604,11 @@ test("mealCardOff: device-only, never in a backup, true or false; a record from 
   }
   const copy = backupCopy(appRecord({ mealCardOff: true }));
   assert.ok(!("mealCardOff" in copy), "hiding the card on this device never travels in a backup");
+});
+
+test("autosave waits for changes to settle, but never longer than the cap", async () => {
+  const { saveDelay, SAVE_QUIET, SAVE_MAX_WAIT } = await import("./record.js");
+  assert.equal(saveDelay(1000, 1000), SAVE_QUIET);
+  assert.equal(saveDelay(1000, 1000 + SAVE_MAX_WAIT - 100), 100);
+  assert.equal(saveDelay(1000, 1000 + SAVE_MAX_WAIT + 5000), 0);
 });

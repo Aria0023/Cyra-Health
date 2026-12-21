@@ -2,6 +2,7 @@
    You → Privacy & your data, the preview, the done state and the error, light and dark, Aura (default) and Soft.
    Targets are checked at 44px. 0 violations. The file is synthetic. */
 import { test, expect } from "@playwright/test";
+import { makeZip } from "./lib/zipfix.mjs";
 import AxeBuilder from "@axe-core/playwright";
 import { register } from "./lib/onboard.mjs";
 import { gotoYou, setStyle } from "./lib/nav.mjs";
@@ -77,6 +78,36 @@ for (const scheme of ["light", "dark"]) {
     await page.getByRole("button", { name: /^Add \d+ days to my log$/ }).click();
     await expect(page.locator("#reg-history").getByRole("status")).toBeVisible();
     await audit(page, `cycle step done ${scheme}`);
+    await ctx.close();
+  });
+  /* The locked-zip steps (2026-12-21, src/lib/zipRead.js): the password field, its error, and the due-date offer. */
+  test(`a locked zip on registration's pregnancy step: password, error, due date, ${scheme}`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", colorScheme: scheme });
+    const page = await ctx.newPage();
+    await page.goto(`${process.env.E2E_URL}/`);
+    await page.getByRole("button", { name: "Get started" }).click();
+    await page.getByRole("button", { name: "Continue for now" }).click();
+    await page.locator(".stagecard", { hasText: "Pregnant" }).first().click();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.getByRole("button", { name: "Coming from another app? Bring your history" }).click();
+    const panel = page.locator("#reg-history");
+    const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + 90);
+    const due = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const zip = makeZip([{ name: "pregnancy.json", text: JSON.stringify([{ dueDate: due, endReason: null }]), password: "s3cret", descriptor: true }, { name: "user.json", text: JSON.stringify({ email: "someone@example.com", analyticsId: "x" }), password: "s3cret", descriptor: true }]);
+    await panel.getByLabel("Your export file").setInputFiles({ name: "ClueDataDownload.zip", mimeType: "application/zip", buffer: Buffer.from(zip) });
+    await expect(panel.getByRole("form", { name: "This zip file is locked" })).toBeVisible();
+    await audit(page, `password step ${scheme}`);
+    await targets(page, `#reg-history :is(${CTRL})`, `password step ${scheme}`);
+    await panel.getByLabel("Password for the zip file").fill("wrong");
+    await panel.getByRole("button", { name: "Open the file" }).click();
+    await expect(panel.getByRole("alert")).toBeVisible();
+    await audit(page, `password error ${scheme}`);
+    await panel.getByLabel("Password for the zip file").fill("s3cret");
+    await panel.getByRole("button", { name: "Open the file" }).click();
+    await expect(panel.getByRole("button", { name: "Use this due date" })).toBeVisible();
+    await audit(page, `due date offer ${scheme}`);
+    await targets(page, `#reg-history :is(${CTRL})`, `due date offer ${scheme}`);
     await ctx.close();
   });
 }
