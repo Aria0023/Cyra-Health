@@ -38,7 +38,10 @@ export const PRO_MEAL = Object.freeze(["bowl", "Meal photos, only if you turn th
 /* The detailed report (2026-12-03, lib/detailedReport.js, plan.js detailedReport): made on the device, so it needs no
    server and no build flag. It is offered on Patterns → Report, which every life stage but Pregnancy has, so the line
    shows wherever she has that screen (`report`), in builds with and without a server. */
-export const PRO_REPORT = Object.freeze(["clipboard", "A detailed doctor report", "A longer PDF for your appointment, covering up to 12 months: cycles, symptoms, sleep, mood, movement and what you're taking, with questions to ask. Made on this device; nothing is sent to make it. Part of Pro, never a separate charge."]);
+export const PRO_REPORT = Object.freeze(["clipboard", "A detailed doctor report", "A longer PDF for your appointment, covering up to 12 months: cycles, symptoms, sleep, mood, movement and what you're taking, with the patterns worth discussing and questions to ask. Made on this device; nothing is sent to make it. Part of Pro, never a separate charge."]);
+/* "What's affecting me" (2026-12-21, lib/affecting.js, plan.js insightsPlus; docs/plans/pro-insights.md): on Patterns, which
+   every life stage but Pregnancy has, so it rides the same `report` flag as the detailed report. Made on the device. */
+export const PRO_INSIGHTS = Object.freeze(["chart", "What's affecting me", "Deeper patterns from your own log: what tends to come before or with your period, what lines up with the next day, and what's changed over your last few cycles. Each is counted, and named only when it holds up across your cycles. Worked out on this device; nothing is sent."]);
 /* 2026-12-20 (owner decision): Pro's AI is for paying customers only. It is not part of the 7-day free week, and a store
    free trial (the yearly plan's 7 days) opens everything in Pro but the AI until the first payment goes through (lib/plan.js
    PRO_UNPAID_PLAN; the server checks the same: backend ai/proStatus.js). AI_PAID_ONLY sits under the list wherever the AI
@@ -46,7 +49,7 @@ export const PRO_REPORT = Object.freeze(["clipboard", "A detailed doctor report"
 export const AI_PAID_ONLY = "Pro's AI features start with your first payment: they aren't part of the free week or a free trial.";
 export const AI_WAITING = "AI unlocks once your first payment goes through.";
 export const PRO_PLANNED = Object.freeze(["Your own experiments, beyond the starter ones", "Medicine and supplement reminders"]);
-export const FREE_KEEPS = "Free stays free: logging, the calendar, cycles, every pattern Solia Health finds, your weekly review, every guided practice with its voice guide, safety guidance and the basic doctor-ready PDF.";
+export const FREE_KEEPS = "Free stays free: logging, the calendar, cycles, every pattern card in What you're learning, your weekly review, every guided practice with its voice guide, safety guidance and the basic doctor-ready PDF.";
 /* The free week (lib/trial.js, owner decision 2026-11-12), only where the gate is on (a store to pay in, or the dev flag
    trialGate): logging after the first 7 days needs Pro, so FREE_KEEPS can't be said there. */
 export const FREE_KEEPS_TRIAL = "Your first 7 days include all logging and tracking; Pro adds the extras. After that, without Pro, everything you logged stays yours to open, export as a PDF, spreadsheet or backup, or delete, and safety guidance and every guided practice stay free.";
@@ -58,8 +61,9 @@ export const PRO_CLOUD = Object.freeze(["shield", "An encrypted backup to Solia 
     report (Pregnancy). Nothing is claimed that isn't here. With the Report screen the list is never empty. */
 export const PRO_NONE = "In this version Pro adds nothing in Pregnancy yet: the detailed report is made on the Report screen, which Pregnancy doesn't have, and Pro's other features need Solia Health's server.";
 /** What Pro adds here. ai: the AI lines (flag + server); cloud: the optional account; gateOn: the free week's gate;
-    report: she has the Report screen (every stage but Pregnancy), so the detailed report is really there. */
-export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(report ? [PRO_REPORT] : []), ...(cloud ? [PRO_CLOUD] : [])];
+    report: she has the Patterns and Report screens (every stage but Pregnancy), so What's affecting me and the detailed
+    report are really there; both are made on the device, so they lead (2026-12-21: Pro sells what never leaves the phone). */
+export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(cloud ? [PRO_CLOUD] : [])];
 
 const PLANS_LAB = "Pro plans";
 /* 2026-11-15 (docs/plans/portal-subscriptions.md Task 3): a matching promotion's banner (lib/promos.js; its offering's

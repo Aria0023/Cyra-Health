@@ -21,11 +21,12 @@ import { t } from "../lib/i18n.js";
    the PCOS module's questions, what she's trying), the not-medical-advice line beside them, CARDS_SHOWN first and
    "View all patterns" for the rest; each opens a detail sheet. The 60-day chart reads lighter / usual / heavier days
    against her usual (no 0–100 axis). "How Cyra finds these" lists every check. The POTS pointer stays last.
+   affecting: the Pro "What's affecting me" card (components/patterns/AffectingCard.jsx), under "What you're learning".
    aiWriteUp: the "Cyra's write-up" slot for the AI deep dive (R8); nothing renders in R6.
    Everything is worked out on this device on render (App.jsx), never saved or sent. */
 export default function PatternsScreen({
   ins, symIds, symMap, isMeno = false, todayIso, potsOn = false, popIso = null, onGo, onAsk, onPots = null, scoreScale, fert = null,
-  timeline = null, rings, cards = [], checked = [], weekly = null, onStart, onSkip, onPractice, onPro, onHistory, onReport, aiWriteUp = null, aiWriteUpFirst = false, aiEvidence = null, historyLabel = "History",
+  timeline = null, rings, cards = [], checked = [], weekly = null, onStart, onSkip, onPractice, onPro, onHistory, onReport, aiWriteUp = null, aiWriteUpFirst = false, aiEvidence = null, historyLabel = "History", affecting = null,
 }) {
   const [all, setAll] = useState(false);
   const [view, setView] = useState(null);
@@ -87,6 +88,9 @@ export default function PatternsScreen({
           </button>
         )}
       </section>
+
+      {/* Pro "What's affecting me" (docs/plans/pro-insights.md): the locked card or the deeper patterns, never a new tab. */}
+      {affecting}
 
       {!aiWriteUpFirst && aiWriteUp}
       {aiEvidence}

@@ -189,6 +189,8 @@ import CalendarScreen from "./screens/CalendarScreen.jsx";
 import PatternsScreen from "./screens/PatternsScreen.jsx";
 import ReportScreen from "./screens/ReportScreen.jsx";
 import DetailedReportCard from "./components/DetailedReportCard.jsx";
+import AffectingCard from "./components/patterns/AffectingCard.jsx";
+import { affectingModel } from "./lib/affecting.js";
 import { detailedModel } from "./lib/detailedReport.js";
 import { ShopContext, ShopEntryCard, ShopPage, ShopLink, ShopCoach } from "./components/Shop.jsx";
 import SHOP_IMAGES from "./config/shop-images.json";
@@ -837,7 +839,7 @@ export default function CyraDemo() {
      both (`wear`, `glucose`); they stay unwired until the owner changes that sentence (docs/PRIVACY-AUDIT.md). */
   const buildDetailed = ({ months, questions = null, writeUp = null } = {}) => detailedModel({
     days, stage, stageName, today: todayIso, months, cycleFlags, meds, medLog, bodyLog, moodLog, labs, mealsOn: mealsHere, pcosOn: pcosHere,
-    pots: pots?.on === true && !isLockedPots(pots) ? pots : null,
+    pots: pots?.on === true && !isLockedPots(pots) ? pots : null, symIds,
     questions, writeUp, paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
   });
   // PDFs left this month (null = unlimited, the shipping plan) and the tally after one more (null while unlimited: nothing stored).
@@ -3407,6 +3409,9 @@ export default function CyraDemo() {
       last: lf && experimentOf(lf.id) ? { x: experimentOf(lf.id), target: lf.target, done: lf.days.length, fu: experimentFollowUp(lf, { entries: ins.sorted, moodLog, bodyLog }) } : null,
     };
     const body = bodyRing(sixty || []), mind = mindRing(moodLog, todayIso);
+    // Pro "What's affecting me" (lib/affecting.js): built only with Pro, so the locked card never reads her log
+    const insightsPro = can("insightsPlus", planLive);
+    const affect = insightsPro ? affectingModel({ entries: ins.sorted, ids: symIds, labels: symMap, stage, stageName, todayIso, moodLog, bodyLog, meds, medLog, pcosOn: pcosHere }) : null;
     const hero = heroModel({ stage, isMeno, pred, predWhy, todayIso, lastPeriodIso: isMeno ? lastPeriodDay(ins.sorted) : null, pcosOn: pcosHere });
     const cycleLine = hero.kind === "cycle" ? `${hero.center.toLowerCase()} of this cycle, counted from your last logged period start.` : hero.kind === "meno" ? `${hero.center} ${hero.sub}.` : null;
     return (
@@ -3419,6 +3424,7 @@ export default function CyraDemo() {
         onSkip={() => { setExperiments((s) => skipWeek(s, wk.key)); ping("Skipped for this week"); focusSel([".wrexp"]); }}
         onPractice={(id) => openPractice(id)} onPro={() => setProOpen(true)}
         aiEvidence={evidenceCard("ai-evidence-p")}
+        affecting={<AffectingCard pro={insightsPro} model={affect} onPro={() => setProOpen(true)} />}
         aiWriteUp={offer.weekly && aiPrefs.weekly ? <WriteUpCard status={online ? aiState : "offline"} last={aiWeekly} busy={aiBusy === "weekly"} note={aiNote.weekly} left={aiLeft.weekly ? AI_COPY.leftWeekly(aiLeft.weekly) : null} onCheck={checkAi} onPrepare={() => prepareAi("weekly")} /> : null}
         aiWriteUpFirst={!!aiWeekly?.writeup}
         historyLabel={isMeno ? "Calendar" : "History"}

@@ -7,7 +7,7 @@ would be gated, and the rules every paid feature must follow. The architecture i
 
 ## 1. Where things stand
 
-(History: this section describes the first builds. What is on sale now is in §1a to §1f: a free week, then Pro at
+(History: this section describes the first builds. What is on sale now is in §1a to §1g: a free week, then Pro at
 $9.95 a month or $45.95 a year, with AI for paying customers only.)
 
 This build has one plan, Free, and no way to buy another: there is no paywall, no upgrade prompt, no
@@ -164,6 +164,26 @@ Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js
   library's answers, red flags included, stay free for everyone. A server without an Anthropic key still answers from
   the written library, unmetered, because nothing is sent to Anthropic.
 
+## 1g. Owner decision 2026-12-21: Pro sells deeper on-device insight, not more AI
+
+- Pro adds value that costs nothing per user and never leaves the phone. **What's affecting me** (`plan.js`
+  `insightsPlus`, `src/lib/affecting.js`, `components/patterns/AffectingCard.jsx`) sits on Patterns under "What you're
+  learning" (no new tab): cycle-timed symptom patterns counted per cycle over her last 6 cycles, next-day links over 90
+  days (sleep, rough nights, movement, what she's trying, hot flashes → the next night) and "What's changed lately" (her
+  last 3 cycles against the 3 before). Named minimum counts, a chance guard across everything checked, "lined up with"
+  wording, never a cause, a grade or advice; "Not enough information yet." when the log is thin. Rules and wording:
+  docs/plans/pro-insights.md.
+- The detailed report (§1e) gains "Patterns worth discussing" (the same model, her voice) and rule-based "Questions to
+  ask" (endometriosis, heavy flow, perimenopause range and hormone therapy, CBT-I). The free one-page PDF is unchanged.
+- Without Pro: one calm card on Patterns, its line, the Pro chip and "See what Pro adds" (the Pro sheet). Her data is not
+  read to make it and nothing is hinted at. No new storage key; nothing is sent.
+- Every free pattern card stays free: the Pro sheet's free line now says "every pattern card in What you're learning"
+  (it said "every pattern Solia Health finds", which stopped being literally true). The Pro sheet lists, in order: keep
+  logging (with the free week), What's affecting me, the detailed report, then the AI parts and backup where built. The
+  website's "What Pro adds" lists "What's affecting me: deeper patterns from your log" (docs/plans/website-claims.md).
+- `insightsPlus` is not an AI feature (it is not in `AI_FEATURES`, §1f): it costs nothing to run, so Pro in a store free
+  trial (`PRO_UNPAID_PLAN`) includes it along with the detailed report.
+
 ## 2. The free core, forever
 
 A feature that ships free stays free.
@@ -221,6 +241,7 @@ unlimited.
 | `aiPatternReports` | `false` | Cyra's weekly write-up (Pro) | calm R8: Patterns → "Cyra's write-up", only with the ai flag, a server, this entitlement and her switch; the exact summary is previewed before every send | R8 |
 | `aiChat` | `false` | chat with Cyra's AI about her log (Pro) | calm R8: Mind → Journey → "Chat about your log", same gates, each message previewed | R8 |
 | `detailedReport` | `false` | the detailed report: a multi-page PDF over 1, 3, 6 or 12 months, made on the device (Pro) | 2026-12-03: `true` in `PRO_PLAN` and `DEV_PRO_PLAN`. Patterns → Report, the "Detailed report" card under the free Appointment PDF (`components/DetailedReportCard.jsx`); no build flag, no server, no opt-in switch beyond her own tap on "Make detailed PDF"; the saved weekly write-up goes in only with her tick | 2026-12-03 |
+| `insightsPlus` | `false` | "What's affecting me" on Patterns and the detailed report's "Patterns worth discussing" (Pro, on the device; not AI, so a store free trial includes it) | `can("insightsPlus")` in PatternsScreen / AffectingCard and lib/detailedReport.js | §1g |
 | `extraCustomisation` | `false` | extras beyond the free favourites and palettes, such as custom symptoms or themes | none yet; the favourites sheet (L6) is free core and never calls `plan.can` | L6 |
 | `cloudBackup` | `false` | the optional account's end-to-end-encrypted backup on Cyra's server (sign in on a new device and restore; automatic back-ups after changes), the first paid server feature (D3) | calm R9: `true` in `PRO_PLAN` and `DEV_PRO_PLAN` (QA), `false` on the free plan. You → Account and the splash's "Sign in to restore from your account" exist only with the build's `cloudBackup` flag and a server (`ACCOUNTS_HERE`); without Pro the card says "An encrypted backup to Cyra's server comes with Pro." with "See what Pro adds", and the Pro sheet lists it. The server (`backup` module, not mounted in production) stores an opaque blob, a hash of her email and a hash of a write token derived from her passphrase on the device. The entitlement is checked in the app only; a server-side receipt check is needed once a store can sell Pro | R9 |
 

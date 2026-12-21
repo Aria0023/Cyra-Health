@@ -1702,6 +1702,24 @@ button.heroline { cursor:pointer; transition:transform var(--t-fast) var(--ease-
 .patrecent { margin:0; font-size:var(--fs-xs); color:var(--soft); }
 .patview { min-height:44px; flex-shrink:0; font-weight:700; }
 .viewall { margin-top:2px; }
+/* Pro "What's affecting me" (docs/plans/pro-insights.md): each item its own gentle shade (never monotone), alternating
+   the patterns and mind tints; the per-cycle marks use the data-viz soft ramp, never a UI palette colour. */
+.affcard { margin:0 0 var(--stack); }
+.affline { margin:4px 0 12px; }
+.affsee, .affall { min-height:44px; }
+.afflead { margin:10px 0 12px; font-size:var(--fs-sm); color:var(--ink); line-height:1.45; }
+.afflist { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:10px; }
+.affitem { padding:12px 14px; border-radius:var(--r-inner); background:color-mix(in srgb, var(--tint-patterns) 55%, var(--card)); border:1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
+.affitem:nth-child(even) { background:color-mix(in srgb, var(--tint-mind) 55%, var(--card)); }
+.affitem .afftopic { margin:0 0 4px; }
+.affsent { margin:0; font:520 16px/1.4 var(--ff-body); color:var(--ink); }
+.afflines { margin:8px 0 0; padding-left:18px; font-size:var(--fs-sm); line-height:1.5; color:var(--ink); } .afflines li + li { margin-top:4px; }
+.affitem .advice { margin-top:10px; }
+.affdots { list-style:none; display:flex; flex-wrap:wrap; gap:6px 10px; margin:10px 0 0; padding:0; }
+.affdots li { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:var(--fs-xs); color:var(--soft); }
+.affdots i { width:14px; height:14px; border-radius:50%; box-shadow:inset 0 0 0 2px var(--soft-2); background:var(--card); }
+.affdots li.on i { background:var(--soft-4); box-shadow:none; }
+.affhow { margin:0 0 8px; padding-left:18px; font-size:var(--fs-sm); line-height:1.5; } .affhow li + li { margin-top:6px; }
 .daycard .pchart, .daycard .pchart-soon { margin:10px 0 0; border:none; box-shadow:none; padding:0; background:none; }
 .pusual { fill:color-mix(in srgb, var(--soft-1) 22%, transparent); }
 .patsheet .patq { margin:2px 0 8px; font:560 18px/1.35 var(--ff-display); color:var(--ink); font-style:var(--disp-style); }
