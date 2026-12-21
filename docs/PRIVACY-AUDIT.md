@@ -4075,3 +4075,43 @@ fallback.
 - Before this change Ask's fallback questions reached our server without any account link. Now, while she is signed
   in, the request carries her session token, so our server knows which account asked (it keeps only a count and an
   estimated cost per month, never the text). The sentences above say so; please confirm the privacy policy row.
+
+## MedlinePlus summaries built into the app (2026-12-21)
+
+### What changed
+- **App.** You → Help & about → Learn gains "Health topics from MedlinePlus": short NLM health topic summaries
+  (`src/lib/medlineplus.js`, text in `src/lib/medlineplusData.js`). The same entries open from the Learn explainers and
+  from under an answer from Ask's written library when her question names a topic. The match is a regular expression run
+  on the device (`medlineForQuestion`); nothing about the question or the topic goes anywhere.
+- **Build.** `scripts/medlineplus-import.mjs` downloads NLM's health topics XML and writes the data file. It runs only on
+  a developer's machine or in CI, never in the app. The app makes no request to MedlinePlus, MedlinePlus Connect
+  (wsearch / connect.medlineplus.gov) or any other service for these summaries; they work offline.
+- **The one way out.** Each summary has "Read the full topic on MedlinePlus.gov", a plain link (`rel="noopener noreferrer"`,
+  opened by `lib/links.js openExternal`: a new tab on the web with `noopener,noreferrer`, the system browser on the
+  phone). It opens only when she taps it, carries nothing from Solia Health in the address, and sends no referrer. The
+  sheet says so beside it. medlineplus.gov then sees that visit as any website would: her IP address, browser and which
+  topic page she opened.
+- **State.** Imported 2026-12-21 from NLM's `mplus_topics_2026-12-19.xml`: 14 topics, real NLM text, shown in shipping
+  builds. (Placeholders, if a data file ever holds them, are listed only in QA builds with devGallery.) The import
+  script's own download runs through curl when HTTPS_PROXY is set, at build time only; the app still makes no request.
+
+### Every new user-visible sentence, verbatim
+- "Short summaries from the U.S. National Library of Medicine, built into the app. Reading one sends nothing." (true: the
+  text is in the bundle; opening a summary is a state change only)
+- "Leaves Solia Health and opens medlineplus.gov in your browser. MedlinePlus sees that visit; nothing from your log is
+  sent." (true: the address is the topic page as published, no query added, no referrer)
+- "Source: MedlinePlus.gov, U.S. National Library of Medicine", "Solia Health isn't affiliated with or endorsed by the
+  National Library of Medicine.", "This is general information, not a diagnosis. Your clinician can tell you what it
+  means for you."
+- privacy.html Section 5, new bullet "Health information pages you choose to open (MedlinePlus)" (below).
+
+### Claims checked against the build
+- privacy.html §6 "no third party is contacted when you simply use the web app": still true; reading a summary contacts
+  no one. A MedlinePlus page is opened only by her tap, like a Shop link, and §5 now says so.
+- The website (`site/pages/`, claims register) says nothing about what the app contacts beyond "Nothing about your health
+  leaves unless you choose."; still true, so no change and `node site/build/claims.mjs --check` passes unchanged.
+- `public/legal/health-data.html`: no change; opening a public web page she chooses is not data we collect or share.
+
+### For counsel
+- Confirm the §5 bullet. A visit to a topic page (for example the PCOS page) tells NLM's site, under its own policy, that
+  someone at that IP address read about that topic; the app says this beside the link.
