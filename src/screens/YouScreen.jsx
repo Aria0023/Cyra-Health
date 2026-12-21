@@ -59,7 +59,7 @@ import { YOU_PAGES, youPageOf, YOU_COPY, upgradeShown } from "../lib/youMenu.js"
    opens and changes it on her tap; Privacy's "Share anonymous usage counts" card sends nothing itself. */
 /* The stage card's illustration (2026-11-25, critique-fixes Task 6): one calm picture per life stage, components/StageArt.jsx
    (tokens only, decorative). It replaced the shared rings-and-blob drawing. */
-export default function YouScreen({ acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, meals = null, dataSources = null, partner = null, learn = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null, usage = null }) {
+export default function YouScreen({ acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, previewPro = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, meals = null, dataSources = null, partner = null, learn = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null, usage = null }) {
   const offer = ai.offer || { any: false, weekly: false, chat: false, meals: false };
   const prefs = ai.prefs || { weekly: false, chat: false, labs: false };
   // Meal photos is on only while Meal notes is too (a photo is saved in a meal note); the row says what turning it on will do.
@@ -350,7 +350,7 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
         {stageCard}
         {/* 2026-11-25 (docs/plans/upgrade-enterprise.md Task 1): one clear way to Pro, above the rows, only while she does
             not own it. It opens the same Pro sheet as "See plans" on Plan & account; nothing is sold on the web. */}
-        {upgradeShown({ owned: proOwned }) && (
+        {upgradeShown({ owned: proOwned, test: previewPro }) && (
           <div className="youupgrade">
             <button type="button" id="you-upgrade" className="cta youupgrade-btn" aria-haspopup="dialog" onClick={onPro}><Icon name="sparkle" size={16} />{YOU_COPY.upgrade}</button>
           </div>

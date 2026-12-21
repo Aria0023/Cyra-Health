@@ -12,8 +12,11 @@ import { trialDaysLeft } from "./trial.js";
 // The spoken name starts with the words on the chip (WCAG 2.5.3); `more` adds what the short word leaves out
 // (2026-11-25, critique-fixes Task 1: the badge is the one place for the plan, so its name must say enough on its own).
 const badge = (key, label, more = "") => ({ key, label, say: `${label}${more ? `, ${more}` : ""}. Open plans.` });
-export function planBadge({ owned = false, guest = null, gateOn = false, startIso = null, todayIso = null } = {}) {
+export function planBadge({ owned = false, guest = null, gateOn = false, startIso = null, todayIso = null, test = false } = {}) {
   if (owned === true) return badge("pro", "Pro");
+  // 2026-12-21: the owner's preview build (dev flag proPreview, Pro unlocked) says so instead of "Free". Never in a
+  // shipping build: the flag is off there.
+  if (test === true) return badge("pro", "Pro \u00b7 test", "a test build with Pro unlocked, nothing bought");
   if (guest === "in") return badge("guest", "Guest", "no account yet");
   if (!gateOn) return badge("free", "Free");
   const n = trialDaysLeft(startIso, todayIso);
