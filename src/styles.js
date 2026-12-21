@@ -271,6 +271,16 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .cta.cta-kick { background:color-mix(in srgb, var(--primary) 12%, var(--card)); color:var(--primary); border:1.5px solid var(--primary); }
 .kickcount { display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--card); border:1px solid var(--line); border-radius:var(--r-card); padding:6px 16px; }
 .kickcount b { font-family:var(--ff-num); font-size:20px; color:var(--primary); } .kickcount span { font-size:10.5px; color:var(--soft); }
+/* Pregnancy (2026-12-21): the timed count of 10 movements under the kick counter, the reduced-movement line, the
+   "add your due date" card and the due-date-from-last-period helper. UI colours only. */
+.kicktimed { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+.kicktimed .hint { margin:0 0 8px; }
+.kickbtn { min-height:44px; width:100%; padding:10px 14px; border-radius:var(--r-inner); border:1.5px solid var(--primary); background:transparent; color:var(--primary); font:inherit; font-weight:600; font-size:var(--fs-sm); cursor:pointer; }
+.kickrun { margin:0 0 8px; font-size:var(--fs-sm); color:var(--ink); } .kickrun b { font-family:var(--ff-num); color:var(--primary); margin-right:6px; }
+.kicklist { list-style:none; margin:4px 0 6px; padding:0; font-size:var(--fs-sm); color:var(--ink); } .kicklist li { padding:4px 0; } .kicklist span { font-family:var(--ff-num); color:var(--soft); margin-right:8px; }
+.kickwarn { margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:var(--fs-sm); line-height:1.5; color:var(--ink); font-weight:600; }
+.pregnodue .linkbtn { padding-left:0; }
+.duefrom { margin-top:4px; } .duefrom [id$="-lmp"] { border:1px solid var(--line); border-top:0; border-radius:0 0 var(--r-inner) var(--r-inner); padding:10px 13px; }
 .inp { width:100%; border:1px solid var(--line); background:var(--card); border-radius:var(--r-ctl); padding:11px 13px; font:500 13.5px var(--ff-body); color:var(--ink); margin-bottom:9px; }
 .splash { padding-top:32px; text-align:left; }
 .splashmark { font-family:var(--ff-display); font-weight:600; font-size:44px; }

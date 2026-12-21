@@ -11,6 +11,7 @@ import { reduceMotion } from "../lib/motion.js";
 import { paletteFor } from "../lib/appearance.js";
 import { localDay } from "../lib/engine.js";
 import { stageCardsFor, ORG_COPY } from "../lib/org.js";
+import DueFromPeriod from "../components/DueFromPeriod.jsx";
 import { REG_STAGE, STAGE_LABELS, STEP_COPY, CYCLE_LENS, PCOS_ANSWERS, regSteps, missingFor, dueDateBounds, toggleStage, primaryStage, cleanStages, stageSummary } from "../lib/onboarding.js";
 import { MODULE_FRAMING } from "../lib/modules.js";
 import { IBadge } from "../components/ui/index.js";
@@ -208,6 +209,7 @@ export default function RegisterScreen({ reg, setReg, regStep, setRegStep, regTo
           <p className="lab" id={labId("due")}>{t("onb.whenIsYourBabyDue")}</p>
           <input className="inp" type="date" aria-labelledby={labId("due")} min={b.min} max={b.max} value={reg.dueDate} onChange={(e) => rup("dueDate", e.target.value)} />
           <p className="rfoot">{t("onb.notSureYetLeaveIt")}</p>
+          <DueFromPeriod idp="reg-due" todayIso={localDay()} onDue={(d) => rup("dueDate", d)} />
         </>
       )}
 

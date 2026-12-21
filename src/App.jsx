@@ -127,6 +127,7 @@ import { canLog, cleanTrialStart, trialLine, trialDaysLeft } from "./lib/trial.j
 import { GUEST_HOURS, GUEST_COPY, canTryFirst, cleanGuestTime, cleanGuestNote, guestState, guestEndsAt, guestDeadline, guestStory, guestNoteNew, guestNear, nextGuestSeen, restoredGuestStart } from "./lib/guest.js";
 import { SAVED_LINE } from "./lib/saved.js";
 import { cleanGuide, hintFor, markSeen, replayGuide, gettingStarted } from "./lib/guide.js";
+import { pregProgress, kickSessionFrom, cleanKickSessions, KICK_TARGET } from "./lib/pregnancy.js";
 import { REG_STAGE, STAGE_LABELS, ANSWER_BLANK, pruneForStage, pregWeekFrom, pcosModuleFrom, goalsForStages } from "./lib/onboarding.js";
 import { registerWorker, whenActive, hasShellCache, checkForUpdate, applyUpdate, clearShellCaches, displayStandalone, currentInstallMode, listenForInstall, promptInstall, cleanInstallHint, mergeInstallHint, showInstallHint, offersInstall } from "./lib/pwa.js";
 
@@ -412,7 +413,8 @@ export default function CyraDemo() {
   const [dayNote, setDayNote] = useState(""); // the check-in form's day note (L6), saved on the entry as note
   const [sleepQ, setSleepQ] = useState(null);
   const [kicks, setKicks] = useState(0);
-  const [kickTally, setKickTally] = useState(null); // { day, n }: today's kick count, kept on the device between taps (before Save today)
+  const [kickTally, setKickTally] = useState(null); // { day, n, sessions? }: today's kick count and timed counts, kept on the device between taps (before Save today)
+  const [kickRun, setKickRun] = useState(null); // { start (ms), n }: a timed count of 10 movements in progress; memory only, never saved
   const [pregTab, setPregTab] = useState("home");
   const [pregLog, setPregLogRaw] = useState({});
   const setPregLog = useMemo(() => guardLog(setPregLogRaw), []);
@@ -769,11 +771,10 @@ export default function CyraDemo() {
   /* Pregnancy week (L11): from the due date she gave (Pregnancy step or Settings → About you), read from regAnswers on
      this device; without one, the fixed week every build has shown so far. */
   const dueIso = stage === "preg" && regAnswers?.dueDate && pregWeekFrom(regAnswers.dueDate, todayIso) != null ? regAnswers.dueDate : null;
-  const pregWeek = dueIso ? pregWeekFrom(dueIso, todayIso) : 22; // no due date: the fixed week every build has shown so far
-  const tri = trimesterOf(pregWeek); // "first" | "second" | "third", for the Home greeting and week bar
-  const trimester = tri === "first" ? 1 : tri === "second" ? 2 : 3;
-  const dueDay = dueIso ? new Date(dueIso + "T12:00:00") : new Date(Date.now() + (40 - pregWeek) * 7 * 86400000);
-  const dueDate = fmtDate(dueDay, { month: "long", day: "numeric" });
+  const pregWeek = dueIso ? pregWeekFrom(dueIso, todayIso) : null; // no due date: no week (2026-12-21; nothing is guessed)
+  const pregNow = dueIso ? pregProgress(dueIso, todayIso) : null; // weeks + days, trimester, days to go (lib/pregnancy.js)
+  const tri = pregWeek != null ? trimesterOf(pregWeek) : ""; // "first" | "second" | "third", for the Home greeting and week bar
+  const dueDate = dueIso ? fmtDate(new Date(dueIso + "T12:00:00"), { month: "long", day: "numeric" }) : "";
   const toastTimer = useRef(null);
   /* A toast stays long enough to be read: 2.6s for a short one, then 1s + 35ms per character (a 70-character
      sentence shows for 3.5s, 180 characters for 7.3s), capped at 8s: the web-live suite waits 10s for a toast
@@ -1327,10 +1328,19 @@ export default function CyraDemo() {
      Loading, restoring or adopting a record isn't a change of stage, so a restore stays literal
      (D4) and another tab's fresh answer is never cleared here. */
   const chooseStage = (s) => { if (s === "preg") setPots(resetPregClearance); setStage(s); };
+  const kickSessions = cleanKickSessions(kickTally?.day === todayIso && kickTally.sessions ? kickTally.sessions : pregLog[todayIso]?.kickSessions);
+  // Today's tally keeps its timed counts ({ day, n, sessions? }); a tally from another day is dropped, never merged.
+  const tallyToday = (t) => (t && t.day === todayIso ? t : { day: todayIso, n: 0 });
+  const endKickRun = (run) => {
+    const s = kickSessionFrom(run, Date.now());
+    if (s) setKickTally((t) => ({ ...tallyToday(t), n: Math.max(tallyToday(t).n, kicks), sessions: cleanKickSessions([...kickSessions, s]) }));
+    setKickRun(null);
+  };
   const addKick = () => {
     const n = kicks + 1;
     setKicks(n);
-    if (!editDate) setKickTally({ day: todayIso, n });
+    if (!editDate) setKickTally((t) => ({ ...tallyToday(t), n }));
+    if (!editDate && kickRun) { const run = { ...kickRun, n: kickRun.n + 1 }; if (run.n >= KICK_TARGET) endKickRun(run); else setKickRun(run); }
   };
   // A bleeding flow picked while editing a day marks it a period day (the switch can undo it).
   const pickFlow = (v) => { setFlow(v); if (editDate && v && v !== "spot") setEditPeriod(true); };
@@ -1783,7 +1793,7 @@ export default function CyraDemo() {
       ms.push({ done: di.variability != null && di.variability >= 7, label: "Cycles varying by 7+ days — a sign of the transition" });
       ms.push({ done: monthsSince != null && monthsSince >= 12, label: `12 months without a period — menopause${monthsSince != null ? ` · ${Math.min(12, monthsSince)} of 12` : ""}`, progress: monthsSince != null ? Math.min(1, monthsSince / 12) : 0 });
     }
-    if (stage === "preg") { ms.push({ done: pregWeek >= 13, label: "Second trimester" }); ms.push({ done: pregWeek >= 22, label: "Anatomy scan window" }); ms.push({ done: pregWeek >= 28, label: "Third trimester" }); }
+    if (stage === "preg" && pregWeek != null) { ms.push({ done: pregWeek >= 13, label: "Second trimester" }); ms.push({ done: pregWeek >= 22, label: "Anatomy scan window" }); ms.push({ done: pregWeek >= 28, label: "Third trimester" }); }
     if (wearOn) ms.push({ done: Object.values(wearSources).some((w) => w && !w.pending), label: "Wearable connected" });
     ms.push({ done: meds.length > 0, label: "Trying something new — a med, supplement or habit" });
     ms.push({ done: appts.some((a) => a.note), label: "First visit written up" });
@@ -1825,6 +1835,7 @@ export default function CyraDemo() {
   const pcosCand = pcosHere && !isMeno ? pcosCycleCand({ on: true, lens: ins.lens }) : null;
   const homeInsight = (() => {
     if (stage === "preg") {
+      if (pregWeek == null) return { num: "Wk –", text: "Add your due date in You → Profile to see your week and what's next on your care roadmap." };
       const next = PRENATAL.flatMap((g) => g.items).find((m) => m.from >= pregWeek && m.from <= 42); // from the same schedule Milestones draws (UI M1)
       return { num: `Wk ${pregWeek}`, text: next ? `Next up on your care roadmap: ${next.label} around week ${next.from}.` : "You're in the home stretch — weekly visits from here." };
     }
@@ -1854,7 +1865,7 @@ export default function CyraDemo() {
   // Trying to conceive with fertility signs shown (L7): the estimated fertile window leads Coming up while it is still ahead or under way.
   const fertHead = ttc && fertOn ? fertWindow(pred, todayIso) : null;
   if (fertHead) nextUp.push({ k: "fertile", text: fertHead, sub: FERT_COPY.winSub, action: () => goTab("cal") });
-  if (stage === "preg") nextUp.push({ k: "due", text: `Due in about ${40 - pregWeek} weeks`, sub: dueDate });
+  if (stage === "preg" && pregNow) nextUp.push({ k: "due", text: pregNow.over > 0 ? "Past your due date" : pregNow.left === 0 ? "Due today" : pregNow.leftWeeks > 0 ? `Due in about ${pregNow.leftWeeks} week${pregNow.leftWeeks === 1 ? "" : "s"}` : `Due in ${pregNow.left} day${pregNow.left === 1 ? "" : "s"}`, sub: dueDate });
   // The likely-start range (L5): "Period likely Oct 26 – Nov 1" over what it rests on; later than the range; or a gap too long to predict across.
   else if (pred) nextUp.push(pred.state === "later" ? { k: "late", text: periodHead(pred), sub: `Your range ended ${fmt(pred.toIso)} · ${stage === "peri" ? "Irregularity is data too" : "Normal variation happens"} · Calendar →`, action: () => goTab("cal") } : { k: "period", text: periodHead(pred), sub: `${basisLine(pred)} · Calendar →`, action: () => goTab("cal") });
   else if (predWhy?.kind === "long") nextUp.push({ k: "late", text: `No period on record for ${predWhy.days} days`, sub: `${stage === "peri" ? "Long gaps are common in perimenopause" : "Over 120 days, so Solia Health won't guess"} · Calendar →`, action: () => goTab("cal") });
@@ -3565,10 +3576,10 @@ export default function CyraDemo() {
         {stage === "preg" ? (
           <>
             {pregIs("today") && (
-              <PregTodayScreen onPots={potsTab ? () => openPots() : null} pregWeek={pregWeek} trimester={trimester} scoreMeter={scoreMeter} draft={draft} setDraft={setDraft} symMap={symMap} scaleSection={scaleSection} bodySection={bodySection} kicks={kicks} onKick={addKick} setPregLog={setPregLog} todayIso={todayIso} editDate={editDate} onEndEdit={endEdit} savedToday={savedToday} yesterdayIso={yesterdayIso} yesterdayLogged={yesterdayLogged} anyLogged={Object.keys(pregLog).length > 0} onEditDay={startEdit} symPrefs={symPrefs} setSymPrefs={setSymPrefs} dayNote={dayNote} setDayNote={setDayNote} scales={scales} odor={odor} bodyOdor={bodyOdor} ping={ping} research={FEATURES.counts && research} contribute={(entry, dateIso) => contribute([...eventsForDay("preg", entry), ...(entry.kicks > 0 ? ["kicks"] : [])], dateIso)} logTop={logTop} />
+              <PregTodayScreen onPots={potsTab ? () => openPots() : null} pregWeek={pregWeek} pregNow={pregNow} onAddDue={() => openYouSection("you-about")} kickRun={kickRun} onKickStart={() => setKickRun({ start: Date.now(), n: 0 })} onKickStop={() => endKickRun(kickRun)} kickSessions={kickSessions} scoreMeter={scoreMeter} draft={draft} setDraft={setDraft} symMap={symMap} scaleSection={scaleSection} bodySection={bodySection} kicks={kicks} onKick={addKick} setPregLog={setPregLog} todayIso={todayIso} editDate={editDate} onEndEdit={endEdit} savedToday={savedToday} yesterdayIso={yesterdayIso} yesterdayLogged={yesterdayLogged} anyLogged={Object.keys(pregLog).length > 0} onEditDay={startEdit} symPrefs={symPrefs} setSymPrefs={setSymPrefs} dayNote={dayNote} setDayNote={setDayNote} scales={scales} odor={odor} bodyOdor={bodyOdor} ping={ping} research={FEATURES.counts && research} contribute={(entry, dateIso) => contribute([...eventsForDay("preg", entry), ...(entry.kicks > 0 ? ["kicks"] : [])], dateIso)} logTop={logTop} />
             )}
             {pregIs("cal") && (
-              <PregCalendarScreen pregWeek={pregWeek} pregLog={pregLog} dayScore={scoreDay} scoreColor={scoreColor} scoreInk={scoreInk} scoreLabel={scoreLabel} todayIso={todayIso} pregSel={pregSel} setPregSel={setPregSel} onEdit={startEdit} ping={ping} />
+              <PregCalendarScreen pregWeek={pregWeek} pregNow={pregNow} dueDate={dueDate} pregLog={pregLog} dayScore={scoreDay} scoreColor={scoreColor} scoreInk={scoreInk} scoreLabel={scoreLabel} todayIso={todayIso} pregSel={pregSel} setPregSel={setPregSel} onEdit={startEdit} ping={ping} />
             )}
             {pregIs("mile") && <MilestonesScreen pregWeek={pregWeek} onPlan={onPlan} />}
             {pregIs("mind") && mindView()}

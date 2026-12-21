@@ -35,6 +35,8 @@ export function heroModel({ stage, isMeno = false, pred = null, predWhy = null, 
   const today = new Date(todayIso + "T12:00:00");
   const calm = { center: String(today.getDate()), sub: fmtDate(today, { month: "long" }) };
   if (stage === "preg") {
+    // No due date: the ring shows today's date and asks for one; no week is invented (2026-12-21).
+    if (pregWeek == null) return { kind: "preg", value: 0, ...calm, line: "Add your due date", note: "Your week shows here once it's in You → Profile", tone: "primary", action: null };
     const left = Math.max(0, 40 - pregWeek);
     return { kind: "preg", value: clamp01(pregWeek / 40), center: `Week ${pregWeek}`, sub: tri ? `${tri} trimester` : "", line: dueDate ? `Due ${dueDate}` : "Your due date", note: left > 0 ? `About ${left} week${left === 1 ? "" : "s"} to go` : "Any day now", tone: "primary", action: null };
   }

@@ -227,6 +227,14 @@ test("validateRecord: an app-shaped record has no problems", () => {
   assert.deepEqual(validateRecord(full), []);
 });
 
+test("validateRecord: timed kick counts on a pregnancy day and on today's tally (2026-12-21)", () => {
+  const ok = { at: "21:40", n: 10, mins: 35 };
+  assert.deepEqual(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kicks: 12, kickSessions: [ok] } }, kickTally: { day: "2026-12-01", n: 12, sessions: [ok] } })), []);
+  assert.deepEqual(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kicks: 12 } }, kickTally: { day: "2026-12-01", n: 12 } })), []);
+  assert.equal(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kickSessions: [{ at: "25:00", n: 10, mins: 1 }] } } })).length, 1);
+  assert.equal(validateRecord(appRecord({ pregLog: { "2026-12-01": { sym: {}, kickSessions: "x" } } })).length, 1);
+  assert.equal(validateRecord(appRecord({ kickTally: { day: "2026-12-01", n: 1, sessions: [{ at: "09:00", n: 99, mins: 1 }] } })).length, 1);
+});
 test("validateRecord: regAnswers.dueDate is \"\" or YYYY-MM-DD (L11); absent is fine", () => {
   assert.deepEqual(validateRecord(appRecord({ regAnswers: { stage: "Pregnant" } })), []);
   assert.deepEqual(validateRecord(appRecord({ regAnswers: { stage: "Pregnant", dueDate: "" } })), []);
@@ -455,7 +463,7 @@ test("daysLogged", () => {
 
 // record.js may import only these pure leaf modules. A later slice may add one (L6 './daylog.js',
 // L7 './fertility.js'); none of them may import record.js back.
-const RECORD_IMPORTS = ["./guide.js", "./guest.js", "./trial.js", "./signin.js", "./engine.js", "./constants.js", "./daylog.js", "./fertility.js", "./modules.js", "./partner.js", "./glucose.js", "./home.js", "./bodylog.js", "./mind.js", "./experiments.js", "./aiFeatures.js", "./account.js", "./i18n.js", "./visitQuestions.js", "./sources.js", "./shopCatalog.js", "./promos.js", "./shop.js", "./org.js", "./usage.js"];
+const RECORD_IMPORTS = ["./guide.js", "./guest.js", "./trial.js", "./signin.js", "./engine.js", "./constants.js", "./daylog.js", "./pregnancy.js", "./fertility.js", "./modules.js", "./partner.js", "./glucose.js", "./home.js", "./bodylog.js", "./mind.js", "./experiments.js", "./aiFeatures.js", "./account.js", "./i18n.js", "./visitQuestions.js", "./sources.js", "./shopCatalog.js", "./promos.js", "./shop.js", "./org.js", "./usage.js"];
 const importsOf = (code) => [...code.matchAll(/^\s*import\b[^;]*?\bfrom\s*["']([^"']+)["']/gm)].map((m) => m[1]);
 
 test("layering and no I/O", () => {

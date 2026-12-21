@@ -6,7 +6,9 @@ export const ENERGY_ID = "eng";
 export const SYM = { hf: "Hot flashes", ns: "Night sweats", fog: "Brain fog", mood: "Mood swings", slp: "Sleep disruption", ach: "Joint aches", dry: "Vaginal dryness", pal: "Heart flutters", hda: "Headaches", lib: "Libido change", anx: "Anxiety", itc: "Skin/itching", [ENERGY_ID]: "Low energy" };
 export const SYMS = Object.keys(SYM);
 export const PSYM = { crm: "Cramps", hda: "Headaches", blo: "Bloating", mood: "Mood swings", ten: "Breast tenderness", acn: "Skin breakouts", bak: "Back pain", nau: "Nausea", cra: "Cravings", lib: "Libido change", [ENERGY_ID]: "Low energy" };
-export const GSYM = { nau: "Nausea", hb: "Heartburn", swl: "Swelling", bak: "Back pain", crp: "Cramping", dzy: "Dizziness", brx: "Braxton-Hicks", con: "Constipation" };
+/* Pregnancy library. 2026-12-21: leg cramps, nosebleeds, stuffy nose and heart flutters joined the first eight (swollen
+   feet and ankles stay under Swelling). SCORE_SCALE.preg below is unchanged, so no past day is rescaled. */
+export const GSYM = { nau: "Nausea", hb: "Heartburn", swl: "Swelling", bak: "Back pain", crp: "Cramping", dzy: "Dizziness", brx: "Braxton-Hicks", con: "Constipation", lgc: "Leg cramps", nsb: "Nosebleeds", stf: "Stuffy nose", pal: "Heart flutters" };
 /* Every check-in symptom id (cycle and perimenopause libraries) → its label. Her list can borrow from the other
    stage's library (lib/daylog.js), so the labels for any tracked id come from here. */
 export const ALL_SYM = { ...SYM, ...PSYM };
@@ -519,8 +521,8 @@ export const SYM_FAMILY = {
   // Low energy is the everyday "tired", so a rough night and a flat next day share the Sleep colour.
   [ENERGY_ID]: "sleep",
   fog: "mind", mood: "mind", anx: "mind",
-  ach: "pain", hda: "pain", crm: "pain", bak: "pain", ten: "pain",
-  dry: "body", pal: "body", lib: "body", itc: "body", blo: "body", nau: "body", acn: "body", cra: "body",
+  ach: "pain", hda: "pain", crm: "pain", bak: "pain", ten: "pain", lgc: "pain",
+  dry: "body", pal: "body", lib: "body", itc: "body", blo: "body", nau: "body", acn: "body", cra: "body", nsb: "body", stf: "body",
 };
 /* A family's colour as a CSS variable (undefined without a family). The value follows the scheme on
    screen (vizVars below, set inline on .cy), so marks never carry a literal colour. */
@@ -565,10 +567,5 @@ export const READS = {
   follicular: ["Your estrogen upswing", "Energy and mood often climb now; a good week for harder workouts."],
   fertile: ["The fertile window, honestly", "Body signs beat any app's guess — here's why we show a range, not a day."],
   luteal: ["Luteal sleep, explained", "Progesterone raises body temperature ~0.3°C — why sleep feels lighter this week."],
-};
-export const PREG_TIPS = {
-  1: ["Folate matters most right now", "It's the best-evidenced supplement in medicine for this trimester."],
-  2: ["Week 22: the kicking era", "Movement patterns become trackable — that's why the kick counter exists."],
-  3: ["Third trimester sleep", "Side-sleeping with pillow support has real evidence behind it."],
 };
 

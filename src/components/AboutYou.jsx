@@ -1,6 +1,7 @@
 import { useId } from "react";
 import Details from "./Details.jsx";
 import { ChipRow, MultiRow } from "./AnswerChips.jsx";
+import DueFromPeriod from "./DueFromPeriod.jsx";
 import { ANSWER_BLANK, AGE_BANDS, CYCLE_LENS, REGULARITY, EVER_PREG, BIRTHS, CONTRA, CONDITIONS, FAMILY_HX, MEDS, GOALS, SLEEP, ACTIVITY, toggleMulti, sanitizeZip, dueDateBounds } from "../lib/onboarding.js";
 
 /* Settings → About you (L11, spec §4.2 / A12): the optional answers that used to be registration steps, each topic a
@@ -31,6 +32,7 @@ export default function AboutYou({ answers, onAnswer, stage, stageName, todayIso
           <p className="lab" id={id("due")}>When is your baby due? (optional)</p>
           <input className="inp" type="date" aria-labelledby={id("due")} min={b.min} max={b.max} value={a.dueDate || ""} onChange={(e) => onAnswer("dueDate", e.target.value)} />
           <p className="rfoot">Used for your week and your care roadmap.</p>
+          <DueFromPeriod idp={id("duefrom")} todayIso={todayIso} onDue={(d) => onAnswer("dueDate", d)} />
         </Details>
       )}
       <Details label="Age and ZIP">

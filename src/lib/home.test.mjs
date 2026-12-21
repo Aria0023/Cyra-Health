@@ -26,6 +26,9 @@ test("hero: cycle day, phase and the prediction range", () => {
 test("hero: pregnancy week, menopause count or calm state, long gap, no data", () => {
   const p = heroModel({ stage: "preg", pregWeek: 23, tri: "second", dueDate: "Feb 18, 2027", todayIso: T });
   assert.deepEqual([p.center, p.sub, p.line, p.note], ["Week 23", "second trimester", "Due Feb 18, 2027", "About 17 weeks to go"]);
+  // No due date: no week is invented; the ring shows today's date and asks for one.
+  const nd = heroModel({ stage: "preg", pregWeek: null, tri: "", dueDate: "", todayIso: T });
+  assert.deepEqual([nd.kind, nd.value, nd.center, nd.line], ["preg", 0, "29", "Add your due date"]); assert.ok(!/week \d/i.test(`${nd.center} ${nd.sub} ${nd.note}`));
   const m = heroModel({ stage: "peri", isMeno: true, lastPeriodIso: "2026-09-29", todayIso: T });
   assert.equal(m.center, "30"); assert.equal(m.sub, "days since your last period");
   const c = heroModel({ stage: "peri", isMeno: true, lastPeriodIso: null, todayIso: T });
