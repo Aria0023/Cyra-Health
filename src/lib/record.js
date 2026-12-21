@@ -19,6 +19,7 @@ import { cleanSymPrefs, NOTE_MAX } from "./daylog.js";
 import { isKickSession, KICK_SESSIONS_MAX } from "./pregnancy.js";
 import { cleanFert, cleanFertPrefs } from "./fertility.js";
 import { moreProblems, APPT_KIND_IDS } from "./dayMore.js";
+import { ROADMAP_IDS, PLAN_STATUSES, isTime } from "./schedule.js";
 import { cleanModules } from "./modules.js";
 import { cleanHomeTiles } from "./home.js";
 import { cleanBodyLog, cleanLabs, cleanBodyPrefs } from "./bodylog.js";
@@ -59,6 +60,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @property {Med[]} meds [record] What I'm trying.
  * @property {Object<string, Object<string, boolean>>} medLog [record] taken / not taken, by local day then med id.
  * @property {Appt[]} appts [record] appointments.
+ * @property {boolean} [planRemind] [record] lib/schedule.js (2026-12-21): phone reminders for scheduled things and the care roadmap; off until she turns it on.
  * @property {Object<string, string>} journal [record] journal text by local day.
  * @property {Object<string, Object>} wearSources [record] wearable connections by source id (a restore brings them back unconfirmed). Passive tracking S1 (lib/sources.js): an entry may carry `prefer` (the metrics this source is the preferred one for), `paused` (true: not synced) and `lastSync` (ms of its last good sync).
  * @property {WearRow[]} wearData [record] daily wearable readings: one row per wake day and source; never an intraday series (backupCopy strips any `series` / `samples` field).
@@ -233,7 +235,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  *  Registration answers plus Settings → About you (L11). dueDate: "" or YYYY-MM-DD (Pregnant only; drives the week). name and email are absent in Anonymous Mode.
  *  pcos (calm R2): the optional "Living with PCOS?" answer (My Cycle, Trying to conceive, Perimenopause), null when not picked. */
 /** @typedef {{id: number|string, name: string, kind: string, started: string}} Med What I'm trying: started is YYYY-MM-DD. */
-/** @typedef {{id?: number|string, date: string, who: string, note: string, kind?: string}} Appt kind: an optional APPT_KINDS id (lib/dayMore.js); absent when not chosen. */
+/** @typedef {{id?: number|string, date: string, who: string, note: string, kind?: string, status?: string, time?: string, plan?: string}} Appt kind: an optional APPT_KINDS id (lib/dayMore.js); absent when not chosen. lib/schedule.js (2026-12-21): status "done" | "skip" (absent = still scheduled), time "HH:MM" (optional), plan = the care-roadmap item this entry marks (constants.js PRENATAL id). All three absent on older records. */
 /** @typedef {{closeness?: number, desire?: number, friction?: number, load?: number, intimacy?: string|null, after?: string|null}} ConnEntry scales 0–10; intimacy an INTIMACY id, after an AFTER id. */
 /** @typedef {{date: string, temp: number|null, rhr: number|null, hrv: number|null, sleep: number|null, sourceId?: string, demo?: boolean}} WearRow one wake day from one source (lib/signals.js reads these; no intraday series). */
 /** @typedef {{day: string, stage: "periods"|"preg"|"peri", byDay?: Object<string, string[]>, events: string[]}} PulseQueue byDay: flags per local day (lib/pulse.js); events is their union; an older queue has no byDay. */
@@ -327,7 +329,7 @@ export function migrate(raw, { version = RECORD_VERSION, steps = MIGRATIONS } = 
    device has seen as a guest) and guestNote (the day Home last showed the guest line) are device-only, never in a backup.
    mealCardOff (2026-11-26, lib/mealPhoto.js) is true once she hides the Body tab's "Meal photos" card: device-only and
    never in a backup. */
-export const PERSISTED = Object.freeze(["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays"]);
+export const PERSISTED = Object.freeze(["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays", "planRemind"]);
 /* Per-device choices a restored backup never overrides: sharing counts and asking the AI
    are consents given on this device; terraOff is this device's unfinished disconnects;
    lastBackupAt is the local day this device last made a backup (a date, nothing about her
@@ -501,6 +503,9 @@ const apptProblems = (a, p) => {
   if (typeof a.who !== "string") out.push(`${p}.who: expected text, got ${show(a.who)}`);
   if (typeof a.note !== "string") out.push(`${p}.note: expected text, got ${show(a.note)}`);
   if (has(a, "kind") && a.kind !== undefined && !APPT_KIND_IDS.includes(a.kind)) out.push(`${p}.kind: expected ${listWords(APPT_KIND_IDS)} or nothing, got ${show(a.kind)}`);
+  if (has(a, "status") && a.status !== undefined && !PLAN_STATUSES.includes(a.status)) out.push(`${p}.status: expected "done", "skip" or nothing, got ${show(a.status)}`);
+  if (has(a, "time") && a.time !== undefined && !isTime(a.time)) out.push(`${p}.time: expected HH:MM or nothing, got ${show(a.time)}`);
+  if (has(a, "plan") && a.plan !== undefined && !ROADMAP_IDS.includes(a.plan)) out.push(`${p}.plan: expected a care-roadmap item id or nothing, got ${show(a.plan)}`);
   return out;
 };
 const wearRowProblems = (r, p) => {
@@ -538,6 +543,8 @@ export const RULES = Object.freeze({
   meds: listRule(medProblems, "medications"),
   medLog: byDayRule((e, p) => (isObj(e) ? Object.keys(e).filter((k) => typeof e[k] !== "boolean").map((k) => `${p}.${k}: expected true or false, got ${show(e[k])}`) : [`${p}: expected taken (true / false) by medication id, got ${show(e)}`]), "medication days"),
   appts: listRule(apptProblems, "appointments"),
+  // lib/schedule.js: "Remind me on this phone" for scheduled things and the care roadmap. Absent on older records (off).
+  planRemind: (v, p) => (v === undefined ? [] : boolRule(v, p)),
   journal: byDayRule((e, p) => stringRule(e, p), "journal text"),
   wearSources: wearSourcesRule,
   wearData: listRule(wearRowProblems, "wearable rows"),

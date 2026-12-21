@@ -692,6 +692,21 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .shelfc.done { display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:10px; padding:8px 14px; }
 .shelfc.done .shead { display:contents; } .shelfc.done .sbrand { order:1; white-space:nowrap; } .shelfc.done .sname { order:2; font-size:var(--fs-md); font-family:inherit; font-weight:600; margin:0; } .shelfc.done .ppill { order:3; } .shelfc.done .hint { display:none; }
 .shelfc.now { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent); }
+/* lib/schedule.js (2026-12-21): a roadmap card's details and the shared done / schedule / skip controls (components/PlanActions.jsx). */
+.plancard.st-done, .plancard.st-skip { background:color-mix(in srgb, var(--card) 70%, var(--bg)); }
+.plancard .disclosure.more { margin-top:8px; }
+.planwhen { font-size:var(--fs-md); font-weight:600; color:var(--ink); margin:8px 0 2px; line-height:1.45; }
+.planopen { font-size:var(--fs-sm); line-height:1.5; color:var(--ink); border-left:3px solid var(--line); padding:2px 0 2px 10px; margin:8px 0; }
+.planwhere { margin:10px 0 0; padding-top:8px; border-top:1px solid var(--line); }
+.planwhere .shoplink { min-height:44px; }
+.planact { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+.planline { font-size:var(--fs-md); font-weight:700; color:var(--ink); margin:0 0 8px; }
+.planform { margin-top:10px; display:grid; gap:6px; }
+.planform .lab { margin:4px 0 0; }
+.plancal { margin-top:10px; }
+.plancheck { display:flex; align-items:center; gap:10px; min-height:44px; font-size:var(--fs-md); color:var(--ink); cursor:pointer; }
+.plancheck input { width:20px; height:20px; flex:0 0 auto; accent-color:var(--primary); }
+.apptitem .disclosure.more { margin:0 0 6px; }
 .shelfc .linkbtn.plan { min-height:44px; margin:0 0 -10px; font-size:var(--fs-sm); }
 .rsec.tri { display:flex; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:2px solid var(--line); padding-bottom:4px; margin:14px 0 8px; } .rsec.tri.now { border-color:var(--primary); color:var(--primary-text); } .rsec.tri .tricount { letter-spacing:0; text-transform:none; font-weight:600; }
 /* ---- accessibility ---- */

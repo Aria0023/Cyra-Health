@@ -1240,3 +1240,17 @@ result a pregnancy, reads a day as safe or unsafe, or says what to do after a mi
 ### daymore.sym.lmp (shown while "Breast lump or change" has a severity; chip "Next visit")
 - Text: Most breast lumps are not cancer, and breasts often feel lumpier before a period. A lump that is new, or still there after your next period, should be checked by a clinician, so book a visit rather than wait.
 - Status: Awaiting clinician sign-off
+
+## Care roadmap and appointments: her own marks, dates, calendar and reminders (2026-12-21; src/lib/schedule.js, components/PlanActions.jsx, screens/MilestonesScreen.jsx)
+
+The schedule itself (spec §7, `PRENATAL`) is unchanged and already listed above. What is new is how it is shown: nothing is marked done for her any more. Each item opens to its existing note, its usual weeks, the calendar dates those weeks fall on for her (counted from her due date, 280 days), and her own mark: done (with the day), scheduled (day and optional time) or skipped. An item whose usual weeks have passed with no mark reads "not marked".
+- Under every opened item: Your care team's schedule wins. If they give you a different date, use theirs.
+- On an unmarked item past its usual weeks: Its usual time has passed and it isn't marked. If it happened, mark it done. If it isn't for you, skip it. If you're not sure, ask your care team at your next visit.
+- On the folate and vaccines item, "Where to get it": From a pharmacy, or ask your care team which one suits you.
+- Under it: A place to buy is not medical advice. Check with your care team before starting any supplement.
+- The reminder switch (phone only): The day before anything you schedule, and when something on your roadmap comes into its usual time or is about to pass unmarked. The words on your screen never say what it is. Done and skipped items never remind.
+- Notification words (never name the item): "You have something planned for tomorrow." / "Something on your care roadmap is coming into its usual time." / "Something on your care roadmap hasn't been marked yet."
+- Calendar note: Your calendar may sync to a cloud account or a shared family calendar, so the entry is called “Appointment” unless you tick this. Solia Health sends nothing; the file goes only where you put it.
+- Timing of reminders for review: the day before a scheduled item; the day an unmarked item's usual weeks begin; 3 days before they end. Is a reminder that an unmarked item's usual time is about to pass acceptable for every item on the list (for example RhoGAM, which applies only to Rh-negative blood types, and the seasonal RSV vaccine)?
+- Status: Awaiting clinician sign-off
+
