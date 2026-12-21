@@ -23,6 +23,7 @@
    Tone rules (plan §7): no streaks, no grades, no "complete" counts; empty is calm ("Nothing yet"). */
 import { MODULES } from "./modules.js";
 import { cleanEst } from "./mealPhoto.js";
+import { moreLine, MORE_COPY } from "./dayMore.js";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const ID_RE = /^[a-z][a-z0-9_]{0,15}$/;
@@ -400,6 +401,8 @@ export function logRows({ moodDay = null, preg = false, entry = null, day = {}, 
     { id: "move", label: "Movement", icon: "move", tint: "body", value: moveV, logged: mv.length > 0 },
     { id: "mood", label: "Mood", icon: "smile", tint: "mind", value: moodV, logged: mq > 0 || ms > 0 || !!mdV },
     { id: "meds", label: "Meds", icon: "pill", tint: "patterns", value: medsV, logged: taken.length > 0 },
+    // More about today (lib/dayMore.js): only once the day holds one of them, so the card stays short otherwise.
+    ...(!preg && moreLine(entry) ? [{ id: "more", label: MORE_COPY.logsLabel, icon: "sparkle", tint: "you", value: moreLine(entry), logged: true }] : []),
     { id: "note", label: "Note", icon: "note", tint: "you", value: entry?.note ? (entry.note.length > 42 ? `${entry.note.slice(0, 40)}…` : entry.note) : "", logged: !!entry?.note },
     ...(pcosOn && !preg ? [{ id: "pcos", label: "PCOS signals", icon: "sparkle", tint: "body", value: pc.length ? `${pc.slice(0, 2).map(pcosLabel).join(", ")}${pc.length > 2 ? ` +${pc.length - 2}` : ""}` : "", logged: pc.length > 0 }] : []),
     ...(mealsOn && !preg ? [{ id: "meals", label: "Meals", icon: "bowl", tint: "body", value: mealsWords(day.meals), logged: (day.meals || []).length > 0 }] : []),

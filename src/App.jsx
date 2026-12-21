@@ -108,6 +108,8 @@ import { FEATURES, DEV_FLAGS, feature, remindersInBuild } from "./lib/features.j
 import { fertPrivacyLine, deleteAlso } from "./lib/disclosures.js";
 import { cleanLock, hashPin, checkPin, newLock, afterFail, afterSuccess, awayMs, shouldLock, passkeyAvailable, createPasskey, verifyPasskey, forgotPinRecord, GRACE_MS, LOCK_COPY } from "./lib/lock.js";
 import { flowRows, FLOW_COPY } from "./lib/privacyFlows.js";
+import { MORE_FORM_EMPTY, moreFormFrom, moreFormKey, moreTouched, moreShown, pillShown, tagsUsed } from "./lib/dayMore.js";
+import DayMore, { PregTestRow } from "./components/DayMore.jsx";
 import { fertShown, isTTC, cleanFertPrefs, restoredFertPrefs, defaultTempUnit, FERT_FORM_EMPTY, fertFormFrom, fertFormKey, fertTouched, fertRead, fertWindow, fertSummary, fertSummaryLines, bbtShiftSentence, fertEmailLine, cleanFert, FERT_COPY } from "./lib/fertility.js";
 import { cleanModules, setModuleOn, isModuleOn, modulesFor } from "./lib/modules.js";
 import { cleanHomeTiles, homeTiles as tilesFor, pcosCycleCand, lastPeriodDay, heroModel, TILE_CATALOG, tileLogged, bodySteps, mindSteps, smallStep, PCOS_SIGNAL_IDS, EMPTY_LINE, dateEyebrow } from "./lib/home.js";
@@ -302,7 +304,7 @@ export default function CyraDemo() {
   const [showMeds, setShowMeds] = useState(false);
   const [appts, setApptsRaw] = useState([]);
   const setAppts = useMemo(() => guardLog(setApptsRaw), []);
-  const [newAppt, setNewAppt] = useState({ date: "", who: "", note: "" });
+  const [newAppt, setNewAppt] = useState({ date: "", who: "", note: "", kind: null });
   const [showAppts, setShowAppts] = useState(false);
   const [journal, setJournalRaw] = useState({});
   const setJournal = useMemo(() => guardLog(setJournalRaw), []);
@@ -653,6 +655,8 @@ export default function CyraDemo() {
   const setExperiments = useMemo(() => guardLog(setExperimentsRaw), []);
   const [exportLog, setExportLog] = useState(null); // { month: "YYYY-MM", n }: appointment PDFs made this month. Written only while plan.js sets a monthly limit (none today), so the shipping app keeps no count; device-only, never in a backup file.
   const [fert, setFert] = useState(FERT_FORM_EMPTY);
+  // "More about today" (lib/dayMore.js): the form's pregnancy test, pill check, sex, feeling unwell and tags.
+  const [more, setMore] = useState(MORE_FORM_EMPTY);
   const fertOn = fertShown(stage, stageName, fertSigns.on);
   const ttc = isTTC(stage, stageName);
   const tempUnit = fertSigns.unit || defaultTempUnit(typeof navigator !== "undefined" ? navigator.language : "");
@@ -932,7 +936,7 @@ export default function CyraDemo() {
   /* Honest meter: nothing reads as scored until something is logged. Computed from the same form state the
      score and the save use (symptom chips, quick answers, sleep, scales, body signals, kicks). */
   const touched = draftIds.some((id) => (draft[id] || 0) > 0) || ["q1", "q2", "q3"].some((k) => draft[k] != null) || !!sleepQ
-    || Object.values(scales).some((v) => v > 0) || !!flow || !!disch || !!odor || !!bodyOdor || kicks > 0 || fertTouched(fert);
+    || Object.values(scales).some((v) => v > 0) || !!flow || !!disch || !!odor || !!bodyOdor || kicks > 0 || fertTouched(fert) || moreTouched(more);
   /* Data-viz ramp: saturated and readable, independent of UI chrome colors; its dark steps on a dark card
      (lib/constants.js rampOf). Score fill and the ink on it come from lib/engine.js. */
   const ramp = () => rampOf(stage, scheme);
@@ -958,14 +962,14 @@ export default function CyraDemo() {
   const formFrom = (e, tally = 0) => ({
     draft: e ? { ...(e.sym || {}) } : {}, sleepQ: e?.sleepQ ?? null, scales: { ...ZERO_SCALES, ...(e?.scales || {}) },
     flow: e?.flow ?? null, disch: e?.disch ?? null, odor: e?.odor ?? null, bodyOdor: e?.bodyOdor ?? null, kicks: Math.max(e?.kicks || 0, tally),
-    note: cleanNote(e?.note), fert: fertFormFrom(e, tempUnit),
+    note: cleanNote(e?.note), fert: fertFormFrom(e, tempUnit), more: moreFormFrom(e),
   });
   const formFor = (iso) => formFrom(entryOn(iso), stage === "preg" && iso === todayIso && kickTally?.day === iso ? kickTally.n || 0 : 0);
   // A form's contents for comparing (unset symptoms, key order and the quick-answer bookkeeping
   // __q, which a saved quick check-in keeps in the form, don't count; an unanswered sleep
   // question saves as "fair"; the day note compares trimmed, as it is saved).
-  const formKey = (f) => JSON.stringify([Object.entries(f.draft || {}).filter(([k, v]) => v && k !== "__q").sort(), f.sleepQ || "fair", Object.entries(f.scales || {}).sort(), f.flow ?? null, f.disch ?? null, f.odor ?? null, f.bodyOdor ?? null, f.kicks || 0, (f.note || "").trim(), fertFormKey(f.fert, tempUnit)]);
-  const applyForm = (f) => { setDraft(f.draft); setSleepQ(f.sleepQ); setScales(f.scales); setFlow(f.flow); setDisch(f.disch); setOdor(f.odor); setBodyOdor(f.bodyOdor); setKicks(f.kicks); setDayNote(f.note || ""); setFert(f.fert || FERT_FORM_EMPTY); };
+  const formKey = (f) => JSON.stringify([Object.entries(f.draft || {}).filter(([k, v]) => v && k !== "__q").sort(), f.sleepQ || "fair", Object.entries(f.scales || {}).sort(), f.flow ?? null, f.disch ?? null, f.odor ?? null, f.bodyOdor ?? null, f.kicks || 0, (f.note || "").trim(), fertFormKey(f.fert, tempUnit), moreFormKey(f.more)]);
+  const applyForm = (f) => { setDraft(f.draft); setSleepQ(f.sleepQ); setScales(f.scales); setFlow(f.flow); setDisch(f.disch); setOdor(f.odor); setBodyOdor(f.bodyOdor); setKicks(f.kicks); setDayNote(f.note || ""); setFert(f.fert || FERT_FORM_EMPTY); setMore(f.more || MORE_FORM_EMPTY); };
   const editSnap = useRef(null); // today's form, put aside while another day is edited
   const formStage = useRef(null);
   const formDay = useRef(null); // the day the open form was loaded for
@@ -979,14 +983,14 @@ export default function CyraDemo() {
     if (editDate && sameStage) { editSnap.current = f; return; } // an edit stays open; today's form comes back after it
     // Midnight (or a resume next morning) with a check-in half filled in: it stays open as an
     // edit of the day it was started on, so saving files it there, and nothing she picked is wiped.
-    if (sameStage && prevDay && prevDay < todayIso && formKey({ draft, sleepQ, scales, flow, disch, odor, bodyOdor, kicks, note: dayNote, fert }) !== formKey(formFor(prevDay))) {
+    if (sameStage && prevDay && prevDay < todayIso && formKey({ draft, sleepQ, scales, flow, disch, odor, bodyOdor, kicks, note: dayNote, fert, more }) !== formKey(formFor(prevDay))) {
       editSnap.current = f; setEditPeriod(stage !== "preg" && isPeriodDay(entryOn(prevDay))); setEditDate(prevDay); return;
     }
     editSnap.current = null; setEditDate(null); applyForm(f);
   }, [hydrated, todayIso, stage, formRev]); // eslint-disable-line
   useEffect(() => { setExpanded(false); }, [quickMode]); // choosing a mode in Settings ends a per-visit expansion
   const startEdit = (iso) => {
-    if (!editDate) editSnap.current = { draft, sleepQ, scales, flow, disch, odor, bodyOdor, kicks, note: dayNote, fert };
+    if (!editDate) editSnap.current = { draft, sleepQ, scales, flow, disch, odor, bodyOdor, kicks, note: dayNote, fert, more };
     applyForm(formFor(iso));
     setEditPeriod(stage !== "preg" && isPeriodDay(entryOn(iso)));
     setEditDate(iso); goTab("today");
@@ -2901,7 +2905,9 @@ export default function CyraDemo() {
   const bodySection = <BodySignals fertOn={fertOn} stage={stage} showBody={showBody} setShowBody={setShowBody} flow={flow} setFlow={pickFlow} disch={disch} setDisch={setDisch} odor={odor} setOdor={setOdor} bodyOdor={bodyOdor} setBodyOdor={setBodyOdor} />;
   // Fertility signs (L7): the Today group where fertShown says so. Its privacy line names only what this build has (lib/disclosures.js).
   const fertPrivacy = fertPrivacyLine(FEATURES);
-  const fertSection = fertOn ? <FertilitySigns fert={fert} setFert={setFert} unit={tempUnit} setUnit={setTempUnit} privacy={fertPrivacy} extra={ttc ? <p className="learnrow-wrap"><ShopLink category="fertility" label="Ovulation & fertility options" /></p> : null} /> : null;
+  const fertSection = fertOn ? <FertilitySigns fert={fert} setFert={setFert} unit={tempUnit} setUnit={setTempUnit} privacy={fertPrivacy} extra={ttc ? <p className="learnrow-wrap"><ShopLink category="fertility" label="Ovulation & fertility options" /></p> : null} afterTests={<PregTestRow more={more} setMore={setMore} />} /> : null;
+  // "More about today" (lib/dayMore.js): cycle and perimenopause check-ins only; the pill check while her profile says Pill.
+  const moreSection = moreShown(stage) ? <DayMore more={more} setMore={setMore} showPill={pillShown(regAnswers?.contra, more)} suggested={tagsUsed(days)} ping={ping} /> : null;
   // "more detail" opens the full form for this visit only: the answers so far move onto their symptom chips; the Settings preference is untouched.
   const quickCheckin = <QuickCheckin stage={stage} draft={draft} setDraft={setDraft} onMore={() => { setDraft((d) => foldQuick(d, stage)); setExpanded(true); }} />;
 
@@ -3169,6 +3175,7 @@ export default function CyraDemo() {
     else if (id === "mood" && logDay === todayIso) { pendingFocus.current = ['.moodbtn[aria-pressed="true"]', ".moodbtn", ".viewpanel main h1"]; showView("mind", { head: true }); } // calm R5: today's mood is the Mind check-in
     else if (id === "mood") { fullForm(); focusSel(['input.slider[aria-label^="Mood,"]']); }
     else if (id === "note") focusSel(["#day-note", { click: "button.addnote" }]);
+    else if (id === "more") focusSel(["#daymore button[aria-pressed=\"true\"]", "#daymore button", "button[aria-controls=\"daymore\"]"]);
     else openSheet(id);
   };
   const lastMoveType = (() => { const ks = Object.keys(bodyLog).filter((k) => bodyLog[k].move).sort(); const mv = ks.length ? bodyLog[ks[ks.length - 1]].move : null; return mv ? mv[mv.length - 1].type : "walk"; })();
@@ -3581,7 +3588,7 @@ export default function CyraDemo() {
         ) : (
           <>
             {appIs("today") && (
-              <TodayScreen onPots={potsTab ? () => openPots() : null} pred={pred} stage={stage} welcome={welcome} editDate={editDate} onEndEdit={endEdit} setDraft={setDraft} setSleepQ={setSleepQ} scoreMeter={scoreMeter} quickMode={quickMode} expanded={expanded} setExpanded={setExpanded} quickCheckin={quickCheckin} savedToday={savedToday} yesterdayIso={yesterdayIso} yesterdayLogged={yesterdayLogged} onEditDay={startEdit} symPrefs={symPrefs} setSymPrefs={setSymPrefs} dayNote={dayNote} setDayNote={setDayNote} symMap={symMap} draft={draft} sleepQ={sleepQ} scaleSection={scaleSection} bodySection={bodySection} todayIso={todayIso} editPeriod={editPeriod} setEditPeriod={setEditPeriod} scales={scales} flow={flow} disch={disch} odor={odor} bodyOdor={bodyOdor} days={days} setDays={setDays} onSaved={onSaved} ping={ping} setAppTab={setAppTab} research={FEATURES.counts && research} contribute={(entry, dateIso) => contribute(eventsForDay(stage, { ...entry, phase: pred?.phase, late: pred?.late }), dateIso)} fertSection={fertSection} fert={fert} tempUnit={tempUnit} fertOn={fertOn} logTop={logTop} sleepHours={hoursText(bodyDay(bodyLog, logDay).sleepH ?? null) || null} onSleepHours={() => openSheet("sleep")} />
+              <TodayScreen onPots={potsTab ? () => openPots() : null} pred={pred} stage={stage} welcome={welcome} editDate={editDate} onEndEdit={endEdit} setDraft={setDraft} setSleepQ={setSleepQ} scoreMeter={scoreMeter} quickMode={quickMode} expanded={expanded} setExpanded={setExpanded} quickCheckin={quickCheckin} savedToday={savedToday} yesterdayIso={yesterdayIso} yesterdayLogged={yesterdayLogged} onEditDay={startEdit} symPrefs={symPrefs} setSymPrefs={setSymPrefs} dayNote={dayNote} setDayNote={setDayNote} symMap={symMap} draft={draft} sleepQ={sleepQ} scaleSection={scaleSection} bodySection={bodySection} todayIso={todayIso} editPeriod={editPeriod} setEditPeriod={setEditPeriod} scales={scales} flow={flow} disch={disch} odor={odor} bodyOdor={bodyOdor} days={days} setDays={setDays} onSaved={onSaved} ping={ping} setAppTab={setAppTab} research={FEATURES.counts && research} contribute={(entry, dateIso) => contribute(eventsForDay(stage, { ...entry, phase: pred?.phase, late: pred?.late }), dateIso)} fertSection={fertSection} moreSection={moreSection} moreForm={more} fert={fert} tempUnit={tempUnit} fertOn={fertOn} logTop={logTop} sleepHours={hoursText(bodyDay(bodyLog, logDay).sleepH ?? null) || null} onSleepHours={() => openSheet("sleep")} />
             )}
             {appIs("cal") && (
               <CalendarScreen pred={pred} predWhy={predWhy} cyc={cyc} onCycles={() => showView("cycles")} stage={stage} isMeno={isMeno} days={days} symIds={symIds} symMap={symMap} dayScore={scoreDay} scoreColor={scoreColor} scoreInk={scoreInk} scoreLabel={scoreLabel} todayIso={todayIso} selDay={selDay} setSelDay={setSelDay} onEdit={startEdit} fertOn={fertOn} tempUnit={tempUnit} mealLine={mealsHere ? (iso) => mealDayWords(bodyLog, iso) : null} ttc={!!ttc} />

@@ -1138,3 +1138,41 @@ The app's own lines around each summary:
 - Shortened here. The full topic is on MedlinePlus.gov.
 - Placeholder note (QA builds only, and only with a placeholder data file; none is bundled now): Not the real summary yet. The National Library of Medicine's text replaces this when the app is built.
 - Status: Awaiting clinician sign-off
+
+
+## More about today, extra symptoms and birth control (2026-12-21; src/lib/dayMore.js `MORE_COPY`, components/DayMore.jsx)
+Owner request 2026-12-21. New optional fields on a cycle or perimenopause day: a pregnancy test result (inside Fertility
+signs), the daily pill check (only while her profile says Pill), sex and protection, feeling unwell and her own tags; four
+extra symptoms she can add from "Your symptoms" (Ovulation pain, Bladder urgency, Burning when peeing, Breast lump or
+change); a wider birth-control list in About you; an optional kind of visit on an appointment. None of the day fields enter
+the day score, predictions, weekly counts, the partner message, the AI summary or the doctor summary. Nothing here calls a
+result a pregnancy, reads a day as safe or unsafe, or says what to do after a missed pill (unit-tested: `MORE_BANNED`).
+
+### daymore.ptest.pos (shown under a Positive pregnancy test; chip "Next visit")
+- Text: A positive home test is worth confirming with a clinician, who can also talk through what comes next. Solia doesn't change anything by itself: if you want the pregnancy view, it's under You → Change stage.
+- Status: Awaiting clinician sign-off
+
+### daymore.ptest.neg (shown under a Negative pregnancy test)
+- Text: A negative result can come from testing early. If your period stays away, a repeat test in a few days or a word with a clinician can settle it.
+- Status: Awaiting clinician sign-off
+
+### daymore.pill.missed (shown when today's pill is marked Missed; chip "Self-care")
+- Text: What to do after a missed pill depends on which pill you take. The leaflet in the pack has the steps for yours, and a pharmacist or clinician can tell you.
+- Note for the reviewer: deliberately no missed-pill rules (they differ by pill type and by how many were missed).
+- Status: Awaiting clinician sign-off
+
+### daymore.sex.note (under the Sex choices)
+- Text: For your own record. Solia's fertile-window estimate is not contraception, and a logged day is never read as safe or unsafe.
+- Status: Awaiting clinician sign-off
+
+### daymore.unwell.note (under Feeling unwell)
+- Text: Being ill can shift a cycle. Marking it helps you read an odd one later.
+- Status: Awaiting clinician sign-off
+
+### daymore.sym.brn (shown while "Burning when peeing" has a severity; chip "This week")
+- Text: Burning when you pee, especially with needing to go often, is commonly a urinary infection. It usually clears quickly with treatment, so it's worth a call this week. Fever, back or side pain, or blood in your urine mean get seen today.
+- Status: Awaiting clinician sign-off
+
+### daymore.sym.lmp (shown while "Breast lump or change" has a severity; chip "Next visit")
+- Text: Most breast lumps are not cancer, and breasts often feel lumpier before a period. A lump that is new, or still there after your next period, should be checked by a clinician, so book a visit rather than wait.
+- Status: Awaiting clinician sign-off

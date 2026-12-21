@@ -9,7 +9,7 @@ import { LearnLink } from "./Learn.jsx";
    (lib/fertility.js fertEntryFields) and never hands them to contribute(). The unit she picks (setUnit) is saved in
    fertSigns. No motion, no network, never auto-focused.
    privacy: the flag-dependent line from lib/disclosures.js fertPrivacyLine, followed by the fixed guidance sentence. */
-export default function FertilitySigns({ fert, setFert, unit, setUnit, privacy, extra = null }) {
+export default function FertilitySigns({ fert, setFert, unit, setUnit, privacy, extra = null, afterTests = null }) {
   const typedUnit = fert.bbtUnit === "C" || fert.bbtUnit === "F" ? fert.bbtUnit : unit;
   const parsed = parseBbt(fert.bbtText, typedUnit);
   const bad = !parsed.ok;
@@ -47,6 +47,8 @@ export default function FertilitySigns({ fert, setFert, unit, setUnit, privacy, 
           })}
         </div>
       </div>
+      {/* The pregnancy test row (components/DayMore.jsx PregTestRow), where App.jsx passes it. */}
+      {afterTests}
       <label className="qlab" htmlFor="fert-bbt">Basal body temperature</label>
       <div className="bbtrow">
         <input id="fert-bbt" className="inp" type="text" inputMode="decimal" autoComplete="off" enterKeyHint="done"

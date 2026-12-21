@@ -61,7 +61,10 @@ export const CYCLE_LENS = ["Under 24 days", "24–31 days", "Over 31 days", "Irr
 export const REGULARITY = ["Clockwork", "Roughly", "All over"];
 export const EVER_PREG = ["Never", "Currently", "In the past", "Prefer not to say"];
 export const BIRTHS = ["0", "1", "2", "3+"];
-export const CONTRA = ["None", "Pill", "IUD", "Implant/shot", "Barrier", "Prefer not to say"];
+/* Current birth control (About you): the list a new answer is picked from (the same list as lib/dayMore.js
+   CONTRA_METHODS, unit-tested equal; this file imports nothing). Older records hold "IUD" or "Implant/shot": they are
+   kept as stored and stay selectable (dayMore.js contraOptions). */
+export const CONTRA = ["None", "Pill", "Hormonal IUD", "Copper IUD", "Implant", "Shot", "Patch", "Ring", "Barrier", "Prefer not to say"];
 export const CONDITIONS = ["PCOS", "Endometriosis", "Thyroid", "Diabetes", "Anemia", "Migraines", "High blood pressure", "Anxiety/depression", "POTS or dysautonomia", "None"];
 export const FAMILY_HX = ["Early menopause", "Osteoporosis", "Breast/ovarian cancer", "Heart disease", "None / unsure"];
 export const MEDS = ["No", "Yes", "Prefer not to say"];

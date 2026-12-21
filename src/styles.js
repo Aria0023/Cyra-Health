@@ -1018,6 +1018,15 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .daycard .dayline.noteline { white-space:pre-wrap; overflow-wrap:anywhere; }
 /* L7 fertility signs (decision D6): Today's group, the Calendar marks and legend, the Patterns card. Existing tokens only
    (no FAMILIES or RAMPS colours), no motion; every target uses the existing 44px .mc / .linkbtn / .takebtn / .inp rules. */
+/* More about today (components/DayMore.jsx): UI chrome only. */
+.daymore [role=group] { margin-bottom:12px; }
+.daymore .tagrow { display:flex; gap:8px; align-items:center; margin-top:8px; }
+.daymore .tagrow .inp { flex:1; min-width:0; margin:0; }
+.daymore .advice-alone, .ptestrow .advice-alone { margin-top:8px; }
+.ptestrow { margin-bottom:10px; }
+.symsearch { margin:6px 0 4px; }
+.symsearch .inp { margin:0; }
+.apptkind { margin:8px 0 10px; }
 .fertsigns { margin:var(--stack) 0; }
 .fertsigns > .section-lab { margin:0 0 2px; }
 .fertsigns .fertsub { font-size:var(--fs-sm); margin:0 0 10px; }
