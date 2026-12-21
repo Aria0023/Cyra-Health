@@ -5,7 +5,8 @@
      camera's hidden details (place, time, device) are not in what is sent;
    - "What Solia Health will send" shows that exact picture. The request body is photoBody(): { image: { media_type,
      data } } and nothing else: no log, no stage, no note. Her session token rides in the Authorization header, as for
-     every Pro AI request, so the server can count it toward her month (60 photos; backend ai/usage.js);
+     every Pro AI request, so the server can count it toward her month (20 photos for a paying Pro account, within her plan's spend budget;
+     backend ai/usage.js);
    - nothing goes until she taps Send. Cancel drops the picture from memory;
    - Solia Health's server forwards it to Anthropic and keeps neither the photo nor the answer (backend ai/meal.js);
    - the answer (foods, a portion guess and a calorie RANGE each, how sure) is cleaned again here (cleanAnswer), shown
@@ -189,7 +190,7 @@ export const MEAL_COPY = Object.freeze({
   preparing: "Making the photo smaller on this device…",
   badPhoto: "That file couldn't be read as a photo. Nothing was sent.",
   // "What Solia Health will send"
-  sheetLead: "Exactly the photo below goes through Solia Health's server to Anthropic, maker of the Claude AI, which keeps it for a limited time. Solia Health's server never keeps the photo or the answer. It keeps two counts: how many photos you've sent this month, and a daily total of how much AI processing everyone's requests used together, which isn't linked to you.",
+  sheetLead: "Exactly the photo below goes through Solia Health's server to Anthropic, maker of the Claude AI, which keeps it for a limited time. Solia Health's server never keeps the photo or the answer. It keeps how many photos you've sent this month and roughly what they cost, and a daily total of how much AI processing everyone's requests used together, which isn't linked to you.",
   // 2026-11-25 (critique-fixes Task 4): the one visible line; sheetLead and "What goes with it", word for word, under Details
   sheetShort: (signedIn) => `Only this photo${signedIn ? ", with your sign-in so it counts toward this month," : ""} goes through Solia Health's server to Anthropic, which keeps it for a limited time; nothing from your log goes, and Solia Health's server doesn't keep it.`,
   photoLab: "The photo, exactly as sent",
@@ -238,9 +239,11 @@ export const MEAL_COPY = Object.freeze({
   signin: "Sign in to use meal photos. Nothing was sent to Anthropic.",
   tooBig: "That photo was too large for Solia Health's server, so it wasn't read. Nothing went to Anthropic.",
   notImage: "Solia Health's server couldn't read that as a photo. Nothing went to Anthropic.",
-  noAnswer: "No answer came back, and it didn't count toward this month. Try again in a moment.",
+  noAnswer: "No answer came back, and it isn't counted as one of this month's photos. Try again in a moment.",
   limit: (n, date) => `You've used this month's ${n} meal photos, so this one wasn't read and nothing went to Anthropic. They start again on ${monthDay(date)}.`,
-  left: (u) => `${Math.max(0, u.limit - u.used)} of ${u.limit} meal photos left this month.`,
+  limitBudget: (date) => `You've used this month's AI allowance, so this one wasn't read and nothing went to Anthropic. It starts again on ${monthDay(date)}.`,
+  proPaid: "AI unlocks once your first payment goes through. This photo wasn't sent.",
+  left: (u) => `Up to ${Math.max(0, u.limit - u.used)} of ${u.limit} meal photos left this month.`,
 });
 
 /** The line for a failed send (aiClient why()). */
@@ -250,7 +253,8 @@ export function failLine(r) {
     case "unset": return C.notSetUp;
     case "busy": return C.tooMany;
     case "signin": return C.signin;
-    case "limit": return C.limit(r.limit, r.resetsOn);
+    case "limit": return r.budget ? C.limitBudget(r.resetsOn) : C.limit(r.limit, r.resetsOn);
+    case "pro": return C.proPaid;
     case "offline": return C.dropped;
     case "toobig": return C.tooBig;
     case "notimage": return C.notImage;

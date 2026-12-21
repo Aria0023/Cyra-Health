@@ -66,11 +66,11 @@ export function mount(router, ctx, { clock = Date.now, impact: impactOpt = null,
 
   /* ---------- launch readiness (docs/plans/launch-tools.md Task 1) ---------- */
   mountReadiness(router, { ctx, store, clock, reading, sending, owner, rc, impact, mailer: mail, production: !!config.production, env,
-    extraRows: async () => { // the AI budget's state, beside the AI row
+    extraRows: async () => { // the AI budget's state, beside the AI row; whether AI is for paying customers only (ai/proStatus.js)
       const s = await spend.state(), usd = (v) => `$${Number(v || 0).toFixed(2)}`;
       return [{ id: "ai-budget", label: "AI budget", required: false, vars: [], what: "A monthly budget for the AI cost estimate, with one email at 80% and one at 100%. Nothing is switched off automatically.",
         status: s.level === "none" ? "not-set-up" : s.level === "ok" ? "ready" : "problem",
-        detail: s.level === "none" ? `No budget is set. This month's estimate so far is ${usd(s.estimateUsd)}. Set one on the AI costs page.` : `This month's estimate is ${usd(s.estimateUsd)}: ${s.percent}% of the ${usd(s.budgetUsd)} budget${s.level === "over" ? ", which is passed" : s.level === "warn" ? ", past 80%" : ""}.` }];
+        detail: s.level === "none" ? `No budget is set. This month's estimate so far is ${usd(s.estimateUsd)}. Set one on the AI costs page.` : `This month's estimate is ${usd(s.estimateUsd)}: ${s.percent}% of the ${usd(s.budgetUsd)} budget${s.level === "over" ? ", which is passed" : s.level === "warn" ? ", past 80%" : ""}.` }, ...(ctx.aiProOnly ? [ctx.aiProOnly.readiness()] : [])];
     } });
 
   router.use((err, req, res, next) => { // eslint-disable-line no-unused-vars

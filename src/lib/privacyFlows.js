@@ -88,7 +88,7 @@ export const FLOW_COPY = Object.freeze({
     remindersWeb: "This browser's push address, and the days, time and time zone you chose, go to Solia Health's server. Nothing about your health.",
     remindersPhone: "Your phone shows them itself. Nothing is sent.",
     counts: "Your life-stage group and yes/no flags for a few symptoms, each at most once a week. No dates, values or name.",
-    ai: "Only a question you type, and only when Solia Health's written library can't answer it. It goes through Solia Health's server to Anthropic, which keeps it for a limited time.",
+    ai: "Only a question you type, and only when Solia Health's written library can't answer it (part of Pro). It goes through Solia Health's server to Anthropic, which keeps it for a limited time; while you're signed in, your sign-in goes with it so it counts toward your monthly AI allowance.",
     aiWeekly: "When you ask for one: a summary of your last 8 weeks (counts, averages and cycle lengths; no dates, notes or anything that names you). You see exactly what will be sent first. It goes through Solia Health's server to Anthropic, which keeps it for a limited time.",
     aiChat: "Each message you send: your question, your last few chat messages and the same summary. You see exactly what will be sent first. It goes through Solia Health's server to Anthropic, which keeps it for a limited time.",
     aiMeals: "Each photo you choose to send from Meal notes, made smaller on this device first, with nothing from your log. You see exactly what will be sent first. It goes through Solia Health's server to Anthropic, which keeps it for a limited time. Solia Health's server doesn't keep the photo or the answer.",

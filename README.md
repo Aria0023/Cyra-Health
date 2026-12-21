@@ -17,8 +17,20 @@ Guidance only, never diagnosis or medical advice.
   account, support & care, about).
 - Tone rules: no streaks, scores, grades or failure language; empty states say "A few more logs will show clearer
   associations"; practices are "wellbeing support, not treatment".
-- Free core forever (logging, calendar, cycles, patterns, weekly review, the basic PDF). Pro (store purchase, not
-  wired to a store yet) adds the full practice library and Solia Health's AI write-up and chat; see docs/MONETIZATION.md.
+- Plans (src/lib/trial.js, src/lib/plan.js, src/lib/pricing.js; docs/MONETIZATION.md):
+  - Everyone gets 7 free days of all logging and tracking, counted on the device. No card, nothing to cancel.
+  - After that, without Pro, new logging stops in the iPhone and Android apps (where Pro can be bought). Everything
+    already logged stays readable, exportable (PDF, spreadsheet, encrypted backup) and deletable, and safety guidance
+    and every guided practice stay open.
+  - Pro is $9.95 a month or $45.95 a year in the app stores (the yearly plan has its own 7-day free trial; the phone
+    shows the store's own price). Pro keeps logging going and adds Ask with evidence, the weekly write-up and chat,
+    Meal photos, the detailed doctor report and, where offered, the encrypted account backup.
+  - AI is Pro only and for paying customers only: it is not part of the free week, and not part of the yearly plan's
+    free trial until the first payment goes through. A paying account gets up to 10 evidence questions, 40 chat
+    messages, 4 write-ups, 20 meal photos and 20 Ask AI answers a month, within a monthly AI spend budget for its plan
+    ($4.00 monthly, $1.60 yearly), so no subscriber costs more in AI than the plan brings in. That includes Ask's
+    optional "Also ask Solia Health's AI when the library has no answer": it is Pro only like the rest, while the
+    on-device library's answers stay free for everyone (docs/MONETIZATION.md §1f).
 - Language support: every screen string goes through `t()` (src/lib/i18n.js) with an English catalogue
   (src/locales/en.js). Dates and numbers are formatted with Intl, `<html lang>`/`dir` follow the language. Only
   English ships, so the You → Language picker stays hidden until a second complete catalogue is added.
@@ -53,11 +65,12 @@ reminders, so it makes no request at launch). Each item names its flag:
   counts each tally in one write and keeps only weekly totals (its rate limiter holds a
   salted hash of the client address in memory for about a minute); it shows a number once
   50 or more contributions are in.
-- **"Also ask Cyra's AI"** (`ai`; off by default, per device): Ask Cyra answers from an evidence
-  library on the device first. Only when this is on and the library has no answer does the
-  typed question go to Cyra's server, with no life stage, name or log. The server forwards
-  the text as typed to Anthropic, which keeps it under its own terms (a server without an
-  Anthropic key answers from the same library instead).
+- **"Also ask Cyra's AI"** (`ai`; paying Pro only since 2026-12-21; off by default, per device): Ask Cyra
+  answers from an evidence library on the device first, free for everyone. Only when this is on and the library
+  has no answer does the typed question go to Cyra's server, with no life stage or log; while she is signed in her
+  session token goes with it so the server can count it (20 a month, within her plan's spend budget). The server
+  forwards the text as typed to Anthropic, which keeps it under its own terms (a server without an Anthropic key
+  answers from the same library instead). Without paid Pro, Ask shows a Pro line instead of the switch.
 - **Cyra's weekly write-up and chat** (`ai`, Pro, both off until she turns them on in You → Cyra's AI): each
   send first opens "What Cyra will send", which shows the exact request body. It holds the question (chat) and a
   pseudonymized summary of her last 8 weeks (counts, averages, cycle-day buckets; no dates, notes, name, email,
@@ -215,7 +228,7 @@ Clear, Journal. The harness shoots them all with `STYLES=soft,mono,bloom,clear,j
 ## Docs
 - `docs/CYRA-BUILD-SPEC.md` — complete product + technical spec (normative)
 - `docs/ARCHITECTURE.md` — local-first architecture: where the record is stored, its keys and version, derived data, flags and plan hooks
-- `docs/MONETIZATION.md` — the free core, paid extension points (none active) and the privacy rules any paid feature must follow
+- `docs/MONETIZATION.md` — the free week, Pro and its prices, the entitlements in `src/lib/plan.js`, AI for paying customers only with its per-account spend budget, and the privacy rules any paid feature must follow
 - `docs/NATIVE.md` — building and running the iPhone and Android apps
 - `docs/PRIVACY-AUDIT.md` — every privacy sentence in the app and why it is true, slice by slice
 - `docs/EVIDENCE.md`, `docs/CLINICIAN-REVIEW.md` — the sources behind practices and PCOS copy, and what awaits clinician sign-off

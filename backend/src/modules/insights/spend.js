@@ -1,5 +1,6 @@
 // AI costs for the portal's owners (docs/plans/launch-tools.md Task 2): an ESTIMATE, a monthly budget and one alert at
-// 80% and one at 100%. OWNER ONLY. The totals come from the ai module (ai/spend.js: per UTC day and kind, tokens and
+// 80% and one at 100%. OWNER ONLY. 2026-12-21: also the per-account spend budgets (ai/usage.js) and how many accounts
+// reached theirs this month (a count only, "fewer than 10" below 10). The totals come from the ai module (ai/spend.js: per UTC day and kind, tokens and
 // web searches as the API reported them; nothing about any person or request). This file multiplies them by prices.
 //
 //   GET /api/insights/ai-costs          this month so far, projected month end, by kind, by day, per person, prices, budget
@@ -24,7 +25,12 @@ const ZERO = () => ({ requests: 0, input: 0, output: 0, cacheWrite: 0, cacheRead
 const addTo = (t, r) => { for (const k of Object.keys(t)) t[k] += Number.isFinite(Number(r?.[k])) ? Math.max(0, Math.round(Number(r[k]))) : 0; return t; };
 export const KIND_LABEL = Object.freeze({ ask: "Ask (free)", evidence: "Ask with evidence", chat: "Chat about your log", weekly: "Weekly write-up", report: "Owner report", meal: "Meal photos" });
 export const ESTIMATE_LINE = "Estimate only: token totals multiplied by the prices shown. Anthropic's console is the bill of record.";
-export const NO_SHUTOFF_LINE = "Nothing is switched off when the budget is passed. The per-person monthly caps remain the hard limit.";
+export const NO_SHUTOFF_LINE = "Nothing is switched off when this budget is passed. Each account's monthly caps and spend budget remain the hard limit.";
+/** 2026-12-21: what the per-account spend budgets are (ai/usage.js), for the AI costs page. */
+export const ACCOUNT_BUDGET_LINE = "Each paying account has its own monthly AI spend budget, about half of what its plan brings in after the store's 15%: a request is refused before it runs if it could pass it. Unknown plans (RevenueCat not set up or not answering) get the lowest.";
+const SMALL = 10;
+/** n → { value, text }, any n under 10 as "fewer than 10" (as orgs/stats.js masked()). */
+export const maskedCount = (n) => (Number.isFinite(n) && n >= SMALL ? { value: n, text: String(n) } : { value: null, fewerThan: SMALL, text: `fewer than ${SMALL}` });
 
 /** { percent, level } of a month's estimate against a budget. level: none (no budget) | ok | warn (80%+) | over (100%+). */
 export function budgetState(usd, budgetUsd) {
@@ -142,11 +148,15 @@ export function mountSpend(router, { ctx, store, clock, reading, writing, owner,
   ctx.onAiSpend = () => { const t = clock(); if (t - lastCheck < 60_000) return; lastCheck = t; Promise.resolve().then(check); };
   ctx.aiBudgetCheck = check; // tests
   ctx.aiSpendState = state;
+  // The ai module prices each account's requests (its spend budget, ai/usage.js) with the same prices as this page.
+  ctx.aiPricesNow = async () => (await settings()).prices;
 
   /* ---------- routes ---------- */
   const view = async () => {
     const { st, rep, budget } = await report();
-    return { ...rep, estimate: true, estimateLine: ESTIMATE_LINE, noShutoffLine: NO_SHUTOFF_LINE, model: model(),
+    const m = ctx.aiMeter;
+    const accounts = m ? { budgetsUsd: { ...m.budgets }, line: ACCOUNT_BUDGET_LINE, capped: maskedCount(await m.cappedIn(rep.month)) } : null;
+    return { ...rep, estimate: true, estimateLine: ESTIMATE_LINE, noShutoffLine: NO_SHUTOFF_LINE, accounts, model: model(),
       prices: { ...st.prices, editedAt: st.pricesEditedAt, defaults: base, modelDiffers: model() !== st.prices.model }, budget, email: mail.ready ? (mail.dev ? "development" : "ready") : "not set up", keptDays: 400 };
   };
   router.get("/ai-costs", reading, owner, async (req, res) => { res.set("cache-control", "no-store"); res.json(await view()); });

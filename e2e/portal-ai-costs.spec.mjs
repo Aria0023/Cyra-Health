@@ -56,7 +56,12 @@ test("AI costs: an estimate from real usage, editable prices, a budget with its 
   await expect(page.locator(".msgbox")).toContainText("The budget is $7.50 a month.");
   await expect(page.locator("[data-budget]")).toHaveAttribute("data-budget", "warn");
   await expect(page.locator("[data-budget]")).toContainText("Past 80% of budget $6.10 of $7.50: 81% of this month's budget.");
-  await expect(page.locator("main")).toContainText("Nothing is switched off when the budget is passed. The per-person monthly caps remain the hard limit.");
+  await expect(page.locator("main")).toContainText("Nothing is switched off when this budget is passed. Each account's monthly caps and spend budget remain the hard limit.");
+  // 2026-12-21: the per-account spend budgets, and how many accounts reached theirs (a count, masked under 10)
+  await expect(page.locator('[data-stat="ai-budget-monthly"] b')).toHaveText("$4.00");
+  await expect(page.locator('[data-stat="ai-budget-annual"] b')).toHaveText("$1.60");
+  await expect(page.locator('[data-stat="ai-budget-grant"] b')).toHaveText("$1.60");
+  await expect(page.locator('[data-stat="ai-capped"] b')).toHaveText("fewer than 10");
   await expect.poll(() => (be.log().match(/the alert "Solia Health: the AI cost estimate has passed 80% of this month's budget" was not emailed/g) || []).length).toBe(1);
   await page.reload();
   await expect(page.locator("[data-alerts]")).toContainText("Alerts sent this month: 80% on");

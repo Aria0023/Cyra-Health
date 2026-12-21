@@ -7,6 +7,9 @@ would be gated, and the rules every paid feature must follow. The architecture i
 
 ## 1. Where things stand
 
+(History: this section describes the first builds. What is on sale now is in §1a to §1g: a free week, then Pro at
+$9.95 a month or $45.95 a year, with AI for paying customers only.)
+
 This build has one plan, Free, and no way to buy another: there is no paywall, no upgrade prompt, no
 purchase code and no entitlement check over the network (`src/lib/plan.js`). Cyra has no analytics,
 advertising or tracking code. The app calls none of the backend's partner, referral, affiliate or
@@ -79,8 +82,9 @@ countdown or upgrade button, and a dev build (proDev) says it is a test build. R
 ## 1c. Owner decision 2026-11-12: a free week, then Pro to keep logging
 
 Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js`:
-- Everyone gets 7 days of the whole app with saving, counted on the device from the first day in the app
-  (`trialStart`, in the record and in backups). No card, no account.
+- Everyone gets 7 days of all logging and tracking with saving, counted on the device from the first day in the app
+  (`trialStart`, in the record and in backups). No card, no account. The free week never opens a Pro feature, and
+  Pro's AI is not part of it (§1f).
 - After that, without Pro, the health-log setters in `App.jsx` (`guardLog`) refuse any new or changed entry and open
   "Your free week is over". Load, restore, cross-tab adoption and Delete everything use the raw setters.
 - Always free, whatever the plan: opening and reading what she logged, every export (PDF, spreadsheet, encrypted
@@ -119,6 +123,66 @@ Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js
   lists "A detailed doctor report".
 - Without Pro, Patterns → Report shows one card line and "See Pro" (the same sheet as every other Pro part): no
   interruption, no countdown. During the free week it follows the plan, like the other Pro features.
+
+## 1f. Owner decisions 2026-12-20 and 2026-12-21: AI for paying customers only, within a spend budget
+
+- **No AI until she pays.** Pro's AI (Ask with evidence, the weekly write-up, chat, Meal photos and Ask's "Also ask"
+  fallback: `src/lib/plan.js` `AI_FEATURES`) is not part of the 7-day free week, and not part of the yearly plan's 7-day store trial until the first
+  payment goes through. In the app: `lib/purchase.js` `paidPro` (RevenueCat `periodType` not TRIAL / INTRO) →
+  `planFor(devFlags, owned, paid)` returns `PRO_UNPAID_PLAN` (everything in Pro but the AI); the Pro sheet says "AI
+  unlocks once your first payment goes through." and, where Pro isn't on, "Pro's AI features start with your first
+  payment: they aren't part of the free week or a free trial." (also on the website's pricing). On the server:
+  `backend/src/modules/ai/proStatus.js` asks RevenueCat (`GET /v1/subscribers/{account}`, the account number only;
+  answer kept in memory 10 minutes, nothing on disk) whether the account is in a paid period, or has an active portal
+  grant; anyone else gets `config.ai.trialMonthly` (0 of everything) and a 402 `pro-required`.
+- **Counts for paying accounts (lowered 2026-12-21):** 10 Ask with evidence questions, 40 chat messages, 4 weekly
+  write-ups, 20 meal photos and 20 Ask AI answers per calendar month (`config.ai.monthly`,
+  `backend/src/modules/ai/usage.js` DEFAULT_MONTHLY).
+- **Spend budget per account per month** (`config.ai.monthlyBudgetUsd`): monthly plan $4.00, yearly plan $1.60, a
+  portal Pro grant $1.60; a plan the server can't verify (RevenueCat not set up, or not answering) gets $1.60, never
+  unlimited. Why: after the stores' 15% the monthly plan nets $8.46 a month and the yearly $3.25 a month; each budget is
+  about half, leaving room for hosting, email, refunds and store prices that differ by country and currency. Each
+  answered request's real cost (the API's reported tokens and web searches × the AI costs page's prices) is added to her
+  month's `ai_usage` row as `spend`. A request is refused BEFORE it runs when spend so far + her running requests + a
+  ceiling for that kind would pass the budget. Ceilings at the configured prices ($4 / $20 per million input / output
+  tokens, $10 per 1000 searches): Ask with evidence $0.33 (8000 output, 30000 input, 5 searches), chat and weekly
+  $0.104 each (4000 output, 6000 input), a meal photo $0.096 (4000 output, 4000 input), an Ask AI answer $0.088 (4000
+  output including thinking, 2000 input).
+- **Worst case per account per month:** the budget, plus at most what one request costs beyond its ceiling (a long
+  evidence search that continues past one turn). Without the budget, the counts alone at the ceilings would allow about
+  $11.46 (10 × 0.33 + 40 × 0.104 + 4 × 0.104 + 20 × 0.096 + 20 × 0.088), more than either plan nets. A store free trial and the
+  free week cost $0 in AI. The portal's AI costs page shows the budgets and how many accounts reached theirs this month
+  (a count; "fewer than 10" below 10).
+- **Ask's AI fallback (owner decision 2026-12-21: AI is removed from the free version entirely).** "Also ask Solia
+  Health's AI when the library has no answer" (`POST /api/ai/ask`) follows the same rules as the other AI routes: its
+  own kind `ask` in `backend/src/modules/ai/usage.js` (20 a month for a paying account, 0 in the free week or a store
+  trial → 402 `pro-required`), sign-in required where sign-in exists (401), counted against the same spend budget and
+  refused before it runs if its ceiling would pass it. Its own kind rather than counting under chat, so a chat
+  allowance isn't used up by Ask questions and the portal can tell the two apart. In the app it is the `aiAsk`
+  entitlement: without paid Pro, Ask and You → Solia Health's AI show the Pro chip and "See what Pro adds" instead of
+  the switch (or, during a store free trial, "AI unlocks once your first payment goes through."). The on-device
+  library's answers, red flags included, stay free for everyone. A server without an Anthropic key still answers from
+  the written library, unmetered, because nothing is sent to Anthropic.
+
+## 1g. Owner decision 2026-12-21: Pro sells deeper on-device insight, not more AI
+
+- Pro adds value that costs nothing per user and never leaves the phone. **What's affecting me** (`plan.js`
+  `insightsPlus`, `src/lib/affecting.js`, `components/patterns/AffectingCard.jsx`) sits on Patterns under "What you're
+  learning" (no new tab): cycle-timed symptom patterns counted per cycle over her last 6 cycles, next-day links over 90
+  days (sleep, rough nights, movement, what she's trying, hot flashes → the next night) and "What's changed lately" (her
+  last 3 cycles against the 3 before). Named minimum counts, a chance guard across everything checked, "lined up with"
+  wording, never a cause, a grade or advice; "Not enough information yet." when the log is thin. Rules and wording:
+  docs/plans/pro-insights.md.
+- The detailed report (§1e) gains "Patterns worth discussing" (the same model, her voice) and rule-based "Questions to
+  ask" (endometriosis, heavy flow, perimenopause range and hormone therapy, CBT-I). The free one-page PDF is unchanged.
+- Without Pro: one calm card on Patterns, its line, the Pro chip and "See what Pro adds" (the Pro sheet). Her data is not
+  read to make it and nothing is hinted at. No new storage key; nothing is sent.
+- Every free pattern card stays free: the Pro sheet's free line now says "every pattern card in What you're learning"
+  (it said "every pattern Solia Health finds", which stopped being literally true). The Pro sheet lists, in order: keep
+  logging (with the free week), What's affecting me, the detailed report, then the AI parts and backup where built. The
+  website's "What Pro adds" lists "What's affecting me: deeper patterns from your log" (docs/plans/website-claims.md).
+- `insightsPlus` is not an AI feature (it is not in `AI_FEATURES`, §1f): it costs nothing to run, so Pro in a store free
+  trial (`PRO_UNPAID_PLAN`) includes it along with the detailed report.
 
 ## 2. The free core, forever
 
@@ -165,10 +229,11 @@ pattern insights are free core, so the sheet's old "Every pattern" line was remo
 the free-forever sentence. The AI write-up and chat follow §6: off by default, her switch, the exact payload shown before
 every send, a pseudonymized summary only (docs/PRIVACY-AUDIT.md "Calm R8").
 
-## 3. Paid extension points (none active)
+## 3. Paid extension points (the entitlements in `src/lib/plan.js`)
 
-Every entitlement below is off or unlimited in this build. Nothing reads them yet except the unit
-tests.
+Every entitlement below is off on the free plan and on in `PRO_PLAN` (what a store purchase or a portal grant unlocks),
+except that `PRO_UNPAID_PLAN` (Pro in a store free trial) keeps the AI ones off (§1f). `pdfExportsPerMonth` stays
+unlimited.
 
 | Entitlement | Free value | What a paid tier could add | Hook | Slice |
 |---|---|---|---|---|
@@ -176,6 +241,7 @@ tests.
 | `aiPatternReports` | `false` | Cyra's weekly write-up (Pro) | calm R8: Patterns → "Cyra's write-up", only with the ai flag, a server, this entitlement and her switch; the exact summary is previewed before every send | R8 |
 | `aiChat` | `false` | chat with Cyra's AI about her log (Pro) | calm R8: Mind → Journey → "Chat about your log", same gates, each message previewed | R8 |
 | `detailedReport` | `false` | the detailed report: a multi-page PDF over 1, 3, 6 or 12 months, made on the device (Pro) | 2026-12-03: `true` in `PRO_PLAN` and `DEV_PRO_PLAN`. Patterns → Report, the "Detailed report" card under the free Appointment PDF (`components/DetailedReportCard.jsx`); no build flag, no server, no opt-in switch beyond her own tap on "Make detailed PDF"; the saved weekly write-up goes in only with her tick | 2026-12-03 |
+| `insightsPlus` | `false` | "What's affecting me" on Patterns and the detailed report's "Patterns worth discussing" (Pro, on the device; not AI, so a store free trial includes it) | `can("insightsPlus")` in PatternsScreen / AffectingCard and lib/detailedReport.js | §1g |
 | `extraCustomisation` | `false` | extras beyond the free favourites and palettes, such as custom symptoms or themes | none yet; the favourites sheet (L6) is free core and never calls `plan.can` | L6 |
 | `cloudBackup` | `false` | the optional account's end-to-end-encrypted backup on Cyra's server (sign in on a new device and restore; automatic back-ups after changes), the first paid server feature (D3) | calm R9: `true` in `PRO_PLAN` and `DEV_PRO_PLAN` (QA), `false` on the free plan. You → Account and the splash's "Sign in to restore from your account" exist only with the build's `cloudBackup` flag and a server (`ACCOUNTS_HERE`); without Pro the card says "An encrypted backup to Cyra's server comes with Pro." with "See what Pro adds", and the Pro sheet lists it. The server (`backup` module, not mounted in production) stores an opaque blob, a hash of her email and a hash of a write token derived from her passphrase on the device. The entitlement is checked in the app only; a server-side receipt check is needed once a store can sell Pro | R9 |
 

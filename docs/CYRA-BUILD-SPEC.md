@@ -364,7 +364,7 @@ of `config/app.json` until the owner adds a persistent disk and enables it.
   gets "Add from a photo" (a plain file input, `accept="image/*" capture="environment"`). The picture is redrawn on a
   canvas on the device (at most 1024 px on the long side, JPEG 0.8, so no EXIF), shown in "What Solia Health will
   send", and posted only on Send as `{ image: { media_type, data } }` and nothing else (`POST /api/ai/meal`,
-  `backend/src/modules/ai/meal.js`: never stored or logged; counts only: `ai_usage.meal`, default 60 a month, and spend
+  `backend/src/modules/ai/meal.js`: never stored or logged; counts only: `ai_usage.meal`, default 20 a month for a paying Pro account (2026-12-21; docs/MONETIZATION.md §1f), and spend
   kind `meal`). The answer (foods, a portion guess and a calorie RANGE each, how sure) can be edited, trimmed or
   discarded; what she saves is `meal.est = { items: [{ name, portion, low, high }], sure }`, labelled "Estimated from a
   photo", on the device and in backups. The photo is never kept. "Show calorie estimates" off (the default since
@@ -477,6 +477,29 @@ Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinic
   the page number and the date. Deterministic bytes; `solia-health-detailed-<date>.pdf`, handed over by `lib/files.js`.
 - **Pro sheet.** `PRO_REPORT` ("A detailed doctor report") via `proAddsFor(ai, cloud, gateOn, report)`, `report` = she has
   the Report screen (not Pregnancy). `PRO_PLANNED` keeps two items.
+- **Patterns worth discussing (2026-12-21).** A section after Medicines and supplements: `reportPatterns(affectingModel(...))`,
+  the same rules as Patterns → What's affecting me (§3.5j-3), up to 5 items in her voice with their count lines, "These are
+  associations in her own log, not a diagnosis." and how they were found; "Not enough information yet for patterns worth
+  discussing." when thin; left out in Pregnancy. Starter questions are rule-based (`ASK_RULES`): heavy flow on
+  3+ days or any flooding, cramps moderate or strong on 6+ days (endometriosis), a perimenopause cycle range of 7+ days (and hormone
+  therapy with 8+ hot-flash days), 8+ rough nights (CBT-I), the strongest pattern ("In my log, … What could be behind
+  that?"), then the count questions; at most 6, the last always the follow-up question.
+
+### 3.5j-3 What's affecting me (Pro, 2026-12-21, `lib/affecting.js`, `components/patterns/AffectingCard.jsx`)
+
+- **Gate.** `can("insightsPlus")` (`PRO_PLAN`, `DEV_PRO_PLAN`). App.jsx builds the model only with Pro. No new storage key,
+  no network. Reads only dates, symptom ids and levels, sleep answers, period and flow, Mind check-ins, movement minutes,
+  What I'm trying and its answers; never notes, journal, discharge, cervical mucus, OPK or temperature.
+- **Card.** Patterns, under "What you're learning". Without Pro: eyebrow "Deeper patterns", title, Pro chip, one line, "See
+  what Pro adds" (the Pro sheet). With Pro: "These are associations in your own log, not a diagnosis.", the top 4 ranked
+  items (topic, count sentence as h3, per-cycle marks on the data-viz soft ramp, aria-hidden, count lines, a safety line
+  where one applies), "Show all (N)", the module framing line and "How these are found" (the rules and the chance-guard
+  line). Thin: "Not enough information yet." and what it needs.
+- **Rules** (`AFFECT_RULES`, unit-tested): cycle-timed (last 6 cycles, 3-day windows with 2 logged days, 4 cycles counted,
+  moderate-or-strong in 3+ and 60%+, 0.3 above other stretches); next-day links (90 days, 8+ days a side, 5+ outcome days,
+  1.5× or +0.2, same way round in both halves); lately (last 3 cycles against 3 before, 20+ logged days each). Every
+  association also passes a binomial chance guard at 0.05 split across everything checked. Never in Menopause for the
+  cycle and lately parts. Full rules and wording: docs/plans/pro-insights.md.
 
 ### 3.5k Auto-tracked: the passive-tracking spike (S1–S3, `lib/signals.js`, `lib/sources.js`; docs/PASSIVE-TRACKING-PLAN.md v2)
 

@@ -8,7 +8,7 @@
    - the weekly write-up, once she has one, shows on Home under Today's insight and leads Patterns. */
 import { test, expect } from "@playwright/test";
 import { register } from "./lib/onboard.mjs";
-import { gotoTab, toast, gotoYou } from "./lib/nav.mjs";
+import { gotoTab, toast, gotoYou, gotoSegment } from "./lib/nav.mjs";
 import { mockApi, newApiState } from "./lib/api.mjs";
 
 const aiSent = (state) => state.sent.filter((r) => r.method === "POST" && r.path.startsWith("/api/ai/"));
@@ -132,4 +132,43 @@ test("the weekly write-up shows on Home under Today's insight and leads Patterns
   await aiSwitch(page, "Weekly write-up").click();
   await gotoTab(page, "Home");
   await expect(page.locator("#home-writeup")).toHaveCount(0);
+});
+
+/* Ask's "Also ask Solia Health's AI when the library has no answer" (2026-12-21: paying Pro only, counted like the other
+   AI features). The API build has proDev, so the switch is there; the request carries her sign-in token so the server
+   can count it, the body is still { question } alone, and each refusal the server can give reads as its own calm line.
+   (Without paid Pro the switch is replaced by the Pro line: src/lib/freeweek.test.mjs checks that path.) */
+test("Ask's AI fallback: signed-in token + { question }; pro-required, budget and count refusals each have their line", async ({ page }) => {
+  const replies = [
+    { status: 402, json: { error: "pro-required", kind: "ask" } },
+    { status: 429, json: { error: "monthly-limit", reason: "budget", kind: "ask", used: 3, limit: 20, resetsOn: "2027-01-01" } },
+    { status: 429, json: { error: "monthly-limit", kind: "ask", used: 20, limit: 20, resetsOn: "2027-01-01" } },
+    { status: 200, json: { provider: "claude", answer: "Quokkas are small wallabies.", source_note: null, ask_your_doctor: null, urgent: false } },
+  ];
+  const state = newApiState({ ask: () => replies.shift() });
+  await mockApi(page, state);
+  await register(page, { url: process.env.E2E_API_URL, stage: "Perimenopause", signin: "email" });
+  await gotoTab(page, "Mind"); await gotoSegment(page, "Journey");
+  const ask = page.locator("#ask");
+  await expect(ask.locator("#ask-ai-pro")).toHaveCount(0); // Pro: the switch, not the Pro line
+  const sw = ask.getByRole("checkbox", { name: "Also ask Solia Health's AI when the library has no answer" });
+  await expect(sw).toHaveAttribute("aria-checked", "false");
+  await expect(ask).toContainText("While you're signed in, your sign-in goes with them so they count toward your monthly AI allowance.");
+  await sw.click();
+  const q = ask.getByLabel("Your question");
+  const out = ask.locator(".askcard");
+  const go = async () => { await q.fill("Tell me about quokkas"); await ask.getByRole("button", { name: "Ask", exact: true }).click(); };
+  await go();
+  await expect(out).toContainText("AI unlocks once your first payment goes through. Nothing was sent.");
+  const sent = state.sent.filter((r) => r.path === "/api/ai/ask");
+  expect(sent).toHaveLength(1);
+  expect(sent[0].body).toEqual({ question: "Tell me about quokkas" });
+  expect(sent[0].auth).toBe(`Bearer ${"t".repeat(40)}.${"s".repeat(43)}`);
+  await go();
+  await expect(out).toContainText("You've used this month's AI allowance, so nothing was sent. It starts again on");
+  await go();
+  await expect(out).toContainText("You've asked this month's 20 AI questions, so nothing was sent. They start again on");
+  await go();
+  await expect(out).toContainText("Quokkas are small wallabies.");
+  await expect(out.locator(".uchip")).toHaveText("Solia Health's AI");
 });

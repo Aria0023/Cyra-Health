@@ -16,6 +16,7 @@ export function newApiState(over = {}) {
     evidence: null, // (body) => { status, json } for POST /api/ai/evidence
     chat: null, weekly: null, // the same for POST /api/ai/chat and /api/ai/weekly
     meal: null, // (body) => { status, json } for POST /api/ai/meal (Meal photos)
+    ask: null, // (body, auth) => { status, json } for POST /api/ai/ask (Ask's AI fallback); null = the written library's 200
     promotions: null, // GET /api/promotions/active answers { version: 1, promotions: this } when set; null = 404
     catalog: null, // GET /api/shop/catalog answers this (any JSON) when set; null = 404, so the app keeps its bundled catalog
     orgs: {}, // slug → the public config GET /api/orgs/:slug/config and POST /api/orgs/join answer (upgrade-enterprise Task 3)
@@ -82,6 +83,7 @@ export async function mockApi(target, state) {
     if (p === "/api/app-config") return state.appConfig == null ? json(404, { error: "not in the mock" }) : json(200, state.appConfig);
     if (p === "/api/shop/catalog") return state.catalog == null ? json(404, { error: "not in the mock" }) : json(200, state.catalog);
     if (/^\/api\/shop\/images\/[a-f0-9]{24}$/.test(p)) return route.fulfill({ status: 200, headers: { ...CORS, "content-type": "image/png", "cache-control": "public, max-age=31536000, immutable" }, body: PNG_1PX });
+    if (p === "/api/ai/ask" && state.ask) { const r = state.ask(body, req.headers().authorization || null); return json(r.status, r.json); }
     if (p === "/api/ai/ask") return json(200, { provider: "rules", answer: "A written answer.", source_note: null, ask_your_doctor: null, urgent: false });
     return json(404, { error: "not in the mock" });
   });

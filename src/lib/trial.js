@@ -1,6 +1,6 @@
 /* The free week (owner decision 2026-11-12: "try it free, pay to keep saving"). Pure: no imports, no storage, no network.
 
-   - Everyone gets 7 free days of the whole app, with saving, counted on this device from the day she finished
+   - Everyone gets 7 free days of all logging and tracking, with saving, counted on this device from the day she finished
      registering (trialStart, a local YYYY-MM-DD kept in her record and in encrypted backups, so restoring a backup
      doesn't restart it). No card. Where sign-in is required she may spend the first 48 hours of it as a guest
      (lib/guest.js, 2026-11-16); the week still counts from the day she finished registering.
@@ -9,7 +9,9 @@
      and practices stay open. Ending the free week or Pro never locks, changes or deletes what she logged.
    - The gate is on only where she can actually pay (gateOn): a phone build whose app store is connected, or a build
      with the dev flag trialGate (QA and the web, once Pro can be bought there). Nobody is ever locked out of logging
-     with no way to subscribe. */
+     with no way to subscribe.
+   - The free week never opens a Pro feature: Pro's AI (lib/plan.js AI_FEATURES) is for paying customers only (owner
+     decision 2026-12-20), so it is neither in the free week nor in a store free trial until the first payment. */
 
 export const TRIAL_DAYS = 7;
 

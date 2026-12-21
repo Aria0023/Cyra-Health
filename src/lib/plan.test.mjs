@@ -5,16 +5,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FREE_PLAN, PLAN, PLAN_FEATURES, DEV_PRO_PLAN, PRO_PLAN, planFor, can, monthKey, exportsUsed, exportsLeft, noteExport } from "./plan.js";
+import { FREE_PLAN, PLAN, PLAN_FEATURES, DEV_PRO_PLAN, PRO_PLAN, PRO_UNPAID_PLAN, AI_FEATURES, aiWaitsForPayment, planFor, can, monthKey, exportsUsed, exportsLeft, noteExport } from "./plan.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1");
 
 test("FREE_PLAN is the D1 entitlements object", () => {
-  assert.deepEqual(FREE_PLAN, { tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, detailedReport: false });
+  assert.deepEqual(FREE_PLAN, { tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, aiAsk: false, detailedReport: false, insightsPlus: false });
   assert.ok(Object.isFrozen(FREE_PLAN));
   assert.equal(PLAN, FREE_PLAN);
-  assert.deepEqual([...PLAN_FEATURES], ["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "detailedReport"]);
+  assert.deepEqual([...PLAN_FEATURES], ["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "aiAsk", "detailedReport", "insightsPlus"]);
   assert.ok(Object.isFrozen(PLAN_FEATURES));
 });
 
@@ -116,6 +116,8 @@ test("calm R8: PRO_PLAN from an owned purchase; proDev wins; aiChat fails closed
   assert.equal(can("aiChat"), false);
   assert.equal(can("aiMealPhotos"), false);
   assert.equal(can("aiMealPhotos", { ...FREE_PLAN, aiMealPhotos: "yes" }), false, "fails closed");
+  assert.equal(can("aiAsk"), false, "Ask's AI fallback is paying Pro only");
+  assert.equal(can("aiAsk", { ...FREE_PLAN, aiAsk: "yes" }), false, "fails closed");
   assert.equal(can("aiChat", { ...FREE_PLAN, aiChat: 1 }), false);
   assert.equal(planFor({}, true), PRO_PLAN);
   assert.equal(planFor({}, "true"), PLAN, "only a real true counts as owned");
@@ -123,7 +125,7 @@ test("calm R8: PRO_PLAN from an owned purchase; proDev wins; aiChat fails closed
   assert.equal(planFor({ proDev: true }, false), DEV_PRO_PLAN);
   assert.ok(Object.isFrozen(PRO_PLAN));
   for (const p of [PRO_PLAN, DEV_PRO_PLAN]) {
-    for (const f of ["aiChat", "aiPatternReports", "aiEvidence", "aiMealPhotos"]) assert.equal(can(f, p), true, `${p.tier} ${f}`);
+    for (const f of ["aiChat", "aiPatternReports", "aiEvidence", "aiMealPhotos", "aiAsk"]) assert.equal(can(f, p), true, `${p.tier} ${f}`);
     assert.equal(can("pdfExport", p), true, "the basic PDF stays free");
     assert.equal(p.pdfExportsPerMonth, null);
     assert.equal(can("cloudBackup", p), true, "calm R9: the encrypted account backup is part of Pro");
@@ -136,5 +138,22 @@ test("the detailed report is part of Pro (and of the QA unlock), never of the fr
   assert.equal(can("detailedReport", { ...FREE_PLAN, detailedReport: "yes" }), false, "fails closed");
   assert.equal(can("detailedReport", PRO_PLAN), true);
   assert.equal(can("detailedReport", DEV_PRO_PLAN), true);
+  // What's affecting me (2026-12-21): Pro, fails closed
+  assert.equal(can("insightsPlus"), false);
+  assert.equal(can("insightsPlus", { ...FREE_PLAN, insightsPlus: 1 }), false);
+  assert.equal(can("insightsPlus", PRO_PLAN), true);
+  assert.equal(can("insightsPlus", DEV_PRO_PLAN), true);
   for (const p of [FREE_PLAN, PRO_PLAN, DEV_PRO_PLAN]) { assert.equal(can("pdfExport", p), true); assert.equal(p.pdfExportsPerMonth, null); }
+});
+
+test("AI is for paying customers only: Pro in a store free trial has everything but the AI; the free plan has none of it", () => {
+  assert.equal(planFor({}, true, false), PRO_UNPAID_PLAN);
+  assert.equal(planFor({}, true, true), PRO_PLAN);
+  assert.equal(planFor({}, false, false), PLAN);
+  assert.equal(planFor({ proDev: true }, true, false), DEV_PRO_PLAN, "the dev unlock stays the dev unlock");
+  for (const f of AI_FEATURES) { assert.equal(can(f, PRO_UNPAID_PLAN), false, f); assert.equal(can(f, PRO_PLAN), true, f); assert.equal(can(f, PLAN), false, f); }
+  for (const f of PLAN_FEATURES.filter((x) => !AI_FEATURES.includes(x))) assert.equal(can(f, PRO_UNPAID_PLAN), can(f, PRO_PLAN), f);
+  assert.equal(AI_FEATURES.includes("insightsPlus"), false, "What's affecting me is on-device, not AI");
+  assert.equal(can("insightsPlus", PRO_UNPAID_PLAN), true, "a store free trial includes What's affecting me");
+  assert.equal(aiWaitsForPayment(PRO_UNPAID_PLAN), true); assert.equal(aiWaitsForPayment(PRO_PLAN), false); assert.equal(aiWaitsForPayment(PLAN), false);
 });

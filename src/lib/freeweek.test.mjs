@@ -52,11 +52,47 @@ test("after a purchase the header's badge is Pro on the same render (mock store 
   const r = await buyPro(store, "annual", offer);
   assert.equal(r.owned, true);
   assert.equal(planBadge({ owned: r.owned, gateOn: true, startIso: "2026-11-23", todayIso: "2026-11-25" }).label, "Pro");
-  // App.jsx: the sheet's onOwned sets proOwnedNow, and the badge is computed from proOwnedNow on every render
+  // App.jsx: the sheet's onOwned sets proOwnedNow at once (then asks the store again, whether that Pro is paid yet: AI
+  // waits for the first payment), and the badge is computed from proOwnedNow on every render
   const app = readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
-  assert.match(app, /onOwned=\{\(o\) => setProOwnedNow\(o\)\}/);
+  assert.match(app, /const onOwnedNow = \(o, paid = false\) => \{ setProOwnedNow\(o\); setProPaidNow\(o === true && paid === true\); startStore\(STORE\)\.then\(takeStore\); \};/);
+  assert.match(app, /onOwned=\{onOwnedNow\}/);
   assert.match(app, /const planNow = planBadge\(\{ owned: proOwnedNow,/);
   // and the Pro sheet hands a successful purchase straight to onOwned
   const sheet = readFileSync(new URL("../components/ProSheet.jsx", import.meta.url), "utf8");
-  assert.match(sheet, /if \(r\.owned\) onOwned\?\.\(true\);/);
+  assert.match(sheet, /if \(r\.owned\) onOwned\?\.\(true, r\.paid === true\);/);
+});
+
+test("AI isn't part of the free week or a store free trial: the Pro sheet says so, and only where it is true", () => {
+  const sheet = readFileSync(new URL("../components/ProSheet.jsx", import.meta.url), "utf8");
+  assert.match(sheet, /export const AI_PAID_ONLY = "Pro's AI features start with your first payment: they aren't part of the free week or a free trial\.";/);
+  assert.match(sheet, /export const AI_WAITING = "AI unlocks once your first payment goes through\.";/);
+  // the waiting line only when Pro is on in its free trial and the AI lines exist here; the paid-only line only without Pro
+  assert.match(sheet, /\{owned && aiWaiting && ai && <p className="hint proaiwait" id="pro-ai-waiting">\{AI_WAITING\}<\/p>\}/);
+  assert.match(sheet, /\{!owned && ai && <p className="hint proaipaid" id="pro-ai-paid">\{AI_PAID_ONLY\}<\/p>\}/);
+  const app = readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
+  assert.match(app, /const planLive = planFor\(DEV_FLAGS, proOwnedNow, proPaidNow\);/);
+  // the two Pro sheets and Ask (2026-12-21: Ask's "Also ask" line waits for the first payment too)
+  assert.equal((app.match(/aiWaiting=\{aiWaitsForPayment\(planLive\)\}/g) || []).length, 3);
+  assert.match(app, /askPro: askAiPro, aiWaiting: aiWaitsForPayment\(planLive\)/, "You → Solia Health's AI gets the same two facts");
+});
+
+test("Ask's \"Also ask Solia Health's AI\" fallback is paying Pro only (2026-12-21); the library's answers stay free", () => {
+  const app = readFileSync(new URL("../App.jsx", import.meta.url), "utf8");
+  assert.match(app, /const askAiPro = can\("aiAsk", planLive\);/);
+  // without paid Pro the question is answered from the library on this device and nothing is sent
+  assert.match(app, /if \(local\.matched \|\| !useAI \|\| !aiAvailable \|\| !askAiPro\) \{/);
+  assert.match(app, /offerAI: !local\.matched && !useAI && aiAvailable && askAiPro/);
+  assert.match(app, /const r = await askAi\(\{ question \}, signinRef\.current\?\.token \|\| null\);/);
+  assert.match(app, /r\.why === "pro" \? AI_COPY\.proPaid/);
+  assert.ok(!app.includes('apiPost("/api/ai/ask"'), "Ask's AI goes only through lib/aiClient.js askAi");
+  const ask = readFileSync(new URL("../screens/AskScreen.jsx", import.meta.url), "utf8");
+  assert.match(ask, /const aiOn = aiAvailable && aiPro;/);
+  assert.match(ask, /\{aiAvailable && !aiPro && \(/);
+  assert.match(ask, /\{aiWaiting \? AI_COPY\.waiting : AI_COPY\.askLocked\}/);
+  assert.match(ask, /\{aiOn && \(\s*<>\s*<button role="checkbox"/);
+  assert.match(ask, /\{askOut\.offerAI && aiOn && \(/);
+  const you = readFileSync(new URL("../screens/YouScreen.jsx", import.meta.url), "utf8");
+  assert.match(you, /\{ai\.askPro \? \(/);
+  assert.match(you, /\{ai\.aiWaiting \? AI_COPY\.waiting : AI_COPY\.askLocked\}/);
 });

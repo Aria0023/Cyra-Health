@@ -149,7 +149,11 @@ ${item("bag", "Shop by need", "src/lib/shop.js SHOP_COPY.eyebrow", affiliate, "s
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* What Pro adds, a few words each; which lines show still follows the build (ProSheet.jsx proAddsFor). */
-const PRO_SHORT = { check: "Keep logging after your free week", book: "Ask with evidence", note: "A weekly write-up and chat", bowl: "Meal photos", clipboard: "A detailed doctor report" };
+const PRO_SHORT = { check: "Keep logging after your free week", chart: "What's affecting me: deeper patterns from your log", book: "Ask with evidence", note: "A weekly write-up and chat", bowl: "Meal photos", clipboard: "A detailed doctor report" };
+const PRO_SRC = {
+  clipboard: "src/components/ProSheet.jsx proAddsFor (PRO_REPORT); src/lib/plan.js PRO_PLAN.detailedReport; src/lib/detailedReport.js (made on the device; Patterns → Report, every life stage but Pregnancy)",
+  chart: "src/components/ProSheet.jsx proAddsFor (PRO_INSIGHTS); src/lib/plan.js PRO_PLAN.insightsPlus; src/lib/affecting.js (worked out on the device; Patterns, every life stage but Pregnancy)",
+};
 
 /* The app's own terms line for a plan (src/lib/pricing.js planLines), up to and including its renewal sentence, without
    a first sentence that only repeats the price shown above it. */
@@ -187,8 +191,9 @@ ${tile(monthly, p.terms.monthly)}
 <div class="pro">
 <h3 id="pro-h">${c.t("What Pro adds", "src/components/ProSheet.jsx (the sheet's title)")}</h3>
 <ul class="pro-list">
-${d.pro.adds.map((a) => `<li>${iconChip(ctx, a.icon)}<span>${c.t(PRO_SHORT[a.icon] || a.title, a.icon === "clipboard" ? "src/components/ProSheet.jsx proAddsFor (PRO_REPORT); src/lib/plan.js PRO_PLAN.detailedReport; src/lib/detailedReport.js (made on the device; Patterns → Report, every life stage but Pregnancy)" : "src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN")}</span></li>`).join("\n")}
+${d.pro.adds.map((a) => `<li>${iconChip(ctx, a.icon)}<span>${c.t(PRO_SHORT[a.icon] || a.title, PRO_SRC[a.icon] || "src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN")}</span></li>`).join("\n")}
 </ul>
+${d.pro.aiPaidOnly ? `<p class="pro-note">${c.t(d.pro.aiPaidOnly, "src/components/ProSheet.jsx AI_PAID_ONLY; src/lib/plan.js AI_FEATURES and PRO_UNPAID_PLAN (no AI in the free week or a store free trial); src/lib/purchase.js paidPro; backend/src/modules/ai/proStatus.js and usage.js (402 pro-required)")}</p>` : ""}
 </div>
 </div>
 <p class="terms">${c.t("Cancel any time in the App Store or Google Play.", "src/lib/pricing.js CANCEL_LINES")} ${c.t("Prices are set by the App Store and Google Play and can differ by country.", "src/lib/pricing.js (header: on a phone only the store's price is shown, and the web names the US reference price); src/lib/plans.js planTiles; docs/STORE-SETUP.md")}</p>

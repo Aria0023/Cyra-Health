@@ -194,7 +194,7 @@ test("cleanMealCardOff and slotForHour: a real true hides the card; a card photo
 test("guardrails: no sentence sets a target, judges food or gives advice; every calorie sentence says it is an estimate", () => {
   const all = [];
   const walk = (v) => { if (typeof v === "string") all.push(v); else if (typeof v === "function") all.push(String(v(3, "2026-12-01", 5) ?? "")); else if (v && typeof v === "object") Object.values(v).forEach(walk); };
-  walk({ ...MEAL_COPY, limit: null, left: null, photoFacts: null, dayTotal: null }); all.push(MEAL_COPY.limit(60, "2026-12-01"), MEAL_COPY.left({ used: 3, limit: 60 }), MEAL_COPY.photoFacts(1024, 768, 150000), MEAL_COPY.dayTotal("1–2 kcal", 2));
+  walk({ ...MEAL_COPY, limit: null, left: null, limitBudget: null, photoFacts: null, dayTotal: null }); all.push(MEAL_COPY.limit(20, "2026-12-01"), MEAL_COPY.limitBudget("2026-12-01"), MEAL_COPY.left({ used: 3, limit: 20 }), MEAL_COPY.photoFacts(1024, 768, 150000), MEAL_COPY.dayTotal("1–2 kcal", 2));
   for (const s of all) {
     assert.doesNotMatch(s, /\b(goal|target|budget|over|under|too (much|many|little)|limit yourself|burn|deficit|surplus|lose|loss|gain|diet|weight|healthy|unhealthy|good|bad|junk|clean|cheat|guilt|treat|score|streak|grade|should|must|try to)\b/i, s);
     assert.doesNotMatch(s, /[—]/, s);
@@ -203,7 +203,9 @@ test("guardrails: no sentence sets a target, judges food or gives advice; every 
   assert.equal(MEAL_COPY.savedTag, "Estimated from a photo");
   assert.equal(MEAL_COPY.preg, "Energy needs change in pregnancy. Ask your clinician what's right for you.");
   assert.doesNotMatch(MEAL_COPY.preg, /\d/, "never a number");
-  assert.equal(MEAL_COPY.left({ used: 3, limit: 60 }), "57 of 60 meal photos left this month.");
+  assert.equal(MEAL_COPY.left({ used: 3, limit: 20 }), "Up to 17 of 20 meal photos left this month.", "Up to: the month's spend budget can end it sooner");
+  assert.equal(MEAL_COPY.limitBudget("2026-12-01"), "You've used this month's AI allowance, so this one wasn't read and nothing went to Anthropic. It starts again on December 1.");
+  assert.equal(MEAL_COPY.proPaid, "AI unlocks once your first payment goes through. This photo wasn't sent.");
   assert.equal(MEAL_COPY.limit(60, "2026-12-01"), "You've used this month's 60 meal photos, so this one wasn't read and nothing went to Anthropic. They start again on December 1.");
   // privacy sentences that must stay literally true of the build
   assert.match(MEAL_COPY.sheetLead, /never keeps the photo or the answer/);
@@ -223,6 +225,8 @@ test("failLine: each reason has its own true sentence", () => {
   assert.equal(failLine({ why: "error" }), MEAL_COPY.noAnswer);
   assert.equal(failLine(null), MEAL_COPY.noAnswer);
   assert.match(failLine({ why: "limit", limit: 60, resetsOn: "2027-01-01" }), /this month's 60 meal photos.*January 1\.$/);
+  assert.equal(failLine({ why: "limit", limit: 20, budget: true, resetsOn: "2027-01-01" }), MEAL_COPY.limitBudget("2027-01-01"));
+  assert.equal(failLine({ why: "pro" }), MEAL_COPY.proPaid);
 });
 
 test("nothing else reads an estimate: patterns, the AI summary, counts, the PDF lines and the day words are unchanged by it", () => {

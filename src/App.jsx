@@ -69,7 +69,7 @@ import { flushSync } from "react-dom";
 import { SYMS, GSYM, ALL_SYM, ENERGY_ID, SCORE_SCALE, stagePalettes, SYM_FAMILY, PRENATAL, vizVars, rampOf } from "./lib/constants.js";
 import { seed, fmt, addDays, routeIntake, insights, predict, whyNoPrediction, cycleSummary, cleanCycleFlags, toggleExclude, periodHead, basisLine, symBurden, scoreLabel, dayScore, isPeriodDay, trimesterOf, foldQuick, scoreRgb, scoreColorOf, inkOn } from "./lib/engine.js";
 import { DEFAULT_APPEARANCE, DEFAULT_STYLE, SYSTEM_DARK_QUERY, cleanAppearance, cleanStyle, resolveScheme, paletteFor, paletteVars, applyDocumentScheme } from "./lib/appearance.js";
-import { API_BASE, apiPost, hasServer } from "./lib/api.js";
+import { API_BASE, hasServer } from "./lib/api.js";
 import { DEMO_WEARABLES, VIA_SERVER, SOURCES, SOURCES_HERE, SERVER_IDS, connectSource, syncSource, disconnectSource, drainTerra, disconnectHelp } from "./lib/wearables.js";
 import { makeAdapters, mergeSourceRows as mergeRows, cleanNightSkips, cleanConfirmations, cleanTrackStats, cleanSourceExtras, noteSource, skipNight, unskipNight, confirmDay, isConfirmed, noteConfirmation, setPreferred, dropSourceRows, liveSources } from "./lib/sources.js";
 import { signalsFor, autoCardModel, skipLabel, CONFIRM_BODY, sourceRows, preferRows, howGoing } from "./lib/autoTracked.js";
@@ -116,7 +116,7 @@ import { cleanQuestions } from "./lib/visitQuestions.js";
 import { shelfKind } from "./lib/trying.js";
 import { cycleTimeline, bodyRing, mindRing, ringInputs, sleepCards, cycleCards, pcosCards, trialCards, spreadCard, topCard, rankCards, usualOf, mealCards, wearCards } from "./lib/patterns.js";
 import { cleanExperiments, settle, startExperiment, skipWeek, markDay, runningOn, experimentStep, reviewWeek, weekCounts, countWords, weekSignals, pickExperiment, experimentFollowUp, lastFinished, experimentOf } from "./lib/experiments.js";
-import { PLAN, can, exportsLeft, noteExport, planFor } from "./lib/plan.js";
+import { PLAN, can, exportsLeft, noteExport, planFor, aiWaitsForPayment } from "./lib/plan.js";
 import { cleanMoodLog, cleanPracticeLog, cleanPracticeFavs, setMoodDay, toggleFeeling, addRun, setHelped, runsOn, toggleFav, nextPractice, practiceOf, moodByCycle, stripSentence, moodStrip, STRIP_MIN } from "./lib/mind.js";
 import { syncReminders, wantsReminders, forgetOnServer, forgetOnServerWhy, knownEndpoints, unsubscribeBrowser, support as reminderSupport, registerConfirmActions, scheduleConfirm, onConfirmAction, schedulePartnerReminder } from "./lib/notifications.js";
 import { isNative, hasPlugin, Haptics, Purchases, platform, appReturnUrl, newAppVerifier, waitForAppUrl, App as CapApp, Filesystem, Directory, Encoding, Share } from "./lib/native.js";
@@ -189,6 +189,8 @@ import CalendarScreen from "./screens/CalendarScreen.jsx";
 import PatternsScreen from "./screens/PatternsScreen.jsx";
 import ReportScreen from "./screens/ReportScreen.jsx";
 import DetailedReportCard from "./components/DetailedReportCard.jsx";
+import AffectingCard from "./components/patterns/AffectingCard.jsx";
+import { affectingModel } from "./lib/affecting.js";
 import { detailedModel } from "./lib/detailedReport.js";
 import { ShopContext, ShopEntryCard, ShopPage, ShopLink, ShopCoach } from "./components/Shop.jsx";
 import SHOP_IMAGES from "./config/shop-images.json";
@@ -222,7 +224,7 @@ import { cleanProChip } from "./lib/plans.js";
 import { AiSendSheet, WriteUpCard, ChatCard, AskSoliaCard, WriteUpHomeCard } from "./components/ai/AiParts.jsx";
 import { buildSummary, checkSummary, summaryLines, weeklyBody, chatBody } from "./lib/aiSummary.js";
 import { cleanAiPrefs, cleanAiChat, cleanAiWeekly, aiOffer, AI_COPY, askCard, ASK_COPY } from "./lib/aiFeatures.js";
-import { aiStatus, aiSend, askEvidence, aiUsage, mealSend } from "./lib/aiClient.js";
+import { aiStatus, aiSend, askEvidence, aiUsage, mealSend, askAi } from "./lib/aiClient.js";
 import { MEAL_COPY, cleanAnswer, failLine, mealCardState, cleanMealCardOff } from "./lib/mealPhoto.js";
 import { MealPhotosCard, MealTurnOnSheet, downsizePhoto } from "./components/ai/MealPhoto.jsx";
 import EvidenceCard from "./components/ai/EvidenceCard.jsx";
@@ -512,11 +514,14 @@ export default function CyraDemo() {
   const [proOpen, setProOpen] = useState(false);
   /* Whether the store says Pro is active (device-only, UI state; re-asked at every launch, never in a backup). */
   const [proOwnedNow, setProOwnedNow] = useState(false);
+  // 2026-12-20: whether that Pro is PAID (not a store free trial yet): AI is for paying customers only (lib/plan.js
+  // AI_FEATURES, lib/purchase.js paidPro). False until the store answers, like proOwnedNow.
+  const [proPaidNow, setProPaidNow] = useState(false);
   /* For a free Pro grant made in the partner portal (portal subscriptions Task 3): its end date, else null (UI state). */
   const [proUntilNow, setProUntilNow] = useState(null);
-  const takeStore = (r) => { if (r && r.ok) { setProOwnedNow(r.owned); setProUntilNow(r.owned ? r.until || null : null); } };
+  const takeStore = (r) => { if (r && r.ok) { setProOwnedNow(r.owned); setProPaidNow(r.owned && r.paid === true); setProUntilNow(r.owned ? r.until || null : null); } };
   useEffect(() => { let live = true; startStore(STORE).then((r) => { if (live) takeStore(r); }); return () => { live = false; }; }, []);
-  const planLive = planFor(DEV_FLAGS, proOwnedNow);
+  const planLive = planFor(DEV_FLAGS, proOwnedNow, proPaidNow);
   useEffect(() => { planRef.current = planLive; }, [planLive]);
   /* The optional account (calm R9): cloudAccount { rev, acct } is device-only and never in any backup (it holds the
      backup key and write token; lib/account.js). cloudSync, acctSheet and acctChoice are UI only. */
@@ -524,7 +529,8 @@ export default function CyraDemo() {
   /* Sign-in (Task 1, lib/signin.js): signin is this device's session with her Solia Health account (device-only, never in
      a backup); signinCfg is what the server said it offers (null until asked, "offline" when it couldn't be reached). */
   const [signin, setSignin] = useState(null);
-  // Monthly AI allowance (backend ai/usage.js): { evidence|chat|weekly: { used, limit } } as the server last said. Memory only.
+  // Monthly AI allowance (backend ai/usage.js): { evidence|chat|weekly|meal: { used, limit } } as the server last said. Memory
+  // only. Each limit is the count for her plan; a spend budget can end the month sooner, so the app says "Up to".
   const [aiLeft, setAiLeft] = useState({});
   // Once per sign-in, in the app (not during registration) and only with Pro's AI: ask the server how much of this
   // month's allowance is left (GET with her session token, no body).
@@ -833,7 +839,7 @@ export default function CyraDemo() {
      both (`wear`, `glucose`); they stay unwired until the owner changes that sentence (docs/PRIVACY-AUDIT.md). */
   const buildDetailed = ({ months, questions = null, writeUp = null } = {}) => detailedModel({
     days, stage, stageName, today: todayIso, months, cycleFlags, meds, medLog, bodyLog, moodLog, labs, mealsOn: mealsHere, pcosOn: pcosHere,
-    pots: pots?.on === true && !isLockedPots(pots) ? pots : null,
+    pots: pots?.on === true && !isLockedPots(pots) ? pots : null, symIds,
     questions, writeUp, paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
   });
   // PDFs left this month (null = unlimited, the shipping plan) and the tally after one more (null while unlimited: nothing stored).
@@ -864,11 +870,16 @@ export default function CyraDemo() {
      The written library answers on this device first (red flags included) and nothing is
      sent. Only when she has turned on "Also ask Cyra's AI" AND the library has no answer
      does the question go to Cyra's backend, which forwards the text verbatim to
-     Anthropic. The request body is { question } alone — no stage, name, account or entry
-     log — though whatever she typed goes as typed, and like any request it carries the
-     device's IP address and user agent. A build without the ai flag (or without a server)
-     never offers it: Ask then answers from the library only. */
+     Anthropic. The request body is { question } alone — no stage, name or entry log —
+     though whatever she typed goes as typed, and like any request it carries the device's
+     IP address and user agent. 2026-12-21: the AI fallback is paying Pro only (plan aiAsk;
+     backend ai/usage.js kind "ask"): signed in, the request carries her session token so the
+     server counts it against her month (20, within her plan's spend budget); the body is
+     unchanged. Without paid Pro, Ask offers the Pro sheet instead and nothing is sent. A build
+     without the ai flag (or without a server) never offers it: Ask then answers from the
+     library only. */
   const aiAvailable = FEATURES.ai && !!API_BASE;
+  const askAiPro = can("aiAsk", planLive);
   // q: a question string (a Patterns "Ask about this →" or a starter) or the Ask button's click event
   // (then the textarea's text); ai overrides the saved "Also ask Cyra's AI" choice for this one call.
   const runAsk = async (q, { ai } = {}) => {
@@ -876,17 +887,19 @@ export default function CyraDemo() {
     const useAI = ai ?? askAI;
     if (!question) return ping("Type a question first");
     const local = answerLocally(question);
-    if (local.matched || !useAI || !aiAvailable) {
-      setAskOut({ source: "library", question, ...local, offerAI: !local.matched && !useAI && aiAvailable });
+    if (local.matched || !useAI || !aiAvailable || !askAiPro) {
+      setAskOut({ source: "library", question, ...local, offerAI: !local.matched && !useAI && aiAvailable && askAiPro });
       return;
     }
+    if (guest === "in") { setAskOut({ source: "error", question, answer: GUEST_COPY.ai, source_note: null, ask_your_doctor: null, urgent: false }); return; } // a guest has no account; nothing is sent
     setAskBusy(true); setAskOut(null);
-    try {
-      const out = await apiPost("/api/ai/ask", { question });
-      // degraded: the server did ask Cyra's AI, but no AI answer came back (refusal, timeout, error)
+    const r = await askAi({ question }, signinRef.current?.token || null);
+    if (r.ok) {
+      const out = r.data || {};
+      // degraded: the server did ask Solia Health's AI, but no AI answer came back (refusal, timeout, error)
       setAskOut({ source: out.provider === "rules" ? (out.degraded ? "server-library-attempted" : "server-library") : "ai", question, answer: out.answer, source_note: out.source_note || null, ask_your_doctor: out.ask_your_doctor || null, urgent: !!out.urgent });
-    } catch (e) {
-      const answer = e?.status === 429 ? "Too many questions in a minute — try again shortly." : e?.status === 400 ? "Please type a slightly longer question." : "No answer came back from Solia Health's AI. Check your connection and try again, or write the question down and bring it to your next visit.";
+    } else {
+      const answer = r.why === "pro" ? AI_COPY.proPaid : r.why === "signin" ? AI_COPY.signin : r.why === "limit" ? (r.budget ? AI_COPY.limitBudget(r.resetsOn) : AI_COPY.limitAsk(r.limit, r.resetsOn)) : r.why === "busy" ? "Too many questions in a minute — try again shortly." : r.why === "short" ? "Please type a slightly longer question." : "No answer came back from Solia Health's AI. Check your connection and try again, or write the question down and bring it to your next visit.";
       setAskOut({ source: "error", question, answer, source_note: null, ask_your_doctor: null, urgent: false });
     }
     setAskBusy(false);
@@ -990,7 +1003,7 @@ export default function CyraDemo() {
   useEffect(() => {
     if (!STORE.available || !hydrated) return;
     if (signinId && linkedTo.current !== signinId) { linkedTo.current = signinId; linkAccount(STORE, signinId).then(takeStore); }
-    else if (!signinId && linkedTo.current) { linkedTo.current = null; unlinkAccount(STORE).then((r) => { if (r.ok) { setProOwnedNow(r.owned); setProUntilNow(null); } }); }
+    else if (!signinId && linkedTo.current) { linkedTo.current = null; unlinkAccount(STORE).then((r) => { if (r.ok) { setProOwnedNow(r.owned); setProPaidNow(false); setProUntilNow(null); if (r.owned) startStore(STORE).then(takeStore); } }); }
   }, [signinId, hydrated]);
   // A view's one-time tip (lib/guide.js): shown the first time she opens it, and counted as seen right away, so it never
   // comes back unless she asks (You → Show me around again). "Got it" just closes it.
@@ -3315,7 +3328,7 @@ export default function CyraDemo() {
     if (!r.ok) {
       if (r.why === "unset") setAiState("unset");
       const limitLine = o.kind === "chat" ? AI_COPY.limitChat : AI_COPY.limitWeekly;
-      setAiNote((n) => ({ ...n, [o.kind]: r.why === "unset" ? AI_COPY.notSetUp : r.why === "busy" ? AI_COPY.tooMany : r.why === "signin" ? AI_COPY.signin : r.why === "limit" ? limitLine(r.limit, r.resetsOn) : AI_COPY.noAnswer }));
+      setAiNote((n) => ({ ...n, [o.kind]: r.why === "unset" ? AI_COPY.notSetUp : r.why === "busy" ? AI_COPY.tooMany : r.why === "signin" ? AI_COPY.signin : r.why === "pro" ? AI_COPY.proPaid : r.why === "limit" ? (r.budget ? AI_COPY.limitBudget(r.resetsOn) : limitLine(r.limit, r.resetsOn)) : AI_COPY.noAnswer }));
       if (r.why === "limit") setAiLeft((l) => ({ ...l, [o.kind]: { used: r.limit, limit: r.limit } }));
       return;
     }
@@ -3351,7 +3364,7 @@ export default function CyraDemo() {
     setEvBusy(false);
     if (!r.ok) {
       if (r.why === "limit") setAiLeft((l) => ({ ...l, evidence: { used: r.limit, limit: r.limit } }));
-      setEvNote(r.why === "unset" ? EVIDENCE_COPY.notSetUp : r.why === "busy" ? EVIDENCE_COPY.tooMany : r.why === "offline" ? EVIDENCE_COPY.offline : r.why === "nosources" ? EVIDENCE_COPY.noSources : r.why === "signin" ? EVIDENCE_COPY.signin : r.why === "limit" ? EVIDENCE_COPY.limit(r.limit, r.resetsOn) : EVIDENCE_COPY.noAnswer);
+      setEvNote(r.why === "unset" ? EVIDENCE_COPY.notSetUp : r.why === "busy" ? EVIDENCE_COPY.tooMany : r.why === "offline" ? EVIDENCE_COPY.offline : r.why === "nosources" ? EVIDENCE_COPY.noSources : r.why === "signin" ? EVIDENCE_COPY.signin : r.why === "pro" ? EVIDENCE_COPY.proPaid : r.why === "limit" ? (r.budget ? EVIDENCE_COPY.limitBudget(r.resetsOn) : EVIDENCE_COPY.limit(r.limit, r.resetsOn)) : EVIDENCE_COPY.noAnswer);
       return;
     }
     const d = r.data || {};
@@ -3365,6 +3378,8 @@ export default function CyraDemo() {
   const evidenceCard = (id, seed = null) => (ev.shown ? <EvidenceCard id={id} seed={seed} onSeeded={() => setAskSeed(null)} open={ev.open} onPro={() => setProOpen(true)} summaryOk={stage != null} busy={evBusy} out={evOut} note={evNote} left={aiLeft.evidence ? EVIDENCE_COPY.left(aiLeft.evidence) : null} onPrepare={prepareEvidence} /> : null);
   const store = STORE;
   const onRestore = async () => { const r = await restorePurchases(store); if (r.ok) { setProOwnedNow(r.owned); startStore(STORE).then(takeStore); } ping(r.line); };
+  // After a purchase, ask the store again: a yearly plan starts in its free trial, so Pro's AI waits for the first payment.
+  const onOwnedNow = (o, paid = false) => { setProOwnedNow(o); setProPaidNow(o === true && paid === true); startStore(STORE).then(takeStore); };
   const buzz = !isNative() ? null : hasPlugin("Haptics") ? () => { Haptics.impact({ style: "LIGHT" }).catch(() => {}); } : typeof navigator !== "undefined" && typeof navigator.vibrate === "function" ? () => { try { navigator.vibrate(30); } catch { /* no vibration here */ } } : null;
   const moodToday = moodLog[todayIso] || {};
   // Every tap that saves on the spot says so (owner request 2026-11-12): the same short line each time. A refused save
@@ -3394,6 +3409,9 @@ export default function CyraDemo() {
       last: lf && experimentOf(lf.id) ? { x: experimentOf(lf.id), target: lf.target, done: lf.days.length, fu: experimentFollowUp(lf, { entries: ins.sorted, moodLog, bodyLog }) } : null,
     };
     const body = bodyRing(sixty || []), mind = mindRing(moodLog, todayIso);
+    // Pro "What's affecting me" (lib/affecting.js): built only with Pro, so the locked card never reads her log
+    const insightsPro = can("insightsPlus", planLive);
+    const affect = insightsPro ? affectingModel({ entries: ins.sorted, ids: symIds, labels: symMap, stage, stageName, todayIso, moodLog, bodyLog, meds, medLog, pcosOn: pcosHere }) : null;
     const hero = heroModel({ stage, isMeno, pred, predWhy, todayIso, lastPeriodIso: isMeno ? lastPeriodDay(ins.sorted) : null, pcosOn: pcosHere });
     const cycleLine = hero.kind === "cycle" ? `${hero.center.toLowerCase()} of this cycle, counted from your last logged period start.` : hero.kind === "meno" ? `${hero.center} ${hero.sub}.` : null;
     return (
@@ -3406,6 +3424,7 @@ export default function CyraDemo() {
         onSkip={() => { setExperiments((s) => skipWeek(s, wk.key)); ping("Skipped for this week"); focusSel([".wrexp"]); }}
         onPractice={(id) => openPractice(id)} onPro={() => setProOpen(true)}
         aiEvidence={evidenceCard("ai-evidence-p")}
+        affecting={<AffectingCard pro={insightsPro} model={affect} onPro={() => setProOpen(true)} />}
         aiWriteUp={offer.weekly && aiPrefs.weekly ? <WriteUpCard status={online ? aiState : "offline"} last={aiWeekly} busy={aiBusy === "weekly"} note={aiNote.weekly} left={aiLeft.weekly ? AI_COPY.leftWeekly(aiLeft.weekly) : null} onCheck={checkAi} onPrepare={() => prepareAi("weekly")} /> : null}
         aiWriteUpFirst={!!aiWeekly?.writeup}
         historyLabel={isMeno ? "Calendar" : "History"}
@@ -3450,7 +3469,7 @@ export default function CyraDemo() {
       voice={voiceSupported() ? { on: practiceVoice, set: (on) => { setPracticeVoice(on === true); ping(on ? "Voice guide on" : "Voice guide off"); } } : null}
       onTour={() => { setGuide(replayGuide(todayIso)); setHomeStepSkip(null); goTab("home"); ping("Getting started is back on Home, and each screen will show its tip again."); }} trial={{ gateOn: TRIAL_GATE && !proOwnedNow, line: trialNow }} acct={acct} stage={stage} stageName={stageName} onChangeStage={changeStage} modules={modRows} sp={settingsProps}
       pots={{ pots, onOn: potsOn, onOff: potsOff }} fertRow={fertRow} install={installOffer} planUnlocked={proOn} proOwned={proOwnedNow} storeReady={STORE.available} onPro={() => setProOpen(true)}
-      ai={{ available: aiAvailable, on: askAI, set: setAskAI, offer, prefs: aiPrefs, setPref: setAiPref, mealNotesOn: mealsHere, mealWay: mealWay.state, onMealsOn: () => (mealWay.state === "signin" ? mealSignIn() : setMealOnOpen("you")) }} onRestore={onRestore} storeLine={store.line || (isNative() ? null : webPriceLine(webRefs(appCfg)))} refs={webRefs(appCfg)} meals={mealsOffered ? { on: mealsHere, photosInBuild: FEATURES.ai && hasServer(), onToggle: () => { const on = !mealsHere; setBodyPrefs((p) => cleanBodyPrefs({ ...p, mealsOn: on })); ping(on ? "Meal notes on" : "Meal notes off. What you noted is kept"); } } : null} language={pickerShown() ? { value: uiLocale, options: availableLocales(), set: (v) => setUiLocale(cleanLocale(v)) } : null}
+      ai={{ available: aiAvailable, on: askAI, set: setAskAI, askPro: askAiPro, aiWaiting: aiWaitsForPayment(planLive), offer, prefs: aiPrefs, setPref: setAiPref, mealNotesOn: mealsHere, mealWay: mealWay.state, onMealsOn: () => (mealWay.state === "signin" ? mealSignIn() : setMealOnOpen("you")) }} onRestore={onRestore} storeLine={store.line || (isNative() ? null : webPriceLine(webRefs(appCfg)))} refs={webRefs(appCfg)} meals={mealsOffered ? { on: mealsHere, photosInBuild: FEATURES.ai && hasServer(), onToggle: () => { const on = !mealsHere; setBodyPrefs((p) => cleanBodyPrefs({ ...p, mealsOn: on })); ping(on ? "Meal notes on" : "Meal notes off. What you noted is kept"); } } : null} language={pickerShown() ? { value: uiLocale, options: availableLocales(), set: (v) => setUiLocale(cleanLocale(v)) } : null}
       guest={guest === "in" ? { youLine: GUEST_COPY.youLine(guestNear({ start: guestStart, now: guestClock, seen: guestSeen }) ? guestWhen : null), story: guestStoryNow, createLabel: GUEST_COPY.create, onCreate: () => setCreateOpen(true) } : null}
       signMode={signMode} store={STORE} native={isNative()} promo={promoNow} onHidePromo={hidePromo} proUntil={proUntilNow} signedIn={signin ? { s: signin, required: REQUIRE_SIGNIN, onSignOut: signOutAccount, onDelete: deleteSignedInAccount, news: NEWS_LIVE ? { hasEmail: sessionHasEmail(signin), get: () => getNews(signin.token, { base: API_BASE }), put: (on) => putNews(signin.token, on, { base: API_BASE }), ping } : null } : null}
       usage={USAGE_LIVE ? { on: usageOn, set: setUsage, preview: () => usageBodyNow(previewAreas(usageDays, todayIso, usageHere)) } : null}
@@ -3474,7 +3493,7 @@ export default function CyraDemo() {
       onConnect={() => showView("connect", { head: true })}
       chat={offer.chat && aiPrefs.chat ? <ChatCard status={aiState} online={online} chat={aiChat} busy={aiBusy === "chat"} note={aiNote.chat} left={aiLeft.chat ? AI_COPY.leftChat(aiLeft.chat) : null} onCheck={checkAi} onPrepare={(q, clear) => prepareAi("chat", q, clear)} onClear={() => { setAiChat([]); ping("Chat cleared from this device"); }} seed={askSeed?.kind === "chat" ? askSeed : null} onSeeded={() => setAskSeed(null)} /> : null}
       evidence={evidenceCard("ai-evidence", askSeed?.kind === "evidence" ? askSeed : null)}
-      ask={<AskScreen embedded org={orgUi} stage={stage} askQ={askQ} setAskQ={setAskQ} runAsk={runAsk} askBusy={askBusy} askOut={askOut} askAI={askAI} setAskAI={setAskAI} aiAvailable={aiAvailable} potsOn={potsTab && potsOk} ping={ping} />} />
+      ask={<AskScreen embedded org={orgUi} stage={stage} askQ={askQ} setAskQ={setAskQ} runAsk={runAsk} askBusy={askBusy} askOut={askOut} askAI={askAI} setAskAI={setAskAI} aiAvailable={aiAvailable} aiPro={askAiPro} aiWaiting={aiWaitsForPayment(planLive)} onPro={() => setProOpen(true)} potsOn={potsTab && potsOk} ping={ping} />} />
     );
   };
   const practiceSheet = practiceOpen && practiceOf(practiceOpen.id) ? (
@@ -3587,11 +3606,11 @@ export default function CyraDemo() {
       {partnerOpen && partnerShown && <PartnerSheet prefs={partnerShare} setPrefs={setPartnerPrefs} pred={pred} ttc={ttc} phone={isNative()} onShare={sharePartner} onClose={() => setPartnerOpen(false)} />}
       {learnOpen && <LearnSheet id={learnOpen} onClose={() => setLearnOpen(null)} />}
       {orgOffer && orgOffer.slug !== orgId && <OrgJoinSheet offer={orgOffer} onJoin={joinOffered} onClose={() => setOrgOffer(null)} />}
-      {proOpen && <ProSheet gateOn={TRIAL_GATE} report={stage !== "preg"} unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={(o) => setProOwnedNow(o)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} freeDays={TRIAL_GATE && !proOwnedNow ? trialDaysLeft(trialStart || todayIso, todayIso) : 0} onClose={() => setProOpen(false)} />}
+      {proOpen && <ProSheet gateOn={TRIAL_GATE} report={stage !== "preg"} unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={onOwnedNow} aiWaiting={aiWaitsForPayment(planLive)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} freeDays={TRIAL_GATE && !proOwnedNow ? trialDaysLeft(trialStart || todayIso, todayIso) : 0} onClose={() => setProOpen(false)} />}
       {mealOnOpen && mealWay.state === "off" && <MealTurnOnSheet alsoNotes={bodyPrefs.mealsOn !== true} showCal={aiPrefs.showCal === true} onClose={() => setMealOnOpen(null)}
         onConfirm={(cal) => { const from = mealOnOpen; turnOnMeals(cal); setMealOnOpen(null); focusSel(from === "card" ? ["#body-mealphotos .mealphoto-btn", "#body-mealphotos-t"] : ['#you-ai [data-ai="meals"] [role="switch"]']); }} />}
       {createOpen && (guest === "in" || (signMode === "optional" && !signin)) && <GuestCreateSheet sub={guest === "in" ? null : SIGNIN_COPY.sub} onClose={() => setCreateOpen(false)} step={{ mode: signMode, providers: signinCfg?.providers || {}, busy: socialBusy, signedIn: signin, onProvider: startSocial, onEmailStart: emailStart, onEmailVerify, onRetry: askSigninConfig, news: newsBox }} />}
-      {trialSheet && !proOpen && <ProSheet gateOn={TRIAL_GATE} report={stage !== "preg"} trialOver unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={(o) => setProOwnedNow(o)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} onClose={() => setTrialSheet(false)} />}
+      {trialSheet && !proOpen && <ProSheet gateOn={TRIAL_GATE} report={stage !== "preg"} trialOver unlocked={proOn} owned={proOwnedNow} ai={offer.any} cloud={ACCOUNTS_HERE} store={STORE} native={isNative()} onOwned={onOwnedNow} aiWaiting={aiWaitsForPayment(planLive)} onRestore={onRestore} ping={ping} promo={promoNow} onHidePromo={hidePromo} until={proUntilNow} onCodeDone={() => startStore(STORE).then(takeStore)} refs={webRefs(appCfg)} onClose={() => setTrialSheet(false)} />}
       {acctSheetView}
       {evSendOpen && <AiSendSheet kind="evidence" body={evSendOpen.body} lines={evSendOpen.lines} busy={evBusy} onSend={sendEvidence} onClose={() => setEvSendOpen(null)} />}
       {aiSendOpen && <AiSendSheet kind={aiSendOpen.kind} body={aiSendOpen.body} lines={aiSendOpen.lines} busy={!!aiBusy} onSend={sendAi} onClose={() => setAiSendOpen(null)} />}

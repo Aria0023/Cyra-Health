@@ -63,7 +63,7 @@ test("monthly allowance: questions left shows after sign-in and updates; at the 
   await register(page, { url: process.env.E2E_API_URL, stage: "Perimenopause", signin: "email" });
   await gotoTab(page, "Mind"); await gotoSegment(page, "Journey");
   const card = page.locator("#ai-evidence");
-  await expect(card.locator(".evleft")).toHaveText("2 of 30 questions left this month.");
+  await expect(card.locator(".evleft")).toHaveText("Up to 2 of 30 questions left this month.");
   expect(state.sent.find((r) => r.path === "/api/ai/usage")?.auth).toMatch(/^Bearer /);
   const ask = async (q) => {
     await card.getByLabel("Your question").fill(q);
@@ -72,11 +72,11 @@ test("monthly allowance: questions left shows after sign-in and updates; at the 
   };
   await ask("Do non-hormonal treatments help hot flashes?");
   await expect(card.locator(".evsrcs li")).toHaveCount(3);
-  await expect(card.locator(".evleft")).toHaveText("1 of 30 questions left this month.");
+  await expect(card.locator(".evleft")).toHaveText("Up to 1 of 30 questions left this month.");
   expect(state.sent.filter((r) => r.path === "/api/ai/evidence").every((r) => /^Bearer /.test(r.auth || ""))).toBe(true);
   await ask("Does magnesium help sleep in perimenopause?");
   await expect(card.locator(".evnote")).toHaveText("You've asked this month's 30 questions, so nothing was sent. They start again on December 1.");
-  await expect(card.locator(".evleft")).toHaveText("0 of 30 questions left this month.");
+  await expect(card.locator(".evleft")).toHaveText("Up to 0 of 30 questions left this month.");
 });
 
 test("Ask with evidence: preview, send only what was shown, numbered sources; a red flag is never sent", async ({ page }) => {
@@ -121,13 +121,20 @@ test("Ask with evidence: preview, send only what was shown, numbered sources; a 
   await expect(card).toContainText("No sources could be found for that just now");
 });
 
-test("the Pro sheet leads with Ask with evidence and no longer sells practices", async ({ page }) => {
+test("the Pro sheet leads its AI lines with Ask with evidence, after the on-device ones, and no longer sells practices", async ({ page }) => {
   await mockApi(page, newApiState());
   await register(page, { url: process.env.E2E_API_URL, stage: "My Cycle", signin: "email" });
   await gotoYou(page, "Plan & account");
   await page.locator("#you-plan").getByRole("button", { name: /See what Pro adds|See Pro plans/ }).click();
   const items = page.locator("#pro-sheet .prolist li b");
-  await expect(items.first()).toHaveText("Ask with evidence");
+  // order (docs/MONETIZATION.md §1g): keep logging (where the free week's gate is on), What's affecting me, the detailed
+  // report, then the AI lines led by Ask with evidence
+  await expect(items.first()).toHaveText(/Keep logging|What's affecting me/);
+  const names = await items.allTextContents();
+  const at = (t) => names.indexOf(t);
+  expect(at("What's affecting me")).toBeGreaterThanOrEqual(0);
+  expect(at("A detailed doctor report")).toBe(at("What's affecting me") + 1);
+  expect(at("Ask with evidence")).toBe(at("A detailed doctor report") + 1);
   await expect(page.locator("#pro-sheet")).not.toContainText("practices library");
   await expect(page.locator("#pro-sheet .profree")).toContainText("every guided practice with its voice guide");
 });

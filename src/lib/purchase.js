@@ -64,7 +64,17 @@ export function proUntil(info) {
   const t = Date.parse(e.expirationDate);
   return Number.isNaN(t) ? null : new Date(t).toISOString();
 }
-const readInfo = (r) => ({ owned: ownsPro(r && r.customerInfo), until: proUntil(r && r.customerInfo) });
+/** Whether her active Pro is PAID (owner decision 2026-12-20: AI is for paying customers only): Pro is owned and its period
+    isn't a free trial or an introductory offer. RevenueCat's EntitlementInfo.periodType is "NORMAL" | "INTRO" | "TRIAL" |
+    "PREPAID" (VERIFY BEFORE GO-LIVE against the Capacitor SDK's docs); a portal grant (store PROMOTIONAL) is NORMAL.
+    A missing periodType counts as paid, so an SDK that doesn't report it never takes AI away from a payer (the server
+    checks again: backend ai/proStatus.js). */
+export function paidPro(info) {
+  if (!ownsPro(info)) return false;
+  const p = String(info.entitlements.active[ENTITLEMENT_ID].periodType || "").toUpperCase();
+  return p !== "TRIAL" && p !== "INTRO";
+}
+const readInfo = (r) => ({ owned: ownsPro(r && r.customerInfo), paid: paidPro(r && r.customerInfo), until: proUntil(r && r.customerInfo) });
 
 /* The native plugin rejects a cancelled purchase with code "1" (PURCHASE_CANCELLED_ERROR) and userCancelled in its data. */
 const cancelledErr = (e) => !!e && (e.userCancelled === true || (e.data && e.data.userCancelled === true) || String(e.code) === "1");
@@ -144,7 +154,7 @@ export async function buyPro(store, planId, offer) {
   try {
     const r = await store.plugin.purchasePackage({ aPackage: plan.pkg });
     const owned = ownsPro(r && r.customerInfo);
-    return { ok: owned, owned, line: owned ? STORE_LINES.bought : STORE_LINES.failed };
+    return { ok: owned, owned, paid: paidPro(r && r.customerInfo), line: owned ? STORE_LINES.bought : STORE_LINES.failed };
   } catch (e) {
     return cancelledErr(e) ? { ok: false, owned: false, cancelled: true, line: STORE_LINES.cancelled } : { ok: false, owned: false, line: STORE_LINES.failed };
   }

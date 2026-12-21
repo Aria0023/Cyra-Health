@@ -77,7 +77,7 @@ test("Meal photos on: the exact previewed picture is what is sent, with nothing 
   let sheet = await openMeals(page);
   await sheet.getByRole("button", { name: "Mostly carbs or sweet", exact: true }).click();
   await sheet.getByRole("button", { name: "Dipped", exact: true }).click();
-  await expect(sheet.locator(".aileft")).toHaveText("56 of 60 meal photos left this month.");
+  await expect(sheet.locator(".aileft")).toHaveText("Up to 56 of 60 meal photos left this month.");
   // 2026-11-25: two ways in: the camera (capture="environment") and the photo library (no capture attribute)
   const input = sheet.locator('input[data-pick="camera"]');
   await expect(input).toHaveAttribute("accept", "image/*");
@@ -161,7 +161,7 @@ test("Meal photos on: the exact previewed picture is what is sent, with nothing 
   await expect(sheet.locator(".meallist li").first()).toContainText("Brown rice, Lentil curry · 400–600 kcal");
   await expect(sheet.locator(".mealday-total")).toContainText("Day total from 1 photo: 400–600 kcal");
   await expect(sheet.locator(".mealday-total")).toContainText("A rough estimate from a photo. It can be well off.");
-  await expect(sheet.locator(".aileft")).toHaveText("55 of 60 meal photos left this month.");
+  await expect(sheet.locator(".aileft")).toHaveText("Up to 55 of 60 meal photos left this month.");
   await expect(sheet.getByRole("button", { name: "Take a new photo" })).toBeVisible();
   // no judgement, target or colour word anywhere in the sheet
   expect(await sheet.innerText()).not.toMatch(/\b(goal|target left|over|under|too much|healthy|unhealthy|good|bad|burn|deficit)\b/i);
@@ -226,14 +226,14 @@ test("Meal photos: not food adds nothing; the monthly limit and a failed read sa
   await expect(sheet.locator(".mealphoto-note")).toHaveText("That didn't look like food, or it was too unclear to read, so nothing was added. It still counted toward this month.");
   await expect(sheet.locator(".mealest")).toHaveCount(0);
   await expect(page.locator("#meal-answer-sheet")).toHaveCount(0);
-  await expect(sheet.locator(".aileft")).toHaveText("1 of 60 meal photos left this month.");
+  await expect(sheet.locator(".aileft")).toHaveText("Up to 1 of 60 meal photos left this month.");
   mode = "fail";
   await shoot();
-  await expect(sheet.locator(".mealphoto-note")).toHaveText("No answer came back, and it didn't count toward this month. Try again in a moment.");
+  await expect(sheet.locator(".mealphoto-note")).toHaveText("No answer came back, and it isn't counted as one of this month's photos. Try again in a moment.");
   mode = "limit";
   await shoot();
   await expect(sheet.locator(".mealphoto-note")).toHaveText("You've used this month's 60 meal photos, so this one wasn't read and nothing went to Anthropic. They start again on December 1.");
-  await expect(sheet.locator(".aileft")).toHaveText("0 of 60 meal photos left this month.");
+  await expect(sheet.locator(".aileft")).toHaveText("Up to 0 of 60 meal photos left this month.");
   // a hostile answer: markup becomes plain words, the swapped range is put right, the absurd item is dropped
   mode = "hostile";
   await shoot();

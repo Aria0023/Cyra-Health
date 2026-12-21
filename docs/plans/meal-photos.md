@@ -30,7 +30,9 @@ meal photo plus calorie estimate is likely consumer health data; it is sent to A
   "Photograph only the food" hint. Nothing leaves until she presses Send. Cancel discards the photo.
 - Backend: POST /api/ai/meal through the existing proxy and model config (image block + a tight system prompt;
   structured JSON out). Never store or log the photo or the answer; keep only the counts: ai_usage kind `meal`
-  (default cap 60 a month, config.ai.monthly.meal, shown as "X of N left this month") and the spend meter's totals
+  (default cap 60 a month, config.ai.monthly.meal, shown as "X of N left this month"; 2026-12-21: 20 a month for a
+  paying Pro account, within the account's monthly spend budget, shown as "Up to X of N left this month"; none in the
+  free week or a store free trial, docs/MONETIZATION.md §1f) and the spend meter's totals
   (new kind `meal`). Size-limit the upload; reject non-images. For the request shape (image input, structured
   output) load the `claude-api` skill; do not rely on memory.
 - Answer: a list of foods with a plain portion guess and a calorie RANGE each (low-high), a total range, and how

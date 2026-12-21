@@ -41,6 +41,7 @@ import { MODULES, MODULE_FRAMING } from "./modules.js";
 import { fmtDate } from "./i18n.js";
 import { CD_BUCKETS, LONG_CYCLE, SUMMARY_MADE, PATIENT_DATA, NO_QUESTIONS, AI_HEAD, aiLine, pdfAccent, lifeStage } from "./clinicianSummary.js";
 import { cleanQuestions, QUESTIONS_MAX, QUESTION_LEN } from "./visitQuestions.js";
+import { affectingModel, reportPatterns, patternQuestion } from "./affecting.js";
 
 /* ---------- fixed text ---------- */
 export const DETAILED_TITLE = "Solia Health · Detailed report";
@@ -63,7 +64,20 @@ export const QUESTIONS_NOTE = "Her own questions for this visit. Any that Solia 
 export const detailedFooter = `${PATIENT_DATA} · Observations, not a diagnosis.`;
 /** The last question every starter list ends with (the Report screen's own, word for word). */
 export const Q_FOLLOW_UP = "If we try something, how will we know in a few months whether it's working?";
-export const STARTERS_MAX = 5;
+export const STARTERS_MAX = 6;
+/* "Patterns worth discussing" (Pro "What's affecting me", lib/affecting.js; 2026-12-21, docs/plans/pro-insights.md): the
+   same items, rules and wording as the Patterns tab, in report voice. */
+export const PATTERNS_HEAD = "Patterns worth discussing";
+export const PATTERNS_NOTE = "Found on her device with the same rules as What's affecting me in the app: her last 6 complete cycles and the last 90 days of her log, whatever period this report covers. Counts only.";
+/* Rule-based questions (docs/plans/pro-insights.md "Questions to ask"). Each tail is wording the app already uses on the
+   device (lib/askLibrary.js `ask` lines, the Report screen's scripts); the count lead-ins are on the clinician-review list. */
+export const Q_ENDO = (n) => `I logged cramps as moderate or strong on ${n} days in this period. Could it be endometriosis, and how would we check?`;
+export const Q_HEAVY = (n) => `I logged heavy flow or flooding on ${plural(n, "day")} in this period. Could we check a blood count and iron, and which treatment options fit my situation?`;
+export const Q_PERI = (lo, hi) => `My cycles have ranged from ${lo} to ${hi} days. Could I be in perimenopause, and what does that mean for me?`;
+export const Q_HRT = "Am I a candidate for hormone therapy? If not, what non-hormonal options would you consider?";
+export const Q_CBTI = (n, sweats) => `I marked ${n} rough nights in this period. Could I be referred for CBT-I${sweats ? ", and are my night sweats part of why I'm not sleeping" : ""}?`;
+/** The thresholds for the rule-based questions. */
+export const ASK_RULES = Object.freeze({ crampsStrong: 6, heavyDays: 3, spread: 7, hfDays: 8, roughNights: 8, sweatsDays: 3 });
 
 /* The Report screen's "Detailed report" card (components/DetailedReportCard.jsx). Every sentence is true of every build:
    the file is drawn on the device by detailedPdf(), nothing is requested or sent to make it, and it leaves only through
@@ -339,14 +353,49 @@ function glucosePart(glucose, unit, months, range) {
 /* ---------- "Questions to ask": starters drawn from the counts, each a question, never advice ---------- */
 /** The starter questions for a model's sections (at most STARTERS_MAX, the last always Q_FOLLOW_UP). She can edit,
     remove or replace every one before the file is made; nothing here says what a count means. */
-export function starterQuestions({ range, symptoms, cycles, daily, meds, pcos, glucose }) {
+/** The topics a "What's affecting me" item is about, in the terms of the rule-based questions above it: cramps (Q_ENDO),
+    heavy flow (Q_HEAVY), cycle lengths (Q_PERI), hot flashes (Q_HRT), sleep and night sweats (Q_CBTI). */
+export function patternTopics(item) {
+  const ids = item && Array.isArray(item.ids) ? item.ids : [], key = item && typeof item.key === "string" ? item.key : "";
+  const t = new Set();
+  if (ids.includes("crm")) t.add("cramps");
+  if (ids.includes("flow")) t.add("heavy");
+  if (ids.includes("cycle")) t.add("cycle");
+  if (ids.includes("hf")) t.add("flashes");
+  if (ids.includes("ns")) t.add("sweats");
+  if (ids.includes("slp") || key.startsWith("next:rough:") || key.startsWith("next:sleepH:") || key.endsWith(":night")) t.add("sleep");
+  return t;
+}
+/** Her strongest pattern whose topic no earlier question in the list already asks about, or null. */
+export function patternPick(items, covered) {
+  for (const it of Array.isArray(items) ? items : []) if (![...patternTopics(it)].some((x) => covered.has(x))) return it;
+  return null;
+}
+
+export function starterQuestions({ range, symptoms, cycles, daily, meds, pcos, glucose, signals = null, peri = false, affect = null }) {
   const out = [];
+  const covered = new Set();
+  const sg = signals || { crmStrong: 0, heavy: 0, flood: 0, hfDays: 0, nsDays: 0 };
+  const R = ASK_RULES;
+  // red flags first: heavy flow, then pain that limits days
+  if (sg.heavy >= R.heavyDays || sg.flood > 0) { out.push(Q_HEAVY(sg.heavy)); covered.add("heavy"); }
+  if (sg.crmStrong >= R.crampsStrong) { out.push(Q_ENDO(sg.crmStrong)); covered.add("cramps"); }
   const top = symptoms.rows[0];
-  if (top) out.push(`I logged ${top.label.toLowerCase()} on ${top.days} of the ${plural(symptoms.logged, "day")} I logged between ${fmtDay(range.from)} and ${fmtDayY(range.to)}. What could be behind it?`);
-  if (cycles.shown && cycles.stats && cycles.stats.n >= 2 && cycles.stats.spread > 0) out.push(`My cycles in this period ranged from ${cycles.stats.min} to ${cycles.stats.max} days. What do you make of that range?`);
-  if (pcos && cycles.shown && cycles.stats && cycles.stats.long > 0) out.push(`${cycles.stats.n === 1 ? "My one complete cycle" : `${cycles.stats.long} of my ${cycles.stats.n} complete cycles`} in this period ${cycles.stats.long === 1 ? "was" : "were"} longer than ${P.cycle.longDays} days. What does that mean for me?`);
+  const range2 = cycles.shown && cycles.stats && cycles.stats.n >= 2 && cycles.stats.spread > 0;
+  if (peri && range2 && cycles.stats.spread >= R.spread) { out.push(Q_PERI(cycles.stats.min, cycles.stats.max)); covered.add("cycle"); }
+  if (peri && sg.hfDays >= R.hfDays) { out.push(Q_HRT); covered.add("flashes"); }
   const rough = daily.sleepRough;
-  if (rough >= 3) out.push(`I marked ${rough} rough nights in this period. Could we talk about my sleep?`);
+  if (rough >= R.roughNights) {
+    const sweats = sg.nsDays >= R.sweatsDays;
+    out.push(Q_CBTI(rough, sweats)); covered.add("sleep"); if (sweats) covered.add("sweats");
+  }
+  // her strongest pattern as a question, unless its topic is already asked above: then the next strongest that isn't
+  const pq = affect && affect.items.length ? patternQuestion(patternPick(affect.items, covered)) : null;
+  if (pq) out.push(pq);
+  if (top) out.push(`I logged ${top.label.toLowerCase()} on ${top.days} of the ${plural(symptoms.logged, "day")} I logged between ${fmtDay(range.from)} and ${fmtDayY(range.to)}. What could be behind it?`);
+  if (range2 && !(peri && cycles.stats.spread >= R.spread)) out.push(`My cycles in this period ranged from ${cycles.stats.min} to ${cycles.stats.max} days. What do you make of that range?`);
+  if (pcos && cycles.shown && cycles.stats && cycles.stats.long > 0) out.push(`${cycles.stats.n === 1 ? "My one complete cycle" : `${cycles.stats.long} of my ${cycles.stats.n} complete cycles`} in this period ${cycles.stats.long === 1 ? "was" : "were"} longer than ${P.cycle.longDays} days. What does that mean for me?`);
+  if (rough >= 3 && rough < R.roughNights) out.push(`I marked ${rough} rough nights in this period. Could we talk about my sleep?`);
   if (meds.rows.length) out.push(`This report lists ${meds.rows.length === 1 ? "one thing" : `${meds.rows.length} things`} I'm taking or trying. Could we go through ${meds.rows.length === 1 ? "it" : "them"} together?`);
   if (glucose && !glucose.none) out.push("This report has a summary of the readings from my glucose app. Is there anything in them you'd want to look at?");
   return [...out.slice(0, STARTERS_MAX - 1), Q_FOLLOW_UP];
@@ -361,7 +410,7 @@ export function starterQuestions({ range, symptoms, cycles, daily, meds, pcos, g
  * connected, else null. questions: the list she edited on the screen, or null to use the starters. writeUp: her saved
  * weekly write-up ({ writeup, day }) only when she ticked it, else null.
  */
-export function detailedModel({ days = [], stage = "periods", stageName = "", today, months = DEFAULT_PERIOD, cycleFlags = {}, meds = [], medLog = {}, bodyLog = {}, moodLog = {}, labs = [], mealsOn = false, pcosOn = false, pots = null, glucose = null, glucoseUnit = "mg/dL", wear = null, questions = null, writeUp = null, paper = "a4" } = {}) {
+export function detailedModel({ days = [], stage = "periods", stageName = "", today, months = DEFAULT_PERIOD, cycleFlags = {}, meds = [], medLog = {}, bodyLog = {}, moodLog = {}, labs = [], mealsOn = false, pcosOn = false, pots = null, glucose = null, glucoseUnit = "mg/dL", wear = null, questions = null, writeUp = null, paper = "a4", symIds = null } = {}) {
   const range = periodRange(today, months);
   const sorted = (Array.isArray(days) ? days : []).filter((e) => isObj(e) && typeof e.date === "string" && ISO.test(e.date) && e.date <= today).slice().sort((a, b) => a.date.localeCompare(b.date));
   const win = sorted.filter((e) => e.date >= range.from);
@@ -380,12 +429,22 @@ export function detailedModel({ days = [], stage = "periods", stageName = "", to
   const pcos = pcosOn === true && stage !== "preg" ? pcosPart(win, bodyLog, labs, cycles, range) : null;
   const potsP = potsPart(pots, mons, range);
   const gluc = glucosePart(glucose, glucoseUnit === "mmol/L" ? "mmol/L" : "mg/dL", mons, range);
-  const starters = starterQuestions({ range, symptoms, cycles, daily, meds: medsP, pcos, glucose: gluc });
+  // What's affecting me (Pro): the same model as the Patterns tab, never in Pregnancy (no Patterns there)
+  const affect = stage === "preg" ? null : affectingModel({ entries: sorted, ids: symIds, stage, stageName: stageWords === "Menopause" ? "Menopause" : stageName, todayIso: today, moodLog, bodyLog, meds, medLog, pcosOn: pcosOn === true });
+  const patterns = affect ? reportPatterns(affect) : null;
+  const cnt = (f) => win.filter(f).length;
+  const signals = {
+    crmStrong: here ? cnt((e) => isObj(e.sym) && e.sym.crm >= 2) : 0,
+    heavy: here ? cnt((e) => e.period === true && (e.flow === "heavy" || e.flow === "flood")) : 0,
+    flood: here ? cnt((e) => e.period === true && e.flow === "flood") : 0,
+    hfDays: cnt((e) => isObj(e.sym) && e.sym.hf > 0), nsDays: cnt((e) => isObj(e.sym) && e.sym.ns > 0),
+  };
+  const starters = starterQuestions({ range, symptoms, cycles, daily, meds: medsP, pcos, glucose: gluc, signals, peri: stage === "peri" && here, affect });
   const qs = cleanQuestions(Array.isArray(questions) ? questions : starters);
   const ai = isObj(writeUp) && typeof writeUp.writeup === "string" && writeUp.writeup.trim() ? { writeup: writeUp.writeup.trim(), day: ISO.test(String(writeUp.day)) ? writeUp.day : null } : null;
   const loggedBy = mons.map((m) => [m.label, String(new Set(win.filter((e) => e.date >= m.from && e.date <= m.to).map((e) => e.date)).size), String(m.days)]);
   const contents = ["Cycles", "Symptoms", "Sleep, mood and movement" + (daily.meals !== undefined ? ", and energy after meals" : ""), "Medicines and supplements",
-    ...(device ? ["Device readings"] : []), ...(pcos ? ["PCOS"] : []), ...(potsP ? ["POTS"] : []), ...(gluc ? ["Glucose"] : []), QUESTIONS_HEAD, ...(ai ? [AI_HEAD] : [])];
+    ...(patterns ? [PATTERNS_HEAD] : []), ...(device ? ["Device readings"] : []), ...(pcos ? ["PCOS"] : []), ...(potsP ? ["POTS"] : []), ...(gluc ? ["Glucose"] : []), QUESTIONS_HEAD, ...(ai ? [AI_HEAD] : [])];
   return {
     paper, today, range, months: mons, stage, logged,
     header: {
@@ -396,7 +455,7 @@ export function detailedModel({ days = [], stage = "periods", stageName = "", to
       made: SUMMARY_MADE,
     },
     cover: { byMonth: { head: ["Month", "Days logged", "Days in this period"], rows: loggedBy }, contents, values: VALUES_LINE, monthNote: MONTH_NOTE },
-    cycles, symptoms, daily, meds: medsP, device, pcos, pots: potsP, glucose: gluc,
+    cycles, symptoms, daily, meds: medsP, patterns, device, pcos, pots: potsP, glucose: gluc,
     starters, questions: qs, ai,
     enough: logged > 0 || medsP.rows.length > 0 || cycles.rows.length > 0,
     files: { pdf: `solia-health-detailed-${today}.pdf` },
@@ -416,6 +475,7 @@ export function detailedTexts(model) {
     "Sleep, mood and movement", "Sleep", "Mood check-ins", "Movement", "Energy after meals", "Average hours slept on nights with hours", "Minutes of movement",
     ...t(d.sleep), d.sleepNone, ...t(d.mood), d.moodNone, ...t(d.move), d.moveNone, ...t(d.meals), d.mealsNone, ...(d.sleep && d.sleep.chart ? d.sleep.chart.map((c) => c.text) : []), ...(d.move ? d.move.chart.map((c) => c.text) : []),
     "Medicines and supplements", ...model.meds.head, ...model.meds.rows.flatMap((r) => r.cells), model.meds.none, model.meds.note,
+    ...(model.patterns ? [PATTERNS_HEAD, PATTERNS_NOTE, model.patterns.note, model.patterns.none, model.patterns.guard, ...model.patterns.items.flatMap((x) => [x.sentence, ...x.lines])] : []),
     ...(model.device ? ["Device readings", ...t(model.device)] : []),
     ...(model.pcos ? ["PCOS", "Insulin-resistance signals", "Lab values and waist measures", ...model.pcos.cycleLines, ...t(model.pcos.symptoms), ...t(model.pcos.signals), ...t(model.pcos.labs), model.pcos.framing] : []),
     ...(model.pots ? ["POTS", ...t(model.pots), ...model.pots.lines] : []),
@@ -577,6 +637,24 @@ export function detailedPdf(model, PdfDoc, accentHex = null) {
   label("Medicines and supplements", 70);
   if (model.meds.rows.length) { note(model.meds.note); y += 6; table({ head: model.meds.head, rows: model.meds.rows.map((r) => r.cells) }, [0.34, 0.16, 0.18, 0.32]); }
   else para(model.meds.none);
+
+  // ----- patterns worth discussing (Pro "What's affecting me", the same items as the Patterns tab) -----
+  if (model.patterns) {
+    const pt = model.patterns;
+    label(PATTERNS_HEAD, 90);
+    note(PATTERNS_NOTE); y += 4;
+    if (pt.none) para(pt.none);
+    pt.items.forEach((it, i) => {
+      room(46);
+      y += 4;
+      doc.text(X, y, `${i + 1}.`, { size: 8.8, bold: true, rgb: accent });
+      y = doc.wrap(X + 14, y, W - 14, it.sentence, { size: 8.8, bold: true, rgb: INK, gap: 1.35 });
+      for (const l of it.lines) y = doc.wrap(X + 14, y, W - 14, l, { size: 7.8, rgb: SOFT, gap: 1.35 });
+    });
+    y += 4;
+    para(pt.note, { size: 8.2, bold: true });
+    if (pt.guard) note(pt.guard);
+  }
 
   // ----- device readings -----
   if (model.device) {

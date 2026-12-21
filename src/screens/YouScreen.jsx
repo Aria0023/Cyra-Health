@@ -39,7 +39,7 @@ import { YOU_PAGES, youPageOf, YOU_COPY, upgradeShown } from "../lib/youMenu.js"
      the You tab, so one switch is ever on screen), Share with a partner;
    - Privacy & your data (L10): what can leave this device, an encrypted backup and restore, the app lock, delete
      everything, exactly as before; the anonymous weekly counts (builds with them); and the way to the AI's page;
-   - Solia Health's AI (calm R8): "Also ask Solia Health's AI", and with Pro, the ai flag and a server the weekly
+   - Solia Health's AI (calm R8): "Also ask Solia Health's AI" (paying Pro only since 2026-12-21; otherwise one line), and with Pro, the ai flag and a server the weekly
      write-up and chat switches (off by default) and "Include lab values"; without Pro, one line and "See what Pro
      adds". The switches send nothing themselves;
    - Plan & account: the plan card (Free / Pro / the free week, the plan tiles, "Restore purchases", which asks
@@ -224,12 +224,25 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
       <Card id="you-ai" tint="mind" icon="sparkle" title={t("you.cyrasAi")} level={2} className="youset youai" tabIndex={-1}>
         {ai.available ? (
           <>
-            <button type="button" role="checkbox" aria-checked={!!ai.on} aria-describedby="you-ai-disclosure" className={`consentopt ${ai.on ? "on" : ""}`} onClick={() => ai.set(!ai.on)}>
-              <span className="ckbox" aria-hidden="true">{ai.on ? "✓" : ""}</span>
-              <span><b>{t("you.alsoAskCyrasAiWhen")}</b></span>
-            </button>
-            <p className="rfoot" id="you-ai-disclosure">{AI_DISCLOSURE}</p>
-            <Details label={t("you.exactlyWhatsSent")}><AiFacts /><p className="rfoot">{t("you.offUntilYouTurnIt")}</p></Details>
+            {/* 2026-12-21: "Also ask" is paying Pro only (plan aiAsk). Without it, one calm line instead of the switch (and
+                "See what Pro adds" unless the Pro switches' own locked block below already offers it); during a store
+                free trial, the line that AI waits for the first payment. */}
+            {ai.askPro ? (
+              <>
+                <button type="button" role="checkbox" aria-checked={!!ai.on} aria-describedby="you-ai-disclosure" className={`consentopt ${ai.on ? "on" : ""}`} onClick={() => ai.set(!ai.on)}>
+                  <span className="ckbox" aria-hidden="true">{ai.on ? "✓" : ""}</span>
+                  <span><b>{t("you.alsoAskCyrasAiWhen")}</b></span>
+                </button>
+                <p className="rfoot" id="you-ai-disclosure">{AI_DISCLOSURE}</p>
+                <Details label={t("you.exactlyWhatsSent")}><AiFacts /><p className="rfoot">{t("you.offUntilYouTurnIt")}</p></Details>
+              </>
+            ) : (
+              <div className="youaipro locked" id="you-ask-locked">
+                <p className="section-lab youaipro-lab"><Chip variant="pro" /> {t("you.alsoAskCyrasAiWhen")}</p>
+                <p className="hint">{ai.aiWaiting ? AI_COPY.waiting : AI_COPY.askLocked}</p>
+                {!ai.aiWaiting && !(offer.any && !(offer.weekly || offer.chat || offer.meals)) && <button type="button" className="ghostbtn" aria-haspopup="dialog" onClick={onPro}>{PLAN_COPY.see}</button>}
+              </div>
+            )}
             {offer.any && (offer.weekly || offer.chat || offer.meals ? (
               <div className="youaipro">
                 <p className="section-lab youaipro-lab"><Chip variant="pro" /> {t("you.yourLogWithCyrasAi")}</p>

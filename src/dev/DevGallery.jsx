@@ -8,6 +8,9 @@ import AutoTrackedCard from "../components/AutoTrackedCard.jsx";
 import ProSheet from "../components/ProSheet.jsx";
 import DetailedReportCard from "../components/DetailedReportCard.jsx";
 import { detailedModel } from "../lib/detailedReport.js";
+import AffectingCard from "../components/patterns/AffectingCard.jsx";
+import { affectingModel } from "../lib/affecting.js";
+import { insightsDemo } from "./insightsDemo.js";
 import { AskSoliaCard, WriteUpHomeCard } from "../components/ai/AiParts.jsx";
 import { MealPhotosCard } from "../components/ai/MealPhoto.jsx";
 import { storeFor } from "../lib/purchase.js";
@@ -54,6 +57,9 @@ const BARS = [2, 3, 2, 4, 3, 1, 2, 3, 4, 4, 2, 3, 1, 2];
 const row = (metric, label, word, phrase, extra = {}) => ({ metric, label, word, phrase, phase: "luteal", also: [], note: null, present: true, ...extra });
 /* A small made-up log for the detailed report card (the demo seed's 75 days and one item she is trying). */
 const DETAIL_DEMO = { days: seed(), stage: "peri", stageName: "Perimenopause", meds: [{ id: 1, name: "Magnesium", kind: "supp", started: "2026-10-01" }] };
+const AFF_IDS = ["crm", "hda", "blo", "mood", "ten", "acn", "bak", "nau", "cra", "lib", "eng"];
+const affDemoInput = () => insightsDemo(localDay());
+const affDemo = () => { const d = affDemoInput(); return affectingModel({ entries: d.days, ids: AFF_IDS, stage: "periods", stageName: "My Cycle", todayIso: localDay(), moodLog: d.moodLog, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog }); };
 const AUTO_DEMO = {
   sourceId: "healthkit", sourceName: "Apple Watch · Health app", onDevice: true, syncedAt: Date.now() - 2 * 3600000, fresh: true, demo: true, platform: "web",
   rows: [row("sleep", "Sleep", "usual", "at your usual"), row("temp", "Temperature", "usual", "at your usual", { also: ["Oura Ring"] }), row("hrv", "HRV", "lower", "lower, usual for your luteal days"), row("rhr", "Resting HR", "usual", "at your usual")],
@@ -137,7 +143,7 @@ export default function DevGallery() {
             mealCardState). Illustrative: the buttons do nothing here and nothing is sent. */}
         <h2 className="section-lab">Meal photos card, each state</h2>
         {["noserver", "signin", "pro", "off", "on"].map((st) => (
-          <MealPhotosCard key={st} id={`dg-meal-${st}`} title={`Meal photos (${st})`} state={st} showCal={false} left={st === "on" ? "56 of 60 meal photos left this month." : null} onSignIn={() => {}} onPro={() => {}} onTurnOn={() => {}} onFile={() => {}} onCal={() => {}} onHide={() => {}} />
+          <MealPhotosCard key={st} id={`dg-meal-${st}`} title={`Meal photos (${st})`} state={st} showCal={false} left={st === "on" ? "Up to 16 of 20 meal photos left this month." : null} onSignIn={() => {}} onPro={() => {}} onTurnOn={() => {}} onFile={() => {}} onCal={() => {}} onHide={() => {}} />
         ))}
 
         {/* 2026-12-03: the Report's "Detailed report" card (Pro) without Pro and with it. Illustrative: "See Pro" does nothing
@@ -145,6 +151,15 @@ export default function DevGallery() {
         <h2 className="section-lab">Detailed report card, each state</h2>
         <DetailedReportCard id="dg-detail-pro" title="Detailed report (without Pro)" pro={false} onPro={() => {}} />
         <DetailedReportCard id="dg-detail-on" title="Detailed report (Pro)" pro build={(o) => detailedModel({ ...DETAIL_DEMO, today: localDay(), ...o })} writeUp={{ writeup: "Hot flashes came up on 9 days.", day: null }} />
+
+        {/* 2026-12-21 (docs/plans/pro-insights.md): Patterns → "What's affecting me" without Pro and with it, the Pro one from
+            the illustrative seven-month log in src/dev/insightsDemo.js, worked out on this device. "See what Pro adds" does
+            nothing here. */}
+        <h2 className="section-lab">What's affecting me, each state</h2>
+        <AffectingCard id="dg-aff-pro" title="What's affecting me (without Pro)" pro={false} onPro={() => {}} />
+        <AffectingCard id="dg-aff-on" title="What's affecting me (demo log)" pro model={affDemo()} />
+        <AffectingCard id="dg-aff-thin" title="What's affecting me (thin log)" pro model={affectingModel({ entries: [], todayIso: localDay() })} />
+        <DetailedReportCard id="dg-detail-aff" title="Detailed report (Pro, seven months)" pro build={(o) => detailedModel({ ...affDemoInput(), stage: "periods", stageName: "My Cycle", today: localDay(), symIds: AFF_IDS, ...o })} />
 
         <Card level={2} hero eyebrow="Today's small step" title="A two-minute breathing practice" icon="breath" tint="mind" badge={<Chip variant="pro" />}>
           <p style={{ margin: "0 0 12px", color: "var(--soft)" }}>You logged a rough night. Slow breathing can make the afternoon feel steadier.</p>
