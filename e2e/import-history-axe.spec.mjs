@@ -96,7 +96,7 @@ for (const scheme of ["light", "dark"]) {
     const due = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const zip = makeZip([{ name: "pregnancy.json", text: JSON.stringify([{ dueDate: due, endReason: null }]), password: "s3cret", descriptor: true }, { name: "user.json", text: JSON.stringify({ email: "someone@example.com", analyticsId: "x" }), password: "s3cret", descriptor: true }]);
     await panel.getByLabel("Your export file").setInputFiles({ name: "ClueDataDownload.zip", mimeType: "application/zip", buffer: Buffer.from(zip) });
-    await expect(panel.getByRole("region", { name: "This zip file is locked" })).toBeVisible();
+    await expect(panel.getByRole("form", { name: "This zip file is locked" })).toBeVisible();
     await audit(page, `password step ${scheme}`);
     await targets(page, `#reg-history :is(${CTRL})`, `password step ${scheme}`);
     await panel.getByLabel("Password for the zip file").fill("wrong");

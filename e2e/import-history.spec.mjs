@@ -259,7 +259,7 @@ test("a locked Clue zip: asks for the password, refuses a wrong one, then shows 
   const card = page.locator("#you-history");
   const tracking = JSON.parse(clueFile().buffer.toString());
   await card.getByLabel("Your export file").setInputFiles(clueZip({ ...clueMeta(ahead(90)), "measurements.json": tracking }));
-  const lock = card.getByRole("region", { name: "This zip file is locked" });
+  const lock = card.getByRole("form", { name: "This zip file is locked" });
   await expect(lock).toBeVisible();
   const pw = lock.getByLabel("Password for the zip file");
   await expect(pw).toHaveAttribute("type", "password");
@@ -284,7 +284,7 @@ test("a locked Clue zip: asks for the password, refuses a wrong one, then shows 
   expect(requests, "requests made while importing").toEqual([]);
   // Cancel at the password step changes nothing and forgets the file
   await card.getByLabel("Your export file").setInputFiles(clueZip({ ...clueMeta(ahead(90)), "measurements.json": tracking }));
-  await card.getByRole("region", { name: "This zip file is locked" }).getByRole("button", { name: "Cancel" }).click();
+  await card.getByRole("form", { name: "This zip file is locked" }).getByRole("button", { name: "Cancel" }).click();
   await expect(card.getByLabel("Your export file")).toBeVisible();
   await expect(card.locator("input[type=password]")).toHaveCount(0);
 });

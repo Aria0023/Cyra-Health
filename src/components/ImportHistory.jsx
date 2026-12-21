@@ -126,7 +126,7 @@ export default function ImportHistory({ days = [], todayIso, onApply, onUndo, la
   const H = `h${level}`; // under the card's h2 on You, under the step's h1 on registration
   if (step === "pass") {
     return (
-      <form className="imphist" role="region" aria-labelledby={`${idp}-passhead`} onSubmit={unlock} noValidate>
+      <form className="imphist" aria-labelledby={`${idp}-passhead`} onSubmit={unlock} noValidate>
         <H className="imphead" id={`${idp}-passhead`} tabIndex={-1} ref={headRef}>{t("imp.passHead")}</H>
         <p className="hint" id={`${idp}-passhelp`}>{t("imp.passHelp")}</p>
         <label className="flab"><span>{t("imp.passLabel")}</span>
