@@ -48,7 +48,8 @@ test("Low energy is the last key of both check-in libraries, in the Sleep family
   assert.equal(SYM_FAMILY.eng, "sleep");
   assert.ok(famColor("eng"), "famColor('eng') is defined");
   for (const id of [...Object.keys(SYM), ...Object.keys(PSYM)]) assert.equal(ALL_SYM[id], SYM[id] || PSYM[id], id);
-  assert.equal(Object.keys(GSYM).length, 8, "pregnancy library unchanged");
+  assert.equal(Object.keys(GSYM).length, 12, "pregnancy library: the first eight plus leg cramps, nosebleeds, stuffy nose, heart flutters (2026-12-21)");
+  assert.equal(SCORE_SCALE.preg, 8, "the pregnancy day-score divisor is unchanged");
   assert.ok(!("eng" in GSYM));
   // QUICK_MAP is unchanged and still points at library keys.
   assert.deepEqual(QUICK_MAP, { periods: { q1: "crm", q2: "hda", q3: "mood" }, peri: { q1: "hf", q2: "slp", q3: "fog" } });
@@ -236,7 +237,8 @@ test("SCORE_SCALE: a past day's score never moves with Low energy or her list", 
   assert.equal(dayScore(c, trackedIds("periods", {}), SCORE_SCALE.periods), dayScore(c, PRE_L6_PSYM));
   assert.equal(dayScore(c, trackedIds("periods", { periods: { order: [], hidden: ["crm"], added: ["hf", "ns"] } }), SCORE_SCALE.periods), dayScore(c, PRE_L6_PSYM), "hiding or adding never rescales");
   const g = { sym: { nau: 2, swl: 1 }, kicks: 3 };
-  assert.equal(dayScore(g, trackedIds("preg", {}), SCORE_SCALE.preg), dayScore(g, Object.keys(GSYM)));
+  // The pregnancy library grew from 8 to 12 chips (2026-12-21); a day logged before that scores exactly as it did.
+  assert.equal(dayScore(g, trackedIds("preg", {}), SCORE_SCALE.preg), dayScore(g, ["nau", "hb", "swl", "bak", "crp", "dzy", "brx", "con"]));
   // 2-arg backward compatibility
   assert.equal(symBurden({ hf: 3, ns: 3 }, ["hf", "ns"]), Math.min(1, 6 / (2 * 1.6)));
   assert.equal(symBurden({ hf: 1 }, ["hf", "ns", "fog", "mood"]), 1 / (4 * 1.6));

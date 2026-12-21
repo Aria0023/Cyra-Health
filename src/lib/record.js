@@ -16,6 +16,7 @@ import { cleanGlucoseLog } from "./glucose.js";
 import { localDay, isPeriodDay, cycleStarts, cycleSpans, cleanCycleFlags } from "./engine.js";
 import { PALETTES, CADENCE, FLOW, DISCHARGE, ODOR, BODYODOR, RELATIONSHIP, INTIMACY, AFTER } from "./constants.js";
 import { cleanSymPrefs, NOTE_MAX } from "./daylog.js";
+import { isKickSession, KICK_SESSIONS_MAX } from "./pregnancy.js";
 import { cleanFert, cleanFertPrefs } from "./fertility.js";
 import { cleanModules } from "./modules.js";
 import { cleanHomeTiles } from "./home.js";
@@ -158,6 +159,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @typedef {Object} PregEntry
  * @property {Object<string, 0|1|2|3>} sym severity by pregnancy symptom id (GSYM).
  * @property {number} [kicks] kicks counted that day, an integer ≥ 0.
+ * @property {{at: string, n: number, mins: number}[]} [kickSessions] timed counts of 10 movements that day (lib/pregnancy.js): start "HH:MM", movements 1–10, whole minutes 0–720; at most 8.
  * @property {{fatigue?: number, pain?: number, moodq?: number, stress?: number}} [scales] each 0–10.
  * @property {string|null} [odor] ODOR id.
  * @property {string|null} [bodyOdor] BODYODOR id.
@@ -459,10 +461,13 @@ const daysRule = (v, p) => {
   });
   return out;
 };
+/* Timed kick counts (2026-12-21): absent, or at most KICK_SESSIONS_MAX well-formed sessions. */
+const kickSessionProblems = (v, p) => (v === undefined || (Array.isArray(v) && v.length <= KICK_SESSIONS_MAX && v.every(isKickSession)) ? [] : [`${p}: expected up to ${KICK_SESSIONS_MAX} timed counts { at: "HH:MM", n: 1–10, mins: 0–720 }, got ${show(v)}`]);
 const pregEntryProblems = (e, p) => {
   if (!isObj(e)) return [`${p}: expected a pregnancy entry, got ${show(e)}`];
   const out = [...symProblems(e.sym, `${p}.sym`), ...scalesProblems(e.scales, `${p}.scales`), ...noteProblems(e, p)];
   if (e.kicks !== undefined && !isCount(e.kicks)) out.push(`${p}.kicks: expected a whole number ≥ 0, got ${show(e.kicks)}`);
+  out.push(...kickSessionProblems(e.kickSessions, `${p}.kickSessions`));
   out.push(...pickProblems(e, p, "odor", ODOR), ...pickProblems(e, p, "bodyOdor", BODYODOR));
   return out;
 };
@@ -567,7 +572,7 @@ export const RULES = Object.freeze({
     return out;
   },
   terraOff: (v, p) => (Array.isArray(v) ? [] : [`${p}: expected a list, got ${show(v)}`]),
-  kickTally: (v, p) => (v === null || (isObj(v) && isIso(v.day) && isCount(v.n)) ? [] : [`${p}: expected null or { day: YYYY-MM-DD, n: a whole number ≥ 0 }, got ${show(v)}`]),
+  kickTally: (v, p) => (v === null ? [] : isObj(v) && isIso(v.day) && isCount(v.n) ? kickSessionProblems(v.sessions, `${p}.sessions`) : [`${p}: expected null or { day: YYYY-MM-DD, n: a whole number ≥ 0 }, got ${show(v)}`]),
   // The POTS add-on: its deeper shape is lib/pots.js cleanPots's job (a pots whose v is not 1 is valid and locked).
   pots: objectRule,
   lastBackupAt: isoOrNullRule,

@@ -16,8 +16,10 @@ export default function MilestonesScreen({ pregWeek, onPlan }) {
   const hereRef = useRef(null);
   const flat = PRENATAL.flatMap((g) => g.items);
   // The card to centre on: the first item whose window holds this week, else the next one to open.
-  const here = flat.find((m) => pregWeek >= m.from && pregWeek <= m.to) || flat.find((m) => m.from > pregWeek) || null;
-  const curTri = pregWeek > 42 ? "After birth" : TRI_KEY[trimesterOf(pregWeek)];
+  // No due date (pregWeek null): the schedule is shown without a "you are here", and nothing is marked done.
+  const known = pregWeek != null;
+  const here = !known ? null : flat.find((m) => pregWeek >= m.from && pregWeek <= m.to) || flat.find((m) => m.from > pregWeek) || null;
+  const curTri = !known ? "" : pregWeek > 42 ? "After birth" : TRI_KEY[trimesterOf(pregWeek)];
   const jump = () => hereRef.current?.scrollIntoView?.({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" });
   useEffect(() => { // once on open, and only when the card starts in the bottom fifth or below; focus is left where it is
     const el = hereRef.current;
@@ -29,22 +31,22 @@ export default function MilestonesScreen({ pregWeek, onPlan }) {
         <h1 className="disp">{t("roadmap.yourCareRoadmap")}</h1>
         {here && <button type="button" className="linkbtn" onClick={jump}>{t("roadmap.jumpToThisWeek")}</button>}
       </div>
-      <div className="pregbar road" role="img" aria-label={t("roadmap.weekOf40", { pregWeek })}><div className="pregfill" style={{ width: `${Math.min(100, (pregWeek / 40) * 100)}%` }} /></div>
-      <p className="hint">{t("roadmap.theStandardLowRiskPrenatal", { pregWeek })}</p>
-      <Advice urgency="visit" alone>{roadmapAdvice(pregWeek)}</Advice>
+      {known && <div className="pregbar road" role="img" aria-label={t("roadmap.weekOf40", { pregWeek })}><div className="pregfill" style={{ width: `${Math.min(100, (pregWeek / 40) * 100)}%` }} /></div>}
+      <p className="hint">{known ? t("roadmap.theStandardLowRiskPrenatal", { pregWeek }) : t("roadmap.noDue")}</p>
+      {known && <Advice urgency="visit" alone>{roadmapAdvice(pregWeek)}</Advice>}
       <div className="card" style={{ display: "block", marginTop: 10 }}>
         <p className="rsec" style={{ margin: "0 0 4px" }}>{t("roadmap.visitRhythm")}</p>
         <p style={{ fontSize: 12.5, lineHeight: 1.6 }}>{t("roadmap.every4WeeksUntil28")}</p>
       </div>
       {PRENATAL.map((g) => {
-        const doneN = g.items.filter((m) => pregWeek > m.to).length;
+        const doneN = g.items.filter((m) => known && pregWeek > m.to).length;
         return (
           <div key={g.tri}>
             <p className={`rsec tri ${g.tri === curTri ? "now" : ""}`}><span>{g.tri}</span><span className="tricount">{t("roadmap.ofDone", { doneN, length: g.items.length })}</span></p>
             {g.items.map((m) => {
-              const done = pregWeek > m.to;
-              const now = pregWeek >= m.from && pregWeek <= m.to;
-              const soon = !done && !now && m.from - pregWeek > 0 && m.from - pregWeek <= 4;
+              const done = known && pregWeek > m.to;
+              const now = known && pregWeek >= m.from && pregWeek <= m.to;
+              const soon = known && !done && !now && m.from - pregWeek > 0 && m.from - pregWeek <= 4;
               const state = now ? "now" : soon ? "soon" : done ? "done" : "later";
               const isHere = m === here;
               return (

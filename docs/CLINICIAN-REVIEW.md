@@ -1149,4 +1149,57 @@ Counts and medians from her own log, shown on Body → Cycles and Patterns. No v
 - A period day is a day you logged bleeding heavier than spotting. Days brought in from another app count too.
 - These describe your own log. They are not a diagnosis and not a forecast.
 - Appointment PDF line: Period length: typically N days logged (range A–B, over M cycles).
+
+
+## Pregnancy: week, due date, week-by-week notes and kick counting (2026-12-21; src/lib/pregnancy.js, screens/PregTodayScreen.jsx)
+
+Shown only in the pregnancy experience, free. The week comes only from the due date she gave; with no due date the app
+shows no week and asks for one.
+
+### preg.due
+- **Where:** registration (Pregnancy step) and You → Profile → About you → Your pregnancy, under the due-date field.
+- This is an estimate. If your midwife or doctor gives you a date, from a scan for example, use theirs.
+- Counted as 40 weeks (280 days) from that day. Only the due date is kept.
+- Past the due date (up to two weeks): A pregnancy can run to 42 weeks. Your care team will plan the next steps with you.
+- **Source:** the 280-day (40-week) count from the first day of the last period is the convention the source article below uses ("gestational age is measured from the first day of the mother's last menstrual cycle"; "A normal pregnancy lasts anywhere from 37 to 42 weeks").
+- **For the reviewer:** the estimate is not adjusted for cycle length. Is the wording clear enough that her clinician's date wins?
+- Status: Awaiting clinician sign-off
+
+### preg.weeknotes
+- **Where:** Body → Logs in pregnancy, the "This week" card. One note per week band; the bands are the source article's own.
+- **Source:** MedlinePlus Medical Encyclopedia, "Fetal development" (medlineplus.gov/ency/article/002398.htm, reviewed 18 August 2025). The article's text belongs to A.D.A.M. and is not copied: each note is Solia Health's own short wording of facts the article states, and says nothing the article does not. The only size or weight given is the one the article gives (weeks 35 to 37). The card names the source and links to it.
+- Under every note: General information about how a pregnancy usually develops. Every pregnancy is different, and your care team knows yours.
+- **Weeks 0 to 2: Before conception.** Pregnancy is counted from the first day of your last period, so in these first two weeks you are not pregnant yet. An egg is usually released around the end of the second week.
+- **Week 3: Conception.** A sperm and an egg meet in the fallopian tube. The fertilized egg divides into a ball of cells as it travels toward the uterus.
+- **Week 4: Settling in.** The ball of cells reaches the uterus and attaches to its lining, which is thick and ready to nourish it.
+- **Week 5: The major systems begin.** This is the start of the embryonic period, when all the major systems and structures develop. The brain, spinal cord and heart begin to form.
+- **Weeks 6 to 7: A regular heartbeat.** Arm and leg buds start to grow, and the eyes and ears begin to form. The heart keeps growing and now beats at a regular rhythm.
+- **Week 8: Arms and legs lengthen.** The arms and legs have grown longer, and the hands and feet begin to form. The lungs start to form.
+- **Week 9: Elbows and toes.** The arms grow and elbows develop, and the toes can be seen. All of the essential organs have begun to grow.
+- **Week 10: From embryo to fetus.** The facial features become more distinct and the outer ears take shape. At the end of this week the embryo is called a fetus, the name used until birth.
+- **Weeks 11 to 14: A well-formed face.** The face is well formed and the eyelids close; they stay closed until about week 28. Nails appear on the fingers and toes, and your baby can make a fist.
+- **Weeks 15 to 18: Moving and stretching.** Muscle and bone keep developing, and the bones become harder. Your baby begins to move and stretch, and makes sucking motions.
+- **Weeks 19 to 21: First flutters.** Your baby can hear and is more active. You may feel a fluttering low in your abdomen: the first movements you can feel, called quickening.
+- **Week 22: Movement you can feel.** Eyebrows and lashes appear, and your baby is more active as the muscles develop. You can feel your baby moving.
+- **Weeks 23 to 25: Storing fat.** The bone marrow begins to make blood cells, the lower airways of the lungs develop, and your baby begins to store fat.
+- **Week 26: Startling at sounds.** All parts of the eyes are developed, and your baby may startle at loud noises. Air sacs form in the lungs, which are not yet ready to work outside the womb.
+- **Weeks 27 to 30: A fast-growing brain.** The brain grows rapidly, and the nervous system can now control some body functions. The eyelids can open and close.
+- **Weeks 31 to 34: Growing quickly.** Your baby grows quickly and gains a lot of fat. The bones are fully developed but still soft, and the lungs are not yet fully mature.
+- **Weeks 35 to 37: Filling out.** Your baby weighs about 5½ pounds (2.5 kilograms) and keeps gaining weight. Sleeping patterns are definite, and the heart and blood vessels are complete.
+- **Weeks 38 to 40: Any day now.** The fine body hair is mostly gone and the head hair is thicker. By week 40 your baby could be born any day.
+- **Weeks 41 to 42: Past the due date.** A normal pregnancy lasts anywhere from 37 to 42 weeks. Your care team will talk with you about what happens from here.
+- **For the reviewer:** please check each note against the article, and whether weeks 0 to 4 (before and around conception) should be shown at all to someone already pregnant.
+- Status: Awaiting clinician sign-off
+
+### preg.kicks
+- **Where:** Body → Logs in pregnancy, the kick counter card (a tap counter, plus an optional timed count of 10 movements).
+- Some care teams ask you to time how long it takes to feel 10 movements. Count the way your own midwife or doctor showed you.
+- If your baby's movements slow down, stop or change from their usual pattern, call your maternity unit or care team straight away. Don't wait until tomorrow, and never rely on this counter to tell you that all is well.
+- **Source:** none cited in the app. The app gives no threshold (no "10 in 2 hours") and never says a count is normal.
+- **For the reviewer:** is "maternity unit or care team" the right wording for US users, and should the timed count be offered before the third trimester?
+- Status: Awaiting clinician sign-off
+
+### preg.symptoms
+- **Where:** the pregnancy symptom chips. Added 2026-12-21: Leg cramps, Nosebleeds, Stuffy nose, Heart flutters (severity 0 to 3, like the others). Swollen feet and ankles stay under the existing Swelling chip, which keeps its advice: "Sudden or severe swelling — especially with headaches or vision changes — is a call-your-provider-today signal, not a wait-and-see one."
+- **For the reviewer:** no new advice text is attached to the four new chips. Should strong Heart flutters or Dizziness carry a "call your provider" line like Swelling does?
 - Status: Awaiting clinician sign-off

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { GSYM, famColor } from "../lib/constants.js";
-import { fmt, localDay, sevDots, trimesterOf } from "../lib/engine.js";
+import { fmt, localDay, sevDots } from "../lib/engine.js";
+import { toGoLabel, cleanKickSessions, PREG_COPY } from "../lib/pregnancy.js";
 import { cleanNote } from "../lib/daylog.js";
 import { t, fmtDate } from "../lib/i18n.js";
 
@@ -14,13 +15,12 @@ const GIDS = Object.keys(GSYM);
 const longDay = (iso) => fmtDate(iso, { weekday: "long", month: "long", day: "numeric" });
 const shortDay = (iso) => fmtDate(iso, { weekday: "short", month: "short", day: "numeric" });
 
-export default function PregCalendarScreen({ pregWeek, pregLog, dayScore, scoreColor, scoreInk, scoreLabel, todayIso, pregSel, setPregSel, onEdit, ping }) {
+export default function PregCalendarScreen({ pregWeek, pregNow = null, dueDate = "", pregLog, dayScore, scoreColor, scoreInk, scoreLabel, todayIso, pregSel, setPregSel, onEdit, ping }) {
   const [mo, setMo] = useState(0);
   const now = new Date(); now.setHours(12, 0, 0, 0);
   const first = new Date(now.getFullYear(), now.getMonth() + mo, 1);
   const dim = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
   const monthTitle = fmtDate(first, { month: "long", year: "numeric" });
-  const due = fmtDate(new Date(Date.now() + (40 - pregWeek) * 7 * DAY), { month: "long", day: "numeric" });
   const firstRun = Object.keys(pregLog).length === 0;
   const open = (iso) => { onEdit(iso); setPregSel(null); ping(`Editing ${fmt(iso)} — save to update that day`); };
   const cells = [];
@@ -29,8 +29,10 @@ export default function PregCalendarScreen({ pregWeek, pregLog, dayScore, scoreC
     const d = new Date(first.getFullYear(), first.getMonth(), dnum, 12);
     const iso = localDay(d);
     const diff = Math.round((d - now) / DAY);
-    const wk = pregWeek + Math.floor(diff / 7);
-    const wkStart = ((diff % 7) + 7) % 7 === 0 && wk >= 1 && wk <= 40;
+    // Week markers fall on the days a new week of pregnancy really starts (counted from her due date), or nowhere.
+    const gd = pregNow ? pregNow.days + diff : null;
+    const wk = gd != null ? Math.floor(gd / 7) : null;
+    const wkStart = gd != null && gd % 7 === 0 && wk >= 1 && wk <= 40;
     const logged = pregLog[iso];
     const sc = logged ? dayScore(logged, GIDS) : null;
     const isToday = iso === todayIso;
@@ -76,6 +78,7 @@ export default function PregCalendarScreen({ pregWeek, pregLog, dayScore, scoreC
                   </ul>
                 ) : <p className="dayline">{t("pregCal.noSymptoms")}</p>}
                 <p className="dayline">{t("pregCal.kicks", { kicks: e.kicks })}</p>
+                {cleanKickSessions(e.kickSessions).map((k, i) => <p key={`${k.at}-${i}`} className="dayline">{k.at} · {PREG_COPY.kickDone(k)}</p>)}
                 {cleanNote(e.note) && <p className="dayline noteline"><b>{t("pregCal.note")}</b> {cleanNote(e.note)}</p>}
               </>
             ) : (
@@ -98,7 +101,9 @@ export default function PregCalendarScreen({ pregWeek, pregLog, dayScore, scoreC
         <span className="gradbar" style={{ background: `linear-gradient(90deg, ${scoreColor(0)}, ${scoreColor(0.5)}, ${scoreColor(1)})` }} />
         <span>{t("pregCal.lighterDay")}</span>
       </div>
-      <div className="card"><div className="num">{t("pregCal.w2", { pregWeek })}</div><p>{t("pregCal.weeksToYourDueDate", { v0: 40 - pregWeek, due, v1: { first: 1, second: 2, third: 3 }[trimesterOf(pregWeek)] })}</p></div>
+      {pregNow
+        ? <div className="card"><div className="num">{t("pregCal.w2", { pregWeek })}</div><p>{t("pregCal.dueLine", { toGo: toGoLabel(pregNow).replace(/^./, (c) => c.toUpperCase()), due: dueDate, v1: { first: 1, second: 2, third: 3 }[pregNow.trimester] })}</p></div>
+        : <div className="card"><p>{t("pregCal.noDue")}</p></div>}
     </main>
   );
 }
