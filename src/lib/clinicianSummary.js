@@ -16,6 +16,7 @@
    - No scores on page 1 (the day score lives in the detailed pages, as before).
    - Her name only when she ticks "Include my name" (default off); notes and meal notes only when ticked.
    - Every printed character is WinAnsi (pdf.js winAnsi); the Report screen warns when something would print as "?". */
+import { cycleStats, periodLine } from "./cycleStats.js";
 import { cycleStarts, cycleSpans, daysBetween, isExcluded, isRoughNight, isImported, addDays } from "./engine.js";
 import { ALL_SYM, GSYM } from "./constants.js";
 import { LAB_KINDS, labText, cleanBodyLog, cleanLabs } from "./bodylog.js";
@@ -94,6 +95,8 @@ function cyclesPart(sorted, today, cycleFlags, here) {
     shown: true, strip, current: cur != null && cur >= 1 && cur <= 400 ? cur : null, average: a == null ? null : Math.round(a),
     range: inAvg.length ? [Math.min(...inAvg), Math.max(...inAvg)] : null, starts,
     line: lines.join(" "),
+    // Typical period length over the cycles the prediction uses (lib/cycleStats.js); null with no period day in a kept cycle.
+    periodLine: periodLine(cycleStats({ sorted: sorted.filter((e) => e.date <= today), starts, cycles: spans, flags: cycleFlags || {} })),
     currentLine: cur != null && cur >= 1 && cur <= 400 ? `Current cycle: day ${cur} (started ${fmtDay(starts[starts.length - 1])}).` : null,
   };
 }
@@ -260,7 +263,7 @@ export function summaryTexts(model) {
   if (!model) return [];
   const p = pageOne(model);
   return [model.header.title, model.header.name, model.header.period, model.header.stage, model.header.made,
-    model.cycles.line, model.cycles.currentLine, ...model.cycles.strip.map((c) => String(c.len)),
+    model.cycles.line, model.cycles.periodLine, model.cycles.currentLine, ...model.cycles.strip.map((c) => String(c.len)),
     ...(model.cycles.table ? model.cycles.table.flatMap((r) => [r.startText, r.length, r.bleeding, r.rise, r.luteal]) : []), model.cycles.tableNote, p.cycMore,
     ...(model.skipped ? [SKIPPED_HEAD, model.skipped.text] : []),
     ...model.symptoms.rows.flatMap((r) => [r.label, r.cluster]), p.symMore,
@@ -330,6 +333,7 @@ function drawPageOne(doc, model, accent) {
     y = yEnd + 8; room(0);
     if (p.cycMore) para(p.cycMore, { size: 7.4, rgb: SOFT });
     para(model.cycles.line);
+    para(model.cycles.periodLine);
     para(model.cycles.tableNote, { size: 7.2, rgb: SOFT });
   } else if (model.cycles.shown) {
     label("Cycles");
@@ -352,6 +356,7 @@ function drawPageOne(doc, model, accent) {
       y += 9;
     } else if (model.cycles.currentLine) { para(model.cycles.currentLine); }
     para(model.cycles.line);
+    para(model.cycles.periodLine);
   } else { label("Cycles"); para(model.cycles.line, { rgb: SOFT }); }
 
   // Top symptoms

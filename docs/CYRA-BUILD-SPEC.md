@@ -1288,6 +1288,25 @@ length ≤ 120; the running cycle has no length.
 menopause transition and must trigger the corresponding advice. It counts every cycle, including ones she left out of
 predictions (D5); where it lists lengths, left-out ones are labelled "(left out of predictions)".
 
+### 6.2b Cycle statistics and trends (2026-12-21; src/lib/cycleStats.js)
+Free, cycle and perimenopause stages, worked out on render and never stored or sent.
+- **Cycle statistics** (Body → Cycles, above the list; `components/CycleStats.jsx`): Typical cycle (the median length,
+  rounded), Variation (longest minus shortest, from 2 cycles) and Typical period (the median count of logged period
+  days; spotting is not a period day), all over the cycles §6.2 predicts from: the last up-to-6 counted cycles she has
+  not left out. One basis line ("Based on your last N cycles."); with no finished cycle the card says what is needed.
+  Days brought in from another app count as period days.
+- **Flow through your period**: for period days 1–10, the median flow level (Spotting … Flooding, ties to the heavier)
+  across those cycles' periods that carry a flow level; a day fewer than half of them reached is dropped. Bars take the
+  soft ramp (`--soft-1..4`); each bar shows its day and flow as text, and "The same as text" lists them.
+- **Your trends** (Patterns, under the 60-day chart; `components/Trends.jsx`): one line chart at a time over the last
+  60 days for sleep hours (`bodyLog.sleepH`), the Pain scale, basal temperature (only with fertility signs shown) and a
+  connected wearable's resting heart rate and night temperature (skipped nights left out; only while this build shows
+  wearables). A topic is charted from 3 values and is absent with none. One series, one axis, the topic's family colour
+  (`--fam-*`); the chart is an image named with its summary and every value is listed as text. Weight is never charted
+  (§3.5b) and there is no BMI. Words describe what was logged; never a score, a normal range or advice.
+- **Appointment PDF**: the Cycles section adds one line, "Period length: typically N days logged (range A–B, over M
+  cycles)." (`periodLine`); absent when no period day sits in a kept cycle.
+
 ### 6.3 Day score (drives all color)
 ```
 burden = min(1, symptomBurden*0.5 + (fatigue/10)*0.2 + (pain/10)*0.2 + ((10-moodq)/10)*0.1)
