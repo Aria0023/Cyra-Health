@@ -18,6 +18,7 @@ import { PALETTES, CADENCE, FLOW, DISCHARGE, ODOR, BODYODOR, RELATIONSHIP, INTIM
 import { cleanSymPrefs, NOTE_MAX } from "./daylog.js";
 import { isKickSession, KICK_SESSIONS_MAX } from "./pregnancy.js";
 import { cleanFert, cleanFertPrefs } from "./fertility.js";
+import { moreProblems, APPT_KIND_IDS } from "./dayMore.js";
 import { cleanModules } from "./modules.js";
 import { cleanHomeTiles } from "./home.js";
 import { cleanBodyLog, cleanLabs, cleanBodyPrefs } from "./bodylog.js";
@@ -149,6 +150,13 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @property {"neg"|"pos"} [opk] ovulation (LH) test result (L7); absent means not tested.
  * @property {number} [bbt] basal body temperature in °C, 34–40, at most 3 decimals (L7); absent when not logged.
  *   On the device and in backups only; never in weekly counts, Ask or the doctor email.
+ * @property {"neg"|"pos"} [ptest] pregnancy test result (lib/dayMore.js); absent means not tested.
+ * @property {"taken"|"late"|"missed"} [pill] the daily pill check (lib/dayMore.js); absent means not answered.
+ * @property {"protected"|"unprotected"|"withdrawal"} [sex] sex that day (lib/dayMore.js); absent when not logged.
+ * @property {string[]} [unwell] feeling unwell: 1+ distinct UNWELL ids in list order (lib/dayMore.js); absent when not logged.
+ * @property {string[]} [tags] her own tags: 1–6 distinct tags of 1–24 characters (lib/dayMore.js cleanTags); absent when none.
+ *   These five are on the device and in backups only; never in weekly counts, a partner message, Ask, the AI summary
+ *   or the doctor summary.
  * @property {"import"} [src] set only on a day brought in from another app's export (lib/importHistory.js): the entry
  *   then holds date, sym {}, period and flow and nothing else. It counts for cycles and predictions, never as a
  *   check-in (engine isImported). The check-in form saves an edited day without it.
@@ -225,7 +233,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  *  Registration answers plus Settings → About you (L11). dueDate: "" or YYYY-MM-DD (Pregnant only; drives the week). name and email are absent in Anonymous Mode.
  *  pcos (calm R2): the optional "Living with PCOS?" answer (My Cycle, Trying to conceive, Perimenopause), null when not picked. */
 /** @typedef {{id: number|string, name: string, kind: string, started: string}} Med What I'm trying: started is YYYY-MM-DD. */
-/** @typedef {{id?: number|string, date: string, who: string, note: string}} Appt */
+/** @typedef {{id?: number|string, date: string, who: string, note: string, kind?: string}} Appt kind: an optional APPT_KINDS id (lib/dayMore.js); absent when not chosen. */
 /** @typedef {{closeness?: number, desire?: number, friction?: number, load?: number, intimacy?: string|null, after?: string|null}} ConnEntry scales 0–10; intimacy an INTIMACY id, after an AFTER id. */
 /** @typedef {{date: string, temp: number|null, rhr: number|null, hrv: number|null, sleep: number|null, sourceId?: string, demo?: boolean}} WearRow one wake day from one source (lib/signals.js reads these; no intraday series). */
 /** @typedef {{day: string, stage: "periods"|"preg"|"peri", byDay?: Object<string, string[]>, events: string[]}} PulseQueue byDay: flags per local day (lib/pulse.js); events is their union; an older queue has no byDay. */
@@ -444,7 +452,7 @@ function dayEntryProblems(d, p) {
   if (d.sleepQ !== undefined && d.sleepQ !== null && !SLEEP_Q.includes(d.sleepQ)) out.push(`${p}.sleepQ: expected good, fair or poor, got ${show(d.sleepQ)}`);
   if (d.period !== undefined && typeof d.period !== "boolean") out.push(`${p}.period: expected true or false, got ${show(d.period)}`);
   out.push(...pickProblems(d, p, "flow", FLOW), ...pickProblems(d, p, "disch", DISCHARGE), ...pickProblems(d, p, "odor", ODOR), ...pickProblems(d, p, "bodyOdor", BODYODOR));
-  out.push(...fertProblems(d, p));
+  out.push(...fertProblems(d, p), ...moreProblems(d, p, show));
   if (d.src !== undefined && d.src !== "import") out.push(`${p}.src: expected "import" or nothing, got ${show(d.src)}`);
   return out;
 }
@@ -492,6 +500,7 @@ const apptProblems = (a, p) => {
   const out = [...isoProblem(a.date, `${p}.date`)];
   if (typeof a.who !== "string") out.push(`${p}.who: expected text, got ${show(a.who)}`);
   if (typeof a.note !== "string") out.push(`${p}.note: expected text, got ${show(a.note)}`);
+  if (has(a, "kind") && a.kind !== undefined && !APPT_KIND_IDS.includes(a.kind)) out.push(`${p}.kind: expected ${listWords(APPT_KIND_IDS)} or nothing, got ${show(a.kind)}`);
   return out;
 };
 const wearRowProblems = (r, p) => {

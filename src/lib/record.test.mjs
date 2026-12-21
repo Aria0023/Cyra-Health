@@ -463,7 +463,7 @@ test("daysLogged", () => {
 
 // record.js may import only these pure leaf modules. A later slice may add one (L6 './daylog.js',
 // L7 './fertility.js'); none of them may import record.js back.
-const RECORD_IMPORTS = ["./guide.js", "./guest.js", "./trial.js", "./signin.js", "./engine.js", "./constants.js", "./daylog.js", "./pregnancy.js", "./fertility.js", "./modules.js", "./partner.js", "./glucose.js", "./home.js", "./bodylog.js", "./mind.js", "./experiments.js", "./aiFeatures.js", "./account.js", "./i18n.js", "./visitQuestions.js", "./sources.js", "./shopCatalog.js", "./promos.js", "./shop.js", "./org.js", "./usage.js"];
+const RECORD_IMPORTS = ["./dayMore.js", "./guide.js", "./guest.js", "./trial.js", "./signin.js", "./engine.js", "./constants.js", "./daylog.js", "./pregnancy.js", "./fertility.js", "./modules.js", "./partner.js", "./glucose.js", "./home.js", "./bodylog.js", "./mind.js", "./experiments.js", "./aiFeatures.js", "./account.js", "./i18n.js", "./visitQuestions.js", "./sources.js", "./shopCatalog.js", "./promos.js", "./shop.js", "./org.js", "./usage.js"];
 const importsOf = (code) => [...code.matchAll(/^\s*import\b[^;]*?\bfrom\s*["']([^"']+)["']/gm)].map((m) => m[1]);
 
 test("layering and no I/O", () => {

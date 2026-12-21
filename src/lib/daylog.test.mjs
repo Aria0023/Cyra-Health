@@ -19,8 +19,9 @@ const deepFreeze = (o) => { if (o && typeof o === "object") { Object.values(o).f
 const iso = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return localDay(d); };
 const PRE_L6_SYM = ["hf", "ns", "fog", "mood", "slp", "ach", "dry", "pal", "hda", "lib", "anx", "itc"];
 const PRE_L6_PSYM = ["crm", "hda", "blo", "mood", "ten", "acn", "bak", "nau", "cra", "lib"];
-const PERIODS_BORROW = ["hf", "ns", "fog", "slp", "ach", "dry", "pal", "anx", "itc"];
-const PERI_BORROW = ["crm", "blo", "ten", "acn", "bak", "nau", "cra"];
+const EXTRA = ["ovp", "urg", "brn", "lmp"]; // constants.js XSYM: in neither library, addable in both stages
+const PERIODS_BORROW = ["hf", "ns", "fog", "slp", "ach", "dry", "pal", "anx", "itc", ...EXTRA];
+const PERI_BORROW = ["crm", "blo", "ten", "acn", "bak", "nau", "cra", ...EXTRA];
 /* lib/pulse.js imports lib/api.js, which reads Vite's import.meta.env, so the pieces under test are lifted from the
    real source text (as pots.test.mjs does). */
 function lift(src, start) {

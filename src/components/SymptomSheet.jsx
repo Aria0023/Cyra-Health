@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
 import Details from "./Details.jsx";
 import { ALL_SYM, GSYM, OTHER_LIST } from "../lib/constants.js";
-import { chipLayout, borrowable, prefsFor, canRemove, moveSym, hideSym, showSym, addSym, removeSym, resetSyms } from "../lib/daylog.js";
+import { EXTRA_IDS, chipLayout, borrowable, prefsFor, canRemove, moveSym, hideSym, showSym, addSym, removeSym, resetSyms } from "../lib/daylog.js";
 
 /* "Your symptoms" (L6, decision D8): her symptom list for this stage, edited in place of the chip grid on Today.
    Shown first (Move up / Move down icon buttons, never drag-only, and Hide), Under More symptoms (Show, and Remove
@@ -19,8 +19,17 @@ export default function SymptomSheet({ stage, symPrefs, setSymPrefs, days = [], 
   const label = (id) => labels[id] || id;
   const { first, more } = chipLayout(stage, symPrefs);
   const p = prefsFor(symPrefs, stage);
-  const toAdd = borrowable(stage).filter((id) => !p.added.includes(id));
   const other = OTHER_LIST[stage];
+  // Search (UI state only): filters every list in the sheet by name; an empty box shows everything.
+  const [q, setQ] = useState("");
+  const needle = q.trim().toLowerCase();
+  const hit = (id) => !needle || String(label(id)).toLowerCase().includes(needle);
+  const canAdd = borrowable(stage).filter((id) => !p.added.includes(id));
+  // "Add from the … list" is the other stage's library; the extra symptoms (constants.js XSYM) get their own group.
+  const toAdd = canAdd.filter((id) => !EXTRA_IDS.includes(id) && hit(id));
+  const toAddExtra = canAdd.filter((id) => EXTRA_IDS.includes(id) && hit(id));
+  const firstHit = first.filter(hit), moreHit = more.filter(hit);
+  const found = firstHit.length + moreHit.length + toAdd.length + toAddExtra.length;
 
   useEffect(() => { titleRef.current?.focus(); }, []);
   useEffect(() => {
@@ -48,7 +57,17 @@ export default function SymptomSheet({ stage, symPrefs, setSymPrefs, days = [], 
   const add = (id) => act((cur) => addSym(cur, stage, id), `${label(id)} added at the end.`, `sym-up-${id}`);
   const remove = (id) => act((cur) => removeSym(cur, stage, id, days), `${label(id)} removed from your list.`, "title");
   const reset = () => act((cur) => resetSyms(cur, stage), "Back to Solia Health's order. Symptoms you added stay at the end.", "title");
-  const from = (id) => (p.added.includes(id) && other ? <span>From the {other}</span> : null);
+  const from = (id) => (!p.added.includes(id) ? null : EXTRA_IDS.includes(id) ? <span>Added by you</span> : other ? <span>From the {other}</span> : null);
+  const addRows = (ids) => (
+    <ul className="symlist">
+      {ids.map((id) => (
+        <li key={id} className="medrow">
+          <div className="medinfo"><b>{label(id)}</b></div>
+          <div className="wearbtns"><button type="button" id={`sym-add-${id}`} className="sbtn" aria-label={`Add ${label(id)}`} onClick={() => add(id)}>Add</button></div>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <section className="symsheet" id="sym-sheet" aria-labelledby="sym-sheet-title" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } }}>
@@ -59,9 +78,16 @@ export default function SymptomSheet({ stage, symPrefs, setSymPrefs, days = [], 
       <p className="hint">{stage === "preg"
         ? "Pick what shows first and in what order. Hide moves a symptom under More symptoms. Everything you log stays in your calendar, wherever it sits. Changes save as you go."
         : "Pick what shows first and in what order. Hide moves a symptom under More symptoms. Everything you log stays in your patterns, calendar and report, wherever it sits. Changes save as you go."}</p>
-      <p className="section-lab" id="sym-first-lab">Shown first</p>
-      <ul className="symlist" aria-labelledby="sym-first-lab">
-        {first.map((id, i) => (
+      {stage !== "preg" && (
+        <div className="symsearch">
+          <label className="qlab" htmlFor="sym-search">Search symptoms</label>
+          <input id="sym-search" className="inp" type="search" autoComplete="off" enterKeyHint="search" placeholder="e.g. bladder, pain" value={q} onChange={(e) => setQ(e.target.value)} aria-describedby="sym-search-n" />
+          <p className="rfoot inphelp" id="sym-search-n" role="status">{needle ? (found ? `${found} match${found === 1 ? "" : "es"}, including ones you can add.` : "Nothing by that name. Your tags, under More about today, can hold anything else.") : "Finds what you track and what you can add."}</p>
+        </div>
+      )}
+      {firstHit.length > 0 && <p className="section-lab" id="sym-first-lab">Shown first</p>}
+      <ul className="symlist" aria-labelledby={firstHit.length > 0 ? "sym-first-lab" : undefined} hidden={firstHit.length === 0}>
+        {first.map((id, i) => !hit(id) ? null : (
           <li key={id} className="medrow">
             <div className="medinfo"><b>{label(id)}</b>{from(id)}</div>
             <div className="wearbtns">
@@ -72,11 +98,11 @@ export default function SymptomSheet({ stage, symPrefs, setSymPrefs, days = [], 
           </li>
         ))}
       </ul>
-      {more.length > 0 && (
+      {moreHit.length > 0 && (
         <>
           <p className="section-lab" id="sym-more-lab">Under More symptoms</p>
           <ul className="symlist" aria-labelledby="sym-more-lab">
-            {more.map((id) => (
+            {moreHit.map((id) => (
               <li key={id} className="medrow">
                 <div className="medinfo"><b>{label(id)}</b>{from(id)}</div>
                 <div className="wearbtns">
@@ -88,19 +114,28 @@ export default function SymptomSheet({ stage, symPrefs, setSymPrefs, days = [], 
           </ul>
         </>
       )}
-      {toAdd.length > 0 && other && (
+      {toAdd.length > 0 && other && (needle ? (
+        <>
+          <p className="section-lab">Add from the {other}</p>
+          {addRows(toAdd)}
+        </>
+      ) : (
         <Details label={`Add from the ${other}`}>
           <p>These show up in your patterns, calendar and report like the rest. Once you've logged one, you can hide it but not remove it, so your history stays whole.</p>
-          <ul className="symlist">
-            {toAdd.map((id) => (
-              <li key={id} className="medrow">
-                <div className="medinfo"><b>{label(id)}</b></div>
-                <div className="wearbtns"><button type="button" id={`sym-add-${id}`} className="sbtn" aria-label={`Add ${label(id)}`} onClick={() => add(id)}>Add</button></div>
-              </li>
-            ))}
-          </ul>
+          {addRows(toAdd)}
         </Details>
-      )}
+      ))}
+      {toAddExtra.length > 0 && (needle ? (
+        <>
+          <p className="section-lab">More you can track</p>
+          {addRows(toAddExtra)}
+        </>
+      ) : (
+        <Details label="More you can track">
+          <p>Not in anyone's list until added. Once added, each one shows up in your patterns, calendar and report like the rest.</p>
+          {addRows(toAddExtra)}
+        </Details>
+      ))}
       {(p.order.length > 0 || p.hidden.length > 0) && <button type="button" className="linkbtn symreset" onClick={reset}>Put back Solia Health's order</button>}
       <button type="button" className="ghostbtn" onClick={onClose}>Done</button>
       <p className="sr-only" aria-live="polite">{said.text}</p>

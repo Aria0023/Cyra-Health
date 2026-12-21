@@ -1,3 +1,4 @@
+import { APPT_KINDS, apptKindLabel } from "../lib/dayMore.js";
 import { SAVED_LINE } from "../lib/saved.js";
 import { fmt } from "../lib/engine.js";
 import { SOURCES, SOURCES_HERE, DEMO_WEARABLES } from "../lib/wearables.js";
@@ -447,7 +448,7 @@ export default function HomeScreen({
           <p className="ptitle">{t("home.appointments")}</p>
           {upcoming.map((a) => (
             <div className="medrow" key={a.id}>
-              <div className="medinfo"><b>{a.who || t("home.appointment")}</b><span>{fmt(a.date)} {t("home.in")} {daysUntil(a.date)} {t("home.day")}{daysUntil(a.date) === 1 ? "" : "s"}</span></div>
+              <div className="medinfo"><b>{a.who || apptKindLabel(a.kind) || t("home.appointment")}</b><span>{a.who && apptKindLabel(a.kind) ? `${apptKindLabel(a.kind)} · ` : ""}{fmt(a.date)} {t("home.in")} {daysUntil(a.date)} {t("home.day")}{daysUntil(a.date) === 1 ? "" : "s"}</span></div>
               {daysUntil(a.date) <= 7 && stage !== "preg" && <button className="takebtn on" onClick={() => goTab("report")}>{t("home.prepReport")}</button>}
             </div>
           ))}
@@ -463,7 +464,13 @@ export default function HomeScreen({
           {newAppt.note && <p className="hint apptnote" style={{ margin: "0 0 6px" }}>{t("home.for", { note: newAppt.note })}</p>}
           <input className="inp" type="date" aria-label={t("home.appointmentDate")} value={newAppt.date} onChange={(e) => setNewAppt((x) => ({ ...x, date: e.target.value }))} />
           <input className="inp" placeholder={t("home.withWhomOptional")} aria-label={t("home.withWhomOptional")} value={newAppt.who} onChange={(e) => setNewAppt((x) => ({ ...x, who: e.target.value }))} />
-          <button className="cta" onClick={() => { if (!newAppt.date) return ping("Pick a date"); setAppts((x) => [...x, { id: Date.now(), ...newAppt, note: newAppt.note || "" }]); setNewAppt({ date: "", who: "", note: "" }); ping(stage === "preg" ? "Added — it shows on Home under Coming up" : "Added — it shows on Home, with a prompt to prep your report in the week before"); }}>{t("home.add")}</button>
+          <div role="group" aria-labelledby="appt-kind-lab" className="apptkind">
+            <p className="section-lab" id="appt-kind-lab">Kind of visit (optional)</p>
+            <div className="wrapchips">
+              {APPT_KINDS.map(([v, l]) => <button key={v} type="button" aria-pressed={newAppt.kind === v} className={`minichip ${newAppt.kind === v ? "on" : ""}`} onClick={() => setNewAppt((x) => ({ ...x, kind: x.kind === v ? null : v }))}>{l}</button>)}
+            </div>
+          </div>
+          <button className="cta" onClick={() => { if (!newAppt.date) return ping("Pick a date"); setAppts((x) => [...x, { id: Date.now(), date: newAppt.date, who: newAppt.who, note: newAppt.note || "", ...(newAppt.kind ? { kind: newAppt.kind } : {}) }]); setNewAppt({ date: "", who: "", note: "", kind: null }); ping(stage === "preg" ? "Added — it shows on Home under Coming up" : "Added — it shows on Home, with a prompt to prep your report in the week before"); }}>{t("home.add")}</button>
         </div>
       )}
 

@@ -2,7 +2,8 @@ import { useId } from "react";
 import Details from "./Details.jsx";
 import { ChipRow, MultiRow } from "./AnswerChips.jsx";
 import DueFromPeriod from "./DueFromPeriod.jsx";
-import { ANSWER_BLANK, AGE_BANDS, CYCLE_LENS, REGULARITY, EVER_PREG, BIRTHS, CONTRA, CONDITIONS, FAMILY_HX, MEDS, GOALS, SLEEP, ACTIVITY, toggleMulti, sanitizeZip, dueDateBounds } from "../lib/onboarding.js";
+import { contraOptions } from "../lib/dayMore.js";
+import { ANSWER_BLANK, AGE_BANDS, CYCLE_LENS, REGULARITY, EVER_PREG, BIRTHS, CONDITIONS, FAMILY_HX, MEDS, GOALS, SLEEP, ACTIVITY, toggleMulti, sanitizeZip, dueDateBounds } from "../lib/onboarding.js";
 
 /* Settings → About you (L11, spec §4.2 / A12): the optional answers that used to be registration steps, each topic a
    collapsed Details so no chip shows until she opens it. Every tap calls onAnswer(key, value), which App.jsx writes into
@@ -44,7 +45,7 @@ export default function AboutYou({ answers, onAnswer, stage, stageName, todayIso
       <Details label="Reproductive history">
         <ChipRow id={id("preg")} label="Ever been pregnant?" options={EVER_PREG} value={a.preg} onPick={pick("preg")} />
         <ChipRow id={id("births")} label="Births" options={BIRTHS} value={a.births} onPick={pick("births")} />
-        <ChipRow id={id("contra")} label="Current birth control" options={CONTRA} value={a.contra} onPick={pick("contra")} />
+        <ChipRow id={id("contra")} label="Current birth control" options={contraOptions(a.contra)} value={a.contra} onPick={pick("contra")} />
         <p className="rfoot">Every question can be skipped. Your answers stay on this device (and in an encrypted backup, if you save one) and are never sold.</p>
       </Details>
       <Details label="Health background">

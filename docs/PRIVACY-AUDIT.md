@@ -4170,3 +4170,27 @@ fallback.
 - The names "Clue" and "Flo" are used in plain words to say which files can be read (no logos, no claim of
   partnership or endorsement). Confirm that wording is acceptable.
 
+
+## More about today: pregnancy test, pill check, sex, feeling unwell, her tags (2026-12-21, src/lib/dayMore.js)
+**What changed.** A cycle or perimenopause day entry can now also hold `ptest`, `pill`, `sex`, `unwell` and `tags`
+(lib/record.js DayEntry); an appointment can hold an optional `kind`; four extra symptoms (constants.js `XSYM`) can be added
+to her list; About you offers a wider birth-control list.
+
+**Where the new day fields go.** The record on the device and her own backups (the encrypted file, and the encrypted
+account backup if she turned it on), like every other day field. Nowhere else:
+- Weekly counts: `contribute()` still receives exactly `{ sym, sleepQ, flow }` (unit-tested in dayMore.test.mjs).
+- Partner message (lib/partner.js), AI summary and chat (lib/aiSummary.js, lib/aiClient.js), the doctor PDF, email and
+  detailed report (lib/clinicianSummary.js, lib/visitReport.js, lib/detailedReport.js): none reads these fields
+  (unit-tested by source check). Sex, test results and tags are therefore never in anything she shares unless she types them.
+- Her tags are free text she writes; there is no tag list stored apart from her days (the chips are read from them).
+- The four extra symptoms behave like every other symptom once added: they appear in patterns, the calendar, reports
+  and, by name and count only, in the previewed AI summary if she chooses to send one.
+
+**New sentences shown in the app** (src/lib/dayMore.js `MORE_COPY.privacy`): "These stay in your record on this device and
+in your own backups. They are never part of weekly counts, a partner message, Solia's AI or the doctor summary." True of
+this build for the five day fields named above; it sits inside the "More about today" panel, which holds the pill check,
+sex, feeling unwell and tags. The pregnancy test sits in Fertility signs, under that group's existing privacy line.
+
+**For counsel.** Sexual activity and pregnancy-test results are sensitive health data under several US state laws; they
+are stored only on the device and in user-held encrypted backups. Confirm the privacy policy's description of "what
+you log" needs no new category.

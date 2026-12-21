@@ -5,6 +5,7 @@ import { cleanNote } from "../lib/daylog.js";
 import Icon from "../components/Icon.jsx";
 import Details from "../components/Details.jsx";
 import { cleanFert, fertParts } from "../lib/fertility.js";
+import { moreParts, MORE_COPY } from "../lib/dayMore.js";
 import { t, fmtDate } from "../lib/i18n.js";
 import { SIGNAL_COPY } from "../lib/signals.js";
 
@@ -100,6 +101,7 @@ export default function CalendarScreen({ pred, predWhy = null, cyc = null, onCyc
                 <p className="dayline">{isPeriodDay(e) ? t("cal.period") : ""}{t("cal.sleep")} {e.sleepQ}</p>
                 </>}
                 {fertOn && fertParts(e, tempUnit).length > 0 && <p className="dayline fertline">{t("cal.fertilitySigns", { v0: fertParts(e, tempUnit).join(" · ") })}</p>}
+                {moreParts(e).length > 0 && <p className="dayline moreline"><b>{MORE_COPY.calLabel}</b> {moreParts(e).join(" · ")}</p>}
                 {cleanNote(e.note) && <p className="dayline noteline"><b>{t("cal.note")}</b> {cleanNote(e.note)}</p>}
               </>
             ) : !meals && (

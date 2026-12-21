@@ -11,7 +11,11 @@ export const PSYM = { crm: "Cramps", hda: "Headaches", blo: "Bloating", mood: "M
 export const GSYM = { nau: "Nausea", hb: "Heartburn", swl: "Swelling", bak: "Back pain", crp: "Cramping", dzy: "Dizziness", brx: "Braxton-Hicks", con: "Constipation", lgc: "Leg cramps", nsb: "Nosebleeds", stf: "Stuffy nose", pal: "Heart flutters" };
 /* Every check-in symptom id (cycle and perimenopause libraries) → its label. Her list can borrow from the other
    stage's library (lib/daylog.js), so the labels for any tracked id come from here. */
-export const ALL_SYM = { ...SYM, ...PSYM };
+/* Extra symptoms (owner request 2026-12-21): in no stage's default list, so nobody's chips change. She adds one from
+   "Your symptoms" (lib/daylog.js borrowable), in the cycle or the perimenopause check-in; from then on it is tracked
+   like any other. Ids are never reused. */
+export const XSYM = { ovp: "Ovulation pain", urg: "Bladder urgency", brn: "Burning when peeing", lmp: "Breast lump or change" };
+export const ALL_SYM = { ...SYM, ...PSYM, ...XSYM };
 /* Day-score divisor (spec §6.3): the library sizes when the score was defined. Fixed, so adding a symptom to a
    library or to her list never rescales a past day; every tracked symptom still adds its severity. */
 export const SCORE_SCALE = Object.freeze({ peri: 12, periods: 10, preg: 8 });
@@ -523,6 +527,7 @@ export const SYM_FAMILY = {
   fog: "mind", mood: "mind", anx: "mind",
   ach: "pain", hda: "pain", crm: "pain", bak: "pain", ten: "pain", lgc: "pain",
   dry: "body", pal: "body", lib: "body", itc: "body", blo: "body", nau: "body", acn: "body", cra: "body", nsb: "body", stf: "body",
+  ovp: "pain", brn: "pain", urg: "body", lmp: "body",
 };
 /* A family's colour as a CSS variable (undefined without a family). The value follows the scheme on
    screen (vizVars below, set inline on .cy), so marks never carry a literal colour. */

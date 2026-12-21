@@ -578,6 +578,27 @@ no background job, no CGM.
   notification mock. Tests: `notifications.test.mjs`, `sw.test.mjs`, `autoTracked.test.mjs`, `features.test.mjs`,
   `disclosures.test.mjs`, backend `push-smoke.js`, e2e `auto.spec.mjs` S3.
 
+### 3.5m More about today, extra symptoms, birth control, appointment kinds (2026-12-21, `lib/dayMore.js`, `components/DayMore.jsx`)
+
+- **Day fields (cycle and perimenopause check-in; all optional, all free; no new record key).** `ptest` (neg / pos; a
+  "Pregnancy test" row inside Fertility signs, after the ovulation test, wherever that group shows), `pill` (taken / late /
+  missed; "Today's pill", only while About you says Pill or the day already holds an answer), `sex` (protected /
+  unprotected / withdrawal), `unwell` (cold, fever, uti, stomach, injury, other; any number) and `tags` (her own, 1–6 a
+  day, 24 characters each; the chips offered are the 12 most recently used, read from her days). The last four sit in a
+  "More about today" panel after Body signals; it starts open when the day holds a value. Shown on the Logs card (a "More"
+  row, only when set) and the Calendar day card ("Also logged:").
+- **Never.** These fields never enter the day score, predictions, insights, weekly counts, the partner message, Solia's AI
+  or its summary, or the doctor summary. A positive test never changes her stage; the line under it points to a clinician
+  and to You → Change stage. The missed-pill line points to the leaflet, a pharmacist or a clinician and gives no rules.
+- **Extra symptoms (`constants.js XSYM`).** Ovulation pain, Bladder urgency, Burning when peeing, Breast lump or change:
+  in no stage's default list and outside `SCORE_SCALE`. She adds one from "Your symptoms" → "More you can track"
+  (`daylog.js borrowable`); it is then tracked like any other. Burning when peeing and Breast lump or change show one
+  guidance line while they hold a value. "Your symptoms" has a search box that filters every list in the sheet.
+- **Birth control (About you).** None, Pill, Hormonal IUD, Copper IUD, Implant, Shot, Patch, Ring, Barrier, Prefer not to
+  say. An older stored "IUD" or "Implant/shot" is kept as stored and stays selectable; it is never rewritten.
+- **Appointments.** An optional `kind` (OB/GYN, Cervical screening (Pap), STI check, GP or family doctor, Other).
+- **Later.** Pill, period and fertile-window reminders (the pill check is stored so a reminder can read today's answer).
+
 ## 4. APPLICATION FLOW (state machine)
 
 ```
