@@ -486,6 +486,38 @@ Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinic
   therapy with 8+ hot-flash days), 8+ rough nights (CBT-I), the strongest pattern ("In my log, … What could be behind
   that?"), then the count questions; at most 6, the last always the follow-up question.
 
+
+### 3.5j-3 Visit report (2026-12-21, `lib/providerReport.js`, `components/ProviderReport.jsx`)
+Owner, 2026-12-21: the provider output should be an easy, modern analysis she can explore. The free clinician summary
+(3.5j) and the Pro detailed report (3.5j-2) are unchanged; this card leads Patterns → Report above them.
+- **Model.** `reportModel({ days, today, months, pro, stage, stageName, flags, meds, medLog, bodyLog, questions, wear,
+  fertOn, tempUnit, include, labels, paper })`: `figures` (typical cycle, variation, typical period from `cycleStats`
+  over the complete cycles touching the range, at most 6; days logged; range covered; with no cycles tracked: most
+  logged symptom), then one key per included section, in `sections` order: `cycles` (one row per cycle: length,
+  period days with flow level, heavy days, spotting, left out, the engine's unusual mark, imported days, the open
+  cycle), `symptoms` (the 6 most-logged symptoms × cycle day 1…28–40, strongest level per square; × week up to 100
+  days and × month beyond when cycles are not tracked or no period start is logged), `bleeding` (usual flow by period
+  day; period, heavy, flooding and spotting day counts), `trends` (sleep hours, pain, mood, stress, fatigue, basal
+  temperature in fertility mode, and on screen only resting heart rate and night temperature from a connected
+  device), `meds`, `questions`, `notes`. A figure that cannot be worked out has `value: null` and a line saying what
+  it needs; no chart is drawn empty.
+- **Choose what's included.** `SECTIONS` / `cleanInclude`: every section is a tick; day notes and (Pro) the
+  marked-taken counts start off on every visit and nothing is saved. A section switched off has no key in the model,
+  so it is on neither the screen nor the file. Never part of it: sex, pregnancy tests, the pill check, her own tags,
+  feeling unwell (the day-details promise), weight.
+- **Gate.** 1 and 3 months are free. 6 months, 12 months, All and the marked-taken counts need `can("detailedReport")`
+  (the existing Pro gate; a locked range opens the Pro sheet and changes nothing). No new plan feature.
+- **Screen.** Figures strip, then a disclosure per section (timeline and map open to start), each with "The same as
+  text". A cycle row and a symptom row are 44px buttons with `aria-pressed`; a tap on a square picks that square and
+  "Earlier" / "Later" step through them; the detail is a `role="status"` sentence. Data marks use `--soft-1…4` only.
+  One draw-in animation, off under reduced motion. Hidden in print.
+- **File.** `providerPdf(model, PdfDoc, accentHex)` draws `fileModel(model)`: always one page (A4 or Letter), rows
+  capped by `PDF_CAPS` with what was cut counted on the page, no device readings (the filesSentence claim), data marks
+  in greys with legends, header with the range, days logged, life stage and "Prepared by the patient from her own
+  log. Not a diagnosis.", footer "Patient-reported data · Page 1 of 1 · Not a diagnosis · Generated <date>".
+  `solia-health-visit-report-{today}.pdf`, made on the device with no request.
+- **Pregnancy** has no Report screen and gets no visit report.
+
 ### 3.5j-3 What's affecting me (Pro, 2026-12-21, `lib/affecting.js`, `components/patterns/AffectingCard.jsx`)
 
 - **Gate.** `can("insightsPlus")` (`PRO_PLAN`, `DEV_PRO_PLAN`). App.jsx builds the model only with Pro. No new storage key,

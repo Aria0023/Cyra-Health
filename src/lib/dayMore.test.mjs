@@ -123,7 +123,7 @@ test("private by design: no network or storage here, and no outbound builder rea
   const src = read("./dayMore.js");
   for (const bad of [/fetch\(/, /XMLHttpRequest/, /sendBeacon/, /localStorage/, /sessionStorage/, /indexedDB/i, /^import /m]) assert.equal(bad.test(src), false, `found ${bad}`);
   // The partner message, the AI summary and chat, weekly counts and the doctor summaries name every field they read.
-  for (const f of ["partner.js", "aiSummary.js", "aiClient.js", "pulse.js", "clinicianSummary.js", "detailedReport.js", "visitReport.js"]) {
+  for (const f of ["partner.js", "aiSummary.js", "aiClient.js", "pulse.js", "clinicianSummary.js", "detailedReport.js", "visitReport.js", "providerReport.js"]) {
     const code = read(`./${f}`);
     assert.equal(/dayMore/.test(code), false, `${f} imports dayMore`);
     // (.tags is not checked: the Mind check-in has its own feeling tags, a different field on a different log.)

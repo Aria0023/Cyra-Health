@@ -197,6 +197,8 @@ import DetailedReportCard from "./components/DetailedReportCard.jsx";
 import AffectingCard from "./components/patterns/AffectingCard.jsx";
 import { affectingModel } from "./lib/affecting.js";
 import { detailedModel } from "./lib/detailedReport.js";
+import { reportModel } from "./lib/providerReport.js";
+import ProviderReport from "./components/ProviderReport.jsx";
 import { ShopContext, ShopEntryCard, ShopPage, ShopLink, ShopCoach } from "./components/Shop.jsx";
 import SHOP_IMAGES from "./config/shop-images.json";
 import SHOP_REVIEWED from "./config/shop-reviewed.json";
@@ -862,6 +864,15 @@ export default function CyraDemo() {
     days, stage, stageName, today: todayIso, months, cycleFlags, meds, medLog, bodyLog, moodLog, labs, mealsOn: mealsHere, pcosOn: pcosHere,
     pots: pots?.on === true && !isLockedPots(pots) ? pots : null, symIds,
     questions, writeUp, paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
+  });
+  /* The visit report's model (lib/providerReport.js): figures and charts over the time she picks, for the screen and its
+     one-page PDF. `wear` feeds the on-screen Trends only: fileModel() drops device readings before the file is drawn, so
+     the filesSentence claim above stays literally true. No name; her notes only when she ticks them. Nothing is sent. */
+  const buildReport = ({ months, include = null } = {}) => reportModel({
+    days, today: todayIso, months, pro: can("detailedReport", planLive), stage, stageName, flags: cycleFlags, meds, medLog, bodyLog,
+    questions: visitQuestions, fertOn, tempUnit, include, labels: symMap,
+    wear: wearOn && wearData.length ? wearData.filter((m) => m && typeof nightSkips[m.date] !== "string") : null,
+    paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
   });
   // PDFs left this month (null = unlimited, the shipping plan) and the tally after one more (null while unlimited: nothing stored).
   const pdfNow = new Date(todayIso + "T12:00:00");
@@ -3685,6 +3696,7 @@ export default function CyraDemo() {
             {appIs("report") && <ReportScreen ins={ins} lens6={cyc.lens6} stage={stage} stageName={stageName} buildEmail={buildEmail} ping={ping} showTable={showTable} setShowTable={setShowTable} potsOn={potsTab && potsOk} todayIso={todayIso} appt={upcoming[0] || null} daysUntil={daysUntil} goTab={goTab} setShowAppts={setShowAppts} scoreOn={scoreOn} scoreColor={scoreColor} scheme={scheme} fert={ttc && fertOn ? { unit: tempUnit } : null} buildVisit={buildVisit} pdfLeft={pdfLeft} onPdfMade={onPdfMade} pdfLimit={PLAN.pdfExportsPerMonth} onHandoff={holdLock} mealsK={mealsHere ? mealCounts(bodyLog, addDays(todayIso, -29), todayIso).notes : 0}
               buildSummary={buildClinician} hasName={!!firstName} accentHex={(stagePal || orgUi.theme).primary} questions={visitQuestions} setQuestions={setVisitQuestions}
               aiWriteUp={offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null}
+              visitCard={<ProviderReport pro={can("detailedReport", planLive)} onPro={() => setProOpen(true)} build={buildReport} accentHex={(stagePal || orgUi.theme).primary} ping={ping} onHandoff={holdLock} native={isNative()} pdfLeft={pdfLeft} onPdfMade={onPdfMade} />}
               detailCard={<DetailedReportCard pro={can("detailedReport", planLive)} onPro={() => setProOpen(true)} build={buildDetailed} writeUp={offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null} accentHex={(stagePal || orgUi.theme).primary} ping={ping} onHandoff={holdLock} native={isNative()} />} />}
             {appIs("mind") && mindView()}
             {appIs("practices") && practicesView()}

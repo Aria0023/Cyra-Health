@@ -1273,3 +1273,25 @@ The counter now opens from Home's Kicks tile and the "+" sheet as well as Body �
 - Kept with today as you tap.
 - Undo last tap
 - Status: Awaiting clinician sign-off
+
+## The visit report (2026-12-21; src/lib/providerReport.js, components/ProviderReport.jsx)
+Patterns → Report now opens with her log as a strip of figures and a few charts, and a one-page PDF of the same sections. It draws only what she logged; nothing is interpreted. No verdict words are used, and "unusual" appears only on a cycle the app already marks (the existing rule, unchanged). Sex, pregnancy tests, the pill check, her own tags and "feeling unwell" are never part of it. Readings from a connected device can show in the on-screen Trends and are never drawn into the file.
+- Under the title: Your log as a few charts your clinician can read in half a minute. Tap a cycle or a square to see what is behind it.
+- Figures: Typical cycle (the middle of her complete cycles in the time covered, at most the 6 most recent); Variation (longest minus shortest); Typical period (the middle count of logged period days); Days logged; Range covered. With no cycles tracked: Most logged (the symptom logged on most days).
+- A figure that cannot be worked out shows "Not yet" and one of: Needs one complete cycle: two period starts logged. / Needs two complete cycles to compare. / Needs period days logged in a complete cycle. / Needs a symptom logged in this time.
+- Cycle timeline: Each bar is one cycle, from one period start to the next. The small squares are logged period days.
+- A cycle, opened: Cycle from D to D: N days. N period days logged, N heavy or flooding. N spotting days. N days brought in from another app. You left this cycle out of predictions. Outside 15 to 120 days, so it is not counted in any figure. Marked unusual by the app: longer than your others. (or "shorter")
+- Symptom map, by cycle day: Each square is one cycle day, counted from a logged period start. Its shade is the strongest it was logged on that day; the key shows mild, moderate and strong. No cycle phase is named.
+- Symptom map, by week or month (Menopause, or no period start yet): Each square is one week. Its shade is the strongest it was logged in that week; the key shows mild, moderate and strong. / (the same sentence for a month) / No period start is logged yet, so this is drawn by time, not by cycle day.
+- A square, opened: Cramps on cycle day 2: logged on 3 days, strongest strong. / not logged.
+- A symptom, as text: Cramps: logged on 12 days, 9 of them moderate or strong. Most often on cycle days 1, 2, 3.
+- Bleeding: Flow as you logged it, by day of the period. Spotting is counted apart and is not a period day. Counts: Period days; Heavy days; Flooding days; Spotting days; Spotting away from a period (more than two days from a logged period day). No threshold is stated and no count is called heavy or light for her.
+- Trends: Each line is its own measure with its own scale, oldest to newest. As text: Pain: 40 values, from 0 to 6 of 10, average 2.4. First 3, latest 1. (first and latest are stated; no direction or judgement word is used)
+- Device readings in Trends: On this screen only. Readings from a connected device are never put in a file.
+- Medicines: Names, kinds and start dates as you entered them. Not checked for doses or interactions. With Pro and her tick: Marked taken or done on N of M days answered.
+- Choose what's included: The sections above are the ones the PDF holds. Anything you switch off is left out of both. / Off unless you turn it on, every time you open this page. / Never in this report: sex, pregnancy tests, the pill check, your own tags and feeling unwell.
+- Under the button: Made on this device. Nothing is sent to make it, and it leaves your device only if you share the file yourself. / Everything here is what you logged yourself. It describes your log; it is not a diagnosis. / The PDF is one page, so it keeps the newest and most-logged rows. Anything it leaves out is counted on the page.
+- Empty: Nothing logged in this time yet. Log a day and it shows up here.
+- The PDF: header "Solia Health · Visit report", the range and days logged, life stage, "Prepared by the patient from her own log. Not a diagnosis."; footer "Patient-reported data · Page 1 of 1 · Not a diagnosis · Generated <date>". Data marks are greys. Legends: Bar = cycle length. Dark squares = period days, darker = heavier flow. Outline = flow not logged. / Lighter to darker: mild, moderate, strong (the strongest logged).
+- For review: is a one-line "typical cycle" from as few as one complete cycle acceptable when it says how many cycles it stands on? Is "Spotting away from a period" (more than two days from a logged period day) a useful count as defined?
+- Status: Awaiting clinician sign-off

@@ -8,6 +8,8 @@ import AutoTrackedCard from "../components/AutoTrackedCard.jsx";
 import ProSheet from "../components/ProSheet.jsx";
 import DetailedReportCard from "../components/DetailedReportCard.jsx";
 import { detailedModel } from "../lib/detailedReport.js";
+import ProviderReport from "../components/ProviderReport.jsx";
+import { reportModel } from "../lib/providerReport.js";
 import AffectingCard from "../components/patterns/AffectingCard.jsx";
 import { affectingModel } from "../lib/affecting.js";
 import { insightsDemo } from "./insightsDemo.js";
@@ -145,6 +147,13 @@ export default function DevGallery() {
         {["noserver", "signin", "pro", "off", "on"].map((st) => (
           <MealPhotosCard key={st} id={`dg-meal-${st}`} title={`Meal photos (${st})`} state={st} showCal={false} left={st === "on" ? "Up to 16 of 20 meal photos left this month." : null} onSignIn={() => {}} onPro={() => {}} onTurnOn={() => {}} onFile={() => {}} onCal={() => {}} onHide={() => {}} />
         ))}
+
+        {/* 2026-12-21: the visit report (components/ProviderReport.jsx) without Pro (1 and 3 months), with Pro over a
+            seven-month made-up log, and for Menopause (no cycles: the map runs by week). Built on this device; nothing is sent. */}
+        <h2 className="section-lab">Visit report, each state</h2>
+        <ProviderReport id="dg-visit-free" title="Visit report (without Pro)" pro={false} onPro={() => {}} build={(o) => reportModel({ ...DETAIL_DEMO, stage: "periods", stageName: "My Cycle", today: localDay(), pro: false, questions: ["Could my thyroid be checked?"], ...o })} />
+        <ProviderReport id="dg-visit-on" title="Visit report (Pro)" pro build={(o) => { const d = affDemoInput(); return reportModel({ days: d.days, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog, stage: "periods", stageName: "My Cycle", today: localDay(), pro: true, ...o }); }} />
+        <ProviderReport id="dg-visit-meno" title="Visit report (Menopause)" pro build={(o) => reportModel({ ...DETAIL_DEMO, stage: "peri", stageName: "Menopause", today: localDay(), pro: true, ...o })} />
 
         {/* 2026-12-03: the Report's "Detailed report" card (Pro) without Pro and with it. Illustrative: "See Pro" does nothing
             here; the Pro one builds a real file from a small made-up log on this device, and nothing is sent. */}
