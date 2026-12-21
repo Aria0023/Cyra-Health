@@ -9,6 +9,8 @@ import { t } from "../lib/i18n.js";
 import { Chip } from "../components/ui/index.js";
 import { AI_COPY } from "../lib/aiFeatures.js";
 import { PLAN_COPY } from "../lib/about.js";
+import { LearnLink } from "../components/Learn.jsx";
+import { MEDLINE_COPY, medlineForQuestion } from "../lib/medlineplus.js";
 
 /* Ask: free-text question → plain-language evidence answer with named source,
    one question to bring to the doctor, and urgent-flag routing. Cyra's written
@@ -49,6 +51,8 @@ export default function AskScreen({ org, stage, askQ, setAskQ, runAsk, askBusy, 
   // The library's own paragraphing (blank lines) is kept; no sentence scanner.
   const paragraphs = askOut ? String(askOut.answer || "").split(/\n\s*\n/) : [];
   const evidence = askOut?.source_note ? askOut.source_note.split(/;\s*/).filter(Boolean) : [];
+  // MedlinePlus (2026-12-21): built-in summaries for the topics her question names, matched on this device; never under an urgent answer.
+  const medline = askOut && !askOut.urgent && askOut.source !== "error" ? medlineForQuestion(askOut.question) : [];
 
   // Land on the answer: the section top inside the viewport, then focus on the section itself so a
   // screen reader reads the card from its badge. Smooth only when the OS allows motion.
@@ -114,6 +118,9 @@ export default function AskScreen({ org, stage, askQ, setAskQ, runAsk, askBusy, 
                 <Advice urgency="visit">{t("ask.worthAsking", { ask_your_doctor: askOut.ask_your_doctor })}</Advice>
                 <button type="button" className="linkbtn askcopy" onClick={() => copyText(askOut.ask_your_doctor, "Question copied", ping)}>{t("ask.copyQuestion")}</button>
               </div>
+            )}
+            {medline.length > 0 && (
+              <p className="learnrow-wrap askmp">{medline.map((m) => <LearnLink key={m.id} id={`mp:${m.id}`} label={`${MEDLINE_COPY.readMore}: ${m.title}`} />)}</p>
             )}
             {unmatched && (
               <div className="askagain">

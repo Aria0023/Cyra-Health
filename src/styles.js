@@ -2232,6 +2232,18 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .learnrow { display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px; min-height:48px; padding:10px 2px; border:none; border-top:var(--rule); background:none; color:var(--ink); font:600 16px var(--ff-body); text-align:left; cursor:pointer; }
 .learnlist li:first-child .learnrow { border-top:none; }
 .learnrow svg { flex:0 0 auto; color:var(--primary-text); }
+/* MedlinePlus summaries (lib/medlineplus.js): a second list under You → Learn and the summary sheet's credit and link. */
+.mpsection { margin:16px 0 0; padding:14px 0 0; border-top:var(--rule); }
+.mph { margin:0 0 4px; font:700 var(--fs-md) var(--ff-body); color:var(--ink); }
+.mpnote { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:0 0 12px; padding:10px 12px; border-radius:var(--r-inner); background:color-mix(in srgb, var(--primary) 8%, var(--card)); font-size:var(--fs-sm); line-height:1.5; color:var(--ink); }
+.mplist { margin:0 0 10px; padding-left:20px; } .mplist li { font-size:16px; line-height:1.55; margin:0 0 4px; }
+.mpcredit { margin:12px 0 4px; padding:10px 12px; border-radius:var(--r-inner); background:color-mix(in srgb, var(--good) 8%, var(--card)); }
+.mpsrc { margin:0 0 4px; font-weight:700; font-size:var(--fs-sm); color:var(--ink); }
+.mpmeta { margin:0; font-size:var(--fs-sm); line-height:1.5; color:var(--soft); } .mpurl { overflow-wrap:anywhere; }
+.mpout { margin:6px 0 0; } .mplink { min-height:44px; font-size:16px; text-align:left; overflow-wrap:anywhere; }
+.mpleaves { margin:0 0 8px; font-size:var(--fs-sm); } .mptrim { margin:0 0 6px; font-size:var(--fs-sm); }
+.mpmore { margin:4px 0 6px; }
+.askmp { margin:8px 0 0; }
 .feelmore { margin:-6px 0 12px; }
 .feelgroup { margin:8px 0 0; } .feelgroup-lab { margin:0 0 6px; }
 .feelmore .feelchips { margin:0 0 6px; }

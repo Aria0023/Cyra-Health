@@ -19,8 +19,8 @@ test("Learn: 'What does this mean?' beside the ring and the fertile row opens a 
   await expect(page.locator("#learn-sheet")).toHaveCount(0);
   await gotoYou(page, "Help & about");
   const card = page.locator("#you-learn");
-  await expect(card.locator(".learnrow")).toHaveCount(9);
-  await expect(card.locator(".learnrow").first()).toContainText("fertile window"); // Trying to conceive: the fertile window first
+  await expect(card.locator(".learnlist:not(.mplistrows) .learnrow")).toHaveCount(9); // the explainers (MedlinePlus topics are a second list)
+  await expect(card.locator(".learnlist:not(.mplistrows) .learnrow").first()).toContainText("fertile window"); // Trying to conceive: the fertile window first
   await card.getByRole("button", { name: /Blood glucose, CGMs and time in range/ }).click();
   await expect(page.locator("#learn-sheet")).toContainText("Ask your clinician about your targets.");
 });

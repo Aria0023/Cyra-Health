@@ -1079,3 +1079,34 @@ no interpretation, no reference ranges, no targets, no "normal / abnormal / irre
 - Text: Device readings — Nightly readings from her connected device, averaged by month on her device. Nights she marked as not usable are left out. Not interpreted; no reference ranges. / Glucose — Readings from her glucose app, as read on her device. Not interpreted; no target range. / This report has a summary of the readings from my glucose app. Is there anything in them you'd want to look at?
 - Sources: written and unit-tested, but the app passes no device or glucose-app readings to the file (docs/PRIVACY-AUDIT.md "The detailed report"). For review before they are ever turned on.
 - Status: Awaiting clinician sign-off (not in the build's output)
+
+## MedlinePlus health topic summaries (2026-12-21; src/lib/medlineplus.js, src/lib/medlineplusData.js, components/Learn.jsx)
+Owner-approved 2026-12-21. Short summaries written by the U.S. National Library of Medicine on MedlinePlus.gov health topic
+pages (public domain), copied into the app bundle at build time by `scripts/medlineplus-import.mjs` and shown word for word
+(cut at a paragraph boundary when long, with "Shortened here. The full topic is on MedlinePlus.gov."). Reached from You →
+Help & about → Learn ("Health topics from MedlinePlus"), from "More on … from MedlinePlus" under the Learn explainers
+cycle, fertile, irregular and peri, and under an answer from Ask's written library when her question names a topic (matched
+on the device). Never under an urgent answer. Free for everyone.
+
+**State of the bundled text: PLACEHOLDERS.** The build session could not reach medlineplus.gov, so no NLM text has been
+imported yet. Every topic in `src/lib/medlineplusData.js` is a placeholder ("Placeholder: this summary is waiting for the U.S.
+National Library of Medicine's text, which is added when the app is built.") with the expected title and page address,
+unconfirmed. Placeholders are listed only in QA builds (VITE_FEATURES devGallery); a shipping build lists none, so the
+section stays hidden until the import has been run. After running it, please review the imported summaries here: the text
+is NLM's, but which topics are offered, where, and how they sit beside the app's own lines is ours.
+
+Topics wanted (the import skips any without an English MedlinePlus health topic of that title): Menstruation; Period Pain;
+heavy bleeding (Heavy Menstrual Bleeding / Abnormal Uterine Bleeding / Vaginal Bleeding, first found); Premenstrual Syndrome;
+Endometriosis; Polycystic Ovary Syndrome; Menopause; Hot Flashes or Perimenopause (if a topic exists); Birth Control (general
+information; the app still says it is not a contraceptive); Pregnancy; Infertility; Iron Deficiency Anemia or Anemia;
+Insomnia; Sleep Disorders; Uterine Fibroids.
+
+The app's own lines around each summary:
+- Credit: Source: MedlinePlus.gov, U.S. National Library of Medicine
+- Under it: the page address and "Last updated <date>" (or "Text as of <date>" when the XML gives only its own date)
+- This is general information, not a diagnosis. Your clinician can tell you what it means for you.
+- Leaves Solia Health and opens medlineplus.gov in your browser. MedlinePlus sees that visit; nothing from your log is sent.
+- Solia Health isn't affiliated with or endorsed by the National Library of Medicine.
+- List lead: Short summaries from the U.S. National Library of Medicine, built into the app. Reading one sends nothing.
+- Placeholder note (QA builds only): Not the real summary yet. The National Library of Medicine's text replaces this when the app is built.
+- Status: Awaiting clinician sign-off (placement and app lines now; the imported text once imported)

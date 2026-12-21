@@ -82,6 +82,7 @@ import { HelpCard, FeedbackSheet } from "./components/Feedback.jsx";
 import { helpItems, sendFeedback, SUPPORT_EMAIL, FEEDBACK_COPY } from "./lib/feedback.js";
 import { BUILD_STAMP, PLAN_COPY } from "./lib/about.js";
 import { learnFor } from "./lib/learn.js";
+import { medlineFor } from "./lib/medlineplus.js";
 import { cleanPartnerShare, partnerReminderAt, PARTNER_COPY } from "./lib/partner.js";
 import { shareText } from "./lib/files.js";
 import { DevicesSheet, DevicesHomeCard } from "./components/Devices.jsx";
@@ -3476,7 +3477,7 @@ export default function CyraDemo() {
       account={ACCOUNTS_HERE ? { can: ACCOUNTS.available(), acct: cloudAccount.acct, sync: cloudSync, todayIso, onCreate: () => setAcctSheet("create"), onSignIn: () => setAcctSheet("signin"), onBackup: () => backupToCloud(), onSignOut: signOut, onDelete: deleteAccount, onUseBackup: resolveUseBackup, onKeepDevice: resolveKeepDevice, onPro: () => setProOpen(true) } : null}
       dataSources={SOURCES_HERE || sourcesModel.rows.length ? <DataSourcesCard m={sourcesModel} busy={wearBusy} onDevices={openDevices} onConnect={connectWear} onPause={pauseSource} onDisconnect={disconnectAny} onPrefer={preferSource} onDemo={setDemo} /> : null}
       partner={partnerShown ? <PartnerCard onOpen={() => setPartnerOpen(true)} /> : null}
-      learn={<LearnCard items={learnFor({ stage, ttc, meno: isMeno })} onOpen={openLearn} />}
+      learn={<LearnCard items={learnFor({ stage, ttc, meno: isMeno })} topics={medlineFor({ stage, ttc, meno: isMeno, pcos: pcosHere })} onOpen={openLearn} />}
       homeCards={{ ask: !askCardOff, setAsk: (on) => { setAskCardOff(!on); ping(on ? ASK_COPY.shown : ASK_COPY.hidden); } }}
       care={FEATURES.shop ? <ShopEntryCard onOpen={() => openShop(null)} taps={shopTapsNow} /> : null}
       help={<HelpCard items={helpItems({ trialGate: TRIAL_GATE, native: isNative(), server: hasServer(), wearables: FEATURES.wearables, deviceSync: FEATURES.deviceSync, accounts: ACCOUNTS_HERE })} canSend={hasServer()} onOpen={setFeedbackKind} supportEmail={SUPPORT_EMAIL} extra={appCfg?.helpLines || []} />} />
