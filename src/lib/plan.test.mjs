@@ -11,10 +11,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1");
 
 test("FREE_PLAN is the D1 entitlements object", () => {
-  assert.deepEqual(FREE_PLAN, { tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, detailedReport: false });
+  assert.deepEqual(FREE_PLAN, { tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, detailedReport: false, insightsPlus: false });
   assert.ok(Object.isFrozen(FREE_PLAN));
   assert.equal(PLAN, FREE_PLAN);
-  assert.deepEqual([...PLAN_FEATURES], ["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "detailedReport"]);
+  assert.deepEqual([...PLAN_FEATURES], ["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "detailedReport", "insightsPlus"]);
   assert.ok(Object.isFrozen(PLAN_FEATURES));
 });
 
@@ -136,5 +136,10 @@ test("the detailed report is part of Pro (and of the QA unlock), never of the fr
   assert.equal(can("detailedReport", { ...FREE_PLAN, detailedReport: "yes" }), false, "fails closed");
   assert.equal(can("detailedReport", PRO_PLAN), true);
   assert.equal(can("detailedReport", DEV_PRO_PLAN), true);
+  // What's affecting me (2026-12-21): Pro, fails closed
+  assert.equal(can("insightsPlus"), false);
+  assert.equal(can("insightsPlus", { ...FREE_PLAN, insightsPlus: 1 }), false);
+  assert.equal(can("insightsPlus", PRO_PLAN), true);
+  assert.equal(can("insightsPlus", DEV_PRO_PLAN), true);
   for (const p of [FREE_PLAN, PRO_PLAN, DEV_PRO_PLAN]) { assert.equal(can("pdfExport", p), true); assert.equal(p.pdfExportsPerMonth, null); }
 });

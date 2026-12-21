@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import {
   detailedModel, detailedPdf, detailedTexts, periodRange, monthsIn, starterQuestions, periodLabel,
   PERIODS, DEFAULT_PERIOD, DETAILED_TITLE, DETAILED_COPY, VALUES_LINE, NO_CYCLES_HERE, CYCLE_DAY_NOTE, MEDS_NOTE, DEVICE_NOTE, GLUCOSE_NOTE, PCOS_LAB_NOTE, POTS_NOTE,
-  QUESTIONS_HEAD, Q_FOLLOW_UP, STARTERS_MAX, SYM_ROWS, detailedFooter, QUESTIONS_MAX,
+  QUESTIONS_HEAD, Q_FOLLOW_UP, STARTERS_MAX, SYM_ROWS, detailedFooter, QUESTIONS_MAX, PATTERNS_HEAD, Q_HRT, ASK_RULES,
 } from "./detailedReport.js";
 import { PdfDoc } from "./pdf.js";
 import { addDays } from "./engine.js";
@@ -108,7 +108,7 @@ test("cover: stage, period covered, days logged, days logged by month, what is i
   assert.deepEqual(m.cover.byMonth.rows.map((r) => r[0]), ["Sep '26", "Oct", "Nov", "Dec"]);
   assert.equal(m.cover.byMonth.rows.reduce((a, r) => a + Number(r[1]), 0), inWin);
   assert.deepEqual(m.cover.byMonth.rows.map((r) => r[2]), ["27", "31", "30", "3"]);
-  assert.deepEqual(m.cover.contents, ["Cycles", "Symptoms", "Sleep, mood and movement", "Medicines and supplements", QUESTIONS_HEAD]);
+  assert.deepEqual(m.cover.contents, ["Cycles", "Symptoms", "Sleep, mood and movement", "Medicines and supplements", "Patterns worth discussing", QUESTIONS_HEAD]);
   assert.equal(m.cover.values, VALUES_LINE);
   assert.equal(m.files.pdf, "solia-health-detailed-2026-12-03.pdf");
   assert.equal(m.enough, true);
@@ -265,7 +265,7 @@ test("module sections only where that module is on: PCOS, POTS, glucose", () => 
   assert.equal(base({ glucose: { ...glucose, apps: [] } }).glucose, null, "no glucose app connected");
   assert.equal(base({ glucose: { apps: ["libre"], days: {} } }).glucose.none, "No glucose readings in this period.");
   const all = base({ pcosOn: true, pots, glucose });
-  assert.deepEqual(all.cover.contents.slice(4, 7), ["PCOS", "POTS", "Glucose"]);
+  assert.deepEqual(all.cover.contents.slice(5, 8), ["PCOS", "POTS", "Glucose"]);
 });
 
 test("each life stage: cycles are skipped honestly where they are not tracked", () => {
@@ -320,15 +320,18 @@ test("questions to ask: starters from the counts, each a question; her edited li
   const m = base({ months: 6, pcosOn: true, glucose: { apps: ["dexcom"], days: { [TODAY]: { n: 1, min: 90, max: 90, mean: 90, last: 90, lastAt: "08:00" } } } });
   assert.ok(m.starters.length <= STARTERS_MAX);
   assert.equal(m.starters[m.starters.length - 1], Q_FOLLOW_UP);
-  assert.match(m.starters[0], /^I logged hot flashes on \d+ of the \d+ days I logged between Jun 4 and Dec 3, 2026\. What could be behind it\?$/);
-  assert.equal(m.starters[1], "My cycles in this period ranged from 28 to 40 days. What do you make of that range?");
-  assert.equal(m.starters[2], "2 of my 4 complete cycles in this period were longer than 35 days. What does that mean for me?");
-  assert.match(m.starters[3], /^I marked \d+ rough nights in this period\. Could we talk about my sleep\?$/);
+  // rule-based first (docs/plans/pro-insights.md): pain that limits days, the perimenopause range, hot flashes, sleep
+  assert.equal(m.starters[0], "I logged cramps as moderate or strong on 20 days in this period. Could it be endometriosis, and how would we check?");
+  assert.equal(m.starters[1], "My cycles have ranged from 28 to 40 days. Could I be in perimenopause, and what does that mean for me?");
+  assert.equal(m.starters[2], "Am I a candidate for hormone therapy? If not, what non-hormonal options would you consider?");
+  assert.match(m.starters[3], /^I marked \d+ rough nights in this period\. Could I be referred for CBT-I(, and are my night sweats part of why I'm not sleeping)?\?$/);
+  assert.equal(m.starters.length, STARTERS_MAX);
   for (const q of m.starters) assert.match(q, /\?$/, q);
   assert.deepEqual(m.questions, m.starters, "untouched: the starters print");
   const few = base({ meds: [MEDS[0]], days: fixture().map((e) => ({ ...e, sleepQ: "good", sym: { hf: 1 } })), months: 1 });
-  assert.deepEqual(few.starters.slice(1), ["This report lists one thing I'm taking or trying. Could we go through it together?", Q_FOLLOW_UP]);
-  const g = base({ glucose: { apps: ["dexcom"], days: { [TODAY]: { n: 1, min: 90, max: 90, mean: 90, last: 90, lastAt: "08:00" } } }, meds: [] });
+  assert.deepEqual(few.starters.slice(-2), ["This report lists one thing I'm taking or trying. Could we go through it together?", Q_FOLLOW_UP]);
+  // (with fewer counts to raise, so the rule-based questions leave room for it)
+  const g = base({ glucose: { apps: ["dexcom"], days: { [TODAY]: { n: 1, min: 90, max: 90, mean: 90, last: 90, lastAt: "08:00" } } }, meds: [], stage: "periods", stageName: "My Cycle", days: fixture().map((e) => ({ ...e, sleepQ: "good", flow: null, sym: { hda: 1 } })) });
   assert.ok(g.starters.includes("This report has a summary of the readings from my glucose app. Is there anything in them you'd want to look at?"));
   // her list: tidied, capped, repeats and empties dropped; an empty list prints the "none" line
   const mine = base({ questions: ["  Is HRT   an option?  ", "", "Is HRT an option?", "Second"] });
@@ -454,10 +457,15 @@ test("the Pro sheet: the report is a real Pro line wherever she has the Report s
   const planned = /export const PRO_PLANNED = Object\.freeze\(\[([^\]]*)\]\)/.exec(src)[1];
   assert.ok(!/PDF|report/i.test(planned), "not listed as planned any more");
   assert.equal(planned.split('", "').length, 2);
-  assert.ok(src.includes('export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(report ? [PRO_REPORT] : []), ...(cloud ? [PRO_CLOUD] : [])];'), "needs no server: listed with or without the AI lines, only where the Report screen exists");
+  assert.ok(src.includes('export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(cloud ? [PRO_CLOUD] : [])];'), "needs no server: listed with or without the AI lines, only where the Report screen exists (2026-12-21: What's affecting me with it)");
+  const ins = /export const PRO_INSIGHTS = Object\.freeze\(\[("[^\]]*")\]\)/.exec(src)[1];
+  assert.match(ins, /^"chart", "What's affecting me", "/);
+  assert.ok(!BANNED.test(ins));
+  assert.ok(src.includes("every pattern card in What you're learning"), "the free promise names what stays free");
   const line = /export const PRO_REPORT = Object\.freeze\(\[("[^\]]*")\]\)/.exec(src)[1];
   assert.match(line, /^"clipboard", "A detailed doctor report", "/);
   assert.match(line, /Made on this device; nothing is sent to make it\. Part of Pro, never a separate charge\."$/);
+  assert.match(line, /patterns worth discussing/);
   assert.ok(!BANNED.test(line));
   assert.ok(src.includes("proAddsFor(ai, cloud, gateOn, report)"));
   const app = readFileSync(join(SRC, "..", "App.jsx"), "utf8");
@@ -476,4 +484,54 @@ test("files she makes never include readings from a connected device or health a
   assert.ok(!m.cover.contents.some((c) => /Device|Glucose/.test(c)));
   assert.ok(!/DEVICE READINGS|GLUCOSE/.test(latin1(detailedPdf(m, PdfDoc))));
   for (const t of Object.values(DETAILED_COPY)) if (typeof t === "string") assert.ok(!/\b(watch|ring|device readings?|glucose)\b/i.test(t), t);
+});
+
+/* ---------- Pro "What's affecting me" in the report (2026-12-21, docs/plans/pro-insights.md) ---------- */
+test("patterns worth discussing: the same items and wording as the Patterns tab, in her voice, printable", async () => {
+  const { insightsDemo } = await import("../dev/insightsDemo.js");
+  const { affectingModel } = await import("./affecting.js");
+  const today = TODAY;
+  const d = insightsDemo(today);
+  const ids = ["crm", "hda", "blo", "mood", "ten", "acn", "bak", "nau", "cra", "lib", "eng"];
+  const m = detailedModel({ days: d.days, stage: "periods", stageName: "My Cycle", today, months: 6, meds: d.meds, medLog: d.medLog, bodyLog: d.bodyLog, moodLog: d.moodLog, symIds: ids });
+  const app = affectingModel({ entries: d.days, ids, stage: "periods", stageName: "My Cycle", todayIso: today, moodLog: d.moodLog, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog });
+  assert.ok(m.patterns.items.length >= 3);
+  assert.deepEqual(m.patterns.items.map((x) => x.sentence), app.items.slice(0, 5).map((x) => x.report), "the same items, in the same order");
+  assert.equal(m.patterns.note, "These are associations in her own log, not a diagnosis.");
+  assert.ok(m.cover.contents.includes(PATTERNS_HEAD));
+  checkWording(m);
+  // questions: heavy flow and pain first (reused wording), then her strongest pattern as a question
+  assert.match(m.starters[0], /^I logged heavy flow or flooding on \d+ days in this period\. Could we check a blood count and iron, and which treatment options fit my situation\?$/);
+  assert.match(m.starters[1], /^I logged cramps as moderate or strong on \d+ days in this period\. Could it be endometriosis, and how would we check\?$/);
+  assert.ok(m.starters.some((q) => /^In my log, .+ What could be behind that\?$/.test(q)), m.starters.join(" | "));
+  assert.equal(m.starters[m.starters.length - 1], Q_FOLLOW_UP);
+  const s = latin1(detailedPdf(m, PdfDoc));
+  assert.ok(s.includes("(PATTERNS WORTH DISCUSSING)"));
+  assert.ok(s.includes("These are associations in her own log, not a diagnosis."));
+  assert.ok(!detailedTexts(m).some(pdfLossy), "every string prints");
+  // thin: the "not yet" line; Pregnancy: no section at all
+  const thin = detailedModel({ days: d.days.slice(-10), stage: "periods", stageName: "My Cycle", today });
+  assert.equal(thin.patterns.none, "Not enough information yet for patterns worth discussing.");
+  assert.ok(latin1(detailedPdf(thin, PdfDoc)).includes("Not enough information yet for patterns worth discussing."));
+  const preg = detailedModel({ days: [{ date: today, sym: { nau: 2 } }], stage: "preg", stageName: "Pregnancy", today });
+  assert.equal(preg.patterns, null);
+  assert.ok(!preg.cover.contents.includes(PATTERNS_HEAD));
+});
+
+test("rule-based questions: thresholds, reused wording, and the CBT-I night-sweats variant", () => {
+  const rows = { range: { from: "2026-09-04", to: TODAY }, symptoms: { rows: [], logged: 0 }, cycles: { shown: true, stats: { n: 3, min: 26, max: 35, spread: 9, long: 0 } }, daily: { sleepRough: 9 }, meds: { rows: [] }, pcos: null, glucose: null };
+  const q = (o) => starterQuestions({ ...rows, ...o });
+  assert.deepEqual(q({ peri: true, signals: { crmStrong: 6, heavy: 1, flood: 1, hfDays: 8, nsDays: 3 } }), [
+    "I logged heavy flow or flooding on 1 day in this period. Could we check a blood count and iron, and which treatment options fit my situation?",
+    "I logged cramps as moderate or strong on 6 days in this period. Could it be endometriosis, and how would we check?",
+    "My cycles have ranged from 26 to 35 days. Could I be in perimenopause, and what does that mean for me?",
+    Q_HRT,
+    "I marked 9 rough nights in this period. Could I be referred for CBT-I, and are my night sweats part of why I'm not sleeping?",
+    Q_FOLLOW_UP,
+  ]);
+  const under = q({ peri: false, daily: { sleepRough: 7 }, signals: { crmStrong: 5, heavy: 2, flood: 0, hfDays: 20, nsDays: 0 } });
+  assert.ok(!under.some((x) => /endometriosis|blood count|hormone therapy|CBT-I|perimenopause/.test(x)), under.join(" | "));
+  assert.ok(under.includes("My cycles in this period ranged from 26 to 35 days. What do you make of that range?"));
+  assert.ok(under.includes("I marked 7 rough nights in this period. Could we talk about my sleep?"));
+  assert.deepEqual(ASK_RULES, { crampsStrong: 6, heavyDays: 3, spread: 7, hfDays: 8, roughNights: 8, sweatsDays: 3 });
 });

@@ -120,6 +120,24 @@ Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js
 - Without Pro, Patterns → Report shows one card line and "See Pro" (the same sheet as every other Pro part): no
   interruption, no countdown. During the free week it follows the plan, like the other Pro features.
 
+## 1f. Owner decision 2026-12-21: Pro sells deeper on-device insight, not more AI
+
+- Pro adds value that costs nothing per user and never leaves the phone. **What's affecting me** (`plan.js`
+  `insightsPlus`, `src/lib/affecting.js`, `components/patterns/AffectingCard.jsx`) sits on Patterns under "What you're
+  learning" (no new tab): cycle-timed symptom patterns counted per cycle over her last 6 cycles, next-day links over 90
+  days (sleep, rough nights, movement, what she's trying, hot flashes → the next night) and "What's changed lately" (her
+  last 3 cycles against the 3 before). Named minimum counts, a chance guard across everything checked, "lined up with"
+  wording, never a cause, a grade or advice; "Not enough information yet." when the log is thin. Rules and wording:
+  docs/plans/pro-insights.md.
+- The detailed report (§1e) gains "Patterns worth discussing" (the same model, her voice) and rule-based "Questions to
+  ask" (endometriosis, heavy flow, perimenopause range and hormone therapy, CBT-I). The free one-page PDF is unchanged.
+- Without Pro: one calm card on Patterns, its line, the Pro chip and "See what Pro adds" (the Pro sheet). Her data is not
+  read to make it and nothing is hinted at. No new storage key; nothing is sent.
+- Every free pattern card stays free: the Pro sheet's free line now says "every pattern card in What you're learning"
+  (it said "every pattern Solia Health finds", which stopped being literally true). The Pro sheet lists, in order: keep
+  logging (with the free week), What's affecting me, the detailed report, then the AI parts and backup where built. The
+  website's "What Pro adds" lists "What's affecting me: deeper patterns from your log" (docs/plans/website-claims.md).
+
 ## 2. The free core, forever
 
 A feature that ships free stays free.

@@ -30,6 +30,9 @@
  * @property {boolean} detailedReport the detailed report (2026-12-03, lib/detailedReport.js): a multi-page PDF over 1 to 12
  *   months, made on the device like the free Appointment PDF, which stays free and unlimited. Part of Pro, never a separate
  *   charge; it needs no server and no build flag, and sends nothing.
+ * @property {boolean} insightsPlus "What's affecting me" (2026-12-21, lib/affecting.js, docs/plans/pro-insights.md): deeper
+ *   patterns on Patterns (cycle-timed, next-day links, what's changed lately) and the detailed report's "Patterns worth
+ *   discussing", worked out on the device. Part of Pro; no server, no build flag, nothing sent or stored.
  */
 /**
  * How many PDF files were made in a month. Recorded only while a limit is configured.
@@ -39,20 +42,20 @@
  */
 
 /** @type {Readonly<Plan>} */
-export const FREE_PLAN = Object.freeze({ tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, detailedReport: false });
+export const FREE_PLAN = Object.freeze({ tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, detailedReport: false, insightsPlus: false });
 /** The plan this build runs on unless a dev unlock applies (planFor). */
 export const PLAN = FREE_PLAN;
 /** The dev/QA unlock (dev flag proDev): Pro's in-app parts on, with the free plan's PDF rule. cloudBackup on too (calm R9;
     it still needs the build's cloudBackup flag and a server, so QA tests the account against a local backend). */
-export const DEV_PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro-dev", aiPatternReports: true, extraCustomisation: true, aiChat: true, cloudBackup: true, aiEvidence: true, aiMealPhotos: true, detailedReport: true });
+export const DEV_PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro-dev", aiPatternReports: true, extraCustomisation: true, aiChat: true, cloudBackup: true, aiEvidence: true, aiMealPhotos: true, detailedReport: true, insightsPlus: true });
 /** What a Pro purchase unlocks (calm R8). The basic PDF stays free and unlimited. Calm R9: cloudBackup (the optional
     account's encrypted backup, the first paid server feature: docs/MONETIZATION.md D3) is part of Pro; it also needs the
     build's cloudBackup flag and a server with the backup module (lib/cloudBackup.js). */
-export const PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro", aiPatternReports: true, extraCustomisation: true, aiChat: true, cloudBackup: true, aiEvidence: true, aiMealPhotos: true, detailedReport: true });
+export const PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro", aiPatternReports: true, extraCustomisation: true, aiChat: true, cloudBackup: true, aiEvidence: true, aiMealPhotos: true, detailedReport: true, insightsPlus: true });
 /** The plan for this build's dev flags ({ proDev }) and whether a store purchase of Pro is owned (`owned`, from
     lib/purchase.js; only a real true counts): DEV_PRO_PLAN when proDev is on, PRO_PLAN when owned, else PLAN. */
 export const planFor = (devFlags = {}, owned = false) => (devFlags && devFlags.proDev === true ? DEV_PRO_PLAN : owned === true ? PRO_PLAN : PLAN);
-export const PLAN_FEATURES = Object.freeze(["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "detailedReport"]);
+export const PLAN_FEATURES = Object.freeze(["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "detailedReport", "insightsPlus"]);
 
 /** Whether `feature` is available on `plan`. The PDF export is free core (off only when a plan
     allows 0); the paid extensions need an explicit true; anything else is false (fails closed).
@@ -66,7 +69,8 @@ export function can(feature, plan = PLAN) {
     case "aiChat":
     case "aiEvidence":
     case "aiMealPhotos":
-    case "detailedReport": return plan[feature] === true;
+    case "detailedReport":
+    case "insightsPlus": return plan[feature] === true;
     default: return false;
   }
 }
