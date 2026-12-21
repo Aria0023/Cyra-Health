@@ -210,6 +210,13 @@ export default function RegisterScreen({ reg, setReg, regStep, setRegStep, regTo
           <input className="inp" type="date" aria-labelledby={labId("due")} min={b.min} max={b.max} value={reg.dueDate} onChange={(e) => rup("dueDate", e.target.value)} />
           <p className="rfoot">{t("onb.notSureYetLeaveIt")}</p>
           <DueFromPeriod idp="reg-due" todayIso={localDay()} onDue={(d) => rup("dueDate", d)} />
+          {/* A Clue download holds her due date (2026-12-21, lib/importHistory.js readDownload): offered while the field is empty. */}
+          {history && (
+            <>
+              <button type="button" className="ghostbtn quiet" aria-expanded={histOpen} aria-controls="reg-history" onClick={() => setHistOpen((v) => !v)}>{t("imp.onbToggle")}</button>
+              <div id="reg-history" className="plaincard reghistory" hidden={!histOpen}>{histOpen && <ImportHistory {...history} idp="reg-imp" level={2} due={{ wanted: !reg.dueDate, onSet: (d) => rup("dueDate", d) }} />}</div>
+            </>
+          )}
         </>
       )}
 
