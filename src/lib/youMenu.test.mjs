@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { YOU_PAGES, YOU_VIEWS, isYouPage, youPageOf, youRowId, SECTION_PAGE, pageOfSection } from "./youMenu.js";
+import { YOU_PAGES, YOU_VIEWS, isYouPage, youPageOf, youRowId, SECTION_PAGE, pageOfSection, upgradeShown } from "./youMenu.js";
 import { parseRoute, routeOf, tabOf, segmentOf, viewForTab, TABS } from "./routes.js";
 
 test("the menu: seven rows, Privacy & your data second, Solia Health's AI its own row", () => {
@@ -62,4 +62,9 @@ test("Upgrade to Pro (upgrade-enterprise Task 1): shown unless she owns Pro; the
   // it sits above the rows and opens the same Pro sheet (onPro), never a checkout of its own
   assert.ok(you.indexOf('id="you-upgrade"') > 0 && you.indexOf('id="you-upgrade"') < you.indexOf('className="youmenu-nav"'));
   assert.match(you, /id="you-upgrade"[^>]*aria-haspopup="dialog" onClick=\{onPro\}/);
+});
+
+test("Upgrade to Pro is hidden in a test build where Pro is already unlocked", () => {
+  assert.equal(upgradeShown({ owned: false, test: true }), false);
+  assert.equal(upgradeShown({ owned: false }), true);
 });

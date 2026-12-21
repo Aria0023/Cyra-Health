@@ -73,8 +73,11 @@ const known = (w) => FEATURE_NAMES.find((n) => n.toLowerCase() === w.toLowerCase
                   off; "all" turns it on, so the harness builds test the unlocked paths. Nothing is bought or sent.
      trialGate  → turns on the free-week gate (lib/trial.js) in a build with no connected store: QA and the e2e harness,
                   and the web once Pro can be bought there. Phone builds with a connected store have the gate anyway.
-                  proDev never opens the gate: only a real purchase or the free week does. */
-export const DEV_FLAG_NAMES = Object.freeze(["devGallery", "proDev", "trialGate"]);
+                  proDev never opens the gate: only a real purchase or the free week does.
+     proPreview → the owner's preview site (2026-12-21, solia-preview on Render): proDev, and the header chip says
+                  "Pro · test" and "Upgrade to Pro" is hidden, so she sees Pro as a customer would. Separate from proDev
+                  so the e2e builds (proDev) keep testing the Free chip and the upgrade path. Never in a shipping build. */
+export const DEV_FLAG_NAMES = Object.freeze(["devGallery", "proDev", "trialGate", "proPreview"]);
 const devWord = (w) => DEV_FLAG_NAMES.some((n) => n.toLowerCase() === w.toLowerCase());
 
 /** raw VITE_FEATURES → a fresh plain object with every flag (dev words are ignored here). */
@@ -98,7 +101,9 @@ export function unknownFeatures(raw) {
 export function parseDevFlags(raw) {
   const list = raw == null ? [] : words(raw);
   const all = list.some((w) => w.toLowerCase() === "all");
-  return Object.fromEntries(DEV_FLAG_NAMES.map((n) => [n, all || list.some((w) => w.toLowerCase() === n.toLowerCase())]));
+  const out = Object.fromEntries(DEV_FLAG_NAMES.map((n) => [n, all || list.some((w) => w.toLowerCase() === n.toLowerCase())]));
+  if (out.proPreview) out.proDev = true; // the preview is Pro unlocked
+  return out;
 }
 
 /* Owner settings (2026-11-25, docs/plans/upgrade-enterprise.md Task 2; backend settings module, GET /api/app-config): the

@@ -34,3 +34,10 @@ test("the badge's words fit two short lines", () => {
   assert.deepEqual(badgeLines("Guest"), ["Guest"]);
   assert.deepEqual(badgeLines("Pro"), ["Pro"]);
 });
+
+test("a test build with Pro unlocked (proDev) says Pro · test, never Free; owning Pro still wins", () => {
+  assert.equal(planBadge({ test: true }).label, "Pro \u00b7 test");
+  assert.equal(planBadge({ test: true }).key, "pro");
+  assert.equal(planBadge({ owned: true, test: true }).label, "Pro");
+  assert.equal(planBadge({}).label, "Free");
+});

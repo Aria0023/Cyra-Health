@@ -35,8 +35,9 @@ export const SECTION_PAGE = Object.freeze({
   "you-appearance": "youapp", "you-language": "youapp", "you-voice": "youapp", "you-tour": "youapp", "you-home-cards": "youapp",
   "you-help": "youhelp", "you-learn": "youhelp", "you-shop": "youhelp", "you-about-legal": "youhelp",
 });
-/** Whether You shows "Upgrade to Pro": only while she does not own Pro (a guest sees it too; the Pro sheet handles guests). */
-export const upgradeShown = ({ owned = false } = {}) => owned !== true;
+/** Whether You shows "Upgrade to Pro": only while she does not own Pro (a guest sees it too; the Pro sheet handles guests),
+    and never in the owner's preview build where Pro is already unlocked (dev flag proPreview, 2026-12-21). */
+export const upgradeShown = ({ owned = false, test = false } = {}) => owned !== true && test !== true;
 
 /** The view that holds a card id ("you-plan" → "youplan"); null for an unknown id. */
 export const pageOfSection = (sectionId) => SECTION_PAGE[sectionId] || null;
