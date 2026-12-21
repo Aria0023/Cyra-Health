@@ -1391,6 +1391,27 @@ Always display: this is the standard low-risk schedule; the provider's plan gove
 label, note, when? }] }`), read by MilestonesScreen, `engine.roadmapAdvice()` and the pregnancy Home insight ("Next up on
 your care roadmap: {label} around week {from}", the first item with `from >= week` and `from <= 42`).
 
+**Her own marks (2026-12-21, `src/lib/schedule.js`; owner request).** No item is ever marked done by the week. Each
+item has a stable `id` and a `kind` (visit, scan, test, vaccine, vitamin, habit) and opens to its note, its usual weeks,
+the dates those weeks fall on for her (`windowDates`, from her due date; none for "any week" and after-birth items or
+with no due date), "Your care team's schedule wins", and one shared control (`components/PlanActions.jsx`): **done**
+(with the day, today by default), **scheduled** (day and optional time) or **skipped** (reversible). Her mark is an
+entry in the record's `appts` list with `plan: <id>` (`status` "done" | "skip", `time` "HH:MM", all optional; older
+records stay valid), on the device and in encrypted backups only. States: done · skipped · scheduled · in window ·
+coming up (opens within 4 weeks) · **not marked** (its usual weeks have passed with no mark; calm wording, never
+"overdue") · later. Home → Appointments uses the same control in every stage: It happened / It didn't happen / change
+day or time; done and skipped entries leave Upcoming, and a skipped one can be put back.
+**Phone calendar.** "Add to my calendar" builds a standard .ics file on the device (`buildIcs`) and hands it to the
+share sheet (phone) or downloads it (web). The entry is called "Appointment" unless she ticks "Use its real name",
+because calendars sync to clouds and shared calendars; the app sends nothing. A timed entry carries no time zone.
+**Reminders (phone only, opt-in, one switch: record key `planRemind`).** `planReminders` → local notifications
+3000–3011 (`notifications.js schedulePlanReminders`): the day before anything scheduled, at her check-in reminder
+time (18:00 without one); and in pregnancy, the day an unmarked item's usual weeks begin and 3 days before they end.
+Done and skipped items never remind; the words never name the item. The web app has no such reminder (a web push
+would have to go through the server); it offers the calendar file instead.
+**Where to get it.** Only the folate item: plain text ("From a pharmacy…") and, when the Shop is on, a link to the
+Shop's pregnancy shelf (the Shop carries its own evidence and affiliate labels). Never worded as advice.
+
 **Derived advice rule.** `roadmapAdvice(week)` (pure, `src/lib/engine.js`, tested in `milestones.test.mjs`): with
 `open` = items whose window holds the week and `next` = the first item whose `from` is later (and ≤ 42, so the
 postpartum items never "open at week 43"): open → "You're at week {w}: {open[0].label} is in its window now[, and

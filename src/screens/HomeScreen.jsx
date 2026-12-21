@@ -1,4 +1,6 @@
 import { APPT_KINDS, apptKindLabel } from "../lib/dayMore.js";
+import PlanActions from "../components/PlanActions.jsx";
+import { PLAN_COPY, setAppt, calendarEvent, roadmapItem, timeLabel, skippedAppts } from "../lib/schedule.js";
 import { SAVED_LINE } from "../lib/saved.js";
 import { fmt } from "../lib/engine.js";
 import { SOURCES, SOURCES_HERE, DEMO_WEARABLES } from "../lib/wearables.js";
@@ -68,7 +70,7 @@ export default function HomeScreen({
   recap, showRecap, setShowRecap,
   showWear, setShowWear, wearSources, terraOffCount = 0, terraRow = true, connectWear, disconnectWear, wearConfirm, setWearConfirm, wearBusy, wearData, wAvg,
   showMeds, setShowMeds, meds, medLog, medEffects, setMedLog, newMed, setNewMed, setMeds, ping,
-  showAppts, setShowAppts, upcoming, past, daysUntil, setAppts, newAppt, setNewAppt,
+  showAppts, setShowAppts, upcoming, past, daysUntil, setAppts, newAppt, setNewAppt, appts = [], onCalendar,
   showJournal, setShowJournal, journal, jDraft, setJDraft, setJournal,
   potsCard = null,
   installTip = null,
@@ -82,6 +84,7 @@ export default function HomeScreen({
   const connectedCount = Object.values(wearSources).filter((w) => w && !w.pending).length;
   const allDemo = wearData.length > 0 && wearData.every((r) => r.demo);
   const [picking, setPicking] = useState(false);
+  const [apptOpen, setApptOpen] = useState(null); // the appointment whose options are open
   // Today's line under the hero once today is logged: sleep and the two strongest symptoms, in words (no score).
   const todayLine = (() => {
     // Passive tracking S2: a confirmed auto-tracked night shows on the line even before today's check-in (no entry is written).
@@ -446,12 +449,27 @@ export default function HomeScreen({
       {showAppts && (
         <div className="bodypanel detached" id="home-appts">
           <p className="ptitle">{t("home.appointments")}</p>
-          {upcoming.map((a) => (
-            <div className="medrow" key={a.id}>
-              <div className="medinfo"><b>{a.who || apptKindLabel(a.kind) || t("home.appointment")}</b><span>{a.who && apptKindLabel(a.kind) ? `${apptKindLabel(a.kind)} · ` : ""}{fmt(a.date)} {t("home.in")} {daysUntil(a.date)} {t("home.day")}{daysUntil(a.date) === 1 ? "" : "s"}</span></div>
-              {daysUntil(a.date) <= 7 && stage !== "preg" && <button className="takebtn on" onClick={() => goTab("report")}>{t("home.prepReport")}</button>}
-            </div>
-          ))}
+          {upcoming.map((a) => {
+            const title = a.who || roadmapItem(a.plan)?.label || apptKindLabel(a.kind) || t("home.appointment");
+            const optOpen = apptOpen === a.id;
+            return (
+              <div key={a.id} className="apptitem">
+                <div className="medrow">
+                  <div className="medinfo"><b>{title}</b><span>{a.who && apptKindLabel(a.kind) ? `${apptKindLabel(a.kind)} · ` : ""}{fmt(a.date)}{a.time ? ` · ${timeLabel(a.time)}` : ""} {t("home.in")} {daysUntil(a.date)} {t("home.day")}{daysUntil(a.date) === 1 ? "" : "s"}</span></div>
+                  {daysUntil(a.date) <= 7 && stage !== "preg" && <button className="takebtn on" onClick={() => goTab("report")}>{t("home.prepReport")}</button>}
+                </div>
+                <button type="button" className="disclosure more" aria-expanded={optOpen} aria-controls={`appt-opt-${a.id}`} onClick={() => setApptOpen(optOpen ? null : a.id)}><span>{optOpen ? "Hide options" : `Options for ${title}`}</span><Icon name="chevron" className="chev" /></button>
+                <div id={`appt-opt-${a.id}`} hidden={!optOpen}>
+                  {optOpen && <PlanActions idp={`appt-${a.id}`} status="sched" entry={a} todayIso={todayIso}
+                    onDone={(d) => setAppts((x) => setAppt(x, a.id, { status: "done", date: d }))}
+                    onSchedule={(d, tm) => setAppts((x) => setAppt(x, a.id, { date: d, time: tm || null }))}
+                    onSkip={() => setAppts((x) => setAppt(x, a.id, { status: "skip" }))}
+                    onCalendar={onCalendar ? (named) => onCalendar(calendarEvent({ entry: a, named })) : null}
+                    words={{ done: PLAN_COPY.apptDone, skip: PLAN_COPY.apptSkip }} />}
+                </div>
+              </div>
+            );
+          })}
           {past.filter((a) => !a.note).map((a) => (
             <div className="plaincard" key={a.id} style={{ margin: "8px 0" }}>
               <b style={{ fontSize: 13.5 }}>{a.who || t("home.appointment")} · {fmt(a.date)}</b>
@@ -460,6 +478,12 @@ export default function HomeScreen({
             </div>
           ))}
           {past.filter((a) => a.note).slice(0, 3).map((a) => <div className="medrow" key={a.id}><div className="medinfo"><b>{a.who || t("home.appointment")} · {fmt(a.date)}</b><span>{a.note}</span></div></div>)}
+          {skippedAppts(appts).slice(0, 3).map((a) => (
+            <div className="medrow" key={a.id}>
+              <div className="medinfo"><b>{a.who || apptKindLabel(a.kind) || t("home.appointment")} · {fmt(a.date)}</b><span>{PLAN_COPY.apptSkippedHead}</span></div>
+              <button type="button" className="takebtn" onClick={() => setAppts((x) => setAppt(x, a.id, { status: null }))}>{PLAN_COPY.apptBack}</button>
+            </div>
+          ))}
           <p className="lab" style={{ margin: "10px 0 6px" }}>{t("home.addAnAppointment")}</p>
           {newAppt.note && <p className="hint apptnote" style={{ margin: "0 0 6px" }}>{t("home.for", { note: newAppt.note })}</p>}
           <input className="inp" type="date" aria-label={t("home.appointmentDate")} value={newAppt.date} onChange={(e) => setNewAppt((x) => ({ ...x, date: e.target.value }))} />
