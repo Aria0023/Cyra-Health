@@ -1109,9 +1109,25 @@ export default function CyraDemo() {
   }, [appTab, pregTab, potsOpen, logOpen]); // eslint-disable-line
   /* A card on one of You's pages, brought into view (lib/youMenu.js pageOfSection says which page holds it). */
   const openYouSection = (id) => { setYouSection(id); showView(pageOfSection(id) || "you", { head: false }); };
+  const dueJump = useRef(false);
+  const openDueDate = () => { dueJump.current = true; openYouSection("you-about"); };
   useEffect(() => {
     if (!youSection || curTab !== (pageOfSection(youSection) || "you")) return;
-    const id = requestAnimationFrame(() => { const el = document.getElementById(youSection); if (el) { el.scrollIntoView?.({ block: "start" }); el.focus?.({ preventScroll: true }); } setYouSection(null); });
+    const id = requestAnimationFrame(() => {
+      const el = document.getElementById(youSection); if (el) { el.scrollIntoView?.({ block: "start" }); el.focus?.({ preventScroll: true }); }
+      /* "Add my due date" (pregnancy Home and Body): open the folded groups the field sits in ("Your answers", then
+         "Your pregnancy") through their own toggle buttons, then put the cursor in the field. */
+      if (dueJump.current) {
+        dueJump.current = false;
+        const inp = el?.querySelector("[data-due]");
+        if (inp) {
+          const panels = []; for (let p = inp.closest(".bodypanel"); p; p = p.parentElement?.closest(".bodypanel")) panels.unshift(p);
+          for (const p of panels) if (p.hidden) [...document.querySelectorAll("button[aria-controls]")].find((b) => b.getAttribute("aria-controls") === p.id)?.click();
+          requestAnimationFrame(() => { inp.scrollIntoView?.({ block: "center" }); inp.focus?.({ preventScroll: true }); });
+        }
+      }
+      setYouSection(null);
+    });
     return () => cancelAnimationFrame(id);
   }, [youSection, curTab]);
   /* Calm R7: the header's sliders button on the You tab opens You → Devices & reminders at its Check-ins card (the sheet
@@ -3131,6 +3147,8 @@ export default function CyraDemo() {
   const weeklyShown = can("aiPatternReports", planLive) && FEATURES.ai && hasServer() && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null;
   const homeView = (
     <HomeScreen
+      onAddDue={openDueDate}
+      remind={planRemind} onRemind={setPlanReminders}
       askCard={askCardOff ? null : <AskSoliaCard m={askNow} onAsk={(q) => askTo("chat", q)} onEvidence={(q) => askTo("evidence", q)} onTurnOn={openYouAi} onPlans={() => setProOpen(true)} plansLabel={STORE.available ? PLAN_COPY.seePlans : PLAN_COPY.see} onCreate={() => setCreateOpen(true)} createLabel={GUEST_COPY.create} onHide={() => { setAskCardOff(true); ping(ASK_COPY.hidden); focusSel(["#quicklog-t"]); }} />}
       aiWriteUp={weeklyShown ? <WriteUpHomeCard last={weeklyShown} onOpen={() => { pendingFocus.current = ["#ai-writeup .aiout", ".viewpanel main h1"]; showView("patterns", { head: true }); }} /> : null}
       guest={guest === "in" && guestNoteNow ? { line: GUEST_COPY.line(guestWhen, TRIAL_GATE), story: null, createLabel: GUEST_COPY.create, hideLabel: GUEST_COPY.hide, onCreate: () => setCreateOpen(true), onHide: () => { setGuestNoteNow(false); ping(GUEST_COPY.hidden); } } : null}
@@ -3641,7 +3659,7 @@ export default function CyraDemo() {
         {stage === "preg" ? (
           <>
             {pregIs("today") && (
-              <PregTodayScreen onPots={potsTab ? () => openPots() : null} pregWeek={pregWeek} pregNow={pregNow} onAddDue={() => openYouSection("you-about")} kickRun={editDate ? null : kickRun} onKickStart={startKickRun} onKickStop={stopKickRun} onKickUndo={undoKick} kickSessions={kickSessions} scoreMeter={scoreMeter} draft={draft} setDraft={setDraft} symMap={symMap} scaleSection={scaleSection} bodySection={bodySection} kicks={kicks} onKick={addKick} setPregLog={setPregLog} todayIso={todayIso} editDate={editDate} onEndEdit={endEdit} savedToday={savedToday} yesterdayIso={yesterdayIso} yesterdayLogged={yesterdayLogged} anyLogged={Object.keys(pregLog).length > 0} onEditDay={startEdit} symPrefs={symPrefs} setSymPrefs={setSymPrefs} dayNote={dayNote} setDayNote={setDayNote} scales={scales} odor={odor} bodyOdor={bodyOdor} ping={ping} research={FEATURES.counts && research} contribute={(entry, dateIso) => contribute([...eventsForDay("preg", entry), ...(entry.kicks > 0 ? ["kicks"] : [])], dateIso)} logTop={logTop} />
+              <PregTodayScreen onPots={potsTab ? () => openPots() : null} pregWeek={pregWeek} pregNow={pregNow} onAddDue={openDueDate} kickRun={editDate ? null : kickRun} onKickStart={startKickRun} onKickStop={stopKickRun} onKickUndo={undoKick} kickSessions={kickSessions} scoreMeter={scoreMeter} draft={draft} setDraft={setDraft} symMap={symMap} scaleSection={scaleSection} bodySection={bodySection} kicks={kicks} onKick={addKick} setPregLog={setPregLog} todayIso={todayIso} editDate={editDate} onEndEdit={endEdit} savedToday={savedToday} yesterdayIso={yesterdayIso} yesterdayLogged={yesterdayLogged} anyLogged={Object.keys(pregLog).length > 0} onEditDay={startEdit} symPrefs={symPrefs} setSymPrefs={setSymPrefs} dayNote={dayNote} setDayNote={setDayNote} scales={scales} odor={odor} bodyOdor={bodyOdor} ping={ping} research={FEATURES.counts && research} contribute={(entry, dateIso) => contribute([...eventsForDay("preg", entry), ...(entry.kicks > 0 ? ["kicks"] : [])], dateIso)} logTop={logTop} />
             )}
             {pregIs("cal") && (
               <PregCalendarScreen pregWeek={pregWeek} pregNow={pregNow} dueDate={dueDate} pregLog={pregLog} dayScore={scoreDay} scoreColor={scoreColor} scoreInk={scoreInk} scoreLabel={scoreLabel} todayIso={todayIso} pregSel={pregSel} setPregSel={setPregSel} onEdit={startEdit} ping={ping} />

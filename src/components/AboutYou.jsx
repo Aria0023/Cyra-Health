@@ -31,7 +31,7 @@ export default function AboutYou({ answers, onAnswer, stage, stageName, todayIso
       {stage === "preg" && (
         <Details label="Your pregnancy">
           <p className="lab" id={id("due")}>When is your baby due? (optional)</p>
-          <input className="inp" type="date" aria-labelledby={id("due")} min={b.min} max={b.max} value={a.dueDate || ""} onChange={(e) => onAnswer("dueDate", e.target.value)} />
+          <input className="inp" type="date" data-due="" aria-labelledby={id("due")} min={b.min} max={b.max} value={a.dueDate || ""} onChange={(e) => onAnswer("dueDate", e.target.value)} />
           <p className="rfoot">Used for your week and your care roadmap.</p>
           <DueFromPeriod idp={id("duefrom")} todayIso={todayIso} onDue={(d) => onAnswer("dueDate", d)} />
         </Details>

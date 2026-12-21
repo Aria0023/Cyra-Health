@@ -149,6 +149,10 @@ export function foldLine(line) {
 const compact = (iso) => iso.replace(/-/g, "");
 const stamp = (ms) => { const d = new Date(ms); const p = (n) => String(n).padStart(2, "0"); return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}Z`; };
 
+/* The event id in the file must stay the same for the same item (so adding it again replaces the old entry) but must
+   not carry the item's name: a discreet entry would otherwise still say "tdap" in a field most calendars hide. */
+const opaque = (s) => { let h = 0x811c9dc5; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return `e${h.toString(16).padStart(8, "0")}`; };
+
 /** One calendar event as an .ics file's text, or null when the date is not a real day.
     - date only: an all-day event (endDate makes it run several days, both days included).
     - date + time: an hour-long event at that clock time. The time is written without a time zone ("floating"), so it
@@ -182,10 +186,10 @@ export const icsName = (date) => `solia-health-calendar-${date}.ics`;
     named: she asked for the real name. → the buildIcs arguments (without stampMs), or null. */
 export function calendarEvent({ entry = null, item = null, dueIso = "", named = false }) {
   const real = entry ? (entry.who || (item ? item.label : "") || (entry.plan ? roadmapItem(entry.plan)?.label : "") || entry.note || "") : item ? item.label : "";
-  if (entry && noon(entry.date)) return { uid: `appt-${entry.plan || entry.id}`, title: named && real ? real : DISCREET_TITLE, date: entry.date, time: entry.time };
+  if (entry && noon(entry.date)) return { uid: opaque(`appt-${entry.plan || entry.id}`), title: named && real ? real : DISCREET_TITLE, date: entry.date, time: entry.time };
   const w = windowDates(item, dueIso);
   if (!w) return null;
-  return { uid: `window-${item.id}`, title: named ? `${item.label} (usual window)` : DISCREET_WINDOW, date: w.from, endDate: w.to, alarm: false };
+  return { uid: opaque(`window-${item.id}`), title: named ? `${item.label} (usual window)` : DISCREET_WINDOW, date: w.from, endDate: w.to, alarm: false };
 }
 
 /* ---------- reminders (phone) ---------- */
@@ -253,6 +257,8 @@ export const PLAN_COPY = Object.freeze({
   remindLab: "Remind me on this phone",
   remindHow: "The day before anything you schedule, and when something on your roadmap comes into its usual time or is about to pass unmarked. The words on your screen never say what it is. Done and skipped items never remind.",
   remindWeb: "Reminders for these are in the phone app. Here, use \u201cAdd to my calendar\u201d.",
+  remindApptTitle: "Appointment reminders",
+  remindApptHow: "The day before anything you schedule, at your check-in reminder time. The words on your screen never say what it is. Done and set-aside entries never remind.",
   remindBlocked: "Notifications are off for Solia Health, so reminders can't be set. You can allow them in this phone's Settings.",
   remindOn: "Reminders on.",
   remindOff: "Reminders off.",

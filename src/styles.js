@@ -710,6 +710,7 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .plancal { margin-top:10px; }
 .plancheck { display:flex; align-items:center; gap:10px; min-height:44px; font-size:var(--fs-md); color:var(--ink); cursor:pointer; }
 .plancheck input { width:20px; height:20px; flex:0 0 auto; accent-color:var(--primary); }
+.apptremind { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
 .apptitem .disclosure.more { margin:0 0 6px; }
 .shelfc .linkbtn.plan { min-height:44px; margin:0 0 -10px; font-size:var(--fs-sm); }
 .rsec.tri { display:flex; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:2px solid var(--line); padding-bottom:4px; margin:14px 0 8px; } .rsec.tri.now { border-color:var(--primary); color:var(--primary-text); } .rsec.tri .tricount { letter-spacing:0; text-transform:none; font-weight:600; }

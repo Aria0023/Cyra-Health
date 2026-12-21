@@ -4,7 +4,7 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import { register } from "./lib/onboard.mjs";
-import { gotoTab } from "./lib/nav.mjs";
+import { gotoTab, openHomeMore } from "./lib/nav.mjs";
 
 const iso = (plusDays) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + plusDays); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const card = (page, name) => page.locator(".plancard", { hasText: name });
@@ -33,6 +33,7 @@ test("week 30: earlier items are 'not marked', never 'done'; done, skip and brin
   await quad.getByRole("button", { name: "Bring it back" }).click();
   await expect(quad.locator(".ppill")).toHaveText("not marked");
   // Kept after a reload
+  await page.waitForTimeout(1500); // the debounced autosave
   await page.reload();
   await gotoTab(page, "Patterns");
   await expect(card(page, "Anatomy scan").locator(".ppill")).toContainText("done");
@@ -62,6 +63,7 @@ test("schedule an item: it shows on Home → Appointments, and the calendar file
   await expect(page.locator(".planremind")).toContainText("Reminders for these are in the phone app");
   // The same entry on Home, with the same controls
   await gotoTab(page, "Home");
+  await openHomeMore(page);
   await page.getByRole("button", { name: /^Appointments/ }).click();
   const appt = page.locator("#home-appts .apptitem", { hasText: "Tdap vaccine" });
   await expect(appt).toContainText("2:30 pm");
@@ -92,11 +94,14 @@ test("no due date: weeks only, a prompt for the due date, and marks still work; 
 
 test("cycle stage: an appointment can be marked done, set aside and put back, and added to the calendar", async ({ page }) => {
   await register(page);
+  await openHomeMore(page);
   await page.getByRole("button", { name: /^Appointments/ }).click();
   const panel = page.locator("#home-appts");
   await panel.getByLabel("Appointment date").fill(iso(9));
   await panel.getByLabel("With whom (optional)").fill("Dr Lee");
   await panel.getByRole("button", { name: "Add", exact: true }).click();
+  // Every stage has the day-before reminder by its appointments; the web app says where it lives instead of a switch
+  await expect(panel.locator(".apptremind")).toContainText("Reminders for these are in the phone app");
   const appt = panel.locator(".apptitem", { hasText: "Dr Lee" });
   await appt.getByRole("button", { name: "Options for Dr Lee" }).click();
   const [dl] = await Promise.all([page.waitForEvent("download"), appt.getByRole("button", { name: "Add to my calendar" }).click()]);

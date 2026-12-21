@@ -141,12 +141,14 @@ test("foldLine: no line over 75 bytes, never splitting a character", () => {
 
 test("calendarEvent: discreet unless she asks for the real name; a window when nothing is scheduled", () => {
   const entry = { id: 5, date: "2027-01-12", time: "14:30", who: "", note: "Anatomy scan", plan: "anatomy-scan" };
-  assert.deepEqual(calendarEvent({ entry, item: item("anatomy-scan"), dueIso: DUE }), { uid: "appt-anatomy-scan", title: "Appointment", date: "2027-01-12", time: "14:30" });
+  assert.deepEqual(calendarEvent({ entry, item: item("anatomy-scan"), dueIso: DUE }), { uid: calendarEvent({ entry, item: item("anatomy-scan"), dueIso: DUE }).uid, title: "Appointment", date: "2027-01-12", time: "14:30" });
   assert.equal(calendarEvent({ entry, item: item("anatomy-scan"), named: true }).title, "Anatomy scan");
   assert.equal(calendarEvent({ entry: { id: 9, date: "2027-01-12", who: "Dr Lee", note: "" }, named: true }).title, "Dr Lee");
   assert.equal(calendarEvent({ entry: { id: 9, date: "2027-01-12", who: "", note: "" }, named: true }).title, "Appointment");
+  assert.ok(!/anatomy|scan/i.test(calendarEvent({ entry, item: item("anatomy-scan"), dueIso: DUE }).uid), "the id never carries the item name");
   const w = calendarEvent({ item: item("anatomy-scan"), dueIso: DUE });
-  assert.deepEqual(w, { uid: "window-anatomy-scan", title: DISCREET_WINDOW, date: "2026-12-29", endDate: "2027-02-01", alarm: false });
+  assert.ok(!/anatomy|scan/i.test(w.uid));
+  assert.deepEqual(w, { uid: w.uid, title: DISCREET_WINDOW, date: "2026-12-29", endDate: "2027-02-01", alarm: false });
   assert.equal(calendarEvent({ item: item("anatomy-scan"), dueIso: DUE, named: true }).title, "Anatomy scan (usual window)");
   assert.equal(calendarEvent({ item: item("anatomy-scan"), dueIso: "" }), null);
   assert.equal(icsName("2027-01-12"), "solia-health-calendar-2027-01-12.ics");

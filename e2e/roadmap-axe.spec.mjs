@@ -4,7 +4,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { register } from "./lib/onboard.mjs";
-import { gotoTab } from "./lib/nav.mjs";
+import { gotoTab, openHomeMore } from "./lib/nav.mjs";
 import { settled } from "./lib/settle.mjs";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"];
@@ -43,6 +43,7 @@ for (const scheme of ["light", "dark"]) {
     await fol.getByRole("button", { name: "Save" }).click();
     await audit(page, `Roadmap, done with where to get it ${scheme}`);
     await gotoTab(page, "Home");
+    await openHomeMore(page);
     await page.getByRole("button", { name: /^Appointments/ }).click();
     await page.locator("#home-appts .apptitem").first().getByRole("button", { name: /^Options for/ }).click();
     await audit(page, `Home appointments, options open ${scheme}`);

@@ -65,13 +65,14 @@ const SLEPT = { good: "well", fair: "so-so", poor: "poorly" };
 const delta = (a, b, goodUp = true) => { const d = b - a; if (d === 0) return <span className="flat">{t("home.unchanged")}</span>; const good = goodUp ? d > 0 : d < 0; return <span className={good ? "up" : "down"}>{d > 0 ? "+" : ""}{d}</span>; };
 
 export default function HomeScreen({
+  onAddDue = () => {},
   guest = null, acct, stage, stageName, goTab, todayIso, homeInsight, patternsCard = null, wearInsights, milestones, justReached = null, nextUp, pulse,
   todayEntry = null, scoreIds = [], scoreLabels = {},
   hero, wheel = null, tiles = [], onTile, tilePicker = null, step = null, onStep, onSkipStep, bodyRail = [], mindRail = [],
   recap, showRecap, setShowRecap,
   showWear, setShowWear, wearSources, terraOffCount = 0, terraRow = true, connectWear, disconnectWear, wearConfirm, setWearConfirm, wearBusy, wearData, wAvg,
   showMeds, setShowMeds, meds, medLog, medEffects, setMedLog, newMed, setNewMed, setMeds, ping,
-  showAppts, setShowAppts, upcoming, past, daysUntil, setAppts, newAppt, setNewAppt, appts = [], onCalendar,
+  showAppts, setShowAppts, upcoming, past, daysUntil, setAppts, newAppt, setNewAppt, appts = [], onCalendar, remind = false, onRemind = null,
   showJournal, setShowJournal, journal, jDraft, setJDraft, setJournal,
   potsCard = null,
   installTip = null,
@@ -186,7 +187,7 @@ export default function HomeScreen({
         </div>
         {wheel && <CycleWheelPanel model={wheel.model} lines={wheel.lines} sel={wheelDay} onSel={setWheelSel} onOpenDay={wheel.onOpenDay} />}
         {hero.action ? (
-          <button type="button" className="heroline" onClick={() => goTab(hero.action)}>
+          <button type="button" className="heroline" onClick={() => (hero.action === "due" ? onAddDue() : goTab(hero.action))}>
             <span className="heroline-ico" aria-hidden="true"><Icon name="calendar" size={16} /></span>
             <span className="heroline-txt"><b>{hero.line}</b><span>{hero.note}</span>{hero.note2 && <span className="heroline-more">{hero.note2}</span>}</span>
             <Icon name="arrow-right" size={16} className="heroline-go" />
@@ -503,6 +504,15 @@ export default function HomeScreen({
             </div>
           </div>
           <button className="cta" onClick={() => { if (!newAppt.date) return ping("Pick a date"); setAppts((x) => [...x, { id: Date.now(), date: newAppt.date, who: newAppt.who, note: newAppt.note || "", ...(newAppt.kind ? { kind: newAppt.kind } : {}) }]); setNewAppt({ date: "", who: "", note: "", kind: null }); ping(stage === "preg" ? "Added — it shows on Home under Coming up" : "Added — it shows on Home, with a prompt to prep your report in the week before"); }}>{t("home.add")}</button>
+          {/* The day-before reminder switch (lib/schedule.js). Pregnancy has it on the roadmap; every other stage has it here. */}
+          {stage !== "preg" && onRemind && (
+            <div className="planremind apptremind" role="group" aria-labelledby="appt-remind-lab">
+              <p className="section-lab" id="appt-remind-lab">{PLAN_COPY.remindApptTitle}</p>
+              {isNative()
+                ? <><label className="plancheck"><input type="checkbox" checked={remind} onChange={(e) => onRemind(e.target.checked)} /><span>{PLAN_COPY.remindLab}</span></label><p className="rfoot">{PLAN_COPY.remindApptHow}</p></>
+                : <p className="rfoot">{PLAN_COPY.remindWeb}</p>}
+            </div>
+          )}
         </div>
       )}
 
