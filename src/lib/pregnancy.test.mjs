@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { dueFromLmp, lmpBounds, pregProgress, weeksDaysLabel, toGoLabel, weekNote, noteSpan, WEEK_NOTES, PREG_COPY, FETAL_SOURCE_URL, isKickSession, cleanKickSessions, kickMinutes, kickSessionFrom, KICK_SESSIONS_MAX, trimesterName } from "./pregnancy.js";
+import { dueFromLmp, lmpBounds, pregProgress, weeksDaysLabel, toGoLabel, weekNote, noteSpan, WEEK_NOTES, PREG_COPY, FETAL_SOURCE_URL, isKickRun, kickAdd, kickUndo, kickStart, kickStop, kickEntry, foldKickTally, isKickSession, cleanKickSessions, kickMinutes, kickSessionFrom, KICK_SESSIONS_MAX, trimesterName } from "./pregnancy.js";
 import { pregWeekFrom, dueDateBounds } from "./onboarding.js";
 import { trimesterOf } from "./engine.js";
 import { GSYM, SYM_FAMILY } from "./constants.js";
@@ -123,4 +123,86 @@ test("timed kick count: only well-formed sessions are kept, the latest eight", (
   const many = Array.from({ length: 12 }, (_, i) => ({ at: `10:${String(i).padStart(2, "0")}`, n: 10, mins: i }));
   const kept = cleanKickSessions(many);
   assert.equal(kept.length, KICK_SESSIONS_MAX); assert.equal(kept[kept.length - 1].mins, 11);
+});
+
+/* ---------- kicks save as she taps (2026-12-21) ---------- */
+const D = "2026-12-21";
+const at9 = new Date(2026, 11, 21, 9, 5, 0).getTime();
+
+test("kicks: each tap adds one to today's tally, seeded from what the day already holds", () => {
+  assert.deepEqual(kickAdd(null, D, at9), { day: D, n: 1 });
+  assert.deepEqual(kickAdd({ day: D, n: 4 }, D, at9), { day: D, n: 5 });
+  // No tally yet, but today's entry has 6 kicks and one timed count: the tally starts from them
+  const s = { at: "08:00", n: 10, mins: 12 };
+  assert.deepEqual(kickAdd(null, D, at9, { n: 6, sessions: [s] }), { day: D, n: 7, sessions: [s] });
+  // A tally from another day is never carried into today
+  assert.deepEqual(kickAdd({ day: "2026-12-20", n: 30 }, D, at9), { day: D, n: 1 });
+});
+
+test("kicks: undo takes back one tap, never below zero, and steps a running count back too", () => {
+  assert.deepEqual(kickUndo({ day: D, n: 3 }, D), { day: D, n: 2 });
+  assert.deepEqual(kickUndo({ day: D, n: 0 }, D), { day: D, n: 0 });
+  assert.deepEqual(kickUndo(null, D), { day: D, n: 0 });
+  assert.deepEqual(kickUndo({ day: D, n: 3, run: { start: at9, n: 2 } }, D), { day: D, n: 2, run: { start: at9, n: 1 } });
+  assert.deepEqual(kickUndo({ day: D, n: 3, run: { start: at9, n: 0 } }, D), { day: D, n: 2, run: { start: at9, n: 0 } });
+});
+
+test("kicks: a timed count lives in the tally, so it survives closing the app; the tenth tap ends it", () => {
+  let t = kickStart({ day: D, n: 2 }, D, at9);
+  assert.deepEqual(t, { day: D, n: 2, run: { start: at9, n: 0 } });
+  assert.ok(isKickRun(t.run));
+  assert.equal(kickStart(t, D, at9 + 5000), t); // already running: left as it is
+  // "Closing the app": the tally goes through JSON and comes back the same
+  t = JSON.parse(JSON.stringify(t));
+  for (let i = 0; i < 9; i++) t = kickAdd(t, D, at9 + (i + 1) * 60000);
+  assert.deepEqual(t.run, { start: at9, n: 9 });
+  t = kickAdd(t, D, at9 + 14 * 60000 + 30000);
+  assert.equal(t.run, undefined);
+  assert.equal(t.n, 12);
+  assert.deepEqual(t.sessions, [{ at: "09:05", n: 10, mins: 14 }]);
+});
+
+test("kicks: stopping early keeps what was counted; stopping with nothing counted keeps nothing", () => {
+  const run = { start: at9, n: 3 };
+  assert.deepEqual(kickStop({ day: D, n: 3, run }, D, at9 + 4 * 60000), { day: D, n: 3, sessions: [{ at: "09:05", n: 3, mins: 4 }] });
+  assert.deepEqual(kickStop({ day: D, n: 0, run: { start: at9, n: 0 } }, D, at9 + 60000), { day: D, n: 0 });
+  assert.deepEqual(kickStop({ day: D, n: 5 }, D, at9), { day: D, n: 5 });
+  for (const bad of [null, [], { start: 0, n: 1 }, { start: at9, n: 10 }, { start: at9, n: -1 }, { start: "x", n: 1 }, { start: at9, n: 1.5 }]) assert.equal(isKickRun(bad), false);
+});
+
+test("kicks: the tally is written into the day's entry without touching the rest of it", () => {
+  assert.deepEqual(kickEntry(undefined, { day: D, n: 3 }), { sym: {}, scales: {}, kicks: 3 });
+  const entry = { sym: { nau: 2 }, scales: { fatigue: 4 }, kicks: 1, note: "tired", odor: "none" };
+  const s = { at: "09:05", n: 10, mins: 14 };
+  assert.deepEqual(kickEntry(entry, { day: D, n: 11, sessions: [s] }), { ...entry, kicks: 11, kickSessions: [s] });
+  assert.deepEqual(entry.kicks, 1); // the entry passed in is not changed
+  // Undo back to none: the count is 0 and no empty list is left behind
+  assert.deepEqual(kickEntry({ ...entry, kickSessions: [s] }, { day: D, n: 0 }), { ...entry, kicks: 0 });
+});
+
+test("kicks: a tally left from an earlier day goes into that day's entry and never lowers it", () => {
+  const log = { "2026-12-20": { sym: { nau: 1 }, scales: {}, kicks: 4 } };
+  assert.equal(foldKickTally(log, null, D), log);
+  assert.equal(foldKickTally(log, { day: D, n: 9 }, D), log); // today's tally is not folded
+  assert.equal(foldKickTally(log, { day: "2026-12-20", n: 0 }, D), log); // nothing in it
+  assert.deepEqual(foldKickTally(log, { day: "2026-12-20", n: 9 }, D)["2026-12-20"], { sym: { nau: 1 }, scales: {}, kicks: 9 });
+  assert.deepEqual(foldKickTally(log, { day: "2026-12-20", n: 2 }, D)["2026-12-20"].kicks, 4);
+  // A day with no entry gets a kick-only one; a count still running that day is not kept
+  const s = { at: "21:00", n: 10, mins: 30 };
+  assert.deepEqual(foldKickTally({}, { day: "2026-12-19", n: 12, sessions: [s], run: { start: at9, n: 4 } }, D), { "2026-12-19": { sym: {}, scales: {}, kicks: 12, kickSessions: [s] } });
+});
+
+test("kicks: the new lines are in the clinician review register", () => {
+  const reg = fs.readFileSync(new URL("../../docs/CLINICIAN-REVIEW.md", import.meta.url), "utf8");
+  for (const k of ["kickSaved", "kickKeep", "kickUndo"]) assert.ok(reg.includes(PREG_COPY[k]), k);
+});
+
+test("a stored kick tally comes back with its timed counts and a count still running", async () => {
+  const { cleanKickTally } = await import("./pregnancy.js");
+  const run = { start: 1766300000000, n: 3 };
+  const sessions = [{ at: "09:15", n: 10, mins: 22 }];
+  assert.deepEqual(cleanKickTally({ day: "2026-12-21", n: 14, sessions, run }), { day: "2026-12-21", n: 14, sessions, run });
+  assert.deepEqual(cleanKickTally({ day: "2026-12-21", n: 2 }), { day: "2026-12-21", n: 2 });
+  assert.deepEqual(cleanKickTally({ day: "2026-12-21", n: 2, sessions: "x", run: { start: "soon", n: 99 } }), { day: "2026-12-21", n: 2 });
+  for (const bad of [null, undefined, "x", { day: 5, n: 1 }, { day: "2026-12-21", n: -1 }, { day: "2026-12-21", n: 1.5 }]) assert.equal(cleanKickTally(bad), null);
 });

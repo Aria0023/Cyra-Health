@@ -99,7 +99,10 @@ export const PREG_COPY = Object.freeze({
   kickHint: "Tap Kick! each time you feel a movement.",
   kickDone: (s) => (s.n >= KICK_TARGET ? `10 movements in ${n(s.mins, "minute")}` : `${n(s.n, "movement")} in ${n(s.mins, "minute")} (stopped early)`),
   kickTimed: "Timed today",
-  kickKeep: "Save today keeps these with the day.",
+  kickKeep: "Kept with today as you tap.",
+  kickSaved: "Every tap is saved on this device as you go. You can come back and add more all day.",
+  kickUndo: "Undo last tap",
+  kickOpen: "Open the full pregnancy log",
 });
 
 export const FETAL_SOURCE_URL = "https://medlineplus.gov/ency/article/002398.htm";
@@ -162,3 +165,77 @@ export function kickSessionFrom(run, nowMs) {
   const at = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   return { at, n: Math.min(KICK_TARGET, run.n), mins: kickMinutes(run, nowMs) };
 }
+
+/* Kicks save as she taps (2026-12-21). Today's tally { day, n, sessions?, run? } is the day's truth between taps and is
+   persisted with the record, so a running timed count ({ start (ms), n: 0–9 }) survives closing the app. The helpers
+   below are pure: each returns a new tally. `seed` ({ n, sessions }) is what today's saved entry already holds, used
+   when there is no tally for the day yet. */
+export const isKickRun = (r) => r !== null && typeof r === "object" && !Array.isArray(r)
+  && Number.isFinite(r.start) && r.start > 0 && Number.isInteger(r.n) && r.n >= 0 && r.n < KICK_TARGET;
+const tallyFor = (t, day, seed) => {
+  if (t && t.day === day) return t;
+  const sessions = cleanKickSessions(seed?.sessions);
+  return { day, n: Number.isInteger(seed?.n) && seed.n > 0 ? seed.n : 0, ...(sessions.length ? { sessions } : {}) };
+};
+const withSession = (t, s) => (s ? { ...t, sessions: cleanKickSessions([...(t.sessions || []), s]) } : t);
+/** One more movement: the day's count goes up, and so does a running timed count (which ends at KICK_TARGET). */
+export function kickAdd(t, day, nowMs, seed = null) {
+  const cur = tallyFor(t, day, seed);
+  const { run, ...rest } = cur;
+  const next = { ...rest, n: cur.n + 1 };
+  if (!isKickRun(run)) return next;
+  const r = { start: run.start, n: run.n + 1 };
+  return r.n >= KICK_TARGET ? withSession(next, kickSessionFrom(r, nowMs)) : { ...next, run: r };
+}
+/** Take back the last tap (never below 0; a running timed count steps back too). A count that already ended stays. */
+export function kickUndo(t, day, seed = null) {
+  const cur = tallyFor(t, day, seed);
+  if (cur.n <= 0) return cur;
+  const next = { ...cur, n: cur.n - 1 };
+  if (isKickRun(cur.run) && cur.run.n > 0) next.run = { start: cur.run.start, n: cur.run.n - 1 };
+  return next;
+}
+/** Start timing 10 movements now (a count already running is left as it is). */
+export function kickStart(t, day, nowMs, seed = null) {
+  const cur = tallyFor(t, day, seed);
+  return isKickRun(cur.run) ? cur : { ...cur, run: { start: nowMs, n: 0 } };
+}
+/** Stop timing: what was counted becomes a session (nothing counted, nothing kept). */
+export function kickStop(t, day, nowMs, seed = null) {
+  const cur = tallyFor(t, day, seed);
+  const { run, ...rest } = cur;
+  return isKickRun(run) ? withSession(rest, kickSessionFrom(run, nowMs)) : rest;
+}
+/** The day's entry with the tally's kicks written into it. With no entry yet, a kick-only entry ({ sym: {}, scales: {} }).
+    The rest of an existing entry is untouched. */
+export function kickEntry(entry, tally) {
+  const base = entry && typeof entry === "object" ? { ...entry } : { sym: {}, scales: {} };
+  const sessions = cleanKickSessions(tally?.sessions);
+  base.kicks = Number.isInteger(tally?.n) && tally.n > 0 ? tally.n : 0;
+  if (sessions.length) base.kickSessions = sessions; else delete base.kickSessions;
+  return base;
+}
+/** A tally left from an earlier day is written into that day's entry (so kicks she never "saved" are still in her log)
+    and the log is returned; a tally for today or later, or with nothing in it, changes nothing (the same object back).
+    A count still running from that day is not kept: nobody was timing it. */
+export function foldKickTally(pregLog, tally, todayIso) {
+  const log = pregLog && typeof pregLog === "object" ? pregLog : {};
+  if (!tally || typeof tally.day !== "string" || !(tally.day < todayIso)) return log;
+  const sessions = cleanKickSessions(tally.sessions);
+  if (!(tally.n > 0) && !sessions.length) return log;
+  const prev = log[tally.day];
+  // Never lower what that day already holds (an older tally can arrive with a restored backup).
+  const n = Math.max(Number.isInteger(prev?.kicks) ? prev.kicks : 0, Number.isInteger(tally.n) ? tally.n : 0);
+  return { ...log, [tally.day]: kickEntry(prev, { n, sessions: sessions.length ? sessions : prev?.kickSessions }) };
+}
+
+/* A stored tally as the app takes it back at start: the day and count, plus the day's timed counts
+   and a timed count still running when they are well-formed. Anything else reads as no tally. */
+export const cleanKickTally = (v) => {
+  if (!v || typeof v !== "object" || typeof v.day !== "string" || !Number.isInteger(v.n) || v.n < 0) return null;
+  const out = { day: v.day, n: v.n };
+  const sessions = cleanKickSessions(v.sessions);
+  if (sessions.length) out.sessions = sessions;
+  if (isKickRun(v.run)) out.run = { start: v.run.start, n: v.run.n };
+  return out;
+};

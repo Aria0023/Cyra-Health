@@ -24,6 +24,7 @@ for (const scheme of ["light", "dark"]) {
     await gotoTab(page, "Body");
     await audit(page, `Body without a due date ${scheme}`);
     await page.getByRole("button", { name: "Add my due date" }).click();
+    await page.locator("#you-about").getByText("Your answers", { exact: true }).click();
     await page.locator(".aboutyou").getByText("Your pregnancy").click();
     await page.getByRole("button", { name: "Work it out from my last period" }).click();
     await page.getByLabel("First day of your last period").fill(iso(-157));

@@ -38,6 +38,7 @@ test("the due date can be worked out from the first day of her last period, in A
   await register(page, { stage: "Pregnant" });
   await gotoTab(page, "Body");
   await page.getByRole("button", { name: "Add my due date" }).click();
+  await page.locator("#you-about").getByText("Your answers", { exact: true }).click();
   await page.locator(".aboutyou").getByText("Your pregnancy").click();
   await page.getByRole("button", { name: "Work it out from my last period" }).click();
   await page.getByLabel("First day of your last period").fill(iso(-157));
@@ -48,11 +49,12 @@ test("the due date can be worked out from the first day of her last period, in A
   await expect(page.locator(".pregweek")).toHaveText("22 weeks + 3 days");
 });
 
-test("timed count: ten taps end the count, the result is listed, and the reduced-movement line is always there", async ({ page }) => {
+test("timed count: ten taps end the count, every tap is saved at once, and the reduced-movement line is always there", async ({ page }) => {
   await register(page, { stage: "Pregnant", dueDate: iso(60) });
   await gotoTab(page, "Body");
-  const card = page.locator(".kickcard");
+  const card = page.locator(".viewpanel .kickcard");
   await expect(card).toContainText("call your maternity unit or care team straight away");
+  await expect(card).toContainText("Every tap is saved on this device as you go");
   await card.getByRole("button", { name: "Time 10 movements" }).click();
   await expect(card.locator(".kickrun")).toContainText("0 of 10");
   const kick = card.getByRole("button", { name: /Kick!/ });
@@ -67,9 +69,56 @@ test("timed count: ten taps end the count, the result is listed, and the reduced
   await card.getByRole("button", { name: "Stop timing" }).click();
   await expect(card.locator(".kicklist li")).toHaveCount(2);
   await expect(card.locator(".kicklist li").last()).toContainText("1 movement in 0 minutes (stopped early)");
-  // Saved with the day and still there after a reload
-  await page.getByRole("button", { name: "Save today", exact: true }).click();
+  // A mis-tap can be taken back
+  await kick.click();
+  await expect(card.locator(".kickcount b")).toHaveText("12");
+  await card.getByRole("button", { name: "Undo last tap" }).click();
+  await expect(card.locator(".kickcount b")).toHaveText("11");
+  // Nothing was "saved" by hand, and it is all still there after a reload
+  await page.waitForTimeout(1500); // the autosave settles (it runs at once when the app is hidden)
   await page.reload();
+  await expect(page.locator(".navpill")).toBeVisible();
   await gotoTab(page, "Body");
-  await expect(page.locator(".kickcard .kicklist li")).toHaveCount(2);
+  await expect(page.locator(".viewpanel .kickcard .kicklist li")).toHaveCount(2);
+  await expect(page.locator(".viewpanel .kickcard .kickcount b")).toHaveText("11");
+});
+
+test("kicks are one tap from Home and from the + sheet, and a timed count survives closing the app", async ({ page }) => {
+  await register(page, { stage: "Pregnant", dueDate: iso(60) });
+  // Home: Kicks is the first quick-log tile in pregnancy
+  const tile = page.locator(".quicklog").getByRole("button", { name: /Kicks/ });
+  await expect(tile).toBeVisible();
+  await tile.click();
+  const sheet = page.getByRole("dialog", { name: "Kick counter" });
+  await expect(sheet).toContainText("call your maternity unit or care team straight away");
+  const kick = sheet.getByRole("button", { name: /Kick!/ });
+  await kick.click();
+  await kick.click();
+  await expect(sheet.locator(".kickcount b")).toHaveText("2");
+  await sheet.getByRole("button", { name: "Time 10 movements" }).click();
+  await kick.click();
+  await expect(sheet.locator(".kickrun")).toContainText("1 of 10");
+  // "Closing the app" mid-count: the count and the day's total are still there
+  await page.waitForTimeout(1500); // the autosave settles (it runs at once when the app is hidden)
+  await page.reload();
+  await expect(page.locator(".navpill")).toBeVisible();
+  await expect(page.locator(".quicklog").getByRole("button", { name: /Kicks/ })).toContainText("Logged");
+  // The + sheet offers it too
+  await page.getByRole("button", { name: "Log something" }).click();
+  await page.getByRole("dialog", { name: "Log something" }).getByRole("button", { name: "Kicks" }).click();
+  const again = page.getByRole("dialog", { name: "Kick counter" });
+  await expect(again.locator(".kickcount b")).toHaveText("3");
+  await expect(again.locator(".kickrun")).toContainText("1 of 10");
+  await again.getByRole("button", { name: "Stop timing" }).click();
+  await expect(again.locator(".kicklist li")).toContainText("1 movement in 0 minutes (stopped early)");
+  // The day's entry was made without "Save today": the pregnancy log shows the same count
+  await again.getByRole("button", { name: "Open the full pregnancy log" }).click();
+  await expect(page.locator(".viewpanel .kickcard .kickcount b")).toHaveText("3");
+});
+
+test("the Kicks tile and log item are pregnancy only", async ({ page }) => {
+  await register(page, { stage: "My Cycle", pcos: "no" });
+  await expect(page.locator(".quicklog").getByRole("button", { name: /Kicks/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Log something" }).click();
+  await expect(page.getByRole("dialog", { name: "Log something" }).getByRole("button", { name: "Kicks" })).toHaveCount(0);
 });

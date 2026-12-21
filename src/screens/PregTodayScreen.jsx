@@ -1,9 +1,9 @@
 import { CHECKIN_SAVED } from "../lib/saved.js";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { flagWords } from "../lib/pulse.js";
 import Details from "../components/Details.jsx";
 import { GSYM, famColor } from "../lib/constants.js";
-import { PREG_COPY as C, FETAL_SOURCE_URL, weekNote, noteSpan, weeksDaysLabel, toGoLabel, kickMinutes, cleanKickSessions } from "../lib/pregnancy.js";
+import { PREG_COPY as C, FETAL_SOURCE_URL, weekNote, noteSpan, weeksDaysLabel, toGoLabel, cleanKickSessions } from "../lib/pregnancy.js";
 import { openExternal } from "../lib/links.js";
 import { isNative } from "../lib/native.js";
 import { sevDots, fmt } from "../lib/engine.js";
@@ -12,6 +12,7 @@ import Advice from "../components/Advice.jsx";
 import Icon from "../components/Icon.jsx";
 import SymptomSheet from "../components/SymptomSheet.jsx";
 import DayNote from "../components/DayNote.jsx";
+import KickCounter from "../components/KickCounter.jsx";
 import { t } from "../lib/i18n.js";
 
 /* Pregnancy — Today: week + trimester + progress to 40, weekly read, pregnancy
@@ -20,7 +21,7 @@ import { t } from "../lib/i18n.js";
    between taps); also the edit form for a day picked from the Calendar.
    L6: her symptom list for pregnancy (order and Hide only, lib/daylog.js; nothing is borrowed into GSYM) behind the
    same "Symptoms · Edit" row as Today, and the day note after the advice card (never handed to contribute()). */
-export default function PregTodayScreen({ onPots = null, pregWeek, pregNow = null, onAddDue = null, kickRun = null, onKickStart = () => {}, onKickStop = () => {}, kickSessions = [], scoreMeter, draft, setDraft, symMap, scaleSection, bodySection, kicks, onKick, setPregLog, todayIso, editDate, onEndEdit, savedToday = false, yesterdayIso = null, yesterdayLogged = true, anyLogged = false, onEditDay = null, symPrefs = {}, setSymPrefs = () => {}, dayNote = "", setDayNote = () => {}, scales, odor, bodyOdor, ping, research, contribute, logTop = null }) {
+export default function PregTodayScreen({ onPots = null, pregWeek, pregNow = null, onAddDue = null, kickRun = null, onKickStart = () => {}, onKickStop = () => {}, onKickUndo = null, kickSessions = [], scoreMeter, draft, setDraft, symMap, scaleSection, bodySection, kicks, onKick, setPregLog, todayIso, editDate, onEndEdit, savedToday = false, yesterdayIso = null, yesterdayLogged = true, anyLogged = false, onEditDay = null, symPrefs = {}, setSymPrefs = () => {}, dayNote = "", setDayNote = () => {}, scales, odor, bodyOdor, ping, research, contribute, logTop = null }) {
   // UI state only, never saved: the "Your symptoms" sheet and the "More symptoms" panel.
   const [symEdit, setSymEdit] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -33,9 +34,6 @@ export default function PregTodayScreen({ onPots = null, pregWeek, pregNow = nul
   const lifted = moreOpen ? [] : more.filter((id) => (draft[id] || 0) > 0 || keepLifted.current.has(id));
   lifted.forEach((id) => keepLifted.current.add(id));
   const wkNote = pregNow ? weekNote(pregNow.week) : null;
-  // The timed count's minutes: re-read every 20 seconds while one is running (UI only).
-  const [, tick] = useState(0);
-  useEffect(() => { if (!kickRun) return undefined; const h = setInterval(() => tick((x) => x + 1), 20000); return () => clearInterval(h); }, [kickRun]);
   const sessions = cleanKickSessions(kickSessions);
   const chip = (id) => {
     const label = GSYM[id];
@@ -111,34 +109,11 @@ export default function PregTodayScreen({ onPots = null, pregWeek, pregNow = nul
       )}
       {scaleSection}
       {bodySection}
-      {/* The kick counter is a tool, not the day's primary action: tinted and outlined inside its own card, so "Save today" is the one filled CTA. */}
+      {/* The kick counter is a tool, not the day's primary action: tinted and outlined inside its own card, so "Save today" is the one filled CTA.
+          Today's taps save as she taps (App.jsx commitKicks); the same counter opens as a sheet from Home and the "+" sheet. */}
       <div className="plaincard kickcard">
         <p className="section-lab">{t("pregBody.kickCounter")}</p>
-        <div className="kickrow">
-          <button className="cta cta-kick" style={{ flex: 1 }} onClick={onKick}>{t("pregBody.kick")} <Icon name="foot" /></button>
-          <div className="kickcount" aria-live="polite"><b>{kicks}</b><span>{editDate ? t("pregBody.kicksThatDay") : t("pregBody.kicksToday")}</span></div>
-        </div>
-        {!editDate && (
-          <div className="kicktimed">
-            <p className="hint">{C.kickLead}</p>
-            {kickRun ? (
-              <>
-                <p className="kickrun" role="status"><b>{C.kickRunning(kickRun.n, kickMinutes(kickRun, Date.now()))}</b> {C.kickHint}</p>
-                <button type="button" className="ghost kickbtn" onClick={onKickStop}>{C.kickStop}</button>
-              </>
-            ) : (
-              <button type="button" className="ghost kickbtn" onClick={onKickStart}>{C.kickStart}</button>
-            )}
-            {sessions.length > 0 && (
-              <>
-                <p className="section-lab" id="kick-timed-lab" style={{ marginTop: 12 }}>{C.kickTimed}</p>
-                <ul className="kicklist" aria-labelledby="kick-timed-lab">{sessions.map((s, i) => <li key={`${s.at}-${i}`}><span>{s.at}</span> {C.kickDone(s)}</li>)}</ul>
-                <p className="hint">{C.kickKeep}</p>
-              </>
-            )}
-          </div>
-        )}
-        <p className="kickwarn">{C.kickWarn}</p>
+        <KickCounter kicks={kicks} onKick={onKick} onUndo={onKickUndo} run={kickRun} onStart={onKickStart} onStop={onKickStop} sessions={sessions} past={!!editDate} />
       </div>
       {draft.swl >= 2 ? (
         <Advice urgency="now" alone>{t("pregBody.suddenOrSevereSwellingEspecially")}</Advice>
