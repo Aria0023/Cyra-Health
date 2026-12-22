@@ -11,10 +11,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1");
 
 test("FREE_PLAN is the D1 entitlements object", () => {
-  assert.deepEqual(FREE_PLAN, { tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, aiAsk: false, detailedReport: false, insightsPlus: false });
+  assert.deepEqual(FREE_PLAN, { tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, aiAsk: false, detailedReport: false, insightsPlus: false, historyImport: false });
   assert.ok(Object.isFrozen(FREE_PLAN));
   assert.equal(PLAN, FREE_PLAN);
-  assert.deepEqual([...PLAN_FEATURES], ["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "aiAsk", "detailedReport", "insightsPlus"]);
+  assert.deepEqual([...PLAN_FEATURES], ["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "aiAsk", "detailedReport", "insightsPlus", "historyImport"]);
   assert.ok(Object.isFrozen(PLAN_FEATURES));
 });
 
@@ -143,6 +143,13 @@ test("the detailed report is part of Pro (and of the QA unlock), never of the fr
   assert.equal(can("insightsPlus", { ...FREE_PLAN, insightsPlus: 1 }), false);
   assert.equal(can("insightsPlus", PRO_PLAN), true);
   assert.equal(can("insightsPlus", DEV_PRO_PLAN), true);
+  // Bring your history after the free week (2026-12-22): Pro, not AI (a store free trial has it), fails closed
+  assert.equal(can("historyImport"), false);
+  assert.equal(can("historyImport", { ...FREE_PLAN, historyImport: "yes" }), false);
+  assert.equal(can("historyImport", PRO_PLAN), true);
+  assert.equal(can("historyImport", DEV_PRO_PLAN), true);
+  assert.equal(can("historyImport", PRO_UNPAID_PLAN), true);
+  assert.equal(AI_FEATURES.includes("historyImport"), false);
   for (const p of [FREE_PLAN, PRO_PLAN, DEV_PRO_PLAN]) { assert.equal(can("pdfExport", p), true); assert.equal(p.pdfExportsPerMonth, null); }
 });
 

@@ -126,7 +126,7 @@ import { CycleRemindersBody, CycleNotesCard } from "./components/CycleReminders.
 import { isNative, hasPlugin, Haptics, Purchases, platform, appReturnUrl, newAppVerifier, waitForAppUrl, App as CapApp, Filesystem, Directory, Encoding, Share } from "./lib/native.js";
 import { POTS_EMPTY, freshEmpty, cleanPots, isLockedPots, mergePots, samePots, newEpoch, eraseLog, turnOn, turnOff, resetPregClearance, localeUnits, dayTotals, markOffered, markStaleRunning, logDose, addIntake, intakeToast, asksSodium, removeItem as removePotsItem, setSettings as setPotsSettings, newId as newPotsId, nowHHMM } from "./lib/pots.js";
 import { intakeText as potsIntakeText, ampm as potsAmpm } from "./components/pots/ui.js";
-import { canLog, cleanTrialStart, trialLine, trialDaysLeft } from "./lib/trial.js";
+import { canLog, canImportHistory, cleanTrialStart, trialLine, trialDaysLeft } from "./lib/trial.js";
 import { GUEST_HOURS, GUEST_COPY, canTryFirst, cleanGuestTime, cleanGuestNote, guestState, guestEndsAt, guestDeadline, guestStory, guestNoteNew, guestNear, nextGuestSeen, restoredGuestStart } from "./lib/guest.js";
 import { SAVED_LINE } from "./lib/saved.js";
 import { cleanGuide, hintFor, markSeen, replayGuide, gettingStarted } from "./lib/guide.js";
@@ -415,7 +415,8 @@ export default function CyraDemo() {
      Free for everyone, so it uses the raw setter (the free week's guard is for logging, and this never changes a day she
      logged). lastImport is this session's undo: the entries the last import added; it is never saved. */
   const [lastImport, setLastImport] = useState(null);
-  const addHistory = (add) => { const r = applyImport(days, add); if (r.added.length) { setDaysRaw(r.days); setLastImport(r.added); } return r.added.length; };
+  const importOkRef = useRef(true);
+  const addHistory = (add) => { if (!importOkRef.current) return 0; const r = applyImport(days, add); if (r.added.length) { setDaysRaw(r.days); setLastImport(r.added); } return r.added.length; };
   const undoHistory = () => { const r = undoImport(days, lastImport); if (r.removed) setDaysRaw(r.days); setLastImport(null); return r; };
   const historyProps = { days, onApply: addHistory, onUndo: undoHistory, lastCount: lastImport ? lastImport.length : 0 };
   const [draft, setDraft] = useState({});
@@ -730,6 +731,9 @@ export default function CyraDemo() {
   // The free week: today counts as day one until the start is known; the start is set once she is in the app.
   const logOk = canLog({ gateOn: TRIAL_GATE, owned: proOwnedNow, startIso: trialStart || todayIso, todayIso });
   logOkRef.current = logOk;
+  /* Bring your history locks with the logging once the free week is over (2026-12-22); registration is never locked. */
+  const importOk = canImportHistory({ gateOn: TRIAL_GATE, owned: proOwnedNow, startIso: trialStart || todayIso, todayIso, entitled: can("historyImport", planFor({}, proOwnedNow, proPaidNow)) }); // the bought plan: like the logging lock, the dev unlock (proDev) does not open it
+  importOkRef.current = importOk || phase !== "app";
   const planNow = planBadge({ owned: proOwnedNow, guest, gateOn: TRIAL_GATE, startIso: trialStart || todayIso, todayIso, test: DEV_FLAGS.proPreview === true });
   const planKeyRef = useRef(planNow.key); planKeyRef.current = planNow.key; // usage counts send only "free" or "pro" (lib/usage.js usagePlan)
   const trialNow = trialLine({ gateOn: TRIAL_GATE, owned: proOwnedNow, startIso: trialStart || todayIso, todayIso });
@@ -3118,7 +3122,7 @@ export default function CyraDemo() {
     storageDriver, onExport: exportBackup, onImport: importBackup, onWipe: wipeDevice, keepsWeekNote, reminders, reminderSupport: reminderSupport(), onReminders: (on) => applyReminders(on),
     research, setResearch: setSharing, stage, stageName, pots, onPotsOn: potsOn, onPotsOff: potsOff, offlineCopy: offlineReady, appearance, onAppearance: chooseAppearance, uiStyle, onStyle: chooseStyle, legacyWear,
     palette: orgId === "cyra" ? { stage, stageName, palIdx, setPalIdx: choosePalette, scheme } : null, // the stage palette (2026-11-25: was the header's palette button)
-    flows, flowCtx: { native: isNative(), server: hasServer(), stage, onShopTaps: (on) => { setShopTapsOn(on); ping(on ? FLOW_COPY.shopTapsOnSaid : FLOW_COPY.shopTapsOffSaid); } }, lock: lockApi, potsOn: potsTab && potsOk, onHandoff: holdLock, history: historyProps,
+    flows, flowCtx: { native: isNative(), server: hasServer(), stage, onShopTaps: (on) => { setShopTapsOn(on); ping(on ? FLOW_COPY.shopTapsOnSaid : FLOW_COPY.shopTapsOffSaid); } }, lock: lockApi, potsOn: potsTab && potsOk, onHandoff: holdLock, history: { ...historyProps, locked: !importOk, onPro: () => setTrialSheet(true) },
   };
   // On the You tab the same controls are cards on the page, so the sheet is not drawn there (one copy of every id on screen).
   const settingsSheet = showSettings && !(stage && curNavTab === "you") && <SettingsSheet {...settingsProps} install={installOffer} focusTo={settingsFocus} fertRow={fertRow} onDevices={FEATURES.deviceSync || FEATURES.wearables ? () => { setShowSettings(false); openDevices(); } : null} />;

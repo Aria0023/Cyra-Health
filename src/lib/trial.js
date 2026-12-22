@@ -7,6 +7,8 @@
    - After the 7 days, without Pro, nothing new can be logged or changed in her health log. Everything already logged
      stays: she can still open, read, export (PDF, spreadsheet, encrypted backup), and delete it, and safety guidance
      and practices stay open. Ending the free week or Pro never locks, changes or deletes what she logged.
+     Bringing history in from another app (components/ImportHistory.jsx) adds to the log, so it stops with the
+     logging (canImportHistory, 2026-12-22); days an earlier import added stay like everything else.
    - The gate is on only where she can actually pay (gateOn): a phone build whose app store is connected, or a build
      with the dev flag trialGate (QA and the web, once Pro can be bought there). Nobody is ever locked out of logging
      with no way to subscribe.
@@ -42,6 +44,15 @@ export function canLog({ gateOn = false, owned = false, startIso = null, todayIs
   return trialDaysLeft(startIso, todayIso) > 0;
 }
 
+/** Whether she can bring period history in from another app now (owner decision 2026-12-22: the import locks with the
+    logging once the free week is over). Open while she can log (the free week, Pro, or a build with no gate), or when
+    her bought plan has it (`entitled`: lib/plan.js can("historyImport") on the store plan; like the logging lock, the
+    dev unlock proDev does not open it). What an earlier
+    import added is never touched by this. */
+export function canImportHistory({ gateOn = false, owned = false, startIso = null, todayIso = null, entitled = false } = {}) {
+  return entitled === true || canLog({ gateOn, owned, startIso, todayIso });
+}
+
 /** The plan line in You and on Home while the gate is on: null when there's nothing to say (no gate, or Pro). */
 export function trialLine({ gateOn = false, owned = false, startIso = null, todayIso = null } = {}) {
   if (!gateOn || owned === true) return null;
@@ -54,5 +65,7 @@ export const TRIAL_COPY = Object.freeze({
   over: "Your free week is over. Subscribe to keep logging.",
   sheetTitle: "Your free week is over",
   sheetBody: "Subscribe to Pro to keep logging. Everything you already logged is still here, and stays yours: you can open it, export it or delete it any time, with or without Pro.",
+  importLocked: "Bringing history in from another app needs Pro now that your free week is over.",
+  importKeeps: "Everything already in your log stays, including anything you brought in before. You can still open it, export it or delete it.",
   blocked: "Saving needs Pro now that your free week is over. Nothing you logged before was changed.",
 });

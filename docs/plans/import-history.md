@@ -119,8 +119,10 @@ would mean inventing a severity. Other kinds of entry are counted, and the previ
   date (a period day beats spotting; otherwise the first wins).
 - **Never crashes on a strange file.** Anything not recognised: "We couldn't read this file. Nothing was changed."
   with the CSV path. A zip this can't open: "Unzip it on your phone or computer, then choose the files inside."
-- **Free for everyone.** It is not behind Pro and not behind the free week's logging guard (it never changes a day
-  she logged).
+- **Free in the free week, Pro after it (owner decision 2026-12-22; before that it was free for everyone).** Once
+  the free week is over without Pro the You card shows the lock line and "See what Pro adds" instead of the picker
+  (`lib/trial.js` `canImportHistory`; `lib/plan.js` `historyImport`), only where the free-week gate is on.
+  Registration is never locked. What an earlier import added stays, and so do reading, exporting and deleting.
 
 ### Zip files (opened on the device since 2026-12-21, `src/lib/zipRead.js`)
 

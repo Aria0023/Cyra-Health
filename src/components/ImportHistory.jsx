@@ -5,6 +5,7 @@ import { readZip, looksLikeZip } from "../lib/zipRead.js";
 import { dueDateBounds } from "../lib/onboarding.js";
 import { saveFile } from "../lib/files.js";
 import { t, fmtDate } from "../lib/i18n.js";
+import { TRIAL_COPY } from "../lib/trial.js";
 
 /* Bring your history (owner request 2026-12-21, docs/plans/import-history.md): pick a file another period app
    exported, see what was found, then add it to the log or cancel.
@@ -19,7 +20,10 @@ import { t, fmtDate } from "../lib/i18n.js";
    error leave the record exactly as it was. Days she already has an entry for are never changed.
 
    Used on You → Privacy & your data (its own card under backup and restore) and on registration's cycle step
-   ("Coming from another app?"). Free for everyone. `idp` keeps the two copies' element ids apart.
+   ("Coming from another app?"). Open during the free week and with Pro; once the free week is over without Pro
+   (`locked`, from lib/trial.js canImportHistory; only where the free-week gate is on) the picker is replaced by one
+   line, what stays hers, and "See what Pro adds" (onPro). Undo of this session's import stays, since it only removes.
+   Registration is never locked: her week has not started. `idp` keeps the two copies' element ids apart.
    onPick (App.jsx holdLock): runs when the file picker or the share sheet opens, so the hide it causes doesn't lock
    the app. lastCount: how many days this session's last import added that can still be undone (0 = none). */
 const SOURCE_KEY = { clue: "imp.sourceClue", "clue-old": "imp.sourceClueOld", flo: "imp.sourceFlo", csv: "imp.sourceCsv" };
@@ -38,7 +42,7 @@ const readBytes = (file) => new Promise((resolve, reject) => {
 });
 const textOf = (bytes) => new TextDecoder("utf-8").decode(bytes);
 
-export default function ImportHistory({ days = [], todayIso, onApply, onUndo, lastCount = 0, onPick = null, idp = "imp", level = 3, due = null }) {
+export default function ImportHistory({ days = [], todayIso, onApply, onUndo, lastCount = 0, onPick = null, idp = "imp", level = 3, due = null, locked = false, onPro = null }) {
   const [step, setStep] = useState("pick"); // pick | pass | preview | due | done
   const zipRef = useRef(null); // the zip's bytes while its password is asked for; memory only
   const passRef = useRef(null);
@@ -123,8 +127,9 @@ export default function ImportHistory({ days = [], todayIso, onApply, onUndo, la
     try { await saveFile({ name: CSV_TEMPLATE_NAME, data: CSV_TEMPLATE, mime: "text/csv", title: t("imp.templateTitle") }); } catch { /* nothing was changed; she can try again */ }
   };
 
+  const shownStep = locked ? "pick" : step; // a lock that arrives mid-way (midnight, a lapsed plan) closes the preview
   const H = `h${level}`; // under the card's h2 on You, under the step's h1 on registration
-  if (step === "pass") {
+  if (shownStep === "pass") {
     return (
       <form className="imphist" aria-labelledby={`${idp}-passhead`} onSubmit={unlock} noValidate>
         <H className="imphead" id={`${idp}-passhead`} tabIndex={-1} ref={headRef}>{t("imp.passHead")}</H>
@@ -142,7 +147,7 @@ export default function ImportHistory({ days = [], todayIso, onApply, onUndo, la
       </form>
     );
   }
-  if (step === "due" && found) {
+  if (shownStep === "due" && found) {
     return (
       <div className="imphist" role="region" aria-labelledby={`${idp}-found`}>
         <H className="imphead" id={`${idp}-found`} tabIndex={-1} ref={headRef}>{t("imp.foundHead")}</H>
@@ -155,7 +160,7 @@ export default function ImportHistory({ days = [], todayIso, onApply, onUndo, la
       </div>
     );
   }
-  if (step === "preview" && found) {
+  if (shownStep === "preview" && found) {
     const { parsed, plan } = found;
     const f = plan.found, sk = parsed.skipped, n = plan.add.length;
     const left = [
@@ -206,6 +211,13 @@ export default function ImportHistory({ days = [], todayIso, onApply, onUndo, la
           <button type="button" className="ghostbtn quiet" onClick={undo}>{t("imp.undoBtn")}</button>
         </div>
       )}
+      {locked ? (
+        <div className="implocked" role="group" aria-label={t("imp.title")}>
+          <p className="hint" id={`${idp}-locked`}>{TRIAL_COPY.importLocked}</p>
+          <p className="rfoot">{TRIAL_COPY.importKeeps}</p>
+          {onPro && <button type="button" className="ghostbtn" aria-haspopup="dialog" aria-describedby={`${idp}-locked`} onClick={onPro}>See what Pro adds</button>}
+        </div>
+      ) : (<>
       <p className="hint">{t("imp.lead")}</p>
       <label className="flab"><span>{t("imp.fileLabel")}</span><input className="inp" type="file" accept={ACCEPT} multiple disabled={busy} onClick={() => onPick?.()} onChange={pick} /></label>
       <p className="rfoot inphelp">{t("imp.reads")}</p>
@@ -222,6 +234,7 @@ export default function ImportHistory({ days = [], todayIso, onApply, onUndo, la
         <button type="button" className="ghostbtn quiet" onClick={template}>{t("imp.templateBtn")}</button>
         <p className="rfoot">{t("imp.beta")}</p>
       </Details>
+      </>)}
     </div>
   );
 }
