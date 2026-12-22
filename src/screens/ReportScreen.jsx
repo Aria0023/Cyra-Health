@@ -104,7 +104,7 @@ function Meter({ color, any, strong, mounted }) {
 
 const Sec = ({ n, children }) => <p className="rsec"><span className="rnum">{n}</span><span>{children}</span></p>;
 
-export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, showTable, setShowTable, potsOn = false, todayIso = localDay(), appt = null, daysUntil = () => 0, goTab = () => {}, setShowAppts = () => {}, scoreOn = () => null, scoreColor = () => "var(--primary)", scheme = "light", lens6 = null, fert = null, buildVisit = null, pdfLeft = null, onPdfMade = () => {}, pdfLimit = null, onHandoff = null, mealsK = 0, buildSummary = null, hasName = false, accentHex = null, questions = [], setQuestions = () => {}, aiWriteUp = null, detailCard = null }) {
+export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, showTable, setShowTable, potsOn = false, todayIso = localDay(), appt = null, daysUntil = () => 0, goTab = () => {}, setShowAppts = () => {}, scoreOn = () => null, scoreColor = () => "var(--primary)", scheme = "light", lens6 = null, fert = null, buildVisit = null, pdfLeft = null, onPdfMade = () => {}, pdfLimit = null, onHandoff = null, mealsK = 0, buildSummary = null, hasName = false, accentHex = null, questions = [], setQuestions = () => {}, aiWriteUp = null, detailCard = null, visitCard = null }) {
   const n = ins.last30.length; // days logged in the last 30 calendar days
   // The last 6 cycle lengths, each marked when she left it out of predictions (L5): the spread still counts every one.
   const lensList = lens6 || ins.lens.map((len) => ({ len, excluded: false }));
@@ -325,6 +325,8 @@ export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, 
           : <button type="button" className="linkbtn" onClick={openAppts}>Add your appointment date</button>}
       </p>
       <p className="hint">Your last 30 days, in a few clear sentences for your doctor.</p>
+      {/* The visit report (components/ProviderReport.jsx): figures and charts she can open, and their two-page PDF. */}
+      {visitCard}
       {pdfCard}
       {qCard}
       {/* The detailed report (Pro; components/DetailedReportCard.jsx), under the free PDF and its questions. */}
