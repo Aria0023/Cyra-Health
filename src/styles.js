@@ -2522,6 +2522,35 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .pspark { display:block; width:100%; height:auto; margin:4px 0; overflow:visible; }
 .pspark-line { fill:none; stroke:var(--soft-3); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
 .pspark-ring { fill:var(--card); } .pspark-dot { fill:var(--soft-4); }
+.psum { margin:2px 0 4px; padding:10px 12px 10px 14px; border-radius:var(--r-inner); border:1px solid var(--line); border-left:4px solid var(--primary); background:color-mix(in srgb, var(--tint-you) 45%, var(--card)); }
+.prep .psum .lab { margin:0 0 4px; } .psum ul { margin:0; padding-left:18px; font-size:var(--fs-sm); line-height:1.5; color:var(--ink); } .psum li { margin:2px 0; }
+/* The curves and the calendar (data-viz colours only: --row is the symptom's family colour --fam-*, else the ramp). */
+.pmap.curves .pmap-axis span:first-child { transform:none; } .pmap.curves .pmap-axis span:last-child:not(:first-child) { transform:translateX(-100%); }
+.pcurve-svg { display:block; width:100%; height:34px; margin-top:4px; overflow:visible; }
+.pcurve-band { fill:color-mix(in srgb, var(--soft-1) 34%, var(--card)); }
+.pcurve-area { fill:var(--row, var(--soft-3)); opacity:.2; }
+.pcurve-line { fill:none; stroke:var(--row, var(--soft-4)); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.pcurve-base { stroke:var(--line); stroke-width:1; vector-effect:non-scaling-stroke; }
+.pcurve-peak { stroke:var(--ink); stroke-width:1.5; stroke-dasharray:2 2; vector-effect:non-scaling-stroke; }
+.pcurve-sel { stroke:var(--ink); stroke-width:2.5; vector-effect:non-scaling-stroke; }
+.pcurve-key { display:inline-block; width:14px; height:12px; box-sizing:border-box; }
+.pcurve-key.line { border-bottom:2px solid var(--soft-4); border-radius:0 0 0 8px; } .pcurve-key.peak { width:0; border-left:1.5px dashed var(--ink); margin:0 6px; }
+.pcurve-key.band { border-radius:3px; border:1px solid var(--line); background:color-mix(in srgb, var(--soft-1) 34%, var(--card)); }
+.pshape { display:inline-block; flex:none; width:11px; height:11px; margin-right:5px; vertical-align:-1px; overflow:visible; }
+.pshape * { fill:var(--row, var(--soft-4)); stroke:var(--card); stroke-width:.7; }
+.pcal-head, .pcal-week { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:2px; width:100%; }
+.pcal-week { position:relative; margin:2px 0 0; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; border-radius:8px; }
+.pcal-head span { font:600 10px var(--ff-body); color:var(--soft); text-align:center; padding-bottom:2px; }
+.pcal-day { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; min-height:44px; padding:4px 2px 12px 4px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); overflow:hidden; box-sizing:border-box; }
+.pcal-day.logged { background:color-mix(in srgb, var(--soft-1) 12%, var(--card)); }
+.pcal-day.start { border:2px solid var(--ink); padding:3px 1px 11px 3px; }
+.pcal-day.on { box-shadow:0 0 0 2px var(--primary); }
+.pcal-n { font:600 11px/1.1 var(--ff-num); white-space:nowrap; } .pcal-n.mo { font-size:9px; letter-spacing:-.02em; line-height:1.35; }
+.pcal-marks { display:flex; gap:1px; } .pcal-marks .pshape { width:9px; height:9px; margin:0; }
+.pcal-flow { position:absolute; left:0; right:0; bottom:0; height:6px; }
+.pcal-flow.s0 { background:var(--card); border-top:1.5px solid var(--soft-4); box-sizing:border-box; } .pcal-flow.s1 { height:4px; background:var(--soft-1); } .pcal-flow.s2 { height:6px; background:var(--soft-2); } .pcal-flow.s3 { height:8px; background:var(--soft-3); } .pcal-flow.s4 { height:10px; background:var(--soft-4); }
+.pcal-flow.spot { height:3px; background:repeating-linear-gradient(90deg, var(--soft-3) 0 3px, transparent 3px 6px); }
+.pmap-key.s3 { background:var(--soft-3); } .pmap-key.s0 { background:var(--card); border:1.5px solid var(--soft-4); } .pmap-key.start { background:var(--card); border:2px solid var(--ink); }
 .prep-lines { margin:0; padding-left:18px; font-size:var(--fs-sm); line-height:1.5; }
 .prep-inc { margin-top:14px; padding-top:4px; border-top:1px solid var(--line); }
 .prep-off { color:var(--soft); font-weight:500; }

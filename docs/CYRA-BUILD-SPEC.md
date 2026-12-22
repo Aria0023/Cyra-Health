@@ -489,14 +489,21 @@ Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinic
 
 ### 3.5j-3 Visit report (2026-12-21, `lib/providerReport.js`, `components/ProviderReport.jsx`)
 Owner, 2026-12-21: the provider output should be an easy, modern analysis she can explore. The free clinician summary
-(3.5j) and the Pro detailed report (3.5j-2) are unchanged; this card leads Patterns → Report above them.
+(3.5j) and the Pro detailed report (3.5j-2) are unchanged; this card leads Patterns → Report above them. Same day,
+after seeing four layouts side by side: "curves + calendar", in soft colour, as a two-page file.
 - **Model.** `reportModel({ days, today, months, pro, stage, stageName, flags, meds, medLog, bodyLog, questions, wear,
   fertOn, tempUnit, include, labels, paper })`: `figures` (typical cycle, variation, typical period from `cycleStats`
   over the complete cycles touching the range, at most 6; days logged; range covered; with no cycles tracked: most
-  logged symptom), then one key per included section, in `sections` order: `cycles` (one row per cycle: length,
-  period days with flow level, heavy days, spotting, left out, the engine's unusual mark, imported days, the open
-  cycle), `symptoms` (the 6 most-logged symptoms × cycle day 1…28–40, strongest level per square; × week up to 100
-  days and × month beyond when cycles are not tracked or no period start is logged), `bleeding` (usual flow by period
+  logged symptom), `summary` (up to 4 sentences, each a count or range from the model; none when the data is thin
+  or its section is off), then one key per included section, in `sections` order: `symptoms` (the 6 most-logged
+  symptoms × cycle day 1…28–40, strongest level per cell; × week up to 100 days and × month beyond when cycles are
+  not tracked or no period start is logged; with one complete cycle in the range also `curves`: per row the cell
+  counts smoothed 1-2-1 and scaled to the busiest cell, and `peak`, the cycle day logged most, only when it was
+  logged there twice or more), `calendar` (Monday-first weeks over the range, newest 26 kept, earlier counted: per
+  day the flow level, spotting, period start and a mark for each of the 4 most-logged symptoms sized by strength;
+  flow follows the Bleeding tick, starts the Cycle timeline tick, marks the Symptom patterns tick), `cycles` (one row
+  per cycle: length, period days with flow level, heavy days, spotting, left out, the engine's unusual mark, imported
+  days, the open cycle), `bleeding` (usual flow by period
   day; period, heavy, flooding and spotting day counts), `trends` (sleep hours, pain, mood, stress, fatigue, basal
   temperature in fertility mode, and on screen only resting heart rate and night temperature from a connected
   device), `meds`, `questions`, `notes`. A figure that cannot be worked out has `value: null` and a line saying what
@@ -507,14 +514,24 @@ Owner, 2026-12-21: the provider output should be an easy, modern analysis she ca
   feeling unwell (the day-details promise), weight.
 - **Gate.** 1 and 3 months are free. 6 months, 12 months, All and the marked-taken counts need `can("detailedReport")`
   (the existing Pro gate; a locked range opens the Pro sheet and changes nothing). No new plan feature.
-- **Screen.** Figures strip, then a disclosure per section (timeline and map open to start), each with "The same as
-  text". A cycle row and a symptom row are 44px buttons with `aria-pressed`; a tap on a square picks that square and
-  "Earlier" / "Later" step through them; the detail is a `role="status"` sentence. Data marks use `--soft-1…4` only.
-  One draw-in animation, off under reduced motion. Hidden in print.
-- **File.** `providerPdf(model, PdfDoc, accentHex)` draws `fileModel(model)`: always one page (A4 or Letter), rows
-  capped by `PDF_CAPS` with what was cut counted on the page, no device readings (the filesSentence claim), data marks
-  in greys with legends, header with the range, days logged, life stage and "Prepared by the patient from her own
-  log. Not a diagnosis.", footer "Patient-reported data · Page 1 of 1 · Not a diagnosis · Generated <date>".
+- **Screen.** Figures strip, "What the log shows", then a disclosure per section (curves and calendar open to
+  start), each with "The same as text". The curves ("Where in your cycle") are one labelled row per symptom; with no
+  complete cycle, and for Menopause, the squares ("Symptom map") are drawn instead and the card says why. A symptom
+  row, a calendar week and a cycle row are 44px buttons with `aria-pressed` (a day is narrower than 44px on a phone,
+  so a tap on the week picks the day under it); "Earlier" / "Later" step through cycle days and calendar days; the detail is a `role="status"` sentence. Data marks use
+  data-viz colours only: the symptom's family colour (`--fam-*`) and `--soft-1…4`. Never colour alone: a curve is
+  labelled, a calendar symptom has its own shape (circle, square, triangle, diamond), flow is a bar that darkens.
+  One fade-in, off under reduced motion. Hidden in print.
+- **File.** `providerPdf(model, PdfDoc, accentHex)` draws `fileModel(model)`: two pages (A4 or Letter; one when she
+  leaves out everything page 2 holds), rows capped by `PDF_CAPS` with what was cut counted on the page, no device
+  readings (the filesSentence claim). Page 1: header with the range, days logged, life stage, "Prepared by the
+  patient from her own log. Not a diagnosis." and a "PATIENT-REPORTED · NOT A DIAGNOSIS" tag; tinted figure tiles;
+  "What the log shows"; the curves (or the squares); cycle lengths as a dot plot; usual flow by period day; her
+  questions; medicines. Page 2: the calendar and its key, bleeding counts, trends, her notes if ticked. Footer on
+  both: "Patient-reported data · Page N of 2 · Not a diagnosis · Generated <date>". Soft colour, from the data-viz
+  families (`FAMILIES`) and a file-only flow ramp whose steps each drop at least 10 L* (unit-tested), so it reads
+  the same from a black-and-white printer; labels, shapes and the key carry every distinction. `lib/pdf.js` gained
+  `path` (with a see-through fill), `rrect`, `shape` and `circle`; still no font file, no dependency.
   `solia-health-visit-report-{today}.pdf`, made on the device with no request.
 - **Pregnancy** has no Report screen and gets no visit report.
 

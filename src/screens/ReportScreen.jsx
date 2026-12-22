@@ -325,7 +325,7 @@ export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, 
           : <button type="button" className="linkbtn" onClick={openAppts}>Add your appointment date</button>}
       </p>
       <p className="hint">Your last 30 days, in a few clear sentences for your doctor.</p>
-      {/* The visit report (components/ProviderReport.jsx): figures and charts she can open, and their one-page PDF. */}
+      {/* The visit report (components/ProviderReport.jsx): figures and charts she can open, and their two-page PDF. */}
       {visitCard}
       {pdfCard}
       {qCard}

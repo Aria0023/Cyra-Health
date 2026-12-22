@@ -6,8 +6,9 @@
    could see requested) and works offline.
 
    What it can draw: text (with real glyph widths, so wrapping and tables fit), lines (solid
-   or dashed), rectangles, polylines and wrapped tables with automatic page breaks and a
-   repeated header row. Coordinates are in points from the TOP-left corner of the page
+   or dashed), rectangles (square or rounded), polylines, closed shapes, smooth curves with an
+   optional see-through fill, and wrapped tables with automatic page breaks and a repeated
+   header row. Coordinates are in points from the TOP-left corner of the page
    (y grows downwards); the writer converts to PDF's bottom-left origin.
 
    Text is WinAnsi only. winAnsi() maps a few common symbols to plain text (≥ -> ">="), strips
@@ -106,6 +107,7 @@ export class PdfDoc {
     this.pages = [];
     this.cur = null;
     this.footerFn = null;
+    this.gs = []; // fill opacities in use (ExtGState /GSn), in first-use order so the bytes stay deterministic
   }
   /** Start a new page; drawing goes there. */
   page() { this.cur = []; this.pages.push(this.cur); return this; }
@@ -151,6 +153,33 @@ export class PdfDoc {
     const path = points.map(([x, y], i) => `${n2(x)} ${n2(this.H - y)} ${i ? "l" : "m"}`).join(" ");
     this.op(`q ${n2(width)} w 1 J 1 j ${col(rgb)} RG ${dash ? `[${dash.map(n2).join(" ")}] 0 d ` : ""}${path} S Q`);
     return this;
+  }
+  /** A free path. segs: [["M", x, y] | ["L", x, y] | ["C", x1, y1, x2, y2, x, y] | ["Z"]], top-left coordinates.
+      fill / stroke: [r, g, b] or null. alpha (0-1) makes the FILL see-through, so what is under it still shows. */
+  path(segs, { fill = null, stroke = null, width = 0.75, dash = null, alpha = null } = {}) {
+    if (!segs || !segs.length || (!fill && !stroke)) return this;
+    const Y = (y) => n2(this.H - y);
+    const d = segs.map((g) => (g[0] === "Z" ? "h" : g[0] === "C" ? `${n2(g[1])} ${Y(g[2])} ${n2(g[3])} ${Y(g[4])} ${n2(g[5])} ${Y(g[6])} c` : `${n2(g[1])} ${Y(g[2])} ${g[0] === "M" ? "m" : "l"}`)).join(" ");
+    let gs = "";
+    if (fill && alpha != null && alpha < 1) { const a = n2(Math.max(0, alpha)); let i = this.gs.indexOf(a); if (i < 0) { this.gs.push(a); i = this.gs.length - 1; } gs = `/GS${i + 1} gs `; }
+    const paint = fill && stroke ? "B" : fill ? "f" : "S";
+    this.op(`q ${gs}${n2(width)} w 1 J 1 j ${fill ? `${col(fill)} rg ` : ""}${stroke ? `${col(stroke)} RG ` : ""}${dash ? `[${dash.map(n2).join(" ")}] 0 d ` : ""}${d} ${paint} Q`);
+    return this;
+  }
+  /** Rectangle with rounded corners (radius r), top-left corner at (x, y). */
+  rrect(x, y, w, h, r, o = {}) {
+    const R = Math.max(0, Math.min(r, w / 2, h / 2)), k = R * 0.4477; // 1 - 0.5523
+    return this.path([["M", x + R, y], ["L", x + w - R, y], ["C", x + w - k, y, x + w, y + k, x + w, y + R], ["L", x + w, y + h - R], ["C", x + w, y + h - k, x + w - k, y + h, x + w - R, y + h], ["L", x + R, y + h], ["C", x + k, y + h, x, y + h - k, x, y + h - R], ["L", x, y + R], ["C", x, y + k, x + k, y, x + R, y], ["Z"]], o);
+  }
+  /** Closed shape through [[x, y], ...]. */
+  shape(points, o = {}) {
+    if (!points || points.length < 3) return this;
+    return this.path([...points.map(([x, y], i) => [i ? "L" : "M", x, y]), ["Z"]], o);
+  }
+  /** Circle of radius r centred on (x, y), filled and / or outlined. */
+  circle(x, y, r, o = {}) {
+    const k = 0.5523 * r;
+    return this.path([["M", x + r, y], ["C", x + r, y + k, x + k, y + r, x, y + r], ["C", x - k, y + r, x - r, y + k, x - r, y], ["C", x - r, y - k, x - k, y - r, x, y - r], ["C", x + k, y - r, x + r, y - k, x + r, y], ["Z"]], o);
   }
   /** Filled dot (a small square-ish circle drawn with four Bézier curves). */
   dot(x, y, r, { rgb = null } = {}) {
@@ -205,9 +234,10 @@ export class PdfDoc {
     objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
     // A neutral title (the file name is neutral too): a file list or preview never names a condition.
     objs[4] = "<< /Producer (Solia Health) /Title (Solia Health report) >>";
+    const gsRes = this.gs.length ? ` /ExtGState << ${this.gs.map((a, i) => `/GS${i + 1} << /ca ${a} >>`).join(" ")} >>` : "";
     this.pages.forEach((ops, i) => {
       const stream = ops.join("\n");
-      objs[pageNums[i] - 1] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n2(this.W)} ${n2(this.H)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pageNums[i] + 1} 0 R >>`;
+      objs[pageNums[i] - 1] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n2(this.W)} ${n2(this.H)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${gsRes} >> /Contents ${pageNums[i] + 1} 0 R >>`;
       objs[pageNums[i]] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
     });
     let out = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n";

@@ -1,12 +1,17 @@
 /* The visit report (Patterns → Report, components/ProviderReport.jsx): her log as a headline strip of figures and a few
-   charts a clinician can read in half a minute, on screen and as a one-page PDF. Pure: no React, no storage, no network.
+   charts a clinician can read in half a minute, on screen and as a two-page PDF. Pure: no React, no storage, no network.
 
    - reportModel() builds everything both surfaces show. A section she leaves out is ABSENT from the model (no key), so
      neither the screen nor the file can draw it.
    - fileModel() is the model the PDF is drawn from: the same sections, minus readings from a connected device (Privacy
-     & your data says her files never include those; lib/disclosures.js filesSentence), trimmed to what one page holds.
-   - providerPdf() draws that one page with lib/pdf.js: greys for the data marks, so it prints in greyscale without
-     losing meaning (length is a bar, strength is a darker box AND a legend, flags are words).
+     & your data says her files never include those; lib/disclosures.js filesSentence), trimmed to what the pages hold.
+   - providerPdf() draws the file with lib/pdf.js. Page 1: figures, "What the log shows", one curve per symptom over
+     the cycle day, cycle lengths, usual flow, her questions and medicines. Page 2: the day-by-day calendar, bleeding
+     counts, trends and (if she ticks them) her notes. The file is in soft colour, and nothing depends on the colour:
+     each curve is labelled on its own row, each calendar mark has its own SHAPE, flow levels step in lightness and
+     are named in the key, so it reads the same from a black-and-white printer (unit-tested).
+   - Colours in the file are data-viz colours only: the symptom FAMILIES (lib/constants.js, already validated on
+     white) and a file-only flow ramp below. No UI palette is read except the accent rule under the title.
 
    What is deliberately NOT here: sex, pregnancy tests, the pill check, her own tags and "feeling unwell" (the day-details card
    tells her those are never part of the doctor summary, and that stays true); any verdict. "Unusual" appears
@@ -16,7 +21,8 @@
    months, everything, and the marked-taken counts, which are part of the detailed report today. */
 import { cycleStarts, cycleSpans, cycleSummary, isPeriodDay, isImported, daysBetween, addDays } from "./engine.js";
 import { cycleStats, flowLevel, trendSeries, TREND_MIN } from "./cycleStats.js";
-import { ALL_SYM, GSYM } from "./constants.js";
+import { ALL_SYM, GSYM, FAMILIES, SYM_FAMILY } from "./constants.js";
+import { wrapLines, textWidth } from "./pdf.js";
 import { kindLabel } from "./trying.js";
 import { fmtDay, fmtDayY, fmtRange } from "./potsReport.js";
 import { periodRange, monthsIn } from "./detailedReport.js";
@@ -34,8 +40,9 @@ export const rangeFor = (m, pro) => (RANGES.includes(m) && (pro || rangeFree(m))
 
 /* The parts she can leave out, in page order. `on` is the starting state; notes start off on every visit. */
 export const SECTIONS = Object.freeze([
+  Object.freeze({ id: "symptoms", label: "Symptom patterns", on: true }),
+  Object.freeze({ id: "calendar", label: "Day-by-day calendar", on: true }),
   Object.freeze({ id: "cycles", label: "Cycle timeline", on: true }),
-  Object.freeze({ id: "symptoms", label: "Symptom map", on: true }),
   Object.freeze({ id: "bleeding", label: "Bleeding", on: true }),
   Object.freeze({ id: "trends", label: "Trends", on: true }),
   Object.freeze({ id: "meds", label: "Medicines and what I'm trying", on: true }),
@@ -51,13 +58,26 @@ export const MAP_SYMPTOMS = 6;   // rows of the symptom map, most-logged first
 export const MAP_DAYS_MIN = 28, MAP_DAYS_MAX = 40; // cycle-day columns
 export const MAP_COLS_MAX = 26;  // week or month columns
 export const CYCLES_SCREEN = 12; // cycle rows on screen, newest kept
-export const PDF_CAPS = Object.freeze({ cycles: 7, symptoms: 6, trends: 4, meds: 5, questions: 5, notes: 3 });
+export const MARKS = 4;          // symptoms that get a mark of their own on the calendar, most-logged first
+export const MARK_SHAPES = Object.freeze(["circle", "square", "triangle", "diamond"]);
+export const CAL_WEEKS = 26;     // calendar rows, newest kept
+export const CURVE_PEAK_MIN = 2; // a "most-logged cycle day" needs the symptom on that cycle day at least twice
+export const SUMMARY_MAX = 4;    // sentences under "What the log shows"
+export const SUMMARY_DAYS_MIN = 3; // a symptom needs this many logged days to get a sentence
+export const PDF_CAPS = Object.freeze({ cycles: 12, symptoms: 6, trends: 4, meds: 5, questions: 5, notes: 3 });
 export const NOTE_LEN = 280;
 export const SEVERITY = Object.freeze(["", "mild", "moderate", "strong"]);
 
 export const REPORT_COPY = Object.freeze({
   title: "Visit report",
-  lead: "Your log as a few charts your clinician can read in half a minute. Tap a cycle or a square to see what is behind it.",
+  lead: "Your log as a few charts your clinician can read in half a minute. Tap a symptom, a day or a cycle to see what is behind it.",
+  summaryLab: "What the log shows",
+  summaryNote: "Counts and ranges from your log, in plain words. Nothing here is a finding.",
+  curveNote: "Each curve lays the cycles in this time over one another, counted from each logged period start. It is higher where the symptom was logged on more days, and it is smoothed across the days either side. The ring marks the cycle day it was logged on most. No cycle phase is named.",
+  curveBand: "The shaded band is your typical period length.",
+  curveNeeds: "The curves need one complete cycle in this time: two period starts logged. Until then this is drawn as squares.",
+  calNote: "One square per day. A bar under the date is a period day, taller for heavier flow; an outlined square is the day a period started. Each symptom has its own shape, and a bigger shape is a stronger day.",
+  calNone: "Nothing is logged in these weeks.",
   rangeLab: "Time covered",
   proRange: (m) => `${rangeLabel(m)}, with Pro`,
   includeLab: "Choose what's included",
@@ -65,13 +85,13 @@ export const REPORT_COPY = Object.freeze({
   offNote: "Off unless you turn it on, every time you open this page.",
   never: "Never in this report: sex, pregnancy tests, the pill check, your own tags and feeling unwell.",
   sameAsText: "The same as text",
-  make: "Download visit report", makeNative: "Share visit report…", makeSub: "one page · made on this device",
+  make: "Download visit report", makeNative: "Share visit report…", makeSub: "two pages · made on this device",
   privacy: "Made on this device. Nothing is sent to make it, and it leaves your device only if you share the file yourself.",
   deviceNote: "On this screen only. Readings from a connected device are never put in a file.",
   selfReported: "Everything here is what you logged yourself. It describes your log; it is not a diagnosis.",
   ready: "Visit report ready to share", downloaded: "Visit report downloaded", failed: "The report could not be made. Try again.",
   empty: "Nothing logged in this time yet. Log a day and it shows up here.",
-  pdfTrim: "The PDF is one page, so it keeps the newest and most-logged rows. Anything it leaves out is counted on the page.",
+  pdfTrim: "The PDF is two pages, so it keeps the newest and most-logged rows. Anything it leaves out is counted on the page.",
   mapByDay: "Each square is one cycle day, counted from a logged period start. Its shade is the strongest it was logged on that day; the key shows mild, moderate and strong. No cycle phase is named.",
   mapByTime: (unit) => `Each square is one ${unit}. Its shade is the strongest it was logged in that ${unit}; the key shows mild, moderate and strong.`,
   mapNoStart: "No period start is logged yet, so this is drawn by time, not by cycle day.",
@@ -86,6 +106,10 @@ const num = (v) => typeof v === "number" && Number.isFinite(v);
 const pl = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const symLabel = (id, labels) => (labels && typeof labels[id] === "string" && labels[id]) || ALL_SYM[id] || GSYM[id] || id;
 const round1 = (x) => Math.round(x * 10) / 10;
+const round3 = (x) => Math.round(x * 1000) / 1000;
+const FLOW_WORDS = Object.freeze(["", "spotting", "light flow", "medium flow", "heavy flow", "flooding"]);
+const WEEKDAYS = Object.freeze(["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+const dow = (iso) => new Date(`${iso}T12:00:00`).getDay();
 
 /* ---------- parts ---------- */
 
@@ -168,7 +192,7 @@ function cycleWords(r) {
 }
 
 /* Symptoms × cycle day, or × week / month when cycle days do not apply. Own check-ins only. */
-function symptomsPart({ own, starts, cyclesOn, range, labels, spans }) {
+function symptomsPart({ own, starts, cyclesOn, range, labels, spans, stats }) {
   const count = new Map(), strongDays = new Map();
   for (const e of own) {
     if (!isObj(e.sym)) continue;
@@ -211,9 +235,27 @@ function symptomsPart({ own, starts, cyclesOn, range, labels, spans }) {
     const hit = cells.map((c, i) => ({ ...c, i })).filter((c) => c.n > 0);
     const peak = hit.slice().sort((a, b) => b.n - a.n || b.max - a.max || a.i - b.i).slice(0, 3).sort((a, b) => a.i - b.i);
     const where = !hit.length ? "" : byDay ? ` Most often on cycle ${peak.length === 1 ? "day" : "days"} ${peak.map((c) => cols[c.i].short).join(", ")}.` : ` Most often in the ${unit} of ${peak.map((c) => cols[c.i].short).join(", ")}.`;
-    return { id, label, days, strong, cells, line: `${label}: logged on ${pl(days, "day")}${strong ? `, ${strong} of them moderate or strong` : ""}.${where}` };
+    return { id, label, days, strong, cells, fam: SYM_FAMILY[id] || null, line: `${label}: logged on ${pl(days, "day")}${strong ? `, ${strong} of them moderate or strong` : ""}.${where}` };
   });
+  rows.forEach((r, k) => { r.mark = k < MARKS ? k : null; });
+  /* The curves: the same cells, read as "how many of her logged days fell on this cycle day", lightly smoothed
+     (1-2-1) so one stray day is not a spike. They need a complete cycle; with none the squares are drawn instead. */
+  const complete = byDay ? spans.filter((s) => s.counted && s.next > range.from).length : 0;
+  const curvesOn = complete >= 1 && rows.length > 0;
+  if (curvesOn) {
+    const top = Math.max(1, ...rows.flatMap((r) => r.cells.map((c) => c.n)));
+    for (const r of rows) {
+      const n = r.cells.map((c) => c.n);
+      const pts = n.map((v, i) => round3(((i ? n[i - 1] : v) + 2 * v + (i < n.length - 1 ? n[i + 1] : v)) / 4 / top));
+      let pk = -1;
+      n.forEach((v, i) => { if (v >= CURVE_PEAK_MIN && (pk < 0 || v > n[pk] || (v === n[pk] && r.cells[i].max > r.cells[pk].max))) pk = i; });
+      r.curve = { pts, peak: pk < 0 ? null : pk + 1 };
+    }
+  }
+  const band = curvesOn && stats && stats.period.days ? Math.min(cols.length, stats.period.days) : 0;
   return {
+    curves: curvesOn ? { cycles: complete, band, note: REPORT_COPY.curveNote, bandNote: band ? REPORT_COPY.curveBand : null } : null,
+    curveNeeds: byDay && !curvesOn && rows.length > 0 ? REPORT_COPY.curveNeeds : null,
     by: byDay ? "day" : unit, unit, cols, rows, more: count.size - rows.length, skipped,
     none: rows.length ? null : "No symptom is logged in this time.",
     note: byDay ? REPORT_COPY.mapByDay : REPORT_COPY.mapByTime(unit), fallback: cyclesOn && !byDay ? REPORT_COPY.mapNoStart : null,
@@ -227,6 +269,58 @@ export function cellWords(part, row, i) {
   const where = part.by === "day" ? `${row.label} on ${col.label.toLowerCase()}` : `${row.label}, ${col.label.replace(/^Week/, "week")}`;
   if (!c.n) return `${where}: not logged.`;
   return `${where}: logged on ${pl(c.n, "day")}, strongest ${SEVERITY[c.max] || "mild"}.`;
+}
+
+/* The calendar: Monday-first weeks over the range, newest CAL_WEEKS kept. What a day shows follows her ticks: flow
+   shading with Bleeding, the period-start outline with the Cycle timeline, symptom marks with Symptom patterns. */
+function calendarPart({ win, starts, range, symRows, show }) {
+  const byDate = new Map();
+  for (const e of win) { const had = byDate.get(e.date); if (!had || isImported(had)) byDate.set(e.date, e); }
+  const startSet = new Set(starts);
+  const marked = symRows.filter((r) => r.mark != null);
+  const off = (dow(range.from) + 6) % 7, all = Math.ceil((off + range.n) / 7), first = Math.max(0, all - CAL_WEEKS);
+  const weeks = [], lines = [];
+  let drawn = 0;
+  for (let w = first; w < all; w++) {
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const idx = w * 7 + i - off;
+      if (idx < 0 || idx >= range.n) { days.push(null); continue; }
+      const iso = addDays(range.from, idx), e = byDate.get(iso) || null, dom = Number(iso.slice(8));
+      const period = show.flow && !!e && isPeriodDay(e), spot = show.flow && !!e && e.period === true && e.flow === "spot";
+      const level = period ? flowLevel(e.flow) : null;
+      const start = show.starts && startSet.has(iso);
+      const marks = show.marks && e && !isImported(e) && isObj(e.sym) ? marked.map((r) => ({ k: r.mark, id: r.id, fam: r.fam, label: r.label, sev: num(e.sym[r.id]) && e.sym[r.id] > 0 ? Math.min(3, Math.max(1, Math.round(e.sym[r.id]))) : 0 })).filter((m) => m.sev > 0) : [];
+      const bits = [];
+      if (start) bits.push("a period started");
+      if (period) bits.push(level && level >= 2 ? `period day, ${FLOW_WORDS[level]}` : "period day, flow not logged");
+      if (spot) bits.push("spotting");
+      for (const m of marks) bits.push(`${m.label} ${SEVERITY[m.sev]}`);
+      const any = bits.length > 0;
+      const d = { iso, dom, label: dom === 1 || !drawn ? fmtDay(iso) : String(dom), month: dom === 1 || !drawn, logged: !!e, period, level, spot, start, marks, any, words: `${WEEKDAYS[dow(iso)]}, ${fmtDay(iso)}: ${any ? bits.join("; ") : e ? "nothing to draw" : "no check-in"}.` };
+      drawn++;
+      if (any) lines.push(d.words);
+      days.push(d);
+    }
+    weeks.push({ key: addDays(range.from, w * 7 - off), days });
+  }
+  return {
+    weeks, more: first, show, keys: show.marks ? marked.map((r) => ({ k: r.mark, id: r.id, fam: r.fam, label: r.label, days: r.days })) : [],
+    none: lines.length ? null : REPORT_COPY.calNone, note: REPORT_COPY.calNote, lines,
+  };
+}
+
+/* Up to SUMMARY_MAX plain sentences, each one a count or a range already in the model. A sentence whose section she
+   switched off, or whose data is too thin, is not written. */
+function summaryPart({ model, stats }) {
+  const cyc = [], sym = [], rest = [];
+  if (model.cycles && stats.n >= 1) cyc.push(stats.n === 1 ? `One complete cycle in this time, ${pl(stats.typical, "day")} long.` : stats.range[0] === stats.range[1] ? `The ${stats.n} most recent complete cycles in this time were all ${pl(stats.range[0], "day")} long.` : `The ${stats.n} most recent complete cycles in this time ran from ${stats.range[0]} to ${stats.range[1]} days.`);
+  if (model.symptoms) for (const r of model.symptoms.rows.filter((x) => x.days >= SUMMARY_DAYS_MIN).slice(0, 2)) sym.push(`${r.label}: logged on ${pl(r.days, "day")}${r.strong ? `, ${r.strong} of them moderate or strong` : ""}${r.curve && r.curve.peak ? `; logged most on cycle day ${r.curve.peak}` : ""}.`);
+  if (model.bleeding && !model.bleeding.none) { const c = Object.fromEntries(model.bleeding.counts.map((x) => [x.id, x.n])); if (c.pdays > 0) rest.push(`Bleeding: ${pl(c.pdays, "period day")} logged, ${c.heavy} heavy and ${c.flood} flooding.`); }
+  if (model.trends) { const t = model.trends.topics.find((x) => x.id === "sleep" && x.ready); if (t) rest.push(`Sleep hours: average ${fmtV(t, round1(t.avg))}, from ${fmtV(t, t.min)} to ${fmtV(t, t.max)}, over ${pl(t.n, "value")}.`); }
+  const out = [...cyc, ...sym.slice(0, 1), ...rest];
+  if (out.length < SUMMARY_MAX && sym[1]) out.splice(cyc.length + 1, 0, sym[1]);
+  return out.slice(0, SUMMARY_MAX);
 }
 
 function bleedingPart({ win, stats, range }) {
@@ -327,7 +421,7 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   const starts = cyclesOn ? cycleStarts(sorted) : [];
   const spans = cycleSpans(starts);
   const stats = cycleStats({ sorted, starts, cycles: spans.filter((s) => s.next > range.from), flags });
-  const symptoms = symptomsPart({ own, starts, cyclesOn, range, labels, spans });
+  const symptoms = symptomsPart({ own, starts, cyclesOn, range, labels, spans, stats });
   const top = symptoms.rows[0] ? { label: symptoms.rows[0].label, days: symptoms.rows[0].days } : null;
   const model = {
     paper, today, range, months: m, pro: !!pro, stage, cyclesOn, logged, imported, include: inc,
@@ -342,13 +436,15 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
     files: { pdf: `solia-health-visit-report-${today}.pdf` },
   };
   const add = (id, part) => { model[id] = part; model.sections.push(id); };
-  if (inc.cycles && cyclesOn) add("cycles", cyclesPart({ sorted, starts, spans, flags, range, today }));
   if (inc.symptoms) add("symptoms", symptoms);
+  if (inc.calendar) add("calendar", calendarPart({ win, starts, range, symRows: symptoms.rows, show: { flow: cyclesOn && inc.bleeding, starts: cyclesOn && inc.cycles, marks: inc.symptoms } }));
+  if (inc.cycles && cyclesOn) add("cycles", cyclesPart({ sorted, starts, spans, flags, range, today }));
   if (inc.bleeding && cyclesOn) add("bleeding", bleedingPart({ win, stats, range }));
   if (inc.trends) add("trends", trendsPart({ sorted, own, bodyLog, wear, fertOn, tempUnit, range, today }));
   if (inc.meds) add("meds", medsPart({ meds, medLog, range, checks: inc.medChecks }));
   if (inc.questions) { const qs = cleanQuestions(questions); add("questions", { rows: qs, none: qs.length ? null : "No questions added.", lines: qs.slice() }); }
   if (inc.notes) add("notes", notesPart(own));
+  model.summary = summaryPart({ model, stats });
   model.enough = logged > 0 || imported > 0;
   return model;
 }
@@ -358,7 +454,7 @@ export function sectionChoices(model) {
 }
 
 /**
- * The model the file is drawn from: no device readings, and each list trimmed to what one page holds, with what was
+ * The model the file is drawn from: no device readings, and each list trimmed to what its two pages hold, with what was
  * left out counted (`cut`). A section missing from `model` stays missing.
  */
 export function fileModel(model) {
@@ -383,12 +479,14 @@ export function reportTexts(model) {
   const f = fileModel(model), out = [f.header.title, f.header.stage, f.header.period, f.header.made, f.header.generated, PATIENT_DATA];
   for (const g of f.figures) out.push(g.label, g.value || "", g.unit || "", g.line);
   if (f.basis) out.push(f.basis);
+  out.push(...f.summary);
   for (const id of f.sections) {
     const p = f[id];
     if (p.none) out.push(p.none);
     if (p.note) out.push(p.note);
     if (id === "cycles") for (const r of p.rows) out.push(r.label, ...r.detail);
-    if (id === "symptoms") for (const r of p.rows) out.push(r.label, r.line);
+    if (id === "symptoms") { for (const r of p.rows) out.push(r.label, r.line); if (p.curveNeeds) out.push(p.curveNeeds); }
+    if (id === "calendar") { for (const w of p.weeks) for (const d of w.days) if (d && d.month) out.push(d.label); for (const k of p.keys) out.push(k.label); }
     if (id === "bleeding") { out.push(...p.lines); if (p.flowNone) out.push(p.flowNone); }
     if (id === "trends") { for (const t of p.topics) out.push(t.label, t.summary); out.push(...(p.waiting || [])); }
     if (id === "meds") for (const r of p.rows) out.push(r.line);
@@ -398,17 +496,32 @@ export function reportTexts(model) {
   return out.filter(Boolean);
 }
 
-/* ---------- the one-page PDF ---------- */
+/* ---------- the two-page PDF ---------- */
 
-const INK = [20, 20, 24], SOFT = [92, 92, 100], HAIR = [190, 190, 196], PALE = [240, 240, 243];
-const GREY = Object.freeze([null, [200, 200, 206], [140, 140, 148], [70, 70, 78]]);        // strength 1–3
-const FLOWG = Object.freeze([null, null, [196, 196, 202], [150, 150, 158], [96, 96, 104], [36, 36, 42]]); // flow 2–5; 1 (spotting) is an outline
+const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const INK = [29, 26, 51], SOFT = [87, 82, 111], HAIR = [217, 213, 234], PALE = [250, 249, 255], WHITE = [255, 255, 255];
+/* File-only data-viz colours (never a UI palette). FLOW_RGB: flow 2–5, light to dark, each step a clear drop in
+   lightness so the levels still differ in greyscale (unit-tested); spotting and "no level" are outlines. */
+export const FLOW_RGB = Object.freeze([null, null, [251, 227, 236], [241, 182, 205], [217, 119, 159], [150, 45, 95]]);
+const FLOW_EDGE = [201, 106, 147];
+export const MAP_RGB = Object.freeze([null, [214, 208, 247], [140, 125, 224], [60, 46, 140]]); // strength 1–3, the fallback squares
+const FAM_RGB = Object.freeze(Object.fromEntries(FAMILIES.map((x) => [x.id, hexRgb(x.color)])));
+const NO_FAM = [85, 70, 184];
+/** The file colour of a symptom row: its family's validated data-viz colour. */
+export const symRgb = (row) => (row && FAM_RGB[row.fam]) || NO_FAM;
+const TILES = Object.freeze([[241, 238, 255], [253, 238, 244], [255, 245, 226], [233, 247, 241], [237, 241, 255]]); // page furniture, not data
+const SUMMARY_FILL = [247, 245, 255];
 const M = 40;
 export const reportFooter = (n, m, today) => `Page ${n} of ${m} · ${PATIENT_DATA} · Generated ${fmtDayY(today)}`;
+export const PDF_TAG = "PATIENT-REPORTED · NOT A DIAGNOSIS";
 export const PDF_LEGEND_MAP = "Lighter to darker: mild, moderate, strong (the strongest logged).";
-export const PDF_LEGEND_TL = "Bar = cycle length. Dark squares = period days, darker = heavier flow. Outline = flow not logged.";
+export const PDF_LEGEND_CURVE = "Cycles laid over one another, counted from each logged period start. Higher = logged on more days (smoothed). Ring = the cycle day it was logged on most.";
+export const PDF_LEGEND_DOTS = "Each dot is one complete cycle. The bar spans the shortest to the longest.";
+export const PDF_LEGEND_FLOW = "Taller and darker = heavier.";
+export const PDF_LEGEND_CAL = "A bigger mark is a stronger day.";
+export const PDF_PAGE2 = "Day by day";
 
-/** Draws the one page. Returns the bytes. `model` is reportModel()'s; the file is drawn from fileModel(model). */
+/** Draws the file (two pages; one when she leaves out everything page 2 holds). Returns the bytes. */
 export function providerPdf(model, PdfDoc, accentHex = null) {
   const f = fileModel(model);
   const accent = pdfAccent(accentHex);
@@ -416,140 +529,290 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
   doc.page();
   const X = M, W = doc.W - 2 * M, B = doc.bottom;
   let y = M + 2;
+  const has = (id) => f.sections.includes(id);
   const fits = (need) => y + need <= B;
-  const clip = (s, w, size, bold = false) => { let t = String(s); const max = Math.max(4, Math.floor(w / (size * (bold ? 0.56 : 0.5)))); if (t.length > max) t = `${t.slice(0, max - 1).trimEnd()}…`; return t; };
-  const label = (t, right = "") => {
-    y += 11;
-    doc.text(X, y, t.toUpperCase(), { size: 7.4, bold: true, rgb: accent, spacing: 0.9 });
-    if (right) doc.text(X + W, y, right, { size: 6.6, rgb: SOFT, align: "right" });
-    doc.line(X, y + 4, X + W, y + 4, { rgb: HAIR, width: 0.5 });
-    y += 14;
+  const clip = (s, w, size, bold = false) => { let t = String(s); while (t.length > 4 && textWidth(t, size, bold) > w) t = `${t.slice(0, -2).trimEnd()}…`; return t; };
+  /* A section heading at (x, yy) across w; returns the y its body starts at. */
+  const headAt = (x, w, yy, t, right = "") => {
+    doc.text(x, yy + 10, t.toUpperCase(), { size: 7.4, bold: true, rgb: accent, spacing: 0.9 });
+    if (right) doc.text(x + w, yy + 10, clip(right, w - textWidth(t.toUpperCase(), 7.4, true) - t.length * 0.9 - 10, 6.4), { size: 6.4, rgb: SOFT, align: "right" });
+    doc.line(x, yy + 14, x + w, yy + 14, { rgb: HAIR, width: 0.6 });
+    return yy + 23;
   };
-  const small = (t, o = {}) => { if (!t || !fits(8)) return; const sz = o.size || 7.2; doc.text(X + (o.indent || 0), y + sz * 0.8, clip(t, W - (o.indent || 0), o.size || 7.2), { size: o.size || 7.2, rgb: o.rgb || SOFT, bold: !!o.bold }); y += sz + 3.4; };
-  const cutLine = (id, one, many = `${one}s`) => { if (f.cut[id] > 0) small(`+${f.cut[id]} more ${f.cut[id] === 1 ? one : many} not shown on this page.`); };
+  const head = (t, right = "") => { y = headAt(X, W, y, t, right); };
+  const small = (t, o = {}) => { if (!t || !fits(8)) return; const sz = o.size || 7; doc.text(X + (o.indent || 0), y + sz * 0.8, clip(t, W - (o.indent || 0), sz, !!o.bold), { size: sz, rgb: o.rgb || SOFT, bold: !!o.bold }); y += sz + 3.4; };
+  const cutLine = (id, one, many = `${one}s`) => { if (f.cut[id] > 0) small(`+${f.cut[id]} more ${f.cut[id] === 1 ? one : many} not shown on this page.`, { size: 6.4 }); };
+  /* One calendar / key mark: circle, square, triangle or diamond, in the symptom's colour with a white edge. */
+  const mark = (k, cx, cy, r, rgb) => {
+    const o = { fill: rgb, stroke: WHITE, width: 0.5 };
+    if (k === 1) doc.rect(cx - r * 0.86, cy - r * 0.86, r * 1.72, r * 1.72, o);
+    else if (k === 2) doc.shape([[cx, cy - r * 1.1], [cx + r * 1.05, cy + r * 0.85], [cx - r * 1.05, cy + r * 0.85]], o);
+    else if (k === 3) doc.shape([[cx, cy - r * 1.2], [cx + r * 1.2, cy], [cx, cy + r * 1.2], [cx - r * 1.2, cy]], o);
+    else doc.circle(cx, cy, r, o);
+  };
 
-  // header
-  doc.text(X, y + 8, f.header.title, { size: 15, bold: true, rgb: INK });
-  doc.text(X + W, y + 8, f.header.generated, { size: 8, rgb: SOFT, align: "right" });
-  y += 22;
+  // ---- page 1: header ----
+  doc.text(X, y + 10, f.header.title, { size: 16, bold: true, rgb: INK });
+  const tagW = textWidth(PDF_TAG, 6.2, true) + 0.6 * (PDF_TAG.length - 1) + 16;
+  doc.rrect(X + W - tagW, y - 1, tagW, 14, 7, { stroke: accent, width: 0.8 });
+  doc.text(X + W - tagW / 2, y + 8.2, PDF_TAG, { size: 6.2, bold: true, rgb: accent, align: "center", spacing: 0.6 });
+  y += 24;
   doc.text(X, y, `${f.header.period}  ·  ${f.header.stage}`, { size: 8.6, rgb: INK });
-  y += 11;
-  doc.text(X, y, f.header.made, { size: 7.8, rgb: SOFT });
+  doc.text(X + W, y, f.header.generated, { size: 7.6, rgb: SOFT, align: "right" });
+  y += 10.5;
+  doc.text(X, y, f.header.made, { size: 7.4, rgb: SOFT });
   y += 6;
-  doc.line(X, y, X + W, y, { rgb: accent, width: 1.2 });
-  y += 8;
+  doc.line(X, y, X + W, y, { rgb: accent, width: 1.3 });
+  y += 9;
 
-  // figures strip
+  // ---- figure tiles ----
   const figs = f.figures, gap = 6;
   const wide = figs.filter((g) => g.wide).length, unitW = (W - gap * (figs.length - 1)) / (figs.length + wide * 0.5);
   let fx = X;
-  for (const g of figs) {
+  figs.forEach((g, i) => {
     const w = unitW * (g.wide ? 1.5 : 1);
-    doc.rect(fx, y, w, 50, { fill: PALE, stroke: HAIR, width: 0.5 });
-    doc.text(fx + 6, y + 10, g.label.toUpperCase(), { size: 5.8, bold: true, rgb: SOFT, spacing: 0.5 });
+    doc.rrect(fx, y, w, 52, 7, { fill: TILES[i % TILES.length], stroke: HAIR, width: 0.5 });
+    doc.text(fx + 7, y + 11, g.label.toUpperCase(), { size: 5.8, bold: true, rgb: SOFT, spacing: 0.5 });
     if (g.value) {
-      const size = g.wide ? 9 : 15;
-      doc.text(fx + 6, y + (g.wide ? 24 : 27), g.value, { size, bold: true, rgb: INK });
-      if (g.unit) doc.text(fx + 8 + g.value.length * size * 0.56, y + 27, g.unit, { size: 7, rgb: SOFT });
-      doc.wrap(fx + 6, y + 35.5, w - 10, g.line, { size: 5.6, rgb: SOFT, gap: 1.15 });
+      const size = g.wide ? 9 : 16;
+      doc.text(fx + 7, y + (g.wide ? 25 : 28.5), g.value, { size, bold: true, rgb: INK });
+      if (g.unit) doc.text(fx + 9.5 + textWidth(g.value, size, true), y + 28.5, g.unit, { size: 7, rgb: SOFT });
+      doc.wrap(fx + 7, y + 37.5, w - 11, g.line, { size: 5.6, rgb: SOFT, gap: 1.15 });
     } else {
-      doc.text(fx + 6, y + 22, "Not yet", { size: 9, bold: true, rgb: SOFT });
-      doc.wrap(fx + 6, y + 31, w - 10, g.line, { size: 5.6, rgb: SOFT, gap: 1.15 });
+      doc.text(fx + 7, y + 23, "Not yet", { size: 9, bold: true, rgb: SOFT });
+      doc.wrap(fx + 7, y + 32, w - 11, g.line, { size: 5.6, rgb: SOFT, gap: 1.15 });
     }
     fx += w + gap;
-  }
-  y += 56;
-  if (f.basis) { doc.text(X, y + 2, f.basis, { size: 6.8, rgb: SOFT }); y += 8; }
+  });
+  y += 58;
+  if (f.basis) { doc.text(X, y + 2, f.basis, { size: 6.6, rgb: SOFT }); y += 9; }
 
-  for (const id of f.sections) {
-    const p = f[id];
-    if (!fits(34)) { small("More sections did not fit on this page; they are in the app."); break; }
-    if (id === "cycles") {
-      label("Cycle timeline", "oldest to newest");
-      if (p.none) { small(p.none, { rgb: INK, size: 8 }); continue; }
-      const lw = 78, rw = 150, bw = W - lw - rw, scale = Math.max(28, ...p.rows.map((r) => r.len)), u = bw / scale;
-      for (const r of p.rows) {
-        if (!fits(12)) break;
-        doc.text(X, y + 6.4, r.open ? `${fmtDay(r.start)} (open)` : fmtDay(r.start), { size: 7.6, rgb: INK });
-        const bx = X + lw, len = Math.min(r.len, scale) * u;
-        doc.rect(bx, y, len, 8, { fill: r.excluded || (!r.counted && !r.open) ? null : PALE, stroke: HAIR, width: 0.6 });
-        if (r.open) doc.line(bx + len, y - 1, bx + len, y + 9, { rgb: SOFT, width: 0.6, dash: [1.5, 1.5] });
-        for (const d of r.flow) { if (d.day > scale) continue; const g = d.level && d.level >= 2 ? FLOWG[d.level] : null; doc.rect(bx + (d.day - 1) * u + 0.4, y + 0.8, Math.max(1.6, u - 0.8), 6.4, g ? { fill: g } : { stroke: INK, width: 0.5 }); }
-        const flagsTxt = [r.open ? `day ${r.len} today` : `${r.len} d`, r.periodDays ? `${r.periodDays} period d` : "no period day", r.heavy ? `${r.heavy} heavy` : "", r.unusual ? `unusual (${r.unusual})` : "", r.excluded ? "left out" : "", !r.open && !r.counted ? "not counted" : "", r.imported ? "imported days" : ""].filter(Boolean).join(" · ");
-        doc.text(bx + bw + 6, y + 6.4, flagsTxt, { size: 6.4, rgb: INK });
-        y += 11.5;
+  // ---- what the log shows ----
+  if (f.summary.length) {
+    const sz = 8, lh = sz * 1.3, wrapped = f.summary.map((s) => wrapLines(s, W - 34, sz));
+    const h = 21 + wrapped.reduce((a, l) => a + l.length, 0) * lh + (wrapped.length - 1) * 1.6 + 5;
+    y += 2;
+    doc.rrect(X, y, W, h, 7, { fill: SUMMARY_FILL });
+    doc.rect(X, y + 5, 3, h - 10, { fill: accent });
+    doc.text(X + 13, y + 12.5, REPORT_COPY.summaryLab.toUpperCase(), { size: 6.2, bold: true, rgb: SOFT, spacing: 0.7 });
+    let ty = y + 24;
+    for (const s of f.summary) { doc.circle(X + 16, ty - 2.6, 1.3, { fill: INK }); ty = doc.wrap(X + 22, ty, W - 34, s, { size: sz, rgb: INK, gap: 1.3 }) + 1.6; }
+    y += h + 2;
+  }
+
+  // ---- symptoms: curves, or the squares when there is no complete cycle (and for Menopause) ----
+  if (has("symptoms")) {
+    const p = f.symptoms;
+    if (p.none) { head("Symptom patterns"); small(p.none, { rgb: INK, size: 8 }); }
+    else if (p.curves) {
+      head("Where in the cycle each symptom shows up", "by cycle day");
+      const lw = 122, rw = 78, pw = W - lw - rw, n = p.cols.length, rh = 31, px = X + lw;
+      const cxOf = (i) => px + (n === 1 ? pw / 2 : (i * pw) / (n - 1));
+      const top = y;
+      if (p.curves.band > 0) {
+        doc.rrect(cxOf(0) - 3, top + 4, cxOf(p.curves.band - 1) - cxOf(0) + 6, p.rows.length * rh - 1, 3, { fill: FLOW_RGB[2] });
+        doc.text((cxOf(0) + cxOf(p.curves.band - 1)) / 2, top + 2, "period", { size: 5.8, bold: true, rgb: FLOW_RGB[5], align: "center" });
       }
-      y += 1;
-      small(PDF_LEGEND_TL, { size: 6.2 });
-      cutLine("cycles", "older cycle");
-    } else if (id === "symptoms") {
-      label("Symptom map", p.by === "day" ? "by cycle day" : `by ${p.unit}`);
-      if (p.none) { small(p.none, { rgb: INK, size: 8 }); continue; }
-      const lw = 92, rw = 86, gw = W - lw - rw, n = p.cols.length, u = gw / n;
-      // column axis
+      p.rows.forEach((r, k) => {
+        const ry = top + 4 + k * rh, base = ry + rh - 4, hgt = rh - 9, rgb = symRgb(r);
+        if (r.mark != null) mark(r.mark, X + 4, ry + 9, 2.4, rgb);
+        doc.text(X + 11, ry + 11.5, clip(r.label, lw - 16, 7.8, true), { size: 7.8, bold: true, rgb: INK });
+        doc.text(X + 11, ry + 20, `${pl(r.days, "day")}${r.strong ? ` · ${r.strong} mod./strong` : ""}`, { size: 6.2, rgb: SOFT });
+        const pts = r.curve.pts.map((v, i) => [cxOf(i), base - Math.min(1, v) * hgt]);
+        const line = [["M", pts[0][0], pts[0][1]]];
+        for (let i = 1; i < pts.length; i++) { const mx = (pts[i - 1][0] + pts[i][0]) / 2; line.push(["C", mx, pts[i - 1][1], mx, pts[i][1], pts[i][0], pts[i][1]]); }
+        doc.path([...line, ["L", pts[pts.length - 1][0], base], ["L", pts[0][0], base], ["Z"]], { fill: rgb, alpha: 0.2 });
+        doc.line(px, base, px + pw, base, { rgb: HAIR, width: 0.5 });
+        doc.path(line, { stroke: rgb, width: 1.3 });
+        if (r.curve.peak) {
+          const q = pts[r.curve.peak - 1];
+          doc.circle(q[0], q[1], 2.6, { fill: WHITE, stroke: rgb, width: 1.3 });
+          doc.text(X + W, ry + 14, `most on day ${r.curve.peak}`, { size: 6.8, bold: true, rgb: INK, align: "right" });
+        }
+      });
+      y = top + 4 + p.rows.length * rh + 1;
+      for (let i = 0; i < n; i++) if (i === 0 || (i + 1) % 7 === 0) doc.text(cxOf(i), y + 6, `day ${i + 1}`, { size: 5.8, rgb: SOFT, align: "center" });
+      y += 10;
+      small(PDF_LEGEND_CURVE, { size: 6.2 });
+      cutLine("symptoms", "symptom");
+    } else {
+      head("Symptom map", p.by === "day" ? "by cycle day" : `by ${p.unit}`);
+      const lw = 104, rw = 86, gw = W - lw - rw, n = p.cols.length, u = gw / n;
       const ticks = p.by === "day" ? p.cols.map((c, i) => i).filter((i) => i === 0 || (i + 1) % 7 === 0) : [0, n - 1];
       for (const i of [...new Set(ticks)]) doc.text(X + lw + i * u + u / 2, y, p.cols[i].short, { size: 5.6, rgb: SOFT, align: i === n - 1 && p.by !== "day" ? "right" : "center" });
       y += 4;
       for (const r of p.rows) {
-        if (!fits(10)) break;
-        doc.text(X, y + 6, r.label.slice(0, 22), { size: 7.6, rgb: INK });
-        r.cells.forEach((c, i) => { const cx = X + lw + i * u; if (c.n) doc.rect(cx + 0.3, y, Math.max(1.4, u - 0.6), 7.4, { fill: GREY[c.max] || GREY[1] }); else doc.rect(cx + 0.3, y, Math.max(1.4, u - 0.6), 7.4, { stroke: PALE, width: 0.4 }); });
-        doc.text(X + W, y + 6, `${r.days} d${r.strong ? ` · ${r.strong} mod./strong` : ""}`, { size: 6.4, rgb: INK, align: "right" });
-        y += 9.6;
+        if (!fits(11)) break;
+        if (r.mark != null) mark(r.mark, X + 4, y + 4.2, 2.4, symRgb(r));
+        doc.text(X + 11, y + 6.6, clip(r.label, lw - 14, 7.6), { size: 7.6, rgb: INK });
+        r.cells.forEach((c, i) => { const cx = X + lw + i * u; doc.rrect(cx + 0.3, y, Math.max(1.4, u - 0.6), 8.4, 1.5, c.n ? { fill: MAP_RGB[c.max] || MAP_RGB[1] } : { stroke: HAIR, width: 0.4 }); });
+        doc.text(X + W, y + 6.6, `${r.days} d${r.strong ? ` · ${r.strong} mod./strong` : ""}`, { size: 6.4, rgb: INK, align: "right" });
+        y += 11;
       }
       y += 2;
       small(`${PDF_LEGEND_MAP} ${p.by === "day" ? "Counted from each logged period start; no phase is named." : ""}`.trim(), { size: 6.2 });
       if (p.fallback) small(p.fallback, { size: 6.2 });
+      if (p.curveNeeds) small(p.curveNeeds, { size: 6.2 });
       cutLine("symptoms", "symptom");
-    } else if (id === "bleeding") {
-      label("Bleeding", "flow by period day");
-      if (p.none) { small(p.none, { rgb: INK, size: 8 }); continue; }
-      const top = y, cw = W * 0.42;
-      if (p.rows.length) {
-        const bh = 30, bw = Math.min(18, (cw - 8) / p.rows.length);
-        doc.line(X, top + bh, X + cw, top + bh, { rgb: HAIR, width: 0.5 });
+    }
+  }
+
+  // ---- cycle lengths | usual flow by period day ----
+  const colGap = 20, half = (W - colGap) / 2;
+  if (has("cycles") || has("bleeding")) {
+    const top = y;
+    let yl = top, yr = top;
+    if (has("cycles")) {
+      const p = f.cycles;
+      yl = headAt(X, half, top, "Cycle lengths", "complete cycles");
+      const done = p.rows.filter((r) => !r.open && r.counted);
+      if (!done.length) { doc.wrap(X, yl + 6, half, p.none || "Needs one complete cycle: two period starts logged.", { size: 7.2, rgb: SOFT, gap: 1.25 }); yl += 26; }
+      else {
+        const lens = done.map((r) => r.len), lo0 = Math.min(...lens), hi0 = Math.max(...lens), lo = Math.min(21, lo0 - 2), hi = Math.max(35, hi0 + 2);
+        const ax = (v) => X + 8 + ((v - lo) / (hi - lo)) * (half - 16), ay = yl + 30;
+        doc.line(X + 8, ay, X + half - 8, ay, { rgb: HAIR, width: 1.4 });
+        if (hi0 > lo0) doc.rrect(ax(lo0), ay - 4, ax(hi0) - ax(lo0), 8, 4, { fill: MAP_RGB[1] });
+        const seen = new Map();
+        for (const r of done) { const k = seen.get(r.len) || 0; seen.set(r.len, k + 1); if (k < 4) doc.circle(ax(r.len), ay - k * 6.4, 3.2, r.excluded ? { fill: WHITE, stroke: MAP_RGB[3], width: 1 } : { fill: MAP_RGB[3], stroke: WHITE, width: 0.7 }); }
+        let lastX = -99;
+        for (const v of [...seen.keys()].sort((a, b) => a - b)) { const k = Math.min(4, seen.get(v)); const lx = ax(v); if (lx - lastX < 11) continue; doc.text(lx, ay - 7 - (k - 1) * 6.4, String(v), { size: 6.8, bold: true, rgb: INK, align: "center" }); lastX = lx; }
+        for (const v of [lo, Math.round((lo + hi) / 2), hi]) doc.text(ax(v), ay + 12, `${v} d`, { size: 5.8, rgb: SOFT, align: "center" });
+        yl = ay + 17;
+        const flags = [done.some((r) => r.excluded) ? "Open ring = a cycle she left out of predictions." : "", done.some((r) => r.unusual) ? `${pl(done.filter((r) => r.unusual).length, "cycle")} marked unusual by the app.` : ""].filter(Boolean).join(" ");
+        doc.text(X, yl + 5, PDF_LEGEND_DOTS, { size: 6.2, rgb: SOFT }); yl += 8.6;
+        if (flags) { doc.text(X, yl + 5, clip(flags, half, 6.2), { size: 6.2, rgb: SOFT }); yl += 8.6; }
+        const open = p.rows.find((r) => r.open);
+        if (open) { doc.text(X, yl + 5, `Open cycle: day ${open.len} on ${fmtDay(f.today)}.`, { size: 6.2, rgb: SOFT }); yl += 8.6; }
+        if (f.cut.cycles > 0) { doc.text(X, yl + 5, `+${f.cut.cycles} older ${f.cut.cycles === 1 ? "cycle" : "cycles"} not shown on this page.`, { size: 6.2, rgb: SOFT }); yl += 8.6; }
+      }
+    }
+    if (has("bleeding")) {
+      const p = f.bleeding, bx0 = has("cycles") ? X + half + colGap : X;
+      yr = headAt(bx0, half, top, "Usual flow by period day", p.rows.length ? `over ${pl(p.periods, "period")}` : "");
+      if (p.none) { doc.text(bx0, yr + 6, p.none, { size: 7.6, rgb: INK }); yr += 14; }
+      else if (!p.rows.length) { yr = doc.wrap(bx0, yr + 6, half, p.flowNone, { size: 7.2, rgb: SOFT, gap: 1.25 }) + 2; }
+      else {
+        const bh = 30, bw = Math.min(34, (half - 8) / p.rows.length);
+        doc.line(bx0, yr + bh + 8, bx0 + half, yr + bh + 8, { rgb: HAIR, width: 0.5 });
         p.rows.forEach((r, i) => {
-          const h = (r.level / 5) * (bh - 2), bx = X + 4 + i * bw;
-          doc.rect(bx, top + bh - h, bw - 2.4, h, r.level >= 2 ? { fill: FLOWG[r.level] } : { stroke: INK, width: 0.5 });
-          doc.text(bx + (bw - 2.4) / 2, top + bh + 7, String(r.day), { size: 5.8, rgb: SOFT, align: "center" });
+          const h = (r.level / 5) * bh, bx = bx0 + 4 + i * bw, w = bw - 4;
+          doc.rrect(bx, yr + 8 + bh - h, w, h, 2.5, r.level >= 2 ? { fill: FLOW_RGB[r.level] } : { stroke: FLOW_EDGE, width: 0.7, dash: [1.5, 1.5] });
+          doc.text(bx + w / 2, yr + 8 + bh - h - 2.5, clip(r.label, bw + 2, 5.4), { size: 5.4, rgb: INK, align: "center" });
+          doc.text(bx + w / 2, yr + bh + 15.5, `day ${r.day}`, { size: 5.8, rgb: SOFT, align: "center" });
         });
-        doc.text(X, top + bh + 15, `Usual flow by period day, over ${pl(p.periods, "period")}. Taller and darker = heavier.`, { size: 6.2, rgb: SOFT });
-      } else doc.wrap(X, top + 8, cw - 6, p.flowNone, { size: 7, rgb: SOFT, gap: 1.2 });
-      let ty = top + 6;
-      for (const c of p.counts) { doc.text(X + cw + 14, ty, c.label, { size: 7.6, rgb: INK }); doc.text(X + W, ty, String(c.n), { size: 7.6, bold: true, rgb: INK, align: "right" }); doc.line(X + cw + 14, ty + 2.6, X + W, ty + 2.6, { rgb: PALE, width: 0.5 }); ty += 9.4; }
-      y = Math.max(top + 50, ty) + 1;
-    } else if (id === "trends") {
-      label("Trends", "her own entries · each on its own scale");
-      if (!p.topics.length) { small(p.waiting && p.waiting.length ? p.waiting.join(" ") : p.none, { rgb: INK, size: 7.6 }); continue; }
-      const n = p.topics.length, tw = (W - 10 * (n - 1)) / n, th = 26;
-      p.topics.forEach((t, i) => {
-        const tx = X + i * (tw + 10), span = Math.max(1, daysBetween(f.range.from, f.range.to)), lo = t.min, hi = t.max === t.min ? t.min + 1 : t.max;
-        doc.text(tx, y, t.label, { size: 7.4, bold: true, rgb: INK });
-        doc.rect(tx, y + 4, tw, th, { stroke: PALE, width: 0.5 });
-        const pts = t.points.map((q) => [tx + 2 + (Math.max(0, daysBetween(f.range.from, q.iso)) / span) * (tw - 4), y + 4 + th - 3 - ((q.v - lo) / (hi - lo)) * (th - 6)]);
-        doc.poly(pts, { rgb: INK, width: 0.9 });
-        const lastPt = pts[pts.length - 1];
-        doc.dot(lastPt[0], lastPt[1], 1.5, { rgb: INK });
-        doc.text(tx, y + th + 12, t.summary, { size: 6.2, rgb: SOFT });
-        doc.text(tx, y + th + 19.5, `${pl(t.n, "value")} · latest ${fmtV(t, t.last)}`, { size: 6.2, rgb: SOFT });
+        yr += bh + 20;
+        doc.text(bx0, yr + 5, PDF_LEGEND_FLOW, { size: 6.2, rgb: SOFT }); yr += 8.6;
+      }
+    }
+    y = Math.max(yl, yr) + 3;
+  }
+
+  // ---- her questions | medicines ----
+  if (has("questions") || has("meds")) {
+    const top = y, both = has("questions") && has("meds");
+    let yl = top, yr = top;
+    const listCol = (x, w, yy, title, right, p, rows, numbered, id, one) => {
+      let cy = headAt(x, w, yy, title, right);
+      if (p.none) { doc.text(x, cy + 5, p.none, { size: 7.8, rgb: INK }); return cy + 13; }
+      rows.forEach((t, i) => { if (cy + 12 > B) return; const lines = wrapLines(numbered ? `${i + 1}. ${t}` : t, w, 7.6).slice(0, 3); for (const l of lines) { doc.text(x, cy + 5.6, l, { size: 7.6, rgb: INK }); cy += 9.6; } cy += 1.4; });
+      if (f.cut[id] > 0 && cy + 9 <= B) { doc.text(x, cy + 5, `+${f.cut[id]} more ${f.cut[id] === 1 ? one : `${one}s`} not shown on this page.`, { size: 6.4, rgb: SOFT }); cy += 9; }
+      return cy;
+    };
+    const wq = both ? half : W;
+    if (has("questions")) yl = listCol(X, wq, top, "Her questions for this visit", "in her words", f.questions, f.questions.rows, true, "questions", "question");
+    if (has("meds")) yr = listCol(both ? X + half + colGap : X, wq, top, "Medicines and what she is trying", "as she entered them", f.meds, f.meds.rows.map((r) => r.line), false, "meds", "item");
+    y = Math.max(yl, yr) + 2;
+  }
+
+  // ---- page 2: the calendar, bleeding counts, trends, notes ----
+  const p2 = has("calendar") || has("trends") || has("notes") || (has("bleeding") && !f.bleeding.none);
+  if (p2) {
+    doc.page();
+    y = M + 2;
+    doc.text(X, y + 9, `${f.header.title} · ${PDF_PAGE2.toLowerCase()}`, { size: 11.5, bold: true, rgb: INK });
+    doc.text(X + W, y + 9, f.header.period, { size: 7.6, rgb: SOFT, align: "right" });
+    y += 15;
+    doc.line(X, y, X + W, y, { rgb: accent, width: 1.3 });
+    y += 5;
+    const counts = (x, w, yy) => {
+      let cy = headAt(x, w, yy, "Bleeding", "days logged");
+      for (const c of f.bleeding.counts) { doc.text(x, cy + 5, c.label, { size: 7.4, rgb: INK }); doc.text(x + w, cy + 5, String(c.n), { size: 7.4, bold: true, rgb: INK, align: "right" }); doc.line(x, cy + 8, x + w, cy + 8, { rgb: HAIR, width: 0.4 }); cy += 10.4; }
+      if (f.bleeding.noLevel) { doc.text(x, cy + 5, clip(`${pl(f.bleeding.noLevel, "period day")} had no flow level.`, w, 6.2), { size: 6.2, rgb: SOFT }); cy += 9; }
+      return cy;
+    };
+    const bleedOn = has("bleeding") && !f.bleeding.none;
+    if (has("calendar")) {
+      const p = f.calendar, calW = Math.round(W * 0.66), keyX = X + calW + 18, keyW = W - calW - 18;
+      const reserve = (has("trends") ? 78 : 0) + (has("notes") ? 74 : 0);
+      const top = y;
+      y = headAt(X, calW, top, PDF_PAGE2, "one square per day");
+      const lab = 34, cw = (calW - lab) / 7, rows = p.weeks.length;
+      const rh = Math.max(12.5, Math.min(24, (B - y - 12 - reserve) / Math.max(1, rows)));
+      ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((t, i) => doc.text(X + lab + i * cw + cw / 2, y + 5, t, { size: 5.8, bold: true, rgb: SOFT, align: "center" }));
+      y += 8;
+      p.weeks.forEach((wk, wi) => {
+        const ry = y + wi * rh, firstDay = wk.days.find(Boolean);
+        if (firstDay) doc.text(X, ry + rh / 2 + 2, fmtDay(firstDay.iso), { size: 5.8, rgb: SOFT });
+        wk.days.forEach((d, i) => {
+          if (!d) return;
+          const cx = X + lab + i * cw + 0.8, cy = ry + 0.8, w = cw - 1.6, h = rh - 1.6;
+          const lvl = d.period ? d.level || 0 : 0;
+          doc.rrect(cx, cy, w, h, 3, { fill: lvl >= 2 ? FLOW_RGB[lvl] : d.logged ? PALE : WHITE, stroke: d.start ? INK : d.period && lvl < 2 ? FLOW_EDGE : HAIR, width: d.start ? 1.3 : d.period && lvl < 2 ? 0.9 : 0.5 });
+          if (d.spot) doc.rrect(cx + 1.6, cy + 1.6, w - 3.2, h - 3.2, 2, { stroke: FLOW_EDGE, width: 0.6, dash: [1.2, 1.4] });
+          doc.text(cx + 3, cy + h / 2 + 2.1, d.month ? d.label : String(d.dom), { size: 5.9, bold: d.month, rgb: lvl === 5 ? WHITE : INK });
+          d.marks.slice().reverse().forEach((mk, j) => mark(mk.k, cx + w - 4.4 - j * 6.3, cy + h / 2, [0, 1.5, 2, 2.6][mk.sev], symRgb(mk)));
+        });
       });
-      y += th + 25;
-      if (p.waiting && p.waiting.length) small(p.waiting.join(" "), { size: 6.2 });
-    } else if (id === "meds") {
-      label("Medicines and what she is trying", "as she entered them");
-      if (p.none) { small(p.none, { rgb: INK, size: 8 }); continue; }
-      for (const r of p.rows) { if (!fits(10)) break; small(r.line, { rgb: INK, size: 7.8 }); }
-      cutLine("meds", "item");
-    } else if (id === "questions") {
-      label("Her questions for this visit");
-      if (p.none) { small(p.none, { rgb: INK, size: 8 }); continue; }
-      p.rows.forEach((q, i) => { if (!fits(12)) return; y = doc.wrap(X, y, W, `${i + 1}. ${q}`, { size: 7.8, rgb: INK, gap: 1.25 }) + 0.5; });
-      cutLine("questions", "question");
-    } else if (id === "notes") {
-      label("Her day notes", "newest first · in her words");
-      if (p.none) { small(p.none, { rgb: INK, size: 8 }); continue; }
-      for (const r of p.rows) { if (!fits(18)) break; const t = `${fmtDay(r.date)}: ${r.text}`; y = doc.wrap(X, y, W, t.length > 190 ? `${t.slice(0, 189)}…` : t, { size: 7.4, rgb: INK, gap: 1.25 }) + 0.5; }
-      cutLine("notes", "note");
+      const calEnd = y + rows * rh + 3;
+      // the key, beside the calendar
+      let ky = headAt(keyX, keyW, top, "How to read it");
+      const keyRow = (draw, t) => { draw(keyX, ky); doc.text(keyX + 22, ky + 6.4, clip(t, keyW - 22, 6.8), { size: 6.8, rgb: INK }); ky += 11.5; };
+      if (p.show.flow) {
+        for (const lvl of [2, 3, 4, 5]) keyRow((x, yy) => doc.rrect(x, yy, 16, 8.4, 2.5, { fill: FLOW_RGB[lvl], stroke: HAIR, width: 0.4 }), `Period day, ${FLOW_WORDS[lvl]}`);
+        keyRow((x, yy) => doc.rrect(x, yy, 16, 8.4, 2.5, { stroke: FLOW_EDGE, width: 0.9 }), "Period day, flow not logged");
+        keyRow((x, yy) => doc.rrect(x + 1.6, yy + 1.4, 12.8, 5.6, 2, { stroke: FLOW_EDGE, width: 0.6, dash: [1.2, 1.4] }), "Spotting");
+      }
+      if (p.show.starts) keyRow((x, yy) => doc.rrect(x, yy, 16, 8.4, 2.5, { stroke: INK, width: 1.3 }), "A period started");
+      keyRow((x, yy) => doc.rrect(x, yy, 16, 8.4, 2.5, { fill: PALE, stroke: HAIR, width: 0.5 }), "A day with a check-in");
+      if (p.keys.length) {
+        ky += 3;
+        for (const k of p.keys) keyRow((x, yy) => mark(k.k, x + 8, yy + 4.2, 2.6, symRgb(k)), `${k.label} · ${pl(k.days, "day")}`);
+        doc.text(keyX, ky + 5.6, PDF_LEGEND_CAL, { size: 6.2, rgb: SOFT }); ky += 10;
+      }
+      if (p.more > 0) { for (const l of wrapLines(`+${p.more} earlier ${p.more === 1 ? "week" : "weeks"} not shown on this page.`, keyW, 6.2)) { doc.text(keyX, ky + 5.6, l, { size: 6.2, rgb: SOFT }); ky += 8; } }
+      if (p.none) { for (const l of wrapLines(p.none, keyW, 6.8)) { doc.text(keyX, ky + 5.6, l, { size: 6.8, rgb: INK }); ky += 9; } }
+      if (bleedOn) ky = counts(keyX, keyW, ky + 4);
+      y = Math.max(calEnd, ky + 3);
+    } else if (bleedOn) y = counts(X, half, y) + 3;
+
+    if (has("trends") && fits(40)) {
+      const p = f.trends;
+      head("Trends", "her own entries · each on its own scale");
+      if (!p.topics.length) small(p.waiting && p.waiting.length ? p.waiting.join(" ") : p.none, { rgb: INK, size: 7.6 });
+      else {
+        const n = p.topics.length, tw = (W - 12 * (n - 1)) / n, th = 26;
+        p.topics.forEach((t, i) => {
+          const tx = X + i * (tw + 12), span = Math.max(1, daysBetween(f.range.from, f.range.to)), lo = t.min, hi = t.max === t.min ? t.min + 1 : t.max;
+          const py = (v) => y + 4 + th - 3 - ((v - lo) / (hi - lo)) * (th - 6);
+          doc.text(tx, y, t.label, { size: 7.4, bold: true, rgb: INK });
+          doc.rrect(tx, y + 4, tw, th, 3, { fill: PALE, stroke: HAIR, width: 0.5 });
+          doc.line(tx + 2, py(t.avg), tx + tw - 2, py(t.avg), { rgb: SOFT, width: 0.5, dash: [2, 2.5] });
+          const pts = t.points.map((q) => [tx + 2 + (Math.max(0, daysBetween(f.range.from, q.iso)) / span) * (tw - 4), py(q.v)]);
+          doc.poly(pts, { rgb: MAP_RGB[3], width: 0.9 });
+          const lastPt = pts[pts.length - 1];
+          doc.dot(lastPt[0], lastPt[1], 1.5, { rgb: MAP_RGB[3] });
+          doc.text(tx, y + th + 12, clip(t.summary, tw, 6.2), { size: 6.2, rgb: SOFT });
+          doc.text(tx, y + th + 19.5, `${pl(t.n, "value")} · latest ${fmtV(t, t.last)} · dashed = average`, { size: 6.2, rgb: SOFT });
+        });
+        y += th + 25;
+        if (p.waiting && p.waiting.length) small(p.waiting.join(" "), { size: 6.2 });
+      }
+    }
+    if (has("notes") && fits(30)) {
+      const p = f.notes;
+      head("Her day notes", "newest first · in her words");
+      if (p.none) small(p.none, { rgb: INK, size: 8 });
+      else { for (const r of p.rows) { if (!fits(18)) break; const t = `${fmtDay(r.date)}: ${r.text}`; y = doc.wrap(X, y + 5, W, t.length > 190 ? `${t.slice(0, 189)}…` : t, { size: 7.4, rgb: INK, gap: 1.25 }) - 4; } y += 4; cutLine("notes", "note"); }
     }
   }
   doc.footer((n, m, d) => {

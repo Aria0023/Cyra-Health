@@ -1,5 +1,6 @@
 /* axe-core on the visit report (components/ProviderReport.jsx), light and dark, 0 violations:
-   - Patterns → Report with every section open, a cycle and a square picked, in Soft and Clear;
+   - Patterns → Report with every section open, a cycle, a cycle day on a curve and a calendar day picked, in Soft
+     and Clear;
    - the card without Pro, with Pro and for Menopause (the dev gallery) in all nine styles.
    Every control on the card is checked at 44px. */
 import { test, expect } from "@playwright/test";
@@ -26,6 +27,7 @@ const openAll = async (card) => {
   for (const b of await card.locator(".prep-sech button").all()) if ((await b.getAttribute("aria-expanded")) !== "true") await b.click();
   if (await card.locator(".ptl-row").count()) await card.locator(".ptl-row").first().click();
   if (await card.locator(".pmap-row").count()) await card.locator(".pmap-row").first().click();
+  if (await card.locator(".pcal-day").count()) await card.locator(".pcal-day").nth(8).click();
 };
 
 for (const scheme of ["light", "dark"]) {

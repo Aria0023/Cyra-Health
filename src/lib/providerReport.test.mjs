@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { reportModel, fileModel, reportTexts, providerPdf, sectionChoices, cellWords, cleanInclude, defaultInclude, rangeFor, rangeFree, rangeLabel, RANGES, FREE_RANGES, SECTIONS, PDF_CAPS, REPORT_COPY, MAP_SYMPTOMS, PDF_LEGEND_MAP, PDF_LEGEND_TL } from "./providerReport.js";
+import { reportModel, fileModel, reportTexts, providerPdf, sectionChoices, cellWords, cleanInclude, defaultInclude, rangeFor, rangeFree, rangeLabel, RANGES, FREE_RANGES, SECTIONS, PDF_CAPS, REPORT_COPY, MAP_SYMPTOMS, PDF_LEGEND_MAP, PDF_LEGEND_CURVE, PDF_LEGEND_DOTS, PDF_LEGEND_FLOW, PDF_LEGEND_CAL, PDF_TAG, FLOW_RGB, MAP_RGB, MARKS, MARK_SHAPES, CAL_WEEKS, SUMMARY_MAX, symRgb } from "./providerReport.js";
 import { PdfDoc } from "./pdf.js";
 import { addDays } from "./engine.js";
 import { MORE_COPY } from "./dayMore.js";
@@ -64,7 +64,7 @@ test("too little data: a figure says what it needs and never shows a number; an 
   assert.match(none.symptoms.none, /^No symptom/);
   assert.match(none.bleeding.none, /^No bleeding/);
   assert.match(none.trends.none, /^No sleep hours/);
-  assert.equal(pages(providerPdf(none, PdfDoc)), 1);
+  assert.equal(pages(providerPdf(none, PdfDoc)), 2);
   // one complete cycle: a typical length, but no variation yet
   const one = reportModel(base({ days: log([29]).days }));
   assert.equal(one.figures.find((g) => g.id === "typical").value, "29");
@@ -132,13 +132,14 @@ test("no cycles (menopause), or no period start yet: the map runs by week, then 
   for (let i = 0; i < 200; i++) days.push({ date: addDays(TODAY, -i), sym: { hf: (i % 3) + 1, ns: i % 2 }, period: false, flow: null });
   const meno = reportModel(base({ days, stage: "peri", stageName: "Menopause" }));
   assert.equal(meno.cyclesOn, false);
-  assert.deepEqual(meno.sections, ["symptoms", "trends", "meds", "questions"]);
+  assert.deepEqual(meno.sections, ["symptoms", "calendar", "trends", "meds", "questions"]);
+  assert.equal(meno.symptoms.curves, null); assert.equal(meno.symptoms.curveNeeds, null); assert.deepEqual(meno.calendar.show, { flow: false, starts: false, marks: true });
   assert.equal("cycles" in meno, false); assert.equal("bleeding" in meno, false);
   assert.deepEqual(meno.figures.map((g) => g.id), ["top", "logged", "range"]);
   assert.equal(meno.figures[0].line, "Hot flashes, the symptom logged most often.");
   assert.equal(meno.symptoms.by, "week"); assert.equal(meno.symptoms.cols.length, 13);
   assert.match(cellWords(meno.symptoms, meno.symptoms.rows[0], 12), /^Hot flashes, week of Dec \d+: logged on \d days?, strongest strong\.$/);
-  assert.deepEqual(sectionChoices(meno).map((s) => s.id), ["symptoms", "trends", "meds", "questions", "notes"]);
+  assert.deepEqual(sectionChoices(meno).map((s) => s.id), ["symptoms", "calendar", "trends", "meds", "questions", "notes"]);
   const year = reportModel(base({ days, stage: "peri", stageName: "Menopause", months: 12, pro: true }));
   assert.equal(year.symptoms.by, "month");
   assert.ok(year.symptoms.cols.length >= 12 && year.symptoms.cols.length <= 13);
@@ -198,9 +199,9 @@ test("choose what's included: a section switched off is absent from the screen m
   const questions = ["Could my thyroid be checked?"];
   const args = base({ days, meds, medLog, questions, pro: true });
   // the starting state: notes and the marked-taken counts are off
-  assert.deepEqual(defaultInclude(), { cycles: true, symptoms: true, bleeding: true, trends: true, meds: true, medChecks: false, questions: true, notes: false });
+  assert.deepEqual(defaultInclude(), { symptoms: true, calendar: true, cycles: true, bleeding: true, trends: true, meds: true, medChecks: false, questions: true, notes: false });
   const d0 = reportModel(args);
-  assert.deepEqual(d0.sections, ["cycles", "symptoms", "bleeding", "trends", "meds", "questions"]);
+  assert.deepEqual(d0.sections, ["symptoms", "calendar", "cycles", "bleeding", "trends", "meds", "questions"]);
   assert.equal("notes" in d0, false);
   assert.equal(d0.meds.checks, false);
   assert.equal(/Marked taken/.test(reportTexts(d0).join("\n")), false);
@@ -212,9 +213,9 @@ test("choose what's included: a section switched off is absent from the screen m
   assert.equal(on.notes.rows[0].text, "E2E-NOTE woke at four");
   assert.match(on.meds.rows[0].line, /^Magnesium \(Supplement\), since Oct 1, 2026\. Marked taken or done on 6 of 10 days answered\.$/);
   const t = pdfText(providerPdf(on, PdfDoc));
-  assert.ok(t.includes("E2E-NOTE woke at four")); assert.ok(t.includes("Marked taken or done on 6 of 10 days answered."));
+  assert.ok(t.includes("E2E-NOTE woke at four")); assert.ok(/Marked taken/.test(t)); assert.ok(reportTexts(on).includes("Magnesium (Supplement), since Oct 1, 2026. Marked taken or done on 6 of 10 days answered."));
   // each section, switched off alone
-  const heads = { cycles: "(CYCLE TIMELINE)", symptoms: "(SYMPTOM MAP)", bleeding: "(BLEEDING)", trends: "(TRENDS)", meds: "(MEDICINES AND WHAT SHE IS TRYING)", questions: "(HER QUESTIONS FOR THIS VISIT)", notes: "(HER DAY NOTES)" };
+  const heads = { cycles: "(CYCLE LENGTHS)", symptoms: "(WHERE IN THE CYCLE EACH SYMPTOM SHOWS UP)", calendar: "(DAY BY DAY)", bleeding: "(BLEEDING)", trends: "(TRENDS)", meds: "(MEDICINES AND WHAT SHE IS TRYING)", questions: "(HER QUESTIONS FOR THIS VISIT)", notes: "(HER DAY NOTES)" };
   const allOn = Object.fromEntries(SECTIONS.map((s) => [s.id, true]));
   const full = pdfText(providerPdf(reportModel({ ...args, include: allOn }), PdfDoc));
   for (const h of Object.values(heads)) assert.ok(full.includes(h), `the full file has ${h}`);
@@ -235,31 +236,160 @@ test("choose what's included: a section switched off is absent from the screen m
   assert.deepEqual(sectionChoices(d0).filter((s) => s.sensitive).map((s) => s.id), ["medChecks", "notes"]);
 });
 
-test("the PDF: always one page, self-reported, dated, with the range and a not-a-diagnosis line; greys carry the data", () => {
-  const { days } = log([27, 29, 31, 26, 28, 30, 28, 27, 29, 28, 30, 27], ["heavy", "flood", "med", "light", "light"], { each: (d, k) => ({ sym: { crm: k < 3 ? 3 : 0, hda: k % 5 === 0 ? 2 : 0, blo: k % 4 === 0 ? 1 : 0, mood: k % 6 === 0 ? 2 : 0, hf: k % 7 === 0 ? 1 : 0, ns: k % 8 === 0 ? 3 : 0, fog: k % 9 === 0 ? 1 : 0 }, scales: { pain: k % 7, moodq: k % 9, stress: k % 5, fatigue: k % 4 }, note: `Note for cycle day ${k + 1}, a longer line of her own words about the day and how it went.` }) });
+const lstar = ([r, g, b]) => { const f = (v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; const Y = 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); return Y > 0.008856 ? 116 * Math.cbrt(Y) - 16 : 903.3 * Y; };
+
+test("the PDF: two pages at most, self-reported, dated, with the range and a not-a-diagnosis line on both", () => {
+  const { days } = log([27, 29, 31, 26, 28, 30, 28, 27, 29, 28, 30, 27, 28, 29], ["heavy", "flood", "med", "light", "light"], { each: (d, k) => ({ sym: { crm: k < 3 ? 3 : 0, hda: k % 5 === 0 ? 2 : 0, blo: k % 4 === 0 ? 1 : 0, mood: k % 6 === 0 ? 2 : 0, hf: k % 7 === 0 ? 1 : 0, ns: k % 8 === 0 ? 3 : 0, fog: k % 9 === 0 ? 1 : 0 }, scales: { pain: k % 7, moodq: k % 9, stress: k % 5, fatigue: k % 4 }, note: `Note for cycle day ${k + 1}, a longer line of her own words about the day and how it went.` }) });
   const bodyLog = Object.fromEntries(days.map((d, i) => [d.date, { sleepH: 5 + (i % 6) * 0.5 }]));
   const meds = Array.from({ length: 9 }, (_, i) => ({ id: `m${i}`, name: `Medicine ${i + 1}`, kind: "rx", started: addDays(TODAY, -i * 20) }));
   const questions = Array.from({ length: 8 }, (_, i) => `Question ${i + 1}: could this be looked at in more detail at the visit, and what would the next step be?`);
   const m = reportModel(base({ days, months: 0, pro: true, bodyLog, meds, questions, include: Object.fromEntries(SECTIONS.map((s) => [s.id, true])), fertOn: true }));
   for (const paper of ["a4", "letter"]) {
     const bytes = providerPdf({ ...m, paper }, PdfDoc, "#5B4FC7");
-    assert.equal(pages(bytes), 1, `${paper}: one page`);
+    assert.equal(pages(bytes), 2, `${paper}: two pages`);
     const t = pdfText(bytes);
     assert.ok(t.startsWith("%PDF-1.4"));
-    for (const s of ["Solia Health \xb7 Visit report", "Prepared by the patient from her own log. Not a diagnosis.", "(Patient-reported data)", "Not a diagnosis", "Generated Dec 21, 2026", "(CYCLE TIMELINE)", "(SYMPTOM MAP)", "(BLEEDING)", "(TRENDS)", PDF_LEGEND_TL, "not shown on this page."]) assert.ok(t.includes(s), `${paper}: ${s}`);
-    assert.ok(t.includes(PDF_LEGEND_MAP.slice(0, 40)));
+    for (const s of ["Solia Health \xb7 Visit report", "Prepared by the patient from her own log. Not a diagnosis.", "(Patient-reported data)", "Page 1 of 2 \xb7 Not a diagnosis", "Page 2 of 2 \xb7 Not a diagnosis", "Generated Dec 21, 2026", "(WHAT THE LOG SHOWS)", "(WHERE IN THE CYCLE EACH SYMPTOM SHOWS UP)", "(CYCLE LENGTHS)", "(USUAL FLOW BY PERIOD DAY)", "(DAY BY DAY)", "(HOW TO READ IT)", "(BLEEDING)", "(TRENDS)", "(HER DAY NOTES)", PDF_LEGEND_DOTS, PDF_LEGEND_FLOW, PDF_LEGEND_CAL, "not shown on this page."]) assert.ok(t.includes(s), `${paper}: ${s}`);
+    assert.ok(t.includes(PDF_TAG.replace("·", "\xb7")));
+    assert.ok(t.includes(PDF_LEGEND_CURVE.slice(0, 40)));
+    // the long log does not fit the calendar: the newest weeks are kept and the rest are counted on the page
+    assert.ok(new RegExp(`\\+${m.calendar.more} earlier`).test(t));
+    // nothing is drawn below the footer rule or off the page: every text baseline sits inside the page
+    const H = paper === "a4" ? 841.89 : 792;
+    for (const x of t.matchAll(/ ([\d.]+) ([\d.]+) Td \(/g)) assert.ok(Number(x[2]) > 18 && Number(x[2]) < H - 30, `${paper}: text at y ${x[2]}`);
   }
   const f = fileModel(m);
   assert.equal(f.cycles.rows.length, PDF_CAPS.cycles);
   assert.equal(f.cycles.rows[f.cycles.rows.length - 1].open, true); // the newest are kept
   assert.ok(f.cut.cycles > 0); assert.equal(f.cut.meds, 4); assert.equal(f.cut.questions, 3);
   assert.equal(f.notes.rows.length, PDF_CAPS.notes);
-  // the header carries the range and the days logged
+  assert.equal(m.calendar.weeks.length, CAL_WEEKS); assert.ok(m.calendar.more > 0);
   assert.match(m.header.period, / · \d+ days logged of \d+$/);
-  // data marks are greys: every fill colour in the file has r = g = b or is within the grey family the file uses
-  const fills = [...pdfText(providerPdf(m, PdfDoc, "#5B4FC7")).matchAll(/([\d.]+) ([\d.]+) ([\d.]+) rg [\d.]+ [\d.]+ [\d.]+ [\d.]+ re f/g)].map((x) => x.slice(1, 4).map(Number));
-  assert.ok(fills.length > 20);
-  for (const [r, g, b] of fills) assert.ok(Math.abs(r - g) < 0.02 && b - r < 0.04 && b >= r, `a data fill is not grey: ${r} ${g} ${b}`);
+  // she leaves out everything page 2 holds: one page
+  const one = reportModel(base({ days, months: 3, include: { calendar: false, trends: false, bleeding: false, notes: false } }));
+  assert.equal(pages(providerPdf(one, PdfDoc)), 1);
+  // the same model gives the same bytes
+  assert.deepEqual(providerPdf(m, PdfDoc, "#5B4FC7"), providerPdf(m, PdfDoc, "#5B4FC7"));
+});
+
+test("the curves: one per top symptom over the cycle day, cycles laid over one another, the most-logged day marked only when it repeats", () => {
+  const { days } = log([28, 28, 28], ["med", "med", "light"], { each: (d, k) => ({ sym: { crm: k < 3 ? 3 : 0, hda: k === 13 ? 1 : 0, blo: k === 20 || k === 21 ? 2 : 0 } }) });
+  const m = reportModel(base({ days, months: 0, pro: true }));
+  const p = m.symptoms;
+  assert.deepEqual(p.curves, { cycles: 3, band: 3, note: REPORT_COPY.curveNote, bandNote: REPORT_COPY.curveBand });
+  const [crm, blo] = p.rows;
+  assert.equal(crm.curve.pts.length, 28);
+  assert.equal(crm.curve.peak, 1); // days 1-3 tie on count and strength: the earliest
+  assert.equal(blo.curve.peak, 21);
+  assert.ok(crm.curve.pts.every((v) => v >= 0 && v <= 1));
+  assert.equal(Math.max(...crm.curve.pts), 1); // four cycles' worth on days 1 and 2 (the open cycle counts too)
+  assert.ok(crm.curve.pts[5] === 0 && blo.curve.pts[0] === 0, "flat where nothing was logged");
+  assert.ok(blo.curve.pts[20] > blo.curve.pts[18] && blo.curve.pts[19] > 0, "smoothed over the days either side");
+  assert.deepEqual(p.rows.map((r) => r.mark), [0, 1, 2]);
+  assert.deepEqual(p.rows.map((r) => r.fam), ["pain", "body", "pain"]);
+  assert.deepEqual(symRgb(crm), [0xed, 0xa1, 0x00]);
+  // logged once on a cycle day in one cycle only: a curve, but no "most-logged day"
+  const once = log([28], ["med"], { each: (d) => ({ sym: { hda: d === addDays(TODAY, -20) ? 2 : 0 } }) });
+  const o = reportModel(base({ days: once.days }));
+  assert.equal(o.symptoms.rows[0].curve.peak, null);
+  assert.equal(o.summary.some((t) => /logged most on/.test(t)), false);
+  // no complete cycle: squares, with the reason; the PDF draws the map, not the curves
+  const open = reportModel(base({ days: log([], ["med"], { each: () => ({ sym: { crm: 1 } }) }).days }));
+  assert.equal(open.symptoms.curves, null);
+  assert.equal(open.symptoms.curveNeeds, REPORT_COPY.curveNeeds);
+  assert.equal("curve" in open.symptoms.rows[0], false);
+  const t = pdfText(providerPdf(open, PdfDoc));
+  assert.ok(t.includes("(SYMPTOM MAP)")); assert.equal(t.includes("(WHERE IN THE CYCLE"), false);
+  assert.ok(t.includes(REPORT_COPY.curveNeeds.slice(0, 50)));
+});
+
+test("the calendar: Monday-first weeks, flow, period starts and a shape per symptom, each following her ticks", () => {
+  const { days, starts } = log([28, 28, 28], ["med", "heavy", "flood", "light"], { each: (d, k) => ({ sym: { crm: k < 2 ? 3 : 0, hda: k === 10 ? 1 : 0 } }) });
+  const spot = days.find((d) => d.date === addDays(TODAY, -20)); spot.period = true; spot.flow = "spot";
+  const m = reportModel(base({ days, months: 3 }));
+  const c = m.calendar, flat = c.weeks.flatMap((w) => w.days).filter(Boolean);
+  assert.equal(flat.length, m.range.n);
+  assert.equal(flat[0].iso, m.range.from); assert.equal(flat[flat.length - 1].iso, TODAY);
+  for (const w of c.weeks) { assert.equal(w.days.length, 7); w.days.forEach((d, i) => { if (d) assert.equal((new Date(`${d.iso}T12:00:00`).getDay() + 6) % 7, i); }); }
+  assert.equal(c.more, 0);
+  const by = Object.fromEntries(flat.map((d) => [d.iso, d]));
+  const s = starts[starts.length - 2];
+  assert.equal(by[s].start, true); assert.equal(by[s].period, true); assert.equal(by[s].level, 3);
+  assert.deepEqual(by[s].marks.map((x) => [x.id, x.k, x.sev]), [["crm", 0, 3]]);
+  assert.match(by[s].words, /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), [A-Z][a-z]{2} \d+: a period started; period day, medium flow; Cramps strong\.$/);
+  assert.equal(by[addDays(s, 2)].level, 5); assert.match(by[addDays(s, 2)].words, /period day, flooding\.$/);
+  assert.equal(by[spot.date].spot, true); assert.equal(by[spot.date].period, false); assert.match(by[spot.date].words, /: spotting\.$/);
+  assert.match(by[addDays(s, 6)].words, /: nothing to draw\.$/);
+  assert.equal(flat.filter((d) => d.month).every((d) => /^[A-Z][a-z]{2} \d+$/.test(d.label)), true);
+  assert.deepEqual(c.keys.map((k) => [k.id, k.k]), [["crm", 0], ["hda", 1]]);
+  assert.equal(c.lines.length, flat.filter((d) => d.any).length);
+  assert.ok(MARKS <= MARK_SHAPES.length, "every marked symptom has a shape of its own");
+  // her ticks: no Bleeding tick, no flow; no Cycle timeline tick, no start outline; no Symptom patterns tick, no marks
+  const off = reportModel(base({ days, months: 3, include: { bleeding: false, cycles: false, symptoms: false } }));
+  const oflat = off.calendar.weeks.flatMap((w) => w.days).filter(Boolean);
+  assert.equal(oflat.some((d) => d.period || d.spot || d.start || d.marks.length), false);
+  assert.equal(off.calendar.none, REPORT_COPY.calNone);
+  assert.deepEqual(off.calendar.keys, []);
+  // a day she has not logged says so; days from another app keep their period but carry no symptom mark
+  const gap = reportModel(base({ days: days.filter((d) => d.date !== addDays(TODAY, -3)).map((d) => (d.date === s ? { ...d, src: "import" } : d)), months: 3 }));
+  const g = Object.fromEntries(gap.calendar.weeks.flatMap((w) => w.days).filter(Boolean).map((d) => [d.iso, d]));
+  assert.match(g[addDays(TODAY, -3)].words, /: no check-in\.$/);
+  assert.equal(g[s].period, true); assert.deepEqual(g[s].marks, []);
+  // 12 months: the newest CAL_WEEKS weeks, the rest counted
+  const year = reportModel(base({ days: log([28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28]).days, months: 12, pro: true }));
+  assert.equal(year.calendar.weeks.length, CAL_WEEKS); assert.ok(year.calendar.more >= 26);
+});
+
+test("what the log shows: up to four counts and ranges from the model, none when the data is thin or its section is off", () => {
+  const { days } = log([26, 31, 28], ["med", "heavy", "light"], { each: (d, k) => ({ sym: { crm: k < 3 ? 3 : 0, hda: k >= 22 && k < 25 ? 1 : 0, blo: k === 9 ? 1 : 0 } }) });
+  const bodyLog = Object.fromEntries(days.slice(-30).map((d, i) => [d.date, { sleepH: 6 + (i % 3) }]));
+  const m = reportModel(base({ days, months: 0, pro: true, bodyLog }));
+  assert.deepEqual(m.summary, [
+    "The 3 most recent complete cycles in this time ran from 26 to 31 days.",
+    "Cramps: logged on 12 days, 12 of them moderate or strong; logged most on cycle day 1.",
+    "Bleeding: 12 period days logged, 4 heavy and 0 flooding.",
+    "Sleep hours: average 7, from 6 to 8, over 30 values.",
+  ]);
+  assert.ok(m.summary.length <= SUMMARY_MAX);
+  // no sleep: the second symptom takes the free line; a symptom on fewer than three days never gets one
+  const noSleep = reportModel(base({ days, months: 0, pro: true }));
+  assert.equal(noSleep.summary.length, 4);
+  assert.equal(noSleep.summary[2], "Headaches: logged on 9 days; logged most on cycle day 23.");
+  assert.equal(m.summary.concat(noSleep.summary).some((t) => /Bloating/.test(t)), false);
+  // each sentence leaves with its section
+  const cut = reportModel(base({ days, months: 0, pro: true, bodyLog, include: { cycles: false, symptoms: false, bleeding: false, trends: false } }));
+  assert.deepEqual(cut.summary, []);
+  assert.equal(pdfText(providerPdf(cut, PdfDoc)).includes("(WHAT THE LOG SHOWS)"), false);
+  // one cycle, equal cycles, and an empty log
+  assert.equal(reportModel(base({ days: log([29]).days })).summary[0], "One complete cycle in this time, 29 days long.");
+  assert.equal(reportModel(base({ days: log([28, 28]).days })).summary[0], "The 2 most recent complete cycles in this time were all 28 days long.");
+  assert.deepEqual(reportModel(base({ days: [] })).summary, []);
+  // every sentence is printed in the file
+  const t = pdfText(providerPdf(m, PdfDoc));
+  for (const line of m.summary) assert.ok(t.includes(line.slice(0, 40)), line);
+});
+
+test("colour is never the only cue: flow steps down in lightness, the squares too, and every symptom is named or shaped", () => {
+  // flow 2-5 and strength 1-3: each step at least 10 L* darker, so a black-and-white print keeps the order
+  const flowL = FLOW_RGB.slice(2).map(lstar), mapL = MAP_RGB.slice(1).map(lstar);
+  for (let i = 1; i < flowL.length; i++) assert.ok(flowL[i - 1] - flowL[i] >= 10, `flow ${i + 1} to ${i + 2}: ${flowL[i - 1].toFixed(1)} to ${flowL[i].toFixed(1)}`);
+  for (let i = 1; i < mapL.length; i++) assert.ok(mapL[i - 1] - mapL[i] >= 10, `strength ${i} to ${i + 1}`);
+  assert.ok(flowL[0] < 95 && flowL[3] > 25, "the lightest flow still shows on white and the darkest still holds a white date");
+  assert.deepEqual([...MARK_SHAPES], ["circle", "square", "triangle", "diamond"]);
+  const { days } = log([28, 28, 28], ["light", "med", "heavy", "flood"], { each: (d, k) => ({ sym: { crm: k < 3 ? 3 : 0, hda: k % 5 === 0 ? 2 : 0, blo: k % 4 === 0 ? 1 : 0, mood: k % 6 === 0 ? 2 : 0, hf: k % 7 === 0 ? 1 : 0 } }) });
+  const m = reportModel(base({ days, months: 3 }));
+  const t = pdfText(providerPdf(m, PdfDoc));
+  // each curve row carries its label; each calendar symptom its name in the key; each flow level its words
+  for (const r of m.symptoms.rows) assert.ok(t.includes(`(${r.label})`), `the curve for ${r.label} is labelled`);
+  for (const k of m.calendar.keys) assert.ok(t.includes(`(${k.label} \xb7 ${k.days} days)`), `the key names ${k.label}`);
+  for (const w of ["Period day, light flow", "Period day, medium flow", "Period day, heavy flow", "Period day, flooding", "Period day, flow not logged", "Spotting", "A period started"]) assert.ok(t.includes(`(${w})`), w);
+  assert.equal(new Set(m.calendar.keys.map((k) => k.k)).size, m.calendar.keys.length);
+  // the fifth symptom has a curve and a label, and no calendar mark
+  assert.equal(m.symptoms.rows.length, 5); assert.equal(m.symptoms.rows[4].mark, null); assert.equal(m.calendar.keys.length, MARKS);
+  // the file's colours come from the data-viz families and the file ramps, never from a UI palette
+  const src = read("./providerReport.js");
+  assert.equal(/PALETTES|SCHEME_TOKENS|ORGS\b/.test(src), false);
+  assert.match(src, /FAMILIES\.map/);
 });
 
 test("wording: no verdicts, no advice, nothing from the private day fields; every sentence is registered for clinician review", () => {
@@ -273,11 +403,11 @@ test("wording: no verdicts, no advice, nothing from the private day fields; ever
   assert.equal(REPORT_COPY.never, "Never in this report: sex, pregnancy tests, the pill check, your own tags and feeling unwell.");
   const { days } = log([24, 28, 45, 28, 28], ["flood", "heavy", "med"], { each: () => ({ sym: { crm: 3, hf: 2 }, scales: { pain: 9 } }) });
   const m = reportModel(base({ days, months: 0, pro: true, include: Object.fromEntries(SECTIONS.map((s) => [s.id, true])) }));
-  const said = [...reportTexts(m), ...m.sections.flatMap((id) => m[id].lines || []), ...Object.values(REPORT_COPY).filter((v) => typeof v === "string")].join("\n");
+  const said = [...reportTexts(m), ...m.summary, ...m.sections.flatMap((id) => m[id].lines || []), ...Object.values(REPORT_COPY).filter((v) => typeof v === "string")].join("\n");
   for (const bad of [/\babnormal\b/i, /\bnormal\b/i, /\bshould\b/i, /\bdiagnos(ed|is of)\b/i, /\bimprov/i, /\bworse/i, /\birregular\b/i, /\bhealthy\b/i, /\bconcerning\b/i, /\bsee a doctor\b/i]) assert.equal(bad.test(said), false, `found ${bad}`);
   assert.equal(m.cycles.rows.filter((r) => r.unusual).length, 1);
   assert.equal((reportTexts(m).join("\n").match(/unusual/gi) || []).length, 1, "unusual only where the engine marks a cycle");
   const reg = read("../../docs/CLINICIAN-REVIEW.md");
-  for (const [k, v] of Object.entries(REPORT_COPY)) if (typeof v === "string" && !["title", "rangeLab", "includeLab", "sameAsText", "make", "makeNative", "makeSub", "ready", "downloaded", "failed"].includes(k)) assert.ok(reg.includes(v), `missing from CLINICIAN-REVIEW.md: ${k}`);
-  for (const s of [PDF_LEGEND_MAP, PDF_LEGEND_TL, "Marked unusual by the app: longer than your others.", "Needs two complete cycles to compare.", "Outside 15 to 120 days, so it is not counted in any figure."]) assert.ok(reg.includes(s), `missing from CLINICIAN-REVIEW.md: ${s}`);
+  for (const [k, v] of Object.entries(REPORT_COPY)) if (typeof v === "string" && !["title", "rangeLab", "includeLab", "summaryLab", "sameAsText", "make", "makeNative", "makeSub", "ready", "downloaded", "failed"].includes(k)) assert.ok(reg.includes(v), `missing from CLINICIAN-REVIEW.md: ${k}`);
+  for (const s of [PDF_LEGEND_MAP, PDF_LEGEND_CURVE, PDF_LEGEND_DOTS, PDF_LEGEND_FLOW, PDF_LEGEND_CAL, "The 3 most recent complete cycles in this time ran from 26 to 31 days.", "Open ring = a cycle she left out of predictions.", "Marked unusual by the app: longer than your others.", "Needs two complete cycles to compare.", "Outside 15 to 120 days, so it is not counted in any figure."]) assert.ok(reg.includes(s), `missing from CLINICIAN-REVIEW.md: ${s}`);
 });
