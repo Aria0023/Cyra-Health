@@ -344,6 +344,10 @@ export const STYLE_SHAPE = {
    color-mix(in srgb, var(--st-primary) <share>%, <base>). */
 export const BLOOM_WARM = { light: { primary: ["#A8462F", 0.28], accent: ["#A0434A", 0.25] }, dark: { primary: ["#F2A58C", 0.22], accent: ["#EDA3A6", 0.3] } };
 const warm = (scheme, k) => `color-mix(in srgb, var(--st-${k}) ${Math.round(BLOOM_WARM[scheme][k][1] * 100)}%, ${BLOOM_WARM[scheme][k][0]})`;
+/* The Home cycle wheel's phase ribbon (2026-12-22, components/CycleWheel.jsx, styles.js --cw-*): the two in-between
+   phases lean the style's own --primary and --accent towards a cool and a warm hue; `shade` and `shine` are the centre
+   disc's dark-scheme shadow and the shimmer. Hero colours only; never used for data. */
+export const WHEEL_LEAN = Object.freeze({ cool: "#57BEDC", warm: "#F5AE6E", shade: "#000", shine: "#FFF" });
 export const STYLE_SKINS = {
   mono: MONO,
   bloom: {

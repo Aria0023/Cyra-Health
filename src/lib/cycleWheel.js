@@ -19,6 +19,19 @@ export const WHEEL_COPY = Object.freeze({
   legendPredicted: "Next period likely to start",
   legendToday: "Today",
   legendLogged: "A day you logged",
+  legendOvu: "Estimated ovulation day",
+  legendRibbon: "Colour follows the estimated phase",
+  todayTag: "Today",
+  ofAbout: (len) => `of about ${len}`,
+  ovuDay: "Ovulation is estimated around this day (an estimate only)",
+  factNext: "Next period likely",
+  factNextLater: "Next period",
+  factNextLaterValue: "later than your usual range",
+  factFertile: "Fertile window, estimated",
+  factLogged: "Logged",
+  shortExpected: (days) => `Period in about ${n(days, "day")}`,
+  shortWindow: "Period any day now",
+  shortLater: "Later than usual",
   prev: "Earlier day",
   next: "Later day",
   backToday: "Back to today",
@@ -46,6 +59,44 @@ export function nextEventLine(pred) {
   return WHEEL_COPY.expected(Math.max(1, pred.daysTo), pred.half);
 }
 
+/** The same, short enough for the middle of the ring: "Period in about 6 days" | "Period any day now" | "Later than usual". */
+export function nextShort(pred) {
+  if (!pred) return "";
+  if (pred.state === "window") return WHEEL_COPY.shortWindow;
+  if (pred.state === "later") return WHEEL_COPY.shortLater;
+  return WHEEL_COPY.shortExpected(Math.max(1, pred.daysTo));
+}
+
+/* The phase names on the ring. The spans follow the engine's own rule for pred.phase (lib/engine.js plan()): days 1 to 5
+   menstrual, then follicular up to the estimated fertile window, the window itself, and luteal after it. `tag` is what
+   is written round the ring; `short` is used when the arc is too small for `tag` ("" = leave it off). */
+export const PHASES = Object.freeze({
+  menstrual: Object.freeze({ name: "Menstrual", tag: "Menstrual", short: "" }),
+  follicular: Object.freeze({ name: "Follicular", tag: "Follicular", short: "" }),
+  fertile: Object.freeze({ name: "Fertile window", tag: "Fertile window · est.", short: "Fertile" }),
+  luteal: Object.freeze({ name: "Luteal", tag: "Luteal", short: "" }),
+});
+/** [{ id, from, to }] in day numbers, in order, covering 1…len. `fertile` is the wheel's [fromN, toN] or null. */
+export function phaseSpans(len, fertile, fertileBefore = false) {
+  const out = [{ id: "menstrual", from: 1, to: Math.min(5, len) }];
+  if (len <= 5) return out;
+  const f0 = fertile ? Math.max(6, fertile[0]) : null, f1 = fertile ? fertile[1] : null;
+  if (f0 == null || f1 < f0) { out.push({ id: fertileBefore ? "luteal" : "follicular", from: 6, to: len }); return out; }
+  if (f0 > 6) out.push({ id: "follicular", from: 6, to: f0 - 1 });
+  out.push({ id: "fertile", from: f0, to: f1 });
+  if (f1 < len) out.push({ id: "luteal", from: f1 + 1, to: len });
+  return out;
+}
+/** The phase id of cycle day n in a wheel model. */
+export const phaseOf = (model, k) => (model.phases.find((p) => k >= p.from && k <= p.to) || model.phases[0]).id;
+/** Which cycle days carry a number on the ring: day 1, then every 7 (14 or 28 on long wheels), never crowding the end. */
+export function wheelTicks(len) {
+  const step = len <= 49 ? 7 : len <= 90 ? 14 : 28;
+  const out = [1];
+  for (let k = step; k <= len; k += step) if (len - k >= Math.max(1, Math.round(len / 18)) || k === len) out.push(k);
+  return out;
+}
+
 /** The wheel: null without a prediction, else
     { len, today (1-based), days: [{ n, iso, today, future, entry, period, spot, flow, imported, logged, predicted, fertile }],
       periodDays, fertile: [fromN, toN] | null, predicted: [fromN, toN], next }.
@@ -71,7 +122,18 @@ export function wheelModel({ pred, days = [], todayIso }) {
     });
   }
   const span = (key) => { const hit = out.filter((d) => d[key]); return hit.length ? [hit[0].n, hit[hit.length - 1].n] : null; };
-  return { len, today: Math.min(today, len), days: out, periodDays: out.filter((d) => d.period).map((d) => d.n), fertile: span("fertile"), predicted: span("predicted"), next: nextEventLine(pred) };
+  const fertile = span("fertile");
+  const t = Math.min(today, len);
+  const ovuN = pred.ovuIso ? daysBetween(start, pred.ovuIso) + 1 : null;
+  const ovu = fertile && ovuN >= fertile[0] && ovuN <= fertile[1] ? ovuN : null;
+  if (ovu) out[ovu - 1].ovu = true;
+  const facts = [pred.state === "later" ? { k: "next", label: WHEEL_COPY.factNextLater, value: WHEEL_COPY.factNextLaterValue } : { k: "next", label: WHEEL_COPY.factNext, value: fmtRange(pred.fromIso, pred.toIso) }];
+  if (fertile) facts.push({ k: "fertile", label: WHEEL_COPY.factFertile, value: fmtRange(pred.fertileFromIso, pred.fertileToIso) });
+  facts.push({ k: "logged", label: WHEEL_COPY.factLogged, value: `${out.filter((d) => d.logged && !d.future).length} of ${n(t, "day")}` });
+  return {
+    len, today: t, days: out, periodDays: out.filter((d) => d.period).map((d) => d.n), fertile, predicted: span("predicted"), next: nextEventLine(pred),
+    nextShort: nextShort(pred), center: pred.center || null, ovu, phases: phaseSpans(len, fertile, !!pred.fertileToIso && pred.fertileToIso < addDays(start, 5)), ticks: wheelTicks(len), facts,
+  };
 }
 
 /** What a slot is drawn as: a logged period day wins, then the likely-start range, then the fertile window (the
@@ -91,6 +153,7 @@ export function dayDetail(d) {
   else if (d.logged) parts.push(WHEEL_COPY.logged);
   if (!d.period && d.predicted) parts.push(WHEEL_COPY.predictedDay);
   if (!d.period && d.fertile) parts.push(WHEEL_COPY.fertileDay);
+  if (d.ovu) parts.push(WHEEL_COPY.ovuDay);
   if (!parts.length) parts.push(d.future ? WHEEL_COPY.nothingYet : d.today ? WHEEL_COPY.nothingToday : WHEEL_COPY.nothingLogged);
   return parts.join(". ") + ".";
 }
@@ -112,6 +175,9 @@ export function wheelLines(model, pred) {
   if (model.fertile) lines.push(`${WHEEL_COPY.legendFertile}: ${fmtRange(iso(model.fertile[0]), iso(model.fertile[1]))} (${runs(range(model.fertile))}).`);
   if (model.predicted) lines.push(`${WHEEL_COPY.legendPredicted}: ${fmtRange(pred.fromIso, pred.toIso)} (${runs(range(model.predicted))}). ${model.next}.`);
   else lines.push(`${model.next}.`);
+  if (model.ovu) lines.push(`Ovulation is estimated around day ${model.ovu} (${fmtDate(iso(model.ovu), { month: "short", day: "numeric" })}): an estimate only.`);
+  if (model.phases && model.phases.length > 1) lines.push(`Phases on the ring, estimated from your cycle length: ${model.phases.map((p) => `${PHASES[p.id].name.toLowerCase()} ${runs(range([p.from, p.to]))}`).join(", ")}.`);
+  if (model.center) lines.push(`This estimate uses a cycle of about ${n(model.center, "day")}.`);
   const loggedN = model.days.filter((d) => d.logged).length;
   lines.push(`${n(loggedN, "day")} logged in this cycle. ${basisLine(pred)}.`);
   lines.push(WHEEL_COPY.estimate);
