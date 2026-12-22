@@ -64,7 +64,10 @@ export const PRO_NONE = "In this version Pro adds nothing in Pregnancy yet: the 
 /** What Pro adds here. ai: the AI lines (flag + server); cloud: the optional account; gateOn: the free week's gate;
     report: she has the Patterns and Report screens (every stage but Pregnancy), so What's affecting me and the detailed
     report are really there; both are made on the device, so they lead (2026-12-21: Pro sells what never leaves the phone). */
-export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(cloud ? [PRO_CLOUD] : [])];
+/** Bring your history (components/ImportHistory.jsx, lib/trial.js canImportHistory): free in the free week, Pro after it.
+    Listed only where both are true: the gate is on and she has the import card (every stage but Pregnancy, `report`). */
+export const PRO_IMPORT = Object.freeze(["calendar", "Bring your history after your free week", "Add period days from a Clue or Flo export, or a simple list of dates. The file is read on this device and never uploaded."]);
+export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(gateOn && report ? [PRO_IMPORT] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(cloud ? [PRO_CLOUD] : [])];
 
 const PLANS_LAB = "Pro plans";
 /* 2026-11-15 (docs/plans/portal-subscriptions.md Task 3): a matching promotion's banner (lib/promos.js; its offering's

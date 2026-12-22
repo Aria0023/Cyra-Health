@@ -15,7 +15,7 @@ section. Nothing else changes.
 
 ## /
 
-96 claims, 14 labels.
+97 claims, 14 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -92,6 +92,7 @@ section. Nothing else changes.
 | Renews every month until you cancel. | src/lib/pricing.js planLines (terms, with the reference price: the trial, then the price, and that it renews); src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |
 | What Pro adds | src/components/ProSheet.jsx (the sheet's title) |
 | Keep logging after your free week | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
+| Bring your history after your free week | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
 | What's affecting me: deeper patterns from your log | src/components/ProSheet.jsx proAddsFor (PRO_INSIGHTS); src/lib/plan.js PRO_PLAN.insightsPlus; src/lib/affecting.js (worked out on the device; Patterns, every life stage but Pregnancy) |
 | A detailed doctor report | src/components/ProSheet.jsx proAddsFor (PRO_REPORT); src/lib/plan.js PRO_PLAN.detailedReport; src/lib/providerReport.js (the Pro ranges and pages of the visit report, made on the device; Patterns → Report, every life stage but Pregnancy) |
 | Ask with evidence | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |

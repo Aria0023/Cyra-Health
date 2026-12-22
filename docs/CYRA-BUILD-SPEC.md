@@ -633,7 +633,13 @@ device are never in the visit report.
 - **What.** Period days from another app's export, read on the device: Clue (`measurements.json`, and the older
   `.cluedata`, best effort), Flo (`operationalData.cycles`) and a CSV with a `date` column and an optional `flow` column.
   The Clue and Flo mappings come from open-source readers and are not checked against a real export, so the app says
-  "beta". Free for everyone; no new tab; no new record key; no network.
+  "beta". No new tab; no new record key; no network.
+- **Who (owner decision 2026-12-22).** Open during the 7-day free week and with Pro. Once the free week is over without
+  Pro, the You card shows one line ("Bringing history in from another app needs Pro now that your free week is over."),
+  what stays hers, the Pro chip and "See what Pro adds" instead of the file picker (`lib/trial.js` `canImportHistory`,
+  `lib/plan.js` `historyImport`). Like the logging lock, this applies only where the free-week gate is on (a store to
+  pay in, or the dev flag `trialGate`). Registration is never locked. Days an earlier import added are never removed
+  or hidden, and reading, exporting and deleting her log stay free.
 - **Where.** Registration's cycle step ("Coming from another app? Bring your history", closed until opened, never
   required) and a card on You → Privacy & your data (`#you-history`; not in pregnancy). Registration's pregnancy
   step has the same toggle, for the due date below.

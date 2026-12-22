@@ -403,9 +403,9 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
       {/* ---- Privacy & your data: the privacy card and list exactly as before, the anonymous counts, the way to the AI's page ---- */}
       {on("privacy") && privacyCard}
       {/* Bring your history (2026-12-21, components/ImportHistory.jsx): period days from another app's export, read on this
-          device; free for everyone. Not in pregnancy, whose log is a different one. */}
+          device; open in the free week and with Pro, locked after it without Pro (sp.history.locked). Not in pregnancy, whose log is a different one. */}
       {on("privacy") && stage !== "preg" && sp.history && (
-        <Card id="you-history" tint="body" icon="calendar" eyebrow={t("imp.eyebrow")} title={t("imp.title")} level={2} className="youhistory">
+        <Card id="you-history" tint="body" icon="calendar" eyebrow={t("imp.eyebrow")} title={t("imp.title")} badge={sp.history.locked ? <Chip variant="pro" /> : undefined} level={2} className={`youhistory${sp.history.locked ? " locked" : ""}`}>
           <ImportHistory {...sp.history} todayIso={sp.todayIso} onPick={sp.onHandoff} idp="you-imp" />
         </Card>
       )}

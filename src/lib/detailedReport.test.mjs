@@ -458,7 +458,7 @@ test("the Pro sheet: the report is a real Pro line wherever she has the Report s
   const planned = /export const PRO_PLANNED = Object\.freeze\(\[([^\]]*)\]\)/.exec(src)[1];
   assert.ok(!/PDF|report/i.test(planned), "not listed as planned any more");
   assert.equal(planned.split('", "').length, 2);
-  assert.ok(src.includes('export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(cloud ? [PRO_CLOUD] : [])];'), "needs no server: listed with or without the AI lines, only where the Report screen exists (2026-12-21: What's affecting me with it)");
+  assert.ok(src.includes('export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(gateOn && report ? [PRO_IMPORT] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(cloud ? [PRO_CLOUD] : [])];'), "needs no server: listed with or without the AI lines, only where the Report screen exists (2026-12-21: What's affecting me with it)");
   const ins = /export const PRO_INSIGHTS = Object\.freeze\(\[("[^\]]*")\]\)/.exec(src)[1];
   assert.match(ins, /^"chart", "What's affecting me", "/);
   assert.ok(!BANNED.test(ins));
