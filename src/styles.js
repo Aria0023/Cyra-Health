@@ -874,23 +874,8 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .route.primary span { color:color-mix(in srgb, var(--on-primary) 92%, transparent); font-size:11px; }
 .rlong { margin:8px 0 0; }
 .report .rsec + .emailpreview { margin-top:0; }
-/* L9: the Appointment PDF card at the top of "Send it ahead", its notes opt-in, and the cycle table / notes list in "The numbers behind this". Tokens only. */
-.pdfcard { background:var(--card); border:1.5px solid var(--primary); border-radius:var(--r-card); padding:14px 16px; margin:0 0 var(--stack); }
-.pdfhead { display:flex; gap:10px; align-items:flex-start; }
-.pdfico { flex-shrink:0; color:var(--primary-text); margin-top:3px; }
-.pdftitle { font:600 var(--fs-lg)/1.2 var(--ff-display); color:var(--ink); margin:0; }
-.pdfin { font-size:var(--fs-sm); color:var(--soft); line-height:1.45; margin:3px 0 0; }
-.pdfcard .consentopt { margin-top:12px !important; }
-.pdfcard .routes { margin-top:12px; }
-.pdfcard .route.primary { flex:1 1 100%; min-height:56px; }
-.pdfcard .route[aria-disabled="true"] { background:var(--card); color:var(--primary-text); border-style:dashed; cursor:default; }
-.pdfcard .route[aria-disabled="true"] span { color:var(--soft); }
 .pdfnote { margin:8px 0 0; font-size:var(--fs-sm); }
-.pdfacc { margin:8px 0 0; }
 .rcap { caption-side:top; text-align:left; font:600 15px var(--ff-display); color:var(--ink); padding:14px 0 6px; margin:0; }
-.rnotes { list-style:none; margin:0; padding:0; font-size:var(--fs-sm); line-height:1.5; }
-.rnotes li { padding:6px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
-.rnotes b { margin-right:6px; }
 .emailpreview { resize:none; field-sizing:content; background:color-mix(in srgb, var(--primary) 5%, var(--card)); border-radius:var(--r-card); padding:13px 15px; overflow:hidden; }
 /* L10: the privacy dashboard rows (Settings → Privacy & your data → What can leave this device) and the lock screen. Tokens only; no animation is added, so the reduced-motion block above already covers them. */
 .flowlist { list-style:none; margin:0 0 6px; padding:0; }
@@ -2082,7 +2067,6 @@ button.plantile.on { border-color:var(--primary); box-shadow:inset 0 0 0 1px var
 .mealedit .lab { margin-top:0; }
 .mealhint { margin:10px 0 0; }
 .mealline b { margin-inline-end:4px; }
-.rmeals li { display:block; }
 @media (prefers-reduced-motion: reduce) { .mealedit { animation:none; } .mealpick { transition:none; } }
 /* Meal photos (docs/plans/meal-photos.md): the photo button, the preview, the answer and a saved estimate. Neutral ink
    only: no colour carries a judgement, and a calorie range looks the same whatever its size. */
@@ -2239,62 +2223,7 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .cy[data-style="mono"] .tchip { background:transparent; box-shadow:inset 0 0 0 1px var(--line); }
 .tintro { font-size:16px; line-height:1.55; margin:8px 0 4px; }
 .jprompt { font:600 18px/1.35 var(--ff-display); margin:8px 0 10px; font-style:var(--disp-style); }
-/* Doctor report v2 (2026-11-02): page 1 of the clinician summary as a scaled sheet (ClinicianPreview), its zoom, the
-   PDF options and "Questions for my visit". The sheet is always the light printed page: white paper, near-black ink and
-   the PDF's accent (--cs-acc, her stage colour at AA on white) in every style and scheme; sizes are points of the page
-   (--pt = 1/612 of the sheet's width), so it scales with the card. Helvetica / Arial, like the PDF's built-in fonts. */
-.csscroll { margin:12px 0 0; border-radius:6px; }
-.csscroll.big { overflow-x:auto; overscroll-behavior-x:contain; }
-.csscroll.big:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
-.cspreview { container-type:inline-size; width:100%; }
-.cspreview.big { width:612px; }
-.cspage { --pt:calc(100cqw / 612); position:relative; aspect-ratio:612 / 792; background:var(--cs-paper); color:var(--cs-ink); box-shadow:0 1px 2px color-mix(in srgb, var(--cs-ink) 18%, transparent), 0 6px 18px color-mix(in srgb, var(--cs-ink) 10%, transparent); border:1px solid var(--cs-hair); border-radius:3px; padding:calc(var(--pt) * 44) calc(var(--pt) * 46) calc(var(--pt) * 40); font-family:Helvetica, Arial, "Liberation Sans", sans-serif; font-size:calc(var(--pt) * 8.6); line-height:1.32; overflow:hidden; text-align:left; font-variant-numeric:tabular-nums; }
-.cspreview[data-paper="a4"] .cspage { aspect-ratio:595 / 842; }
-.cy .cspage p, .cy .cspage span, .cy .cspage b, .cy .cspage li, .cy .cspage small { font-family:inherit; font-style:normal; letter-spacing:0; max-width:none; color:inherit; line-height:1.32; }
-.cy .cspage p { margin:0; font-size:calc(var(--pt) * 8.6); }
-.cspage .soft, .cy .cspage .soft { color:var(--cs-soft); }
-.cshead { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
-.cy .cspage .cstitle { font-size:calc(var(--pt) * 15); font-weight:700; }
-.cy .cspage .csname { font-size:calc(var(--pt) * 11); font-weight:700; }
-.cy .cspage .csline { font-size:calc(var(--pt) * 8.8); margin-top:calc(var(--pt) * 6); }
-.cy .cspage .csmade { font-size:calc(var(--pt) * 8); color:var(--cs-soft); margin-top:calc(var(--pt) * 2); }
-.csrule { border:0; border-top:calc(var(--pt) * 1.2) solid var(--cs-acc); margin:calc(var(--pt) * 4) 0 0; }
-.cy .cspage .cslab { font-size:calc(var(--pt) * 7.6); font-weight:700; color:var(--cs-acc); text-transform:uppercase; letter-spacing:calc(var(--pt) * .9); border-bottom:calc(var(--pt) * .5) solid var(--cs-hair); padding-bottom:calc(var(--pt) * 3); margin:calc(var(--pt) * 13) 0 calc(var(--pt) * 4); }
-.cy .cspage .cstext { font-size:calc(var(--pt) * 8.6); }
-.cy .cspage .cstext.ind { padding-left:calc(var(--pt) * 10); font-size:calc(var(--pt) * 8.2); }
-.cy .cspage .csnote { font-size:calc(var(--pt) * 7.2); color:var(--cs-soft); margin-top:calc(var(--pt) * 2); }
-.csstrip { display:flex; align-items:center; gap:calc(var(--pt) * 6); margin:calc(var(--pt) * 6) 0 calc(var(--pt) * 6); }
-.cscyc { display:flex; flex-direction:column; align-items:center; justify-content:center; width:calc(var(--pt) * 52); height:calc(var(--pt) * 30); border:calc(var(--pt) * .5) solid var(--cs-hair); }
-.cscyc.long { border:calc(var(--pt) * .9) solid var(--cs-acc); background:var(--cs-tint); }
-.cy .cspage .cscyc b { font-size:calc(var(--pt) * 12); line-height:1.1; }
-.cy .cspage .cscyc small, .cy .cspage .cscur small { font-size:calc(var(--pt) * 6.4); color:var(--cs-soft); }
-.cscur { display:flex; flex-direction:column; margin-left:calc(var(--pt) * 6); }
-.cy .cspage .cscur b { font-size:calc(var(--pt) * 12); color:var(--cs-acc); }
-.cstable { width:100%; border-collapse:collapse; margin:calc(var(--pt) * 2) 0 calc(var(--pt) * 4); font-size:calc(var(--pt) * 7.8); }
-.cy .cspage .cstable th { text-align:left; font-weight:700; background:var(--cs-faint); padding:calc(var(--pt) * 2.4) calc(var(--pt) * 3); border-bottom:calc(var(--pt) * .5) solid var(--cs-hair); font-size:calc(var(--pt) * 7.8); }
-.cy .cspage .cstable td { padding:calc(var(--pt) * 2.4) calc(var(--pt) * 3); border-bottom:calc(var(--pt) * .5) solid var(--cs-hair); font-size:calc(var(--pt) * 7.8); vertical-align:top; }
-.cssyms { display:grid; gap:calc(var(--pt) * 2.5); }
-.cssym { display:grid; grid-template-columns:calc(var(--pt) * 132) calc(var(--pt) * 92) calc(var(--pt) * 34) 1fr; align-items:center; column-gap:0; }
-.cy .cspage .cssym > b { text-align:right; padding-right:calc(var(--pt) * 12); font-weight:700; }
-.cy .cspage .cssym > span:last-child { font-size:calc(var(--pt) * 8); }
-.csbar { display:block; height:calc(var(--pt) * 6); background:var(--cs-faint); }
-.csbar > i { display:block; height:100%; background:var(--cs-acc); }
-.cstreat + .cstreat { margin-top:calc(var(--pt) * 3); }
-.cstreathead { display:flex; justify-content:space-between; gap:8px; }
-.cy .cspage .cstreathead b { font-size:calc(var(--pt) * 8.8); }
-.cy .cspage .cstreathead span { font-size:calc(var(--pt) * 8); }
-.cslabrow { display:grid; grid-template-columns:calc(var(--pt) * 104) calc(var(--pt) * 54) 1fr; align-items:center; margin-bottom:calc(var(--pt) * 3); }
-.cy .cspage .cslabrow span { font-size:calc(var(--pt) * 8.2); white-space:pre-wrap; }
-.csspark { display:block; width:calc(var(--pt) * 40); height:calc(var(--pt) * 9); overflow:visible; }
-.csdaily { display:grid; grid-template-columns:calc(var(--pt) * 64) 1fr; row-gap:calc(var(--pt) * 1.5); }
-.csqs { list-style:none; margin:0; padding:0; }
-.csqs li { display:flex; gap:calc(var(--pt) * 6); margin-bottom:calc(var(--pt) * 1.5); }
-.cy .cspage .csqs b { color:var(--cs-acc); min-width:calc(var(--pt) * 8); }
-.cy .cspage .csqs li, .cy .cspage .csqs span { font-size:calc(var(--pt) * 8.8); }
-.csfoot { position:absolute; left:calc(var(--pt) * 46); right:calc(var(--pt) * 46); bottom:calc(var(--pt) * 16); display:flex; justify-content:space-between; border-top:calc(var(--pt) * .4) solid var(--cs-hair); padding-top:calc(var(--pt) * 4); }
-.cy .cspage .csfoot span { font-size:calc(var(--pt) * 7); color:var(--cs-soft); }
-.cszoom { min-height:44px; margin-top:4px; font-size:var(--fs-sm); }
-.pdfopts { margin-top:6px; }
+/* "Questions for my visit" (the Report, under the visit report). UI tokens only. */
 .qcard { background:var(--card); border:1px solid var(--line); border-radius:var(--r-card); padding:14px 16px; margin:0 0 var(--stack); }
 .qtitle { font:600 var(--fs-lg)/1.2 var(--ff-display); font-style:var(--disp-style); color:var(--ink); margin:0 0 4px; }
 .qlist { list-style:none; margin:10px 0 0; padding:0; }
@@ -2307,25 +2236,6 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .qaddrow { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:6px; }
 .qaddrow .hint { margin:0; font-size:var(--fs-sm); }
 .qsave { min-height:44px; }
-/* The detailed report card (Pro, components/DetailedReportCard.jsx): the same card as "Questions for my visit", with the
-   Pro chip beside its title, the period as one joined segmented control and each question in its own box. UI tokens only. */
-.dhead { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-.dhead .qtitle { margin:0; }
-.dcard .dline { margin:6px 0 0; }
-.dcard .dsee { min-height:48px; margin-top:12px; }
-.dcard .dperiod { margin:0 0 6px; }
-.dcard .dcovers { margin:0; font-size:var(--fs-sm); }
-.dqlist li { align-items:flex-start; }
-.dqlist .qinput { flex:1; min-width:0; margin:0; font-size:16px; line-height:1.45; }
-.dqlist .qnum { margin-top:10px; }
-.dqacts { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:4px; }
-.dqacts .linkbtn { min-height:44px; }
-.dqacts .hint { margin:8px 0 0; }
-.dcard .routes { margin-top:14px; }
-.dcard .route.primary { flex:1 1 100%; min-height:56px; }
-.dcard .route[aria-disabled="true"] { background:var(--card); color:var(--primary-text); border-style:dashed; cursor:default; }
-.dcard .route[aria-disabled="true"] span { color:var(--soft); }
-.dcontents { margin:0 0 8px; padding-left:22px; font-size:var(--fs-sm); line-height:1.6; }
 /* Task A (2026-11-14): Learn links and sheet, more feelings, Share with a partner. */
 .learnrow-wrap { display:flex; flex-wrap:wrap; gap:4px 14px; margin:6px 0 0; }
 .learnlink { min-height:44px; gap:6px; font-size:var(--fs-sm); text-align:left; }
@@ -2553,6 +2463,11 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .pmap-key.s3 { background:var(--soft-3); } .pmap-key.s0 { background:var(--card); border:1.5px solid var(--soft-4); } .pmap-key.start { background:var(--card); border:2px solid var(--ink); }
 .prep-lines { margin:0; padding-left:18px; font-size:var(--fs-sm); line-height:1.5; }
 .prep-inc { margin-top:14px; padding-top:4px; border-top:1px solid var(--line); }
+.prep-para { margin:4px 0; font-size:var(--fs-sm); line-height:1.5; color:var(--ink); white-space:pre-line; } .prep-sub { margin-top:12px; }
+.prep-under { display:block; font-size:12.5px; line-height:1.4; color:var(--soft); }
+.prep-tscroll { overflow-x:auto; margin:4px 0 6px; border-radius:8px; } .prep-tscroll:focus-visible { outline:2px solid var(--focus, var(--primary)); outline-offset:2px; }
+.prep-tab { min-width:100%; width:max-content; } .prep-tab th, .prep-tab td { padding-right:12px; white-space:nowrap; }
+.qsug { list-style:none; margin:6px 0 0; padding:0; display:grid; gap:8px; } .qsug li { display:grid; gap:2px; font-size:var(--fs-sm); line-height:1.45; } .qsug .linkbtn { justify-self:start; min-height:44px; }
 .prep-off { color:var(--soft); font-weight:500; }
 .prep .routes { margin-top:14px; } .prep .route.primary { flex:1 1 100%; min-height:56px; }
 .prep .route[aria-disabled="true"] { background:var(--card); color:var(--primary-text); border-style:dashed; cursor:default; } .prep .route[aria-disabled="true"] span { color:var(--soft); }

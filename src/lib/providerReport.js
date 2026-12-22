@@ -1,10 +1,12 @@
 /* The visit report (Patterns → Report, components/ProviderReport.jsx): her log as a headline strip of figures and a few
-   charts a clinician can read in half a minute, on screen and as a two-page PDF. Pure: no React, no storage, no network.
+   charts a clinician can read in half a minute, on screen and as a PDF (two pages, plus any extra pages she ticks). Pure: no React, no storage, no network.
 
    - reportModel() builds everything both surfaces show. A section she leaves out is ABSENT from the model (no key), so
      neither the screen nor the file can draw it.
-   - fileModel() is the model the PDF is drawn from: the same sections, minus readings from a connected device (Privacy
-     & your data says her files never include those; lib/disclosures.js filesSentence), trimmed to what the pages hold.
+   - fileModel() is the model the PDF is drawn from: the same sections, trimmed to what the pages hold. Readings from
+     a connected device reach the file in ONE place only: the "Device findings" part (lib/deviceFindings.js), and only
+     while she leaves that tick on (Privacy & your data says so; lib/disclosures.js filesSentence). The device trend
+     charts stay on the screen.
    - providerPdf() draws the file with lib/pdf.js. Page 1: figures, "What the log shows", one curve per symptom over
      the cycle day, cycle lengths, usual flow, her questions and medicines. Page 2: the day-by-day calendar, bleeding
      counts, trends and (if she ticks them) her notes. The file is in soft colour, and nothing depends on the colour:
@@ -17,17 +19,28 @@
    tells her those are never part of the doctor summary, and that stays true); any verdict. "Unusual" appears
    only where the engine already marks a cycle (engine.js unusualCycles via cycleSummary).
 
-   Free: the 1- and 3-month ranges (the free clinician summary already covers 90 days). Pro (`detailedReport`): 6 and 12
-   months, everything, and the marked-taken counts, which are part of the detailed report today. */
+   Free: the 1- and 3-month ranges, and everything the free Appointment PDF held before this report replaced it
+   (2026-12-22): her name if she ticks it, lab values she typed, What I'm trying with before and since counts, sleep,
+   movement and mood, her questions, and the 30-day tables, meal-note counts and saved AI write-up as extra pages she
+   ticks. Pro (`detailedReport`): 6 and 12 months, everything, the marked-taken counts and the month-by-month pages
+   (the old Detailed report's tables, patterns worth discussing, PCOS and POTS parts), plus its starter questions.
+
+   Pages 1 and 2 are fixed; extra pages come after them only for a part she ticked.
+
+   Device findings (owner, 2026-12-22; free, like the device connections themselves): offered only when a connected
+   device has readings in this time, ON until she switches it off. It prints after page 2: only what crossed a stated
+   threshold, then the temperature-rise cycle table and the skipped-nights line the old Appointment PDF carried. With
+   the tick off, nothing from a connected device is in the file. */
 import { cycleStarts, cycleSpans, cycleSummary, isPeriodDay, isImported, daysBetween, addDays } from "./engine.js";
 import { cycleStats, flowLevel, trendSeries, TREND_MIN } from "./cycleStats.js";
 import { ALL_SYM, GSYM, FAMILIES, SYM_FAMILY } from "./constants.js";
 import { wrapLines, textWidth } from "./pdf.js";
 import { kindLabel } from "./trying.js";
 import { fmtDay, fmtDayY, fmtRange } from "./potsReport.js";
-import { periodRange, monthsIn } from "./detailedReport.js";
-import { lifeStage, pdfAccent, SUMMARY_MADE, PATIENT_DATA } from "./clinicianSummary.js";
+import { periodRange, monthsIn, detailedModel, PATTERNS_HEAD, PATTERNS_NOTE } from "./detailedReport.js";
+import { lifeStage, pdfAccent, SUMMARY_MADE, PATIENT_DATA, treatmentsPart, labsPart, dailyPart, AI_HEAD, aiLine, TREAT_NOTE, NO_LABS, LABS_NOTE_ALL } from "./clinicianSummary.js";
 import { cleanQuestions } from "./visitQuestions.js";
+import { deviceFindings, DEVICE_TITLE } from "./deviceFindings.js";
 
 export const REPORT_TITLE = "Solia Health · Visit report";
 export const RANGES = Object.freeze([1, 3, 6, 12, 0]); // months; 0 = everything she has logged
@@ -45,10 +58,21 @@ export const SECTIONS = Object.freeze([
   Object.freeze({ id: "cycles", label: "Cycle timeline", on: true }),
   Object.freeze({ id: "bleeding", label: "Bleeding", on: true }),
   Object.freeze({ id: "trends", label: "Trends", on: true }),
+  // Findings from a connected watch, ring or health app (lib/deviceFindings.js). Offered only when there are readings.
+  Object.freeze({ id: "device", label: DEVICE_TITLE, on: true, needs: "device" }),
+  Object.freeze({ id: "daily", label: "Sleep, movement and mood", on: true }),
+  Object.freeze({ id: "labs", label: "Lab values I typed", on: true }),
   Object.freeze({ id: "meds", label: "Medicines and what I'm trying", on: true }),
   Object.freeze({ id: "medChecks", label: "Days I marked them taken", on: false, pro: true, sensitive: true }),
   Object.freeze({ id: "questions", label: "My questions for the visit", on: true }),
   Object.freeze({ id: "notes", label: "My day notes", on: false, sensitive: true }),
+  // Not a section: her first name on the header line. Offered only when she has one saved.
+  Object.freeze({ id: "name", label: "My name at the top", on: false, sensitive: true, option: true, needs: "name" }),
+  // Extra pages, after pages 1 and 2, each only while it is ticked.
+  Object.freeze({ id: "tables", label: "Detail pages: 30-day tables and full lists", on: false, extra: true, needs: "tables" }),
+  Object.freeze({ id: "meals", label: "My meal notes, as counts", on: false, sensitive: true, extra: true, needs: "meals" }),
+  Object.freeze({ id: "monthly", label: "Month-by-month pages", on: false, pro: true, extra: true, needs: "monthly" }),
+  Object.freeze({ id: "ai", label: "The AI write-up", on: false, sensitive: true, extra: true, needs: "ai" }),
 ]);
 export const defaultInclude = () => Object.fromEntries(SECTIONS.map((s) => [s.id, s.on]));
 /** Her choices as a full map of booleans; anything not a boolean falls back to the starting state. */
@@ -64,7 +88,7 @@ export const CAL_WEEKS = 26;     // calendar rows, newest kept
 export const CURVE_PEAK_MIN = 2; // a "most-logged cycle day" needs the symptom on that cycle day at least twice
 export const SUMMARY_MAX = 4;    // sentences under "What the log shows"
 export const SUMMARY_DAYS_MIN = 3; // a symptom needs this many logged days to get a sentence
-export const PDF_CAPS = Object.freeze({ cycles: 12, symptoms: 6, trends: 4, meds: 5, questions: 5, notes: 3 });
+export const PDF_CAPS = Object.freeze({ cycles: 12, symptoms: 6, trends: 4, meds: 5, questions: 5, notes: 3, labs: 5, labValues: 3, notesMore: 60 });
 export const NOTE_LEN = 280;
 export const SEVERITY = Object.freeze(["", "mild", "moderate", "strong"]);
 
@@ -82,16 +106,36 @@ export const REPORT_COPY = Object.freeze({
   proRange: (m) => `${rangeLabel(m)}, with Pro`,
   includeLab: "Choose what's included",
   includeHint: "The sections above are the ones the PDF holds. Anything you switch off is left out of both.",
+  startersLab: "Suggested from your log",
+  startersHint: "Built from your own counts in this time. One you add joins your questions, where you can remove it.",
+  starterAdd: "Add to my questions", starterAdded: "In your questions",
+  extraLab: "Extra pages",
+  extraHint: "Each one you tick adds pages after page 2, and shows above so you can read it first.",
   offNote: "Off unless you turn it on, every time you open this page.",
   never: "Never in this report: sex, pregnancy tests, the pill check, your own tags and feeling unwell.",
   sameAsText: "The same as text",
-  make: "Download visit report", makeNative: "Share visit report…", makeSub: "two pages · made on this device",
+  make: "Download visit report", makeNative: "Share visit report…", makeSub: "made on this device",
+  share: "Share…", shareSub: "the PDF, to Messages, Mail or a portal", shareFailed: "Couldn't open the share sheet. Use Download visit report instead",
+  free: "The 1-month and 3-month report is free, always.",
+  dailyNote: "Sleep hours and movement from your logs, rough nights from your check-ins, and mood from your Mind check-ins, in this time.",
+  labsNote: "Values exactly as you typed them, newest first. Not interpreted; no reference ranges.",
+  treatNote: "Before and since counts are what changed in your log around each start date, not a judgement of the treatment.",
+  asPrinted: "Shown as it prints. The PDF is written for your clinician, so it says \"she\" and \"her\".",
+  nameOn: "Your first name is on the top line of the PDF.",
+  aiNote: "Your saved write-up goes on its own page, marked as written by the AI. It is copied from this device; nothing is sent to make the PDF.",
+  scoreNote: "Solia Health's 0–100 day score, from her symptom severities and her fatigue, pain and mood ratings. Higher is a better day.",
   privacy: "Made on this device. Nothing is sent to make it, and it leaves your device only if you share the file yourself.",
-  deviceNote: "On this screen only. Readings from a connected device are never put in a file.",
+  deviceNote: "This chart is on this screen only. What a connected device adds to the PDF is the Device findings part, and only while that is ticked.",
+  deviceTick: "Adds what crossed a stated threshold in your connected device's readings, the temperature-rise cycle table and your skipped nights, as shown above. Switch it off and no device reading is in the PDF.",
+  deviceOwn: "If you'd rather, leave this off and show your clinician the device maker's own app or report instead.",
+  devicePage: (n, page) => `Device findings, from a connected consumer device: ${n === 0 ? "none over the stated thresholds" : `${n} listed`}, page ${page}.`,
   selfReported: "Everything here is what you logged yourself. It describes your log; it is not a diagnosis.",
+  selfReportedAi: "Apart from the AI write-up, everything here is what you logged yourself. It describes your log; it is not a diagnosis.",
+  selfReportedDevice: "Apart from the device findings, everything here is what you logged yourself. It describes your log and your device's readings; it is not a diagnosis.",
+  selfReportedBoth: "Apart from the device findings and the AI write-up, everything here is what you logged yourself. It describes your log and your device's readings; it is not a diagnosis.",
   ready: "Visit report ready to share", downloaded: "Visit report downloaded", failed: "The report could not be made. Try again.",
   empty: "Nothing logged in this time yet. Log a day and it shows up here.",
-  pdfTrim: "The PDF is two pages, so it keeps the newest and most-logged rows. Anything it leaves out is counted on the page.",
+  pdfTrim: "Pages 1 and 2 keep the newest and most-logged rows, and anything they leave out is counted on the page. Tick Detail pages for the full lists; extra pages come after page 2.",
   mapByDay: "Each square is one cycle day, counted from a logged period start. Its shade is the strongest it was logged on that day; the key shows mild, moderate and strong. No cycle phase is named.",
   mapByTime: (unit) => `Each square is one ${unit}. Its shade is the strongest it was logged in that ${unit}; the key shows mild, moderate and strong.`,
   mapNoStart: "No period start is logged yet, so this is drawn by time, not by cycle day.",
@@ -375,7 +419,7 @@ function trendsPart({ sorted, own, bodyLog, wear, fertOn, tempUnit, range, today
   return { topics, none: topics.length ? null : "No sleep hours, pain, mood, stress or temperature values are logged in this time.", note: REPORT_COPY.trendNote, lines: topics.map((t) => t.line) };
 }
 
-function medsPart({ meds, medLog, range, checks }) {
+function medsPart({ meds, medLog, range, checks, treats = null }) {
   const log = isObj(medLog) ? medLog : {};
   const days = checks ? Object.keys(log).filter((d) => ISO.test(d) && d >= range.from && d <= range.to) : [];
   const rows = [];
@@ -389,11 +433,95 @@ function medsPart({ meds, medLog, range, checks }) {
       row.taken = yes; row.notTaken = no;
       tail = yes + no ? ` Marked taken or done on ${yes} of ${pl(yes + no, "day")} answered.` : " No days answered.";
     }
-    row.line = `${name} (${row.kind})${started ? `, since ${fmtDayY(started)}` : ""}.${tail}`;
+    const tr = treats && started ? treats.find((t) => t.id === m.id && t.started === started && t.name === name) : null;
+    row.compare = tr ? tr.line : null;
+    row.line = `${name} (${row.kind})${started ? `, since ${fmtDayY(started)}` : ""}.${row.compare ? ` ${row.compare}` : ""}${tail}`;
     rows.push(row);
   }
   rows.sort((a, b) => String(b.started || "").localeCompare(String(a.started || "")));
-  return { rows, checks: !!checks, none: rows.length ? null : "Nothing listed under What I'm trying.", note: "Names, kinds and start dates as you entered them. Not checked for doses or interactions.", lines: rows.map((r) => r.line) };
+  const compared = rows.some((r) => r.compare);
+  return { rows, checks: !!checks, compared, none: rows.length ? null : "Nothing listed under What I'm trying.", note: `Names, kinds and start dates as you entered them. Not checked for doses or interactions.${compared ? ` ${REPORT_COPY.treatNote}` : ""}`, lines: rows.map((r) => r.line) };
+}
+
+/* Sleep, movement and mood over the range (lib/clinicianSummary.js dailyPart, the free summary's own sentences): `rows`
+   speak to her on the screen, `file` is the same in the third person for the page. */
+function dailyRows({ own, range, today, bodyLog, moodLog }) {
+  const mk = (d) => [["Sleep", d.sleep], ["Movement", d.move], ["Mood check-ins", d.mood]];
+  const rows = mk(dailyPart(own, range.from, today, bodyLog, moodLog, "your"));
+  return { rows, file: mk(dailyPart(own, range.from, today, bodyLog, moodLog, "her")), none: null, note: REPORT_COPY.dailyNote, lines: rows.map(([k, v]) => `${k}: ${v}`) };
+}
+/* Lab values she typed, every test newest first (lib/clinicianSummary.js labsPart). Never interpreted. */
+function labsRows(labs, today) {
+  const rows = labsPart(labs, today);
+  return { rows, none: rows.length ? null : NO_LABS, note: REPORT_COPY.labsNote, lines: rows.map((t) => `${t.label}: ${t.values.map((v) => v.cell).join(", ")}`) };
+}
+
+/* ---------- the extra pages: blocks of plain items the screen and the file both draw ----------
+   An item is { t: "sub" | "para" | "note" | "list" | "table", ... }. Everything here is in the file's voice ("she"). */
+const tbl = (title, tb, widths = null) => ({ t: "table", title, head: tb.head, rows: tb.rows, widths });
+const blockTexts = (b) => [b.title, ...b.items.flatMap((it) => (it.t === "table" ? [it.title, ...it.head, ...it.rows.flat()] : it.t === "list" ? it.rows.flatMap((r) => [r.text, ...(r.sub || [])]) : [it.text]))].filter((x) => typeof x === "string" && x);
+
+/* The old Appointment PDF's detailed pages (lib/visitReport.js visitModel, the last 30 days): recent cycles, symptoms
+   against the 30 days before, the day-score sentence, fertility signs when they are on for her, then every lab value.
+   With it ticked, the questions and day notes that pages 1 and 2 had no room for continue on these pages too. */
+function tablesBlock({ visit, labs, cyclesOn }) {
+  const items = [];
+  if (cyclesOn && visit.cycles.rows.length) {
+    items.push(tbl("Recent cycles", { head: visit.cycles.head, rows: visit.cycles.rows.map((r) => r.cells) }, [0.24, 0.2, 0.2, 0.36]));
+    if (visit.cycles.spreadLine) items.push({ t: "note", text: visit.cycles.spreadLine });
+  }
+  const sy = visit.symptoms;
+  items.push({ t: "sub", text: "Symptoms, last 30 days" });
+  if (sy.none) items.push({ t: "para", text: sy.none });
+  else {
+    items.push({ t: "note", text: sy.lead }, tbl(null, { head: sy.head, rows: sy.rows.map((r) => r.cells) }));
+    if (sy.more) items.push({ t: "note", text: sy.more });
+    if (sy.noCompare) items.push({ t: "note", text: sy.noCompare });
+  }
+  items.push({ t: "sub", text: "Day score, last 30 days" }, { t: "para", text: visit.trend.sentence }, { t: "note", text: REPORT_COPY.scoreNote });
+  if (visit.fertility) { items.push({ t: "sub", text: "Fertility signs, last 30 days" }); for (const l of visit.fertility) items.push({ t: "para", text: l }); if (visit.fertilityFoot) items.push({ t: "note", text: visit.fertilityFoot }); }
+  if (labs.length) {
+    items.push({ t: "sub", text: "Every lab value" }, tbl(null, { head: ["Test", "Value", "Date"], rows: labs.flatMap((t) => t.values.map((v) => [t.label, v.text, fmtDayY(v.date)])) }, [0.4, 0.3, 0.3]), { t: "note", text: LABS_NOTE_ALL });
+  }
+  return { title: "Tables: the last 30 days", right: fmtRange(visit.from, visit.to), items };
+}
+/* The old Detailed report's pages (Pro, lib/detailedReport.js detailedModel): month-by-month tables, the patterns worth
+   discussing, and the PCOS and POTS parts while those are on. Its medicines table is not repeated: medicines are on
+   page 1, and the marked-taken counts stay behind their own tick. */
+function monthlyBlock(dm) {
+  const items = [{ t: "note", text: dm.cover.values }];
+  const T = (title, tb, widths = null) => { if (!tb || !tb.rows || !tb.rows.length) return false; items.push(tbl(title, tb, widths)); if (tb.note) items.push({ t: "note", text: tb.note }); return true; };
+  const part = (title, tb, none) => { if (!T(title, tb) && none) items.push({ t: "sub", text: title }, { t: "para", text: none }); };
+  T("Days logged", dm.cover.byMonth, [0.34, 0.33, 0.33]);
+  items.push({ t: "note", text: dm.cover.monthNote });
+  if (dm.symptoms.none) items.push({ t: "sub", text: "Symptoms by month" }, { t: "para", text: dm.symptoms.none }); else T("Symptoms by month", dm.symptoms.byMonth);
+  const d = dm.daily;
+  part("Sleep", d.sleep, d.sleepNone);
+  part("Mood check-ins", d.mood, d.moodNone);
+  part("Movement", d.move, d.moveNone);
+  if (d.meals !== undefined) part("Energy after meals", d.meals, d.mealsNone);
+  if (dm.patterns) {
+    const pt = dm.patterns;
+    items.push({ t: "sub", text: PATTERNS_HEAD }, { t: "note", text: PATTERNS_NOTE });
+    if (pt.none) items.push({ t: "para", text: pt.none }); else items.push({ t: "list", rows: pt.items.map((x) => ({ text: x.sentence, sub: x.lines })) });
+    items.push({ t: "para", text: pt.note });
+    if (pt.guard) items.push({ t: "note", text: pt.guard });
+  }
+  if (dm.pcos) {
+    const pc = dm.pcos;
+    items.push({ t: "sub", text: "PCOS" }, { t: "note", text: pc.framing });
+    for (const l of pc.cycleLines) items.push({ t: "para", text: l });
+    T("PCOS symptoms", pc.symptoms, [0.5, 0.25, 0.25]);
+    T("Insulin-resistance signals", pc.signals, [0.6, 0.4]);
+    if (!T("Lab values and waist measures", pc.labs, [0.4, 0.3, 0.3])) items.push({ t: "sub", text: "Lab values and waist measures" }, { t: "para", text: pc.labs.none });
+  }
+  if (dm.pots) {
+    items.push({ t: "sub", text: "POTS" });
+    if (dm.pots.none) items.push({ t: "para", text: dm.pots.none }); else for (const l of dm.pots.lines) items.push({ t: "para", text: l });
+    if (dm.pots.note) items.push({ t: "note", text: dm.pots.note });
+    if (!dm.pots.none && dm.pots.rows.length) items.push(tbl(null, { head: dm.pots.head, rows: dm.pots.rows }, [0.13, 0.11, 0.11, 0.11, 0.11, 0.11, 0.1, 0.12, 0.1]));
+  }
+  return { title: "Month by month", right: dm.header.period, items };
 }
 
 function notesPart(own) {
@@ -406,9 +534,11 @@ function notesPart(own) {
 /**
  * days: her day entries; today: ISO; months: 1 | 3 | 6 | 12 | 0 (all); pro: her plan covers the detailed report;
  * flags: cycleFlags; meds / medLog; bodyLog; questions: her saved visit questions; wear: wearable rows (skipped nights
- * already left out) or null; include: her choices (cleanInclude); labels: symptom id → her label, when she renamed any.
+ * already left out) or null, for the on-screen trend charts; device: { nightly, table, skips } from lib/signals.js
+ * (autoTracked.js signalsFor) or null, for the Device findings part; include: her choices (cleanInclude); labels: symptom id → her label, when she renamed any.
  */
-export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = false, stage = "periods", stageName = "", flags = {}, meds = [], medLog = {}, bodyLog = {}, questions = [], wear = null, fertOn = false, tempUnit = "C", include = null, labels = null, paper = "a4" } = {}) {
+export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = false, stage = "periods", stageName = "", flags = {}, meds = [], medLog = {}, bodyLog = {}, questions = [], wear = null, fertOn = false, tempUnit = "C", include = null, labels = null, paper = "a4",
+  name = "", labs = [], moodLog = {}, picked = [], visit = null, ai = null, detail = null, device = null } = {}) {
   const sorted = (Array.isArray(days) ? days : []).filter((e) => isObj(e) && typeof e.date === "string" && ISO.test(e.date) && e.date <= today).slice().sort((a, b) => a.date.localeCompare(b.date));
   const m = rangeFor(months, pro);
   const range = rangeOf(today, m, sorted);
@@ -423,10 +553,23 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   const stats = cycleStats({ sorted, starts, cycles: spans.filter((s) => s.next > range.from), flags });
   const symptoms = symptomsPart({ own, starts, cyclesOn, range, labels, spans, stats });
   const top = symptoms.rows[0] ? { label: symptoms.rows[0].label, days: symptoms.rows[0].days } : null;
+  const cleanName = String(name || "").trim().slice(0, 60);
+  const aiOk = isObj(ai) && typeof ai.writeup === "string" && ai.writeup.trim() ? { writeup: ai.writeup.trim(), day: ISO.test(String(ai.day)) ? ai.day : null } : null;
+  const dt = isObj(detail) ? detail : {};
+  const pcosOn = dt.pcosOn === true && stage !== "preg";
+  const labRows = labsRows(labs, today);
+  // The old Detailed report's model, for its starter questions and (when ticked) its month-by-month pages. Pro only.
+  const monthlyOk = !!pro && stage !== "preg";
+  const dm = monthlyOk ? detailedModel({ days, stage, stageName, today, months: m === 0 ? ([1, 3, 6].find((k) => periodRange(today, k).from <= range.from) || 12) : m, cycleFlags: flags, meds, medLog, bodyLog, moodLog, labs, mealsOn: dt.mealsOn === true, pcosOn, pots: dt.pots || null, symIds: dt.symIds || null, questions: [], paper }) : null;
+  const devicePart = isObj(device) ? deviceFindings({ nightly: device.nightly, table: device.table, skips: device.skips, range, cyclesOn, today }) : null;
+  const avail = { device: !!devicePart, name: !!cleanName, tables: isObj(visit), meals: isObj(visit) && Array.isArray(visit.meals) && visit.meals.length > 0, monthly: monthlyOk, ai: !!aiOk };
+  for (const sdef of SECTIONS) if (sdef.needs && !avail[sdef.needs]) inc[sdef.id] = false;
   const model = {
-    paper, today, range, months: m, pro: !!pro, stage, cyclesOn, logged, imported, include: inc,
+    paper, today, range, months: m, pro: !!pro, stage, cyclesOn, logged, imported, include: inc, avail,
+    // Pro: questions suggested from her own counts (lib/detailedReport.js starterQuestions). On screen only, until she adds one.
+    starters: dm ? dm.starters.map((q) => cleanQuestions([q])[0]).filter(Boolean) : null,
     header: {
-      title: REPORT_TITLE, stage: stageWords,
+      title: REPORT_TITLE, stage: `${stageWords}${pcosOn ? " · PCOS module on" : ""}`, name: inc.name ? cleanName : null,
       period: `${fmtRange(range.from, range.to)} · ${pl(logged, "day")} logged of ${range.n}`,
       made: SUMMARY_MADE, generated: `Generated ${fmtDayY(today)}`,
     },
@@ -441,20 +584,34 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   if (inc.cycles && cyclesOn) add("cycles", cyclesPart({ sorted, starts, spans, flags, range, today }));
   if (inc.bleeding && cyclesOn) add("bleeding", bleedingPart({ win, stats, range }));
   if (inc.trends) add("trends", trendsPart({ sorted, own, bodyLog, wear, fertOn, tempUnit, range, today }));
-  if (inc.meds) add("meds", medsPart({ meds, medLog, range, checks: inc.medChecks }));
-  if (inc.questions) { const qs = cleanQuestions(questions); add("questions", { rows: qs, none: qs.length ? null : "No questions added.", lines: qs.slice() }); }
+  if (inc.device) add("device", devicePart);
+  if (inc.daily) add("daily", dailyRows({ own, range, today, bodyLog, moodLog }));
+  if (inc.labs) add("labs", labRows);
+  if (inc.meds) add("meds", medsPart({ meds, medLog, range, checks: inc.medChecks, treats: treatmentsPart(meds, sorted, starts, symptoms.rows[0] || null, today, cyclesOn) }));
+  // Her own questions first, then the suggested ones she added on the Report screen ("Add to email and PDF").
+  const qs = cleanQuestions(questions);
+  for (const q of (Array.isArray(picked) ? picked : []).map((x) => String(x ?? "").trim()).filter(Boolean)) if (!qs.includes(q)) qs.push(q);
+  if (inc.questions) add("questions", { rows: qs, none: qs.length ? null : "No questions added.", lines: qs.slice() });
   if (inc.notes) add("notes", notesPart(own));
   model.summary = summaryPart({ model, stats });
-  model.enough = logged > 0 || imported > 0;
+  // The extra pages, in page order, each only while ticked (and only where there is something to make it from).
+  model.extras = [];
+  const extra = (id, block) => { model[id] = { ...block, lines: blockTexts(block).slice(1) }; model.extras.push(id); };
+  if (inc.tables) extra("tables", tablesBlock({ visit, labs: labRows.rows, cyclesOn }));
+  if (inc.meals) extra("meals", { title: "Meal notes, last 30 days", right: "counts only", items: visit.meals.map((l) => ({ t: "para", text: String(l) })) });
+  if (inc.monthly) extra("monthly", monthlyBlock(dm));
+  if (inc.ai) extra("ai", { title: AI_HEAD, newPage: true, items: [{ t: "note", text: aiLine(aiOk.day) }, { t: "para", text: aiOk.writeup }] });
+  model.enough = logged > 0 || imported > 0 || labRows.rows.length > 0 || (Array.isArray(meds) && meds.some((x) => isObj(x) && typeof x.name === "string" && x.name.trim()));
   return model;
 }
 /** The sections this stage and plan can offer, for the include toggles: [{ id, label, on, sensitive }]. */
 export function sectionChoices(model) {
-  return SECTIONS.filter((s) => (model.cyclesOn || (s.id !== "cycles" && s.id !== "bleeding")) && (!s.pro || model.pro)).map((s) => ({ id: s.id, label: s.label, on: model.include[s.id], sensitive: !!s.sensitive }));
+  return SECTIONS.filter((s) => (model.cyclesOn || (s.id !== "cycles" && s.id !== "bleeding")) && (!s.pro || model.pro) && (!s.needs || model.avail[s.needs])).map((s) => ({ id: s.id, label: s.label, on: model.include[s.id], sensitive: !!s.sensitive, extra: !!s.extra, pro: !!s.pro }));
 }
 
 /**
- * The model the file is drawn from: no device readings, and each list trimmed to what its two pages hold, with what was
+ * The model the file is drawn from: no device trend charts (device readings print only in the Device findings part,
+ * while it is ticked), and each list trimmed to what its two pages hold, with what was
  * left out counted (`cut`). A section missing from `model` stays missing.
  */
 export function fileModel(model) {
@@ -469,8 +626,18 @@ export function fileModel(model) {
   trim("symptoms", "rows", PDF_CAPS.symptoms);
   if (f.trends) { const topics = f.trends.topics.filter((t) => !t.device); f.trends = { ...f.trends, topics: topics.filter((t) => t.ready).slice(0, PDF_CAPS.trends), waiting: topics.filter((t) => !t.ready).map((t) => t.line), lines: topics.map((t) => t.line) }; }
   trim("meds", "rows", PDF_CAPS.meds);
-  trim("questions", "rows", PDF_CAPS.questions);
-  trim("notes", "rows", PDF_CAPS.notes);
+  if (f.questions) { const all = f.questions.rows; f.questions = { ...f.questions, rows: all.slice(0, PDF_CAPS.questions), over: all.slice(PDF_CAPS.questions) }; f.cut.questions = f.questions.over.length; }
+  if (f.notes) {
+    // Notes past page 2's few continue on an extra page (the old detailed pages printed every note she ticked in).
+    const all = model.notes.rows, over = all.slice(PDF_CAPS.notes, PDF_CAPS.notes + PDF_CAPS.notesMore);
+    f.notes = { ...f.notes, rows: all.slice(0, PDF_CAPS.notes), over, lost: Math.max(0, all.length - PDF_CAPS.notes - over.length) };
+    f.cut.notes = 0;
+  }
+  if (f.labs) {
+    const rows = f.labs.rows.slice(0, PDF_CAPS.labs).map((t) => ({ ...t, shown: t.values.slice(0, PDF_CAPS.labValues), moreVals: Math.max(0, t.values.length - PDF_CAPS.labValues) }));
+    f.cut.labs = f.labs.rows.length - rows.length;
+    f.labs = { ...f.labs, rows, clipped: f.cut.labs > 0 || rows.some((t) => t.moreVals > 0) };
+  }
   return f;
 }
 
@@ -490,13 +657,18 @@ export function reportTexts(model) {
     if (id === "bleeding") { out.push(...p.lines); if (p.flowNone) out.push(p.flowNone); }
     if (id === "trends") { for (const t of p.topics) out.push(t.label, t.summary); out.push(...(p.waiting || [])); }
     if (id === "meds") for (const r of p.rows) out.push(r.line);
-    if (id === "questions") out.push(...p.rows);
-    if (id === "notes") for (const r of p.rows) out.push(r.text);
+    if (id === "questions") out.push(...p.rows, ...(f.extras.includes("tables") ? p.over : []));
+    if (id === "notes") for (const r of [...p.rows, ...(f.extras.includes("tables") ? p.over : [])]) out.push(r.text);
+    if (id === "daily") for (const [k, v] of p.file) out.push(k, v);
+    if (id === "labs") for (const t of model.labs.rows) out.push(t.label, ...t.values.map((v) => v.cell));
+    if (id === "device") out.push(...blockTexts(p), REPORT_COPY.devicePage(p.findings.length, 3));
   }
+  if (f.header.name) out.push(f.header.name);
+  for (const id of f.extras) out.push(...blockTexts(f[id]));
   return out.filter(Boolean);
 }
 
-/* ---------- the two-page PDF ---------- */
+/* ---------- the PDF: pages 1 and 2, then any extra pages ---------- */
 
 const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const INK = [29, 26, 51], SOFT = [87, 82, 111], HAIR = [217, 213, 234], PALE = [250, 249, 255], WHITE = [255, 255, 255];
@@ -521,7 +693,7 @@ export const PDF_LEGEND_FLOW = "Taller and darker = heavier.";
 export const PDF_LEGEND_CAL = "A bigger mark is a stronger day.";
 export const PDF_PAGE2 = "Day by day";
 
-/** Draws the file (two pages; one when she leaves out everything page 2 holds). Returns the bytes.
+/** Draws the file (two pages; one when she leaves out everything page 2 holds; more when she ticks extra pages). Returns the bytes.
     It is drawn twice: once at the smallest sizes to see how much of each page is left, then again with the
     diagrams grown into that room (never past it), so a short log does not leave a third of the page empty and
     a long one is not pushed off it. */
@@ -555,7 +727,9 @@ function drawPdf(f, PdfDoc, accentHex, g) {
   const X = M, W = doc.W - 2 * M, B = doc.bottom;
   let y = M + 2;
   const has = (id) => f.sections.includes(id);
+  const has2 = (id) => f.extras.includes(id);
   const fits = (need) => y + need <= B;
+  const p2 = has("calendar") || has("trends") || has("notes") || has("daily") || has("labs") || (has("bleeding") && !f.bleeding.none);
   const clip = (s, w, size, bold = false) => { let t = String(s); while (t.length > 4 && textWidth(t, size, bold) > w) t = `${t.slice(0, -2).trimEnd()}…`; return t; };
   /* A section heading at (x, yy) across w; returns the y its body starts at. */
   const headAt = (x, w, yy, t, right = "") => {
@@ -585,7 +759,7 @@ function drawPdf(f, PdfDoc, accentHex, g) {
   doc.rrect(X + W - tagW, y - 1, tagW, 14, 7, { stroke: accent, width: 0.8 });
   doc.text(X + W - tagW / 2, y + 8.2, PDF_TAG, { size: 6.2, bold: true, rgb: accent, align: "center", spacing: 0.6 });
   y += 24;
-  doc.text(X, y, `${f.header.period}  ·  ${f.header.stage}`, { size: 8.6, rgb: INK });
+  doc.text(X, y, clip(`${f.header.name ? `${f.header.name}  ·  ` : ""}${f.header.period}  ·  ${f.header.stage}`, W - textWidth(f.header.generated, 7.6) - 12, 8.6), { size: 8.6, rgb: INK });
   doc.text(X + W, y, f.header.generated, { size: 7.6, rgb: SOFT, align: "right" });
   y += 10.5;
   doc.text(X, y, f.header.made, { size: 7.4, rgb: SOFT });
@@ -627,6 +801,8 @@ function drawPdf(f, PdfDoc, accentHex, g) {
     for (const s of f.summary) { doc.circle(X + 16, ty - 2.6, 1.3, { fill: INK }); ty = doc.wrap(X + 22, ty, W - 34, s, { size: sz, rgb: INK, gap: 1.3 }) + 1.6; }
     y += h + 2;
   }
+  // Device findings print after page 2; page 1 says so, so a reader of page 1 alone knows they exist.
+  if (has("device") && !f.device.thin) { doc.text(X, y + 5, REPORT_COPY.devicePage(f.device.findings.length, p2 ? 3 : 2), { size: 6.6, bold: f.device.findings.length > 0, rgb: f.device.findings.length > 0 ? INK : SOFT }); y += 9; }
 
   // ---- symptoms: curves, or the squares when there is no complete cycle (and for Menopause) ----
   if (has("symptoms")) {
@@ -743,23 +919,32 @@ function drawPdf(f, PdfDoc, accentHex, g) {
     y += gGap;
     const top = y, both = has("questions") && has("meds");
     let yl = top, yr = top;
-    const listCol = (x, w, yy, title, right, p, rows, numbered, id, one) => {
+    const listCol = (x, w, yy, title, right, p, rows, numbered, id, one, max = 3, foot = null) => {
       let cy = headAt(x, w, yy, title, right);
       if (p.none) { doc.text(x, cy + 5, p.none, { size: 7.8, rgb: INK }); return cy + 13; }
-      rows.forEach((t, i) => { if (cy + 12 > B) return; const lines = wrapLines(numbered ? `${i + 1}. ${t}` : t, w, 7.6).slice(0, 3); for (const l of lines) { doc.text(x, cy + 5.6, l, { size: 7.6, rgb: INK }); cy += 9.6; } cy += 1.4; });
-      if (f.cut[id] > 0 && cy + 9 <= B) { doc.text(x, cy + 5, `+${f.cut[id]} more ${f.cut[id] === 1 ? one : `${one}s`} not shown on this page.`, { size: 6.4, rgb: SOFT }); cy += 9; }
+      rows.forEach((t, i) => { if (cy + 12 > B) return; const lines = wrapLines(numbered ? `${i + 1}. ${t}` : t, w, 7.6).slice(0, max); for (const l of lines) { if (cy + 10 > B) break; doc.text(x, cy + 5.6, l, { size: 7.6, rgb: INK }); cy += 9.6; } cy += 1.4; });
+      if (f.cut[id] > 0 && cy + 9 <= B) { doc.text(x, cy + 5, `+${f.cut[id]} more ${f.cut[id] === 1 ? one : `${one}s`} ${id === "questions" && has2("tables") ? "on a later page" : "not shown on this page"}.`, { size: 6.4, rgb: SOFT }); cy += 9; }
+      if (foot) for (const l of wrapLines(foot, w, 6.2)) { if (cy + 9 > B) break; doc.text(x, cy + 5, l, { size: 6.2, rgb: SOFT }); cy += 7.6; }
       return cy;
     };
     const wq = both ? half : W;
     if (has("questions")) yl = listCol(X, wq, top, "Her questions for this visit", "in her words", f.questions, f.questions.rows, true, "questions", "question");
-    if (has("meds")) yr = listCol(both ? X + half + colGap : X, wq, top, "Medicines and what she is trying", "as she entered them", f.meds, f.meds.rows.map((r) => r.line), false, "meds", "item");
+    if (has("meds")) yr = listCol(both ? X + half + colGap : X, wq, top, "Medicines and what she is trying", "as she entered them", f.meds, f.meds.rows.map((r) => r.line), false, "meds", "item", 5, f.meds.compared ? TREAT_NOTE : null);
     y = Math.max(yl, yr) + 2;
   }
 
   // ---- page 2: the calendar, bleeding counts, trends, notes ----
   const end1 = y;
   let end2 = null;
-  const p2 = has("calendar") || has("trends") || has("notes") || (has("bleeding") && !f.bleeding.none);
+  /* Sleep, movement and mood | lab values she typed: two columns on page 2, their lines wrapped here so the calendar
+     above can leave exactly the room they need. */
+  const dlBoth = has("daily") && has("labs"), dlW = dlBoth ? half : W;
+  const dailyLines = has("daily") ? f.daily.file.flatMap(([k, v]) => wrapLines(`${k}: ${v}`, dlW, 7.4).slice(0, 2)) : [];
+  const labLines = !has("labs") ? [] : f.labs.none ? [f.labs.none] : [
+    ...f.labs.rows.flatMap((t) => wrapLines(`${t.label}: ${t.shown.map((v) => v.cell).join(", ")}${t.moreVals ? ` (+${t.moreVals} older)` : ""}`, dlW, 7.4).slice(0, 2)),
+    ...(f.cut.labs > 0 ? [`+${f.cut.labs} more ${f.cut.labs === 1 ? "test" : "tests"} ${has2("tables") ? "on a later page" : "not shown on this page"}.`] : []),
+  ];
+  const dlH = has("daily") || has("labs") ? 23 + Math.max(dailyLines.length, labLines.length) * 9.4 + 13 : 0;
   if (p2) {
     doc.page();
     y = M + 2;
@@ -777,7 +962,7 @@ function drawPdf(f, PdfDoc, accentHex, g) {
     const bleedOn = has("bleeding") && !f.bleeding.none;
     if (has("calendar")) {
       const p = f.calendar, calW = Math.round(W * 0.66), keyX = X + calW + 18, keyW = W - calW - 18;
-      const reserve = (has("trends") ? 78 + gTh : 0) + (has("notes") ? 74 : 0);
+      const reserve = (has("trends") ? 78 + gTh : 0) + (has("notes") ? 74 : 0) + dlH;
       const top = y;
       y = headAt(X, calW, top, PDF_PAGE2, "one square per day");
       const lab = 34, cw = (calW - lab) / 7, rows = p.weeks.length;
@@ -842,13 +1027,70 @@ function drawPdf(f, PdfDoc, accentHex, g) {
         if (p.waiting && p.waiting.length) small(p.waiting.join(" "), { size: 6.2 });
       }
     }
+    if (dlH && fits(dlH - 8)) {
+      const top = y;
+      const col = (x, title, right, lines, foot) => {
+        let cy = headAt(x, dlW, top, title, right);
+        for (const l of lines) { doc.text(x, cy + 5.4, l, { size: 7.4, rgb: INK }); cy += 9.4; }
+        if (foot) { doc.text(x, cy + 5.6, clip(foot, dlW, 6.2), { size: 6.2, rgb: SOFT }); cy += 9; }
+        return cy;
+      };
+      let yl = top, yr = top;
+      if (has("daily")) yl = col(X, "Sleep, movement and mood", "in this time", dailyLines, null);
+      if (has("labs")) yr = col(dlBoth ? X + half + colGap : X, "Lab values she typed", "newest first", labLines, f.labs.none ? null : "Not interpreted; no reference ranges.");
+      y = Math.max(yl, yr) + 4;
+    }
     if (has("notes") && fits(30)) {
       const p = f.notes;
       head("Her day notes", "newest first · in her words");
       if (p.none) small(p.none, { rgb: INK, size: 8 });
-      else { for (const r of p.rows) { if (!fits(18)) break; const t = `${fmtDay(r.date)}: ${r.text}`; y = doc.wrap(X, y + 5, W, t.length > 190 ? `${t.slice(0, 189)}…` : t, { size: 7.4, rgb: INK, gap: 1.25 }) - 4; } y += 4; cutLine("notes", "note"); }
+      else {
+        for (const r of p.rows) { if (!fits(18)) break; const t = `${fmtDay(r.date)}: ${r.text}`; y = doc.wrap(X, y + 5, W, t.length > 190 ? `${t.slice(0, 189)}…` : t, { size: 7.4, rgb: INK, gap: 1.25 }) - 4; }
+        y += 4;
+        if (p.over.length) small(`+${p.over.length + p.lost} more ${p.over.length + p.lost === 1 ? "note" : "notes"} ${has2("tables") ? "on a later page" : "not shown on this page"}.`, { size: 6.4 });
+      }
     }
     end2 = y;
+  }
+
+  // ---- extra pages: only the parts she ticked, flowing on from a fresh page ----
+  const blocks = f.extras.map((id) => f[id]);
+  // The full lists live in the detail pages, as they did in the old Appointment PDF: without that tick the file stays
+  // two pages and pages 1 and 2 count what they leave out.
+  const full = has2("tables");
+  if (full && f.notes && f.notes.over && f.notes.over.length) blocks.unshift({ title: "Her day notes, continued", right: "newest first · in her words", items: [...f.notes.over.map((r) => ({ t: "para", text: `${fmtDay(r.date)}: ${r.text}` })), ...(f.notes.lost > 0 ? [{ t: "note", text: `+${f.notes.lost} older ${f.notes.lost === 1 ? "note" : "notes"} not shown.` }] : [])] });
+  if (full && f.questions && f.questions.over.length) blocks.unshift({ title: "Her questions, continued", right: "in her words", items: [{ t: "list", start: PDF_CAPS.questions, rows: f.questions.over.map((q) => ({ text: q })) }] });
+  // Device findings lead the pages after page 2 (only while ticked; fileModel has no device part otherwise).
+  if (has("device")) blocks.unshift(f.device);
+  if (blocks.length) {
+    const fresh = () => {
+      doc.page();
+      y = M + 2;
+      doc.text(X, y + 9, `${f.header.title} · more detail`, { size: 11.5, bold: true, rgb: INK });
+      doc.text(X + W, y + 9, f.header.period, { size: 7.6, rgb: SOFT, align: "right" });
+      y += 15;
+      doc.line(X, y, X + W, y, { rgb: accent, width: 1.3 });
+      y += 5;
+    };
+    const room = (need) => { const before = doc.pages.length; y = doc.ensure(y, need); if (doc.pages.length !== before) y = doc.top + 6; };
+    const para = (t, o = {}) => { if (!t) return; room(14); y = doc.wrap(X + (o.indent || 0), y + 6, W - (o.indent || 0), t, { size: o.size || 8, rgb: o.rgb || INK, bold: !!o.bold, gap: 1.3 }) - 4; };
+    fresh();
+    blocks.forEach((b, bi) => {
+      if (bi > 0 && b.newPage) fresh(); else if (bi > 0) { y += 8; room(70); }
+      head(b.title, b.right || "");
+      y -= 6;
+      for (const it of b.items) {
+        if (it.t === "sub") { y += 5; room(40); doc.text(X, y + 7, it.text, { size: 8.4, bold: true, rgb: INK }); y += 10; }
+        else if (it.t === "para") para(it.text);
+        else if (it.t === "note") para(it.text, { size: 6.8, rgb: SOFT });
+        else if (it.t === "list") it.rows.forEach((r, i) => { room(24); doc.text(X, y + 6, `${i + 1 + (it.start || 0)}.`, { size: 8, bold: true, rgb: accent }); para(r.text, { indent: 14, bold: !!r.sub }); for (const l of r.sub || []) para(l, { indent: 14, size: 7.2, rgb: SOFT }); y += 1; });
+        else if (it.t === "table") {
+          if (it.title) { y += 5; room(48); doc.text(X, y + 7, it.title, { size: 8.4, bold: true, rgb: INK }); y += 10; }
+          const n = it.head.length, ws = it.widths && it.widths.length === n ? it.widths : it.head.map((_, i) => (i === 0 ? 0.26 : 0.74 / Math.max(1, n - 1)));
+          y = doc.table(X, y + 3, it.head.map((h, i) => ({ label: h, w: ws[i] * W })), it.rows, { size: n > 9 ? 6.6 : 7.4, pad: 2.4, headFill: PALE, rule: HAIR }) + 2;
+        }
+      }
+    });
   }
   doc.footer((n, m, d) => {
     d.line(M, d.H - 34, d.W - M, d.H - 34, { rgb: HAIR, width: 0.5 });

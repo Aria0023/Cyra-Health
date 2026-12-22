@@ -26,7 +26,7 @@ import { TERMS_URL, PRIVACY_URL, POLICY_LINKS_READY, TIP_URL, APP_STORE_ID, open
    one line about the yearly trial, then what Pro adds. On a phone the tiles are the store's own and pick the plan;
    - Pro already on: what it includes and how to manage it. A dev build (proDev) says it is a test build.
    Every line under "What Pro adds" is something this build really opens for Pro (lib/plan.js). Task 3: Ask with evidence
-   leads, then the weekly write-up and chat, then the detailed report (2026-12-03; made on the device, so it is listed in
+   leads, then the weekly write-up and chat, then the detailed doctor report (the Pro part of the visit report; made on the device, so it is listed in
    builds without a server too, wherever she has the Report screen), then the encrypted backup where the build has it. */
 /* Task 3 (owner request 2026-11-12): Pro is AI with evidence. Every practice is free (with an optional voice guide), so
    "The full practices library" is gone. Each line shows only where this build really opens it: the AI lines need the
@@ -35,10 +35,11 @@ export const PRO_EVIDENCE = Object.freeze(["book", "Ask with evidence", "Answers
 export const PRO_AI = Object.freeze(["note", "A weekly write-up and chat about your log, only if you turn them on", "Written by Solia Health's AI from a summary of your log with no dates, notes or anything that names you. Each shows exactly what it would send before anything is sent."]);
 /* Meal photos (2026-11-19): listed with the other AI lines, since it needs the same server and sign-in. */
 export const PRO_MEAL = Object.freeze(["bowl", "Meal photos, only if you turn them on", "Photograph a meal and Solia Health's AI names the foods with a rough calorie range. You see the exact photo before it is sent, and Solia Health doesn't keep it. No targets and no scores."]);
-/* The detailed report (2026-12-03, lib/detailedReport.js, plan.js detailedReport): made on the device, so it needs no
+/* The detailed doctor report (plan.js detailedReport): since 2026-12-22 the Pro part of the visit report
+   (lib/providerReport.js), not a card of its own. Made on the device, so it needs no
    server and no build flag. It is offered on Patterns → Report, which every life stage but Pregnancy has, so the line
    shows wherever she has that screen (`report`), in builds with and without a server. */
-export const PRO_REPORT = Object.freeze(["clipboard", "A detailed doctor report", "A longer PDF for your appointment, covering up to 12 months: cycles, symptoms, sleep, mood, movement and what you're taking, with the patterns worth discussing and questions to ask. Made on this device; nothing is sent to make it. Part of Pro, never a separate charge."]);
+export const PRO_REPORT = Object.freeze(["clipboard", "A detailed doctor report", "Your visit report over 6 months, 12 months or everything you've logged, with month-by-month pages for symptoms, sleep, mood and movement, the days you marked medicines taken, the patterns worth discussing and questions suggested from your log. Made on this device; nothing is sent to make it. Part of Pro, never a separate charge."]);
 /* "What's affecting me" (2026-12-21, lib/affecting.js, plan.js insightsPlus; docs/plans/pro-insights.md): on Patterns, which
    every life stage but Pregnancy has, so it rides the same `report` flag as the detailed report. Made on the device. */
 export const PRO_INSIGHTS = Object.freeze(["chart", "What's affecting me", "Deeper patterns from your own log: what tends to come before or with your period, what lines up with the next day, and what's changed over your last few cycles. Each is counted, and named only when it holds up across your cycles. Worked out on this device; nothing is sent."]);

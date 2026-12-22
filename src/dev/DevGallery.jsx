@@ -6,10 +6,9 @@ import { stagePalettes, vizVars } from "../lib/constants.js";
 import { paletteFor, paletteVars, applyDocumentScheme, SYSTEM_DARK_QUERY, STYLES, cleanStyle } from "../lib/appearance.js";
 import AutoTrackedCard from "../components/AutoTrackedCard.jsx";
 import ProSheet from "../components/ProSheet.jsx";
-import DetailedReportCard from "../components/DetailedReportCard.jsx";
-import { detailedModel } from "../lib/detailedReport.js";
 import ProviderReport from "../components/ProviderReport.jsx";
 import { reportModel } from "../lib/providerReport.js";
+import { visitModel } from "../lib/visitReport.js";
 import AffectingCard from "../components/patterns/AffectingCard.jsx";
 import { affectingModel } from "../lib/affecting.js";
 import { insightsDemo } from "./insightsDemo.js";
@@ -40,7 +39,9 @@ const DEMO_PLUGIN = {
 const DEMO_STORE = storeFor({ platform: "ios", plugin: DEMO_PLUGIN, apiKey: "demo" });
 /* A pretend promotion, as the portal would publish it (lib/promos.js); its prices come from the pretend store's offering. */
 const DEMO_PROMO = Object.freeze({ id: "promo_demo01", offeringId: "spring_demo", platforms: ["ios", "android", "web"], audience: { who: "everyone", stages: [] }, startsAt: "2026-01-01T00:00:00.000Z", endsAt: "2099-01-01T00:00:00.000Z", banner: { title: "A calmer start to spring", body: "A longer free trial on the yearly plan, for a little while." } });
-import { localDay, seed } from "../lib/engine.js";
+import { localDay, seed, insights, addDays, cycleStarts } from "../lib/engine.js";
+import { demoRows } from "../lib/signalsFixtures.js";
+import { signalsFor } from "../lib/autoTracked.js";
 
 /* The design-system gallery (calm R1): every v2 component in the stage accent picked here, light or dark. Present
    only in a build whose VITE_FEATURES names devGallery (or "all"): main.jsx imports this file behind the build-time
@@ -61,6 +62,21 @@ const row = (metric, label, word, phrase, extra = {}) => ({ metric, label, word,
 const DETAIL_DEMO = { days: seed(), stage: "peri", stageName: "Perimenopause", meds: [{ id: 1, name: "Magnesium", kind: "supp", started: "2026-10-01" }] };
 const AFF_IDS = ["crm", "hda", "blo", "mood", "ten", "acn", "bak", "nau", "cra", "lib", "eng"];
 const affDemoInput = () => insightsDemo(localDay());
+/* Made-up device nights for the visit report's Device findings (2026-12-22): shaped to the demo log's own period starts,
+   with a few nights pushed over the stated thresholds so the card has something to list. `quiet` leaves them as they are. */
+const deviceDemo = (days, quiet = false) => {
+  const today = localDay();
+  const rows = demoRows({ fromIso: addDays(today, -150), toIso: today, stage: "periods", starts: cycleStarts(days) }).map((r, i) => (quiet ? r : i % 23 === 6 ? { ...r, rhr: 104 + (i % 5) } : i % 29 === 11 ? { ...r, hrv: 17, sleep: 38 } : r));
+  const sg = signalsFor({ rows, sources: {}, skips: quiet ? {} : { [addDays(today, -9)]: "travel" }, days, demo: true });
+  return { device: { nightly: sg.nightly, table: sg.table, skips: quiet ? {} : { [addDays(today, -9)]: "travel" } }, wear: rows.map(({ date, rhr, temp }) => ({ date, rhr, temp })) };
+};
+// The visit report's carried-over inputs, all made up: a first name, typed lab values, a saved AI write-up, the 30-day
+// tables with meal-note counts, and the Pro month-by-month pages (PCOS on).
+const DEMO_LABS = [{ id: "l1", kind: "fglu", value: 92, unit: "mg/dL", date: "2026-11-02" }, { id: "l2", kind: "hba1c", value: 5.4, unit: "%", date: "2026-11-02" }];
+const visitDemoExtras = (d, stage, stageName) => ({
+  name: "Maya", labs: DEMO_LABS, moodLog: d.moodLog || {}, ai: { writeup: "Headaches came up on 9 days in the counts you sent.", day: null }, detail: { pcosOn: stage === "periods", mealsOn: true, symIds: AFF_IDS },
+  visit: visitModel({ days: d.days, ins: insights(d.days, AFF_IDS, new Date(`${localDay()}T12:00:00`)), ids: AFF_IDS, stage, stageName, today: localDay(), mealLines: ["4 meal notes on 3 days (no foods, amounts or calories)."], scale: 10 }),
+});
 const affDemo = () => { const d = affDemoInput(); return affectingModel({ entries: d.days, ids: AFF_IDS, stage: "periods", stageName: "My Cycle", todayIso: localDay(), moodLog: d.moodLog, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog }); };
 const AUTO_DEMO = {
   sourceId: "healthkit", sourceName: "Apple Watch · Health app", onDevice: true, syncedAt: Date.now() - 2 * 3600000, fresh: true, demo: true, platform: "web",
@@ -149,17 +165,16 @@ export default function DevGallery() {
         ))}
 
         {/* 2026-12-21: the visit report (components/ProviderReport.jsx) without Pro (1 and 3 months), with Pro over a
-            seven-month made-up log, and for Menopause (no cycles: the map runs by week). Built on this device; nothing is sent. */}
+            seven-month made-up log (with a name, lab values, a saved write-up and every extra page on offer), and for Menopause
+            (no cycles: the map runs by week). Built on this device; nothing is sent. 2026-12-22: this card replaced the
+            Appointment PDF and Detailed report cards, whose demos went with them. */}
         <h2 className="section-lab">Visit report, each state</h2>
         <ProviderReport id="dg-visit-free" title="Visit report (without Pro)" pro={false} onPro={() => {}} build={(o) => reportModel({ ...DETAIL_DEMO, stage: "periods", stageName: "My Cycle", today: localDay(), pro: false, questions: ["Could my thyroid be checked?"], ...o })} />
-        <ProviderReport id="dg-visit-on" title="Visit report (Pro)" pro build={(o) => { const d = affDemoInput(); return reportModel({ days: d.days, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog, stage: "periods", stageName: "My Cycle", today: localDay(), pro: true, ...o }); }} />
+        <ProviderReport id="dg-visit-on" title="Visit report (Pro)" pro build={(o) => { const d = affDemoInput(); return reportModel({ days: d.days, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog, stage: "periods", stageName: "My Cycle", today: localDay(), pro: true, ...visitDemoExtras(d, "periods", "My Cycle"), picked: o.picked || [], ...o }); }} onAddQuestion={() => {}} />
+        {/* 2026-12-22: with a connected device, the report has a "Device findings" part, on until she switches it off. */}
+        <ProviderReport id="dg-visit-device" title="Visit report (with a connected device)" pro build={(o) => { const d = affDemoInput(); return reportModel({ days: d.days, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog, stage: "periods", stageName: "My Cycle", today: localDay(), pro: true, ...deviceDemo(d.days), ...o }); }} />
+        <ProviderReport id="dg-visit-device-quiet" title="Visit report (device, nothing over a threshold)" pro={false} onPro={() => {}} build={(o) => { const d = affDemoInput(); return reportModel({ days: d.days, bodyLog: d.bodyLog, stage: "periods", stageName: "My Cycle", today: localDay(), pro: false, ...deviceDemo(d.days, true), ...o }); }} />
         <ProviderReport id="dg-visit-meno" title="Visit report (Menopause)" pro build={(o) => reportModel({ ...DETAIL_DEMO, stage: "peri", stageName: "Menopause", today: localDay(), pro: true, ...o })} />
-
-        {/* 2026-12-03: the Report's "Detailed report" card (Pro) without Pro and with it. Illustrative: "See Pro" does nothing
-            here; the Pro one builds a real file from a small made-up log on this device, and nothing is sent. */}
-        <h2 className="section-lab">Detailed report card, each state</h2>
-        <DetailedReportCard id="dg-detail-pro" title="Detailed report (without Pro)" pro={false} onPro={() => {}} />
-        <DetailedReportCard id="dg-detail-on" title="Detailed report (Pro)" pro build={(o) => detailedModel({ ...DETAIL_DEMO, today: localDay(), ...o })} writeUp={{ writeup: "Hot flashes came up on 9 days.", day: null }} />
 
         {/* 2026-12-21 (docs/plans/pro-insights.md): Patterns → "What's affecting me" without Pro and with it, the Pro one from
             the illustrative seven-month log in src/dev/insightsDemo.js, worked out on this device. "See what Pro adds" does
@@ -168,7 +183,6 @@ export default function DevGallery() {
         <AffectingCard id="dg-aff-pro" title="What's affecting me (without Pro)" pro={false} onPro={() => {}} />
         <AffectingCard id="dg-aff-on" title="What's affecting me (demo log)" pro model={affDemo()} />
         <AffectingCard id="dg-aff-thin" title="What's affecting me (thin log)" pro model={affectingModel({ entries: [], todayIso: localDay() })} />
-        <DetailedReportCard id="dg-detail-aff" title="Detailed report (Pro, seven months)" pro build={(o) => detailedModel({ ...affDemoInput(), stage: "periods", stageName: "My Cycle", today: localDay(), symIds: AFF_IDS, ...o })} />
 
         <Card level={2} hero eyebrow="Today's small step" title="A two-minute breathing practice" icon="breath" tint="mind" badge={<Chip variant="pro" />}>
           <p style={{ margin: "0 0 12px", color: "var(--soft)" }}>You logged a rough night. Slow breathing can make the afternoon feel steadier.</p>

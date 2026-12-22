@@ -82,13 +82,13 @@ Pictures: `docs/marketing/ads/quick-log-*.jpg` (the app's Log something sheet, e
 | On the picture: line under it | Tap what you notice. See what tends to go together in your log. | 63 | src/lib/routes.js LOG_ITEMS; src/lib/guide.js VIEW_HINTS.patterns |
 | Headline (30) | Track in 30 seconds a day | 25 / 30 | src/locales/en-ui.js splash.trackIn30SecondsA |
 | Headline (30) | One reminder at most | 20 / 30 | src/locales/en-ui.js onb.youCanChangeThisAnytime |
-| Headline (30) | A one-page doctor summary | 25 / 30 | src/screens/ReportScreen.jsx; e2e/smoke.spec.mjs |
+| Headline (30) | A free doctor visit report | 26 / 30 | src/components/ProviderReport.jsx; e2e/smoke.spec.mjs |
 | Headline (40) | Log symptoms, sleep and mood in a tap | 37 / 40 | src/lib/routes.js LOG_ITEMS |
 | Headline (40) | See what tends to go together in a log | 38 / 40 | src/lib/guide.js VIEW_HINTS.patterns |
-| Headline (40) | A one-page summary for appointments | 35 / 40 | src/screens/ReportScreen.jsx; e2e/smoke.spec.mjs |
+| Headline (40) | A visit report for appointments | 31 / 40 | src/components/ProviderReport.jsx; e2e/smoke.spec.mjs |
 | Primary text (125) | Symptoms, sleep, mood, movement, medicines and notes each open from one button. One reminder at most. | 101 / 125 | src/lib/routes.js LOG_ITEMS; src/locales/en-ui.js onb.youCanChangeThisAnytime |
-| Primary text (125) | Patterns shows what tends to go together in a log. The Report makes a one-page summary for appointments. | 104 / 125 | src/lib/guide.js VIEW_HINTS.patterns; src/screens/ReportScreen.jsx; e2e/smoke.spec.mjs |
-| Primary text, long | Symptoms, sleep, mood, movement, medicines and notes each open from one button. Patterns shows what tends to go together in your log, like short sleep and headaches. It gets clearer after a week or two of check-ins. Solia Health sends one reminder at most and never a second nudge, the Report makes a one-page summary for appointments on the device, and eleven guided practices are free. | 387 | src/lib/routes.js LOG_ITEMS; src/lib/guide.js VIEW_HINTS.patterns; src/locales/en-ui.js onb.youCanChangeThisAnytime; src/screens/ReportScreen.jsx; src/lib/mind.js PRACTICES |
+| Primary text (125) | Patterns shows what tends to go together in a log. The Report makes a visit report for appointments. | 100 / 125 | src/lib/guide.js VIEW_HINTS.patterns; src/components/ProviderReport.jsx; e2e/smoke.spec.mjs |
+| Primary text, long | Symptoms, sleep, mood, movement, medicines and notes each open from one button. Patterns shows what tends to go together in your log, like short sleep and headaches. It gets clearer after a week or two of check-ins. Solia Health sends one reminder at most and never a second nudge, the Report makes a visit report for appointments on the device, and eleven guided practices are free. | 383 | src/lib/routes.js LOG_ITEMS; src/lib/guide.js VIEW_HINTS.patterns; src/locales/en-ui.js onb.youCanChangeThisAnytime; src/screens/ReportScreen.jsx; src/lib/mind.js PRACTICES |
 | Description | One reminder at most, never a second nudge. | 43 / 90 | src/locales/en-ui.js onb.youCanChangeThisAnytime |
 | Description | Patterns are worked out on the device. | 38 / 90 | src/lib/patterns.js; src/lib/insights.js; e2e/privacy.spec.mjs |
 | Call to action | Learn more | 10 / 20 | label |
@@ -100,7 +100,7 @@ Pictures: `docs/marketing/ads/quick-log-*.jpg` (the app's Log something sheet, e
 | Name (App Store and Play, 30) | Solia Health | 12 / 30 | capacitor.config.json appName |
 | Subtitle (App Store, 30) | Cycle to menopause, on device | 29 / 30 | src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
 | Short description (Play, 80) | Cycle, pregnancy and menopause tracking. The log stays on your device. | 70 / 80 | src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
-| Promotional text (App Store, 170) | Track in 30 seconds a day, see what tends to go together in your log, and bring a one-page summary to appointments. One stage at a time. | 136 / 170 | src/locales/en-ui.js splash.trackIn30SecondsA; src/lib/guide.js VIEW_HINTS.patterns; src/screens/ReportScreen.jsx; src/locales/en-ui.js you.cyraIsShapedAroundOne |
+| Promotional text (App Store, 170) | Track in 30 seconds a day, see what tends to go together in your log, and bring a visit report to appointments. One stage at a time. | 132 / 170 | src/locales/en-ui.js splash.trackIn30SecondsA; src/lib/guide.js VIEW_HINTS.patterns; src/components/ProviderReport.jsx; src/locales/en-ui.js you.cyraIsShapedAroundOne |
 | Keywords (App Store, 100, comma-separated) | period,cycle,ovulation,fertility,pregnancy,perimenopause,menopause,symptom,tracker,pcos,log,journal | 99 / 100 | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js (pcos); src/lib/storage.js |
 
 The long description for either store can be taken from the website's sections; every sentence there is listed with its

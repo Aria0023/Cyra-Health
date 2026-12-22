@@ -1,17 +1,19 @@
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import Icon from "./Icon.jsx";
 import Details from "./Details.jsx";
 import { CheckRow } from "./pots/StandSafety.jsx";
 import { PdfDoc } from "../lib/pdf.js";
 import { providerPdf, reportTexts, sectionChoices, cellWords, defaultInclude, rangeFree, rangeLabel, RANGES, DEFAULT_RANGE, REPORT_COPY as C, SEVERITY } from "../lib/providerReport.js";
 import { famVar } from "../lib/constants.js";
-import { FILE_WARNING, GATE_EMPTY, LOSSY_LINE } from "../lib/visitReport.js";
+import { FILE_WARNING, GATE_EMPTY, LOSSY_LINE, limitLine } from "../lib/visitReport.js";
 import { pdfLossy, fmtDay } from "../lib/potsReport.js";
 import { saveFile } from "../lib/files.js";
+import { isNative } from "../lib/native.js";
+import { addDays } from "../lib/engine.js";
 import { TREND_MIN } from "../lib/cycleStats.js";
 
 /* Patterns → Report: the visit report (lib/providerReport.js). Her log as a strip of figures, a few plain sentences
-   ("What the log shows") and charts she can open, each with "The same as text" beside it, and a two-page PDF of
+   ("What the log shows") and charts she can open, each with "The same as text" beside it, and a PDF (two pages, plus any extra pages she ticks) of
    exactly the sections on screen. The two lead charts: one curve per symptom over the cycle day (the squares when
    there is no complete cycle, and for Menopause), and a day-by-day calendar.
 
@@ -27,7 +29,9 @@ import { TREND_MIN } from "../lib/cycleStats.js";
      and never colour alone: each curve sits on its own labelled row, each symptom has its own SHAPE on the calendar,
      flow is a bar that gets darker, flags are words, and the text twin carries every figure.
    - The file is drawn on this device by providerPdf() with the bundled PdfDoc: nothing is fetched or sent. Readings
-     from a connected device can show in Trends here but are never drawn into the file, and the card says so.
+     from a connected device can show as charts in Trends here, which are never drawn into the file. The one part of
+     the file that holds anything from a connected device is "Device findings" (lib/deviceFindings.js): shown here
+     exactly as it prints, on until she switches it off, and the card says both.
 
    build({ months, include }) → reportModel (App.jsx buildReport). */
 const STEP = ["", "s1", "s2", "s4"];           // strength 1–3 on the data ramp
@@ -295,9 +299,34 @@ const Lines = ({ part, ordered = false }) => {
   return <><L className="prep-lines">{part.lines.map((l, i) => <li key={i}>{l}</li>)}</L>{part.note && <p className="hint prep-fine">{part.note}</p>}</>;
 };
 
-const TITLES = { cycles: "Cycle timeline", symptoms: "Symptom map", calendar: "Day by day", bleeding: "Bleeding", trends: "Trends", meds: "Medicines and what I'm trying", questions: "My questions for the visit", notes: "My day notes" };
+/* An extra page's block, shown as it prints: sub-heads, sentences, small notes, numbered lists and real tables. A table
+   wider than the card scrolls sideways inside a focusable, named region. */
+function Block({ part }) {
+  return (
+    <>
+      <p className="hint prep-fine">{C.asPrinted}</p>
+      {part.items.map((it, i) => (it.t === "sub" ? <p key={i} className="ptrend-h prep-sub">{it.text}</p>
+        : it.t === "para" ? <p key={i} className="prep-para">{it.text}</p>
+        : it.t === "note" ? <p key={i} className="hint prep-fine">{it.text}</p>
+        : it.t === "list" ? <ol key={i} className="prep-lines">{it.rows.map((r, k) => <li key={k}>{r.text}{(r.sub || []).map((l, j) => <span key={j} className="prep-under">{l}</span>)}</li>)}</ol>
+        : (
+          <div key={i}>
+            {it.title && <p className="ptrend-h prep-sub">{it.title}</p>}
+            <div className="prep-tscroll" tabIndex={0} role="group" aria-label={`${it.title || part.title}, table`}>
+            <table className="rtab prep-tab" aria-label={it.title || part.title}>
+              <thead><tr>{it.head.map((h, k) => <th key={k} scope="col">{h}</th>)}</tr></thead>
+              <tbody>{it.rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+            </table>
+            </div>
+          </div>
+        )))}
+    </>
+  );
+}
 
-export default function ProviderReport({ id = "visit-report", title = C.title, pro = false, onPro = () => {}, build = null, accentHex = null, ping = () => {}, onHandoff = null, native = false, pdfLeft = null, onPdfMade = () => {} }) {
+const TITLES = { cycles: "Cycle timeline", symptoms: "Symptom map", calendar: "Day by day", bleeding: "Bleeding", trends: "Trends", device: "Device findings", daily: "Sleep, movement and mood", labs: "Lab values I typed", meds: "Medicines and what I'm trying", questions: "My questions for the visit", notes: "My day notes" };
+
+export default function ProviderReport({ id = "visit-report", title = C.title, pro = false, onPro = () => {}, build = null, accentHex = null, ping = () => {}, onHandoff = null, native = false, pdfLeft = null, pdfLimit = null, onPdfMade = () => {}, picked = null, todayIso = null, onAddQuestion = null }) {
   const [months, setMonths] = useState(DEFAULT_RANGE);
   const [include, setInclude] = useState(defaultInclude); // UI state only: back to the starting ticks on every visit
   const [open, setOpen] = useState({ symptoms: true, calendar: true });
@@ -306,7 +335,7 @@ export default function ProviderReport({ id = "visit-report", title = C.title, p
   const [cellPick, setCellPick] = useState(null);
   const [busy, setBusy] = useState(false);
   if (!build) return null;
-  const model = build({ months, include });
+  const model = build({ months, include, picked });
   const hid = `${id}-h`;
   const choices = sectionChoices(model);
   const lossy = reportTexts(model).some(pdfLossy);
@@ -323,12 +352,25 @@ export default function ProviderReport({ id = "visit-report", title = C.title, p
       if (r !== "cancelled") onPdfMade();
     } catch (e) { ping(e?.message || C.failed); } finally { setBusy(false); }
   };
-  const attrs = !model.enough ? { "aria-disabled": "true", "aria-describedby": `${id}-gate` } : busy || limitHit ? { "aria-disabled": "true" } : {};
+  const attrs = !model.enough ? { "aria-disabled": "true", "aria-describedby": `${id}-gate` } : limitHit ? { "aria-disabled": "true", "aria-describedby": `${id}-limit` } : busy ? { "aria-disabled": "true" } : {};
+  // The OS share sheet with the file itself (web browsers that can share files); the phone's own button already does this.
+  const fileShare = !native && !isNative() && typeof navigator !== "undefined" && typeof File === "function" && !!navigator.canShare?.({ files: [new File([""], "x.pdf", { type: "application/pdf" })] });
+  const share = async () => {
+    if (busy || blocked) return;
+    onHandoff?.();
+    setBusy(true);
+    try {
+      const data = providerPdf(model, PdfDoc, accentHex);
+      await navigator.share({ title: "Solia Health visit report", files: [new File([data], model.files.pdf, { type: "application/pdf" })] });
+      onPdfMade();
+    } catch (e) { if (e?.name !== "AbortError") ping(C.shareFailed); } finally { setBusy(false); }
+  };
+  const firstOfNextMonth = todayIso ? `${addDays(`${todayIso.slice(0, 7)}-01`, 32).slice(0, 7)}-01` : null; // for limitLine, only if a limit is ever set
   const pickRange = (m) => { if (!pro && !rangeFree(m)) { onPro(); return; } setMonths(m); setCyclePick(null); setCellPick(null); setDayPick(null); };
   return (
     <section className="prep" id={id} aria-labelledby={hid} data-range={model.months}>
       <h2 className="qtitle prep-title" id={hid}>{title}</h2>
-      <p className="hint prep-lead">{C.lead}</p>
+      <p className="hint prep-lead">{C.lead} {C.free}</p>
 
       <p className="lab" id={`${id}-rlab`}>{C.rangeLab}</p>
       <div className="seg prep-range" role="group" aria-labelledby={`${id}-rlab`}>
@@ -366,28 +408,64 @@ export default function ProviderReport({ id = "visit-report", title = C.title, p
           {sid === "calendar" && <Calendar part={model.calendar} pick={dayPick} setPick={setDayPick} />}
           {sid === "bleeding" && <Bleeding part={model.bleeding} />}
           {sid === "trends" && <Trends part={model.trends} range={model.range} />}
+          {sid === "device" && <Block part={model.device} />}
+          {sid === "daily" && <Lines part={model.daily} />}
+          {sid === "labs" && <Lines part={model.labs} />}
           {sid === "meds" && <Lines part={model.meds} />}
           {sid === "questions" && <Lines part={model.questions} ordered />}
+          {sid === "questions" && onAddQuestion && model.starters && model.starters.length > 0 && (
+            <div role="group" aria-labelledby={`${id}-sq`}>
+              <p className="lab prep-sub" id={`${id}-sq`}>{C.startersLab}<span className="prep-off"> · Pro</span></p>
+              <p className="hint prep-fine">{C.startersHint}</p>
+              <ul className="qsug">
+                {model.starters.map((q, i) => {
+                  const inList = model.questions.rows.includes(q);
+                  return <li key={q}><span>{q}</span>{inList ? <span className="hint prep-fine">{C.starterAdded}</span> : <button type="button" className="linkbtn" aria-label={`${C.starterAdd}: suggestion ${i + 1}`} onClick={() => onAddQuestion(q)}>{C.starterAdd}</button>}</li>;
+                })}
+              </ul>
+            </div>
+          )}
           {sid === "notes" && <Lines part={model.notes} />}
+        </Sec>
+      ))}
+      {model.extras.map((xid) => (
+        <Sec key={xid} id={`${id}-${xid}`} title={model[xid].title} open={!!open[xid]} onToggle={() => setOpen((o) => ({ ...o, [xid]: !o[xid] }))}>
+          <Block part={model[xid]} />
         </Sec>
       ))}
 
       <div className="prep-inc" role="group" aria-labelledby={`${id}-ilab`}>
         <p className="lab" id={`${id}-ilab`}>{C.includeLab}</p>
         <p className="hint prep-fine">{C.includeHint}</p>
-        {choices.map((s) => (
-          <CheckRow key={s.id} on={s.on} onToggle={() => setInclude((v) => ({ ...v, [s.id]: !s.on }))}>{s.label}{s.sensitive && <span className="prep-off"> · starts off</span>}</CheckRow>
+        {choices.filter((s) => !s.extra).map((s) => (
+          <Fragment key={s.id}>
+            <CheckRow on={s.on} onToggle={() => setInclude((v) => ({ ...v, [s.id]: !s.on }))}>{s.label}{s.sensitive && <span className="prep-off"> · starts off</span>}</CheckRow>
+            {s.id === "device" && <p className="hint prep-fine" data-device-note>{C.deviceTick} {C.deviceOwn}</p>}
+          </Fragment>
         ))}
+        {choices.some((s) => s.extra) && (
+          <div role="group" aria-labelledby={`${id}-xlab`}>
+            <p className="lab" id={`${id}-xlab`}>{C.extraLab}</p>
+            <p className="hint prep-fine">{C.extraHint}</p>
+            {choices.filter((s) => s.extra).map((s) => (
+              <CheckRow key={s.id} on={s.on} onToggle={() => setInclude((v) => ({ ...v, [s.id]: !s.on }))}>{s.label}{s.pro && <span className="prep-off"> · Pro</span>}{s.sensitive && <span className="prep-off"> · starts off</span>}</CheckRow>
+            ))}
+          </div>
+        )}
+        {model.header.name && <p className="hint prep-fine">{C.nameOn}</p>}
+        {model.extras.includes("ai") && <p className="hint prep-fine">{C.aiNote}</p>}
         <p className="hint prep-fine">{C.offNote}</p>
         <p className="hint prep-fine">{C.never}</p>
       </div>
 
       <div className="routes">
         <button type="button" className="route primary prep-make" {...attrs} onClick={make}>{native ? C.makeNative : C.make}<span>{C.makeSub}</span></button>
+        {fileShare && <button type="button" className="route prep-share" {...attrs} onClick={share}>{C.share}<span>{C.shareSub}</span></button>}
       </div>
       {!model.enough && <p className="hint pdfnote" id={`${id}-gate`}>{GATE_EMPTY}</p>}
+      {model.enough && limitHit && firstOfNextMonth && <p className="hint pdfnote" id={`${id}-limit`}>{limitLine(pdfLimit, firstOfNextMonth)}</p>}
       <p className="hint pdfnote">{C.privacy}</p>
-      <p className="hint pdfnote">{C.selfReported}</p>
+      <p className="hint pdfnote">{model.sections.includes("device") ? (model.extras.includes("ai") ? C.selfReportedBoth : C.selfReportedDevice) : model.extras.includes("ai") ? C.selfReportedAi : C.selfReported}</p>
       <p className="hint pdfnote">{C.pdfTrim}</p>
       {lossy && <p className="hint pdfnote">{LOSSY_LINE}</p>}
       <p className="hint pdfnote">{FILE_WARNING}</p>
