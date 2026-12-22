@@ -29,11 +29,13 @@
  * @property {boolean} aiChat chat with Cyra's AI about her log (calm R8; previewed summary, her switch).
  * @property {boolean} aiAsk Ask's "Also ask Solia Health's AI when the library has no answer" (2026-12-21: paying Pro only;
  *   the written library's answers stay free).
- * @property {boolean} detailedReport the detailed report (2026-12-03, lib/detailedReport.js): a multi-page PDF over 1 to 12
- *   months, made on the device like the free Appointment PDF, which stays free and unlimited. Part of Pro, never a separate
- *   charge; it needs no server and no build flag, and sends nothing.
+ * @property {boolean} detailedReport the detailed part of the visit report (lib/providerReport.js; 2026-12-22, when the visit
+ *   report replaced the free Appointment PDF and the Pro Detailed report): the 6-month, 12-month and All ranges, the
+ *   month-by-month pages (lib/detailedReport.js detailedModel), the marked-taken counts and the suggested questions. The
+ *   1- and 3-month visit report stays free and unlimited. Part of Pro, never a separate charge; it needs no server and
+ *   no build flag, and sends nothing.
  * @property {boolean} insightsPlus "What's affecting me" (2026-12-21, lib/affecting.js, docs/plans/pro-insights.md): deeper
- *   patterns on Patterns (cycle-timed, next-day links, what's changed lately) and the detailed report's "Patterns worth
+ *   patterns on Patterns (cycle-timed, next-day links, what's changed lately) and the visit report's "Patterns worth
  *   discussing", worked out on the device. Part of Pro; no server, no build flag, nothing sent or stored.
  */
 /**

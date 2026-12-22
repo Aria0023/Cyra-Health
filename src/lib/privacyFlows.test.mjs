@@ -115,7 +115,7 @@ test("privacyFlows + lock: harness-collision guard over FLOW_COPY and LOCK_COPY"
 test("privacyFlows: the files row renders disclosures' filesSentence, which the s7 suite asserts in the all-features build", () => {
   let s7 = null; // the suite lives in the scratchpad; the sentence check still runs without it
   try { s7 = readFileSync("/tmp/claude-0/-home-user/dd34ad26-25bd-5d87-8174-4dbbc0f7e686/scratchpad/pots/s7/native-pots-s5-on-s7.mjs", "utf8"); } catch { /* not on this machine */ }
-  const asserted = "Files you make yourself, like your appointment PDF or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase and never include readings Solia Health gets from a connected watch, ring or health app.";
+  const asserted = "Files you make yourself, like your visit report or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase. Your visit report includes findings from a connected watch, ring or health app only while Device findings is ticked on it; no other file you make includes those readings.";
   assert.equal(filesSentence(ALL), asserted);
   if (s7) assert.ok(s7.includes(asserted.replace(/'/g, "\\'")));
   const pf = readFileSync(path.join(here, "../components/PrivacyFlows.jsx"), "utf8");

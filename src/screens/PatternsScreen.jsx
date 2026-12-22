@@ -15,7 +15,7 @@ import { t } from "../lib/i18n.js";
 
 /* Patterns (calm R6, spec §3.5d; HealthMaxxing's "Balance"). Where she feels seen: honest associations from her own
    log, never verdicts, grades or scores.
-   Top: History (her cycles) and Share (the Report and the appointment PDF), then the hero cycle timeline (the last
+   Top: History (her cycles) and Share (the Report and its visit report), then the hero cycle timeline (the last
    cycles at their actual lengths, lib/patterns.js cycleTimeline). Then the Body and Mind rings around the cycle ring,
    in words against her usual, with "What's driving this". The weekly review (Sunday through Tuesday, or on demand)
    ends in one optional experiment. "What you're learning": the pattern cards (L8 sleep links and cycle-day clusters,

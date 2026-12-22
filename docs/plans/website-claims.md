@@ -71,8 +71,8 @@ section. Nothing else changes.
 | See what tends to go together in your log, like short sleep and headaches. | src/lib/guide.js VIEW_HINTS.patterns (the app's own words); src/lib/patterns.js |
 | Calendar | src/locales/en-ui.js cal.loggedPeriodsPredictionsAndThe |
 | See your logged periods and what's likely next at a glance. Estimates, not contraception. | src/locales/en-ui.js cal.loggedPeriodsPredictionsAndThe; src/screens/CalendarScreen.jsx ("Next period likely", "Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
-| Doctor summary | src/screens/ReportScreen.jsx ("A one-page clinician summary, made on this device. Free, always.") |
-| Take a free one-page summary to your doctor instead of relying on memory. | src/lib/guide.js VIEW_HINTS.report (a one-page summary to take to your doctor); src/screens/ReportScreen.jsx (Free, always); src/lib/pdf.js; src/lib/trial.js (exports stay open after the free week); e2e/smoke.spec.mjs (the PDF is one page) |
+| Doctor summary | src/lib/providerReport.js REPORT_COPY ("The 1-month and 3-month report is free, always."; made on this device) |
+| Take a free visit report to your doctor instead of relying on memory. | src/lib/guide.js VIEW_HINTS.report (a visit report to take to your doctor); src/lib/providerReport.js REPORT_COPY.free (free, always); src/lib/pdf.js; src/lib/trial.js (exports stay open after the free week); e2e/smoke.spec.mjs (the PDF downloads without Pro ranges) |
 | Devices | src/lib/devices.js DEVICE_COPY |
 | Optional watch, ring or glucose sensor. | src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (device connections start off) |
 | Eleven free practices | src/lib/mind.js PRACTICES (the count and free: true are read at build time); src/components/ProSheet.jsx FREE_KEEPS |
@@ -93,7 +93,7 @@ section. Nothing else changes.
 | What Pro adds | src/components/ProSheet.jsx (the sheet's title) |
 | Keep logging after your free week | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
 | What's affecting me: deeper patterns from your log | src/components/ProSheet.jsx proAddsFor (PRO_INSIGHTS); src/lib/plan.js PRO_PLAN.insightsPlus; src/lib/affecting.js (worked out on the device; Patterns, every life stage but Pregnancy) |
-| A detailed doctor report | src/components/ProSheet.jsx proAddsFor (PRO_REPORT); src/lib/plan.js PRO_PLAN.detailedReport; src/lib/detailedReport.js (made on the device; Patterns → Report, every life stage but Pregnancy) |
+| A detailed doctor report | src/components/ProSheet.jsx proAddsFor (PRO_REPORT); src/lib/plan.js PRO_PLAN.detailedReport; src/lib/providerReport.js (the Pro ranges and pages of the visit report, made on the device; Patterns → Report, every life stage but Pregnancy) |
 | Ask with evidence | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
 | A weekly write-up and chat | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
 | Meal photos | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |

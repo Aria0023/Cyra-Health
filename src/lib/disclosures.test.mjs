@@ -42,14 +42,14 @@ const PRE = {
   consentDeleteFact: "Delete everything from Settings, anytime. It also turns off reminders and disconnects Oura and Fitbit/Garmin/Whoop.",
   consentDetails: [
     "Features that send something: weekly counts, Solia Health's AI and wearable syncs. Each one tells you what it sends before you turn it on.",
-    "Taking it out yourself means a doctor summary you open in email or copy, an appointment PDF, POTS report or spreadsheet you save or share, which isn't locked, or a backup file you save, which stays locked with your passphrase.",
+    "Taking it out yourself means a doctor summary you open in email or copy, a visit report, POTS report or spreadsheet you save or share, which isn't locked, or a backup file you save, which stays locked with your passphrase.",
     "If Delete everything can't confirm that reminders are off and Oura and Fitbit/Garmin/Whoop are disconnected, Solia Health tells you what did and didn't happen, and keeps your record on this device until you choose.",
     "Deleting can't pull back what already left: anonymous counts you shared stay counted, questions and meal photos already sent to Solia Health's AI stay with Anthropic for a limited time under its own terms, and readings Terra already collected stay under Terra's policy.",
   ],
   // L10 retired leaveDevice (its first paragraph is gone: the live dashboard names each flow and its state instead); its
   // second and third sentences live on as WEAR_RESTORE_LINE and filesSentence, byte-identical.
   wearRestore: "Restoring a backup brings back its wearable connections on this device.",
-  filesSentence: "Files you make yourself, like your appointment PDF or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase and never include readings Solia Health gets from a connected watch, ring or health app.",
+  filesSentence: "Files you make yourself, like your visit report or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase. Your visit report includes findings from a connected watch, ring or health app only while Device findings is ticked on it; no other file you make includes those readings.",
   restoreFoot: "Unlocked on this device with your passphrase. It replaces your record here. Oura and Fitbit/Garmin/Whoop connections in the backup come back unconfirmed until Solia Health checks them through its server; ones only on this device stay connected.",
   restoreChanges: [
     "Your settings are replaced too, except this device's choices about weekly counts, Solia Health's AI, browser reminders and appearance (light or dark, and the style).",
@@ -165,7 +165,7 @@ test("disclosures: the shipping defaults before Task 2 (ai, webReminders, signin
     "Deleting can't pull back what already left: questions and meal photos already sent to Solia Health's AI stay with Anthropic for a limited time under its own terms.",
   ]);
   assert.deepEqual(consentDetails(DEF0, true), [consentDetails(DEF0, false)[0], PRE.consentDetails[1], consentDetails(DEF0, false)[3]], "phone: a cancel never needs the server");
-  assert.equal(filesSentence(DEF0), "Files you make yourself, like your appointment PDF or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase.");
+  assert.equal(filesSentence(DEF0), "Files you make yourself, like your visit report or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase.");
   assert.equal(restoreFoot(DEF0), "Unlocked on this device with your passphrase. It replaces your record here.");
   assert.deepEqual(restoreChanges(DEF0), ["Your settings are replaced too, except this device's choices about Solia Health's AI, browser reminders and appearance (light or dark, and the style).", "If you're trying Solia Health as a guest, a restore doesn't restart or extend your guest time: the earlier start, the backup's or this device's, is kept.", PRE.restoreChanges[3], PRE.restoreChanges[4]]);
   assert.deepEqual(wipeMore(DEF0, false), [

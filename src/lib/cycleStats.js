@@ -77,7 +77,7 @@ const cyclesWord = (n) => (n === 1 ? "cycle" : "cycles");
 export const basisWords = (n) => (n === 1 ? "Based on your one finished cycle." : `Based on your last ${n} ${cyclesWord(n)}.`);
 /** The flow chart as one sentence per day, the chart's text alternative. */
 export const flowWords = (flow) => flow.rows.map((r) => `Day ${r.day}: usually ${r.label.toLowerCase()} (${r.n} of ${r.of} ${r.of === 1 ? "period" : "periods"}).`);
-/** The appointment PDF's period-length line (null when no period day sits in a kept cycle). */
+/** The period-length line (once the Appointment PDF's; lib/clinicianSummary.js) (null when no period day sits in a kept cycle). */
 export const periodLine = (s) => (!s || s.period.days == null ? null
   : s.period.n >= 2 ? `Period length: typically ${s.period.days} ${s.period.days === 1 ? "day" : "days"} logged (range ${s.period.range[0]}–${s.period.range[1]}, over ${s.period.n} cycles).`
     : `Period length: ${s.period.days} ${s.period.days === 1 ? "day" : "days"} logged in one complete cycle.`);

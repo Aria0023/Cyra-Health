@@ -1,7 +1,7 @@
-/* axe-core on "What's affecting me" (Pro, components/patterns/AffectingCard.jsx) and the detailed report built from the
+/* axe-core on "What's affecting me" (Pro, components/patterns/AffectingCard.jsx) and the visit report's month-by-month pages built from the
    demo log, light and dark, 0 violations:
    - Patterns with the section (Pro; the harness build), "How these are found" open, in Aura, Soft and Mono;
-   - the gallery's locked, demo (Show all open) and thin cards and the demo's detailed report in Aura, Soft and Mono.
+   - the gallery's locked, demo (Show all open) and thin cards and the demo's visit report in Aura, Soft and Mono.
    Every control on the section is checked at 44px. */
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -54,11 +54,16 @@ for (const scheme of ["light", "dark"]) {
       await expect(on.getByRole("button", { name: "Show fewer" })).toHaveAttribute("aria-expanded", "true");
       const how = on.getByRole("button", { name: "How these are found" });
       if ((await how.getAttribute("aria-expanded")) !== "true") await how.click();
-      const what = page.locator("#dg-detail-aff").getByRole("button", { name: "What's in it" });
-      if ((await what.getAttribute("aria-expanded")) !== "true") await what.click();
+      // the patterns in the visit report: its Pro month-by-month pages, ticked and open (they print "Patterns worth discussing")
+      const rep = page.locator("#dg-visit-on");
+      const tick = rep.getByRole("checkbox", { name: /Month-by-month pages/ });
+      if ((await tick.getAttribute("aria-checked")) !== "true") await tick.click();
+      const pages = rep.getByRole("button", { name: "Month by month", exact: true });
+      if ((await pages.getAttribute("aria-expanded")) !== "true") await pages.click();
+      await expect(rep.locator('[data-sec="dg-visit-on-monthly"]')).toContainText("Patterns worth discussing");
       await audit(page, `gallery, What's affecting me, ${style} ${scheme}`, '[id^="dg-aff-"]');
-      await audit(page, `gallery, detailed report from the demo, ${style} ${scheme}`, "#dg-detail-aff");
-      await targets(page, '[id^="dg-aff-"] button, #dg-detail-aff button, #dg-detail-aff textarea', `gallery ${style} ${scheme}`);
+      await audit(page, `gallery, the visit report with its month-by-month pages, ${style} ${scheme}`, "#dg-visit-on");
+      await targets(page, '[id^="dg-aff-"] button, #dg-visit-on button', `gallery ${style} ${scheme}`);
     }
     await ctx.close();
   });

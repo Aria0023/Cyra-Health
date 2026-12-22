@@ -1,11 +1,11 @@
 /* "What's affecting me" (Pro, plan.js `insightsPlus`; src/lib/affecting.js, components/patterns/AffectingCard.jsx) and the
-   detailed report's "Patterns worth discussing" (docs/plans/pro-insights.md), in the harness build (proDev = Pro):
+   visit report's "Patterns worth discussing" (docs/plans/pro-insights.md), in the harness build (proDev = Pro):
    - Patterns shows the section under "What you're learning", with the association line, counted items or "Not enough
      information yet.", and "How these are found"; working it out makes NO network request;
    - without Pro (the gallery: both e2e bundles are Pro) it is one calm card: the line, the Pro chip and "See what Pro
      adds", none of her data;
    - the demo log (gallery) shows counted, per-cycle sentences with a safety line, never a cause or a verdict;
-   - the detailed PDF carries "Patterns worth discussing" and rule-based questions; the Pro sheet lists the section.
+   - the visit report's month-by-month pages carry "Patterns worth discussing" and rule-based questions; the Pro sheet lists the section.
    Screenshots (deviceScaleFactor 2) go to E2E_SHOTS when set. */
 import fs from "node:fs";
 import path from "node:path";
@@ -91,14 +91,18 @@ test("the demo log: counted per-cycle sentences, cycles named, a safety line, ne
   }
 });
 
-test("the detailed PDF: Patterns worth discussing and rule-based questions, made with no network request", async ({ page }) => {
+test("the visit report (Pro): Patterns worth discussing in its month-by-month pages and rule-based suggested questions, made with no network request", async ({ page }) => {
   for (const scheme of ["light", "dark"]) {
     await gotoGallery(page, { stage: "cycle", scheme, style: "aura" });
-    const card = page.locator("#dg-detail-aff");
-    await expect(card).toHaveAttribute("data-state", "on");
-    await card.getByRole("button", { name: "What's in it" }).click();
-    await expect(card.locator(".dcontents li")).toContainText(["Patterns worth discussing", "Questions to ask"]);
-    const qs = await card.getByRole("group", { name: "Questions to ask" }).getByRole("textbox").evaluateAll((els) => els.map((e) => e.value));
+    const card = page.locator("#dg-visit-on");
+    // the gallery URL changes only its hash between schemes, so what was ticked and opened stays that way
+    const open = async (b) => { if ((await b.getAttribute("aria-expanded")) !== "true") await b.click(); };
+    const tick = card.getByRole("checkbox", { name: /Month-by-month pages/ });
+    if ((await tick.getAttribute("aria-checked")) !== "true") await tick.click();
+    await open(card.getByRole("button", { name: "Month by month", exact: true }));
+    await expect(card.locator('[data-sec="dg-visit-on-monthly"]')).toContainText("Patterns worth discussing");
+    await open(card.getByRole("button", { name: "My questions for the visit", exact: true }));
+    const qs = await card.getByRole("group", { name: /Suggested from your log/ }).locator(".qsug li > span:first-child").allTextContents();
     for (const q of qs) expect(q).toMatch(/\?$/);
     expect(qs.some((q) => /endometriosis/i.test(q)), qs.join(" | ")).toBe(true);
     expect(qs.some((q) => /^In my log, /.test(q)), qs.join(" | ")).toBe(true);
@@ -106,28 +110,30 @@ test("the detailed PDF: Patterns worth discussing and rule-based questions, made
     if (scheme === "dark") continue;
     const requests = [];
     page.on("request", (r) => { const u = r.url(); if (!u.startsWith("blob:") && !u.startsWith("data:")) requests.push(u); });
-    const t = text(await download(page, card.getByRole("button", { name: /Make detailed PDF/ })));
-    for (const s of ["(PATTERNS WORTH DISCUSSING)", "These are associations in her own log, not a diagnosis.", "(QUESTIONS TO ASK)", "endometriosis"]) expect(t, s).toContain(s);
+    const t = text(await download(page, card.getByRole("button", { name: /Download visit report/ })));
+    for (const s of ["(MONTH BY MONTH)", "(Patterns worth discussing)", "These are associations in her own log, not a diagnosis."]) expect(t, s).toContain(s);
     expect(t).not.toMatch(/safe days?/i);
     await page.waitForTimeout(400);
     expect(requests, "requests while the PDF was made").toEqual([]);
   }
 });
 
-test("the app's detailed report lists the patterns section; the Pro sheet lists What's affecting me", async ({ page }) => {
+test("the app's visit report offers the month-by-month pages; the Pro sheet lists What's affecting me", async ({ page }) => {
   await register(page, { stage: "My Cycle", pcos: "no" });
   await gotoTab(page, "Patterns");
   await gotoSegment(page, "Report");
-  const card = page.locator("#detailed-report");
-  await card.getByRole("button", { name: "What's in it" }).click();
-  await expect(card.locator(".dcontents li")).toContainText(["Cycles", "Symptoms", "Patterns worth discussing", "Questions to ask"]);
+  const card = page.locator("#visit-report");
+  await expect(page.locator("#detailed-report")).toHaveCount(0);
+  await card.getByRole("checkbox", { name: /Month-by-month pages/ }).click();
+  await card.getByRole("button", { name: "Month by month", exact: true }).click();
+  await expect(card.locator('[data-sec="visit-report-monthly"]')).toContainText("Patterns worth discussing");
   if (SHOTS) {
     for (const scheme of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme: scheme });
       await setStyle(page, "Aura");
       await gotoTab(page, "Patterns");
       await gotoSegment(page, "Report");
-      await shot(page.locator("#detailed-report"), `app-report-aura-${scheme}.png`);
+      await shot(page.locator("#visit-report"), `app-report-aura-${scheme}.png`);
     }
   }
   await page.locator("header.mast .planbadge").click();

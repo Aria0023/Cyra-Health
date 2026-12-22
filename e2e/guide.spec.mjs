@@ -48,7 +48,7 @@ for (const scheme of ["light", "dark"]) {
     await expect(page.locator(".stepcard")).toContainText("Getting started");
     await gotoTab(page, "Patterns");
     await gotoSegment(page, "Report");
-    await expect(page.locator(".viewtip")).toContainText("one-page summary");
+    await expect(page.locator(".viewtip")).toContainText("visit report");
     await ctx.close();
   });
 }

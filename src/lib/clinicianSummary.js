@@ -1,4 +1,10 @@
-/* The clinician summary (doctor report v2, 2026-11-02): ONE printed page a clinician can read in a minute, built on
+/* 2026-12-22: the app no longer makes this file. The visit report (lib/providerReport.js) replaced the Appointment PDF
+   and reuses treatmentsPart(), labsPart(), dailyPart(), pdfAccent() and the AI write-up's heading from here.
+   summaryModel(), fitSummary() and summaryPdf() are not called by the app; they stay, with their tests, as the
+   reference. The auto-tracked cycle table came back inside the visit report's Device findings (lib/deviceFindings.js),
+   which reuses TABLE_NOTE from here.
+
+   The clinician summary (doctor report v2, 2026-11-02): ONE printed page a clinician can read in a minute, built on
    this device from her own log, plus the optional detailed pages (the L9 appointment PDF, lib/visitReport.js).
    Pure: no React, no storage, no network, no Date.now; it never imports pdf.js (the caller passes PdfDoc, as
    visitReport.js does), so the same input gives the same bytes.
@@ -131,7 +137,7 @@ function symptomsPart(win, labels, starts, here) {
 /* Before / since a start date, over at most COMPARE_DAYS each side (the "since" side ends today; the "before" side is as
    long as the "since" side so the two are like for like). Cycle length: complete counted cycles that START on that
    side. Top symptom: days with it of the logged days on that side, TRY_MIN logged days each side at least. */
-function treatmentsPart(meds, sorted, starts, topSym, today, here) {
+export function treatmentsPart(meds, sorted, starts, topSym, today, here) {
   const spans = cycleSpans(starts).filter((s) => s.counted);
   const out = [];
   for (const m of Array.isArray(meds) ? meds : []) {
@@ -160,7 +166,7 @@ function treatmentsPart(meds, sorted, starts, topSym, today, here) {
   return out.sort((a, b) => b.started.localeCompare(a.started));
 }
 
-function labsPart(labs, today) {
+export function labsPart(labs, today) {
   const clean = cleanLabs(labs); // newest first
   const kinds = Object.keys(LAB_KINDS);
   return kinds.map((k) => {
@@ -172,14 +178,14 @@ function labsPart(labs, today) {
   }).filter(Boolean);
 }
 
-function dailyPart(win, from, today, bodyLog, moodLog) {
+export function dailyPart(win, from, today, bodyLog, moodLog, who = "her") {
   const inW = (d) => ISO.test(d) && d >= from && d <= today;
   const body = cleanBodyLog(bodyLog);
   const hrs = [], moves = [];
   for (const [d, v] of Object.entries(body)) { if (!inW(d)) continue; if (v.sleepH != null) hrs.push(v.sleepH); for (const m of v.move || []) moves.push(m.min); }
   const rough = win.filter(isRoughNight).length;
   const weeks = Math.max(1, (daysBetween(from, today) + 1) / 7);
-  const sleep = hrs.length || win.length ? `${hrs.length ? `${r1(avg(hrs))} h average over ${plural(hrs.length, "night")} with hours` : "No hours logged"}; ${plural(rough, "rough night")} in her check-ins.` : "Nothing logged.";
+  const sleep = hrs.length || win.length ? `${hrs.length ? `${r1(avg(hrs))} h average over ${plural(hrs.length, "night")} with hours` : "No hours logged"}; ${plural(rough, "rough night")} in ${who} check-ins.` : "Nothing logged.";
   const move = moves.length ? `${plural(moves.length, "session")} (${r1(moves.length / weeks)} a week), ${Math.round(moves.reduce((a, b) => a + b, 0) / weeks)} min a week on average.` : "No sessions logged.";
   const mood = cleanMoodLog(moodLog);
   const m = Object.entries(mood).filter(([d]) => inW(d)).map(([, v]) => v).filter((v) => Number.isInteger(v.mood));

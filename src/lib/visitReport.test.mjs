@@ -342,9 +342,9 @@ test("source", () => {
   for (const w of ["fetch(", "apiPost", "localStorage", "sessionStorage", "indexedDB", "XMLHttpRequest", "WebSocket", "sendBeacon", "Date.now", "new Date()"]) assert.ok(!src.includes(w), w);
   for (const mod of ["api.js", "pulse.js", "storage.js", "notifications.js", "wearables.js", "pdf.js", "plan.js"]) assert.ok(!new RegExp(`from "\\./${mod.replace(".", "\\.")}"`).test(src), mod);
   assert.match(src, /import \{ RAMPS \} from "\.\/constants\.js"/);
-  const screen = readFileSync(join(SRC, "..", "screens", "ReportScreen.jsx"), "utf8");
-  assert.match(screen, /import \{ PdfDoc \} from "\.\.\/lib\/pdf\.js"/);
-  for (const f of ["App.jsx", "screens/ReportScreen.jsx", "components/pots/PotsReport.jsx"]) {
+  const card = readFileSync(join(SRC, "..", "components", "ProviderReport.jsx"), "utf8"); // the card that makes the file since 2026-12-22
+  assert.match(card, /import \{ PdfDoc \} from "\.\.\/lib\/pdf\.js"/);
+  for (const f of ["App.jsx", "screens/ReportScreen.jsx", "components/ProviderReport.jsx", "components/pots/PotsReport.jsx"]) {
     const code = readFileSync(join(SRC, "..", f), "utf8");
     assert.ok(!/import\((["'`])[^)]*(pdf|visitReport)\.js/.test(code), `${f} lazy-imports pdf.js or visitReport.js`);
   }

@@ -9,7 +9,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   detailedModel, detailedPdf, detailedTexts, periodRange, monthsIn, starterQuestions, periodLabel,
-  PERIODS, DEFAULT_PERIOD, DETAILED_TITLE, DETAILED_COPY, VALUES_LINE, NO_CYCLES_HERE, CYCLE_DAY_NOTE, MEDS_NOTE, DEVICE_NOTE, GLUCOSE_NOTE, PCOS_LAB_NOTE, POTS_NOTE,
+  PERIODS, DEFAULT_PERIOD, DETAILED_TITLE, VALUES_LINE, NO_CYCLES_HERE, CYCLE_DAY_NOTE, MEDS_NOTE, DEVICE_NOTE, GLUCOSE_NOTE, PCOS_LAB_NOTE, POTS_NOTE,
   QUESTIONS_HEAD, Q_FOLLOW_UP, STARTERS_MAX, SYM_ROWS, detailedFooter, QUESTIONS_MAX, PATTERNS_HEAD, Q_HRT, ASK_RULES,
 } from "./detailedReport.js";
 import { PdfDoc } from "./pdf.js";
@@ -367,7 +367,6 @@ test("wording: no diagnosis, interpretation, target or verdict in any string the
   const full = base({ months: 12, pcosOn: true, mealsOn: true, pots, glucose: { apps: ["dexcom"], days: { [TODAY]: { n: 1, min: 90, max: 90, mean: 90, last: 90, lastAt: "08:00" } } }, wear: { nightly: { temp: [], rhr: [{ day: TODAY, value: 60, valid: true }], hrv: [], sleep: [] }, names: ["Oura Ring"] } });
   checkWording(full);
   for (const mo of PERIODS) checkWording(base({ months: mo }));
-  for (const t of Object.values(DETAILED_COPY)) if (typeof t === "string") assert.ok(!BANNED.test(t), t);
   for (const t of detailedTexts(full)) assert.ok(!pdfLossy(t), `not printable: ${t}`);
   assert.ok(detailedTexts(base({ questions: ["Ünïcode ok?", "emoji 🙂 here"] })).some(pdfLossy), "her own typing is checked by the screen");
 });
@@ -424,17 +423,17 @@ test("charts use the data-viz soft ramp, never a UI palette colour, and each bar
   assert.ok(s.includes("(31) Tj") && s.includes("(28) Tj"));
 });
 
-test("made on the device: the module and the card do no network or storage I/O and never import pdf.js themselves", () => {
+test("made on the device: the module and the visit report card do no network or storage I/O and never import pdf.js themselves", () => {
   const lib = stripComments(readFileSync(join(SRC, "detailedReport.js"), "utf8"));
   for (const w of ["fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "indexedDB", "localStorage", "sessionStorage", "import.meta", "Date.now", "new Date()", "navigator.", "api.js", "aiClient"]) assert.ok(!lib.includes(w), `detailedReport.js mentions ${w}`);
   assert.ok(!/from "\.\/pdf\.js"/.test(lib), "the caller passes PdfDoc");
-  const card = stripComments(readFileSync(join(SRC, "..", "components", "DetailedReportCard.jsx"), "utf8"));
+  const card = stripComments(readFileSync(join(SRC, "..", "components", "ProviderReport.jsx"), "utf8"));
   for (const w of ["fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "api.js", "aiClient", "localStorage", "indexedDB", "import("]) assert.ok(!card.includes(w), `the card mentions ${w}`);
   assert.ok(/import \{ PdfDoc \} from "\.\.\/lib\/pdf\.js"/.test(card), "PdfDoc is bundled statically, so making the file fetches nothing");
   assert.ok(/saveFile\(/.test(card), "the file leaves only through lib/files.js, on her tap");
 });
 
-test("the gate and the copy: part of Pro, the free PDF untouched, every card sentence true of the build", () => {
+test("the gate: the detailed part of the visit report is Pro, the 1- and 3-month report stays free", () => {
   assert.equal(can("detailedReport", FREE_PLAN), false);
   assert.equal(can("detailedReport", PRO_PLAN), true);
   assert.equal(can("pdfExport", FREE_PLAN), true);
@@ -442,12 +441,14 @@ test("the gate and the copy: part of Pro, the free PDF untouched, every card sen
   assert.ok(app.includes('pro={can("detailedReport", planLive)}'), "the card asks the plan, never a tier name");
   assert.ok(app.includes("onPro={() => setProOpen(true)}"), "See Pro opens the same Pro sheet as every other Pro part");
   const screen = readFileSync(join(SRC, "..", "screens", "ReportScreen.jsx"), "utf8");
-  assert.ok(screen.includes('<p className="pdfin">A one-page clinician summary, made on this device. Free, always.</p>'), "the free card's promise is unchanged");
-  assert.ok(screen.indexOf("{qCard}") < screen.indexOf("{detailCard}") && screen.indexOf("{pdfCard}") < screen.indexOf("{detailCard}"), "under the free PDF");
-  assert.equal(DETAILED_COPY.privacy, "Made on this device. Nothing is sent to make it, and it leaves your device only if you share the file yourself.");
-  assert.match(DETAILED_COPY.locked, /part of Pro\. The one-page Appointment PDF above stays free\.$/);
-  assert.ok(!/\b(now|today only|hurry|limited|last chance|days? left|unlock)\b/i.test(Object.values(DETAILED_COPY).filter((x) => typeof x === "string").join(" ")), "no pressure words");
-  // the free report's own model is unchanged by this feature (same call, same result as before it existed)
+  // 2026-12-22: the visit report replaced the Appointment PDF card and this report's own card; one card is left
+  assert.ok(!/pdfCard|detailCard|DetailedReportCard|ClinicianPreview/.test(screen), "the old cards are gone from the Report");
+  assert.ok(screen.indexOf("visitCard(") > 0 && screen.indexOf("visitCard(") < screen.indexOf("{qCard}"), "the visit report leads, her questions under it");
+  const pr = readFileSync(join(SRC, "providerReport.js"), "utf8");
+  assert.ok(pr.includes('free: "The 1-month and 3-month report is free, always."'), "the free promise, said on the card");
+  assert.ok(/export const FREE_RANGES = Object\.freeze\(\[1, 3\]\)/.test(pr), "and true: both ranges are free");
+  assert.ok(/id: "monthly", label: "Month-by-month pages", on: false, pro: true/.test(pr), "the month-by-month pages are Pro and start off");
+  // the old summary's model still builds (lib only; its parts feed the visit report)
   const sm = summaryModel({ days: fixture(), stage: "peri", stageName: "Perimenopause", today: TODAY });
   assert.equal(sm.files.pdf, "solia-health-summary-2026-12-03.pdf");
 });
@@ -473,17 +474,20 @@ test("the Pro sheet: the report is a real Pro line wherever she has the Report s
   assert.match(/export const PRO_NONE = "([^"]*)"/.exec(src)[1], /Pregnancy/);
 });
 
-test("files she makes never include readings from a connected device or health app: the app passes neither to the report", () => {
-  // Privacy & your data says so (lib/disclosures.js filesSentence), so the shipped file has no device or glucose-app section.
-  assert.match(filesSentence({ wearables: true }), /never include readings Solia Health gets from a connected watch, ring or health app\.$/);
+test("device readings reach one file only, the visit report's Device findings; the old month-by-month model still gets neither device nor glucose input", () => {
+  // Privacy & your data says so (lib/disclosures.js filesSentence; owner, 2026-12-22).
+  assert.match(filesSentence({ wearables: true }), /Your visit report includes findings from a connected watch, ring or health app only while Device findings is ticked on it; no other file you make includes those readings\.$/);
   const app = readFileSync(join(SRC, "..", "App.jsx"), "utf8");
-  const call = /const buildDetailed = [\s\S]*?\n {2}\}\);/.exec(app)[0];
-  for (const w of ["wearData", "signals", "glucoseLog", "wear:", "glucose:", "nightly", "wearSources"]) assert.ok(!call.includes(w), `buildDetailed passes ${w}`);
+  assert.ok(!/buildDetailed|buildClinician/.test(app), "the old builders are gone");
+  // `wear` is for the on-screen Trends charts (fileModel drops them); `device` is the Device findings input; nothing from a glucose app
+  const call = /const buildReport = [\s\S]*?\n {2}\}\);/.exec(app)[0];
+  assert.ok(call.includes("device: signals ? { nightly: signals.nightly, table: signals.table, skips: nightSkips } : null"));
+  for (const w of ["glucoseLog", "glucose:", "wearSources"]) assert.ok(!call.includes(w), `buildReport passes ${w}`);
+  assert.ok(!/detail: \{[^}]*(wear|glucose|signals|nightly)/.test(call), "the month-by-month pages get no device or glucose input");
   const m = base();
   assert.deepEqual([m.device, m.glucose], [null, null]);
   assert.ok(!m.cover.contents.some((c) => /Device|Glucose/.test(c)));
   assert.ok(!/DEVICE READINGS|GLUCOSE/.test(latin1(detailedPdf(m, PdfDoc))));
-  for (const t of Object.values(DETAILED_COPY)) if (typeof t === "string") assert.ok(!/\b(watch|ring|device readings?|glucose)\b/i.test(t), t);
 });
 
 /* ---------- Pro "What's affecting me" in the report (2026-12-21, docs/plans/pro-insights.md) ---------- */

@@ -97,7 +97,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @property {"soft"|"mono"|"bloom"|"clear"|"journal"} uiStyle [device-pref] [not-in-backup] this device's style: Soft, Mono, Bloom, Clear or Journal (lib/appearance.js STYLES).
  * @property {string|null} uiLocale [device-pref] [not-in-backup] calm R10: this device's language choice (null = follow the device; lib/i18n.js).
  * @property {CycleFlags} cycleFlags [record] cycles she left out of predictions (L5); missing means {}.
- * @property {ExportTally|null} exportLog [device-only] [not-in-backup] appointment PDFs made this month (L9, lib/plan.js ExportTally); null while exports are unlimited.
+ * @property {ExportTally|null} exportLog [device-only] [not-in-backup] visit reports made this month (L9, lib/plan.js ExportTally); null while exports are unlimited.
  * @property {SymPrefs} symPrefs [record] her symptom list per stage (L6); missing means {} (Cyra's order).
  * @property {FertSigns} fertSigns [record] fertility signs switch and unit (L7); missing means { on: null, unit: null }.
  * @property {Object<string, {sleepH?: number, move?: Array<{id: string, type: string, min: number}>, pcos?: string[], weight?: {v: number, unit: "kg"|"lb"}}>} bodyLog [record] the fast log's second half by local day (calm R4, lib/bodylog.js).
@@ -304,7 +304,7 @@ export function migrate(raw, { version = RECORD_VERSION, steps = MIGRATIONS } = 
    a guest. It holds the backup key and write token, so it is device-only AND never in any backup (file or account); a
    restore keeps this device's value; Delete everything removes it with the record (the account's encrypted backup stays
    on Cyra's server until she deletes the account or it expires).
-   exportLog (L9) is this month's count of appointment PDFs, { month: "YYYY-MM", n }, written only while plan.js sets a
+   exportLog (L9) is this month's count of visit reports, { month: "YYYY-MM", n }, written only while plan.js sets a
    monthly limit (none today, so it stays null): device-only and never in a backup file.
    visitQuestions (doctor report v2, lib/visitQuestions.js) is her own typed "Questions for my visit" for page 1 of the
    clinician summary: record, in backups, restored literally (a backup without it clears it). Never sent anywhere.
@@ -336,7 +336,7 @@ export const PERSISTED = Object.freeze(["palIdx", "relationship", "connLog", "ca
    health), shown in Settings → Your data and left out of the backup file itself; installHint
    is whether this browser's Home install tip should stay away (null | "dismissed" |
    "installed", lib/pwa.js), also left out of the backup file; exportLog is this device's count of
-   appointment PDFs this month (L9), null while exports are unlimited, also left out of the file. */
+   visit reports this month (L9), null while exports are unlimited, also left out of the file. */
 export const DEVICE_ONLY = Object.freeze(["research", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "terraOff", "lastBackupAt", "installHint", "exportLog", "homeStepSkip", "practiceHaptics", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "guide", "proChip", "shopCatalog", "promos", "promoHidden", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays"]);
 /* A display preference of this device (L2): appearance ("system" | "light" | "dark", lib/appearance.js).
    It is saved with the record and followed by every open tab of this browser (so it stays in RECORD,
@@ -606,7 +606,7 @@ export const RULES = Object.freeze({
   // Her symptom list per stage (L6): a problem whenever cleanSymPrefs would change anything.
   // Fertility signs switch and unit (L7): a problem whenever cleanFertPrefs would change anything.
   fertSigns: (v, p) => (JSON.stringify(v) === JSON.stringify(cleanFertPrefs(v)) ? [] : [`${p}: expected { on: true|false|null, unit: "C"|"F"|null }, got ${show(v)}`]),
-  // Appointment PDFs this month (L9): null, or { month: YYYY-MM, n: a whole number ≥ 0 }.
+  // Visit reports this month (L9): null, or { month: YYYY-MM, n: a whole number ≥ 0 }.
   exportLog: (v, p) => (v === null || (isObj(v) && typeof v.month === "string" && /^\d{4}-\d{2}$/.test(v.month) && isCount(v.n)) ? [] : [`${p}: expected null or { month: YYYY-MM, n: a whole number ≥ 0 }, got ${show(v)}`]),
   // Condition modules (calm R1): a problem whenever cleanModules would change anything.
   modules: (v, p) => (JSON.stringify(v) === JSON.stringify(cleanModules(v)) ? [] : [`${p}: expected { <module id>: { on: true|false, since: YYYY-MM-DD|null } } (POTS lives in pots), got ${show(v)}`]),
