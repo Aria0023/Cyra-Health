@@ -567,15 +567,50 @@ libraries: their models feed the visit report; their own PDF drawers are no long
 - **File.** Two pages unless she ticks an extra page (one page with every page-2 section off). Extra pages are headed
   "Solia Health · Visit report · more detail"; every page keeps the "Patient-reported data · Page N of M · Not a
   diagnosis · Generated <date>" footer.
-- **Not carried, on purpose.** The summary's auto-tracked cycle table (temperature rise, luteal length) and
-  skipped-nights line: they are worked out from a connected device's readings, and this report says "Readings from a
-  connected device are never put in a file". Also gone: the page-1 preview and "What's in it" (the card is the
+- **Not carried, on purpose.** The page-1 preview and "What's in it" (the card is the
   on-screen version), the day-score chart (its sentence stays), the Detailed report's cycle-length and most-frequent
-  charts and its medicines table (pages 1 and 2 cover them), and editing a suggested question before printing.
+  charts and its medicines table (pages 1 and 2 cover them), and editing a suggested question before printing. (The
+  summary's auto-tracked cycle table and skipped-nights line were left out on 2026-12-22 and came back the same day
+  inside Device findings, §3.5j-5.)
 - **Copy.** "Appointment PDF" becomes "visit report" wherever the app or the website names the file (Share sheet row,
   the view hint, the day-note hint, Privacy & your data, the consent details, Meal notes, the Pro sheet line, the ad
   kit and the claims register). "One-page" is no longer said: the file is two pages to start.
 - **Pregnancy** still has no Report screen: it had neither old card, so nothing is lost and nothing is added.
+
+### 3.5j-5 Device findings in the visit report (2026-12-22, `lib/deviceFindings.js`)
+Owner, 2026-12-22: "i would add device findings if abnormal such as tachycardiac or whatever important information,
+or patient can have option to opt out". Normative; it replaces every earlier line that says readings from a connected
+device are never in the visit report.
+- **Offered** only when a connected watch, ring or health app has at least one reading in the time covered
+  (`signals` in App.jsx: the nightly lists, `cycleTable` and `nightSkips`). Free, like the device connections. A
+  section tick "Device findings", ON to start (she opts out), after Trends on the card. At the tick: "Adds what crossed
+  a stated threshold in your connected device's readings, the temperature-rise cycle table and your skipped nights, as
+  shown above. Switch it off and no device reading is in the PDF." and "If you'd rather, leave this off and show your
+  clinician the device maker's own app or report instead." No direct clinician integration is named or promised.
+- **Reads** only what the record holds: nightly resting heart rate (bpm), HRV (ms), the device's sleep measure (0–100)
+  and night temperature (°C from the device's baseline). Skipped nights are in nothing.
+- **Says** only what crossed a stated threshold, as a count with the threshold in the sentence, never a condition
+  name and never "normal" / "abnormal": (1) reference thresholds, resting heart rate above 100 or below 50 bpm on any
+  night; (2) her own range, more than 2 standard deviations from her own average in the time covered on 3 or more
+  nights (resting heart rate above, HRV below, sleep measure below; needs 14 nights), and night temperatures more than
+  1.0 °C above her other nights (`signals.js OUTLIER`). Then what was checked and what is waiting for nights. With
+  nothing over: "Device readings on N nights in this time. None crossed the thresholds listed below." Under 7 nights:
+  nothing is listed and the line says so.
+- **Cycle table.** The old Appointment PDF's table (cycle start, length, bleeding days, temperature rise, luteal
+  length) for the cycles that touch the time covered, only when a cycle has temperature nights, with its note; then
+  the count of nights she marked as not usable (never the reason).
+- **File.** Printed first among the pages after page 2 ("more detail"), so a default file with a device is three
+  pages. Page 1 carries "Device findings, from a connected consumer device: N listed, page 3." (or "none over the stated thresholds"). The part opens
+  with "From a consumer device she connected, read on her device. It is not a medical device and Solia Health does not
+  check its readings. Counts against the stated thresholds, not a diagnosis." With the tick off the model has no
+  `device` key, so neither the card nor the file can draw it (unit-tested). The device trend charts (resting heart
+  rate, night temperature) stay on the screen only.
+- **Privacy wording** (every one literally true of the build): Privacy & your data, files row: "Your visit report
+  includes findings from a connected watch, ring or health app only while Device findings is ticked on it; no other
+  file you make includes those readings." Under the report button with the part on: "Apart from the device findings,
+  everything here is what you logged yourself. …". Made on the device; no request is made to build it. "Never in this
+  report: sex, pregnancy tests, the pill check, your own tags and feeling unwell." is unchanged.
+- Thresholds and sources are registered in docs/CLINICIAN-REVIEW.md, pending clinician review.
 
 ### 3.5j-3 What's affecting me (Pro, 2026-12-21, `lib/affecting.js`, `components/patterns/AffectingCard.jsx`)
 

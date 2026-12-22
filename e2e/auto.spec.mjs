@@ -77,15 +77,40 @@ test("S2: the card right under Quick log; Looks right confirms without writing a
   expect(await marks.allTextContents()).toContainEqual(expect.stringMatching(/^Temperature rise seen · day 15/));
   await expect(page.getByRole("button", { name: "How the temperature rise is read" })).toBeVisible();
   expect(await page.locator(".cyclespage").textContent()).not.toMatch(/contracept/i); // My Cycle: the TTC line is not shown
-  // Patterns → Report: the visit report is the one doctor file, and nothing worked out from the connected device is in
-  // it (2026-12-22: the old clinician summary's temperature-rise table was not carried over; the Cycles screen keeps it)
+  // Patterns → Report (owner, 2026-12-22): with a connected device the visit report has a "Device findings" part, on
+  // to start. It shows on the card as it prints, goes after page 2 of the file, and leaves the file when she unticks it.
   await gotoTab(page, "Patterns");
   await gotoSegment(page, "Report");
   await expect(page.locator(".cstable")).toHaveCount(0);
-  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Download visit report/ }).click()]);
-  const bytes = fs.readFileSync(await dl.path());
-  expect(pdfPages(bytes)).toBe(2);
-  expect(bytes.toString("latin1")).not.toMatch(/Temperature rise|luteal|Auto-tracked|HRV|Resting heart/i);
+  const vr = page.locator("#visit-report");
+  const dtick = vr.getByRole("checkbox", { name: /Device findings/ });
+  await expect(dtick).toBeChecked();
+  await expect(vr.locator("[data-device-note]")).toHaveText("Adds what crossed a stated threshold in your connected device's readings, the temperature-rise cycle table and your skipped nights, as shown above. Switch it off and no device reading is in the PDF. If you'd rather, leave this off and show your clinician the device maker's own app or report instead.");
+  await vr.getByRole("button", { name: "Device findings", exact: true }).click();
+  const dsec = vr.locator('[data-sec="visit-report-device"]');
+  await expect(dsec).toContainText("Shown as it prints.");
+  await expect(dsec).toContainText("It is not a medical device and Solia Health does not check its readings.");
+  await expect(dsec).toContainText(/Device readings on \d+ nights in this time\./);
+  await expect(dsec.locator("table")).toContainText("Temperature rise");
+  await expect(vr).toContainText("Apart from the device findings, everything here is what you logged yourself.");
+  const dreq = [];
+  page.on("request", (r) => { if (!/^(data|blob):/.test(r.url())) dreq.push(r.url()); });
+  const [ddl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Download visit report/ }).click()]);
+  const dbytes = fs.readFileSync(await ddl.path());
+  expect(pdfPages(dbytes)).toBe(3);
+  const dtext = dbytes.toString("latin1");
+  for (const s of ["(DEVICE FINDINGS)", "It is not a medical device", "(Cycles and the temperature-rise test)", "page 3.)"]) expect(dtext, s).toContain(s);
+  expect(dtext).not.toMatch(/tachycardi|bradycardi|\babnormal\b/i);
+  expect(dreq, "requests while the file was made").toEqual([]);
+  // she opts out: the part leaves the card and the file, and the card goes back to "everything here is what you logged"
+  await dtick.click();
+  await expect(dtick).not.toBeChecked();
+  await expect(dsec).toHaveCount(0);
+  await expect(vr).toContainText("Everything here is what you logged yourself. It describes your log; it is not a diagnosis.");
+  const [dl2] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Download visit report/ }).click()]);
+  const doff = fs.readFileSync(await dl2.path());
+  expect(pdfPages(doff)).toBe(2);
+  expect(doff.toString("latin1")).not.toMatch(/Device findings|DEVICE FINDINGS|Temperature rise|luteal|Auto-tracked|HRV|Resting heart|bpm/i);
 });
 
 test("S2: Trying to conceive shows the contraception line once under the cycles list", async ({ page }) => {

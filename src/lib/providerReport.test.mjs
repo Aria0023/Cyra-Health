@@ -169,7 +169,7 @@ test("bleeding: flow by period day, heavy and flooding days, and spotting away f
   assert.equal(plain.bleeding.noLevel, plain.bleeding.counts[0].n);
 });
 
-test("trends: her own values, each on its own scale; device readings show on screen and are never in the file", () => {
+test("trends: her own values, each on its own scale; device trend charts show on screen and are never in the file", () => {
   const { days } = log([28, 28, 28], ["med"], { each: (d, k) => ({ scales: { pain: k % 6, moodq: 5, stress: (k * 2) % 10 }, bbt: 36.4 + (k % 5) / 10 }) });
   const bodyLog = Object.fromEntries(days.slice(-40).map((d, i) => [d.date, { sleepH: 6 + (i % 4) * 0.5 }]));
   const wear = days.slice(-30).map((d, i) => ({ date: d.date, rhr: 58 + (i % 5), temp: (i % 7) / 10 - 0.3 }));
@@ -200,7 +200,7 @@ test("choose what's included: a section switched off is absent from the screen m
   const questions = ["Could my thyroid be checked?"];
   const args = base({ days, meds, medLog, questions, pro: true });
   // the starting state: notes and the marked-taken counts are off
-  assert.deepEqual(defaultInclude(), { symptoms: true, calendar: true, cycles: true, bleeding: true, trends: true, daily: true, labs: true, meds: true, medChecks: false, questions: true, notes: false, name: false, tables: false, meals: false, monthly: false, ai: false });
+  assert.deepEqual(defaultInclude(), { symptoms: true, calendar: true, cycles: true, bleeding: true, trends: true, device: true, daily: true, labs: true, meds: true, medChecks: false, questions: true, notes: false, name: false, tables: false, meals: false, monthly: false, ai: false });
   const d0 = reportModel(args);
   assert.deepEqual(d0.sections, ["symptoms", "calendar", "cycles", "bleeding", "trends", "daily", "labs", "meds", "questions"]);
   assert.deepEqual(d0.extras, []);
@@ -513,7 +513,7 @@ test("the full lists live in the detail pages: without that tick the file stays 
   assert.ok(reportTexts(full).some((x) => /Question 8/.test(x)));
 });
 
-test("the promises hold with every tick on: nothing from the private day fields, no device-derived cycle table, fertility signs only when passed", () => {
+test("the promises hold with every tick on: nothing from the private day fields, nothing from a device without device input, fertility signs only when passed", () => {
   const priv = (d, k) => ({ sex: "protected", ptest: "pos", pill: "taken", unwell: ["fever"], tags: ["E2E-TAG"], weight: 61 });
   const m = reportModel({ ...carried({ each: priv, args: { pro: true, months: 0, wear: [{ date: TODAY, temp: 36.6, hrv: 40, rhr: 60 }] } }), include: ALL });
   const out = [...reportTexts(m), pdfText(providerPdf(m, PdfDoc))].join("\n");
@@ -526,6 +526,7 @@ test("the promises hold with every tick on: nothing from the private day fields,
   assert.equal(/pdfCard|detailCard|ClinicianPreview|summaryPdf|includeNotes: with/.test(screen), false);
   assert.equal(fs.existsSync(new URL("../components/DetailedReportCard.jsx", import.meta.url)), false);
   assert.equal(fs.existsSync(new URL("../components/ClinicianPreview.jsx", import.meta.url)), false);
-  assert.equal(REPORT_COPY.deviceNote, "On this screen only. Readings from a connected device are never put in a file.");
+  assert.equal(REPORT_COPY.deviceNote, "This chart is on this screen only. What a connected device adds to the PDF is the Device findings part, and only while that is ticked.");
+  assert.equal("device" in m, false, "no device input, no Device findings part, whatever is ticked");
   assert.equal(REPORT_COPY.free, "The 1-month and 3-month report is free, always.");
 });

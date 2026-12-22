@@ -39,7 +39,9 @@ const DEMO_PLUGIN = {
 const DEMO_STORE = storeFor({ platform: "ios", plugin: DEMO_PLUGIN, apiKey: "demo" });
 /* A pretend promotion, as the portal would publish it (lib/promos.js); its prices come from the pretend store's offering. */
 const DEMO_PROMO = Object.freeze({ id: "promo_demo01", offeringId: "spring_demo", platforms: ["ios", "android", "web"], audience: { who: "everyone", stages: [] }, startsAt: "2026-01-01T00:00:00.000Z", endsAt: "2099-01-01T00:00:00.000Z", banner: { title: "A calmer start to spring", body: "A longer free trial on the yearly plan, for a little while." } });
-import { localDay, seed, insights } from "../lib/engine.js";
+import { localDay, seed, insights, addDays, cycleStarts } from "../lib/engine.js";
+import { demoRows } from "../lib/signalsFixtures.js";
+import { signalsFor } from "../lib/autoTracked.js";
 
 /* The design-system gallery (calm R1): every v2 component in the stage accent picked here, light or dark. Present
    only in a build whose VITE_FEATURES names devGallery (or "all"): main.jsx imports this file behind the build-time
@@ -60,6 +62,14 @@ const row = (metric, label, word, phrase, extra = {}) => ({ metric, label, word,
 const DETAIL_DEMO = { days: seed(), stage: "peri", stageName: "Perimenopause", meds: [{ id: 1, name: "Magnesium", kind: "supp", started: "2026-10-01" }] };
 const AFF_IDS = ["crm", "hda", "blo", "mood", "ten", "acn", "bak", "nau", "cra", "lib", "eng"];
 const affDemoInput = () => insightsDemo(localDay());
+/* Made-up device nights for the visit report's Device findings (2026-12-22): shaped to the demo log's own period starts,
+   with a few nights pushed over the stated thresholds so the card has something to list. `quiet` leaves them as they are. */
+const deviceDemo = (days, quiet = false) => {
+  const today = localDay();
+  const rows = demoRows({ fromIso: addDays(today, -150), toIso: today, stage: "periods", starts: cycleStarts(days) }).map((r, i) => (quiet ? r : i % 23 === 6 ? { ...r, rhr: 104 + (i % 5) } : i % 29 === 11 ? { ...r, hrv: 17, sleep: 38 } : r));
+  const sg = signalsFor({ rows, sources: {}, skips: quiet ? {} : { [addDays(today, -9)]: "travel" }, days, demo: true });
+  return { device: { nightly: sg.nightly, table: sg.table, skips: quiet ? {} : { [addDays(today, -9)]: "travel" } }, wear: rows.map(({ date, rhr, temp }) => ({ date, rhr, temp })) };
+};
 // The visit report's carried-over inputs, all made up: a first name, typed lab values, a saved AI write-up, the 30-day
 // tables with meal-note counts, and the Pro month-by-month pages (PCOS on).
 const DEMO_LABS = [{ id: "l1", kind: "fglu", value: 92, unit: "mg/dL", date: "2026-11-02" }, { id: "l2", kind: "hba1c", value: 5.4, unit: "%", date: "2026-11-02" }];
@@ -161,6 +171,9 @@ export default function DevGallery() {
         <h2 className="section-lab">Visit report, each state</h2>
         <ProviderReport id="dg-visit-free" title="Visit report (without Pro)" pro={false} onPro={() => {}} build={(o) => reportModel({ ...DETAIL_DEMO, stage: "periods", stageName: "My Cycle", today: localDay(), pro: false, questions: ["Could my thyroid be checked?"], ...o })} />
         <ProviderReport id="dg-visit-on" title="Visit report (Pro)" pro build={(o) => { const d = affDemoInput(); return reportModel({ days: d.days, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog, stage: "periods", stageName: "My Cycle", today: localDay(), pro: true, ...visitDemoExtras(d, "periods", "My Cycle"), picked: o.picked || [], ...o }); }} onAddQuestion={() => {}} />
+        {/* 2026-12-22: with a connected device, the report has a "Device findings" part, on until she switches it off. */}
+        <ProviderReport id="dg-visit-device" title="Visit report (with a connected device)" pro build={(o) => { const d = affDemoInput(); return reportModel({ days: d.days, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog, stage: "periods", stageName: "My Cycle", today: localDay(), pro: true, ...deviceDemo(d.days), ...o }); }} />
+        <ProviderReport id="dg-visit-device-quiet" title="Visit report (device, nothing over a threshold)" pro={false} onPro={() => {}} build={(o) => { const d = affDemoInput(); return reportModel({ days: d.days, bodyLog: d.bodyLog, stage: "periods", stageName: "My Cycle", today: localDay(), pro: false, ...deviceDemo(d.days, true), ...o }); }} />
         <ProviderReport id="dg-visit-meno" title="Visit report (Menopause)" pro build={(o) => reportModel({ ...DETAIL_DEMO, stage: "peri", stageName: "Menopause", today: localDay(), pro: true, ...o })} />
 
         {/* 2026-12-21 (docs/plans/pro-insights.md): Patterns → "What's affecting me" without Pro and with it, the Pro one from

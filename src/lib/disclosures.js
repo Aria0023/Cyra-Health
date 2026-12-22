@@ -105,7 +105,7 @@ export function consentDetails(f, native) {
 
 /* ---------- Settings → Privacy & your data (L10: the "Backups and files you make" row and the wearables row) ---------- */
 /** The files sentence in the "Backups and files you make" row's Details (its wearable clause only where a watch, ring or health app can be connected). */
-export const filesSentence = (f) => `Files you make yourself, like your visit report or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase${f.wearables ? " and never include readings Solia Health gets from a connected watch, ring or health app" : ""}.`;
+export const filesSentence = (f) => `Files you make yourself, like your visit report or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase.${f.wearables ? " Your visit report includes findings from a connected watch, ring or health app only while Device findings is ticked on it; no other file you make includes those readings." : ""}`;
 
 /** The "Wearable connections" row's Details (so only where the wearables flag is on, the one configuration with wearable connections). */
 export const WEAR_RESTORE_LINE = "Restoring a backup brings back its wearable connections on this device.";

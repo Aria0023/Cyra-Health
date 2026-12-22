@@ -848,10 +848,10 @@ export default function CyraDemo() {
      typed, Mind's mood check-ins, the scripts she picked on the Report, the 30-day tables (buildVisit, with meal-note
      counts only while Meal notes is on and she has some), her saved AI write-up only when she ticks it, and for Pro
      the month-by-month pages with the PCOS and POTS parts only while that module is on (POTS also unlocked).
-     `wear` feeds the on-screen Trends only: fileModel() drops device readings before the file is drawn, and the old
-     summary's temperature-rise cycle table is not carried over, so "files she makes never include readings from a
-     connected watch, ring or health app" (lib/disclosures.js filesSentence) stays literally true. glucoseLog is not
-     an input either. Built and drawn on the device; nothing here is sent. */
+     `wear` feeds the on-screen Trends charts only (fileModel() drops them before the file is drawn). `device` (the
+     nightly lists, the temperature-rise cycle table and her skipped nights, from `signals`) feeds the Device findings
+     part (owner, 2026-12-22): in the file only while she leaves that tick on, which is what Privacy & your data says
+     (lib/disclosures.js filesSentence). glucoseLog is not an input. Built and drawn on the device; nothing here is sent. */
   const buildReport = ({ months, include = null, picked = null } = {}) => reportModel({
     days, today: todayIso, months, pro: can("detailedReport", planLive), stage, stageName, flags: cycleFlags, meds, medLog, bodyLog,
     questions: visitQuestions, picked: picked || [], fertOn, tempUnit, include, labels: symMap,
@@ -859,6 +859,7 @@ export default function CyraDemo() {
     ai: offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null,
     detail: { pcosOn: pcosHere, mealsOn: mealsHere, pots: pots?.on === true && !isLockedPots(pots) ? pots : null, symIds },
     wear: wearOn && wearData.length ? wearData.filter((m) => m && typeof nightSkips[m.date] !== "string") : null,
+    device: signals ? { nightly: signals.nightly, table: signals.table, skips: nightSkips } : null,
     paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
   });
   // PDFs left this month (null = unlimited, the shipping plan) and the tally after one more (null while unlimited: nothing stored).

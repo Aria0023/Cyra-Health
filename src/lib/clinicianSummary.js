@@ -1,7 +1,8 @@
 /* 2026-12-22: the app no longer makes this file. The visit report (lib/providerReport.js) replaced the Appointment PDF
    and reuses treatmentsPart(), labsPart(), dailyPart(), pdfAccent() and the AI write-up's heading from here.
    summaryModel(), fitSummary() and summaryPdf() are not called by the app; they stay, with their tests, as the
-   reference. The auto-tracked cycle table (`wear`) was NOT carried into the visit report.
+   reference. The auto-tracked cycle table came back inside the visit report's Device findings (lib/deviceFindings.js),
+   which reuses TABLE_NOTE from here.
 
    The clinician summary (doctor report v2, 2026-11-02): ONE printed page a clinician can read in a minute, built on
    this device from her own log, plus the optional detailed pages (the L9 appointment PDF, lib/visitReport.js).

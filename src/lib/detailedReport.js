@@ -15,9 +15,9 @@
    daily ticks, sleep hours / movement / (Meal notes on) energy after meals from the fast log, Mind's mood check-ins,
    and the PCOS and POTS parts only while that module is on.
    Device and glucose-app readings: the model can summarise both (`wear`, `glucose`; unit-tested), but App.jsx passes
-   NEITHER, because Privacy & your data promises that files she makes "never include readings Solia Health gets from a
-   connected watch, ring or health app" (lib/disclosures.js filesSentence). Until the owner changes that sentence, the
-   shipped file has no such section (docs/PRIVACY-AUDIT.md "Detailed report"; pinned by detailedReport.test.mjs). Her
+   NEITHER to this model. Since 2026-12-22 the only device readings in a file are the visit report's Device findings
+   (lib/deviceFindings.js), while that tick is on; Privacy & your data says so (lib/disclosures.js filesSentence;
+   docs/PRIVACY-AUDIT.md; pinned by detailedReport.test.mjs). Glucose-app readings are in no file. Her
    name, day notes, journal, Connect log, registration answers, weight and meal photos are never inputs. Her saved
    weekly write-up goes in only when the caller passes it (the screen's tick, off on every visit): it is text already on
    her device, and nothing is sent to make the file.

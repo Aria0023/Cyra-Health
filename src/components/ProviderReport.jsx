@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import Icon from "./Icon.jsx";
 import Details from "./Details.jsx";
 import { CheckRow } from "./pots/StandSafety.jsx";
@@ -29,7 +29,9 @@ import { TREND_MIN } from "../lib/cycleStats.js";
      and never colour alone: each curve sits on its own labelled row, each symptom has its own SHAPE on the calendar,
      flow is a bar that gets darker, flags are words, and the text twin carries every figure.
    - The file is drawn on this device by providerPdf() with the bundled PdfDoc: nothing is fetched or sent. Readings
-     from a connected device can show in Trends here but are never drawn into the file, and the card says so.
+     from a connected device can show as charts in Trends here, which are never drawn into the file. The one part of
+     the file that holds anything from a connected device is "Device findings" (lib/deviceFindings.js): shown here
+     exactly as it prints, on until she switches it off, and the card says both.
 
    build({ months, include }) → reportModel (App.jsx buildReport). */
 const STEP = ["", "s1", "s2", "s4"];           // strength 1–3 on the data ramp
@@ -322,7 +324,7 @@ function Block({ part }) {
   );
 }
 
-const TITLES = { cycles: "Cycle timeline", symptoms: "Symptom map", calendar: "Day by day", bleeding: "Bleeding", trends: "Trends", daily: "Sleep, movement and mood", labs: "Lab values I typed", meds: "Medicines and what I'm trying", questions: "My questions for the visit", notes: "My day notes" };
+const TITLES = { cycles: "Cycle timeline", symptoms: "Symptom map", calendar: "Day by day", bleeding: "Bleeding", trends: "Trends", device: "Device findings", daily: "Sleep, movement and mood", labs: "Lab values I typed", meds: "Medicines and what I'm trying", questions: "My questions for the visit", notes: "My day notes" };
 
 export default function ProviderReport({ id = "visit-report", title = C.title, pro = false, onPro = () => {}, build = null, accentHex = null, ping = () => {}, onHandoff = null, native = false, pdfLeft = null, pdfLimit = null, onPdfMade = () => {}, picked = null, todayIso = null, onAddQuestion = null }) {
   const [months, setMonths] = useState(DEFAULT_RANGE);
@@ -406,6 +408,7 @@ export default function ProviderReport({ id = "visit-report", title = C.title, p
           {sid === "calendar" && <Calendar part={model.calendar} pick={dayPick} setPick={setDayPick} />}
           {sid === "bleeding" && <Bleeding part={model.bleeding} />}
           {sid === "trends" && <Trends part={model.trends} range={model.range} />}
+          {sid === "device" && <Block part={model.device} />}
           {sid === "daily" && <Lines part={model.daily} />}
           {sid === "labs" && <Lines part={model.labs} />}
           {sid === "meds" && <Lines part={model.meds} />}
@@ -435,7 +438,10 @@ export default function ProviderReport({ id = "visit-report", title = C.title, p
         <p className="lab" id={`${id}-ilab`}>{C.includeLab}</p>
         <p className="hint prep-fine">{C.includeHint}</p>
         {choices.filter((s) => !s.extra).map((s) => (
-          <CheckRow key={s.id} on={s.on} onToggle={() => setInclude((v) => ({ ...v, [s.id]: !s.on }))}>{s.label}{s.sensitive && <span className="prep-off"> · starts off</span>}</CheckRow>
+          <Fragment key={s.id}>
+            <CheckRow on={s.on} onToggle={() => setInclude((v) => ({ ...v, [s.id]: !s.on }))}>{s.label}{s.sensitive && <span className="prep-off"> · starts off</span>}</CheckRow>
+            {s.id === "device" && <p className="hint prep-fine" data-device-note>{C.deviceTick} {C.deviceOwn}</p>}
+          </Fragment>
         ))}
         {choices.some((s) => s.extra) && (
           <div role="group" aria-labelledby={`${id}-xlab`}>
@@ -459,7 +465,7 @@ export default function ProviderReport({ id = "visit-report", title = C.title, p
       {!model.enough && <p className="hint pdfnote" id={`${id}-gate`}>{GATE_EMPTY}</p>}
       {model.enough && limitHit && firstOfNextMonth && <p className="hint pdfnote" id={`${id}-limit`}>{limitLine(pdfLimit, firstOfNextMonth)}</p>}
       <p className="hint pdfnote">{C.privacy}</p>
-      <p className="hint pdfnote">{model.extras.includes("ai") ? C.selfReportedAi : C.selfReported}</p>
+      <p className="hint pdfnote">{model.sections.includes("device") ? (model.extras.includes("ai") ? C.selfReportedBoth : C.selfReportedDevice) : model.extras.includes("ai") ? C.selfReportedAi : C.selfReported}</p>
       <p className="hint pdfnote">{C.pdfTrim}</p>
       {lossy && <p className="hint pdfnote">{LOSSY_LINE}</p>}
       <p className="hint pdfnote">{FILE_WARNING}</p>

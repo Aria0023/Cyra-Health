@@ -474,15 +474,16 @@ test("the Pro sheet: the report is a real Pro line wherever she has the Report s
   assert.match(/export const PRO_NONE = "([^"]*)"/.exec(src)[1], /Pregnancy/);
 });
 
-test("files she makes never include readings from a connected device or health app: the app passes neither to the report", () => {
-  // Privacy & your data says so (lib/disclosures.js filesSentence), so the shipped file has no device or glucose-app section.
-  assert.match(filesSentence({ wearables: true }), /never include readings Solia Health gets from a connected watch, ring or health app\.$/);
+test("device readings reach one file only, the visit report's Device findings; the old month-by-month model still gets neither device nor glucose input", () => {
+  // Privacy & your data says so (lib/disclosures.js filesSentence; owner, 2026-12-22).
+  assert.match(filesSentence({ wearables: true }), /Your visit report includes findings from a connected watch, ring or health app only while Device findings is ticked on it; no other file you make includes those readings\.$/);
   const app = readFileSync(join(SRC, "..", "App.jsx"), "utf8");
   assert.ok(!/buildDetailed|buildClinician/.test(app), "the old builders are gone");
-  // the visit report takes `wear` for the on-screen Trends only (fileModel drops it: providerReport.test.mjs); nothing else from a device
+  // `wear` is for the on-screen Trends charts (fileModel drops them); `device` is the Device findings input; nothing from a glucose app
   const call = /const buildReport = [\s\S]*?\n {2}\}\);/.exec(app)[0];
-  for (const w of ["signals", "glucoseLog", "glucose:", "nightly", "wearSources"]) assert.ok(!call.includes(w), `buildReport passes ${w}`);
-  assert.ok(!/detail: \{[^}]*(wear|glucose)/.test(call), "the month-by-month pages get no device or glucose input");
+  assert.ok(call.includes("device: signals ? { nightly: signals.nightly, table: signals.table, skips: nightSkips } : null"));
+  for (const w of ["glucoseLog", "glucose:", "wearSources"]) assert.ok(!call.includes(w), `buildReport passes ${w}`);
+  assert.ok(!/detail: \{[^}]*(wear|glucose|signals|nightly)/.test(call), "the month-by-month pages get no device or glucose input");
   const m = base();
   assert.deepEqual([m.device, m.glucose], [null, null]);
   assert.ok(!m.cover.contents.some((c) => /Device|Glucose/.test(c)));

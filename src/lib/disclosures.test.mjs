@@ -49,7 +49,7 @@ const PRE = {
   // L10 retired leaveDevice (its first paragraph is gone: the live dashboard names each flow and its state instead); its
   // second and third sentences live on as WEAR_RESTORE_LINE and filesSentence, byte-identical.
   wearRestore: "Restoring a backup brings back its wearable connections on this device.",
-  filesSentence: "Files you make yourself, like your visit report or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase and never include readings Solia Health gets from a connected watch, ring or health app.",
+  filesSentence: "Files you make yourself, like your visit report or a POTS report or spreadsheet, go only where you save or send them. They aren't locked with a passphrase. Your visit report includes findings from a connected watch, ring or health app only while Device findings is ticked on it; no other file you make includes those readings.",
   restoreFoot: "Unlocked on this device with your passphrase. It replaces your record here. Oura and Fitbit/Garmin/Whoop connections in the backup come back unconfirmed until Solia Health checks them through its server; ones only on this device stay connected.",
   restoreChanges: [
     "Your settings are replaced too, except this device's choices about weekly counts, Solia Health's AI, browser reminders and appearance (light or dark, and the style).",

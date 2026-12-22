@@ -4264,3 +4264,47 @@ report". None is weaker than before.
 ### For counsel
 - The legal pages name no file by "appointment PDF" that this changes; confirm on review.
 
+## 2026-12-22: Device findings go into the visit report (owner decision)
+
+**Owner's words.** "i would add device findings if abnormal such as tachycardiac or whatever important information,
+or patient can have option to opt out and directly connect with oura or whoever else." This answers the "Owner
+decision wanted" in the entry above.
+
+**What changed.** With a connected watch, ring or health app that has readings in the time covered, the visit report
+has a "Device findings" part (`src/lib/deviceFindings.js`, spec §3.5j-5): what crossed a stated threshold, the
+temperature-rise cycle table and the count of skipped nights. It is ON to start and she can switch it off; with it off
+the model has no `device` key and the file holds nothing from a device (`deviceFindings.test.mjs`). The file is still
+built on the device with no request. Nothing about the server changes: no new field is sent anywhere.
+
+**Sentences reworded so each is literally true of the build (old → new).**
+- Privacy & your data, files row (`lib/disclosures.js filesSentence`, wearables builds): "… They aren't locked with a
+  passphrase and never include readings Solia Health gets from a connected watch, ring or health app." → "… They
+  aren't locked with a passphrase. Your visit report includes findings from a connected watch, ring or health app only
+  while Device findings is ticked on it; no other file you make includes those readings." The POTS report and
+  spreadsheet still read no device rows (spec A13.6); backups are covered by their own line.
+- Visit report, under a device trend chart: "On this screen only. Readings from a connected device are never put in a
+  file." → "This chart is on this screen only. What a connected device adds to the PDF is the Device findings part,
+  and only while that is ticked."
+- Visit report, under the button, with the part on: "Everything here is what you logged yourself. It describes your
+  log; it is not a diagnosis." → "Apart from the device findings, everything here is what you logged yourself. It
+  describes your log and your device's readings; it is not a diagnosis." (and the same with the AI write-up named).
+- New, at the tick: "Adds what crossed a stated threshold in your connected device's readings, the temperature-rise
+  cycle table and your skipped nights, as shown above. Switch it off and no device reading is in the PDF." / "If you'd
+  rather, leave this off and show your clinician the device maker's own app or report instead."
+- Medical disclaimer (legal draft): after "Solia Health does not check them and does not alert anyone if they look
+  abnormal." one sentence is added: "A visit report you make can list readings that crossed a stated threshold; that
+  is a count for you and your clinician to read, not an alert and not a diagnosis."
+
+**Unchanged.** "Never in this report: sex, pregnancy tests, the pill check, your own tags and feeling unwell." Her
+skip reasons can be "fever or illness", so the report prints the count of skipped nights and never the reason.
+A glucose app's readings are still in no file.
+
+**This is a weaker promise than before, by owner decision.** Until today no file held anything from a connected
+device. The default is on, so a user who shares the report without reading the tick shares device findings.
+
+### For counsel
+- The privacy policy does not say that exported files exclude device readings, so no policy sentence became untrue;
+  confirm on review. The medical disclaimer gained the sentence above.
+- Listing counts against heart-rate thresholds from a consumer device may bear on medical-device rules; the wording
+  is descriptive and names no condition, but this needs review before any marketing mentions it.
+

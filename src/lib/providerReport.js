@@ -3,8 +3,10 @@
 
    - reportModel() builds everything both surfaces show. A section she leaves out is ABSENT from the model (no key), so
      neither the screen nor the file can draw it.
-   - fileModel() is the model the PDF is drawn from: the same sections, minus readings from a connected device (Privacy
-     & your data says her files never include those; lib/disclosures.js filesSentence), trimmed to what the pages hold.
+   - fileModel() is the model the PDF is drawn from: the same sections, trimmed to what the pages hold. Readings from
+     a connected device reach the file in ONE place only: the "Device findings" part (lib/deviceFindings.js), and only
+     while she leaves that tick on (Privacy & your data says so; lib/disclosures.js filesSentence). The device trend
+     charts stay on the screen.
    - providerPdf() draws the file with lib/pdf.js. Page 1: figures, "What the log shows", one curve per symptom over
      the cycle day, cycle lengths, usual flow, her questions and medicines. Page 2: the day-by-day calendar, bleeding
      counts, trends and (if she ticks them) her notes. The file is in soft colour, and nothing depends on the colour:
@@ -23,9 +25,12 @@
    ticks. Pro (`detailedReport`): 6 and 12 months, everything, the marked-taken counts and the month-by-month pages
    (the old Detailed report's tables, patterns worth discussing, PCOS and POTS parts), plus its starter questions.
 
-   Pages 1 and 2 are fixed; extra pages come after them only for a part she ticked. NOT carried over from the old
-   files: the temperature-rise cycle table and the skipped-nights line, which were worked out from a connected
-   device's nightly readings. This report tells her device readings are never put in a file, and that stays true. */
+   Pages 1 and 2 are fixed; extra pages come after them only for a part she ticked.
+
+   Device findings (owner, 2026-12-22; free, like the device connections themselves): offered only when a connected
+   device has readings in this time, ON until she switches it off. It prints after page 2: only what crossed a stated
+   threshold, then the temperature-rise cycle table and the skipped-nights line the old Appointment PDF carried. With
+   the tick off, nothing from a connected device is in the file. */
 import { cycleStarts, cycleSpans, cycleSummary, isPeriodDay, isImported, daysBetween, addDays } from "./engine.js";
 import { cycleStats, flowLevel, trendSeries, TREND_MIN } from "./cycleStats.js";
 import { ALL_SYM, GSYM, FAMILIES, SYM_FAMILY } from "./constants.js";
@@ -35,6 +40,7 @@ import { fmtDay, fmtDayY, fmtRange } from "./potsReport.js";
 import { periodRange, monthsIn, detailedModel, PATTERNS_HEAD, PATTERNS_NOTE } from "./detailedReport.js";
 import { lifeStage, pdfAccent, SUMMARY_MADE, PATIENT_DATA, treatmentsPart, labsPart, dailyPart, AI_HEAD, aiLine, TREAT_NOTE, NO_LABS, LABS_NOTE_ALL } from "./clinicianSummary.js";
 import { cleanQuestions } from "./visitQuestions.js";
+import { deviceFindings, DEVICE_TITLE } from "./deviceFindings.js";
 
 export const REPORT_TITLE = "Solia Health · Visit report";
 export const RANGES = Object.freeze([1, 3, 6, 12, 0]); // months; 0 = everything she has logged
@@ -52,6 +58,8 @@ export const SECTIONS = Object.freeze([
   Object.freeze({ id: "cycles", label: "Cycle timeline", on: true }),
   Object.freeze({ id: "bleeding", label: "Bleeding", on: true }),
   Object.freeze({ id: "trends", label: "Trends", on: true }),
+  // Findings from a connected watch, ring or health app (lib/deviceFindings.js). Offered only when there are readings.
+  Object.freeze({ id: "device", label: DEVICE_TITLE, on: true, needs: "device" }),
   Object.freeze({ id: "daily", label: "Sleep, movement and mood", on: true }),
   Object.freeze({ id: "labs", label: "Lab values I typed", on: true }),
   Object.freeze({ id: "meds", label: "Medicines and what I'm trying", on: true }),
@@ -117,9 +125,14 @@ export const REPORT_COPY = Object.freeze({
   aiNote: "Your saved write-up goes on its own page, marked as written by the AI. It is copied from this device; nothing is sent to make the PDF.",
   scoreNote: "Solia Health's 0–100 day score, from her symptom severities and her fatigue, pain and mood ratings. Higher is a better day.",
   privacy: "Made on this device. Nothing is sent to make it, and it leaves your device only if you share the file yourself.",
-  deviceNote: "On this screen only. Readings from a connected device are never put in a file.",
+  deviceNote: "This chart is on this screen only. What a connected device adds to the PDF is the Device findings part, and only while that is ticked.",
+  deviceTick: "Adds what crossed a stated threshold in your connected device's readings, the temperature-rise cycle table and your skipped nights, as shown above. Switch it off and no device reading is in the PDF.",
+  deviceOwn: "If you'd rather, leave this off and show your clinician the device maker's own app or report instead.",
+  devicePage: (n, page) => `Device findings, from a connected consumer device: ${n === 0 ? "none over the stated thresholds" : `${n} listed`}, page ${page}.`,
   selfReported: "Everything here is what you logged yourself. It describes your log; it is not a diagnosis.",
   selfReportedAi: "Apart from the AI write-up, everything here is what you logged yourself. It describes your log; it is not a diagnosis.",
+  selfReportedDevice: "Apart from the device findings, everything here is what you logged yourself. It describes your log and your device's readings; it is not a diagnosis.",
+  selfReportedBoth: "Apart from the device findings and the AI write-up, everything here is what you logged yourself. It describes your log and your device's readings; it is not a diagnosis.",
   ready: "Visit report ready to share", downloaded: "Visit report downloaded", failed: "The report could not be made. Try again.",
   empty: "Nothing logged in this time yet. Log a day and it shows up here.",
   pdfTrim: "Pages 1 and 2 keep the newest and most-logged rows, and anything they leave out is counted on the page. Tick Detail pages for the full lists; extra pages come after page 2.",
@@ -521,10 +534,11 @@ function notesPart(own) {
 /**
  * days: her day entries; today: ISO; months: 1 | 3 | 6 | 12 | 0 (all); pro: her plan covers the detailed report;
  * flags: cycleFlags; meds / medLog; bodyLog; questions: her saved visit questions; wear: wearable rows (skipped nights
- * already left out) or null; include: her choices (cleanInclude); labels: symptom id → her label, when she renamed any.
+ * already left out) or null, for the on-screen trend charts; device: { nightly, table, skips } from lib/signals.js
+ * (autoTracked.js signalsFor) or null, for the Device findings part; include: her choices (cleanInclude); labels: symptom id → her label, when she renamed any.
  */
 export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = false, stage = "periods", stageName = "", flags = {}, meds = [], medLog = {}, bodyLog = {}, questions = [], wear = null, fertOn = false, tempUnit = "C", include = null, labels = null, paper = "a4",
-  name = "", labs = [], moodLog = {}, picked = [], visit = null, ai = null, detail = null } = {}) {
+  name = "", labs = [], moodLog = {}, picked = [], visit = null, ai = null, detail = null, device = null } = {}) {
   const sorted = (Array.isArray(days) ? days : []).filter((e) => isObj(e) && typeof e.date === "string" && ISO.test(e.date) && e.date <= today).slice().sort((a, b) => a.date.localeCompare(b.date));
   const m = rangeFor(months, pro);
   const range = rangeOf(today, m, sorted);
@@ -547,7 +561,8 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   // The old Detailed report's model, for its starter questions and (when ticked) its month-by-month pages. Pro only.
   const monthlyOk = !!pro && stage !== "preg";
   const dm = monthlyOk ? detailedModel({ days, stage, stageName, today, months: m === 0 ? ([1, 3, 6].find((k) => periodRange(today, k).from <= range.from) || 12) : m, cycleFlags: flags, meds, medLog, bodyLog, moodLog, labs, mealsOn: dt.mealsOn === true, pcosOn, pots: dt.pots || null, symIds: dt.symIds || null, questions: [], paper }) : null;
-  const avail = { name: !!cleanName, tables: isObj(visit), meals: isObj(visit) && Array.isArray(visit.meals) && visit.meals.length > 0, monthly: monthlyOk, ai: !!aiOk };
+  const devicePart = isObj(device) ? deviceFindings({ nightly: device.nightly, table: device.table, skips: device.skips, range, cyclesOn, today }) : null;
+  const avail = { device: !!devicePart, name: !!cleanName, tables: isObj(visit), meals: isObj(visit) && Array.isArray(visit.meals) && visit.meals.length > 0, monthly: monthlyOk, ai: !!aiOk };
   for (const sdef of SECTIONS) if (sdef.needs && !avail[sdef.needs]) inc[sdef.id] = false;
   const model = {
     paper, today, range, months: m, pro: !!pro, stage, cyclesOn, logged, imported, include: inc, avail,
@@ -569,6 +584,7 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   if (inc.cycles && cyclesOn) add("cycles", cyclesPart({ sorted, starts, spans, flags, range, today }));
   if (inc.bleeding && cyclesOn) add("bleeding", bleedingPart({ win, stats, range }));
   if (inc.trends) add("trends", trendsPart({ sorted, own, bodyLog, wear, fertOn, tempUnit, range, today }));
+  if (inc.device) add("device", devicePart);
   if (inc.daily) add("daily", dailyRows({ own, range, today, bodyLog, moodLog }));
   if (inc.labs) add("labs", labRows);
   if (inc.meds) add("meds", medsPart({ meds, medLog, range, checks: inc.medChecks, treats: treatmentsPart(meds, sorted, starts, symptoms.rows[0] || null, today, cyclesOn) }));
@@ -594,7 +610,8 @@ export function sectionChoices(model) {
 }
 
 /**
- * The model the file is drawn from: no device readings, and each list trimmed to what its two pages hold, with what was
+ * The model the file is drawn from: no device trend charts (device readings print only in the Device findings part,
+ * while it is ticked), and each list trimmed to what its two pages hold, with what was
  * left out counted (`cut`). A section missing from `model` stays missing.
  */
 export function fileModel(model) {
@@ -644,6 +661,7 @@ export function reportTexts(model) {
     if (id === "notes") for (const r of [...p.rows, ...(f.extras.includes("tables") ? p.over : [])]) out.push(r.text);
     if (id === "daily") for (const [k, v] of p.file) out.push(k, v);
     if (id === "labs") for (const t of model.labs.rows) out.push(t.label, ...t.values.map((v) => v.cell));
+    if (id === "device") out.push(...blockTexts(p), REPORT_COPY.devicePage(p.findings.length, 3));
   }
   if (f.header.name) out.push(f.header.name);
   for (const id of f.extras) out.push(...blockTexts(f[id]));
@@ -711,6 +729,7 @@ function drawPdf(f, PdfDoc, accentHex, g) {
   const has = (id) => f.sections.includes(id);
   const has2 = (id) => f.extras.includes(id);
   const fits = (need) => y + need <= B;
+  const p2 = has("calendar") || has("trends") || has("notes") || has("daily") || has("labs") || (has("bleeding") && !f.bleeding.none);
   const clip = (s, w, size, bold = false) => { let t = String(s); while (t.length > 4 && textWidth(t, size, bold) > w) t = `${t.slice(0, -2).trimEnd()}…`; return t; };
   /* A section heading at (x, yy) across w; returns the y its body starts at. */
   const headAt = (x, w, yy, t, right = "") => {
@@ -782,6 +801,8 @@ function drawPdf(f, PdfDoc, accentHex, g) {
     for (const s of f.summary) { doc.circle(X + 16, ty - 2.6, 1.3, { fill: INK }); ty = doc.wrap(X + 22, ty, W - 34, s, { size: sz, rgb: INK, gap: 1.3 }) + 1.6; }
     y += h + 2;
   }
+  // Device findings print after page 2; page 1 says so, so a reader of page 1 alone knows they exist.
+  if (has("device") && !f.device.thin) { doc.text(X, y + 5, REPORT_COPY.devicePage(f.device.findings.length, p2 ? 3 : 2), { size: 6.6, bold: f.device.findings.length > 0, rgb: f.device.findings.length > 0 ? INK : SOFT }); y += 9; }
 
   // ---- symptoms: curves, or the squares when there is no complete cycle (and for Menopause) ----
   if (has("symptoms")) {
@@ -915,7 +936,6 @@ function drawPdf(f, PdfDoc, accentHex, g) {
   // ---- page 2: the calendar, bleeding counts, trends, notes ----
   const end1 = y;
   let end2 = null;
-  const p2 = has("calendar") || has("trends") || has("notes") || has("daily") || has("labs") || (has("bleeding") && !f.bleeding.none);
   /* Sleep, movement and mood | lab values she typed: two columns on page 2, their lines wrapped here so the calendar
      above can leave exactly the room they need. */
   const dlBoth = has("daily") && has("labs"), dlW = dlBoth ? half : W;
@@ -1040,6 +1060,8 @@ function drawPdf(f, PdfDoc, accentHex, g) {
   const full = has2("tables");
   if (full && f.notes && f.notes.over && f.notes.over.length) blocks.unshift({ title: "Her day notes, continued", right: "newest first · in her words", items: [...f.notes.over.map((r) => ({ t: "para", text: `${fmtDay(r.date)}: ${r.text}` })), ...(f.notes.lost > 0 ? [{ t: "note", text: `+${f.notes.lost} older ${f.notes.lost === 1 ? "note" : "notes"} not shown.` }] : [])] });
   if (full && f.questions && f.questions.over.length) blocks.unshift({ title: "Her questions, continued", right: "in her words", items: [{ t: "list", start: PDF_CAPS.questions, rows: f.questions.over.map((q) => ({ text: q })) }] });
+  // Device findings lead the pages after page 2 (only while ticked; fileModel has no device part otherwise).
+  if (has("device")) blocks.unshift(f.device);
   if (blocks.length) {
     const fresh = () => {
       doc.page();
