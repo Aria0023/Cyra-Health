@@ -10,6 +10,7 @@
    every key; a new key is added here (PERSISTED, its class, a RULES entry and a typedef), in
    record.test.mjs's pinned lists and in App.jsx's setters and values. */
 import { cleanTrialStart } from "./trial.js";
+import { validateCycleRemind } from "./cycleReminders.js";
 import { cleanGuide } from "./guide.js";
 import { cleanPartnerShare } from "./partner.js";
 import { cleanGlucoseLog } from "./glucose.js";
@@ -61,6 +62,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @property {Object<string, Object<string, boolean>>} medLog [record] taken / not taken, by local day then med id.
  * @property {Appt[]} appts [record] appointments.
  * @property {boolean} [planRemind] [record] lib/schedule.js (2026-12-21): phone reminders for scheduled things and the care roadmap; off until she turns it on.
+ * @property {{period: {on: boolean, days: number, time: string}, fertile: {on: boolean, days: number, time: string}, pill: {on: boolean, time: string}, detail: boolean}} [cycleRemind] [record] lib/cycleReminders.js (2026-12-22): the period, fertile-window and pill reminders, each off until she turns it on; detail = show what it is about on the lock screen.
  * @property {Object<string, string>} journal [record] journal text by local day.
  * @property {Object<string, Object>} wearSources [record] wearable connections by source id (a restore brings them back unconfirmed). Passive tracking S1 (lib/sources.js): an entry may carry `prefer` (the metrics this source is the preferred one for), `paused` (true: not synced) and `lastSync` (ms of its last good sync).
  * @property {WearRow[]} wearData [record] daily wearable readings: one row per wake day and source; never an intraday series (backupCopy strips any `series` / `samples` field).
@@ -329,7 +331,7 @@ export function migrate(raw, { version = RECORD_VERSION, steps = MIGRATIONS } = 
    device has seen as a guest) and guestNote (the day Home last showed the guest line) are device-only, never in a backup.
    mealCardOff (2026-11-26, lib/mealPhoto.js) is true once she hides the Body tab's "Meal photos" card: device-only and
    never in a backup. */
-export const PERSISTED = Object.freeze(["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays", "planRemind"]);
+export const PERSISTED = Object.freeze(["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "mealCardOff", "usageOn", "usageLastSend", "usageDays", "planRemind", "cycleRemind"]);
 /* Per-device choices a restored backup never overrides: sharing counts and asking the AI
    are consents given on this device; terraOff is this device's unfinished disconnects;
    lastBackupAt is the local day this device last made a backup (a date, nothing about her
@@ -545,6 +547,7 @@ export const RULES = Object.freeze({
   appts: listRule(apptProblems, "appointments"),
   // lib/schedule.js: "Remind me on this phone" for scheduled things and the care roadmap. Absent on older records (off).
   planRemind: (v, p) => (v === undefined ? [] : boolRule(v, p)),
+  cycleRemind: (v, p) => validateCycleRemind(v, p, show),
   journal: byDayRule((e, p) => stringRule(e, p), "journal text"),
   wearSources: wearSourcesRule,
   wearData: listRule(wearRowProblems, "wearable rows"),

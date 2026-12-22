@@ -730,7 +730,7 @@ no background job, no CGM.
 - **Birth control (About you).** None, Pill, Hormonal IUD, Copper IUD, Implant, Shot, Patch, Ring, Barrier, Prefer not to
   say. An older stored "IUD" or "Implant/shot" is kept as stored and stays selectable; it is never rewritten.
 - **Appointments.** An optional `kind` (OB/GYN, Cervical screening (Pap), STI check, GP or family doctor, Other).
-- **Later.** Pill, period and fertile-window reminders (the pill check is stored so a reminder can read today's answer).
+- **Reminders.** Pill, period and fertile-window reminders: §3.5o (the Home note reads today's pill answer).
 
 ### 3.5n Home cycle wheel: the phase ribbon (2026-12-22, `lib/cycleWheel.js`, `components/CycleWheel.jsx`)
 Owner choice 2026-12-22 ("B with details"). The Home hero ring for a cycle with a prediction (`stage !== "preg"`, not
@@ -758,6 +758,34 @@ menopause, `predict()` returned one; otherwise Home keeps its plain ring). Pregn
 - **Wording**: `WHEEL_COPY` and `PHASES`; registered in docs/CLINICIAN-REVIEW.md ("The cycle wheel as a phase ribbon").
   Not built: an "often around now" symptom chip (no honest per-day pattern exists to draw it from).
 - **Dev gallery**: `#/dev/ui` shows seven made-up cycles (`dg-wheel-*`).
+
+### 3.5o Cycle reminders: period coming, fertile window, daily pill (2026-12-22, `lib/cycleReminders.js`, `components/CycleReminders.jsx`)
+Owner request 2026-12-22. Three optional reminders; each is off until she turns it on. Record key `cycleRemind`:
+`{ period: { on, days, time }, fertile: { on, days, time }, pill: { on, time }, detail }` (`cleanCycleRemind`; days
+1/2/3/5 for period, default 2; 1/2/3 for fertile, default 1; time "HH:MM", default 09:00).
+- **Who is offered what** (`cycleRemindOffered`): period for `periods` and `peri` (not after menopause); fertile for
+  `periods` only (My Cycle and Trying to Conceive); pill for `periods` / `peri` while `regAnswers.contra === "Pill"`
+  (the pill check's own rule). Pregnancy and menopause get no section at all.
+- **Dates** come only from `predict()`: period = `fromIso − days` at her time, and only while `state === "upcoming"`;
+  fertile = `fertileFromIso − days` at her time. No prediction, nothing scheduled (the settings say so). The pill is
+  a daily repeat at her time.
+- **Phone**: `notifications.js scheduleCycleReminders(plan)` → LocalNotifications ids 4000 (period), 4001 (fertile),
+  4020 (pill, repeating), inexact, set again whenever the prediction, the settings or the day changes (App.jsx). Her
+  tap on a switch asks for notification permission; if it is refused the toast says the reminder will only show on
+  Home. A check-in reminder change leaves these alone; Delete everything cancels them.
+- **Web**: no closed-app reminder (a web push would send a date to the server). The reminders are notes on Home.
+- **Home** (`homeNotes` → `CycleNotesCard#home-reminders`, above Today's small step, phone and web): the period
+  headline from `days` before until the first likely day; the fertile line from `days` before until the window
+  begins; "Today's pill isn't marked yet." from her time until today's pill check has an answer, with "Open today's
+  check-in". Nothing is drawn when nothing is due.
+- **Words on the lock screen**: "A note from Solia." unless `detail` (phone only: "Show what it's about on the lock
+  screen"). Fertile wording always carries "not contraception" and never says safe or unsafe.
+- **Settings**: You → Devices & reminders → the check-ins card → "Cycle reminders" (and the Settings sheet): a
+  `.takebtn[aria-pressed]` per reminder named by its title, and while on a `select` (how long before) and an
+  `input[type=time]`, all 44px.
+- **Copy change**: "One reminder at most" now reads "One check-in reminder at most" (Settings, sign-up, ad sheet).
+- Tests: `cycleReminders.test.mjs`, `e2e/cycle-reminders.spec.mjs`, `e2e/cycle-reminders-axe.spec.mjs`.
+- Not verified on a real phone (firing while closed, the daily repeat, restart, battery saver).
 
 ## 4. APPLICATION FLOW (state machine)
 
@@ -2832,7 +2860,7 @@ pure reference.
 - [ ] A second language: translate every key of `src/locales/en.js` and the sentences still computed in lib modules.
 - [ ] Native biometric unlock (Face ID / fingerprint) through a Capacitor plugin — later work; the phone build offers
       the PIN only (D4).
-- [ ] Predicted-period reminder (later, phone only, as a local notification). On the web it would have to send the
+- [x] Predicted-period reminder (2026-12-22, §3.5o: phone only, as a local notification; a Home note on the web). On the web it would have to send the
       predicted date to Cyra's server, and today's copy promises one reminder at most. The brief's item 7 ("optional
       reminders for logging or predicted period") is met today by the optional logging reminder (A8).
 

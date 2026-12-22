@@ -1,3 +1,4 @@
+import { CYCLE_REMIND_COPY } from "../lib/cycleReminders.js";
 import PalettePicker from "../components/PalettePicker.jsx";
 import StageArt, { stageArtKey } from "../components/StageArt.jsx";
 import { Card, Chip, Switch, IBadge } from "../components/ui/index.js";
@@ -169,6 +170,7 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
       </Card>
     </>
   );
+  const cycleRem = sp.stage && sp.cycleRemindRow ? sp.cycleRemindRow(true) : null;
   const checkinsCard = (
     <>
       <Card id="you-checkins" tint="you" icon="lightning" eyebrow={t("you.settings")} title={remindersHere ? t("you.checkInsAndReminders") : t("you.checkIns")} level={2} className="youset" tabIndex={-1}>
@@ -178,6 +180,7 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
           {remindersHere && remindersOff && <div className="youreminders"><RemindersBody hideLab reminders={sp.reminders} reminderSupport={sp.reminderSupport} cadence={sp.cadence} onReminders={sp.onReminders} stage={sp.stage} lead /></div>}
           <CheckinsBody cadence={sp.cadence} setCadence={sp.setCadence} quietHours={sp.quietHours} setQuietHours={sp.setQuietHours} quickMode={sp.quickMode} setQuickMode={sp.setQuickMode} ping={sp.ping} reminders={sp.reminders} reminderSupport={sp.reminderSupport} />
         </Details>
+        {cycleRem && <Details label={CYCLE_REMIND_COPY.group}>{cycleRem}</Details>}
       </Card>
     </>
   );

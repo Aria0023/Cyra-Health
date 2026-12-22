@@ -4308,3 +4308,37 @@ device. The default is on, so a user who shares the report without reading the t
 - Listing counts against heart-rate thresholds from a consumer device may bear on medical-device rules; the wording
   is descriptive and names no condition, but this needs review before any marketing mentions it.
 
+## 2026-12-22: Cycle reminders (period coming, fertile window, daily pill)
+
+**What changed.** Three optional reminders (`src/lib/cycleReminders.js`, spec §3.5o), each off until she turns it on.
+Their settings are one record key, `cycleRemind` (on this device and in her backups like any other setting). On a
+phone the app hands the times to the phone's own scheduler (`LocalNotifications`, ids 4000, 4001, 4020); no server is
+involved and no request is made. In a browser there is no closed-app reminder at all: the same reminders are notes
+on Home when she opens Solia. A web push was rejected because it would send a predicted date to the server.
+
+**What a reminder shows.** By default the lock screen says only "A note from Solia." Detail ("Your period is likely
+in about 2 days. An estimate.") appears only if she ticks "Show what it's about on the lock screen", whose line says
+anyone who sees her screen can then read it. A phone's own notification history may keep the words she chose.
+
+**Sentences added, each checked against the build.**
+- "Solia asks this phone to show these. They are worked out and kept on this phone; no server is involved. Period and
+  fertile-window reminders are set again each time you open Solia, from the dates it shows you." True: `cycleReminders`
+  is pure, `scheduleCycleReminders` only calls the plugin, and the effect in App.jsx re-runs when the prediction,
+  the settings or the day changes. `cycleReminders.test.mjs` checks the file has no network call.
+- "In a browser these appear as notes on Home when you open Solia. A reminder while Solia is closed would mean sending
+  a date to a server, so the browser version doesn't have one. The phone app does, without a server." True: the web
+  build schedules nothing (`scheduleCycleReminders` returns `unsupported` off the phone); `e2e/cycle-reminders.spec.mjs`
+  checks no reminder request is made.
+- Privacy dashboard, phone reminders detail: "…to show one check-in reminder on the days and at the time you chose. No
+  server is involved. Cycle reminders you turn on (period, fertile window, pill) are set on this phone the same way."
+
+**Sentences changed so they stay true.** "One reminder at most" described the check-in reminder. With up to three more
+reminders she can switch on, it now reads "One check-in reminder at most" in Settings, at sign-up ("sends one check-in
+reminder at most, never a second nudge") and in the ad copy sheet (`site/ads.mjs`, `docs/marketing/ADS.md`). This
+narrows a product promise, not a privacy claim. **Owner to confirm the ad wording.**
+
+**Delete everything** cancels these notifications with the others (`cancelAll({ all: true })`). A check-in reminder
+change leaves them alone.
+
+**Not verified.** No run on a real iPhone or Android phone: that the notifications fire while the app is closed, the
+daily repeat, and behaviour after a restart or in battery saver are untested.

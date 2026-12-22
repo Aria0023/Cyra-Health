@@ -710,6 +710,15 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .plancal { margin-top:10px; }
 .plancheck { display:flex; align-items:center; gap:10px; min-height:44px; font-size:var(--fs-md); color:var(--ink); cursor:pointer; }
 .plancheck input { width:20px; height:20px; flex:0 0 auto; accent-color:var(--primary); }
+/* Cycle reminders (components/CycleReminders.jsx, spec §3.5o): a switch row per reminder; its time and days-ahead under it while on. */
+.cyclerem .crrow + .crrow { border-top:1.5px solid var(--line); margin-top:4px; padding-top:6px; }
+.cropts { display:flex; flex-wrap:wrap; gap:10px 14px; padding:2px 0 10px; }
+.crfield { display:flex; flex-direction:column; gap:4px; font-size:var(--fs-sm); color:var(--soft); flex:1 1 130px; min-width:0; }
+.crfield .inp { min-height:44px; width:100%; }
+.crdetail { margin-top:6px; } .crdetail .rfoot { margin-top:0; }
+.crlist { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.crlist li { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:var(--fs-md); color:var(--ink); line-height:1.45; }
+.crlist li span { flex:1 1 200px; } .crlist .ghostbtn { width:auto; margin:0; min-height:44px; }
 .apptremind { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
 .apptitem .disclosure.more { margin:0 0 6px; }
 .shelfc .linkbtn.plan { min-height:44px; margin:0 0 -10px; font-size:var(--fs-sm); }

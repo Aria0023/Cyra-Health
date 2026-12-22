@@ -64,14 +64,14 @@ export function adConcepts(d) {
     {
       id: "quick-log", name: "Quick log", shot: "log",
       image: { headline: L(d.splash.track, `${UI} splash.trackIn30SecondsA`), sub: L("Tap what you notice. See what tends to go together in your log.", "src/lib/routes.js LOG_ITEMS; src/lib/guide.js VIEW_HINTS.patterns") },
-      headlines30: [L("Track in 30 seconds a day", `${UI} splash.trackIn30SecondsA`), L("One reminder at most", `${UI} onb.youCanChangeThisAnytime`), L("A free doctor visit report", "src/components/ProviderReport.jsx; e2e/smoke.spec.mjs")],
+      headlines30: [L("Track in 30 seconds a day", `${UI} splash.trackIn30SecondsA`), L("One check-in reminder at most", `${UI} onb.youCanChangeThisAnytime`), L("A free doctor visit report", "src/components/ProviderReport.jsx; e2e/smoke.spec.mjs")],
       headlines40: [L("Log symptoms, sleep and mood in a tap", "src/lib/routes.js LOG_ITEMS"), L("See what tends to go together in a log", "src/lib/guide.js VIEW_HINTS.patterns"), L("A visit report for appointments", "src/components/ProviderReport.jsx; e2e/smoke.spec.mjs")],
       primary: [
-        L("Symptoms, sleep, mood, movement, medicines and notes each open from one button. One reminder at most.", `src/lib/routes.js LOG_ITEMS; ${UI} onb.youCanChangeThisAnytime`),
+        L("Symptoms, sleep, mood, movement, medicines and notes each open from one button. One check-in reminder at most.", `src/lib/routes.js LOG_ITEMS; ${UI} onb.youCanChangeThisAnytime`),
         L("Patterns shows what tends to go together in a log. The Report makes a visit report for appointments.", "src/lib/guide.js VIEW_HINTS.patterns; src/components/ProviderReport.jsx; e2e/smoke.spec.mjs"),
       ],
-      primaryLong: [L(`Symptoms, sleep, mood, movement, medicines and notes each open from one button. ${d.guide.patterns} Solia Health sends one reminder at most and never a second nudge, the Report makes a visit report for appointments on the device, and ${practices === 11 ? "eleven" : practices} guided practices are free.`, `src/lib/routes.js LOG_ITEMS; src/lib/guide.js VIEW_HINTS.patterns; ${UI} onb.youCanChangeThisAnytime; src/screens/ReportScreen.jsx; src/lib/mind.js PRACTICES`)],
-      descriptions: [L("One reminder at most, never a second nudge.", `${UI} onb.youCanChangeThisAnytime`), L("Patterns are worked out on the device.", "src/lib/patterns.js; src/lib/insights.js; e2e/privacy.spec.mjs")],
+      primaryLong: [L(`Symptoms, sleep, mood, movement, medicines and notes each open from one button. ${d.guide.patterns} Solia Health sends one check-in reminder at most and never a second nudge, the Report makes a visit report for appointments on the device, and ${practices === 11 ? "eleven" : practices} guided practices are free.`, `src/lib/routes.js LOG_ITEMS; src/lib/guide.js VIEW_HINTS.patterns; ${UI} onb.youCanChangeThisAnytime; src/screens/ReportScreen.jsx; src/lib/mind.js PRACTICES`)],
+      descriptions: [L("One check-in reminder, never a second nudge.", `${UI} onb.youCanChangeThisAnytime`), L("Patterns are worked out on the device.", "src/lib/patterns.js; src/lib/insights.js; e2e/privacy.spec.mjs")],
       cta: L("Learn more", "label"),
     },
   ];

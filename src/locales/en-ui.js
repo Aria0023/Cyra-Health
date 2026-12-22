@@ -461,7 +461,7 @@ export const UI = {
   "onb.theDetails": "The details",
   "onb.exactlyWhatsKept": "Exactly what's kept",
   "onb.howOftenShouldCyraCheck": "How often should Solia Health check in?",
-  "onb.youCanChangeThisAnytime": "You can change this anytime in Settings. Solia Health sends one reminder at most, never a second nudge, and never guilts you for a missed day — gaps are fine, your patterns still work.",
+  "onb.youCanChangeThisAnytime": "You can change this anytime in Settings. Solia Health sends one check-in reminder at most, never a second nudge, and never guilts you for a missed day — gaps are fine, your patterns still work.",
   "onb.exactlyWhatsSent": "Exactly what's sent",
   "onb.theSymptomsThatCountBy": "The symptoms that count, by life stage: {v0}. A quick check-in adds only sleep and flow flags.",
   "onb.sentAtMostOnceA": "Sent at most once a day, and never on the day you log them.",
