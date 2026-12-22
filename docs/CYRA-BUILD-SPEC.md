@@ -520,7 +520,10 @@ after seeing four layouts side by side: "curves + calendar", in soft colour, as 
   row, a calendar week and a cycle row are 44px buttons with `aria-pressed` (a day is narrower than 44px on a phone,
   so a tap on the week picks the day under it); "Earlier" / "Later" step through cycle days and calendar days; the detail is a `role="status"` sentence. Data marks use
   data-viz colours only: the symptom's family colour (`--fam-*`) and `--soft-1…4`. Never colour alone: a curve is
-  labelled, a calendar symptom has its own shape (circle, square, triangle, diamond), flow is a bar that darkens.
+  labelled, every drawn symptom row has its own shape beside its name (circle, square, triangle, diamond, triangle down, cross;
+  the calendar marks the first four), flow is a bar that darkens. The PDF is drawn twice: once at its smallest sizes to
+  measure the room left on each page, then with the curves, flow bars, calendar rows and trend charts grown into that
+  room (never past it), so a short log fills the page and a long one still fits.
   One fade-in, off under reduced motion. Hidden in print.
 - **File.** `providerPdf(model, PdfDoc, accentHex)` draws `fileModel(model)`: two pages (A4 or Letter; one when she
   leaves out everything page 2 holds), rows capped by `PDF_CAPS` with what was cut counted on the page, no device

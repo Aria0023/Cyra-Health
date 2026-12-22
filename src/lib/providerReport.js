@@ -59,7 +59,7 @@ export const MAP_DAYS_MIN = 28, MAP_DAYS_MAX = 40; // cycle-day columns
 export const MAP_COLS_MAX = 26;  // week or month columns
 export const CYCLES_SCREEN = 12; // cycle rows on screen, newest kept
 export const MARKS = 4;          // symptoms that get a mark of their own on the calendar, most-logged first
-export const MARK_SHAPES = Object.freeze(["circle", "square", "triangle", "diamond"]);
+export const MARK_SHAPES = Object.freeze(["circle", "square", "triangle", "diamond", "triangle down", "cross"]); // one per drawn symptom row; the calendar uses the first MARKS
 export const CAL_WEEKS = 26;     // calendar rows, newest kept
 export const CURVE_PEAK_MIN = 2; // a "most-logged cycle day" needs the symptom on that cycle day at least twice
 export const SUMMARY_MAX = 4;    // sentences under "What the log shows"
@@ -237,7 +237,7 @@ function symptomsPart({ own, starts, cyclesOn, range, labels, spans, stats }) {
     const where = !hit.length ? "" : byDay ? ` Most often on cycle ${peak.length === 1 ? "day" : "days"} ${peak.map((c) => cols[c.i].short).join(", ")}.` : ` Most often in the ${unit} of ${peak.map((c) => cols[c.i].short).join(", ")}.`;
     return { id, label, days, strong, cells, fam: SYM_FAMILY[id] || null, line: `${label}: logged on ${pl(days, "day")}${strong ? `, ${strong} of them moderate or strong` : ""}.${where}` };
   });
-  rows.forEach((r, k) => { r.mark = k < MARKS ? k : null; });
+  rows.forEach((r, k) => { r.shape = k < MARK_SHAPES.length ? k : null; r.mark = k < MARKS ? k : null; });
   /* The curves: the same cells, read as "how many of her logged days fell on this cycle day", lightly smoothed
      (1-2-1) so one stray day is not a spike. They need a complete cycle; with none the squares are drawn instead. */
   const complete = byDay ? spans.filter((s) => s.counted && s.next > range.from).length : 0;
@@ -521,9 +521,34 @@ export const PDF_LEGEND_FLOW = "Taller and darker = heavier.";
 export const PDF_LEGEND_CAL = "A bigger mark is a stronger day.";
 export const PDF_PAGE2 = "Day by day";
 
-/** Draws the file (two pages; one when she leaves out everything page 2 holds). Returns the bytes. */
+/** Draws the file (two pages; one when she leaves out everything page 2 holds). Returns the bytes.
+    It is drawn twice: once at the smallest sizes to see how much of each page is left, then again with the
+    diagrams grown into that room (never past it), so a short log does not leave a third of the page empty and
+    a long one is not pushed off it. */
 export function providerPdf(model, PdfDoc, accentHex = null) {
   const f = fileModel(model);
+  const a = drawPdf(f, PdfDoc, accentHex, {});
+  const B = a.doc.bottom, g = {};
+  const s1 = Math.max(0, B - a.end1 - 10);
+  if (s1 > 6) {
+    const p = f.sections.includes("symptoms") ? f.symptoms : null, n = p && !p.none ? p.rows.length : 0;
+    let left = s1;
+    if (n && p.curves) { g.rh = Math.min(20, (left * 0.72) / n); left -= g.rh * n; }
+    else if (n) { g.sq = Math.min(8, (left * 0.5) / n); left -= g.sq * n; }
+    if (f.sections.includes("cycles") || f.sections.includes("bleeding")) { g.bh = Math.min(30, left * 0.9); left -= g.bh; }
+    g.gap = Math.min(8, left / 3);
+  }
+  const s2 = a.end2 == null ? 0 : Math.max(0, B - a.end2 - 10);
+  if (s2 > 6) {
+    let left = s2;
+    const wk = f.sections.includes("calendar") ? f.calendar.weeks.length : 0;
+    if (f.sections.includes("trends") && f.trends.topics.length) { g.th = Math.min(46, left * (wk ? 0.3 : 0.8)); left -= g.th; }
+    if (wk) g.cal = Math.min(16, (left * 0.9) / wk);
+  }
+  return Object.keys(g).length ? drawPdf(f, PdfDoc, accentHex, g).doc.bytes() : a.doc.bytes();
+}
+function drawPdf(f, PdfDoc, accentHex, g) {
+  const gRh = g.rh || 0, gSq = g.sq || 0, gBh = g.bh || 0, gGap = g.gap || 0, gTh = g.th || 0, gCal = g.cal || 0;
   const accent = pdfAccent(accentHex);
   const doc = new PdfDoc({ paper: f.paper, margin: M, bottom: 46 });
   doc.page();
@@ -542,12 +567,15 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
   const head = (t, right = "") => { y = headAt(X, W, y, t, right); };
   const small = (t, o = {}) => { if (!t || !fits(8)) return; const sz = o.size || 7; doc.text(X + (o.indent || 0), y + sz * 0.8, clip(t, W - (o.indent || 0), sz, !!o.bold), { size: sz, rgb: o.rgb || SOFT, bold: !!o.bold }); y += sz + 3.4; };
   const cutLine = (id, one, many = `${one}s`) => { if (f.cut[id] > 0) small(`+${f.cut[id]} more ${f.cut[id] === 1 ? one : many} not shown on this page.`, { size: 6.4 }); };
-  /* One calendar / key mark: circle, square, triangle or diamond, in the symptom's colour with a white edge. */
+  /* One symptom mark: circle, square, triangle, diamond, triangle down or cross (MARK_SHAPES), in the symptom's
+     colour with a white edge. */
   const mark = (k, cx, cy, r, rgb) => {
     const o = { fill: rgb, stroke: WHITE, width: 0.5 };
     if (k === 1) doc.rect(cx - r * 0.86, cy - r * 0.86, r * 1.72, r * 1.72, o);
     else if (k === 2) doc.shape([[cx, cy - r * 1.1], [cx + r * 1.05, cy + r * 0.85], [cx - r * 1.05, cy + r * 0.85]], o);
     else if (k === 3) doc.shape([[cx, cy - r * 1.2], [cx + r * 1.2, cy], [cx, cy + r * 1.2], [cx - r * 1.2, cy]], o);
+    else if (k === 4) doc.shape([[cx - r * 1.05, cy - r * 0.85], [cx + r * 1.05, cy - r * 0.85], [cx, cy + r * 1.1]], o);
+    else if (k === 5) { const a = r * 1.1, b = r * 0.38; doc.shape([[cx - b, cy - a], [cx + b, cy - a], [cx + b, cy - b], [cx + a, cy - b], [cx + a, cy + b], [cx + b, cy + b], [cx + b, cy + a], [cx - b, cy + a], [cx - b, cy + b], [cx - a, cy + b], [cx - a, cy - b], [cx - b, cy - b]], o); }
     else doc.circle(cx, cy, r, o);
   };
 
@@ -606,7 +634,7 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
     if (p.none) { head("Symptom patterns"); small(p.none, { rgb: INK, size: 8 }); }
     else if (p.curves) {
       head("Where in the cycle each symptom shows up", "by cycle day");
-      const lw = 122, rw = 78, pw = W - lw - rw, n = p.cols.length, rh = 31, px = X + lw;
+      const lw = 122, rw = 78, pw = W - lw - rw, n = p.cols.length, rh = 31 + gRh, px = X + lw;
       const cxOf = (i) => px + (n === 1 ? pw / 2 : (i * pw) / (n - 1));
       const top = y;
       if (p.curves.band > 0) {
@@ -615,7 +643,7 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
       }
       p.rows.forEach((r, k) => {
         const ry = top + 4 + k * rh, base = ry + rh - 4, hgt = rh - 9, rgb = symRgb(r);
-        if (r.mark != null) mark(r.mark, X + 4, ry + 9, 2.4, rgb);
+        if (r.shape != null) mark(r.shape, X + 4, ry + 9, 2.4, rgb);
         doc.text(X + 11, ry + 11.5, clip(r.label, lw - 16, 7.8, true), { size: 7.8, bold: true, rgb: INK });
         doc.text(X + 11, ry + 20, `${pl(r.days, "day")}${r.strong ? ` · ${r.strong} mod./strong` : ""}`, { size: 6.2, rgb: SOFT });
         const pts = r.curve.pts.map((v, i) => [cxOf(i), base - Math.min(1, v) * hgt]);
@@ -642,12 +670,13 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
       for (const i of [...new Set(ticks)]) doc.text(X + lw + i * u + u / 2, y, p.cols[i].short, { size: 5.6, rgb: SOFT, align: i === n - 1 && p.by !== "day" ? "right" : "center" });
       y += 4;
       for (const r of p.rows) {
-        if (!fits(11)) break;
-        if (r.mark != null) mark(r.mark, X + 4, y + 4.2, 2.4, symRgb(r));
-        doc.text(X + 11, y + 6.6, clip(r.label, lw - 14, 7.6), { size: 7.6, rgb: INK });
-        r.cells.forEach((c, i) => { const cx = X + lw + i * u; doc.rrect(cx + 0.3, y, Math.max(1.4, u - 0.6), 8.4, 1.5, c.n ? { fill: MAP_RGB[c.max] || MAP_RGB[1] } : { stroke: HAIR, width: 0.4 }); });
-        doc.text(X + W, y + 6.6, `${r.days} d${r.strong ? ` · ${r.strong} mod./strong` : ""}`, { size: 6.4, rgb: INK, align: "right" });
-        y += 11;
+        if (!fits(11 + gSq)) break;
+        const mid = gSq / 2;
+        if (r.shape != null) mark(r.shape, X + 4, y + 4.2 + mid, 2.4, symRgb(r));
+        doc.text(X + 11, y + 6.6 + mid, clip(r.label, lw - 14, 7.6), { size: 7.6, rgb: INK });
+        r.cells.forEach((c, i) => { const cx = X + lw + i * u; doc.rrect(cx + 0.3, y, Math.max(1.4, u - 0.6), 8.4 + gSq, 1.5, c.n ? { fill: MAP_RGB[c.max] || MAP_RGB[1] } : { stroke: HAIR, width: 0.4 }); });
+        doc.text(X + W, y + 6.6 + mid, `${r.days} d${r.strong ? ` · ${r.strong} mod./strong` : ""}`, { size: 6.4, rgb: INK, align: "right" });
+        y += 11 + gSq;
       }
       y += 2;
       small(`${PDF_LEGEND_MAP} ${p.by === "day" ? "Counted from each logged period start; no phase is named." : ""}`.trim(), { size: 6.2 });
@@ -660,6 +689,7 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
   // ---- cycle lengths | usual flow by period day ----
   const colGap = 20, half = (W - colGap) / 2;
   if (has("cycles") || has("bleeding")) {
+    y += gGap;
     const top = y;
     let yl = top, yr = top;
     if (has("cycles")) {
@@ -669,13 +699,14 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
       if (!done.length) { doc.wrap(X, yl + 6, half, p.none || "Needs one complete cycle: two period starts logged.", { size: 7.2, rgb: SOFT, gap: 1.25 }); yl += 26; }
       else {
         const lens = done.map((r) => r.len), lo0 = Math.min(...lens), hi0 = Math.max(...lens), lo = Math.min(21, lo0 - 2), hi = Math.max(35, hi0 + 2);
-        const ax = (v) => X + 8 + ((v - lo) / (hi - lo)) * (half - 16), ay = yl + 30;
+        const ax = (v) => X + 8 + ((v - lo) / (hi - lo)) * (half - 16), ay = yl + 30 + gBh * 0.7;
         doc.line(X + 8, ay, X + half - 8, ay, { rgb: HAIR, width: 1.4 });
-        if (hi0 > lo0) doc.rrect(ax(lo0), ay - 4, ax(hi0) - ax(lo0), 8, 4, { fill: MAP_RGB[1] });
+        if (hi0 > lo0) doc.rrect(ax(lo0), ay - 4 - Math.min(1.6, gBh / 16), ax(hi0) - ax(lo0), 8 + Math.min(3.2, gBh / 8), 4, { fill: MAP_RGB[1] });
         const seen = new Map();
-        for (const r of done) { const k = seen.get(r.len) || 0; seen.set(r.len, k + 1); if (k < 4) doc.circle(ax(r.len), ay - k * 6.4, 3.2, r.excluded ? { fill: WHITE, stroke: MAP_RGB[3], width: 1 } : { fill: MAP_RGB[3], stroke: WHITE, width: 0.7 }); }
+        const dr = 3.2 + Math.min(1.6, gBh / 16), ds = dr * 2;
+        for (const r of done) { const k = seen.get(r.len) || 0; seen.set(r.len, k + 1); if (k < 4) doc.circle(ax(r.len), ay - k * ds, dr, r.excluded ? { fill: WHITE, stroke: MAP_RGB[3], width: 1 } : { fill: MAP_RGB[3], stroke: WHITE, width: 0.7 }); }
         let lastX = -99;
-        for (const v of [...seen.keys()].sort((a, b) => a - b)) { const k = Math.min(4, seen.get(v)); const lx = ax(v); if (lx - lastX < 11) continue; doc.text(lx, ay - 7 - (k - 1) * 6.4, String(v), { size: 6.8, bold: true, rgb: INK, align: "center" }); lastX = lx; }
+        for (const v of [...seen.keys()].sort((a, b) => a - b)) { const k = Math.min(4, seen.get(v)); const lx = ax(v); if (lx - lastX < 11) continue; doc.text(lx, ay - dr - 3.8 - (k - 1) * ds, String(v), { size: 6.8, bold: true, rgb: INK, align: "center" }); lastX = lx; }
         for (const v of [lo, Math.round((lo + hi) / 2), hi]) doc.text(ax(v), ay + 12, `${v} d`, { size: 5.8, rgb: SOFT, align: "center" });
         yl = ay + 17;
         const flags = [done.some((r) => r.excluded) ? "Open ring = a cycle she left out of predictions." : "", done.some((r) => r.unusual) ? `${pl(done.filter((r) => r.unusual).length, "cycle")} marked unusual by the app.` : ""].filter(Boolean).join(" ");
@@ -692,7 +723,7 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
       if (p.none) { doc.text(bx0, yr + 6, p.none, { size: 7.6, rgb: INK }); yr += 14; }
       else if (!p.rows.length) { yr = doc.wrap(bx0, yr + 6, half, p.flowNone, { size: 7.2, rgb: SOFT, gap: 1.25 }) + 2; }
       else {
-        const bh = 30, bw = Math.min(34, (half - 8) / p.rows.length);
+        const bh = 30 + gBh, bw = Math.min(34 + gBh * 0.4, (half - 8) / p.rows.length);
         doc.line(bx0, yr + bh + 8, bx0 + half, yr + bh + 8, { rgb: HAIR, width: 0.5 });
         p.rows.forEach((r, i) => {
           const h = (r.level / 5) * bh, bx = bx0 + 4 + i * bw, w = bw - 4;
@@ -709,6 +740,7 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
 
   // ---- her questions | medicines ----
   if (has("questions") || has("meds")) {
+    y += gGap;
     const top = y, both = has("questions") && has("meds");
     let yl = top, yr = top;
     const listCol = (x, w, yy, title, right, p, rows, numbered, id, one) => {
@@ -725,6 +757,8 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
   }
 
   // ---- page 2: the calendar, bleeding counts, trends, notes ----
+  const end1 = y;
+  let end2 = null;
   const p2 = has("calendar") || has("trends") || has("notes") || (has("bleeding") && !f.bleeding.none);
   if (p2) {
     doc.page();
@@ -743,11 +777,11 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
     const bleedOn = has("bleeding") && !f.bleeding.none;
     if (has("calendar")) {
       const p = f.calendar, calW = Math.round(W * 0.66), keyX = X + calW + 18, keyW = W - calW - 18;
-      const reserve = (has("trends") ? 78 : 0) + (has("notes") ? 74 : 0);
+      const reserve = (has("trends") ? 78 + gTh : 0) + (has("notes") ? 74 : 0);
       const top = y;
       y = headAt(X, calW, top, PDF_PAGE2, "one square per day");
       const lab = 34, cw = (calW - lab) / 7, rows = p.weeks.length;
-      const rh = Math.max(12.5, Math.min(24, (B - y - 12 - reserve) / Math.max(1, rows)));
+      const rh = Math.max(12.5, Math.min(24 + gCal, (B - y - 12 - reserve) / Math.max(1, rows)));
       ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((t, i) => doc.text(X + lab + i * cw + cw / 2, y + 5, t, { size: 5.8, bold: true, rgb: SOFT, align: "center" }));
       y += 8;
       p.weeks.forEach((wk, wi) => {
@@ -790,7 +824,7 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
       head("Trends", "her own entries · each on its own scale");
       if (!p.topics.length) small(p.waiting && p.waiting.length ? p.waiting.join(" ") : p.none, { rgb: INK, size: 7.6 });
       else {
-        const n = p.topics.length, tw = (W - 12 * (n - 1)) / n, th = 26;
+        const n = p.topics.length, tw = (W - 12 * (n - 1)) / n, th = 26 + gTh;
         p.topics.forEach((t, i) => {
           const tx = X + i * (tw + 12), span = Math.max(1, daysBetween(f.range.from, f.range.to)), lo = t.min, hi = t.max === t.min ? t.min + 1 : t.max;
           const py = (v) => y + 4 + th - 3 - ((v - lo) / (hi - lo)) * (th - 6);
@@ -814,6 +848,7 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
       if (p.none) small(p.none, { rgb: INK, size: 8 });
       else { for (const r of p.rows) { if (!fits(18)) break; const t = `${fmtDay(r.date)}: ${r.text}`; y = doc.wrap(X, y + 5, W, t.length > 190 ? `${t.slice(0, 189)}…` : t, { size: 7.4, rgb: INK, gap: 1.25 }) - 4; } y += 4; cutLine("notes", "note"); }
     }
+    end2 = y;
   }
   doc.footer((n, m, d) => {
     d.line(M, d.H - 34, d.W - M, d.H - 34, { rgb: HAIR, width: 0.5 });
@@ -821,5 +856,5 @@ export function providerPdf(model, PdfDoc, accentHex = null) {
     d.text(d.W / 2, d.H - 24, `Page ${n} of ${m} · Not a diagnosis`, { size: 7, rgb: SOFT, align: "center" });
     d.text(d.W - M, d.H - 24, `Generated ${fmtDayY(f.today)}`, { size: 7, rgb: SOFT, align: "right" });
   });
-  return doc.bytes();
+  return { doc, end1, end2 };
 }

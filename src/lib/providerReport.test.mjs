@@ -375,7 +375,8 @@ test("colour is never the only cue: flow steps down in lightness, the squares to
   for (let i = 1; i < flowL.length; i++) assert.ok(flowL[i - 1] - flowL[i] >= 10, `flow ${i + 1} to ${i + 2}: ${flowL[i - 1].toFixed(1)} to ${flowL[i].toFixed(1)}`);
   for (let i = 1; i < mapL.length; i++) assert.ok(mapL[i - 1] - mapL[i] >= 10, `strength ${i} to ${i + 1}`);
   assert.ok(flowL[0] < 95 && flowL[3] > 25, "the lightest flow still shows on white and the darkest still holds a white date");
-  assert.deepEqual([...MARK_SHAPES], ["circle", "square", "triangle", "diamond"]);
+  assert.deepEqual([...MARK_SHAPES], ["circle", "square", "triangle", "diamond", "triangle down", "cross"]);
+  assert.ok(MAP_SYMPTOMS <= MARK_SHAPES.length, "every drawn symptom row has a shape of its own");
   const { days } = log([28, 28, 28], ["light", "med", "heavy", "flood"], { each: (d, k) => ({ sym: { crm: k < 3 ? 3 : 0, hda: k % 5 === 0 ? 2 : 0, blo: k % 4 === 0 ? 1 : 0, mood: k % 6 === 0 ? 2 : 0, hf: k % 7 === 0 ? 1 : 0 } }) });
   const m = reportModel(base({ days, months: 3 }));
   const t = pdfText(providerPdf(m, PdfDoc));
@@ -384,8 +385,9 @@ test("colour is never the only cue: flow steps down in lightness, the squares to
   for (const k of m.calendar.keys) assert.ok(t.includes(`(${k.label} \xb7 ${k.days} days)`), `the key names ${k.label}`);
   for (const w of ["Period day, light flow", "Period day, medium flow", "Period day, heavy flow", "Period day, flooding", "Period day, flow not logged", "Spotting", "A period started"]) assert.ok(t.includes(`(${w})`), w);
   assert.equal(new Set(m.calendar.keys.map((k) => k.k)).size, m.calendar.keys.length);
-  // the fifth symptom has a curve and a label, and no calendar mark
-  assert.equal(m.symptoms.rows.length, 5); assert.equal(m.symptoms.rows[4].mark, null); assert.equal(m.calendar.keys.length, MARKS);
+  // the fifth symptom has a curve, a label and a shape of its own, and no calendar mark
+  assert.equal(m.symptoms.rows.length, 5); assert.equal(m.symptoms.rows[4].mark, null);
+  assert.deepEqual(m.symptoms.rows.map((r) => r.shape), [0, 1, 2, 3, 4]); assert.equal(m.calendar.keys.length, MARKS);
   // the file's colours come from the data-viz families and the file ramps, never from a UI palette
   const src = read("./providerReport.js");
   assert.equal(/PALETTES|SCHEME_TOKENS|ORGS\b/.test(src), false);

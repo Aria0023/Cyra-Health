@@ -43,12 +43,12 @@ function Sec({ id, title, open, onToggle, children }) {
     </section>
   );
 }
-/* A symptom's calendar mark: circle, square, triangle or diamond (its rank), bigger for a stronger day. */
+/* A symptom's mark: circle, square, triangle, diamond, triangle down or cross (its rank), bigger for a stronger day. */
 function Shape({ k, sev = 2, fam = null }) {
   const r = [0, 2.6, 3.6, 4.6][sev] || 3.6;
   return (
     <svg className="pshape" viewBox="-5 -5 10 10" aria-hidden="true" focusable="false" style={fam ? { "--row": famVar(fam) } : undefined}>
-      {k === 1 ? <rect x={-r * 0.86} y={-r * 0.86} width={r * 1.72} height={r * 1.72} /> : k === 2 ? <path d={`M0 ${-r} L${r} ${r * 0.85} L${-r} ${r * 0.85}Z`} /> : k === 3 ? <path d={`M0 ${-r} L${r} 0 L0 ${r} L${-r} 0Z`} /> : <circle r={r * 0.92} />}
+      {k === 1 ? <rect x={-r * 0.86} y={-r * 0.86} width={r * 1.72} height={r * 1.72} /> : k === 2 ? <path d={`M0 ${-r} L${r} ${r * 0.85} L${-r} ${r * 0.85}Z`} /> : k === 3 ? <path d={`M0 ${-r} L${r} 0 L0 ${r} L${-r} 0Z`} /> : k === 4 ? <path d={`M${-r} ${-r * 0.85} L${r} ${-r * 0.85} L0 ${r}Z`} /> : k === 5 ? <path d={`M${-r * 0.36} ${-r} H${r * 0.36} V${-r * 0.36} H${r} V${r * 0.36} H${r * 0.36} V${r} H${-r * 0.36} V${r * 0.36} H${-r} V${-r * 0.36} H${-r * 0.36}Z`} /> : <circle r={r * 0.92} />}
     </svg>
   );
 }
@@ -122,7 +122,7 @@ function SymptomMap({ part, pick, setPick }) {
           {part.rows.map((r) => (
             <li key={r.id}>
               <button type="button" className={`pmap-row${row === r ? " on" : ""}`} aria-pressed={row === r} onClick={(e) => onRow(r, e)} style={r.fam ? { "--row": famVar(r.fam) } : undefined}>
-                <span className="ptl-top"><span className="ptl-when">{r.mark != null && <Shape k={r.mark} />}{r.label}</span><span className="ptl-len">{r.days} {r.days === 1 ? "day" : "days"}{curves && r.curve.peak ? ` · most on day ${r.curve.peak}` : ""}</span></span>
+                <span className="ptl-top"><span className="ptl-when">{r.shape != null && <Shape k={r.shape} fam={r.fam} />}{r.label}</span><span className="ptl-len">{r.days} {r.days === 1 ? "day" : "days"}{curves && r.curve.peak ? ` · most on day ${r.curve.peak}` : ""}</span></span>
                 {curves ? (() => {
                   const c = curvePath(r.curve.pts, H);
                   return (
