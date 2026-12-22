@@ -78,7 +78,7 @@ export default function HomeScreen({
   installTip = null,
   fertRead = null,
   autoCard = null, autoConfirmed = false, devicesCard = null,
-  askCard = null, aiWriteUp = null,
+  askCard = null, aiWriteUp = null, remindNotes = null,
   ttc = false, more = false, setMore = () => {},
   announcement = null,
 }) {
@@ -229,6 +229,7 @@ export default function HomeScreen({
       {autoCard}
 
       {/* ---- Getting started, or Today's small step: one optional suggestion from her log and stage, a Why line, "Not today". ---- */}
+      {remindNotes}
       {stepCard}
 
       {/* 2026-11-19: Ask Solia (components/ai/AiParts.jsx AskSoliaCard): a way into the chat and Ask with evidence, right

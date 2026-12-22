@@ -81,15 +81,15 @@ Pictures: `docs/marketing/ads/quick-log-*.jpg` (the app's Log something sheet, e
 | On the picture: headline | Track in 30 seconds a day. | 26 | src/locales/en-ui.js splash.trackIn30SecondsA |
 | On the picture: line under it | Tap what you notice. See what tends to go together in your log. | 63 | src/lib/routes.js LOG_ITEMS; src/lib/guide.js VIEW_HINTS.patterns |
 | Headline (30) | Track in 30 seconds a day | 25 / 30 | src/locales/en-ui.js splash.trackIn30SecondsA |
-| Headline (30) | One reminder at most | 20 / 30 | src/locales/en-ui.js onb.youCanChangeThisAnytime |
+| Headline (30) | One check-in reminder at most | 29 / 30 | src/locales/en-ui.js onb.youCanChangeThisAnytime |
 | Headline (30) | A free doctor visit report | 26 / 30 | src/components/ProviderReport.jsx; e2e/smoke.spec.mjs |
 | Headline (40) | Log symptoms, sleep and mood in a tap | 37 / 40 | src/lib/routes.js LOG_ITEMS |
 | Headline (40) | See what tends to go together in a log | 38 / 40 | src/lib/guide.js VIEW_HINTS.patterns |
 | Headline (40) | A visit report for appointments | 31 / 40 | src/components/ProviderReport.jsx; e2e/smoke.spec.mjs |
-| Primary text (125) | Symptoms, sleep, mood, movement, medicines and notes each open from one button. One reminder at most. | 101 / 125 | src/lib/routes.js LOG_ITEMS; src/locales/en-ui.js onb.youCanChangeThisAnytime |
+| Primary text (125) | Symptoms, sleep, mood, movement, medicines and notes each open from one button. One check-in reminder at most. | 110 / 125 | src/lib/routes.js LOG_ITEMS; src/locales/en-ui.js onb.youCanChangeThisAnytime |
 | Primary text (125) | Patterns shows what tends to go together in a log. The Report makes a visit report for appointments. | 100 / 125 | src/lib/guide.js VIEW_HINTS.patterns; src/components/ProviderReport.jsx; e2e/smoke.spec.mjs |
-| Primary text, long | Symptoms, sleep, mood, movement, medicines and notes each open from one button. Patterns shows what tends to go together in your log, like short sleep and headaches. It gets clearer after a week or two of check-ins. Solia Health sends one reminder at most and never a second nudge, the Report makes a visit report for appointments on the device, and eleven guided practices are free. | 383 | src/lib/routes.js LOG_ITEMS; src/lib/guide.js VIEW_HINTS.patterns; src/locales/en-ui.js onb.youCanChangeThisAnytime; src/screens/ReportScreen.jsx; src/lib/mind.js PRACTICES |
-| Description | One reminder at most, never a second nudge. | 43 / 90 | src/locales/en-ui.js onb.youCanChangeThisAnytime |
+| Primary text, long | Symptoms, sleep, mood, movement, medicines and notes each open from one button. Patterns shows what tends to go together in your log, like short sleep and headaches. It gets clearer after a week or two of check-ins. Solia Health sends one check-in reminder at most and never a second nudge, the Report makes a visit report for appointments on the device, and eleven guided practices are free. | 392 | src/lib/routes.js LOG_ITEMS; src/lib/guide.js VIEW_HINTS.patterns; src/locales/en-ui.js onb.youCanChangeThisAnytime; src/screens/ReportScreen.jsx; src/lib/mind.js PRACTICES |
+| Description | One check-in reminder, never a second nudge. | 44 / 90 | src/locales/en-ui.js onb.youCanChangeThisAnytime |
 | Description | Patterns are worked out on the device. | 38 / 90 | src/lib/patterns.js; src/lib/insights.js; e2e/privacy.spec.mjs |
 | Call to action | Learn more | 10 / 20 | label |
 

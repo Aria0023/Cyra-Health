@@ -1,5 +1,5 @@
-/* Reminders — one at most, never a second nudge, never SMS. Off until the person
-   turns them on.
+/* Check-in reminders — one at most, never a second nudge, never SMS. Off until the person
+   turns them on. (Her other opt-in reminders are further down: confirm-night, partner, plan and cycle.)
    Phone build: local notifications scheduled ON THE DEVICE (Capacitor
    "LocalNotifications"); no server involved. Web build: Web Push — the backend
    keeps the browser's push subscription (its address and encryption keys) plus the
@@ -24,6 +24,7 @@ import { whenActive, WORKER_URL } from "./pwa.js";
 import { CONFIRM_ID, CONFIRM_ACTION_TYPE, CONFIRM_ACTIONS, CONFIRM_TITLE, CONFIRM_TEXT, CONFIRM_AT, confirmDueAt } from "./confirmNight.js";
 import { PARTNER_NOTIFY } from "./partner.js";
 import { PLAN_NOTIFY } from "./schedule.js";
+import { CYCLE_NOTIFY, CYCLE_NOTIFY_IDS } from "./cycleReminders.js";
 
 const PLAN_IDS = Array.from({ length: PLAN_NOTIFY.max }, (_, i) => PLAN_NOTIFY.baseId + i);
 const isPlanId = (id) => id >= PLAN_NOTIFY.baseId && id < PLAN_NOTIFY.baseId + PLAN_NOTIFY.max;
@@ -99,9 +100,9 @@ async function cancelAll({ timeoutMs = 15000, known = [], server = true, all = f
   const ln = native();
   if (ln) {
     const pending = await ln.getPending().catch(() => ({ notifications: [] }));
-    // The confirm-night, partner-update and plan notifications are their own switches: a reminder change leaves them alone.
-    const ids = new Set([...REMINDER_IDS, ...(pending.notifications || []).map((n) => n.id).filter((id) => all || (id !== CONFIRM_ID && id !== PARTNER_NOTIFY.id && !isPlanId(id)))]);
-    if (all) { ids.add(CONFIRM_ID); ids.add(PARTNER_NOTIFY.id); partnerSeen = null; for (const id of PLAN_IDS) ids.add(id); planSeen = null; }
+    // The confirm-night, partner-update, plan and cycle (period, fertile window, pill) notifications are their own switches: a reminder change leaves them alone.
+    const ids = new Set([...REMINDER_IDS, ...(pending.notifications || []).map((n) => n.id).filter((id) => all || (id !== CONFIRM_ID && id !== PARTNER_NOTIFY.id && !isPlanId(id) && !CYCLE_NOTIFY_IDS.includes(id)))]);
+    if (all) { ids.add(CONFIRM_ID); ids.add(PARTNER_NOTIFY.id); partnerSeen = null; for (const id of PLAN_IDS) ids.add(id); planSeen = null; for (const id of CYCLE_NOTIFY_IDS) ids.add(id); cycleSeen = null; }
     await ln.cancel({ notifications: [...ids].map((id) => ({ id })) });
     return { active: false, pending: [] };
   }
@@ -249,6 +250,35 @@ export async function schedulePlanReminders(list, { prompt = false } = {}) {
   await ln.cancel({ notifications: PLAN_IDS.map((id) => ({ id })) }).catch(() => {});
   await ln.schedule({ notifications: items.map((r) => ({ id: r.id, title: PLAN_NOTIFY.title, body: r.body, schedule: { at: new Date(r.atMs), allowWhileIdle: true }, isExactNotification: false })) });
   planSeen = key;
+  return { scheduled: true };
+}
+/* ---------- Cycle reminders (lib/cycleReminders.js): period coming, fertile window, daily pill (phone only) ---------- */
+let cycleSeen = null; // what this app last scheduled, so re-applying the same plan does nothing
+/** Replaces the cycle notifications with `plan` ({ once: [{ id, atMs, body }], daily: { id, hour, minute, body } | null },
+    from cycleReminders; an empty plan cancels them all). Scheduled by the phone itself; no server. The words are
+    "A note from Solia." unless she chose detail. Phone only; resolves { scheduled, blocked? }. prompt: ask for permission. */
+export async function scheduleCycleReminders(plan, { prompt = false } = {}) {
+  const ln = native();
+  if (!ln) return { scheduled: false, unsupported: true };
+  const once = (plan && Array.isArray(plan.once) ? plan.once : []).filter((r) => r && CYCLE_NOTIFY_IDS.includes(r.id) && Number.isFinite(r.atMs));
+  const daily = plan && plan.daily && CYCLE_NOTIFY_IDS.includes(plan.daily.id) ? plan.daily : null;
+  const key = JSON.stringify([once.map((r) => [r.id, r.atMs, r.body]), daily && [daily.id, daily.hour, daily.minute, daily.body]]);
+  const cancel = () => ln.cancel({ notifications: CYCLE_NOTIFY_IDS.map((id) => ({ id })) }).catch(() => {});
+  if (!once.length && !daily) {
+    if (cycleSeen !== "none") await cancel();
+    cycleSeen = "none";
+    return { scheduled: false };
+  }
+  if (cycleSeen === key) return { scheduled: true, same: true };
+  const perm = await (prompt ? ln.requestPermissions() : ln.checkPermissions()).catch(() => ({ display: "denied" }));
+  if (perm.display !== "granted") return { scheduled: false, blocked: true };
+  await cancel();
+  // Inexact, like every other reminder here (exact alarms make Android 12+ open a settings screen); see syncNow.
+  await ln.schedule({ notifications: [
+    ...once.map((r) => ({ id: r.id, title: CYCLE_NOTIFY.title, body: r.body, schedule: { at: new Date(r.atMs), allowWhileIdle: true }, isExactNotification: false })),
+    ...(daily ? [{ id: daily.id, title: CYCLE_NOTIFY.title, body: daily.body, schedule: { on: { hour: daily.hour, minute: daily.minute }, allowWhileIdle: true }, isExactNotification: false }] : []),
+  ] });
+  cycleSeen = key;
   return { scheduled: true };
 }
 /** Asks for notification permission (phone). Resolves true when it is granted. */

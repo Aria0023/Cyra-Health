@@ -104,7 +104,7 @@ export function RemindersBody({ reminders, reminderSupport, cadence, onReminders
           : <button className={`takebtn ${m.remindersOn ? "on" : ""}`} aria-pressed={m.remindersOn} onClick={() => onReminders(!m.remindersOn)}>{m.remindersOn ? "✓ On" : "Turn on"}</button>}
       </div>
       {m.webReminders && <Details label="Exactly what's kept"><WebReminderFacts /></Details>}
-      <p className="rfoot">One reminder at most. Missed days are never scolded — your patterns work fine with gaps.</p>
+      <p className="rfoot">One check-in reminder at most. Missed days are never scolded — your patterns work fine with gaps.</p>
     </>
   );
 }

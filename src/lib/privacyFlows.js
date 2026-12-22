@@ -106,7 +106,7 @@ export const FLOW_COPY = Object.freeze({
     demo: "This demo build shows illustrative readings. Nothing is sent.",
   }),
   details: Object.freeze({
-    phoneReminders1: "Solia Health asks this phone to show one reminder on the days and at the time you chose. No server is involved.",
+    phoneReminders1: "Solia Health asks this phone to show one check-in reminder on the days and at the time you chose. No server is involved. Cycle reminders you turn on (period, fertile window, pill) are set on this phone the same way.",
     phoneReminders2: "The reminder only says \"Time for your 30-second check-in.\" or, while a wearable has synced in the last 36 hours, \"Confirm today (10 s)\".",
     countsRead: "Whether or not you share, Solia Health loads last week's totals once each time it opens. That request carries nothing about you except, like any request, your device's internet address and app or browser type.",
     aiWhere: "Turn it on or off on the Ask tab.",
