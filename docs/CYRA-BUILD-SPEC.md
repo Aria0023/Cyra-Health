@@ -453,6 +453,7 @@ output), `src/lib/pdf.js` `text(..., { spacing })` (letter-spaced small labels).
 - **New persisted key `visitQuestions`** (record, in backups, restored literally; RULES via `cleanQuestions`).
 
 ### 3.5j-2 Detailed report (Pro, 2026-12-03, `lib/detailedReport.js`, `components/DetailedReportCard.jsx`)
+*Superseded 2026-12-22 by 3.5j-4: the card and its own file are gone; its pages print inside the visit report.*
 
 Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinician summary above is unchanged.
 - **Gate.** `can("detailedReport")` (`PRO_PLAN`, `DEV_PRO_PLAN`). No build flag and no server: the file is made on the device.
@@ -488,6 +489,7 @@ Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinic
 
 
 ### 3.5j-3 Visit report (2026-12-21, `lib/providerReport.js`, `components/ProviderReport.jsx`)
+*2026-12-22: now the only doctor report; see 3.5j-4 for what it took over.*
 Owner, 2026-12-21: the provider output should be an easy, modern analysis she can explore. The free clinician summary
 (3.5j) and the Pro detailed report (3.5j-2) are unchanged; this card leads Patterns → Report above them. Same day,
 after seeing four layouts side by side: "curves + calendar", in soft colour, as a two-page file.
@@ -537,6 +539,43 @@ after seeing four layouts side by side: "curves + calendar", in soft colour, as 
   `path` (with a see-through fill), `rrect`, `shape` and `circle`; still no font file, no dependency.
   `solia-health-visit-report-{today}.pdf`, made on the device with no request.
 - **Pregnancy** has no Report screen and gets no visit report.
+
+### 3.5j-4 The visit report is the one doctor report (2026-12-22)
+Owner, 2026-12-22: "now replace the old appointment pdf and detailed report". Normative; where 3.5j, 3.5j-2, 3.5j-3 or
+§5.1 "Local-first L9" describe an Appointment PDF card, a page-1 preview, a Detailed report card or "above them", this
+section replaces them. `lib/clinicianSummary.js`, `lib/detailedReport.js` and `lib/visitReport.js` stay as pure
+libraries: their models feed the visit report; their own PDF drawers are no longer called by the app.
+- **Screen.** Patterns → Report: the Visit report card, then "Questions for my visit" (her saved list, up to 8), then
+  the cover strip, findings, scripts, "Send it ahead" and "The numbers behind this" as before. `components/
+  DetailedReportCard.jsx` and `components/ClinicianPreview.jsx` are deleted. The scripts she picks ("Add to email and
+  PDF", up to 3) go into the email and, after her own questions, into the visit report.
+- **Carried from the free Appointment PDF, free.** New sections, on to start: "Sleep, movement and mood" and "Lab
+  values I typed" (page 2, the summary's own sentences; "your" on screen, "her" in the file). Medicines rows carry the
+  summary's before / since counts. Ticks, off on every visit and never saved: "My name at the top" (only with a saved
+  name, never in Anonymous Mode); extra pages after page 2: "Detail pages: 30-day tables and full lists" (recent
+  cycles, symptoms against the 30 days before, the day-score sentence, fertility signs only for Trying to conceive with
+  signs on, every lab value, and the questions and ticked notes page 2 had no room for), "My meal notes, as counts"
+  (only with Meal notes on and notes logged) and "The AI write-up" (only when a saved write-up exists; its own page,
+  marked as written by the AI; copied from the device, nothing sent). The web "Share…" button (file share), the
+  monthly-limit line (`limitLine`, only if plan.js ever sets a limit), `pdfLeft` / `onPdfMade` and `onHandoff` are kept.
+  Under the lead: "The 1-month and 3-month report is free, always."
+- **Carried from the Pro Detailed report, Pro (`can("detailedReport")`).** The 6-month, 12-month and All ranges and the
+  marked-taken tick (already there), plus "Month-by-month pages" (off to start): days logged, symptoms, sleep, mood
+  check-ins, movement and energy after meals by month, "Patterns worth discussing", and the PCOS and POTS parts while
+  that module is on. Its starter questions show under the report's questions as "Suggested from your log"; "Add to my
+  questions" saves one into her list (they are no longer edited in place).
+- **File.** Two pages unless she ticks an extra page (one page with every page-2 section off). Extra pages are headed
+  "Solia Health · Visit report · more detail"; every page keeps the "Patient-reported data · Page N of M · Not a
+  diagnosis · Generated <date>" footer.
+- **Not carried, on purpose.** The summary's auto-tracked cycle table (temperature rise, luteal length) and
+  skipped-nights line: they are worked out from a connected device's readings, and this report says "Readings from a
+  connected device are never put in a file". Also gone: the page-1 preview and "What's in it" (the card is the
+  on-screen version), the day-score chart (its sentence stays), the Detailed report's cycle-length and most-frequent
+  charts and its medicines table (pages 1 and 2 cover them), and editing a suggested question before printing.
+- **Copy.** "Appointment PDF" becomes "visit report" wherever the app or the website names the file (Share sheet row,
+  the view hint, the day-note hint, Privacy & your data, the consent details, Meal notes, the Pro sheet line, the ad
+  kit and the claims register). "One-page" is no longer said: the file is two pages to start.
+- **Pregnancy** still has no Report screen: it had neither old card, so nothing is lost and nothing is added.
 
 ### 3.5j-3 What's affecting me (Pro, 2026-12-21, `lib/affecting.js`, `components/patterns/AffectingCard.jsx`)
 

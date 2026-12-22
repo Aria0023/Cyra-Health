@@ -37,7 +37,7 @@ import { flushSync } from "react-dom";
    - [cloudBackup] (calm R9; with a server and Pro) only if she makes the optional account: her record, encrypted on this
      device (backupCopy(snapshot()) under the account's key), to /api/backup/account with a hash of her email and a write
      token derived from her passphrase (lib/account.js); never the email, the passphrase or the key;
-   - user-started file exports (the appointment PDF from the Report, cyra-summary-{date}.pdf, and
+   - user-started file exports (the visit report from the Report, solia-health-visit-report-{date}.pdf, and
      the POTS report PDF/CSV, lib/files.js): a web download, or the
      phone share sheet via a plaintext file in the app cache that is deleted after sharing and
      swept at launch and wipe. No network. The POTS summary email draft and copied summary
@@ -114,8 +114,7 @@ import { fertShown, isTTC, cleanFertPrefs, restoredFertPrefs, defaultTempUnit, F
 import { cleanModules, setModuleOn, isModuleOn, modulesFor } from "./lib/modules.js";
 import { cleanHomeTiles, homeTiles as tilesFor, pcosCycleCand, lastPeriodDay, heroModel, TILE_CATALOG, PREG_TILES, tileLogged, bodySteps, mindSteps, smallStep, PCOS_SIGNAL_IDS, EMPTY_LINE, dateEyebrow } from "./lib/home.js";
 import { visitModel, paperForLocale } from "./lib/visitReport.js";
-import { summaryModel } from "./lib/clinicianSummary.js";
-import { cleanQuestions } from "./lib/visitQuestions.js";
+import { cleanQuestions, addQuestion } from "./lib/visitQuestions.js";
 import { shelfKind } from "./lib/trying.js";
 import { cycleTimeline, bodyRing, mindRing, ringInputs, sleepCards, cycleCards, pcosCards, trialCards, spreadCard, topCard, rankCards, usualOf, mealCards, wearCards } from "./lib/patterns.js";
 import { cleanExperiments, settle, startExperiment, skipWeek, markDay, runningOn, experimentStep, reviewWeek, weekCounts, countWords, weekSignals, pickExperiment, experimentFollowUp, lastFinished, experimentOf } from "./lib/experiments.js";
@@ -193,10 +192,8 @@ import TodayScreen from "./screens/TodayScreen.jsx";
 import CalendarScreen from "./screens/CalendarScreen.jsx";
 import PatternsScreen from "./screens/PatternsScreen.jsx";
 import ReportScreen from "./screens/ReportScreen.jsx";
-import DetailedReportCard from "./components/DetailedReportCard.jsx";
 import AffectingCard from "./components/patterns/AffectingCard.jsx";
 import { affectingModel } from "./lib/affecting.js";
-import { detailedModel } from "./lib/detailedReport.js";
 import { reportModel } from "./lib/providerReport.js";
 import ProviderReport from "./components/ProviderReport.jsx";
 import { ShopContext, ShopEntryCard, ShopPage, ShopLink, ShopCoach } from "./components/Shop.jsx";
@@ -488,7 +485,7 @@ export default function CyraDemo() {
   const setBodyLog = useMemo(() => guardLog(setBodyLogRaw), []);
   const [labs, setLabsRaw] = useState([]);
   const setLabs = useMemo(() => guardLog(setLabsRaw), []);
-  // Her own "Questions for my visit" for page 1 of the clinician summary (doctor report v2, lib/visitQuestions.js): record, in backups.
+  // Her own "Questions for my visit" for the visit report (lib/visitQuestions.js): record, in backups.
   const [visitQuestions, setVisitQuestionsRaw] = useState([]);
   const setVisitQuestions = useMemo(() => guardLog(setVisitQuestionsRaw), []);
   const [bodyPrefs, setBodyPrefs] = useState(() => cleanBodyPrefs(null));
@@ -662,7 +659,7 @@ export default function CyraDemo() {
      skipped and the ones she finished (record key, in backups). */
   const [experiments, setExperimentsRaw] = useState(() => cleanExperiments(null));
   const setExperiments = useMemo(() => guardLog(setExperimentsRaw), []);
-  const [exportLog, setExportLog] = useState(null); // { month: "YYYY-MM", n }: appointment PDFs made this month. Written only while plan.js sets a monthly limit (none today), so the shipping app keeps no count; device-only, never in a backup file.
+  const [exportLog, setExportLog] = useState(null); // { month: "YYYY-MM", n }: visit reports made this month. Written only while plan.js sets a monthly limit (none today), so the shipping app keeps no count; device-only, never in a backup file.
   const [fert, setFert] = useState(FERT_FORM_EMPTY);
   // "More about today" (lib/dayMore.js): the form's pregnancy test, pill check, sex, feeling unwell and tags.
   const [more, setMore] = useState(MORE_FORM_EMPTY);
@@ -831,9 +828,10 @@ export default function CyraDemo() {
 
   /* The doctor email: everything in it comes from one window — the last 30 calendar days —
      and the denominator is the number of days she actually logged in it. */
-  // Her first name for files she makes (the appointment PDF header, the POTS report's opt-in): never in Anonymous Mode.
+  // Her first name for files she makes (the visit report's header when she ticks it, the POTS report's opt-in): never in Anonymous Mode.
   const firstName = acct.anon ? "" : (acct.name || "").trim();
-  /* The appointment PDF's model (lib/visitReport.js, L9): the same insights, symptom ids and score scale as the screen,
+  /* The last-30-days model (lib/visitReport.js, L9; once the Appointment PDF's detailed pages, now the Report screen's
+     comparison numbers and the visit report's "Detail pages"): the same insights, symptom ids and score scale as the screen,
      her picked questions, day notes only with includeNotes, and L7's fertility sentences only for Trying to conceive
      with signs on (the same rule as the Report's finding and the email line). Nothing else is an input. */
   const buildVisit = ({ questions = [], includeNotes = false, includeMeals = false, includeName = false } = {}) => {
@@ -844,33 +842,22 @@ export default function CyraDemo() {
     }
     return visitModel({ days, ins, ids: symIds, stage, stageName, name: includeName === true ? firstName : "", today: todayIso, questions, includeNotes, cycleFlags, fertilityLines, ...(mealsHere && includeMeals === true ? { mealLines: mealReportLines(bodyLog, addDays(todayIso, -29), todayIso) } : {}), paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"), scale: SCORE_SCALE[stage] });
   };
-  /* Page 1 of the clinician summary (doctor report v2, lib/clinicianSummary.js): the same day entries plus What I'm trying,
-     her typed lab values, sleep / movement from the fast log, Mind's mood check-ins and her own questions. Her name only
-     when she ticks "Include my name"; nothing here leaves the device (the PDF is drawn on it). */
-  const buildClinician = ({ includeName = false, appendix = false, picked = [] } = {}) => summaryModel({
-    days, stage, stageName, pcosOn: pcosHere, today: todayIso, name: includeName === true ? firstName : "", meds, labs, bodyLog, moodLog, cycleFlags,
-    questions: visitQuestions, picked, appendix, paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
-    // Passive tracking S2 (plan §2.7): the cycle table and the skipped-nights count, only when temperature nights exist.
-    wear: signals && signals.hasTemps ? { cycles: signals.table, skipped: signals.skipped } : null,
-  });
-  /* The detailed report's model (Pro, lib/detailedReport.js): her log over the months she picks, with the PCOS and POTS
-     parts only while that module is on (POTS also unlocked), and her saved weekly write-up only when she ticks it. No
-     name, no notes. Built and drawn on the device; nothing here is sent.
-     Deliberately NOT passed: wearData / signals and glucoseLog. Privacy & your data says files she makes "never include
-     readings Solia Health gets from a connected watch, ring or health app" (lib/disclosures.js filesSentence), and that
-     claim must stay literally true, so the file has no device-readings or glucose-app section. detailedModel can draw
-     both (`wear`, `glucose`); they stay unwired until the owner changes that sentence (docs/PRIVACY-AUDIT.md). */
-  const buildDetailed = ({ months, questions = null, writeUp = null } = {}) => detailedModel({
-    days, stage, stageName, today: todayIso, months, cycleFlags, meds, medLog, bodyLog, moodLog, labs, mealsOn: mealsHere, pcosOn: pcosHere,
-    pots: pots?.on === true && !isLockedPots(pots) ? pots : null, symIds,
-    questions, writeUp, paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
-  });
-  /* The visit report's model (lib/providerReport.js): figures and charts over the time she picks, for the screen and its
-     one-page PDF. `wear` feeds the on-screen Trends only: fileModel() drops device readings before the file is drawn, so
-     the filesSentence claim above stays literally true. No name; her notes only when she ticks them. Nothing is sent. */
-  const buildReport = ({ months, include = null } = {}) => reportModel({
+  /* The visit report's model (lib/providerReport.js): THE doctor report since 2026-12-22, when it replaced the free
+     Appointment PDF and the Pro Detailed report. Figures and charts over the time she picks, for the screen and its PDF,
+     plus what those two files held: her first name only when she ticks it (never in Anonymous Mode), lab values she
+     typed, Mind's mood check-ins, the scripts she picked on the Report, the 30-day tables (buildVisit, with meal-note
+     counts only while Meal notes is on and she has some), her saved AI write-up only when she ticks it, and for Pro
+     the month-by-month pages with the PCOS and POTS parts only while that module is on (POTS also unlocked).
+     `wear` feeds the on-screen Trends only: fileModel() drops device readings before the file is drawn, and the old
+     summary's temperature-rise cycle table is not carried over, so "files she makes never include readings from a
+     connected watch, ring or health app" (lib/disclosures.js filesSentence) stays literally true. glucoseLog is not
+     an input either. Built and drawn on the device; nothing here is sent. */
+  const buildReport = ({ months, include = null, picked = null } = {}) => reportModel({
     days, today: todayIso, months, pro: can("detailedReport", planLive), stage, stageName, flags: cycleFlags, meds, medLog, bodyLog,
-    questions: visitQuestions, fertOn, tempUnit, include, labels: symMap,
+    questions: visitQuestions, picked: picked || [], fertOn, tempUnit, include, labels: symMap,
+    name: firstName, labs, moodLog, visit: buildVisit({ includeMeals: mealsHere && mealCounts(bodyLog, addDays(todayIso, -29), todayIso).notes > 0 }),
+    ai: offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null,
+    detail: { pcosOn: pcosHere, mealsOn: mealsHere, pots: pots?.on === true && !isLockedPots(pots) ? pots : null, symIds },
     wear: wearOn && wearData.length ? wearData.filter((m) => m && typeof nightSkips[m.date] !== "string") : null,
     paper: paperForLocale(typeof navigator !== "undefined" ? navigator.language : "en-US"),
   });
@@ -2361,7 +2348,7 @@ export default function CyraDemo() {
     Object.assign(restoredBody, { moodLog: cleanMoodLog(saved.moodLog), practiceLog: cleanPracticeLog(saved.practiceLog), practiceFavs: cleanPracticeFavs(saved.practiceFavs) });
     // So is the weekly review's experiment (calm R6).
     restoredBody.experiments = cleanExperiments(saved.experiments);
-    // And her questions for the clinician summary (doctor report v2): a backup without them clears them here.
+    // And her questions for the visit report: a backup without them clears them here.
     restoredBody.visitQuestions = cleanQuestions(saved.visitQuestions);
     // Passive tracking S1: her skipped nights and confirmations come back literally too (a backup without them clears them); trackStats stays this device's (DEVICE_ONLY).
     restoredBody.nightSkips = cleanNightSkips(saved.nightSkips); restoredBody.confirmations = cleanConfirmations(saved.confirmations);
@@ -3693,11 +3680,10 @@ export default function CyraDemo() {
             )}
             {appIs("cycles") && <CyclesScreen cyc={cyc} stage={stage} onUse={setCycleUse} stats={cycleStats({ sorted: ins.sorted, starts: ins.starts, cycles: ins.cycles, flags: cycleFlags })} pcosOn={pcosHere} lens={ins.lens} marks={signals ? signals.marks : null} ttc={ttc} />}
             {appIs("patterns") && patternsView()}
-            {appIs("report") && <ReportScreen ins={ins} lens6={cyc.lens6} stage={stage} stageName={stageName} buildEmail={buildEmail} ping={ping} showTable={showTable} setShowTable={setShowTable} potsOn={potsTab && potsOk} todayIso={todayIso} appt={upcoming[0] || null} daysUntil={daysUntil} goTab={goTab} setShowAppts={setShowAppts} scoreOn={scoreOn} scoreColor={scoreColor} scheme={scheme} fert={ttc && fertOn ? { unit: tempUnit } : null} buildVisit={buildVisit} pdfLeft={pdfLeft} onPdfMade={onPdfMade} pdfLimit={PLAN.pdfExportsPerMonth} onHandoff={holdLock} mealsK={mealsHere ? mealCounts(bodyLog, addDays(todayIso, -29), todayIso).notes : 0}
-              buildSummary={buildClinician} hasName={!!firstName} accentHex={(stagePal || orgUi.theme).primary} questions={visitQuestions} setQuestions={setVisitQuestions}
-              aiWriteUp={offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null}
-              visitCard={<ProviderReport pro={can("detailedReport", planLive)} onPro={() => setProOpen(true)} build={buildReport} accentHex={(stagePal || orgUi.theme).primary} ping={ping} onHandoff={holdLock} native={isNative()} pdfLeft={pdfLeft} onPdfMade={onPdfMade} />}
-              detailCard={<DetailedReportCard pro={can("detailedReport", planLive)} onPro={() => setProOpen(true)} build={buildDetailed} writeUp={offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null} accentHex={(stagePal || orgUi.theme).primary} ping={ping} onHandoff={holdLock} native={isNative()} />} />}
+            {appIs("report") && <ReportScreen ins={ins} lens6={cyc.lens6} stage={stage} stageName={stageName} buildEmail={buildEmail} ping={ping} showTable={showTable} setShowTable={setShowTable} potsOn={potsTab && potsOk} todayIso={todayIso} appt={upcoming[0] || null} daysUntil={daysUntil} goTab={goTab} setShowAppts={setShowAppts} scoreOn={scoreOn} scoreColor={scoreColor} scheme={scheme} fert={ttc && fertOn ? { unit: tempUnit } : null} buildVisit={buildVisit} onHandoff={holdLock}
+              questions={visitQuestions} setQuestions={setVisitQuestions}
+              visitCard={({ picked }) => <ProviderReport pro={can("detailedReport", planLive)} onPro={() => setProOpen(true)} build={buildReport} picked={picked} accentHex={(stagePal || orgUi.theme).primary} ping={ping} onHandoff={holdLock} native={isNative()} pdfLeft={pdfLeft} pdfLimit={PLAN.pdfExportsPerMonth} onPdfMade={onPdfMade} todayIso={todayIso}
+                onAddQuestion={(q) => { const r = addQuestion(visitQuestions, q); if (r.ok) { setVisitQuestions(r.list); ping("Question saved on this device"); } else ping(r.why === "full" ? "Your list is full. Remove a question to add another" : "That question is already on your list"); }} />} />}
             {appIs("mind") && mindView()}
             {appIs("practices") && practicesView()}
             {appIs("ask") && journeyView()}

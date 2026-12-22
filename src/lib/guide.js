@@ -19,7 +19,7 @@ export const VIEW_HINTS = Object.freeze({
   practices: "Short guided practices, from 1 to 10 minutes. Tap one to start, and turn on the voice guide if you like.",
   ask: "Your journal, your mood over time and your questions live here.",
   patterns: "Patterns shows what tends to go together in your log, like short sleep and headaches. It gets clearer after a week or two of check-ins.",
-  report: "Make a one-page summary to take to your doctor, as a PDF or an email you send yourself.",
+  report: "Make a visit report to take to your doctor, as a PDF or an email you send yourself.",
   mile: "Your pregnancy roadmap: what usually happens around each week, and which visits and tests to plan.",
   you: "Your settings, your plan, backups, privacy choices and Delete everything are all here.",
 });

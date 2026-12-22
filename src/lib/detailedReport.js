@@ -79,37 +79,9 @@ export const Q_CBTI = (n, sweats) => `I marked ${n} rough nights in this period.
 /** The thresholds for the rule-based questions. */
 export const ASK_RULES = Object.freeze({ crampsStrong: 6, heavyDays: 3, spread: 7, hfDays: 8, roughNights: 8, sweatsDays: 3 });
 
-/* The Report screen's "Detailed report" card (components/DetailedReportCard.jsx). Every sentence is true of every build:
-   the file is drawn on the device by detailedPdf(), nothing is requested or sent to make it, and it leaves only through
-   lib/files.js (a browser download or the phone's share sheet) on her own tap. */
-export const DETAILED_COPY = Object.freeze({
-  title: "Detailed report",
-  lead: "A longer PDF for your appointment: your cycles, symptoms, sleep, mood, movement and what you're taking, month by month. Made on this device from your own log.",
-  locked: "A longer PDF for your appointment, covering up to 12 months, made on this device. It's part of Pro. The one-page Appointment PDF above stays free.",
-  seePro: "See Pro",
-  periodLab: "Period to cover",
-  periodOpt: (m) => (m === 1 ? "1 month" : `${m} months`),
-  questionsLab: "Questions to ask",
-  questionsHint: "Starter questions drawn from the counts in your log. Change, remove or add your own before you make the PDF. They're questions for your clinician, not advice, and your changes here aren't saved.",
-  questionLab: (n) => `Question ${n}`,
-  remove: "Remove",
-  removeSaid: (n) => `Remove question ${n}`,
-  add: "Add a question",
-  reset: "Start again from the suggestions",
-  full: `That's ${QUESTIONS_MAX} questions, as many as the page holds. Remove one to add another.`,
-  writeUp: "Include my latest weekly write-up",
-  writeUpOn: "Your saved write-up goes on its own page, marked as written by the AI. It's copied from this device; nothing is sent to make the PDF.",
-  writeUpOff: "Your saved weekly write-up stays out of the PDF unless this is ticked.",
-  make: "Make detailed PDF",
-  makeSub: "made on this device",
-  privacy: "Made on this device. Nothing is sent to make it, and it leaves your device only if you share the file yourself.",
-  inIt: "What's in it",
-  values: "Counts and values are as you entered them. Solia Health does not interpret them: no diagnosis, no reference ranges and no targets.",
-  ready: "Detailed PDF ready. Choose where to send it",
-  downloaded: "Detailed PDF downloaded. It's in your browser's downloads",
-  failed: "Couldn't make the PDF",
-});
-
+/* 2026-12-22: the "Detailed report" card is gone. The visit report (lib/providerReport.js) is the one doctor report
+   now, and it takes this module's detailedModel() for its Pro "Month-by-month pages" and its suggested questions.
+   detailedPdf() below is no longer called by the app; it stays, with its tests, as the reference drawing. */
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const r1 = (n) => Math.round(n * 10) / 10;

@@ -1,4 +1,4 @@
-/* Hands a file she made (the appointment PDF from the Report, or the POTS report PDF or
+/* Hands a file she made (the visit report from the Report, or the POTS report PDF or
    spreadsheet) to wherever she chooses (design 6.5, L9). Started only by her own tap; nothing
    here talks to a server.
 

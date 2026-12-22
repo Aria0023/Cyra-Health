@@ -6,7 +6,7 @@ import { register } from "./lib/onboard.mjs";
 import { gotoTab, gotoSegment, openLog, closeSheet, TABS, gotoYou } from "./lib/nav.mjs";
 import { pdfPages } from "./lib/pdf.mjs";
 
-test("register (My Cycle, PCOS on), the five tabs, the log sheet, the one-page PDF, the build stamp", async ({ page }) => {
+test("register (My Cycle, PCOS on), the five tabs, the log sheet, the visit report PDF, the build stamp", async ({ page }) => {
   await register(page, { stage: "My Cycle", pcos: "yes", name: "Maya" });
   await expect(page.locator(".viewpanel main h1")).toContainText(/Good (morning|afternoon|evening), Maya/);
   for (const tab of TABS) {
@@ -25,18 +25,18 @@ test("register (My Cycle, PCOS on), the five tabs, the log sheet, the one-page P
   await expect(sheet.getByRole("button", { name: "PCOS signals" })).toBeVisible();
   await expect(sheet.getByRole("button", { name: "Period" })).toBeVisible();
   await closeSheet(page);
-  // Report → Download PDF → a one-page file
+  // Report → Download visit report → a two-page file
   await gotoTab(page, "Patterns");
   await gotoSegment(page, "Report");
-  const btn = page.getByRole("button", { name: /Download PDF/ });
+  const btn = page.getByRole("button", { name: /Download visit report/ });
   await expect(btn).toBeVisible();
   await expect(btn).not.toHaveAttribute("aria-disabled", "true");
   const [dl] = await Promise.all([page.waitForEvent("download"), btn.click()]);
-  expect(dl.suggestedFilename()).toMatch(/^solia-health-summary-\d{4}-\d{2}-\d{2}\.pdf$/);
+  expect(dl.suggestedFilename()).toMatch(/^solia-health-visit-report-\d{4}-\d{2}-\d{2}\.pdf$/);
   const file = await dl.path();
   const bytes = fs.readFileSync(file);
   expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
-  expect(pdfPages(bytes)).toBe(1);
+  expect(pdfPages(bytes)).toBe(2);
   fs.mkdirSync("e2e/shots", { recursive: true });
   fs.copyFileSync(file, "e2e/shots/clinician-summary.pdf");
 });

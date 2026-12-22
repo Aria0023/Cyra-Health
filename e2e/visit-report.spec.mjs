@@ -1,10 +1,12 @@
 /* The visit report (src/lib/providerReport.js, components/ProviderReport.jsx), in the harness build (no server;
    proDev = Pro; the demo seed's 75 days):
-   - Patterns → Report opens with it, above the free Appointment PDF, which is unchanged and still one page;
+   - Patterns → Report opens with it, and it is the only doctor report there (2026-12-22: the Appointment PDF and
+     Detailed report cards are gone; what they held is a section or a tick here);
    - the figures strip, "What the log shows", the range picker, the curves (one per symptom, a cycle day to step
      through), the calendar (a day to open, Earlier / Later day), a cycle she can open, sections she can fold;
-   - "Choose what's included": notes start off; a section switched off leaves the screen AND the two-page PDF, which is
-     made with NO network request of any kind;
+   - "Choose what's included": notes, her name and every extra page start off; a section switched off leaves the screen
+     AND the PDF, which is two pages until she ticks an extra page and is made with NO network request of any kind;
+   - a script she adds on the Report and a suggested question she adds (Pro) reach the report's questions;
    - without Pro (the gallery: both e2e bundles are Pro) 6 months, 12 months and All are marked Pro and change nothing;
    - Menopause (the gallery): no cycle sections, and the map runs by week. */
 import fs from "node:fs";
@@ -25,7 +27,10 @@ test("the visit report leads the Report screen: figures, sentences, curves, a ca
   await gotoSegment(page, "Report");
   const card = page.locator("#visit-report");
   await expect(card.getByRole("heading", { level: 2 })).toHaveText("Visit report");
-  expect(await page.evaluate(() => !!(document.querySelector("#visit-report").compareDocumentPosition(document.querySelector(".pdfcard")) & 4))).toBe(true);
+  // the one doctor report: the old cards are gone, and her questions sit right under it
+  await expect(page.locator(".pdfcard, #detailed-report, .cspreview")).toHaveCount(0);
+  expect(await page.evaluate(() => !!(document.querySelector("#visit-report").compareDocumentPosition(document.querySelector(".qcard")) & 4))).toBe(true);
+  await expect(card.locator(".prep-lead")).toContainText("The 1-month and 3-month report is free, always.");
 
   // the figures strip: a number, or what it needs, never an empty tile
   await expect(card.locator(".pfig dt")).toHaveText(["Typical cycle", "Variation", "Typical period", "Days logged", "Range covered"]);
@@ -135,7 +140,10 @@ test("the visit report leads the Report screen: figures, sentences, curves, a ca
 
   // choose what's included: notes (and the marked-taken counts) start off; the promise about the private day fields
   const inc = card.getByRole("group", { name: "Choose what's included" });
-  await expect(inc.locator(".consentopt > span:last-child")).toHaveText(["Symptom patterns", "Day-by-day calendar", "Cycle timeline", "Bleeding", "Trends", "Medicines and what I'm trying", "Days I marked them taken · starts off", "My questions for the visit", "My day notes · starts off"]);
+  await expect(inc.locator(".consentopt > span:last-child")).toHaveText(["Symptom patterns", "Day-by-day calendar", "Cycle timeline", "Bleeding", "Trends", "Sleep, movement and mood", "Lab values I typed", "Medicines and what I'm trying", "Days I marked them taken · starts off", "My questions for the visit", "My day notes · starts off", "Detail pages: 30-day tables and full lists", "Month-by-month pages · Pro"]); // no saved name in this log, so no name tick
+  const extra = inc.getByRole("group", { name: "Extra pages" });
+  await expect(extra.getByRole("checkbox")).toHaveCount(2);
+  for (const box of await inc.getByRole("checkbox", { name: /My name|Detail pages|Month-by-month/ }).all()) await expect(box).toHaveAttribute("aria-checked", "false");
   await expect(inc.getByRole("checkbox", { name: /My day notes/ })).toHaveAttribute("aria-checked", "false");
   await expect(inc.getByRole("checkbox", { name: /Days I marked them taken/ })).toHaveAttribute("aria-checked", "false");
   await expect(inc).toContainText("Never in this report: sex, pregnancy tests, the pill check, your own tags and feeling unwell.");
@@ -170,19 +178,52 @@ test("the visit report leads the Report screen: figures, sentences, curves, a ca
   expect(t).not.toContain("(SYMPTOM MAP)");
   expect(t).toContain("(HER DAY NOTES)");
   expect(t).toContain("(CYCLE LENGTHS)");
-  // with the calendar, trends, bleeding and notes off too, the file is one page
-  for (const name of ["Day-by-day calendar", "Trends", "Bleeding", /My day notes/]) await inc.getByRole("checkbox", { name }).click();
+  // with everything page 2 holds off too, the file is one page
+  const page2 = ["Day-by-day calendar", "Trends", "Bleeding", "Sleep, movement and mood", "Lab values I typed"];
+  for (const name of [...page2, /My day notes/]) await inc.getByRole("checkbox", { name }).click();
   const one = await download(page, card.getByRole("button", { name: /Download visit report/ }));
   expect(pdfPages(one.bytes)).toBe(1);
-  for (const name of ["Day-by-day calendar", "Trends", "Bleeding"]) await inc.getByRole("checkbox", { name }).click();
+  for (const name of [...page2, "Symptom patterns"]) await inc.getByRole("checkbox", { name }).click();
 
-  // the free Appointment PDF is still there, still one page, and the detailed report still sits under it
-  const free = page.locator(".pdfcard");
-  await expect(free.locator(".pdfin")).toHaveText("A one-page clinician summary, made on this device. Free, always.");
-  const freeFile = await download(page, free.getByRole("button", { name: /Download PDF/ }));
-  expect(freeFile.name).toMatch(/^solia-health-summary-/);
-  expect(pdfPages(freeFile.bytes)).toBe(1);
-  await expect(page.locator("#detailed-report")).toHaveAttribute("data-state", "on");
+  // what the old Appointment PDF held: sleep, movement and mood, lab values, and her name only when she ticks it
+  for (const s of ["Sleep, movement and mood", "Lab values I typed"]) await card.getByRole("button", { name: s, exact: true }).click();
+  await expect(card.locator('[data-sec="visit-report-daily"] .prep-lines li')).toHaveText([/^Sleep: /, /^Movement: /, /^Mood check-ins: /]);
+  await expect(card.locator('[data-sec="visit-report-labs"]')).toContainText(/No lab values|: /);
+  expect(text(full.bytes)).toContain("(SLEEP, MOVEMENT AND MOOD)");
+  expect(text(full.bytes)).toContain("(LAB VALUES SHE TYPED)");
+
+  // extra pages: the detail pages (free) and the month-by-month pages (Pro) show on the card first, then print after page 2
+  await extra.getByRole("checkbox", { name: /Detail pages/ }).click();
+  await extra.getByRole("checkbox", { name: /Month-by-month pages/ }).click();
+  for (const s of ["Tables: the last 30 days", "Month by month"]) { const b = card.getByRole("button", { name: s, exact: true }); await expect(b).toHaveAttribute("aria-expanded", "false"); await b.click(); }
+  await expect(card.locator('[data-sec="visit-report-tables"]')).toContainText("Shown as it prints.");
+  await expect(card.locator('[data-sec="visit-report-tables"] table').first()).toBeVisible();
+  await expect(card.locator('[data-sec="visit-report-monthly"]')).toContainText("Patterns worth discussing");
+  const more = await download(page, card.getByRole("button", { name: /Download visit report/ }));
+  expect(pdfPages(more.bytes)).toBeGreaterThan(2);
+  t = text(more.bytes);
+  for (const s of ["Visit report \xb7 more detail", "(TABLES: THE LAST 30 DAYS)", "(Symptoms, last 30 days)", "(Day score, last 30 days)", "(MONTH BY MONTH)", "(Symptoms by month)", "(Patterns worth discussing)", `Page 3 of ${pdfPages(more.bytes)} \xb7 Not a diagnosis`]) expect(t, s).toContain(s);
+  expect(t).not.toMatch(/Temperature rise|luteal|DEVICE READINGS/i); // nothing worked out from a connected device
+  expect(requests, "requests while the longer file was made").toEqual([]);
+  fs.writeFileSync("e2e/shots/visit-report-more.pdf", more.bytes);
+  await extra.getByRole("checkbox", { name: /Detail pages/ }).click();
+  await extra.getByRole("checkbox", { name: /Month-by-month pages/ }).click();
+
+  // questions: a suggested one (Pro) joins her saved list; a script she adds below rides into the report too
+  const qs = card.locator('[data-sec="visit-report-questions"]');
+  await card.getByRole("button", { name: "My questions for the visit", exact: true }).click();
+  const sug = qs.getByRole("group", { name: /Suggested from your log/ });
+  const firstQ = await sug.locator(".qsug li span").first().textContent();
+  expect(firstQ).toMatch(/\?$/);
+  await sug.getByRole("button", { name: /Add to my questions/ }).first().click();
+  await expect(page.locator(".qcard .qlist .qtext")).toHaveText([firstQ]);
+  await expect(qs.locator(".prep-lines li").first()).toHaveText(firstQ);
+  await expect(sug.locator(".qsug li").first()).toContainText("In your questions");
+  await page.locator(".scriptrow .sadd").last().click();
+  await expect(qs.locator(".prep-lines li")).toHaveCount(2);
+  await expect(qs.locator(".prep-lines li").last()).toHaveText("If we try something, how will we know in a few months whether it's working?");
+  await page.locator(".qcard").getByRole("button", { name: "Remove question 1" }).click();
+  await expect(qs.locator(".prep-lines li")).toHaveCount(1);
 
   // the ticks are not saved: leaving and coming back starts from the same state
   await gotoSegment(page, "Patterns");
@@ -206,14 +247,33 @@ test("without Pro the longer ranges are marked Pro and change nothing; Menopause
   await range.getByRole("button", { name: "1 month" }).click();
   await expect(free).toHaveAttribute("data-range", "1");
   await expect(free.locator(".prep-covers")).toContainText(/days logged of (28|29|30|31)$/);
-  // the marked-taken counts are part of the Pro detailed report: not offered here
-  await expect(free.getByRole("checkbox", { name: /Days I marked them taken/ })).toHaveCount(0);
+  // the marked-taken counts, the month-by-month pages and the suggested questions are Pro: not offered here
+  await expect(free.getByRole("checkbox", { name: /Days I marked them taken|Month-by-month/ })).toHaveCount(0);
+  await expect(free.getByRole("checkbox", { name: /Sleep, movement and mood|Lab values I typed/ })).toHaveCount(2);
+  await expect(free.locator(".prep-lead")).toContainText("The 1-month and 3-month report is free, always.");
   await expect(free.getByRole("checkbox", { name: /My day notes/ })).toHaveAttribute("aria-checked", "false");
   const file = await download(page, free.getByRole("button", { name: /Download visit report/ }));
   expect(pdfPages(file.bytes)).toBe(2);
 
-  // with Pro and a seven-month log: every range, flow by period day, and the marked-taken tick
+  // with Pro, a seven-month log, a name, lab values, meal notes and a saved write-up: every extra page is on offer, and
+  // the AI write-up changes the "what you logged yourself" line while it is in
   const on = page.locator("#dg-visit-on");
+  await expect(on.getByRole("group", { name: "Extra pages" }).locator(".consentopt > span:last-child")).toHaveText(["Detail pages: 30-day tables and full lists", "My meal notes, as counts · starts off", "Month-by-month pages · Pro", "The AI write-up · starts off"]);
+  await expect(on).toContainText("Everything here is what you logged yourself. It describes your log; it is not a diagnosis.");
+  await on.getByRole("checkbox", { name: /The AI write-up/ }).click();
+  await expect(on).toContainText("Apart from the AI write-up, everything here is what you logged yourself.");
+  await expect(on).toContainText("Your saved write-up goes on its own page, marked as written by the AI.");
+  const ai = text((await download(page, on.getByRole("button", { name: /Download visit report/ }))).bytes);
+  expect(ai).toContain("(SOLIA HEALTH'S AI WRITE-UP)");
+  expect(ai).toContain("Written by the AI from the counts she chose to send.");
+  await on.getByRole("checkbox", { name: /The AI write-up/ }).click();
+  // her name: off to start, on the top line only while ticked
+  expect(ai).not.toContain("Maya");
+  await on.getByRole("checkbox", { name: /My name at the top/ }).click();
+  await expect(on).toContainText("Your first name is on the top line of the PDF.");
+  expect(text((await download(page, on.getByRole("button", { name: /Download visit report/ }))).bytes)).toContain("Maya");
+  await on.getByRole("checkbox", { name: /My name at the top/ }).click();
+  // every range, flow by period day, and the marked-taken tick
   await on.getByRole("group", { name: "Time covered" }).getByRole("button", { name: "6 months" }).click();
   await expect(on).toHaveAttribute("data-range", "6");
   await on.getByRole("button", { name: "Cycle timeline", exact: true }).click();
@@ -233,7 +293,7 @@ test("without Pro the longer ranges are marked Pro and change nothing; Menopause
   await expect(meno.locator(".pfig dt")).toHaveText(["Most logged", "Days logged", "Range covered"]);
   await expect(meno.getByRole("button", { name: "Cycle timeline", exact: true })).toHaveCount(0);
   await expect(meno.getByRole("button", { name: "Bleeding", exact: true })).toHaveCount(0);
-  await expect(meno.locator(".consentopt > span:last-child")).toHaveText(["Symptom patterns", "Day-by-day calendar", "Trends", "Medicines and what I'm trying", "Days I marked them taken · starts off", "My questions for the visit", "My day notes · starts off"]);
+  await expect(meno.locator(".consentopt > span:last-child")).toHaveText(["Symptom patterns", "Day-by-day calendar", "Trends", "Sleep, movement and mood", "Lab values I typed", "Medicines and what I'm trying", "Days I marked them taken · starts off", "My questions for the visit", "My day notes · starts off", "Month-by-month pages · Pro"]);
   await expect(meno.getByRole("button", { name: "Symptom map", exact: true })).toHaveAttribute("aria-expanded", "true");
   await expect(meno.locator(".pcurve-svg")).toHaveCount(0);
   await expect(meno.locator(".pcal-day.start, .pcal-day .pcal-flow")).toHaveCount(0);

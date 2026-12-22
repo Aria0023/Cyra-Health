@@ -77,17 +77,15 @@ test("S2: the card right under Quick log; Looks right confirms without writing a
   expect(await marks.allTextContents()).toContainEqual(expect.stringMatching(/^Temperature rise seen · day 15/));
   await expect(page.getByRole("button", { name: "How the temperature rise is read" })).toBeVisible();
   expect(await page.locator(".cyclespage").textContent()).not.toMatch(/contracept/i); // My Cycle: the TTC line is not shown
-  // Patterns → Report: the preview shows the table and the PDF is still one page
+  // Patterns → Report: the visit report is the one doctor file, and nothing worked out from the connected device is in
+  // it (2026-12-22: the old clinician summary's temperature-rise table was not carried over; the Cycles screen keeps it)
   await gotoTab(page, "Patterns");
   await gotoSegment(page, "Report");
-  await expect(page.locator(".cstable")).toBeVisible();
-  expect(await page.locator(".cstable tbody tr").count()).toBeGreaterThan(0);
-  await expect(page.locator(".cstable")).toContainText(/seen, day 15/);
-  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Download PDF/ }).click()]);
+  await expect(page.locator(".cstable")).toHaveCount(0);
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Download visit report/ }).click()]);
   const bytes = fs.readFileSync(await dl.path());
-  expect(pdfPages(bytes)).toBe(1);
-  fs.mkdirSync("e2e/shots", { recursive: true });
-  fs.writeFileSync("e2e/shots/clinician-summary-table.pdf", bytes);
+  expect(pdfPages(bytes)).toBe(2);
+  expect(bytes.toString("latin1")).not.toMatch(/Temperature rise|luteal|Auto-tracked|HRV|Resting heart/i);
 });
 
 test("S2: Trying to conceive shows the contraception line once under the cycles list", async ({ page }) => {
@@ -119,7 +117,7 @@ test("S2 shots: the card in Soft light, Clear dark and Journal light", async ({ 
   await page.locator(".cyclespage").screenshot({ path: "e2e/shots/cycles-markers-journal-light.png" });
   await gotoTab(page, "Patterns"); await gotoSegment(page, "Report");
   await expect(page.locator(".toast.show")).toHaveCount(0, { timeout: 12_000 });
-  await page.locator(".cspreview").first().screenshot({ path: "e2e/shots/report-preview-table.png" });
+  await page.locator("#visit-report").screenshot({ path: "e2e/shots/report-visit-journal-light.png" });
   await gotoYou(page, "Devices & reminders");
   await page.locator("#you-sources").getByRole("button", { name: "How this is going" }).click();
   await page.locator("#you-sources").screenshot({ path: "e2e/shots/data-sources-journal-light.png" });

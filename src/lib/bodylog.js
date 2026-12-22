@@ -174,7 +174,7 @@ export const unitsOf = (prefs, locale) => { const p = cleanBodyPrefs(prefs), d =
    A light note: which meal, what it was mostly, whether she ate late and how her energy felt after.
    No scores, no targets, no "good" or "bad" food, and no photo is ever stored. Foods, portion words and calorie ranges
    appear only as `est`, an estimate she saved from a photo with Meal photos on (lib/mealPhoto.js); nothing else reads it:
-   mealCounts, the patterns, the AI summary and the appointment PDF use the fixed chips only. */
+   mealCounts, the patterns, the AI summary and the visit report use the fixed chips only. */
 export const MEAL_SLOTS = Object.freeze([
   Object.freeze({ id: "breakfast", label: "Breakfast" }),
   Object.freeze({ id: "lunch", label: "Lunch" }),

@@ -4234,3 +4234,33 @@ you log" needs no new category.
 - The legal pages need no change: privacy.html already says history brought from another app is read on the device.
   Confirm that reading a due date from the download, on the device and only when she asks, needs no further notice.
 
+## 2026-12-22: the visit report replaces the Appointment PDF and the Detailed report
+
+**What changed.** Patterns → Report makes one file, the visit report (`src/lib/providerReport.js`,
+`components/ProviderReport.jsx`). The Appointment PDF card and the Pro Detailed report card are gone; what they held is
+in the visit report as sections and ticks (spec §3.5j-4). No new data is read, nothing new is stored, and no request
+is made to build the file (`e2e/visit-report.spec.mjs` counts requests while it is made).
+
+**Claims checked against the build.**
+- "Made on this device. Nothing is sent to make it, and it leaves your device only if you share the file yourself."
+  Still true with every extra page ticked: the saved AI write-up is copied from the device, not fetched.
+- "Everything here is what you logged yourself." would be false with the AI write-up in, so with that tick the card
+  says "Apart from the AI write-up, everything here is what you logged yourself. …" instead.
+- "Never in this report: sex, pregnancy tests, the pill check, your own tags and feeling unwell." Unit-tested with every
+  tick on (`providerReport.test.mjs` "the promises hold with every tick on").
+- "Readings from a connected device are never put in a file" and `filesSentence`'s "never include readings Solia Health
+  gets from a connected watch, ring or health app". The old clinician summary could print a cycle table worked out
+  from a ring's or watch's temperature nights (rise day, luteal length) and a skipped-nights line. That table is NOT
+  carried into the visit report, so both sentences hold on the stricter reading. **Owner decision wanted:** if that
+  table should come back, the two sentences need new wording first.
+- "The 1-month and 3-month report is free, always." `FREE_RANGES` is [1, 3]; `pdfExport` is free; exports stay open
+  after the free week (`lib/trial.js`).
+
+**Sentences reworded (same meaning, new file name).** `consentDetails` li2: "an appointment PDF" → "a visit report".
+`filesSentence`: "like your appointment PDF" → "like your visit report". Day-note hint: "It goes into your visit report
+only if you tick My day notes; Solia Health never sends it anywhere." Meal notes: "optional counts in your visit
+report". None is weaker than before.
+
+### For counsel
+- The legal pages name no file by "appointment PDF" that this changes; confirm on review.
+

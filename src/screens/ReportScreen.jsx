@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { fmt, localDay, lensLabel, addDays } from "../lib/engine.js";
+import { fmt, localDay, lensLabel } from "../lib/engine.js";
 import { FAMILIES, SYM_FAMILY, famVar } from "../lib/constants.js";
 import { strongMeterWord } from "../lib/appearance.js";
 import { copyText } from "../lib/clipboard.js";
@@ -7,16 +7,8 @@ import Icon from "../components/Icon.jsx";
 import Details from "../components/Details.jsx";
 import { FertilityFinding } from "../components/FertilitySummary.jsx";
 import { fertSummary } from "../lib/fertility.js";
-import { PdfDoc } from "../lib/pdf.js";
-import { visitTexts, FILE_WARNING, GATE_EMPTY, LOSSY_LINE, SAME_NUMBERS, limitLine } from "../lib/visitReport.js";
-import { fitSummary, summaryPdf, summaryTexts, pdfAccent, QUESTIONS_MAX, QUESTION_LEN, addQuestion, removeQuestion } from "../lib/clinicianSummary.js";
-import ClinicianPreview from "../components/ClinicianPreview.jsx";
-import { pdfLossy } from "../lib/potsReport.js";
-import { saveFile } from "../lib/files.js";
-import { isNative } from "../lib/native.js";
+import { QUESTIONS_MAX, QUESTION_LEN, addQuestion, removeQuestion } from "../lib/visitQuestions.js";
 import { can } from "../lib/plan.js";
-import { CheckRow } from "../components/pots/StandSafety.jsx";
-import { t } from "../lib/i18n.js";
 
 /* Cycle & Peri — Report, "What to tell your doctor": plain-language findings,
    what they might mean, verbatim scripts, send-ahead email, and the collapsed
@@ -28,15 +20,11 @@ import { t } from "../lib/i18n.js";
    to Today, findings lead with the count and meters carry the 60% / 80% threshold ticks,
    the email can take up to three of the scripts, and the text leaves by email, clipboard,
    the browser's print dialog or the OS share sheet — Cyra itself still sends nothing.
-   Local-first L9: section 4 opens with the Appointment PDF card. The file is built on this device by
-   lib/visitReport.js (visitModel from App's buildVisit, drawn with the statically bundled PdfDoc, so
-   nothing is fetched) and handed to a browser download or the phone share sheet by lib/files.js, the
-   same path as the POTS report. Her day notes go in only while "Include my notes" is ticked (UI state,
-   unticked on every visit, never saved); her picked questions ride along in the email and the PDF. The
-   PDF is untagged, so this page is its accessible version: "The numbers behind this" carries the same
-   cycle table, day-score sentence and (when ticked) notes, and the symptom table reads the same model.
-   2026-12-03: `detailCard` (App.jsx: components/DetailedReportCard.jsx, the Pro "Detailed report") sits under the free
-   Appointment PDF and its questions. The free card, its file and its wording are unchanged. */
+   The doctor report (2026-12-22): `visitCard` (App.jsx: components/ProviderReport.jsx, drawn by lib/providerReport.js)
+   is the one file this page makes. It replaced the free "Appointment PDF" card and the Pro "Detailed report" card, and
+   carries what both held. The scripts she picks under "What to say out loud" go to the email and to that report's
+   questions; her own saved questions sit in the card under it. `buildVisit` (lib/visitReport.js visitModel, the last
+   30 days) stays as the one source of this page's comparison numbers, cycle table and day-score sentence. */
 
 // Each family's colour as its CSS variable (--fam-*, vizVars): tint(), the meters, the meaning rails and the table bars follow light or dark.
 const FAM = Object.fromEntries(FAMILIES.map((f) => [f.id, { ...f, color: famVar(f.id) }]));
@@ -104,23 +92,13 @@ function Meter({ color, any, strong, mounted }) {
 
 const Sec = ({ n, children }) => <p className="rsec"><span className="rnum">{n}</span><span>{children}</span></p>;
 
-export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, showTable, setShowTable, potsOn = false, todayIso = localDay(), appt = null, daysUntil = () => 0, goTab = () => {}, setShowAppts = () => {}, scoreOn = () => null, scoreColor = () => "var(--primary)", scheme = "light", lens6 = null, fert = null, buildVisit = null, pdfLeft = null, onPdfMade = () => {}, pdfLimit = null, onHandoff = null, mealsK = 0, buildSummary = null, hasName = false, accentHex = null, questions = [], setQuestions = () => {}, aiWriteUp = null, detailCard = null, visitCard = null }) {
+export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, showTable, setShowTable, potsOn = false, todayIso = localDay(), appt = null, daysUntil = () => 0, goTab = () => {}, setShowAppts = () => {}, scoreOn = () => null, scoreColor = () => "var(--primary)", scheme = "light", lens6 = null, fert = null, buildVisit = null, onHandoff = null, questions = [], setQuestions = () => {}, visitCard = null }) {
   const n = ins.last30.length; // days logged in the last 30 calendar days
   // The last 6 cycle lengths, each marked when she left it out of predictions (L5): the spread still counts every one.
   const lensList = lens6 || ins.lens.map((len) => ({ len, excluded: false }));
   const [picked, setPicked] = useState([]); // indices of scripts going into the email (max PICK_MAX)
   const [copied, setCopied] = useState(null); // index of the script whose Copy just landed
   const [mounted, setMounted] = useState(false); // flips once so the meters grow from 0
-  const [withNotes, setWithNotes] = useState(false); // "Include my notes" (L9): UI only, unticked on every visit, never saved
-  const [withMeals, setWithMeals] = useState(false); // "Include meal notes" (only offered while Meal notes is on and she has some): UI only, never saved
-  const [busy, setBusy] = useState(false); // a PDF is being made or shared
-  // Doctor report v2: "Include my name", "Add the detailed pages" and "Include the AI write-up" are UI only, off on every visit,
-  // never saved. Notes, meal notes and the AI write-up live in the detailed pages, so ticking one of them adds those pages and
-  // unticking the pages unticks them.
-  const [withName, setWithName] = useState(false);
-  const [withDetail, setWithDetail] = useState(false);
-  const [withAi, setWithAi] = useState(false);
-  const [bigPreview, setBigPreview] = useState(false);
   const [draftQ, setDraftQ] = useState("");
   const copyTimer = useRef(null);
   useEffect(() => { setMounted(true); return () => clearTimeout(copyTimer.current); }, []);
@@ -168,12 +146,9 @@ export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, 
   ];
   const togglePick = (i) => setPicked((p) => (p.includes(i) ? p.filter((x) => x !== i) : p.length >= PICK_MAX ? p : [...p, i]));
   const pickedScripts = picked.slice().sort((a, b) => a - b).map((i) => scripts[i]).filter(Boolean);
-  // The appointment PDF's model (L9): the picked questions and, while ticked, her notes. It is also the one source of the
-  // comparison numbers on this page (prevFor), so the screen and the file cannot drift.
-  const visit = buildVisit ? buildVisit({ questions: pickedScripts, includeNotes: withNotes, includeMeals: mealsK > 0 && withMeals, includeName: withName }) : null;
-  // Page 1 (doctor report v2): her questions first, then the suggestions she added; trimmed to one page by a dry run.
-  const summary = buildSummary ? fitSummary(buildSummary({ includeName: withName, appendix: withDetail, picked: pickedScripts }), PdfDoc, accentHex) : null;
-  const accent = pdfAccent(accentHex);
+  // The last-30-days model (lib/visitReport.js): the one source of the comparison numbers on this page (prevFor), the
+  // cycle table and the day-score sentence, and of the visit report's "Detail pages".
+  const visit = buildVisit ? buildVisit() : null;
   const prevFor = (c) => (visit && visit.symptoms.prevOk ? visit.symptoms.prevDays[c.id] ?? 0 : null);
   const email = buildEmail(pickedScripts);
   const emailText = `Subject: ${email.subject}\n\n${email.body}`;
@@ -187,98 +162,17 @@ export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, 
   const logToday = () => goTab("today");
   const apptIn = appt ? daysUntil(appt.date) : null;
 
-  // ---- the appointment PDF (L9): made on this device, handed over by lib/files.js, counted only if plan.js ever sets a limit ----
-  const limitHit = pdfLeft !== null && pdfLeft <= 0;
-  const canMake = !!visit && (visit.enough || !!summary?.enough);
-  // The OS share sheet with the file itself (web browsers that can share files); the phone's "Share PDF…" already does this.
-  const fileShare = !isNative() && typeof navigator !== "undefined" && typeof File === "function" && !!navigator.canShare?.({ files: [new File([""], "x.pdf", { type: "application/pdf" })] });
-  const sharePdf = async () => {
-    if (busy || !visit || !canMake || limitHit) return;
-    onHandoff?.();
-    setBusy(true);
-    try {
-      const data = summaryPdf({ summary, visit: withDetail ? visit : null, ai: withDetail && withAi ? aiWriteUp : null, accentHex }, PdfDoc);
-      await navigator.share({ title: "Solia Health report", files: [new File([data], summary.files.pdf, { type: "application/pdf" })] });
-      onPdfMade();
-    } catch (e) { if (e?.name !== "AbortError") ping("Couldn't open the share sheet. Use Download PDF instead"); } finally { setBusy(false); }
-  };
-  const setDetail = (on) => { setWithDetail(on); if (!on) { setWithNotes(false); setWithMeals(false); setWithAi(false); } };
-  const tickInDetail = (on, set) => () => { set(!on); if (!on) setWithDetail(true); };
   const qList = Array.isArray(questions) ? questions : [];
   const addQ = () => {
     const r = addQuestion(qList, draftQ);
-    if (!r.ok) { ping(r.why === "full" ? `Page 1 holds ${QUESTIONS_MAX} questions. Remove one to add another` : r.why === "same" ? "That question is already on your list" : "Type a question first"); return; }
+    if (!r.ok) { ping(r.why === "full" ? `The list holds ${QUESTIONS_MAX} questions. Remove one to add another` : r.why === "same" ? "That question is already on your list" : "Type a question first"); return; }
     setQuestions(r.list); setDraftQ(""); ping("Question saved on this device");
   };
-  const firstOfNextMonth = `${addDays(`${todayIso.slice(0, 7)}-01`, 32).slice(0, 7)}-01`; // for limitLine, only if a limit is ever set
-  const makePdf = async () => {
-    if (busy || !visit || !canMake || limitHit) return;
-    onHandoff?.(); // L10: the share sheet / download this tap opens must not lock the app on its own hide
-    setBusy(true);
-    try {
-      const data = summaryPdf({ summary, visit: withDetail ? visit : null, ai: withDetail && withAi ? aiWriteUp : null, accentHex }, PdfDoc);
-      const r = await saveFile({ name: visit.files.pdf, data, mime: "application/pdf", title: "Solia Health report", onReady: () => ping("PDF ready. Choose where to send it") });
-      if (r !== "cancelled") onPdfMade();
-      if (r === "downloaded") ping("PDF downloaded. It's in your browser's downloads");
-    } catch (e) { ping(e?.message || "Couldn't make the PDF"); } finally { setBusy(false); }
-  };
-  const pdfAttrs = !visit || !canMake ? { "aria-disabled": "true", "aria-describedby": "pdf-gate" } : limitHit ? { "aria-disabled": "true", "aria-describedby": "pdf-limit" } : busy ? { "aria-disabled": "true" } : {};
-  const notesK = visit ? visit.notesInWindow : 0;
-  const lossy = visitTexts(visit).some(pdfLossy) || summaryTexts(summary).some(pdfLossy) || (withDetail && withAi && aiWriteUp && pdfLossy(aiWriteUp.writeup));
-  const pdfCard = visit && summary && can("pdfExport") && (
-    <section className="pdfcard" aria-labelledby="pdf-h">
-      <div className="pdfhead">
-        <Icon name="file" size={20} className="pdfico" />
-        <div>
-          <h2 className="pdftitle" id="pdf-h">Appointment PDF</h2>
-          <p className="pdfin">A one-page clinician summary, made on this device. Free, always.</p>
-        </div>
-      </div>
-      <div className={`csscroll${bigPreview ? " big" : ""}`} {...(bigPreview ? { tabIndex: 0, role: "region", "aria-label": "Page 1 preview, full size" } : {})}>
-        <ClinicianPreview model={summary} accent={accent} big={bigPreview} />
-      </div>
-      <button type="button" className="linkbtn cszoom" aria-pressed={bigPreview} onClick={() => setBigPreview((v) => !v)}>{bigPreview ? "Fit the preview to the screen" : "See page 1 full size"}</button>
-      <div className="routes">
-        <button type="button" className="route primary" {...pdfAttrs} onClick={makePdf}>{isNative() ? "Share PDF…" : "Download PDF"}<span>made on this device</span></button>
-        {fileShare && <button type="button" className="route" {...pdfAttrs} onClick={sharePdf}>Share…<span>the PDF, to Messages, Mail or a portal</span></button>}
-      </div>
-      {!canMake && <p className="hint pdfnote" id="pdf-gate">{GATE_EMPTY}</p>}
-      {canMake && limitHit && <p className="hint pdfnote" id="pdf-limit">{limitLine(pdfLimit, firstOfNextMonth)}</p>}
-      <div className="pdfopts" role="group" aria-label="What goes in the PDF">
-        {hasName && <CheckRow on={withName} onToggle={() => setWithName((v) => !v)}>Include my name</CheckRow>}
-        <CheckRow on={withDetail} onToggle={() => setDetail(!withDetail)}>Add the detailed pages</CheckRow>
-        <p className="hint pdfnote">{withDetail ? `Page 2 on: every symptom and lab value, the 30-day tables and day ratings.` : "Off: the PDF is page 1 only."}</p>
-        {notesK > 0 && (
-          <>
-            <CheckRow on={withNotes} onToggle={tickInDetail(withNotes, setWithNotes)}>Include my notes</CheckRow>
-            <p className="hint pdfnote">{withNotes ? `${notesK} day note${notesK === 1 ? "" : "s"} in these 30 days will be in the PDF, in the detailed pages.` : `${notesK} day note${notesK === 1 ? "" : "s"} in these 30 days. They go in only while this is ticked.`}</p>
-          </>
-        )}
-        {mealsK > 0 && (
-          <>
-            <CheckRow on={withMeals} onToggle={tickInDetail(withMeals, setWithMeals)}>{t("report.includeMealNotes")}</CheckRow>
-            <p className="hint pdfnote">{withMeals ? t("report.mealNotesIn", { count: mealsK }) : t("report.mealNotesOut", { count: mealsK })}</p>
-          </>
-        )}
-        {aiWriteUp && (
-          <>
-            <CheckRow on={withAi} onToggle={tickInDetail(withAi, setWithAi)}>Include the AI write-up</CheckRow>
-            <p className="hint pdfnote">{withAi ? "Your saved write-up goes on its own page, marked as written by the AI. Nothing is sent to make the PDF." : "Your saved AI write-up stays out of the PDF unless this is ticked."}</p>
-          </>
-        )}
-      </div>
-      {lossy && <p className="hint pdfnote">{LOSSY_LINE}</p>}
-      <p className="hint pdfnote">{FILE_WARNING}</p>
-      {canMake && <Details label="What's in it"><p>Page 1: your cycles, top symptoms, What I'm trying with before and since counts, lab values you typed, sleep, movement and mood, and your questions.{withName ? " Your name is at the top." : " No name unless you tick Include my name."}</p>{withDetail && visit.contents && <p>Detailed pages: {visit.contents.replace(/^In it: /, "")}</p>}</Details>}
-      {canMake && <Details label="Where the numbers come from"><p className="rfoot pdfacc">{SAME_NUMBERS}</p></Details>}
-    </section>
-  );
-
-  // Her own questions for page 1 (persisted `visitQuestions`, in backups). Her words only: Solia Health suggests none here.
-  const qCard = summary && can("pdfExport") && (
+  // Her own questions for the visit report (persisted `visitQuestions`, in backups). Her words only: Solia Health suggests none here.
+  const qCard = can("pdfExport") && (
     <section className="qcard" aria-labelledby="q-h">
       <h2 className="qtitle" id="q-h">Questions for my visit</h2>
-      <p className="hint">Type what you want to ask. They print on page 1 and stay on this device (and in your backups).</p>
+      <p className="hint">Type what you want to ask. They print in your visit report, from page 1, and stay on this device (and in your backups).</p>
       {qList.length > 0 && (
         <ol className="qlist">
           {qList.map((q, i) => (
@@ -296,7 +190,7 @@ export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, 
             <button type="button" className="ghostbtn qsave" onClick={addQ}>Add question</button>
           </div>
         </div>
-      ) : <p className="hint">That's {QUESTIONS_MAX} questions, as many as page 1 holds. Remove one to add another.</p>}
+      ) : <p className="hint">That's {QUESTIONS_MAX} questions, as many as the list holds. Remove one to add another.</p>}
     </section>
   );
 
@@ -325,12 +219,10 @@ export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, 
           : <button type="button" className="linkbtn" onClick={openAppts}>Add your appointment date</button>}
       </p>
       <p className="hint">Your last 30 days, in a few clear sentences for your doctor.</p>
-      {/* The visit report (components/ProviderReport.jsx): figures and charts she can open, and their two-page PDF. */}
-      {visitCard}
-      {pdfCard}
+      {/* The visit report (components/ProviderReport.jsx): figures and charts she can open, and their PDF. The scripts
+          she adds below ride into its questions. */}
+      {typeof visitCard === "function" ? visitCard({ picked: pickedScripts }) : visitCard}
       {qCard}
-      {/* The detailed report (Pro; components/DetailedReportCard.jsx), under the free PDF and its questions. */}
-      {detailCard}
 
       {/* Cover: how much of the window is logged, as a number and a 30-day strip (decorative twin) tinted by each
           day's score on the stage ramp — the same colour the calendar gives that day. */}
@@ -446,7 +338,7 @@ export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, 
                 </tr>
               );
             })}</tbody></table>
-          {/* L9: the same cycle table, day-score sentence and (when ticked) notes as the appointment PDF — this page is its accessible version. */}
+          {/* The same cycle table and day-score sentence as the visit report's "Detail pages". */}
           {visit && visit.cycles.rows.length > 0 && (
             <table className="rtab"><caption className="rcap">Recent cycles</caption>
               <thead><tr>{visit.cycles.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -455,18 +347,6 @@ export default function ReportScreen({ ins, stage, stageName, buildEmail, ping, 
           )}
           {ins.variability != null && <p className="rfoot">Cycle lengths: {lensList.map(lensLabel).join(", ")} days ({ins.variability}-day spread).</p>}
           {visit && <p className="rfoot">Day score (0–100, higher is a better day): {visit.trend.sentence}</p>}
-          {visit && withNotes && visit.notes.length > 0 && (
-            <>
-              <p className="rcap">My day notes</p>
-              <ul className="rnotes">{visit.notes.map(({ iso, text }) => <li key={iso}><b>{fmt(iso)}</b> {text}</li>)}</ul>
-            </>
-          )}
-          {visit && visit.meals && (
-            <>
-              <p className="rcap">{t("report.mealNotes")}</p>
-              <ul className="rnotes rmeals">{visit.meals.map((l) => <li key={l}>{l}</li>)}</ul>
-            </>
-          )}
           <p className="rfoot">Logged daily by you. Observations, not diagnoses.</p>
         </div>
       )}

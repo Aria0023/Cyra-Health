@@ -2,7 +2,8 @@
    - Patterns → Report with every section open, a cycle, a cycle day on a curve and a calendar day picked, in Soft
      and Clear;
    - the card without Pro, with Pro and for Menopause (the dev gallery) in all nine styles.
-   Every control on the card is checked at 44px. */
+   Every extra page on offer is ticked first, so the detail pages, the month-by-month pages (Pro) and the AI write-up
+   are on the card when it is audited. Every control on the card is checked at 44px. */
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { register } from "./lib/onboard.mjs";
@@ -24,6 +25,8 @@ const targets = async (page, sel, name) => {
   expect(small, `${name}: targets under 44px`).toEqual([]);
 };
 const openAll = async (card) => {
+  // every extra page on offer, ticked, so its block (tables, lists) is on the card and audited too
+  for (const b of await card.getByRole("group", { name: "Extra pages" }).getByRole("checkbox").all()) if ((await b.getAttribute("aria-checked")) !== "true") await b.click();
   for (const b of await card.locator(".prep-sech button").all()) if ((await b.getAttribute("aria-expanded")) !== "true") await b.click();
   if (await card.locator(".ptl-row").count()) await card.locator(".ptl-row").first().click();
   if (await card.locator(".pmap-row").count()) await card.locator(".pmap-row").first().click();
