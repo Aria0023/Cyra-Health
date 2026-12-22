@@ -173,7 +173,7 @@ export default function HomeScreen({
       <div className="homehero" data-kind={hero.kind} data-len={String(hero.center).length > 7 ? "long" : String(hero.center).length > 6 ? "mid" : undefined}>
         <p className="eyebrow homedate">{dateEyebrow(todayIso)}</p>
         <h1 className="greet">{greeting(hour)}{acct.name ? `, ${acct.name}` : ""}.</h1>
-        <div className="herofig">
+        <div className={`herofig${wheel ? " herofig-wheel" : ""}`}>
           <svg className="heroblob" viewBox="0 0 320 260" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
             <path className="heroblob-a" d="M150 22c38-6 82 6 106 36s26 74 6 108-58 62-102 66-86-14-106-48S34 106 56 74s56-46 94-52z" />
             <path className="heroblob-b" d="M234 34c26 4 50 24 54 50s-10 50-32 60-50 4-62-16-12-46 0-66 18-32 40-28z" />

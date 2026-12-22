@@ -3,7 +3,7 @@
    @fontsource-variable/fraunces and /karla), so this stylesheet loads nothing from
    another server. The bundled faces are named 'Fraunces Variable' and 'Karla Variable';
    plain 'Fraunces' / 'Karla' stay listed as fallbacks for a locally installed copy. */
-import { SCHEME_TOKENS, MONO_PALETTE_KEYS, STYLE_SHAPE, STYLE_SKINS, SHOP_HUES, shopHueTokens } from "./lib/constants.js";
+import { SCHEME_TOKENS, MONO_PALETTE_KEYS, STYLE_SHAPE, STYLE_SKINS, SHOP_HUES, shopHueTokens, WHEEL_LEAN } from "./lib/constants.js";
 import { tokenDecls } from "./lib/appearance.js";
 
 /* Styles (Solia Mono, then skins 2026-11-02): lib/constants.js STYLE_SHAPE + STYLE_SKINS. The palette tokens arrive inline
@@ -1296,24 +1296,53 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .heroring { position:relative; flex:none; width:176px; }
 .heroring .ringwrap { border-radius:50%; background:radial-gradient(circle, var(--card) 0 61%, transparent 62%); box-shadow:0 18px 40px -22px color-mix(in srgb, var(--primary) 70%, transparent); }
 .heroring .ringmid b { font-size:40px; font-weight:520; letter-spacing:-.015em; }
-/* The cycle wheel (2026-12-21, components/CycleWheel.jsx): the hero ring with one slice per cycle day. Period and
-   fertile colours are the Calendar's (--primary, --accent); each kind also has its own shape. */
-.heroring.herowheel { width:204px; }
+/* The cycle wheel (2026-12-21; the phase ribbon 2026-12-22, components/CycleWheel.jsx): the hero ring, one continuous
+   ribbon whose colour follows the estimated phase. --cw-* are hero colours made from the style's own --primary and
+   --accent (a cool and a warm lean for the two in-between phases); they are not data-viz colours. Period and fertile
+   keep the Calendar's colours (--primary, --accent) and each kind also has its own shape outside the ribbon. */
+.herofig.herofig-wheel { width:min(100%, 320px); height:auto; margin-top:0; grid-template-columns:minmax(0, 1fr); }
+.herofig-wheel .heroblob { inset:6% 0; height:88%; }
+.heroring.herowheel { width:300px; max-width:100%; flex:0 1 300px;
+  --cw-men:var(--primary); --cw-fer:var(--accent);
+  --cw-fol:color-mix(in srgb, var(--primary) 46%, ${WHEEL_LEAN.cool}); --cw-lut:color-mix(in srgb, var(--accent) 46%, ${WHEEL_LEAN.warm}); }
+.cy[data-style="mono"] .heroring.herowheel, .cy[data-style="clear"] .heroring.herowheel, .cy[data-style="journal"] .heroring.herowheel {
+  --cw-fol:color-mix(in srgb, var(--primary) 55%, var(--card)); --cw-lut:color-mix(in srgb, var(--accent) 55%, var(--card)); }
 .herowheel .cw-dial { cursor:pointer; -webkit-tap-highlight-color:transparent; }
-.herowheel .cw-dial:focus-visible { outline:3px solid var(--primary); outline-offset:5px; }
-.herowheel .ringwrap { background:radial-gradient(circle, var(--card) 0 55%, transparent 56%); }
+.herowheel .cw-dial:focus-visible { outline:3px solid var(--primary); outline-offset:-2px; }
+.herowheel .ringwrap { background:none; box-shadow:none; }
 .cw-seg { stroke-linecap:butt; }
-.cw-track { stroke:color-mix(in srgb, var(--primary) 26%, var(--card)); }
-.cw-track.is-future { stroke:color-mix(in srgb, var(--ink) 11%, var(--card)); }
-.cw-period { stroke:var(--primary); }
-.cw-fertile { stroke:var(--accent); }
-.cw-predicted { stroke:var(--primary); stroke-dasharray:2 2.4; }
+.cw-groove { stroke:color-mix(in srgb, var(--card) 62%, transparent); }
+.cw-glass-a { stop-color:var(--card); } .cw-glass-b { stop-color:color-mix(in srgb, var(--primary) 9%, var(--card)); }
+.cw-shadow { flood-color:var(--primary); flood-opacity:.26; }
+.cy[data-scheme="dark"] .cw-shadow { flood-color:${WHEEL_LEAN.shade}; flood-opacity:.5; }
+.cw-glow { opacity:.5; } .cy[data-scheme="dark"] .cw-glow { opacity:.7; }
+.cy[data-style="clear"] .cw-glow, .cy[data-style="mono"] .cw-glow { opacity:.22; }
+.cw-ahead { opacity:.26; }
+.cw-predtrack { stroke:color-mix(in srgb, var(--primary) 16%, var(--card)); }
+.cw-predicted { stroke:var(--primary); stroke-dasharray:2.2 2.8; }
+.cw-mark-period { stroke:var(--primary); }
+.cw-mark-fertile { stroke:var(--accent); stroke-dasharray:.1 5.4; }
+.cw-ovu { fill:var(--card); stroke:var(--accent); stroke-width:2.4; }
 .cw-dot { fill:var(--soft); }
+.cw-num { font-family:var(--ff-body); font-size:8.5px; font-weight:700; fill:var(--soft); font-variant-numeric:tabular-nums; }
+.cw-lab { font-family:var(--ff-body); font-size:8.6px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; fill:var(--soft); }
+.cw-lab-menstrual { fill:var(--primary); } .cw-lab-fertile { fill:var(--accent); }
+.cw-tag { font-family:var(--ff-body); font-size:9px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; fill:var(--ink); }
+.cw-halo { fill:var(--primary); opacity:.24; transform-box:fill-box; transform-origin:center; animation:cw-breathe 3.2s ease-in-out infinite; }
 .cw-today { fill:var(--card); stroke:var(--ink); stroke-width:3; }
-.cw-sel { stroke:var(--ink); }
+.cw-sel path { stroke:var(--ink); }
+.cw-shimmer { stroke:${WHEEL_LEAN.shine}; opacity:0; stroke-dasharray:9 100; stroke-dashoffset:9; animation:cw-shimmer 6.5s linear 1.2s infinite; mix-blend-mode:soft-light; }
+.cy[data-scheme="dark"] .cw-shimmer { mix-blend-mode:normal; }
 .cw-day { animation:cw-in 420ms var(--ease-std) both; animation-delay:calc(var(--i) * 14ms); }
 @keyframes cw-in { from { opacity:0; } to { opacity:1; } }
-.herowheel .ringmid b { font-size:38px; }
+@keyframes cw-breathe { 0%, 100% { transform:scale(1); opacity:.24; } 50% { transform:scale(1.28); opacity:.1; } }
+@keyframes cw-shimmer { 0% { stroke-dashoffset:9; opacity:0; } 8% { opacity:.55; } 88% { opacity:.55; } 100% { stroke-dashoffset:-100; opacity:0; } }
+.herowheel .cw-mid { gap:0; }
+.herowheel .cw-mid .cw-eyebrow { margin:0 0 2px; font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); max-width:122px; line-height:1.2; }
+.herowheel .ringmid b { font-size:34px; }
+.herowheel .cw-mid .cw-of { margin-top:1px; font-size:12px; color:var(--soft); }
+.herowheel .cw-mid .cw-count { margin-top:3px; font-size:10.5px; font-weight:700; color:var(--primary); max-width:98px; line-height:1.15; text-wrap:balance; }
+.homehero[data-len="mid"] .herowheel .ringmid b { font-size:29px; } .homehero[data-len="long"] .herowheel .ringmid b { font-size:25px; }
 .cw-panel { margin:6px auto 2px; max-width:340px; }
 .cw-ctl { display:grid; grid-template-columns:44px minmax(0, 1fr) 44px; align-items:center; gap:6px; }
 .cw-step { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; padding:0; }
@@ -1326,13 +1355,19 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 .cw-legend { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; font-size:12px; line-height:1.3; color:var(--soft); }
 .cw-legend li { display:inline-flex; align-items:center; gap:6px; }
 .cw-key { flex:none; display:inline-block; width:16px; height:10px; border-radius:2px; box-sizing:border-box; }
-.cw-key-period { background:var(--primary); }
-.cw-key-fertile { height:5px; background:var(--accent); }
+.cw-key-period { height:4px; border-radius:2px; background:var(--primary); }
+.cw-key-fertile { height:4px; background:radial-gradient(circle, var(--accent) 0 1.6px, transparent 2px) 0 50% / 5.33px 4px repeat-x; }
 .cw-key-predicted { background:repeating-linear-gradient(90deg, var(--primary) 0 3px, transparent 3px 6px); }
+.cw-key-ovu { width:9px; height:9px; margin:0 3px; border-radius:1px; background:var(--card); border:2px solid var(--accent); transform:rotate(45deg); }
+.cw-key-ribbon { width:22px; border-radius:5px; background:linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 46%, ${WHEEL_LEAN.cool}), var(--accent), color-mix(in srgb, var(--accent) 46%, ${WHEEL_LEAN.warm})); }
+.cy[data-style="mono"] .cw-key-ribbon, .cy[data-style="clear"] .cw-key-ribbon, .cy[data-style="journal"] .cw-key-ribbon { background:linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--card)), var(--accent), color-mix(in srgb, var(--accent) 55%, var(--card))); }
+.cw-facts { list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+.cw-fact { display:inline-flex; align-items:baseline; gap:5px; padding:6px 11px; border-radius:var(--r-chip); background:var(--card); border:1px solid var(--edge); box-shadow:var(--sh-opt); font-size:12px; line-height:1.3; color:var(--soft); }
+.cw-fact b { color:var(--ink); font-weight:700; }
 .cw-key-today { width:12px; height:12px; border-radius:50%; background:var(--card); border:2.5px solid var(--ink); }
 .cw-key-dot { width:6px; height:6px; border-radius:50%; background:var(--soft); margin:0 3px; }
 .cw-panel .morewrap { margin-top:2px; } .cw-lines { text-align:left; margin:6px 0 0; padding-left:18px; font-size:var(--fs-sm); line-height:1.5; color:var(--ink); }
-@media (max-width:359px) { .heroring.herowheel { width:188px; } .herowheel .ringmid b { font-size:34px; } }
+@media (max-width:359px) { .homehero .heroring.herowheel .ringmid b { font-size:29px; } .herowheel .cw-mid .cw-eyebrow { font-size:8.5px; max-width:104px; } .herowheel .cw-mid .cw-of { font-size:11px; } .herowheel .cw-mid .cw-count { font-size:10px; max-width:88px; } }
 
 .heroring .ringmid span { font-size:var(--fs-md); color:var(--soft); margin-top:4px; }
 .homehero[data-kind="meno"] .heroring .ringmid b { font-size:44px; }

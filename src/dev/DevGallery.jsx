@@ -39,9 +39,49 @@ const DEMO_PLUGIN = {
 const DEMO_STORE = storeFor({ platform: "ios", plugin: DEMO_PLUGIN, apiKey: "demo" });
 /* A pretend promotion, as the portal would publish it (lib/promos.js); its prices come from the pretend store's offering. */
 const DEMO_PROMO = Object.freeze({ id: "promo_demo01", offeringId: "spring_demo", platforms: ["ios", "android", "web"], audience: { who: "everyone", stages: [] }, startsAt: "2026-01-01T00:00:00.000Z", endsAt: "2099-01-01T00:00:00.000Z", banner: { title: "A calmer start to spring", body: "A longer free trial on the yearly plan, for a little while." } });
-import { localDay, seed, insights, addDays, cycleStarts } from "../lib/engine.js";
+import { localDay, seed, insights, predict, addDays, cycleStarts } from "../lib/engine.js";
 import { demoRows } from "../lib/signalsFixtures.js";
 import { signalsFor } from "../lib/autoTracked.js";
+import { CycleWheelDial, CycleWheelPanel } from "../components/CycleWheel.jsx";
+import { wheelModel, wheelLines } from "../lib/cycleWheel.js";
+
+/* The cycle wheel on made-up logs (the Home hero ring): `lens` are past cycle lengths oldest first, `day` is today's
+   cycle day, `pick` a day selected on the wheel. Built with the same insights() and predict() the app uses. */
+function wheelDemo({ lens, day, periodLen = 5, pick = null }) {
+  const today = localDay();
+  const starts = [addDays(today, -(day - 1))];
+  for (const l of lens.slice().reverse()) starts.unshift(addDays(starts[0], -l));
+  const flows = ["med", "heavy", "med", "light", "light", "light"];
+  const days = [];
+  starts.forEach((st, i) => { for (let k = 0; k < periodLen; k++) { const d = addDays(st, k); if (d <= today) days.push({ date: d, period: true, flow: flows[k], sym: {} }); } if (i === starts.length - 1) for (let k = periodLen + 1; k < day; k += k % 3 === 0 ? 1 : 2) days.push({ date: addDays(st, k), sym: { crm: 1 } }); });
+  const pred = predict(insights(days, ["crm"], today), null, { today, stage: "periods" });
+  const model = pred ? wheelModel({ pred, days, todayIso: today }) : null;
+  return model ? { model, lines: wheelLines(model, pred), phase: `${pred.phase} phase`, pick } : null;
+}
+const WHEEL_DEMOS = [
+  ["mid", "Mid-cycle (28 days, day 13)", { lens: [28, 27, 29, 28], day: 13 }],
+  ["luteal", "Luteal (28 days, day 24)", { lens: [28, 27, 31, 26], day: 24 }],
+  ["period", "On her period (day 2)", { lens: [28, 29, 28], day: 2, periodLen: 5 }],
+  ["late", "Later than her usual range (day 36)", { lens: [28, 27, 29, 28], day: 36 }],
+  ["picked", "A day selected (day 9)", { lens: [28, 27, 29, 28], day: 20, pick: 9 }],
+  ["short", "A 21-day cycle (day 10)", { lens: [21, 22, 21, 21], day: 10, periodLen: 4 }],
+  ["long", "A 45-day cycle (day 30)", { lens: [45, 44, 46, 45], day: 30 }],
+];
+function WheelDemo({ id, title, args }) {
+  const [demo] = useState(() => wheelDemo(args));
+  const [sel, setSel] = useState(args.pick);
+  if (!demo) return null;
+  const day = sel != null && sel >= 1 && sel <= demo.model.len ? sel : demo.model.today;
+  return (
+    <section className="v2card dgwheel" id={id} aria-labelledby={`${id}-h`}>
+      <h3 id={`${id}-h`} className="section-lab">{title}</h3>
+      <div className="homehero" data-kind="cycle">
+        <div className="herofig herofig-wheel"><CycleWheelDial model={demo.model} sel={day} onSel={setSel} center={`Day ${demo.model.today}`} sub={demo.phase} /></div>
+        <CycleWheelPanel model={demo.model} lines={demo.lines} sel={day} onSel={setSel} onOpenDay={() => {}} />
+      </div>
+    </section>
+  );
+}
 
 /* The design-system gallery (calm R1): every v2 component in the stage accent picked here, light or dark. Present
    only in a build whose VITE_FEATURES names devGallery (or "all"): main.jsx imports this file behind the build-time
@@ -195,6 +235,9 @@ export default function DevGallery() {
             <QuickTile key={l} icon={i} label={l} note={tiles[l] ? "Logged" : undefined} pressed={!!tiles[l]} onClick={() => setTiles((x) => ({ ...x, [l]: !x[l] }))} />
           ))}
         </div>
+
+        <h2 className="section-lab" id="dg-wheels">Cycle wheel</h2>
+        {WHEEL_DEMOS.map(([k, t, a]) => <WheelDemo key={k} id={`dg-wheel-${k}`} title={t} args={a} />)}
 
         <section className="v2card dgrings" aria-labelledby="dg-rings">
           <h2 id="dg-rings" className="sr-only">Rings</h2>

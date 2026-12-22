@@ -732,6 +732,33 @@ no background job, no CGM.
 - **Appointments.** An optional `kind` (OB/GYN, Cervical screening (Pap), STI check, GP or family doctor, Other).
 - **Later.** Pill, period and fertile-window reminders (the pill check is stored so a reminder can read today's answer).
 
+### 3.5n Home cycle wheel: the phase ribbon (2026-12-22, `lib/cycleWheel.js`, `components/CycleWheel.jsx`)
+Owner choice 2026-12-22 ("B with details"). The Home hero ring for a cycle with a prediction (`stage !== "preg"`, not
+menopause, `predict()` returned one; otherwise Home keeps its plain ring). Pregnancy and menopause never see it.
+- **Model** (`wheelModel`, pure): one slot per day from her last period start to the end of the likely-start range (or
+  today, if later). Adds `phases` (`phaseSpans`: days 1–5 menstrual, follicular, the estimated fertile window, luteal;
+  the same rule as `pred.phase`), `ovu` (the engine's `ovuIso` as a day number, only inside the fertile window),
+  `ticks` (`wheelTicks`), `center` (`pred.center`), `nextShort` and `facts` (next period range, fertile window dates,
+  logged days so far). No new prediction logic; every figure is the engine's or a count of her log.
+- **Drawing** (SVG, 300-unit box, scales with the column): one continuous ribbon whose colour is blended between the
+  phase colours; solid with a blurred glow copy up to today, 26% for the days ahead, dashed over the likely-start
+  range. A raised centre disc with a drop shadow. Outside the ribbon: a dot per logged day, a solid `--primary` line
+  over logged period days, a dotted `--accent` line over the fertile window, phase names on curved paths (flipped on the
+  lower half so they read upright; a name is dropped, or shortened, when its arc is too short) and a Today tag. On the
+  ribbon: a diamond on the estimated ovulation day, the today knob with a halo, and a bracket on a selected day. Inside:
+  day numbers at the ticks.
+- **Colour**: `--cw-men` = `--primary`, `--cw-fer` = `--accent`, `--cw-fol` / `--cw-lut` = those two leaned cool / warm
+  (Mono, Clear and Journal: leaned to `--card` instead, so no outside hue enters). Hero colours only; not `FAMILIES`,
+  `RAMPS` or any data-viz ramp. Period and fertile keep the Calendar's colours, and each kind has its own shape.
+- **Motion** (CSS only): the existing draw-in, a shimmer along the lived ribbon (6.5 s) and a breathing halo on today
+  (3.2 s). All off under `prefers-reduced-motion` (the global rule); the shimmer is invisible when not animating.
+- **Access**: unchanged contract. `role="slider"` over the days with arrow, Page and Home/End keys, tap on the ring,
+  44px ‹ › buttons, a `role="status"` caption, the legend and "The same as text". The SVG and the centre text are
+  `aria-hidden`; everything written on the ring is also in the slider's value text, the facts list or the text list.
+- **Wording**: `WHEEL_COPY` and `PHASES`; registered in docs/CLINICIAN-REVIEW.md ("The cycle wheel as a phase ribbon").
+  Not built: an "often around now" symptom chip (no honest per-day pattern exists to draw it from).
+- **Dev gallery**: `#/dev/ui` shows seven made-up cycles (`dg-wheel-*`).
+
 ## 4. APPLICATION FLOW (state machine)
 
 ```

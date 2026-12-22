@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { wheelModel, wheelLines, nextEventLine, dayKind, dayName, dayDetail, wheelKey, wheelHit, WHEEL_COPY, WHEEL_MAX } from "./cycleWheel.js";
-import { insights, predict, addDays } from "./engine.js";
+import { insights, predict, addDays, daysBetween, fmtRange } from "./engine.js";
+import { FERT_BANNED } from "./fertility.js";
+import { phaseSpans, phaseOf, wheelTicks, nextShort, PHASES } from "./cycleWheel.js";
 
 const period = (start, n = 4, flow = "med") => Array.from({ length: n }, (_, i) => ({ date: addDays(start, i), period: true, flow, sym: {} }));
 const predFor = (days, today, opts = {}) => predict(insights(days, ["crm"], today), opts.prior || null, { today, stage: opts.stage || "periods" });
@@ -107,8 +109,12 @@ test("the text alternative says everything the picture says", () => {
   assert.equal(lines[1], "Period logged on days 1 to 4.");
   assert.match(lines[2], /^Estimated fertile window: .+ – .+ \(days \d+ to \d+\)\.$/);
   assert.match(lines[3], /^Next period likely to start: .+ – .+ \(days \d+ to \d+\)\. Period expected in about \d+ days \(±\d+\)\.$/);
-  assert.match(lines[4], /^4 days logged in this cycle\. Based on your last 2 cycles\.$/);
-  assert.equal(lines[5], WHEEL_COPY.estimate);
+  assert.match(lines[4], /^Ovulation is estimated around day \d+ \(.+\): an estimate only\.$/);
+  assert.match(lines[5], /^Phases on the ring, estimated from your cycle length: menstrual days 1 to 5, follicular days? .+, fertile window days \d+ to \d+, luteal days? .+\.$/);
+  assert.equal(lines[6], "This estimate uses a cycle of about 28 days.");
+  assert.match(lines[7], /^4 days logged in this cycle\. Based on your last 2 cycles\.$/);
+  assert.equal(lines[8], WHEEL_COPY.estimate);
+  for (const l of lines.slice(0, 8)) assert.doesNotMatch(l, FERT_BANNED); // the pre-existing estimate line says "not a guarantee" on purpose
   assert.match(WHEEL_COPY.estimate, /Not contraception/);
 });
 
@@ -138,4 +144,59 @@ test("the wheel's wording is in the clinician review register", () => {
   const reg = fs.readFileSync(new URL("../../docs/CLINICIAN-REVIEW.md", import.meta.url), "utf8");
   for (const k of ["estimate", "window", "later", "predictedDay", "fertileDay", "legendFertile", "legendPredicted"]) assert.ok(reg.includes(WHEEL_COPY[k]), k);
   assert.ok(reg.includes("Period expected in about N days (±H)"));
+});
+
+test("the phase ribbon: spans cover every day once, follow the engine's rule, and agree with pred.phase for today", () => {
+  for (const [lens, day] of [[[28, 27, 29], 13], [[28, 27, 29], 24], [[21, 22, 21], 10], [[45, 44, 46], 30], [[28, 28, 28], 2], [[28, 27, 29], 36]]) {
+    const today = "2026-11-20";
+    const starts = [addDays(today, -(day - 1))];
+    for (const l of lens.slice().reverse()) starts.unshift(addDays(starts[0], -l));
+    const days = starts.flatMap((st) => period(st).filter((d) => d.date <= today));
+    const pred = predFor(days, today);
+    const m = wheelModel({ pred, days, todayIso: today });
+    let next = 1;
+    for (const p of m.phases) { assert.equal(p.from, next); assert.ok(p.to >= p.from); assert.ok(PHASES[p.id]); next = p.to + 1; }
+    assert.equal(next, m.len + 1);
+    assert.equal(m.phases[0].id, "menstrual");
+    assert.equal(phaseOf(m, m.today), pred.phase, `day ${day} of ${lens}`);
+    const f = m.phases.find((p) => p.id === "fertile");
+    if (f) { assert.ok(f.from >= m.fertile[0] && f.to === m.fertile[1]); }
+    // the ovulation estimate is the engine's own day, inside the window, and flagged on that day only
+    if (m.ovu) { assert.equal(m.days[m.ovu - 1].iso, pred.ovuIso); assert.equal(m.days.filter((d) => d.ovu).length, 1); assert.match(dayDetail(m.days[m.ovu - 1]), /Ovulation is estimated around this day/); }
+    assert.equal(m.center, pred.center);
+    assert.equal(m.nextShort, nextShort(pred));
+  }
+});
+
+test("the facts under the ring come from the prediction and her log; estimates are named as estimates", () => {
+  const days = [...period("2026-09-01"), ...period("2026-09-29"), ...period("2026-10-27"), { date: "2026-11-05", sym: { crm: 1 } }, { date: "2026-11-20", sym: { crm: 1 } }];
+  const today = "2026-11-07";
+  const pred = predFor(days, today);
+  const m = wheelModel({ pred, days, todayIso: today });
+  const by = Object.fromEntries(m.facts.map((f) => [f.k, f]));
+  assert.equal(by.next.label, "Next period likely");
+  assert.equal(by.next.value, fmtRange(pred.fromIso, pred.toIso));
+  assert.match(by.fertile.label, /estimated/);
+  assert.equal(by.fertile.value, fmtRange(pred.fertileFromIso, pred.fertileToIso));
+  assert.equal(by.logged.value, `5 of ${daysBetween(pred.lastStart, today) + 1} days`); // 4 period days + Nov 5; a later day is not counted
+  for (const f of m.facts) assert.doesNotMatch(`${f.label} ${f.value}`, FERT_BANNED);
+  assert.doesNotMatch(WHEEL_COPY.ovuDay + WHEEL_COPY.legendOvu, FERT_BANNED);
+  // short lines for the middle of the ring
+  assert.match(nextShort(pred), /^Period in about \d+ days?$/);
+  assert.equal(nextShort({ state: "window" }), "Period any day now");
+  assert.equal(nextShort({ state: "later" }), "Later than usual");
+  assert.equal(nextShort(null), "");
+});
+
+test("day numbers on the ring: day 1 first, evenly spaced, never crowding the end, few on long wheels", () => {
+  assert.deepEqual(wheelTicks(28), [1, 7, 14, 21, 28]);
+  assert.deepEqual(wheelTicks(30), [1, 7, 14, 21, 28]);
+  assert.deepEqual(wheelTicks(29), [1, 7, 14, 21]);
+  assert.deepEqual(wheelTicks(21), [1, 7, 14, 21]);
+  assert.deepEqual(wheelTicks(49), [1, 7, 14, 21, 28, 35, 42, 49]);
+  assert.ok(wheelTicks(120).length <= 6);
+  assert.deepEqual(phaseSpans(4, null), [{ id: "menstrual", from: 1, to: 4 }]);
+  assert.deepEqual(phaseSpans(30, null).map((p) => p.id), ["menstrual", "follicular"]);
+  assert.deepEqual(phaseSpans(30, null, true).map((p) => p.id), ["menstrual", "luteal"]);
+  assert.deepEqual(phaseSpans(30, [3, 8]), [{ id: "menstrual", from: 1, to: 5 }, { id: "fertile", from: 6, to: 8 }, { id: "luteal", from: 9, to: 30 }]);
 });

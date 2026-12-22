@@ -1270,6 +1270,20 @@ Home's ring for a cycle the app predicts: one slice per cycle day, from the firs
 - In "The same as text": These are estimates, not a guarantee. Not contraception.
 - Status: Awaiting clinician sign-off
 
+## The cycle wheel as a phase ribbon (2026-12-22; src/lib/cycleWheel.js, components/CycleWheel.jsx)
+Owner request 2026-12-22: the Home ring becomes one ribbon whose colour follows the cycle phase, with details written on it. Every date and day number still comes from the existing prediction and her own log; no new calculation. New for review: phase names are now written on the ring for the whole cycle (before, only today's phase was named), and the engine's ovulation estimate (the cycle length it uses minus 14 days), which was used only to place the fertile window, is now shown as a mark on one day.
+- Phase names round the ring and in the centre: Menstrual; Follicular; Fertile window · est. (short form: Fertile); Luteal. The spans follow the rule the app already uses for today's phase: days 1 to 5 menstrual, then follicular up to the estimated fertile window, the window, then luteal.
+- In "The same as text": Phases on the ring, estimated from your cycle length: menstrual days 1 to 5, follicular days 6 to 9, fertile window days 10 to 16, luteal days 17 to 31.
+- The ovulation mark (a diamond on one day, only when that day falls inside the estimated fertile window). Legend: Estimated ovulation day. On that day: Ovulation is estimated around this day (an estimate only). In "The same as text": Ovulation is estimated around day 14 (Dec 11): an estimate only.
+- Question for review: is showing a single estimated ovulation day acceptable on a calendar-method estimate, with this wording, or should only the window be shown?
+- Centre of the ring: Day N; of about L (L is the cycle length the prediction uses); and one of: Period in about N days / Period any day now / Later than usual.
+- In "The same as text": This estimate uses a cycle of about 28 days.
+- Facts under the ring: Next period likely Dec 24 – Dec 30 (past the range: Next period later than your usual range); Fertile window, estimated Dec 9 – Dec 15; Logged 17 of 24 days.
+- Legend additions: Colour follows the estimated phase. Tag on the ring: Today.
+- Unchanged: These are estimates, not a guarantee. Not contraception.
+- Not built: an "often around now" symptom line. The app has no per-phase symptom pattern for the current day to draw it from honestly.
+- Status: Awaiting clinician sign-off
+
 ## Kick counter: saving as she taps (2026-12-21; src/lib/pregnancy.js, components/KickCounter.jsx)
 The counter now opens from Home's Kicks tile and the "+" sheet as well as Body → Logs, and every tap is saved at once. The reduced-movement line (preg.kicks above) is unchanged and always shown; no threshold is stated.
 - Every tap is saved on this device as you go. You can come back and add more all day.
