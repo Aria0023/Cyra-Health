@@ -1376,7 +1376,8 @@ or ZIP-shaped).
 - `summary.experiment {name, daysDone, target, status}` — the running or last finished starter experiment (fixed title).
 - `summary.meals.{daysWithNotes, daysWith.{balanced, mostlyCarbsOrSweet, proteinForward, skipped, ateLate}, energyAfter.{steady,
   dipped, crashed}}` — added with Meal notes (2026-10-30): numbers only, only while Meal notes is on, never in pregnancy; never a
-  meal (breakfast, lunch…), a food, a time or a date. See "Meal notes" below.
+  meal (breakfast, lunch…), a food, a time or a date. See "Meal notes" below. **Removed 2026-12-23: the summary has no
+  `meals` field and the server refuses one (`SUMMARY_TOP`).**
 **Never in it** (adversarial unit tests in src/lib/aiSummary.test.mjs and the e2e put each of these into the record): any
 date or weekday, the day note, the journal, Connect, appointments, medicine names, any other text she typed, her name,
 email, ZIP, age band, due date or any registration answer, lab dates, weight, cervical mucus / ovulation tests / basal
@@ -1729,6 +1730,8 @@ Facebook app (the qualifiers above stay true either way). The legal drafts in do
 attorney's pass before publishing.
 
 ## Meal notes (2026-10-30) — optional, off by default; no new record key, no new request, nothing new leaves the device
+
+> **WITHDRAWN 2026-12-23.** Kept as a record; none of it describes the current build. See "2026-12-23: Meals withdrawn" at the end of this file.
 
 **What it is.** A switch "Meal notes" in You → Modules, under the PCOS module row (offered in My Cycle, Trying to conceive
 and Perimenopause, whether or not PCOS is on; never in Pregnancy or Menopause). Off by default. While on she can note, for a
@@ -2730,6 +2733,8 @@ replacement is literally true of the build it shows in; sign-in itself is unchan
 
 ## Meal photos (2026-11-19, docs/plans/meal-photos.md) — the second thing that can leave the device by her own Send
 
+> **WITHDRAWN 2026-12-23.** Kept as a record; none of it describes the current build. See "2026-12-23: Meals withdrawn" at the end of this file.
+
 Owner-approved widening of CLAUDE.md's first hard rule, which now reads: "Health data never goes to a server, except
 the opt-in, previewed AI summary and the opt-in, previewed meal photo she chooses to send". Nothing else widened.
 
@@ -3395,6 +3400,8 @@ and Deny would offer a choice that changes nothing; the site shows an honest not
 
 
 ## Meal photos, findable (2026-11-26, docs/plans/meal-photos-findable.md)
+
+> **WITHDRAWN 2026-12-23.** Kept as a record; none of it describes the current build. See "2026-12-23: Meals withdrawn" at the end of this file.
 
 Owner: "I don't see where can calculate calories of food when taking pictures". The feature was invisible without a
 server and needed four steps in three places with one. This makes it findable and turns it on in one sheet. **Nothing
@@ -4342,3 +4349,70 @@ change leaves them alone.
 
 **Not verified.** No run on a real iPhone or Android phone: that the notifications fire while the app is closed, the
 daily repeat, and behaviour after a restart or in battery saver are untested.
+
+## 2026-12-23: Meals withdrawn (owner: "remove meal function from app")
+
+**What changed.** Meal notes and Meal photos are removed from the app, the server, the website and the legal drafts.
+One thing fewer can leave the device: **no photo is sent any more**, and the app never opens the camera. The hard rule
+in CLAUDE.md is back to one exception (the opt-in, previewed AI summary). Every claim below got stricter or was removed
+with the thing it described; none was weakened.
+
+**Removed.**
+- App: the Meal notes switch (You → Your profile), the Meals logger, Logs row, "+" sheet item, Home tile and calendar
+  line; the "Energy after meals" pattern card; the "My meal notes, as counts" tick and page of the visit report and the
+  "Energy after meals" table of its month-by-month pages; the AI summary's `meals` counts and its "Meal notes" line in
+  "What Solia Health will send"; the Meal photos switch, "Show calorie estimates", the Body tab card, the "Turn on meal
+  photos" sheet and the photo send sheet; the Pro sheet line; the privacy list row "Meal photos"; plan entitlement
+  `aiMealPhotos`. Files deleted: `src/lib/mealPhoto.js`, `src/components/ai/MealPhoto.jsx`, the MealsSheet.
+- Server: `POST /api/ai/meal` (`backend/src/modules/ai/meal.js`), its 1500 kB body parser in `server.js` (every AI path
+  is back to 32 kB), the `meal` monthly cap, request ceiling and spend kind, `meals` in the accepted summary keys, and
+  the meal-photo count in the owners' weekly report.
+- iOS: `NSCameraUsageDescription` (Info.plist) and the Photos or Videos entry of `PrivacyInfo.xcprivacy`.
+
+**What happens to meal notes an earlier build saved.** They are not deleted and not read.
+- `bodyLog[day].meals` passes through cleaning exactly as stored (`src/lib/bodylog.js keepRetiredMeals`: plain objects,
+  at most six a day; `bodylog.test.mjs` "retired meal notes"), so it stays in the record on the device, in "Export my
+  data" and in backups (encrypted backups included), and **Delete everything** erases it with the rest of the record.
+- Nothing shows, counts or sends it: no screen, pattern, report or AI summary reads `meals`, and a day that holds only
+  meal notes no longer shows a logged dot. There is no screen to view or remove a single old meal note; export shows
+  them and Delete everything removes them.
+- `bodyPrefs.mealsOn` and `aiPrefs.meals` / `hideCal` / `showCal` (present only when true) are kept as stored and switch
+  nothing. `mealCardOff` is no longer a record key (it was a device-only display flag, never in a backup).
+- Server rows written before today may still hold a `meal` count in `ai_usage` (deleted with the account) and `meal`
+  rows in `ai_spend` (totals not linked to anyone, deleted after 400 days as before). No photo and no answer was ever
+  stored. In production the server has had no AI key, so no meal photo was ever forwarded there.
+
+**Sentences changed (old → new).**
+- `src/lib/disclosures.js`, signed-in account: "If you use Pro's AI, it also counts how many questions and meal photos
+  you sent this month and roughly what they cost, never what they said or showed." → "If you use Pro's AI, it also
+  counts how many questions you sent this month and roughly what they cost, never what they said."
+- `src/lib/disclosures.js`, what can't be pulled back (consent details, Delete everything; three places): "questions
+  and meal photos already sent to Solia Health's AI stay with Anthropic for a limited time under its own terms" →
+  "questions already sent to Solia Health's AI stay with Anthropic for a limited time under its own terms".
+- `src/lib/privacyFlows.js`: the row "Meal photos" and its sentences are removed; "Exactly what the summary holds" no
+  longer lists meal-note counts.
+- `public/legal/privacy.html` §3: the table row "Meal photos (opt-in, Pro)" is removed. After the table: "We do not
+  collect your precise location, contacts, photo library, advertising identifier or browsing activity on other sites.
+  The only photo that ever reaches us is a meal photo you choose to send with Meal photos (see the table above); our
+  server passes it on and does not keep it." → the second sentence is removed.
+- `privacy.html` §5: "Anthropic (AI Features you turn on, including Meal photos; for …" → "Anthropic (AI Features you
+  turn on; for …". Delete everything: "AI questions and meal photos already sent and counts already added cannot be
+  deleted for one person" → "AI questions already sent and counts already added cannot be deleted for one person".
+  California table: "AI questions you send, meal photos you send, weekly-count flags, …" → "AI questions you send,
+  weekly-count flags, …".
+- `public/legal/health-data.html`: the Section 1 row "A photo of a meal you choose to send with Meal photos, …" is
+  removed; "Anthropic, PBC: AI questions and summaries you choose to send, and meal photos you choose to send with Meal
+  photos." → "Anthropic, PBC: AI questions and summaries you choose to send."; "We cannot delete AI questions or meal
+  photos already processed by Anthropic …" → "We cannot delete AI questions already processed by Anthropic …"; the
+  counsel note about Meal photos is removed.
+- Website: the Pro list's "Meal photos" line is removed (`site/pages/home.mjs`); the delete page's "What already left,
+  such as AI questions and meal photos, under those services' own terms." → "What already left, such as AI questions,
+  under those services' own terms." `docs/plans/website-claims.md` regenerated (`node site/build/claims.mjs --check`).
+
+**Deliberately kept (not this feature).** "Meal" as a clinical context word: the PCOS chip "Energy crash after meals",
+the PCOS guided step "Notice your energy after meals", the walk-after-a-meal experiment and its citation, POTS triggers
+("after a meal", "A big meal", "Smaller meals") and the glucose demo curve. The AI rule "Never give diet or food
+advice …" stays, without its clause about meal-note counts.
+
+**Not verified.** No run on a real iPhone or Android phone. A store listing or data-safety form that already declares
+Photos must be changed by hand (docs/STORE-SETUP.md).

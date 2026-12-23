@@ -49,21 +49,21 @@
  */
 
 /** @type {Readonly<Plan>} */
-export const FREE_PLAN = Object.freeze({ tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiMealPhotos: false, aiAsk: false, detailedReport: false, insightsPlus: false, historyImport: false });
+export const FREE_PLAN = Object.freeze({ tier: "free", pdfExportsPerMonth: null, aiPatternReports: false, extraCustomisation: false, cloudBackup: false, aiChat: false, aiEvidence: false, aiAsk: false, detailedReport: false, insightsPlus: false, historyImport: false });
 /** The plan this build runs on unless a dev unlock applies (planFor). */
 export const PLAN = FREE_PLAN;
 /** The dev/QA unlock (dev flag proDev): Pro's in-app parts on, with the free plan's PDF rule. cloudBackup on too (calm R9;
     it still needs the build's cloudBackup flag and a server, so QA tests the account against a local backend). */
-export const DEV_PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro-dev", aiPatternReports: true, extraCustomisation: true, aiChat: true, cloudBackup: true, aiEvidence: true, aiMealPhotos: true, aiAsk: true, detailedReport: true, insightsPlus: true, historyImport: true });
+export const DEV_PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro-dev", aiPatternReports: true, extraCustomisation: true, aiChat: true, cloudBackup: true, aiEvidence: true, aiAsk: true, detailedReport: true, insightsPlus: true, historyImport: true });
 /** What a Pro purchase unlocks (calm R8). The basic PDF stays free and unlimited. Calm R9: cloudBackup (the optional
     account's encrypted backup, the first paid server feature: docs/MONETIZATION.md D3) is part of Pro; it also needs the
     build's cloudBackup flag and a server with the backup module (lib/cloudBackup.js). */
-export const PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro", aiPatternReports: true, extraCustomisation: true, aiChat: true, cloudBackup: true, aiEvidence: true, aiMealPhotos: true, aiAsk: true, detailedReport: true, insightsPlus: true, historyImport: true });
+export const PRO_PLAN = Object.freeze({ ...FREE_PLAN, tier: "pro", aiPatternReports: true, extraCustomisation: true, aiChat: true, cloudBackup: true, aiEvidence: true, aiAsk: true, detailedReport: true, insightsPlus: true, historyImport: true });
 /** The AI parts of Pro: for paying customers only (owner decision 2026-12-20). Not part of the 7-day free week (which
     never opens a plan feature: lib/trial.js only lets her keep logging), and not part of a store free trial or intro
     offer until the first payment goes through (lib/purchase.js paidPro). The server checks the same (backend
     ai/proStatus.js, 402 "pro-required"). */
-export const AI_FEATURES = Object.freeze(["aiPatternReports", "aiChat", "aiEvidence", "aiMealPhotos", "aiAsk"]);
+export const AI_FEATURES = Object.freeze(["aiPatternReports", "aiChat", "aiEvidence", "aiAsk"]);
 /** Pro owned but not paid yet (a store free trial): everything in Pro but its AI. */
 export const PRO_UNPAID_PLAN = Object.freeze({ ...PRO_PLAN, tier: "pro-unpaid", ...Object.fromEntries(AI_FEATURES.map((k) => [k, false])) });
 /** The plan for this build's dev flags ({ proDev }), whether a store purchase of Pro is owned (`owned`, from
@@ -73,7 +73,7 @@ export const PRO_UNPAID_PLAN = Object.freeze({ ...PRO_PLAN, tier: "pro-unpaid", 
 export const planFor = (devFlags = {}, owned = false, paid = true) => (devFlags && devFlags.proDev === true ? DEV_PRO_PLAN : owned === true ? (paid === false ? PRO_UNPAID_PLAN : PRO_PLAN) : PLAN);
 /** Pro is on but its AI waits for the first payment (the line the Pro sheet shows: AI_WAITING in ProSheet.jsx). */
 export const aiWaitsForPayment = (plan) => plan === PRO_UNPAID_PLAN;
-export const PLAN_FEATURES = Object.freeze(["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiMealPhotos", "aiAsk", "detailedReport", "insightsPlus", "historyImport"]);
+export const PLAN_FEATURES = Object.freeze(["pdfExport", "aiPatternReports", "extraCustomisation", "cloudBackup", "aiChat", "aiEvidence", "aiAsk", "detailedReport", "insightsPlus", "historyImport"]);
 
 /** Whether `feature` is available on `plan`. The PDF export is free core (off only when a plan
     allows 0); the paid extensions need an explicit true; anything else is false (fails closed).
@@ -86,7 +86,6 @@ export function can(feature, plan = PLAN) {
     case "cloudBackup":
     case "aiChat":
     case "aiEvidence":
-    case "aiMealPhotos":
     case "aiAsk":
     case "detailedReport":
     case "historyImport":

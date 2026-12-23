@@ -13,11 +13,9 @@
    Listed in docs/PRIVACY-AUDIT.md "Calm R8". */
 
 export const AI_PREFS_DEFAULT = Object.freeze({ weekly: false, chat: false, labs: false });
-/** Her switches: { weekly, chat, labs }, each a real true or false (anything else is off). Meal photos
-    (docs/plans/meal-photos.md, lib/mealPhoto.js) adds two keys that are present only when true, so every record saved
-    before it stays valid: `meals` (the Meal photos switch) and `hideCal` ("Show calorie estimates" turned off).
-    2026-11-25 (docs/plans/critique-fixes.md Task 3): calorie estimates are HIDDEN unless she turns them on; `showCal`
-    (present only when true) is that choice. `hideCal` is still accepted so older records stay valid, but no longer read. */
+/** Her switches: { weekly, chat, labs }, each a real true or false (anything else is off). The withdrawn
+    Meal photos feature (2026-12-23) left keys that are present only when true: `meals`, `hideCal` and `showCal`. They are
+    kept as stored, so a record saved before then stays valid, and nothing reads them. */
 export const cleanAiPrefs = (v) => ({ weekly: !!v && v.weekly === true, chat: !!v && v.chat === true, labs: !!v && v.labs === true, ...(!!v && v.meals === true ? { meals: true } : {}), ...(!!v && v.hideCal === true ? { hideCal: true } : {}), ...(!!v && v.showCal === true ? { showCal: true } : {}) });
 
 export const CHAT_MAX = 40;
@@ -37,9 +35,9 @@ export function cleanAiWeekly(v) {
   return { writeup: v.writeup.slice(0, 2000), ask: typeof v.ask === "string" && v.ask.trim() ? v.ask.slice(0, 300) : null, day: typeof v.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.day) ? v.day : null };
 }
 
-/** Which of these this build and plan can offer at all. `meals` (Meal photos) also needs Meal notes in her life stage. */
-export const aiOffer = ({ flag = false, server = false, canWeekly = false, canChat = false, canMeals = false } = {}) => ({
-  any: !!(flag && server), weekly: !!(flag && server && canWeekly), chat: !!(flag && server && canChat), meals: !!(flag && server && canMeals),
+/** Which of these this build and plan can offer at all. */
+export const aiOffer = ({ flag = false, server = false, canWeekly = false, canChat = false } = {}) => ({
+  any: !!(flag && server), weekly: !!(flag && server && canWeekly), chat: !!(flag && server && canChat),
 });
 
 /** "December 1" for an ISO date (YYYY-MM-DD); the date itself if it can't be read. */

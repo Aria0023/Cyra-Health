@@ -1,7 +1,7 @@
 /* Who is paying, for the AI allowance (ai/proStatus.js, subscriptions/revenuecat.js proStatus): paid / store trial /
    portal grant / RevenueCat not configured / RevenueCat failing / the 10-minute memory cache, against a stand-in for
    RevenueCat's v1 subscriber endpoint (REVENUECAT_API_BASE, the test hook the client already has). Then the real route:
-   GET /api/ai/usage and POST /api/ai/meal for a store-trial account (402, nothing forwarded). */
+   GET /api/ai/usage and POST /api/ai/ask for a store-trial account (402, nothing forwarded). */
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -129,9 +129,6 @@ test("the route: a store-trial account gets 402 pro-required and nothing goes to
   if (prev.base === undefined) delete process.env.ANTHROPIC_BASE_URL; else process.env.ANTHROPIC_BASE_URL = prev.base;
   const s = await new Promise((r) => { const x = app.listen(0, "127.0.0.1", () => r(x)); });
   const B = `http://127.0.0.1:${s.address().port}`;
-  const photo = Buffer.alloc(600, 7); photo[0] = 0xff; photo[1] = 0xd8; photo[2] = 0xff; photo[3] = 0xe0;
-  const r = await fetch(`${B}/api/ai/meal`, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer trial" }, body: JSON.stringify({ image: { media_type: "image/jpeg", data: photo.toString("base64") } }) });
-  assert.equal(r.status, 402); assert.deepEqual(await r.json(), { error: "pro-required", kind: "meal" });
   assert.equal(forwarded, 0);
   const u = await (await fetch(`${B}/api/ai/usage`, { headers: { authorization: "Bearer trial" } })).json();
   assert.equal(u.plan, "trial"); assert.deepEqual(u.usage.evidence, { used: 0, limit: 0 }); assert.equal(u.budgetUsed, 0);

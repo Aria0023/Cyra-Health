@@ -268,6 +268,8 @@ before marketing it.
 
 ## 5. Later: photo meals with AI estimation (cut from this build; improvement 6)
 
+> 2026-12-23: Meal notes and Meal photos were built later and then withdrawn by the owner ("remove meal function from app"). Nothing in this plan that depends on meal notes (the day strip's meal marks, the "after mostly-carbs meals" cards, `mealPhotos`) is built or planned.
+
 Three conflicts with the product's own rules, and a recommendation, kept here for when this is picked up again:
 
 1. **Photos cannot be analysed on the phone with today's bundle.** Any useful estimate means sending the photo to the backend proxy and on to an AI provider. That is a new category of data leaving the device (an image of a plate, often with a table, a hand, a room). It can be done under the existing "What Solia Health will send" preview, but the preview must show the photo and the user must know the provider sees it.

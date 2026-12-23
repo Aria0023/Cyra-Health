@@ -4,7 +4,6 @@ import { test, expect } from "@playwright/test";
 import { register } from "./lib/onboard.mjs";
 import { gotoYou, gotoTab, openLog } from "./lib/nav.mjs";
 import { mockApi, newApiState } from "./lib/api.mjs";
-import { plateFile } from "./lib/photo.mjs";
 
 const API_URL = () => process.env.E2E_API_URL;
 /** The Details right after `lead` inside `scope`: closed, holding `full`; opening it shows `full`. */
@@ -16,28 +15,17 @@ async function folded(scope, full) {
   await expect(panel).toBeVisible();
 }
 
-test("meal photo send sheet and the AI send sheet: one line, the rest under Details", async ({ page }) => {
-  const state = newApiState({ meal: () => ({ status: 200, json: { provider: "x", food: true, sure: "medium", total: { low: 1, high: 2 }, items: [{ name: "Rice", portion: "a cup", low: 1, high: 2 }] } }), chat: () => ({ status: 200, json: { answer: "Steadier." } }) });
+test("the AI send sheet: one line, the rest under Details", async ({ page }) => {
+  const state = newApiState({ chat: () => ({ status: 200, json: { answer: "Steadier." } }) });
   await mockApi(page, state);
   await register(page, { url: API_URL(), stage: "My Cycle", pcos: "no", signin: "email" });
-  await gotoYou(page, "Your profile");
-  await page.locator("#you-modules").getByRole("switch", { name: "Meal notes" }).click();
   await gotoYou(page, "Solia Health's AI");
-  await page.locator("#you-ai").getByRole("switch", { name: "Meal photos" }).click();
-  await page.locator("#meal-on-sheet").getByRole("button", { name: "Turn on meal photos" }).click(); // 2026-11-26: the switch opens the confirmation
   await page.locator("#you-ai").getByRole("switch", { name: "Chat about your log" }).click();
+  // Meals was withdrawn 2026-12-23: no Meal notes or Meal photos switch, and no Meals logger
+  await expect(page.locator("#you-ai").getByRole("switch", { name: /meal/i })).toHaveCount(0);
   const log = await openLog(page);
-  await log.getByRole("button", { name: "Meals", exact: true }).click();
-  await page.locator("#meals-sheet .mealslots").getByRole("button", { name: "Lunch", exact: true }).click();
-  await page.locator('#meals-sheet input[data-pick="camera"]').setInputFiles(plateFile(800, 600));
-  const send = page.locator("#meal-send-sheet");
-  await expect(send.locator(".aisend-lead")).toHaveText("Only this photo, with your sign-in so it counts toward this month, goes through Solia Health's server to Anthropic, which keeps it for a limited time; nothing from your log goes, and Solia Health's server doesn't keep it.");
-  await expect(send.getByRole("heading", { name: "What goes with it" })).toBeHidden();
-  await folded(send, "Exactly the photo below goes through Solia Health's server to Anthropic, maker of the Claude AI");
-  await expect(send.getByRole("heading", { name: "What goes with it" })).toBeVisible();
-  await expect(send).toContainText("Nothing from your log: no stage, no notes, no meal details.");
-  await send.getByRole("button", { name: "Cancel", exact: true }).click();
-  await page.locator("#meals-sheet .v2sheet-close").click();
+  await expect(log.getByRole("button", { name: "Meals", exact: true })).toHaveCount(0);
+  await page.keyboard.press("Escape");
   // the chat's send sheet
   await gotoTab(page, "Mind");
   await page.locator(".subnav").getByRole("button", { name: "Journey", exact: true }).click();

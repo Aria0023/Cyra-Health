@@ -53,11 +53,9 @@ RevenueCat entitlement id: **`pro`** (both subscriptions attach to it; the tips 
 - [ ] App Privacy: add **Customer Support** → "Linked to the user", "Not used for tracking", for App Functionality
       (You → Help's "Send feedback" / "Report a problem": the message she types, kept 365 days; her account email
       only if she allows a reply). `ios/App/App/PrivacyInfo.xcprivacy` declares the same.
-- [ ] App Privacy: add **Photos or Videos** → "Linked to the user", "Not used for tracking", for App Functionality
-      (Meal photos, Pro and opt-in: a meal photo she chooses to send goes through our server to Anthropic; our server
-      keeps no photo, only a monthly count). `PrivacyInfo.xcprivacy` declares the same, and `Info.plist` now has
-      `NSCameraUsageDescription` (the camera opens only from "Take a photo"; "Choose a photo" opens the system photo picker, which needs no permission). In Google Play's Data safety form,
-      declare **Photos** the same way (collected, shared with a service provider, optional, not stored by us).
+- App Privacy: do **not** declare Photos or Videos. Meal photos was withdrawn 2026-12-23: the app sends no photo and
+      never opens the camera (`NSCameraUsageDescription` and the Photos entry of `PrivacyInfo.xcprivacy` are removed). If
+      a label or Google Play's Data safety form already lists Photos, remove it once this build is the live one.
 
 ## 2. Google Play Console (Android)
 
@@ -249,7 +247,7 @@ Render deploys it.
       `docs/PRIVACY-AUDIT.md` ("The Solia Health website") and, word for word with its source, in
       `docs/plans/website-claims.md`.
 - [ ] **The official store badges**, if you want them instead of the text buttons (section 8).
-- [ ] **The backend.** The website and the web app work without it. Sign-in, the AI features, meal photos, feedback, the
+- [ ] **The backend.** The website and the web app work without it. Sign-in, the AI features, feedback, the
       portal and organizations need the backend deployed (`render.yaml`, service `cyra-backend`) with its keys.
 
 ## 10. When the email list or the usage counts are turned on (2026-12-17, docs/plans/email-list-usage.md)

@@ -346,47 +346,19 @@ of `config/app.json` until the owner adds a persistent disk and enables it.
 - **Toasts** never cover what they confirm: with a bottom sheet open the toast shows at the top of the screen.
 - **Tone.** The check-in meter, the calendar day pill and the connection card speak in words, never a number out of 100.
 
-### 3.5i Meal notes (optional, PCOS-linked; `lib/bodylog.js`, `components/BodySheets.jsx` MealsSheet, `lib/patterns.js` mealCards)
-- **Switch.** You → Modules → "Meal notes", under the PCOS row wherever PCOS is offered (My Cycle, Trying to conceive,
-  Perimenopause), on or off independently of PCOS; **off by default**; `bodyPrefs.mealsOn` (present only when true).
-- **Logger.** `#meals-sheet`: pick a meal (Breakfast · Lunch · Dinner · Snack; picking one already noted opens it, Snack can
-  repeat), then optional one-tap chips — what it was mostly (Balanced · Mostly carbs or sweet · Protein-forward · Skipped, and
-  Ate late) and energy after (Steady · Dipped · Crashed). Saves on tap; up to 6 a day; edit and remove. Stored as
-  `bodyLog[day].meals = [{ id, meal, kind?, late?, energy? }]`. The PCOS "high-sugar day" marker is unchanged.
-- **Surfaces, only while on.** Body → Logs "Meals" row; "Meals" in the "+" sheet and Home's tile catalogue
-  (`logItemsFor({ meals: true })`); the calendar day card's "Meals:" line in words; Patterns card "Energy after meals"
-  (meal notes as the unit, PATTERN_RULES thresholds, shown only with enough notes; association wording, the not-advice
-  line, no advice); Report tick "Include meal notes" → a "Meal notes" PDF section of counts in words; AI summary
-  `meals` counts (no meal names, foods or dates).
-- **Never.** Macros, barcodes, scanners, scores, targets or goals, "over/under", streaks, grades, colours for good or
-  bad, weight, weight-loss or diet advice, "good/bad food", "you should eat". No calorie, food name, amount or photo
-  either, with ONE owner-approved exception (2026-11-19, `docs/plans/meal-photos.md`):
-- **Meal photos (Pro, her own switch in You → Solia Health's AI, off by default).** With it on, the selected meal note
-  gets "Add from a photo" (a plain file input, `accept="image/*" capture="environment"`). The picture is redrawn on a
-  canvas on the device (at most 1024 px on the long side, JPEG 0.8, so no EXIF), shown in "What Solia Health will
-  send", and posted only on Send as `{ image: { media_type, data } }` and nothing else (`POST /api/ai/meal`,
-  `backend/src/modules/ai/meal.js`: never stored or logged; counts only: `ai_usage.meal`, default 20 a month for a paying Pro account (2026-12-21; docs/MONETIZATION.md §1f), and spend
-  kind `meal`). The answer (foods, a portion guess and a calorie RANGE each, how sure) can be edited, trimmed or
-  discarded; what she saves is `meal.est = { items: [{ name, portion, low, high }], sure }`, labelled "Estimated from a
-  photo", on the device and in backups. The photo is never kept. "Show calorie estimates" off (the default since
-  2026-11-25; `aiPrefs.showCal`, present only when true) hides
-  every calorie figure and portion guess. Patterns, the AI summary and the PDF never read `est`. With the switch off
-  (and no saved estimate) Meal notes is exactly as above and nothing is sent.
-- **Findable (2026-11-26, `docs/plans/meal-photos-findable.md`).** `lib/mealPhoto.js mealCardState({ flag, server,
-  mealsOffered, signMode, signedIn, pro, notesOn, photosOn, hidden })` → `{ state, card }`, first match wins: no ai flag
-  or a stage without Meal notes → nothing; no server → `noserver`; the server asks for sign-in and the device isn't
-  signed in → `signin`; not Pro → `pro`; Meal notes or Meal photos off → `off`; else `on`. Three surfaces read it:
-  - Body tab card `#body-mealphotos` (`MealPhotosCard`, tinted like Home's devices card, UI tokens only), shown unless
-    she hid it (`mealCardOff`: device-only, never in a backup). `noserver`: one line, no button. `signin`: "Sign in to
-    use meal photos". `pro`: "See Pro". `off`: "Turn on meal photos". `on`: "Take a photo" / "Choose a photo" for today
-    and "Calories: shown / hidden · Change". "Not now" / "Hide this card" hides it.
-  - the Meals sheet, photos off: "Add a photo instead?" with the same way in.
-  - You → Solia Health's AI: the switch is on only while Meal notes is on too; turning it on opens the sheet.
-  "Turn on meal photos" (`#meal-on-sheet`) is the one confirmation: a short line, `MEAL_COPY.adds` under Details, the
-  "Show calorie estimates" switch (off unless she turns it on); Confirm sets `bodyPrefs.mealsOn`, `aiPrefs.meals` and
-  `aiPrefs.showCal` and **sends nothing**. A card photo is downsized on the device and opens the Meals sheet on "What
-  Solia Health will send"; its answer asks "Which meal was this?" (`slotForHour` picks first) and saves to that meal
-  note. While calories are hidden the answer has "Show them" (sets `aiPrefs.showCal`).
+### 3.5i Meal notes and Meal photos — WITHDRAWN 2026-12-23 (owner: "remove meal function from app")
+- **Nothing is offered.** No Meal notes switch, no Meals logger, row, tile or calendar line, no "Energy after meals"
+  pattern, no meal page or tick in the Visit report, no meal counts in the AI summary, no Meal photos switch, card or
+  send sheet, and no `POST /api/ai/meal` route. `src/lib/mealPhoto.js`, `components/ai/MealPhoto.jsx`, the MealsSheet and
+  `backend/src/modules/ai/meal.js` are deleted. **No photo is ever sent**; the app never opens the camera
+  (`NSCameraUsageDescription` and the Photos entry of `PrivacyInfo.xcprivacy` are removed).
+- **What an earlier build saved is kept, untouched and unread.** `bodyLog[day].meals` passes through cleaning as stored
+  (`lib/bodylog.js keepRetiredMeals`: plain objects, at most six a day), so it stays in the record, in "Export my data"
+  and in backups, and **Delete everything** erases it with the rest. Nothing shows, counts or sends it, and a day that
+  holds only meal notes shows no logged dot. `bodyPrefs.mealsOn` and `aiPrefs.meals` / `hideCal` / `showCal` (each
+  present only when true) are kept as stored and switch nothing. `mealCardOff` is no longer a record key.
+- "Meal" as a clinical context word stays where it is not this feature: the PCOS chip "Energy crash after meals", the
+  PCOS guided step, the walk-after-a-meal experiment, POTS triggers and the glucose demo curve.
 
 ### 3.6 Her symptom list (symPrefs, local-first L6)
 ```js
@@ -436,9 +408,9 @@ output), `src/lib/pdf.js` `text(..., { spacing })` (letter-spaced small labels).
   symptoms 5, treatments 3, …) until it fits; each trimmed list ends "+N more in the detailed pages" (or "+N more not shown"
   when they are off). The preview shows the same fitted model.
 - **Detailed pages** (off by default, "Add the detailed pages"): every symptom, treatment and lab value, then the L9 pages
-  (cycle table, 30-day symptom table, day-score chart, fertility signs, meal notes if ticked, her day notes if ticked), then
+  (cycle table, 30-day symptom table, day-score chart, fertility signs, her day notes if ticked), then
   her saved AI write-up on its own page if she ticks "Include the AI write-up" (marked as written by the AI; nothing is sent
-  to make the PDF). Ticking notes, meal notes or the AI write-up turns the detailed pages on; unticking them unticks those.
+  to make the PDF). Ticking notes or the AI write-up turns the detailed pages on; unticking them unticks those.
 - **Look.** White page, one accent (her current stage palette's primary, darkened until it is at least 4.5:1 on white,
   `pdfAccent`), small letter-spaced uppercase section labels with a hairline, hairline tables, tabular figures, 46 pt
   margins, no decoration. Fonts: the PDF's built-in Helvetica / Helvetica-Bold (PdfDoc does not embed fonts, so the
@@ -446,8 +418,8 @@ output), `src/lib/pdf.js` `text(..., { spacing })` (letter-spaced small labels).
   same in greyscale. The in-app preview is the same light sheet in every style and scheme (`sheetVars`).
 - **Report screen.** The Appointment PDF card now leads the page: the live preview (one `role="img"` with a summary label;
   "See page 1 full size" shows it at 612 px in a focusable scroll region), "Download PDF" (phone: "Share PDF…"), "Share…"
-  (web browsers that can share files), the ticks (Include my name · Add the detailed pages · Include my notes · Include meal
-  notes · Include the AI write-up — all off on every visit, never saved), then "Questions for my visit": her list with
+  (web browsers that can share files), the ticks (Include my name · Add the detailed pages · Include my notes ·
+  Include the AI write-up — all off on every visit, never saved), then "Questions for my visit": her list with
   Remove, a 200-character box and "Add question" (at most 8; saved on the device, in backups). The clinician summary is free
   (`can("pdfExport")`, unlimited in every plan).
 - **New persisted key `visitQuestions`** (record, in backups, restored literally; RULES via `cleanQuestions`).
@@ -462,13 +434,12 @@ Owner decision 2026-12-03: part of Pro, never a separate charge. The free clinic
   "Add a question", "Start again from the suggestions"; at most 8; UI state only), the tick "Include my latest weekly
   write-up" only when a write-up is on and saved (off on every visit) and "Make detailed PDF". Without Pro: one line and
   "See Pro" (the Pro sheet). Nothing opens on its own.
-- **Model.** `detailedModel({ days, stage, stageName, today, months, cycleFlags, meds, medLog, bodyLog, moodLog, labs, mealsOn,
+- **Model.** `detailedModel({ days, stage, stageName, today, months, cycleFlags, meds, medLog, bodyLog, moodLog, labs,
   pcosOn, pots, questions, writeUp, paper })`: the period is the `months` calendar months ending today; "by month" tables
   use calendar months clipped to it. Sections: cover (stage, period, days logged, days logged by month, contents); Cycles
   (complete cycles that started in the period: lengths, period days, shortest / longest / average / spread, table and bar
   chart; "Cycles are not tracked in this life stage." in Pregnancy and Menopause); Symptoms (most frequent, by month, by
-  cycle day in the free report's groups, never a named phase); Sleep, mood and movement by month (energy after meals only
-  with Meal notes on); Medicines and supplements (What I'm trying as entered, with the days answered); PCOS and POTS parts
+  cycle day in the free report's groups, never a named phase); Sleep, mood and movement by month; Medicines and supplements (What I'm trying as entered, with the days answered); PCOS and POTS parts
   only while that module is on; "Questions to ask" on its own page; her saved write-up on its own page only when ticked.
   Never: her name, notes, journal, weight, registration answers. Readings from a connected watch, ring or health app
   (a glucose app included) are not passed by App.jsx, so the Privacy & your data files sentence stays true; the model's
@@ -554,14 +525,13 @@ libraries: their models feed the visit report; their own PDF drawers are no long
   summary's before / since counts. Ticks, off on every visit and never saved: "My name at the top" (only with a saved
   name, never in Anonymous Mode); extra pages after page 2: "Detail pages: 30-day tables and full lists" (recent
   cycles, symptoms against the 30 days before, the day-score sentence, fertility signs only for Trying to conceive with
-  signs on, every lab value, and the questions and ticked notes page 2 had no room for), "My meal notes, as counts"
-  (only with Meal notes on and notes logged) and "The AI write-up" (only when a saved write-up exists; its own page,
+  signs on, every lab value, and the questions and ticked notes page 2 had no room for) and "The AI write-up" (only when a saved write-up exists; its own page,
   marked as written by the AI; copied from the device, nothing sent). The web "Share…" button (file share), the
   monthly-limit line (`limitLine`, only if plan.js ever sets a limit), `pdfLeft` / `onPdfMade` and `onHandoff` are kept.
   Under the lead: "The 1-month and 3-month report is free, always."
 - **Carried from the Pro Detailed report, Pro (`can("detailedReport")`).** The 6-month, 12-month and All ranges and the
   marked-taken tick (already there), plus "Month-by-month pages" (off to start): days logged, symptoms, sleep, mood
-  check-ins, movement and energy after meals by month, "Patterns worth discussing", and the PCOS and POTS parts while
+  check-ins and movement by month, "Patterns worth discussing", and the PCOS and POTS parts while
   that module is on. Its starter questions show under the report's questions as "Suggested from your log"; "Add to my
   questions" saves one into her list (they are no longer edited in place).
 - **File.** Two pages unless she ticks an extra page (one page with every page-2 section off). Extra pages are headed
@@ -573,7 +543,7 @@ libraries: their models feed the visit report; their own PDF drawers are no long
   summary's auto-tracked cycle table and skipped-nights line were left out on 2026-12-22 and came back the same day
   inside Device findings, §3.5j-5.)
 - **Copy.** "Appointment PDF" becomes "visit report" wherever the app or the website names the file (Share sheet row,
-  the view hint, the day-note hint, Privacy & your data, the consent details, Meal notes, the Pro sheet line, the ad
+  the view hint, the day-note hint, Privacy & your data, the consent details, the Pro sheet line, the ad
   kit and the claims register). "One-page" is no longer said: the file is two pages to start.
 - **Pregnancy** still has no Report screen: it had neither old card, so nothing is lost and nothing is added.
 

@@ -255,10 +255,10 @@ test("without Pro the longer ranges are marked Pro and change nothing; Menopause
   const file = await download(page, free.getByRole("button", { name: /Download visit report/ }));
   expect(pdfPages(file.bytes)).toBe(2);
 
-  // with Pro, a seven-month log, a name, lab values, meal notes and a saved write-up: every extra page is on offer, and
+  // with Pro, a seven-month log, a name, lab values and a saved write-up: every extra page is on offer, and
   // the AI write-up changes the "what you logged yourself" line while it is in
   const on = page.locator("#dg-visit-on");
-  await expect(on.getByRole("group", { name: "Extra pages" }).locator(".consentopt > span:last-child")).toHaveText(["Detail pages: 30-day tables and full lists", "My meal notes, as counts · starts off", "Month-by-month pages · Pro", "The AI write-up · starts off"]);
+  await expect(on.getByRole("group", { name: "Extra pages" }).locator(".consentopt > span:last-child")).toHaveText(["Detail pages: 30-day tables and full lists", "Month-by-month pages · Pro", "The AI write-up · starts off"]);
   await expect(on).toContainText("Everything here is what you logged yourself. It describes your log; it is not a diagnosis.");
   await on.getByRole("checkbox", { name: /The AI write-up/ }).click();
   await expect(on).toContainText("Apart from the AI write-up, everything here is what you logged yourself.");

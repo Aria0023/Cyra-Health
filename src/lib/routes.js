@@ -122,8 +122,7 @@ export function routeOf(view, opts = {}) {
 /* The "+" sheet: one tap each into the right logger. Each item is offered only where its logger exists in this
    experience (App.jsx decides `has`): Period not in pregnancy. From calm R4 Move is the general movement logger (every
    stage; the POTS movement plan stays inside the POTS module) and "PCOS signals" is offered only while the PCOS module
-   is on (it is off unless `has.pcos` is true). "Meals" (meal notes) is offered only while Meal notes is on (`has.meals`
-   true), so with the switch off the sheet and Home's tile catalogue are exactly as before. "Kicks" (2026-12-21) is offered only in
+   is on (it is off unless `has.pcos` is true). "Kicks" (2026-12-21) is offered only in
    pregnancy (`has.kicks` true): one tap to the kick counter sheet, whose taps save as she goes. */
 export const LOG_ITEMS = [
   { id: "symptoms", label: "Symptoms", icon: "pulse", tint: "body" },
@@ -134,13 +133,12 @@ export const LOG_ITEMS = [
   { id: "meds", label: "Meds", icon: "pill", tint: "patterns" },
   { id: "note", label: "Note", icon: "note", tint: "you" },
   { id: "pcos", label: "PCOS signals", icon: "sparkle", tint: "body" },
-  { id: "meals", label: "Meals", icon: "bowl", tint: "body" },
   { id: "kicks", label: "Kicks", icon: "foot", tint: "body" },
 ];
-const OFF_UNLESS_ASKED = ["pcos", "meals", "kicks"];
+const OFF_UNLESS_ASKED = ["pcos", "kicks"];
 
 /** The log items to show, in order, given which loggers exist ({ period, move, pcos, … } booleans; a missing key = present,
-    except pcos, meals and kicks, which need pcos: true / meals: true / kicks: true). */
+    except pcos and kicks, which need pcos: true / kicks: true). */
 export function logItemsFor(has = {}) {
   return LOG_ITEMS.filter((i) => (OFF_UNLESS_ASKED.includes(i.id) ? has[i.id] === true : has[i.id] !== false));
 }

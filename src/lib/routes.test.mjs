@@ -81,16 +81,14 @@ test("routeOf round-trips through parseRoute", () => {
 });
 
 test("log sheet items: Symptoms · Period · Sleep · Mood · Move · Meds · Note, each only where its logger exists", () => {
-  assert.deepEqual(LOG_ITEMS.map((i) => i.label), ["Symptoms", "Period", "Sleep", "Mood", "Move", "Meds", "Note", "PCOS signals", "Meals", "Kicks"]);
-  assert.deepEqual(logItemsFor().map((i) => i.id), LOG_ITEMS.map((i) => i.id).filter((id) => id !== "pcos" && id !== "meals" && id !== "kicks"));
-  assert.deepEqual(logItemsFor({ pcos: true }).map((i) => i.id), LOG_ITEMS.map((i) => i.id).filter((id) => id !== "meals" && id !== "kicks"));
-  // Meal notes: offered only while the switch is on (has.meals === true), with or without PCOS
-  assert.deepEqual(logItemsFor({ pcos: true, meals: true, kicks: true }).map((i) => i.id), LOG_ITEMS.map((i) => i.id));
+  assert.deepEqual(LOG_ITEMS.map((i) => i.label), ["Symptoms", "Period", "Sleep", "Mood", "Move", "Meds", "Note", "PCOS signals", "Kicks"]);
+  assert.deepEqual(logItemsFor().map((i) => i.id), LOG_ITEMS.map((i) => i.id).filter((id) => id !== "pcos" && id !== "kicks"));
+  assert.deepEqual(logItemsFor({ pcos: true }).map((i) => i.id), LOG_ITEMS.map((i) => i.id).filter((id) => id !== "kicks"));
+  assert.deepEqual(logItemsFor({ pcos: true, kicks: true }).map((i) => i.id), LOG_ITEMS.map((i) => i.id));
   // Kicks (2026-12-21): only in pregnancy (has.kicks === true)
   assert.deepEqual(logItemsFor({ period: false, kicks: true }).map((i) => i.id).slice(-1), ["kicks"]);
   assert.equal(logItemsFor({ kicks: "yes" }).some((i) => i.id === "kicks"), false);
-  assert.deepEqual(logItemsFor({ meals: true }).map((i) => i.id).slice(-1), ["meals"]);
-  assert.equal(logItemsFor({ meals: "yes" }).some((i) => i.id === "meals"), false);
+  assert.equal(logItemsFor({ meals: true }).some((i) => i.id === "meals"), false, "the Meals logger was withdrawn 2026-12-23");
   assert.deepEqual(logItemsFor({ move: false, period: false }).map((i) => i.label), ["Symptoms", "Sleep", "Mood", "Meds", "Note"]);
 });
 

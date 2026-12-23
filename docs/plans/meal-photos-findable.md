@@ -1,5 +1,7 @@
 # Meal photos: findable, one tap to turn on (owner request 2026-11-26)
 
+> **WITHDRAWN 2026-12-23.** The owner asked to "remove meal function from app". The Body card, the turn-on sheet and every other way in were removed with the feature. This file is kept as a record of what was built; nothing in it describes the current build. See docs/CYRA-BUILD-SPEC.md section 3.5i and docs/PRIVACY-AUDIT.md "2026-12-23: Meals withdrawn".
+
 Owner: "I don't see where can calculate calories of food when taking pictures". Today the feature is invisible
 unless a server is connected, and then needs four steps in three places (Meal notes in You → Your profile, Meal
 photos in You → Solia Health's AI, Show calorie estimates, then Body → Meals). Owner approved making it findable.

@@ -21,7 +21,7 @@
 
    Free: the 1- and 3-month ranges, and everything the free Appointment PDF held before this report replaced it
    (2026-12-22): her name if she ticks it, lab values she typed, What I'm trying with before and since counts, sleep,
-   movement and mood, her questions, and the 30-day tables, meal-note counts and saved AI write-up as extra pages she
+   movement and mood, her questions, and the 30-day tables and saved AI write-up as extra pages she
    ticks. Pro (`detailedReport`): 6 and 12 months, everything, the marked-taken counts and the month-by-month pages
    (the old Detailed report's tables, patterns worth discussing, PCOS and POTS parts), plus its starter questions.
 
@@ -70,7 +70,6 @@ export const SECTIONS = Object.freeze([
   Object.freeze({ id: "name", label: "My name at the top", on: false, sensitive: true, option: true, needs: "name" }),
   // Extra pages, after pages 1 and 2, each only while it is ticked.
   Object.freeze({ id: "tables", label: "Detail pages: 30-day tables and full lists", on: false, extra: true, needs: "tables" }),
-  Object.freeze({ id: "meals", label: "My meal notes, as counts", on: false, sensitive: true, extra: true, needs: "meals" }),
   Object.freeze({ id: "monthly", label: "Month-by-month pages", on: false, pro: true, extra: true, needs: "monthly" }),
   Object.freeze({ id: "ai", label: "The AI write-up", on: false, sensitive: true, extra: true, needs: "ai" }),
 ]);
@@ -499,7 +498,6 @@ function monthlyBlock(dm) {
   part("Sleep", d.sleep, d.sleepNone);
   part("Mood check-ins", d.mood, d.moodNone);
   part("Movement", d.move, d.moveNone);
-  if (d.meals !== undefined) part("Energy after meals", d.meals, d.mealsNone);
   if (dm.patterns) {
     const pt = dm.patterns;
     items.push({ t: "sub", text: PATTERNS_HEAD }, { t: "note", text: PATTERNS_NOTE });
@@ -560,9 +558,9 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   const labRows = labsRows(labs, today);
   // The old Detailed report's model, for its starter questions and (when ticked) its month-by-month pages. Pro only.
   const monthlyOk = !!pro && stage !== "preg";
-  const dm = monthlyOk ? detailedModel({ days, stage, stageName, today, months: m === 0 ? ([1, 3, 6].find((k) => periodRange(today, k).from <= range.from) || 12) : m, cycleFlags: flags, meds, medLog, bodyLog, moodLog, labs, mealsOn: dt.mealsOn === true, pcosOn, pots: dt.pots || null, symIds: dt.symIds || null, questions: [], paper }) : null;
+  const dm = monthlyOk ? detailedModel({ days, stage, stageName, today, months: m === 0 ? ([1, 3, 6].find((k) => periodRange(today, k).from <= range.from) || 12) : m, cycleFlags: flags, meds, medLog, bodyLog, moodLog, labs, pcosOn, pots: dt.pots || null, symIds: dt.symIds || null, questions: [], paper }) : null;
   const devicePart = isObj(device) ? deviceFindings({ nightly: device.nightly, table: device.table, skips: device.skips, range, cyclesOn, today }) : null;
-  const avail = { device: !!devicePart, name: !!cleanName, tables: isObj(visit), meals: isObj(visit) && Array.isArray(visit.meals) && visit.meals.length > 0, monthly: monthlyOk, ai: !!aiOk };
+  const avail = { device: !!devicePart, name: !!cleanName, tables: isObj(visit), monthly: monthlyOk, ai: !!aiOk };
   for (const sdef of SECTIONS) if (sdef.needs && !avail[sdef.needs]) inc[sdef.id] = false;
   const model = {
     paper, today, range, months: m, pro: !!pro, stage, cyclesOn, logged, imported, include: inc, avail,
@@ -598,7 +596,6 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   model.extras = [];
   const extra = (id, block) => { model[id] = { ...block, lines: blockTexts(block).slice(1) }; model.extras.push(id); };
   if (inc.tables) extra("tables", tablesBlock({ visit, labs: labRows.rows, cyclesOn }));
-  if (inc.meals) extra("meals", { title: "Meal notes, last 30 days", right: "counts only", items: visit.meals.map((l) => ({ t: "para", text: String(l) })) });
   if (inc.monthly) extra("monthly", monthlyBlock(dm));
   if (inc.ai) extra("ai", { title: AI_HEAD, newPage: true, items: [{ t: "note", text: aiLine(aiOk.day) }, { t: "para", text: aiOk.writeup }] });
   model.enough = logged > 0 || imported > 0 || labRows.rows.length > 0 || (Array.isArray(meds) && meds.some((x) => isObj(x) && typeof x.name === "string" && x.name.trim()));
