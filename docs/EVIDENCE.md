@@ -142,7 +142,8 @@ unavailable this session, so a reviewer should re-check both). The others are th
 - Source: The effect of a single bout of exercise on energy and fatigue states: a systematic review and meta-analysis (Loy BD, O'Connor PJ, Dishman RK. Fatigue: Biomedicine, Health & Behavior 1(4):223–242, 2013).
 - Wording in the app: "A single bout of exercise raised feelings of energy in most trials, with small, short-lived effects." + "Wellbeing support, not treatment."
 
-## Meal notes: "Energy after meals" (Patterns card detail, 2026-10-30; src/lib/patterns.js `MEAL_DIET_LINE`, `MEAL_SRC`)
+## Meal notes: "Energy after meals" (Patterns card detail, 2026-10-30) — WITHDRAWN 2026-12-23
+- Withdrawn 2026-12-23 with the Meals feature: the card and this sentence are no longer in the app. Kept as a record.
 - Wording in the app: "The 2023 International PCOS Guideline recommends healthy eating without naming any one specific diet."
 - Source: Teede HJ, Tay CT, Laven JJE, et al. Recommendations from the 2023 International Evidence-based Guideline for the
   Assessment and Management of Polycystic Ovary Syndrome. 2023 (the PCOS module's `teede2023` entry).

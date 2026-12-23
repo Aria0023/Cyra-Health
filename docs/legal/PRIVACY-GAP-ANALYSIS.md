@@ -23,8 +23,9 @@ law (CAN-SPAM), the children's privacy law (COPPA), the FTC's rules on misleadin
 breaches, European and UK privacy law (GDPR), and Apple's and Google's store rules.
 
 **The headline.** The way the app is built is your best protection: the health log stays on the phone, and only
-two things can leave it, both by her own choice after she sees exactly what is sent (an AI question or summary, and a
-meal photo). The email list, usage counts and website sign-up form are built but switched off in production. Most
+one thing can leave it, by her own choice after she sees exactly what is sent (an AI question or summary). (Meal photos
+was withdrawn by the owner on 2026-12-23: no photo is sent any more, so every "meal photo" item below, including M3's
+meal-photo half, S2's "meal photo as visual information" and the meal-photo row of the table, no longer applies.) The email list, usage counts and website sign-up form are built but switched off in production. Most
 of what is left is paperwork, a few operational processes, and a handful of sentences that must be made exactly true.
 Regulators and lawyers who sue health apps mostly go after apps that said one thing and did another, so those
 sentences matter.

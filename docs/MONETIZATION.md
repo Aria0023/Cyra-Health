@@ -126,7 +126,7 @@ Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js
 
 ## 1f. Owner decisions 2026-12-20 and 2026-12-21: AI for paying customers only, within a spend budget
 
-- **No AI until she pays.** Pro's AI (Ask with evidence, the weekly write-up, chat, Meal photos and Ask's "Also ask"
+- **No AI until she pays.** Pro's AI (Ask with evidence, the weekly write-up, chat and Ask's "Also ask"
   fallback: `src/lib/plan.js` `AI_FEATURES`) is not part of the 7-day free week, and not part of the yearly plan's 7-day store trial until the first
   payment goes through. In the app: `lib/purchase.js` `paidPro` (RevenueCat `periodType` not TRIAL / INTRO) →
   `planFor(devFlags, owned, paid)` returns `PRO_UNPAID_PLAN` (everything in Pro but the AI); the Pro sheet says "AI
@@ -136,7 +136,7 @@ Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js
   answer kept in memory 10 minutes, nothing on disk) whether the account is in a paid period, or has an active portal
   grant; anyone else gets `config.ai.trialMonthly` (0 of everything) and a 402 `pro-required`.
 - **Counts for paying accounts (lowered 2026-12-21):** 10 Ask with evidence questions, 40 chat messages, 4 weekly
-  write-ups, 20 meal photos and 20 Ask AI answers per calendar month (`config.ai.monthly`,
+  write-ups and 20 Ask AI answers per calendar month (`config.ai.monthly`,
   `backend/src/modules/ai/usage.js` DEFAULT_MONTHLY).
 - **Spend budget per account per month** (`config.ai.monthlyBudgetUsd`): monthly plan $4.00, yearly plan $1.60, a
   portal Pro grant $1.60; a plan the server can't verify (RevenueCat not set up, or not answering) gets $1.60, never
@@ -146,7 +146,7 @@ Supersedes "free core, forever" (§2) wherever the gate is on. `src/lib/trial.js
   month's `ai_usage` row as `spend`. A request is refused BEFORE it runs when spend so far + her running requests + a
   ceiling for that kind would pass the budget. Ceilings at the configured prices ($4 / $20 per million input / output
   tokens, $10 per 1000 searches): Ask with evidence $0.33 (8000 output, 30000 input, 5 searches), chat and weekly
-  $0.104 each (4000 output, 6000 input), a meal photo $0.096 (4000 output, 4000 input), an Ask AI answer $0.088 (4000
+  $0.104 each (4000 output, 6000 input), an Ask AI answer $0.088 (4000
   output including thinking, 2000 input).
 - **Worst case per account per month:** the budget, plus at most what one request costs beyond its ceiling (a long
   evidence search that continues past one turn). Without the budget, the counts alone at the ceilings would allow about

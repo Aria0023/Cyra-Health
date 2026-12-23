@@ -200,7 +200,7 @@ test("choose what's included: a section switched off is absent from the screen m
   const questions = ["Could my thyroid be checked?"];
   const args = base({ days, meds, medLog, questions, pro: true });
   // the starting state: notes and the marked-taken counts are off
-  assert.deepEqual(defaultInclude(), { symptoms: true, calendar: true, cycles: true, bleeding: true, trends: true, device: true, daily: true, labs: true, meds: true, medChecks: false, questions: true, notes: false, name: false, tables: false, meals: false, monthly: false, ai: false });
+  assert.deepEqual(defaultInclude(), { symptoms: true, calendar: true, cycles: true, bleeding: true, trends: true, device: true, daily: true, labs: true, meds: true, medChecks: false, questions: true, notes: false, name: false, tables: false, monthly: false, ai: false });
   const d0 = reportModel(args);
   assert.deepEqual(d0.sections, ["symptoms", "calendar", "cycles", "bleeding", "trends", "daily", "labs", "meds", "questions"]);
   assert.deepEqual(d0.extras, []);
@@ -424,8 +424,8 @@ const carried = (o = {}) => {
   const moodLog = Object.fromEntries(days.filter((_, i) => i % 3 === 0).map((d, i) => [d.date, { mood: (i % 5) + 1 }]));
   const labs = [{ id: "a", kind: "fglu", value: 92, unit: "mg/dL", date: "2026-11-02" }, { id: "b", kind: "fglu", value: 97, unit: "mg/dL", date: "2026-08-12" }, { id: "c", kind: "hba1c", value: 5.4, unit: "%", date: "2026-11-02" }];
   const meds = [{ id: "m1", name: "Magnesium", kind: "supp", started: addDays(TODAY, -70) }];
-  const visit = visitModel({ days, ins: insights(days, IDS, new Date(`${TODAY}T12:00:00`)), ids: IDS, stage: "periods", stageName: "My Cycle", today: TODAY, mealLines: o.mealLines === undefined ? ["4 meal notes on 3 days (no foods, amounts or calories)."] : o.mealLines, fertilityLines: o.fertilityLines || null, scale: 10 });
-  return base({ days, bodyLog, moodLog, labs, meds, visit, name: "Maya", ai: { writeup: "E2E-AI headaches came up on 9 days.", day: "2026-12-14" }, detail: { pcosOn: true, mealsOn: true, symIds: IDS }, questions: ["Could my thyroid be checked?"], ...o.args });
+  const visit = visitModel({ days, ins: insights(days, IDS, new Date(`${TODAY}T12:00:00`)), ids: IDS, stage: "periods", stageName: "My Cycle", today: TODAY, fertilityLines: o.fertilityLines || null, scale: 10 });
+  return base({ days, bodyLog, moodLog, labs, meds, visit, name: "Maya", ai: { writeup: "E2E-AI headaches came up on 9 days.", day: "2026-12-14" }, detail: { pcosOn: true, symIds: IDS }, questions: ["Could my thyroid be checked?"], ...o.args });
 };
 const ALL = Object.fromEntries(SECTIONS.map((s) => [s.id, true]));
 
@@ -466,18 +466,18 @@ test("what the free Appointment PDF held is here, free: lab values, sleep, movem
 
 test("extra pages: each only when ticked and only where there is something to make it from; the month-by-month pages are Pro", () => {
   const free = reportModel({ ...carried(), include: ALL });
-  assert.deepEqual(free.extras, ["tables", "meals", "ai"], "everything the free file had; no Pro pages");
+  assert.deepEqual(free.extras, ["tables", "ai"], "everything the free file had; no Pro pages");
   assert.equal(free.include.monthly, false); assert.equal(free.include.medChecks, false); assert.equal(free.starters, null);
-  assert.deepEqual(sectionChoices(free).filter((c) => c.extra).map((c) => c.label), ["Detail pages: 30-day tables and full lists", "My meal notes, as counts", "The AI write-up"]);
+  assert.deepEqual(sectionChoices(free).filter((c) => c.extra).map((c) => c.label), ["Detail pages: 30-day tables and full lists", "The AI write-up"]);
   const tf = pdfText(providerPdf(free, PdfDoc));
   assert.ok(pages(providerPdf(free, PdfDoc)) >= 4);
-  for (const s of ["Visit report \xb7 more detail", "(TABLES: THE LAST 30 DAYS)", "(Recent cycles)", "(Symptoms, last 30 days)", "(Day score, last 30 days)", "(Every lab value)", "(MEAL NOTES, LAST 30 DAYS)", "4 meal notes on 3 days", "(SOLIA HEALTH'S AI WRITE-UP)", "Written by the AI from the counts she chose to send on Dec 14, 2026", "E2E-AI headaches"]) assert.ok(tf.includes(s), s);
+  for (const s of ["Visit report \xb7 more detail", "(TABLES: THE LAST 30 DAYS)", "(Recent cycles)", "(Symptoms, last 30 days)", "(Day score, last 30 days)", "(Every lab value)", "(SOLIA HEALTH'S AI WRITE-UP)", "Written by the AI from the counts she chose to send on Dec 14, 2026", "E2E-AI headaches"]) assert.ok(tf.includes(s), s);
   assert.equal(/MONTH BY MONTH|Patterns worth discussing/.test(tf), false);
   // every page carries the footer with the real page count
   const n = pages(providerPdf(free, PdfDoc));
   for (let i = 1; i <= n; i++) assert.ok(tf.includes(`Page ${i} of ${n} \xb7 Not a diagnosis`), `footer ${i}`);
   // nothing to make a page from: the tick is not offered and a stale tick does nothing
-  const bare = reportModel({ ...carried({ mealLines: null, args: { ai: null, visit: null } }), include: ALL });
+  const bare = reportModel({ ...carried({ args: { ai: null, visit: null } }), include: ALL });
   assert.deepEqual(bare.extras, []);
   assert.deepEqual(sectionChoices(bare).filter((c) => c.extra), []);
   assert.equal(pages(providerPdf(bare, PdfDoc)), 2);
@@ -487,7 +487,7 @@ test("extra pages: each only when ticked and only where there is something to ma
   assert.ok(reportTexts(free).some((x) => /E2E-AI/.test(x)));
   // Pro: the Detailed report's pages and its starter questions
   const pro = reportModel({ ...carried({ args: { pro: true, months: 6 } }), include: ALL });
-  assert.deepEqual(pro.extras, ["tables", "meals", "monthly", "ai"]);
+  assert.deepEqual(pro.extras, ["tables", "monthly", "ai"]);
   assert.ok(pro.starters.length >= 1); for (const q of pro.starters) assert.match(q, /\?$/);
   const tp = pdfText(providerPdf(pro, PdfDoc));
   for (const s of ["(MONTH BY MONTH)", "(Days logged)", "(Symptoms by month)", "(Sleep)", "(Patterns worth discussing)", "(PCOS)"]) assert.ok(tp.includes(s), s);

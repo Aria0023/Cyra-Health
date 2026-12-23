@@ -18,15 +18,15 @@ function memStore() {
 }
 const req = (ip = "1.2.3.4", auth = null) => ({ ip, get: (h) => (h.toLowerCase() === "authorization" ? auth : undefined) });
 
-test("defaults are 10 evidence, 40 chat, 4 weekly, 20 meal photos, 20 Ask AI answers; config can override within bounds", () => {
-  assert.deepEqual(DEFAULT_MONTHLY, { evidence: 10, chat: 40, weekly: 4, meal: 20, ask: 20 });
-  assert.deepEqual(limitsFrom({ evidence: 5, chat: -1, weekly: "x" }), { evidence: 5, chat: 40, weekly: 4, meal: 20, ask: 20 });
+test("defaults are 10 evidence, 40 chat, 4 weekly, 20 Ask AI answers; config can override within bounds", () => {
+  assert.deepEqual(DEFAULT_MONTHLY, { evidence: 10, chat: 40, weekly: 4, ask: 20 });
+  assert.deepEqual(limitsFrom({ evidence: 5, chat: -1, weekly: "x" }), { evidence: 5, chat: 40, weekly: 4, ask: 20 });
 });
 
 test("not paying yet: no AI by default; config.ai.trialMonthly can set a number within the same bounds", () => {
-  assert.deepEqual(TRIAL_MONTHLY, { evidence: 0, chat: 0, weekly: 0, meal: 0, ask: 0 });
+  assert.deepEqual(TRIAL_MONTHLY, { evidence: 0, chat: 0, weekly: 0, ask: 0 });
   assert.deepEqual(trialLimitsFrom(undefined), TRIAL_MONTHLY);
-  assert.deepEqual(trialLimitsFrom({ chat: 3, meal: -1, weekly: 1.5 }), { evidence: 0, chat: 3, weekly: 0, meal: 0, ask: 0 });
+  assert.deepEqual(trialLimitsFrom({ chat: 3, ask: -1, weekly: 1.5 }), { evidence: 0, chat: 3, weekly: 0, ask: 0 });
 });
 
 test("spend budgets: $4 monthly, $1.60 yearly and grant; configurable; an unknown plan gets the lowest", () => {
@@ -38,11 +38,10 @@ test("spend budgets: $4 monthly, $1.60 yearly and grant; configurable; an unknow
 
 test("one request's ceiling follows the calls' own max_tokens and max_uses, priced like the AI costs page", () => {
   assert.equal(MAX_REQUEST.chat.output, TASKS.chat.maxTokens); assert.equal(MAX_REQUEST.weekly.output, TASKS.weekly.maxTokens); assert.equal(MAX_REQUEST.ask.output, TASKS.ask.maxTokens);
-  assert.equal(MAX_REQUEST.evidence.searches, EVIDENCE_TOOL.max_uses); assert.equal(MAX_REQUEST.evidence.output, 8000); assert.equal(MAX_REQUEST.meal.output, 4000);
+  assert.equal(MAX_REQUEST.evidence.searches, EVIDENCE_TOOL.max_uses); assert.equal(MAX_REQUEST.evidence.output, 8000); assert.equal(MAX_REQUEST.meal, undefined);
   // $4 / $20 per million input / output tokens, $10 per 1000 searches
   assert.equal(requestCeiling("evidence", DEFAULT_PRICES).toFixed(4), "0.3300");
   assert.equal(requestCeiling("chat", DEFAULT_PRICES).toFixed(4), "0.1040");
-  assert.equal(requestCeiling("meal", DEFAULT_PRICES).toFixed(4), "0.0960");
   assert.equal(requestCeiling("ask", DEFAULT_PRICES).toFixed(4), "0.0880");
 });
 
@@ -97,7 +96,7 @@ const signedIn = (id = "acct1") => async (r) => (r.get("authorization") === "Bea
 test("not paying (free week, store trial): 402 pro-required before anything; usage reports a limit of 0 and plan trial", async () => {
   const store = memStore();
   const m = usageMeter({ store, who: signedIn(), signinReady: () => true, statusOf: async () => ({ paid: false, plan: "annual" }) });
-  for (const k of ["evidence", "chat", "weekly", "meal", "ask"]) {
+  for (const k of ["evidence", "chat", "weekly", "ask"]) {
     const g = await m.check(req("1.1.1.1", "Bearer ok"), k);
     assert.equal(g.status, 402); assert.deepEqual(g.body, { error: "pro-required", kind: k });
   }
@@ -144,10 +143,10 @@ test("budget: refused BEFORE the call when spend + running requests + this reque
   over.end();
   assert.equal((await m.check(r, "chat")).ok, true, "the held amount is freed when a request ends");
   await store.update("ai_usage", (x) => x.id === "acct1:2026-12", { spend: 1.55 });
-  assert.equal((await m.check(r, "meal")).status, 429, "0.096 more would pass $1.60");
+  assert.equal((await m.check(r, "ask")).status, 429, "0.088 more would pass $1.60");
   assert.equal(await m.cappedIn("2026-12"), 1);
   now = Date.UTC(2027, 0, 1);
-  assert.equal((await m.check(r, "meal")).ok, true, "a new month starts again");
+  assert.equal((await m.check(r, "ask")).ok, true, "a new month starts again");
 });
 
 test("budget by plan: monthly $4, yearly and grant $1.60, unknown the lowest", async () => {

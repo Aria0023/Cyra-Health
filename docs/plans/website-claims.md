@@ -15,7 +15,7 @@ section. Nothing else changes.
 
 ## /
 
-97 claims, 14 labels.
+96 claims, 14 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -91,13 +91,12 @@ section. Nothing else changes.
 | $9.95 a month | src/lib/pricing.js PRO_PRODUCTS (the US reference price); src/lib/plans.js webTiles |
 | Renews every month until you cancel. | src/lib/pricing.js planLines (terms, with the reference price: the trial, then the price, and that it renews); src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |
 | What Pro adds | src/components/ProSheet.jsx (the sheet's title) |
-| Keep logging after your free week | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
-| Bring your history after your free week | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
+| Keep logging after your free week | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI); src/lib/plan.js PRO_PLAN |
+| Bring your history after your free week | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI); src/lib/plan.js PRO_PLAN |
 | What's affecting me: deeper patterns from your log | src/components/ProSheet.jsx proAddsFor (PRO_INSIGHTS); src/lib/plan.js PRO_PLAN.insightsPlus; src/lib/affecting.js (worked out on the device; Patterns, every life stage but Pregnancy) |
 | A detailed doctor report | src/components/ProSheet.jsx proAddsFor (PRO_REPORT); src/lib/plan.js PRO_PLAN.detailedReport; src/lib/providerReport.js (the Pro ranges and pages of the visit report, made on the device; Patterns → Report, every life stage but Pregnancy) |
-| Ask with evidence | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
-| A weekly write-up and chat | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
-| Meal photos | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI, PRO_MEAL); src/lib/plan.js PRO_PLAN |
+| Ask with evidence | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI); src/lib/plan.js PRO_PLAN |
+| A weekly write-up and chat | src/components/ProSheet.jsx proAddsFor (PRO_LOG, PRO_EVIDENCE, PRO_AI); src/lib/plan.js PRO_PLAN |
 | Pro's AI features start with your first payment: they aren't part of the free week or a free trial. | src/components/ProSheet.jsx AI_PAID_ONLY; src/lib/plan.js AI_FEATURES and PRO_UNPAID_PLAN (no AI in the free week or a store free trial); src/lib/purchase.js paidPro; backend/src/modules/ai/proStatus.js and usage.js (402 pro-required) |
 | Cancel any time in the App Store or Google Play. | src/lib/pricing.js CANCEL_LINES |
 | Prices are set by the App Store and Google Play and can differ by country. | src/lib/pricing.js (header: on a phone only the store's price is shown, and the web names the US reference price); src/lib/plans.js planTiles; docs/STORE-SETUP.md |
@@ -215,7 +214,7 @@ section. Nothing else changes.
 | Daily totals that name no one: Shop product opens (kept 400 days), AI use by everyone together (kept 400 days) and organization joins. | backend/src/modules/shop/index.js (TAP_KEEP_DAYS = 400); backend/src/modules/ai/spend.js (SPEND_KEEP_DAYS = 400); backend/src/modules/orgs/index.js (org_joins: day, slug, joins) |
 | A free Pro grant made for your email stays, without your account, until it is revoked. | backend/src/modules/subscriptions/index.js (subs_grants: email, accountIds; the account-delete hook drops the id and sets accountDeleted); public/legal/privacy.html (Pro and tips) |
 | Your subscription and its purchase records, under the store's own policy. | src/lib/signin.js SIGNIN_COPY.deleteBody; src/lib/purchase.js STORE_LINES.whoKnows; public/legal/privacy.html (Pro and tips) |
-| What already left, such as AI questions and meal photos, under those services' own terms. | src/lib/disclosures.js consentDetails; public/legal/privacy.html section 5 |
+| What already left, such as AI questions, under those services' own terms. | src/lib/disclosures.js consentDetails; public/legal/privacy.html section 5 |
 | Records kept by sign-in, email and hosting services, under their own policies. | backend/src/modules/accounts/index.js (email codes); backend/src/modules/oauth/index.js; render.yaml; public/legal/privacy.html section 5 |
 | Ask without the app | label |
 | By email. An email address for deletion requests has not been set up yet. Until it is, use the steps above in the app. | src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL is not set in this build) |

@@ -311,37 +311,39 @@ clinician, not a diagnosis or medical advice."; their advice text is the L8 copy
 - Sources: MODULE_FRAMING (R2), unchanged wording.
 - Status: Awaiting clinician sign-off
 
-## Meal notes (optional, PCOS-linked; 2026-10-30)
+## Meal notes (optional, PCOS-linked; 2026-10-30) — WITHDRAWN 2026-12-23
+
+**Withdrawn 2026-12-23 (owner: "remove meal function from app").** None of the wording in this section is shown any more: there is no Meal notes switch, Meals sheet, "Energy after meals" card, meal page in the Visit report or meal line in the AI summary. Nothing here needs review. The one sentence that remains is the AI rule "Never give diet or food advice: do not call any food or meal good, bad, healthy or unhealthy, never mention calories, weight or weight loss, and never tell her what to eat." (backend AI_FRAME), now without its clause about meal-note counts.
 No foods, calories, macros, photos or scores; no diet advice, no "good" or "bad" food, no weight. The existing PCOS
 "high-sugar day" marker is unchanged. (2026-11-19: this holds while Meal photos is off, the default. With that Pro
 switch on, a meal note can also hold food names and calorie ranges estimated from a photo: see "Meal photos" at the
 end of this file. The two sentences below that said "No calories, no photos, no scores." are reworded there.)
 
-### meals.setting
+### meals.setting — withdrawn 2026-12-23
 - Where: You → Modules → Meal notes (under PCOS), the row's line and "What each one adds"
 - Text: Note what kind of meal it was and how your energy felt after. No calories, no photos, no scores. / A Meals row in Body, a Meals logger in the + sheet and on Home, an "Energy after meals" pattern once there are enough notes, and an optional line in your appointment PDF. Kept on this device and in your backups, like the rest of your log. An AI summary, if you use one, holds counts only.
 - Sources: describes the feature; no clinical claim.
 - Status: Awaiting clinician sign-off
 
-### meals.sheet
+### meals.sheet — withdrawn 2026-12-23
 - Where: Body → Meals sheet (#meals-sheet)
 - Text: Chips "Breakfast · Lunch · Dinner · Snack"; "What it was mostly": Balanced · Mostly carbs or sweet · Protein-forward · Skipped · Ate late; "Energy after": Steady · Dipped · Crashed. Sub-line: "What kind of meal it was and how your energy felt after, {day}. Every tap saves; all of it is optional." Footer: "No calories, no photos, no scores. Kept on this device and in your backups, like the rest of your log."
 - Sources: none needed (her own description of a meal); please check the kind labels read as neutral, not as a verdict.
 - Status: Awaiting clinician sign-off
 
-### meals.pattern
+### meals.pattern — withdrawn 2026-12-23
 - Where: Patterns → "What you're learning", card "Energy after meals" (lib/patterns.js mealCards), and its detail sheet
 - Text: "In your log, energy dipped or crashed more often (/ less often) after meals that were mostly carbs or sweet than after your other meals." / "Meals that were mostly carbs or sweet and (fewer) energy dips are still showing up together in your log, without a clear gap yet." / "In your log, energy dipped or crashed about as often after meals that were mostly carbs or sweet as after your other meals." Question: "Does my energy dip more often after some kinds of meals?" Detail lines: the counts; "A pattern is named with at least 5 meal notes on each side and 4 dips or crashes in all. Skipped meals and notes without an energy answer are left out."; "This is what your own notes show, not a rule about food. Energy after a meal also follows sleep, stress, your cycle and more."; "The 2023 International PCOS Guideline recommends healthy eating without naming any one specific diet." Followed by the not-medical-advice line.
 - Sources: teede2023 (Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome, 2023). Verified only through a PubMed-indexed summary of the 2023 guideline ("a healthy lifestyle should be at the focus of care … with no specific diet or physical exercise recommended"); the guideline's own text could not be opened from the build environment. Please confirm the wording against the guideline's lifestyle/dietary recommendations.
 - Status: Awaiting clinician sign-off
 
-### meals.report
+### meals.report — withdrawn 2026-12-23
 - Where: Report → Visit report, the "My meal notes, as counts" extra page (lib/bodylog.js mealReportLines; until 2026-12-22 the Appointment PDF's "Include meal notes" tick)
 - Text: "N meal notes on N days (no foods, amounts or calories)." / "What meals were mostly: balanced on N days, mostly carbs or sweet on N days, …" / "Energy after meals: steady after N meals, dipped after N meals and crashed after N meals."
 - Sources: counts of her own notes; no clinical claim.
 - Status: Awaiting clinician sign-off
 
-### meals.ai
+### meals.ai — withdrawn 2026-12-23
 - Where: backend AI_FRAME (added rule) and "What Solia Health will send" line "Meal notes (counts only, no foods)"
 - Text: Never give diet or food advice: do not call any food or meal good, bad, healthy or unhealthy, never mention calories, weight or weight loss, and never tell her what to eat; meal-note counts are only associations with how her energy felt.
 - Sources: product rule (no diet advice); no clinical claim.
@@ -384,7 +386,7 @@ a card shows one or two short lines. Every one still renders (in the page, insid
 - Where: Body → Calendar. The range and "Estimates — not contraception." stay on the card; what the estimate rests on (and "Cycles vary more in perimenopause, so the range is wider.") moved behind "How this is worked out". The no-prediction lines drop the app's name ("After menopause, periods aren't predicted. Any bleeding now is worth mentioning to your doctor — log it on the Today screen so it's in your record.").
 - Status: Awaiting clinician sign-off
 
-### meals.pattern detail line (reworded)
+### meals.pattern detail line (reworded) — withdrawn 2026-12-23
 - "Solia Health names a pattern with at least 5 meal notes on each side …" → "A pattern is named with at least 5 meal notes on each side …" (same rule; the meals.pattern entry above now quotes the new wording).
 
 ## Clinician summary (doctor report v2, 2026-11-02): page 1 of the appointment PDF
@@ -863,7 +865,9 @@ New sources (confirm editions at review):
 - Labcorp OnDemand (LAB NETWORK): Labcorp's consumer site: you order a test online and give the sample at a Labcorp location or with a home kit.
 - Everlywell (AT-HOME TESTS): Home test kits: you collect a sample and mail it to a lab.
 
-## Meal photos: food names and calorie ranges estimated from a photo (2026-11-19, docs/plans/meal-photos.md)
+## Meal photos: food names and calorie ranges estimated from a photo (2026-11-19, docs/plans/meal-photos.md) — WITHDRAWN 2026-12-23
+
+**Withdrawn 2026-12-23.** The feature is removed: no photo is sent, no food is named and no calorie figure is shown anywhere. The open questions in this section are closed without an answer; nothing here needs review.
 
 Owner request. A Pro feature she turns on herself (You → Solia Health's AI → "Meal photos", off by default). In a meal
 note she can take a photo; Solia Health's AI (Claude) names the foods and gives a portion guess and a calorie RANGE for
@@ -883,37 +887,37 @@ line show; calorie figures and portion guesses appear only after she turns the s
 feature is not offered in the Pregnancy stage today (Meal notes is not offered there); the pregnancy line below is
 written and wired for the day it is.
 
-### mealphotos.setting
+### mealphotos.setting — withdrawn 2026-12-23
 - Where: You → Solia Health's AI → "Meal photos" row, and "Show calorie estimates" under it
 - Text: Meal photos / Photograph a meal in Meal notes; the AI names the foods and gives a rough calorie range / When you choose a photo in Meal notes, Solia Health makes it smaller on this device, shows you the exact picture, and sends it only when you tap Send. It goes through Solia Health's server to Anthropic, maker of the Claude AI, which keeps it for a limited time. Nothing from your log goes with it. Solia Health's server never keeps the photo or the answer. Turning this off stops photos; estimates you already saved stay in your meal notes until you remove them. / Show calorie estimates / Turn this off to hide every calorie figure and portion guess. The food names stay. (2026-11-25, now: "Off unless you turn it on: calorie figures and portion guesses stay hidden. The food names always show.")
 - Sources: describes the feature; no clinical claim.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.estimate
+### mealphotos.estimate — withdrawn 2026-12-23
 - Where: Meals sheet: the answer ("What the photo shows"), a saved estimate, the meal list and the day total
 - Text: A rough estimate from a photo. It can be well off. / Estimated from a photo / Total {low}–{high} kcal / Day total from {N} photos: {low}–{high} kcal / How sure the AI is: Not very sure · Fairly sure · Quite sure / Named and estimated by Solia Health's AI (Claude, made by Anthropic) from your photo. Guidance, not a diagnosis or advice. / Change a name or remove anything that's wrong, then save. Nothing is saved until you do.
 - Sources: none; an estimate from an image. No reference intake, target or comparison is shown anywhere.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.notfood
+### mealphotos.notfood — withdrawn 2026-12-23
 - Where: Meals sheet, after a photo that could not be read
 - Text: That didn't look like food, or it was too unclear to read, so nothing was added. It still counted toward this month.
 - Sources: none.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.pregnancy
+### mealphotos.pregnancy — withdrawn 2026-12-23
 - Where: Meals sheet, under an estimate, only in the Pregnancy stage (not reachable today: Meal notes is not offered in pregnancy)
 - Text: Energy needs change in pregnancy. Ask your clinician what's right for you.
 - Sources: general statement, deliberately without a number; please confirm it is acceptable as written or supply a source.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.footers
+### mealphotos.footers — withdrawn 2026-12-23
 - Where: Meals sheet footer and You → Modules → Meal notes row (these replace "No calories, no photos, no scores." in a build that can offer Meal photos; a build without AI keeps the old sentence)
 - Text: No scores and no targets. No photos or calorie estimates unless you turn on Meal photos in You → Solia Health's AI. Kept on this device and in your backups, like the rest of your log. / No scores and no targets. A photo goes only when you tap Send, and Solia Health doesn't keep it. Foods and calorie ranges you save are estimates, kept on this device and in your backups, like the rest of your log. / Note what kind of meal it was and how your energy felt after. No scores and no targets. No photos or calorie estimates unless you turn on Meal photos.
 - Sources: describes the feature; no clinical claim.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.prompt
+### mealphotos.prompt — withdrawn 2026-12-23
 - Where: backend/src/modules/ai/meal.js MEAL_SYSTEM (the instruction the AI gets with the photo; she never sees it)
 - Text: If the photo does not show food or drink, or is too dark, blurred or far away to tell, set is_food to false […] Do not guess. / kcal_low and kcal_high: a RANGE of kilocalories for that portion […] keep the range honest and wide; never give a single figure. / Never judge the food or the person: no words such as healthy, unhealthy, good, bad, junk, clean, light, heavy, indulgent or treat. No advice, no targets, no comparison with what anyone should eat, nothing about weight or diets.
 - Sources: product rule; the server also drops any item whose name carries a judgement word, and any range outside 0–3000 kcal.
@@ -939,20 +943,22 @@ written and wired for the day it is.
 - Sources: the same sentence as Learn → "What the fertile window is" and the cycle markers (lib/signals.js SIGNAL_COPY.ttc); only its placement is new.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.calHidden
+### mealphotos.calHidden — withdrawn 2026-12-23
 - Where: the Meals sheet's answer ("What the photo shows"), while "Show calorie estimates" is off (the default since 2026-11-25)
 - Text: Calorie estimates are hidden. To see them, turn on "Show calorie estimates" in You → Solia Health's AI or at the bottom of the Meals sheet.
 - Sources: describes the setting; no clinical claim.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.pick
+### mealphotos.pick — withdrawn 2026-12-23
 - Where: the Meals sheet, with Meal photos on: two buttons replace "Add from a photo" (2026-11-25)
 - Text: Take a photo / Choose a photo (and, for a note that already has an estimate, Take a new photo / Choose a new photo)
 - Sources: describes the feature; no clinical claim.
 - Status: Awaiting clinician sign-off
 
 
-## Meal photos, findable (2026-11-26, docs/plans/meal-photos-findable.md)
+## Meal photos, findable (2026-11-26, docs/plans/meal-photos-findable.md) — WITHDRAWN 2026-12-23
+
+**Withdrawn 2026-12-23.** The card, the turn-on sheet and the "Which meal was this?" step are removed with the feature; nothing here needs review.
 
 Owner request: the feature could not be found. It now has a card on the Body tab and one sheet that turns it on. Two
 things need a clinician's decision before launch, beyond the wording below:
@@ -966,25 +972,25 @@ things need a clinician's decision before launch, beyond the wording below:
    It is not shown in Menopause, only because Meal notes is not offered there today: should Menopause be offered Meal
    notes and Meal photos?
 
-### mealphotos.card
+### mealphotos.card — withdrawn 2026-12-23
 - Where: Body tab, a tinted card near the top, in My Cycle, Trying to conceive and Perimenopause (never Pregnancy or Menopause), until she hides it
 - Text: Photograph a meal. Solia Health's AI names the foods and can give a rough calorie range. Pro, and only if you turn it on. / (once on) Photograph a meal. Solia Health's AI names the foods and can give a rough calorie range. / (a build without a server) Meal photos need Solia Health's server, which this version doesn't have. With a server, you photograph a meal and Solia Health's AI names the foods and can give a rough calorie range. / Calories: shown · Change / Calories: hidden · Change
 - Sources: describes the feature; no clinical claim. No target, score, colour or advice. See decision 2 above.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.turnOn
+### mealphotos.turnOn — withdrawn 2026-12-23
 - Where: the "Turn on meal photos" sheet (opened from the Body card, the Meals sheet's "Add a photo instead?" and You → Solia Health's AI)
 - Text: Turning this on sends nothing. Each photo goes only after you've seen it and tapped Send: through Solia Health's server, which doesn't keep it, to Anthropic, which keeps it for a limited time. / This also turns on Meal notes, which is where the foods from a photo are saved. / Show calorie estimates / Off unless you turn it on: calorie figures and portion guesses stay hidden. The food names always show. / You can turn Meal photos off any time in You → Solia Health's AI.
 - Sources: describes the settings; no clinical claim. The calorie switch starts off. See decision 1 above.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.showThem
+### mealphotos.showThem — withdrawn 2026-12-23
 - Where: the answer ("What the photo shows") while calorie estimates are hidden: a button under the existing line "Calorie estimates are hidden. To see them, turn on "Show calorie estimates" in You → Solia Health's AI or at the bottom of the Meals sheet."
 - Text: Show them
 - Sources: turns on the same "Show calorie estimates" setting; she can turn it off again in You → Solia Health's AI or at the bottom of the Meals sheet. Every figure it reveals is still a range with "A rough estimate from a photo. It can be well off." See decision 1 above.
 - Status: Awaiting clinician sign-off
 
-### mealphotos.whichMeal
+### mealphotos.whichMeal — withdrawn 2026-12-23
 - Where: the answer for a photo taken from the Body card (it has no meal note yet)
 - Text: Which meal was this? (Breakfast / Lunch / Dinner / Snack; the meal for the time of day is picked until she changes it) / Save to today's meal notes / Dinner already has an estimate from a photo today. Saving replaces it.
 - Sources: describes where the estimate is saved; no clinical claim. Meal times used for the first pick: 4–11 Breakfast, 11–16 Lunch, 16–22 Dinner, otherwise Snack (a convenience only; nothing is said about when to eat).
@@ -1041,8 +1047,8 @@ no interpretation, no reference ranges, no targets, no "normal / abnormal / irre
 - Status: Awaiting clinician sign-off
 
 ### detailed.daily
-- Where: "Sleep, mood and movement" (and "Energy after meals" only with Meal notes on)
-- Text: Month / Nights with hours / Average hours / Rough nights (check-ins) / Average hours slept on nights with hours / Check-ins / Very low / Low / Okay / Good / Very good / Sessions / Minutes / Days with movement / Minutes of movement / Meal notes / Steady after / Dipped after / Crashed after / No sleep hours or rough nights logged in this period. / No mood check-ins in this period. / No movement sessions logged in this period. / No meal notes in this period.
+- Where: "Sleep, mood and movement" (the "Energy after meals" part was withdrawn 2026-12-23)
+- Text: Month / Nights with hours / Average hours / Rough nights (check-ins) / Average hours slept on nights with hours / Check-ins / Very low / Low / Okay / Good / Very good / Sessions / Minutes / Days with movement / Minutes of movement / No sleep hours or rough nights logged in this period. / No mood check-ins in this period. / No movement sessions logged in this period. / No meal notes in this period.
 - Sources: counts and averages of what she logged, by calendar month; her own words for mood and energy. No target (no hours or minutes goal), no score. No foods, amounts or calories.
 - Status: Awaiting clinician sign-off
 
@@ -1320,7 +1326,7 @@ Patterns → Report now opens with her log as a strip of figures, a few plain se
 - Lab values I typed (free, on to start; every test, newest first; page 2 shows up to 5 tests and 3 values each and counts the rest): Values exactly as you typed them, newest first. Not interpreted; no reference ranges.
 - Medicines, with the old summary's before and since counts on each row that has a start date: Before and since counts are what changed in your log around each start date, not a judgement of the treatment. In the file: the summary's own line, "Counts from her log before and since each start date: what changed in her log, not a judgement of the treatment."
 - My name at the top (free, off to start, never in Anonymous Mode): Your first name is on the top line of the PDF.
-- Extra pages (after page 2, each only while ticked): Extra pages / Each one you tick adds pages after page 2, and shows above so you can read it first. / Shown as it prints. The PDF is written for your clinician, so it says "she" and "her". Detail pages: 30-day tables and full lists (free, off to start: recent cycles, symptoms against the 30 days before, the day-score sentence, fertility signs only for Trying to conceive with signs on, every lab value, and the questions and ticked day notes page 2 had no room for). Under the day-score sentence: Solia Health's 0–100 day score, from her symptom severities and her fatigue, pain and mood ratings. Higher is a better day. My meal notes, as counts (free, off to start, only with Meal notes on and notes logged). Month-by-month pages (Pro, off to start: the Detailed report's tables by month, "Patterns worth discussing", and the PCOS and POTS parts while those are on). The AI write-up (off to start, only when a saved write-up exists): Your saved write-up goes on its own page, marked as written by the AI. It is copied from this device; nothing is sent to make the PDF. / Apart from the AI write-up, everything here is what you logged yourself. It describes your log; it is not a diagnosis.
+- Extra pages (after page 2, each only while ticked): Extra pages / Each one you tick adds pages after page 2, and shows above so you can read it first. / Shown as it prints. The PDF is written for your clinician, so it says "she" and "her". Detail pages: 30-day tables and full lists (free, off to start: recent cycles, symptoms against the 30 days before, the day-score sentence, fertility signs only for Trying to conceive with signs on, every lab value, and the questions and ticked day notes page 2 had no room for). Under the day-score sentence: Solia Health's 0–100 day score, from her symptom severities and her fatigue, pain and mood ratings. Higher is a better day. (The "My meal notes, as counts" page was withdrawn 2026-12-23.) Month-by-month pages (Pro, off to start: the Detailed report's tables by month, "Patterns worth discussing", and the PCOS and POTS parts while those are on). The AI write-up (off to start, only when a saved write-up exists): Your saved write-up goes on its own page, marked as written by the AI. It is copied from this device; nothing is sent to make the PDF. / Apart from the AI write-up, everything here is what you logged yourself. It describes your log; it is not a diagnosis.
 - Suggested questions (Pro; the Detailed report's rule-based starter questions, on screen until she adds one to her own list): Suggested from your log / Built from your own counts in this time. One you add joins your questions, where you can remove it. / Add to my questions / In your questions
 - Sharing: Share… / the PDF, to Messages, Mail or a portal / Couldn't open the share sheet. Use Download visit report instead
 - The old summary's temperature-rise cycle table and skipped-nights line (worked out from a connected device's nightly readings) were first left out, then brought back on 2026-12-22 inside "Device findings" below. Not carried over, on purpose: the old page-1 preview and "What's in it" are gone: the card's own sections are the on-screen version.

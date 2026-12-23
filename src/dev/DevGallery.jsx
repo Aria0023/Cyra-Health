@@ -13,7 +13,6 @@ import AffectingCard from "../components/patterns/AffectingCard.jsx";
 import { affectingModel } from "../lib/affecting.js";
 import { insightsDemo } from "./insightsDemo.js";
 import { AskSoliaCard, WriteUpHomeCard } from "../components/ai/AiParts.jsx";
-import { MealPhotosCard } from "../components/ai/MealPhoto.jsx";
 import { storeFor } from "../lib/purchase.js";
 
 /* A pretend store for the Pro sheet preview (dev gallery only): the store's answers in the shape RevenueCat gives them,
@@ -111,11 +110,11 @@ const deviceDemo = (days, quiet = false) => {
   return { device: { nightly: sg.nightly, table: sg.table, skips: quiet ? {} : { [addDays(today, -9)]: "travel" } }, wear: rows.map(({ date, rhr, temp }) => ({ date, rhr, temp })) };
 };
 // The visit report's carried-over inputs, all made up: a first name, typed lab values, a saved AI write-up, the 30-day
-// tables with meal-note counts, and the Pro month-by-month pages (PCOS on).
+// tables, and the Pro month-by-month pages (PCOS on).
 const DEMO_LABS = [{ id: "l1", kind: "fglu", value: 92, unit: "mg/dL", date: "2026-11-02" }, { id: "l2", kind: "hba1c", value: 5.4, unit: "%", date: "2026-11-02" }];
 const visitDemoExtras = (d, stage, stageName) => ({
-  name: "Maya", labs: DEMO_LABS, moodLog: d.moodLog || {}, ai: { writeup: "Headaches came up on 9 days in the counts you sent.", day: null }, detail: { pcosOn: stage === "periods", mealsOn: true, symIds: AFF_IDS },
-  visit: visitModel({ days: d.days, ins: insights(d.days, AFF_IDS, new Date(`${localDay()}T12:00:00`)), ids: AFF_IDS, stage, stageName, today: localDay(), mealLines: ["4 meal notes on 3 days (no foods, amounts or calories)."], scale: 10 }),
+  name: "Maya", labs: DEMO_LABS, moodLog: d.moodLog || {}, ai: { writeup: "Headaches came up on 9 days in the counts you sent.", day: null }, detail: { pcosOn: stage === "periods", symIds: AFF_IDS },
+  visit: visitModel({ days: d.days, ins: insights(d.days, AFF_IDS, new Date(`${localDay()}T12:00:00`)), ids: AFF_IDS, stage, stageName, today: localDay(), scale: 10 }),
 });
 const affDemo = () => { const d = affDemoInput(); return affectingModel({ entries: d.days, ids: AFF_IDS, stage: "periods", stageName: "My Cycle", todayIso: localDay(), moodLog: d.moodLog, bodyLog: d.bodyLog, meds: d.meds, medLog: d.medLog }); };
 const AUTO_DEMO = {
@@ -196,13 +195,6 @@ export default function DevGallery() {
           <AskSoliaCard key={k} id={`dg-ask-${k}`} title={`Ask Solia (${k})`} m={m} onAsk={() => {}} onEvidence={() => {}} onTurnOn={() => {}} onPlans={() => {}} plansLabel="See Pro plans" onCreate={() => {}} createLabel="Create account" onHide={() => {}} />
         ))}
         <WriteUpHomeCard id="dg-writeup" last={{ writeup: "Your sleep was steadier in the weeks you moved more.\n\nHot flashes came up on 9 days, mostly in the second half of your cycle.", ask: "Could the night sweats be worth a visit?", day: null }} onOpen={() => {}} />
-
-        {/* 2026-11-26 (docs/plans/meal-photos-findable.md): the Body tab's Meal photos card in each state (lib/mealPhoto.js
-            mealCardState). Illustrative: the buttons do nothing here and nothing is sent. */}
-        <h2 className="section-lab">Meal photos card, each state</h2>
-        {["noserver", "signin", "pro", "off", "on"].map((st) => (
-          <MealPhotosCard key={st} id={`dg-meal-${st}`} title={`Meal photos (${st})`} state={st} showCal={false} left={st === "on" ? "Up to 16 of 20 meal photos left this month." : null} onSignIn={() => {}} onPro={() => {}} onTurnOn={() => {}} onFile={() => {}} onCal={() => {}} onHide={() => {}} />
-        ))}
 
         {/* 2026-12-21: the visit report (components/ProviderReport.jsx) without Pro (1 and 3 months), with Pro over a
             seven-month made-up log (with a name, lab values, a saved write-up and every extra page on offer), and for Menopause

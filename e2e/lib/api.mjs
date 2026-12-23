@@ -15,7 +15,6 @@ export function newApiState(over = {}) {
     sources: { oura: true, terra: true },
     evidence: null, // (body) => { status, json } for POST /api/ai/evidence
     chat: null, weekly: null, // the same for POST /api/ai/chat and /api/ai/weekly
-    meal: null, // (body) => { status, json } for POST /api/ai/meal (Meal photos)
     ask: null, // (body, auth) => { status, json } for POST /api/ai/ask (Ask's AI fallback); null = the written library's 200
     promotions: null, // GET /api/promotions/active answers { version: 1, promotions: this } when set; null = 404
     catalog: null, // GET /api/shop/catalog answers this (any JSON) when set; null = 404, so the app keeps its bundled catalog
@@ -61,7 +60,6 @@ export async function mockApi(target, state) {
     if (p === "/api/ai/chat" && state.chat) { const r = state.chat(body); return json(r.status, r.json); }
     if (p === "/api/ai/weekly" && state.weekly) { const r = state.weekly(body); return json(r.status, r.json); }
     if (p === "/api/ai/evidence" && state.evidence) { const r = state.evidence(body); return json(r.status, r.json); }
-    if (p === "/api/ai/meal" && state.meal) { const r = state.meal(body); return json(r.status, r.json); }
     if (p === "/api/promotions/active") return state.promotions == null ? json(404, { error: "not in the mock" }) : json(200, { version: 1, promotions: state.promotions });
     if (p === "/api/shop/tap" && method === "POST") return route.fulfill({ status: state.tapStatus || 204, headers: CORS }); // the anonymous tap count: an empty answer
     if (p === "/api/usage/daily" && method === "POST") return route.fulfill({ status: state.usageStatus || 204, headers: CORS });
