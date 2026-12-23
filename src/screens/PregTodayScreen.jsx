@@ -3,9 +3,8 @@ import { useRef, useState } from "react";
 import { flagWords } from "../lib/pulse.js";
 import Details from "../components/Details.jsx";
 import { GSYM, famColor } from "../lib/constants.js";
-import { PREG_COPY as C, FETAL_SOURCE_URL, weekNote, noteSpan, weeksDaysLabel, toGoLabel, cleanKickSessions } from "../lib/pregnancy.js";
-import { openExternal } from "../lib/links.js";
-import { isNative } from "../lib/native.js";
+import { PREG_COPY as C, weeksDaysLabel, toGoLabel, cleanKickSessions } from "../lib/pregnancy.js";
+import PregWeekCard from "../components/PregWeekCard.jsx";
 import { sevDots, fmt } from "../lib/engine.js";
 import { chipLayout, cleanNote } from "../lib/daylog.js";
 import Advice from "../components/Advice.jsx";
@@ -21,7 +20,7 @@ import { t } from "../lib/i18n.js";
    between taps); also the edit form for a day picked from the Calendar.
    L6: her symptom list for pregnancy (order and Hide only, lib/daylog.js; nothing is borrowed into GSYM) behind the
    same "Symptoms · Edit" row as Today, and the day note after the advice card (never handed to contribute()). */
-export default function PregTodayScreen({ onPots = null, pregWeek, pregNow = null, onAddDue = null, kickRun = null, onKickStart = () => {}, onKickStop = () => {}, onKickUndo = null, kickSessions = [], scoreMeter, draft, setDraft, symMap, scaleSection, bodySection, kicks, onKick, setPregLog, todayIso, editDate, onEndEdit, savedToday = false, yesterdayIso = null, yesterdayLogged = true, anyLogged = false, onEditDay = null, symPrefs = {}, setSymPrefs = () => {}, dayNote = "", setDayNote = () => {}, scales, odor, bodyOdor, ping, research, contribute, logTop = null }) {
+export default function PregTodayScreen({ onPots = null, pregWeek, pregNow = null, dueIso = "", onAddDue = null, kickRun = null, onKickStart = () => {}, onKickStop = () => {}, onKickUndo = null, kickSessions = [], scoreMeter, draft, setDraft, symMap, scaleSection, bodySection, kicks, onKick, setPregLog, todayIso, editDate, onEndEdit, savedToday = false, yesterdayIso = null, yesterdayLogged = true, anyLogged = false, onEditDay = null, symPrefs = {}, setSymPrefs = () => {}, dayNote = "", setDayNote = () => {}, scales, odor, bodyOdor, ping, research, contribute, logTop = null }) {
   // UI state only, never saved: the "Your symptoms" sheet and the "More symptoms" panel.
   const [symEdit, setSymEdit] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -33,7 +32,6 @@ export default function PregTodayScreen({ onPots = null, pregWeek, pregNow = nul
   if (moreOpen || symEdit) keepLifted.current.clear();
   const lifted = moreOpen ? [] : more.filter((id) => (draft[id] || 0) > 0 || keepLifted.current.has(id));
   lifted.forEach((id) => keepLifted.current.add(id));
-  const wkNote = pregNow ? weekNote(pregNow.week) : null;
   const sessions = cleanKickSessions(kickSessions);
   const chip = (id) => {
     const label = GSYM[id];
@@ -54,19 +52,7 @@ export default function PregTodayScreen({ onPots = null, pregWeek, pregNow = nul
           </div>
           <div className="pregbar" role="img" aria-label={t("roadmap.weekOf40", { pregWeek })}><div className="pregfill" style={{ width: `${Math.min(100, (pregNow.days / 280) * 100)}%` }} /></div>
           {pregNow.over > 0 && <p className="hint" style={{ margin: "8px 0 0" }}>{C.over}</p>}
-          {wkNote && (
-            <div className="readcard">
-              <div className="rsec" style={{ margin: "0 0 4px" }}>{C.thisWeek} · {noteSpan(wkNote)}</div>
-              <div className="sname">{wkNote.title}</div>
-              <p className="hint" style={{ margin: "4px 0 0" }}>{wkNote.text}</p>
-              <Details label={t("pregBody.aboutThisNote")}>
-                <p>{C.noteFoot}</p>
-                <p>{C.source}</p>
-                <p><a className="linkbtn" href={FETAL_SOURCE_URL} target="_blank" rel="noopener noreferrer" aria-describedby="preg-src-leaves" aria-label={`${C.sourceOpen} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(e) => { e.preventDefault(); openExternal(FETAL_SOURCE_URL); }}>{C.sourceOpen}</a></p>
-                <p className="hint" id="preg-src-leaves">{C.sourceLeaves}</p>
-              </Details>
-            </div>
-          )}
+          <PregWeekCard nowWeek={pregNow.week} dueIso={dueIso} />
         </>
       ) : (
         <div className="readcard pregnodue">

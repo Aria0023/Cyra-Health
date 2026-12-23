@@ -4416,3 +4416,17 @@ advice …" stays, without its clause about meal-note counts.
 
 **Not verified.** No run on a real iPhone or Android phone. A store listing or data-safety form that already declares
 Photos must be changed by hand (docs/STORE-SETUP.md).
+
+## 2026-12-24: Pregnancy week by week, sizes and their licence link
+
+- **Nothing new leaves the device.** The typical lengths (weeks 4 to 40) and the one weight (week 41) are constants in
+  `src/lib/pregWeeks.js`, read once by hand from the NHS website's week-by-week pages on 2026-12-24. The app makes no
+  request to nhs.uk or anywhere else to show them, and nothing from her log is used.
+- **One new link she can choose to open:** "Open Government Licence v3.0" under the size, to
+  `https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/`, opened with `openExternal` (system
+  browser on the phone, new tab on the web; nothing from Solia is added to the address). Its accessible name says
+  where it goes and that it opens outside the app. The National Archives sees that visit as any website would.
+- **Credit wording** follows the NHS website's terms, clause 3.6(b) (adapted content): the standard Open Government
+  Licence attribution, no NHS name on screen, no suggestion of endorsement (3.11). For counsel: confirm this reading,
+  and whether the Privacy Policy's list of pages she may choose to open (today: MedlinePlus) should also name this link.
+- No privacy claim in the UI changed.

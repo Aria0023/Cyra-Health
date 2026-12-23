@@ -773,6 +773,53 @@ Owner request 2026-12-22. Three optional reminders; each is off until she turns 
 - Tests: `cycleReminders.test.mjs`, `e2e/cycle-reminders.spec.mjs`, `e2e/cycle-reminders-axe.spec.mjs`.
 - Not verified on a real phone (firing while closed, the daily repeat, restart, battery saver).
 
+
+### 3.5p Pregnancy week by week (2026-12-23, `lib/pregWeeks.js`, `components/PregWeekCard.jsx`)
+Owner request 2026-12-23: a page for every week of pregnancy with her dates, a small picture, a size comparison and
+weekly notes, in Solia's own way. It replaces the short "This week" note card on Pregnancy → Body (the note itself,
+its MedlinePlus source and "About this note" are kept inside the new card). Pregnancy only; no new tab.
+- **The week comes only from her due date** (`pregProgress`). No due date: no card, no week, as before.
+- **Entries:** one per week 4 to 41; weeks 0 to 3 share one "early weeks" page; week 41 also serves 42. Each has two
+  "what is usually developing" lines, one or two "what you may notice" lines and one question "to ask at your next
+  visit". Nothing is read from her log.
+- **Checked against MedlinePlus (2026-12-23):** every developing and may-notice line carries the MedlinePlus Medical
+  Encyclopedia page it was checked against (`SOURCES`: Fetal development, Common symptoms during
+  pregnancy, Prenatal care in your first / second / third trimester). The card shows "Source: MedlinePlus (U.S.
+  National Library of Medicine)" under the lists and the size, and "About this note" links each page used that week.
+  Symptom lines describe a part of pregnancy, not a single week, and the card says so.
+- **Sizes (changed 2026-12-24, owner: "weeks with sizes?").** MedlinePlus gives almost no sizes, so the length on
+  weeks 4 to 40 and the one weight (week 41, "about 3 to 4 kg") are the typical figures published on the NHS
+  website's "Pregnancy week-by-week" pages, read 2026-12-24 and baked into `SIZES` / `WEIGHTS`; the app never
+  requests anything from nhs.uk. Shown as "about 27.8 cm (10.9 in), head to heel" (mm under 1 cm; head to bottom for
+  weeks 7 to 19, head to heel from 20, no measure for weeks 4 to 6), with Solia's own household-object comparison
+  (within 15% by unit test, never food or flowers) and "A typical figure for this week, not a measurement of your
+  pregnancy…". At week 16 the NHS figure is used and MedlinePlus's "about 6 inches" is not shown (one series, one
+  stated measure, never two lengths on a card). The week note keeps MedlinePlus's weight for weeks 35 to 37, so the
+  card adds none there.
+- **Credit for the sizes.** The use is an adaptation under the NHS website's terms (clause 3.6b), so the card shows
+  the standard attribution "Contains public sector information licensed under the Open Government Licence v3.0."
+  with a link to the licence (`OGL_URL`, nationalarchives.gov.uk, opened with `openExternal`), and must NOT name the
+  NHS as the source on screen or suggest endorsement (3.11); a unit test holds both. The page addresses are kept in
+  `docs/CLINICIAN-REVIEW.md` for re-checking.
+- **"Often offered around now"** is read from `PRENATAL` (the care roadmap, §7), never written twice.
+- **The drawing** (`WeekArt`) is an abstract soft form inside a ring, inline SVG in the style's `--primary` and
+  `--accent`: the ring's arc is the share of 40 weeks, the form grows week on week with the length the card shows
+  (`art`; week 41 carries week 40's on). `aria-hidden`.
+- **Layout:** header (drawing, "This week · Week N", the note's title, "For you: {dates}"), the note, the length
+  (weeks 4 to 40; the weight on week 41), then "More about week N" (closed by default) holding the lists, then the week browser.
+- **Week browser:** ‹ › buttons (44px, keep focus so she can step on), a `role="status"` line "Week 23, ahead", and
+  "Back to this week" when she is elsewhere (focus then goes to the card's heading). Other weeks are labelled
+  "Earlier" or "Ahead" and the card's border is dashed. The selection is UI state only and is not saved.
+- **Plan:** free for every week, including after the free week (it is reading, not logging). Not an entitlement.
+- **Privacy:** all on the device; no request is made and nothing is stored. No new privacy claim beyond the card's
+  own "nothing is sent anywhere", which is true of the component.
+- **Loss:** the app has no pregnancy-loss or pause setting today, so there was none to honour; the wording is plain
+  and never celebratory. A loss setting, when one exists, must hide this card.
+- **Clinician review:** every figure and line is listed in `docs/CLINICIAN-REVIEW.md` "Pregnancy week by week" as a
+  table to tick, each line with its source page. A source check is not a clinical sign-off.
+- **Tests:** `lib/pregWeeks.test.mjs`, `e2e/preg-weeks.spec.mjs`, `e2e/preg-weeks-axe.spec.mjs` (nine styles, light
+  and dark). Dev gallery: `dg-pregweek-early`, `-middle`, `-late`.
+
 ## 4. APPLICATION FLOW (state machine)
 
 ```
