@@ -19,8 +19,6 @@ import { BUILD_STAMP, MODULE_ADDS, PLAN_COPY, ACCOUNT_LINES, NOT_MEDICAL, AI_OFF
 import { freeKeepsFor, untilLine } from "../components/ProSheet.jsx";
 import { AI_DISCLOSURE } from "./AskScreen.jsx";
 import { AI_COPY, ASK_COPY } from "../lib/aiFeatures.js";
-import { MEAL_COPY } from "../lib/mealPhoto.js";
-import { CalSwitch } from "../components/ai/MealPhoto.jsx";
 import { FLOW_COPY } from "../lib/privacyFlows.js";
 import ImportHistory from "../components/ImportHistory.jsx";
 import { AccountCard, SignedInCard } from "../components/AccountParts.jsx";
@@ -36,7 +34,7 @@ import { YOU_PAGES, youPageOf, YOU_COPY, upgradeShown } from "../lib/youMenu.js"
    back link returns focus to the row). Every card the long page had is on exactly one page, with the same id, controls
    and sentences:
    - Your profile: her stage (the same Change control), About you, Modules (PCOS, POTS, fertility signs where the
-     stage offers them, Meal notes: each a real switch with a one-line "what it adds"; the PCOS switch is this card's
+     stage offers them: each a real switch with a one-line "what it adds"; the PCOS switch is this card's
      only PCOS control; POTS also has its row in the header's Settings sheet (Add-ons), which App.jsx never draws on
      the You tab, so one switch is ever on screen), Share with a partner;
    - Privacy & your data (L10): what can leave this device, an encrypted backup and restore, the app lock, delete
@@ -61,12 +59,9 @@ import { YOU_PAGES, youPageOf, YOU_COPY, upgradeShown } from "../lib/youMenu.js"
    opens and changes it on her tap; Privacy's "Share anonymous usage counts" card sends nothing itself. */
 /* The stage card's illustration (2026-11-25, critique-fixes Task 6): one calm picture per life stage, components/StageArt.jsx
    (tokens only, decorative). It replaced the shared rings-and-blob drawing. */
-export default function YouScreen({ acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, previewPro = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, meals = null, dataSources = null, partner = null, learn = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null, usage = null }) {
-  const offer = ai.offer || { any: false, weekly: false, chat: false, meals: false };
+export default function YouScreen({ acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, previewPro = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, dataSources = null, partner = null, learn = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null, usage = null }) {
+  const offer = ai.offer || { any: false, weekly: false, chat: false };
   const prefs = ai.prefs || { weekly: false, chat: false, labs: false };
-  // Meal photos is on only while Meal notes is too (a photo is saved in a meal note); the row says what turning it on will do.
-  const mealsOn = prefs.meals === true && ai.mealNotesOn !== false;
-  const mealsNeed = mealsOn ? null : ai.mealWay === "signin" ? MEAL_COPY.needsSignIn : ai.mealNotesOn === false ? MEAL_COPY.needsNotes : null;
   const who = acct?.anon ? "Anonymous" : acct?.name || "You";
   const { remindersHere, unavailable: remindersOff } = reminderModel({ reminders: sp.reminders, reminderSupport: sp.reminderSupport, cadence: sp.cadence });
   const anyModule = modules.length > 0 || !!fertRow;
@@ -107,9 +102,7 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
           <ul className="modlist">
             {modules.map((m) => (m.id === "pots"
               ? pots && <PotsAddon key="pots" module pots={pots.pots} stageName={stageName} onOn={pots.onOn} onOff={pots.onOff} storageDriver={sp.storageDriver} />
-              : [<ModuleRow key={m.id} id={m.id} icon="sparkle" name={m.name} short={m.short} adds={MODULE_ADDS[m.id] || m.adds} on={m.on} onToggle={m.onToggle} />,
-                /* Meal notes: an optional switch under the PCOS module (offered where PCOS is; works whether or not PCOS is on). */
-                m.id === "pcos" && meals && <ModuleRow key="meals" id="meals" icon="bowl" name={t("you.mealsName")} short={meals.photosInBuild ? t("you.mealsShortPhotos") : t("you.mealsShort")} adds={t("you.mealsAdds")} on={!!meals.on} onToggle={meals.onToggle} />]))}
+              : <ModuleRow key={m.id} id={m.id} icon="sparkle" name={m.name} short={m.short} adds={MODULE_ADDS[m.id] || m.adds} on={m.on} onToggle={m.onToggle} />))}
             {fertRow && (
               <ModuleRow id="fert" icon="thermometer" name={FERT_COPY.settingTitle} short={t("you.fertShort")} adds={MODULE_ADDS.fert} on={!!fertRow.on} onToggle={() => fertRow.setOn(!fertRow.on)} />
             )}
@@ -117,7 +110,6 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
           <Details label={t("you.whatEachOneAdds")}>
             <ul className="modaddslist">
               {modules.filter((m) => m.id !== "pots" || pots).map((m) => <li key={m.id}><b>{m.name}</b> <span className="modadds" id={`mod-${m.id}-adds`}>{MODULE_ADDS[m.id] || m.adds}</span></li>)}
-              {meals && <li><b>{t("you.mealsName")}</b> <span className="modadds" id="mod-meals-adds">{t("you.mealsAdds")}</span></li>}
               {fertRow && <li><b>{FERT_COPY.settingTitle}</b> <span className="modadds" id="mod-fert-adds">{MODULE_ADDS.fert} {fertRow.privacy}</span></li>}
             </ul>
             <p className="rfoot">{t("you.yourModuleSwitchesStayOn", { MODULE_FRAMING })}</p>
@@ -244,10 +236,10 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
               <div className="youaipro locked" id="you-ask-locked">
                 <p className="section-lab youaipro-lab"><Chip variant="pro" /> {t("you.alsoAskCyrasAiWhen")}</p>
                 <p className="hint">{ai.aiWaiting ? AI_COPY.waiting : AI_COPY.askLocked}</p>
-                {!ai.aiWaiting && !(offer.any && !(offer.weekly || offer.chat || offer.meals)) && <button type="button" className="ghostbtn" aria-haspopup="dialog" onClick={onPro}>{PLAN_COPY.see}</button>}
+                {!ai.aiWaiting && !(offer.any && !(offer.weekly || offer.chat)) && <button type="button" className="ghostbtn" aria-haspopup="dialog" onClick={onPro}>{PLAN_COPY.see}</button>}
               </div>
             )}
-            {offer.any && (offer.weekly || offer.chat || offer.meals ? (
+            {offer.any && (offer.weekly || offer.chat ? (
               <div className="youaipro">
                 <p className="section-lab youaipro-lab"><Chip variant="pro" /> {t("you.yourLogWithCyrasAi")}</p>
                 <ul className="modlist aiswitches">
@@ -265,18 +257,6 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
                       <p className="modadds" id="ai-chat-d">{AI_COPY.chatAdds}</p>
                     </li>
                   )}
-                  {/* 2026-11-26 (docs/plans/meal-photos-findable.md): the switch shows whether photos can be taken (Meal photos
-                      AND Meal notes on). Turning it on opens "Turn on meal photos" (App.jsx ai.onMealsOn), which turns both
-                      on, or the sign-in sheet where this server asks for an account; turning it off is one tap, as before. */}
-                  {offer.meals && (
-                    <li className="modrow airow" data-ai="meals">
-                      <div className="modrow-main"><div className="modinfo"><b id="ai-meals-n">{MEAL_COPY.name}</b><span className="hint">{MEAL_COPY.short}</span></div>
-                        <Switch checked={mealsOn} onChange={(v) => (v && ai.onMealsOn ? ai.onMealsOn() : ai.setPref("meals", v))} labelledBy="ai-meals-n" describedBy={`ai-meals-d${mealsNeed ? " ai-meals-needs" : ""}`} /></div>
-                      <p className="modadds" id="ai-meals-d">{MEAL_COPY.adds}</p>
-                      {mealsNeed && <p className="modadds" id="ai-meals-needs">{mealsNeed}</p>}
-                    </li>
-                  )}
-                  {offer.meals && mealsOn && <li className="airow-cal"><CalSwitch id="ai-mealcal" shown={prefs.showCal === true} onChange={(v) => ai.setPref("showCal", v)} /></li>}
                 </ul>
                 {(prefs.weekly || prefs.chat) && (
                   <button type="button" role="checkbox" aria-checked={!!prefs.labs} aria-describedby="ai-labs-d" className={`consentopt ${prefs.labs ? "on" : ""}`} onClick={() => ai.setPref("labs", !prefs.labs)}>

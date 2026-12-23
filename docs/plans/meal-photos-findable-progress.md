@@ -1,5 +1,7 @@
 # Progress: meal photos, findable (docs/plans/meal-photos-findable.md)
 
+> **WITHDRAWN 2026-12-23.** The owner asked to "remove meal function from app". The work recorded here was removed. This file is kept as a record of what was built; nothing in it describes the current build. See docs/CYRA-BUILD-SPEC.md section 3.5i and docs/PRIVACY-AUDIT.md "2026-12-23: Meals withdrawn".
+
 Branch `feature/meal-photos-findable`, worktree `/home/user/cyra-meals` (base main 530af43 + the plan commit 27b3a2c).
 One task, one final commit: "Meal photos: a visible card and one tap to turn on". Resume from here after a restart.
 

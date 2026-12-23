@@ -6,19 +6,19 @@
    Pure: no React, no storage, no network, no Date.now; it never imports pdf.js (the caller passes PdfDoc, as the free
    report does), so the same input gives the same bytes. It reuses the free report's pieces: the life-stage words, the
    cycle-day groups and fixed lines of clinicianSummary.js, record.js cyclesFrom (the one cycle definition), the
-   date helpers of potsReport.js, bodylog.js mealCounts and the PdfDoc writer.
+   date helpers of potsReport.js, bodylog.js and the PdfDoc writer.
 
    detailedModel() builds the model; detailedPdf() draws it; detailedTexts() lists every string the file can print (the
    wording tests and the "can't be shown in the PDF" check).
 
    What goes in: her day entries in the period (period days, symptoms, sleep words), her What I'm trying list and its
-   daily ticks, sleep hours / movement / (Meal notes on) energy after meals from the fast log, Mind's mood check-ins,
+   daily ticks, sleep hours / movement from the fast log, Mind's mood check-ins,
    and the PCOS and POTS parts only while that module is on.
    Device and glucose-app readings: the model can summarise both (`wear`, `glucose`; unit-tested), but App.jsx passes
    NEITHER to this model. Since 2026-12-22 the only device readings in a file are the visit report's Device findings
    (lib/deviceFindings.js), while that tick is on; Privacy & your data says so (lib/disclosures.js filesSentence;
    docs/PRIVACY-AUDIT.md; pinned by detailedReport.test.mjs). Glucose-app readings are in no file. Her
-   name, day notes, journal, Connect log, registration answers, weight and meal photos are never inputs. Her saved
+   name, day notes, journal, Connect log, registration answers, weight are never inputs. Her saved
    weekly write-up goes in only when the caller passes it (the screen's tick, off on every visit): it is text already on
    her device, and nothing is sent to make the file.
 
@@ -30,7 +30,7 @@
    lightness, and every bar carries its number, so a greyscale print reads the same. */
 import { cycleStarts, isExcluded, isRoughNight, isImported, daysBetween, addDays, hex2rgb } from "./engine.js";
 import { ALL_SYM, GSYM, SOFT_RAMP } from "./constants.js";
-import { cleanBodyLog, cleanLabs, labText, LAB_KINDS, mealCounts, pcosLabel } from "./bodylog.js";
+import { cleanBodyLog, cleanLabs, labText, LAB_KINDS, pcosLabel } from "./bodylog.js";
 import { cleanMoodLog, MOODS } from "./mind.js";
 import { kindLabel } from "./trying.js";
 import { fmtDay, fmtDayY, fmtRange, RATING_WORD, symName } from "./potsReport.js";
@@ -201,10 +201,10 @@ function symptomsPart(win, labels, starts, here, months) {
   };
 }
 
-function dailyPart(win, months, bodyLog, moodLog, mealsOn) {
+function dailyPart(win, months, bodyLog, moodLog) {
   const body = cleanBodyLog(bodyLog), mood = cleanMoodLog(moodLog);
   const inM = (m) => (d) => d >= m.from && d <= m.to;
-  const sleep = [], move = [], moodRows = [], meals = [];
+  const sleep = [], move = [], moodRows = [];
   for (const m of months) {
     const dates = Object.keys(body).filter(inM(m));
     const hrs = dates.map((d) => body[d].sleepH).filter((h) => h != null);
@@ -214,10 +214,9 @@ function dailyPart(win, months, bodyLog, moodLog, mealsOn) {
     move.push({ month: m.label, sessions: mv.length, min: mv.reduce((a, x) => a + x.min, 0), days: dates.filter((d) => (body[d].move || []).length > 0).length });
     const ms = Object.keys(mood).filter(inM(m)).map((d) => mood[d].mood).filter((v) => Number.isInteger(v));
     moodRows.push({ month: m.label, n: ms.length, counts: MOODS.map((x) => ms.filter((v) => v === x.v).length) });
-    if (mealsOn) { const c = mealCounts(body, m.from, m.to); meals.push({ month: m.label, notes: c.notes, days: c.days, ...c.energyAfter }); }
   }
   const any = (rows, f) => rows.some(f);
-  const sleepAny = any(sleep, (r) => r.nights > 0 || r.rough > 0), moveAny = any(move, (r) => r.sessions > 0), moodAny = any(moodRows, (r) => r.n > 0), mealAny = any(meals, (r) => r.notes > 0);
+  const sleepAny = any(sleep, (r) => r.nights > 0 || r.rough > 0), moveAny = any(move, (r) => r.sessions > 0), moodAny = any(moodRows, (r) => r.n > 0);
   return {
     sleep: sleepAny ? { head: ["Month", "Nights with hours", "Average hours", "Rough nights (check-ins)"], rows: sleep.map((r) => [r.month, String(r.nights), numOr(r.avg, (v) => `${v} h`), String(r.rough)]),
       chart: sleep.some((r) => r.avg != null) ? sleep.map((r) => ({ label: r.month, value: r.avg, text: r.avg == null ? dash : `${r.avg} h` })) : null } : null,
@@ -227,8 +226,6 @@ function dailyPart(win, months, bodyLog, moodLog, mealsOn) {
     move: moveAny ? { head: ["Month", "Sessions", "Minutes", "Days with movement"], rows: move.map((r) => [r.month, String(r.sessions), String(r.min), String(r.days)]),
       chart: move.map((r) => ({ label: r.month, value: r.min, text: `${r.min} min` })) } : null,
     moveNone: moveAny ? null : "No movement sessions logged in this period.",
-    meals: mealsOn ? (mealAny ? { head: ["Month", "Meal notes", "Steady after", "Dipped after", "Crashed after"], rows: meals.map((r) => [r.month, String(r.notes), String(r.steady), String(r.dipped), String(r.crashed)]) } : null) : undefined,
-    mealsNone: mealsOn && !mealAny ? "No meal notes in this period." : null,
   };
 }
 
@@ -376,13 +373,13 @@ export function starterQuestions({ range, symptoms, cycles, daily, meds, pcos, g
 /* ---------- the model ---------- */
 /**
  * days: her day entries. stage / stageName. today (YYYY-MM-DD). months: 1 | 3 | 6 | 12. cycleFlags. meds + medLog (What
- * I'm trying). bodyLog, moodLog, labs. mealsOn: Meal notes is on. pcosOn: the PCOS module is on. pots: her POTS record
+ * I'm trying). bodyLog, moodLog, labs. pcosOn: the PCOS module is on. pots: her POTS record
  * (read only while it is on and unlocked). glucose: her glucoseLog (read only while a glucose app is connected) and
  * glucoseUnit. wear: { nightly: lib/signals.js buildNightly() lists, names: [source names] } while a device is
  * connected, else null. questions: the list she edited on the screen, or null to use the starters. writeUp: her saved
  * weekly write-up ({ writeup, day }) only when she ticked it, else null.
  */
-export function detailedModel({ days = [], stage = "periods", stageName = "", today, months = DEFAULT_PERIOD, cycleFlags = {}, meds = [], medLog = {}, bodyLog = {}, moodLog = {}, labs = [], mealsOn = false, pcosOn = false, pots = null, glucose = null, glucoseUnit = "mg/dL", wear = null, questions = null, writeUp = null, paper = "a4", symIds = null } = {}) {
+export function detailedModel({ days = [], stage = "periods", stageName = "", today, months = DEFAULT_PERIOD, cycleFlags = {}, meds = [], medLog = {}, bodyLog = {}, moodLog = {}, labs = [], pcosOn = false, pots = null, glucose = null, glucoseUnit = "mg/dL", wear = null, questions = null, writeUp = null, paper = "a4", symIds = null } = {}) {
   const range = periodRange(today, months);
   const sorted = (Array.isArray(days) ? days : []).filter((e) => isObj(e) && typeof e.date === "string" && ISO.test(e.date) && e.date <= today).slice().sort((a, b) => a.date.localeCompare(b.date));
   const win = sorted.filter((e) => e.date >= range.from && !isImported(e)); // her check-ins; days brought in from another app count for cycles only
@@ -394,7 +391,7 @@ export function detailedModel({ days = [], stage = "periods", stageName = "", to
   const cycles = cyclesPart(sorted, range, cycleFlags, here, menopause);
   const starts = here ? cycleStarts(sorted) : [];
   const symptoms = symptomsPart(win, stage === "preg" ? GSYM : ALL_SYM, starts, here, mons);
-  const daily = dailyPart(win, mons, bodyLog, moodLog, mealsOn === true && stage !== "preg");
+  const daily = dailyPart(win, mons, bodyLog, moodLog);
   daily.sleepRough = win.filter(isRoughNight).length;
   const medsP = medsPart(meds, medLog, range);
   const device = devicePart(wear, mons, range);
@@ -415,7 +412,7 @@ export function detailedModel({ days = [], stage = "periods", stageName = "", to
   const qs = cleanQuestions(Array.isArray(questions) ? questions : starters);
   const ai = isObj(writeUp) && typeof writeUp.writeup === "string" && writeUp.writeup.trim() ? { writeup: writeUp.writeup.trim(), day: ISO.test(String(writeUp.day)) ? writeUp.day : null } : null;
   const loggedBy = mons.map((m) => [m.label, String(new Set(win.filter((e) => e.date >= m.from && e.date <= m.to).map((e) => e.date)).size), String(m.days)]);
-  const contents = ["Cycles", "Symptoms", "Sleep, mood and movement" + (daily.meals !== undefined ? ", and energy after meals" : ""), "Medicines and supplements",
+  const contents = ["Cycles", "Symptoms", "Sleep, mood and movement", "Medicines and supplements",
     ...(patterns ? [PATTERNS_HEAD] : []), ...(device ? ["Device readings"] : []), ...(pcos ? ["PCOS"] : []), ...(potsP ? ["POTS"] : []), ...(gluc ? ["Glucose"] : []), QUESTIONS_HEAD, ...(ai ? [AI_HEAD] : [])];
   return {
     paper, today, range, months: mons, stage, logged,
@@ -444,8 +441,8 @@ export function detailedTexts(model) {
     ...t(model.cover.byMonth), ...model.cover.contents, model.cover.values, model.cover.monthNote, "In this report",
     "Cycles", model.cycles.line, model.cycles.bleedLine, ...(model.cycles.head || []), ...model.cycles.rows.flatMap((r) => r.cells), ...model.cycles.lines, CYCLE_CHART_NOTE, ...model.cycles.chart.map((c) => c.label),
     "Symptoms", "Most frequent", "By month", "By cycle day", model.symptoms.none, model.symptoms.more, ...t(model.symptoms.top), ...t(model.symptoms.byMonth), ...t(model.symptoms.byCycle), SYM_CHART_NOTE, ...model.symptoms.chart.flatMap((c) => [c.label, c.text]),
-    "Sleep, mood and movement", "Sleep", "Mood check-ins", "Movement", "Energy after meals", "Average hours slept on nights with hours", "Minutes of movement",
-    ...t(d.sleep), d.sleepNone, ...t(d.mood), d.moodNone, ...t(d.move), d.moveNone, ...t(d.meals), d.mealsNone, ...(d.sleep && d.sleep.chart ? d.sleep.chart.map((c) => c.text) : []), ...(d.move ? d.move.chart.map((c) => c.text) : []),
+    "Sleep, mood and movement", "Sleep", "Mood check-ins", "Movement", "Average hours slept on nights with hours", "Minutes of movement",
+    ...t(d.sleep), d.sleepNone, ...t(d.mood), d.moodNone, ...t(d.move), d.moveNone, ...(d.sleep && d.sleep.chart ? d.sleep.chart.map((c) => c.text) : []), ...(d.move ? d.move.chart.map((c) => c.text) : []),
     "Medicines and supplements", ...model.meds.head, ...model.meds.rows.flatMap((r) => r.cells), model.meds.none, model.meds.note,
     ...(model.patterns ? [PATTERNS_HEAD, PATTERNS_NOTE, model.patterns.note, model.patterns.none, model.patterns.guard, ...model.patterns.items.flatMap((x) => [x.sentence, ...x.lines])] : []),
     ...(model.device ? ["Device readings", ...t(model.device)] : []),
@@ -585,7 +582,7 @@ export function detailedPdf(model, PdfDoc, accentHex = null) {
     }
   }
 
-  // ----- sleep, mood, movement, energy after meals -----
+  // ----- sleep, mood, movement -----
   const d = model.daily;
   label("Sleep, mood and movement", 150);
   sub("Sleep");
@@ -600,10 +597,6 @@ export function detailedPdf(model, PdfDoc, accentHex = null) {
     table(d.move);
     chart(92, (yy) => drawBars(doc, X, yy, W, 92, d.move.chart, { legend: "Minutes of movement" }));
   } else para(d.moveNone);
-  if (d.meals !== undefined) {
-    sub("Energy after meals", 60);
-    if (d.meals) table(d.meals); else para(d.mealsNone);
-  }
 
   // ----- medicines and supplements -----
   label("Medicines and supplements", 70);

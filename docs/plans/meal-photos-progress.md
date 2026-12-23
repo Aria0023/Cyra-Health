@@ -1,5 +1,7 @@
 # Progress: meal photos (docs/plans/meal-photos.md)
 
+> **WITHDRAWN 2026-12-23.** The owner asked to "remove meal function from app". The work recorded here was removed. This file is kept as a record of what was built; nothing in it describes the current build. See docs/CYRA-BUILD-SPEC.md section 3.5i and docs/PRIVACY-AUDIT.md "2026-12-23: Meals withdrawn".
+
 Branch `feature/meal-photos`, worktree `/home/user/cyra-meal`. Resume from here after a restart.
 One task, one final commit: "Meal notes: opt-in photo, AI names the food and estimates calories".
 

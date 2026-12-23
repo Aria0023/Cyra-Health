@@ -14,13 +14,13 @@
    fitSummary(model, PdfDoc) trims the lists until page 1 really fits one page (US Letter and A4), each trimmed list
    ending "+N more in the detailed pages" (or "+N more not shown" when the detailed pages are off). summaryPdf() draws
    page 1, then, only when she ticks "Add the detailed pages", the full lists, the L9 pages (tables, day ratings, notes
-   and meal notes if ticked) and her saved AI write-up if she ticks it.
+   if ticked) and her saved AI write-up if she ticks it.
 
    Rules (owner spec, CLINICIAN-REVIEW "Clinician summary"):
    - Words only, never a verdict: a treatment row says what "changed in her log", never that something works.
    - Lab values exactly as she typed them, with unit and date; no interpretation, no reference ranges, no flags.
    - No scores on page 1 (the day score lives in the detailed pages, as before).
-   - Her name only when she ticks "Include my name" (default off); notes and meal notes only when ticked.
+   - Her name only when she ticks "Include my name" (default off); notes only when ticked.
    - Every printed character is WinAnsi (pdf.js winAnsi); the Report screen warns when something would print as "?". */
 import { cycleStats, periodLine } from "./cycleStats.js";
 import { cycleStarts, cycleSpans, daysBetween, isExcluded, isRoughNight, isImported, addDays } from "./engine.js";
@@ -522,7 +522,7 @@ export const aiLine = (day) => `Written by the AI from the counts she chose to s
 
 /**
  * The file: page 1 always; with appendix, the full lists, the L9 detailed pages (`visit`, a visitModel built with the
- * same name / notes / meal-notes choices) and, when passed, her saved AI write-up ({ writeup, day }). -> Uint8Array.
+ * same name / notes choices) and, when passed, her saved AI write-up ({ writeup, day }). -> Uint8Array.
  */
 export function summaryPdf({ summary, visit = null, ai = null, accentHex = null }, PdfDoc) {
   const accent = pdfAccent(accentHex);

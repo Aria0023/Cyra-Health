@@ -174,7 +174,7 @@ test("symptoms: most frequent, by month and by cycle day", () => {
   assert.ok(!detailedTexts(base({ days: fixture().map((e) => ({ ...e, sym: { ...e.sym, zzz: 3 } })) })).some((t) => /zzz/.test(t)));
 });
 
-test("sleep, mood, movement by month; energy after meals only with Meal notes on", () => {
+test("sleep, mood, movement by month; meal notes left in the log are never read (Meals withdrawn 2026-12-23)", () => {
   const m = base();
   const d = m.daily;
   assert.deepEqual(d.sleep.head, ["Month", "Nights with hours", "Average hours", "Rough nights (check-ins)"]);
@@ -187,16 +187,14 @@ test("sleep, mood, movement by month; energy after meals only with Meal notes on
   for (const r of d.mood.rows) assert.equal(r.slice(2).reduce((a, b) => a + Number(b), 0), Number(r[1]));
   assert.equal(d.move.rows.reduce((a, r) => a + Number(r[1]), 0), 40);
   assert.equal(d.move.rows.reduce((a, r) => a + Number(r[2]), 0), 1200);
-  assert.equal(d.meals, undefined, "Meal notes off: no table and no sentence");
-  assert.equal(d.mealsNone, null);
-  const on = base({ mealsOn: true });
-  assert.deepEqual(on.daily.meals.head, ["Month", "Meal notes", "Steady after", "Dipped after", "Crashed after"]);
-  assert.equal(on.daily.meals.rows.reduce((a, r) => a + Number(r[1]), 0), 20);
-  assert.equal(on.daily.meals.rows.reduce((a, r) => a + Number(r[4]), 0), 10);
-  assert.ok(on.cover.contents.includes("Sleep, mood and movement, and energy after meals"));
-  const none = base({ bodyLog: {}, moodLog: {}, mealsOn: true, days: fixture().map((e) => ({ ...e, sleepQ: "good", sym: { hf: 1 } })) });
-  assert.deepEqual([none.daily.sleep, none.daily.mood, none.daily.move, none.daily.meals], [null, null, null, null]);
-  assert.deepEqual([none.daily.sleepNone, none.daily.moodNone, none.daily.moveNone, none.daily.mealsNone], ["No sleep hours or rough nights logged in this period.", "No mood check-ins in this period.", "No movement sessions logged in this period.", "No meal notes in this period."]);
+  assert.equal("meals" in d, false, "no meal table and no sentence, though the fixture's log still holds meal notes");
+  assert.equal("mealsNone" in d, false);
+  const asked = base({ mealsOn: true });
+  assert.equal("meals" in asked.daily, false, "an old caller's mealsOn is ignored");
+  assert.ok(asked.cover.contents.includes("Sleep, mood and movement") && !asked.cover.contents.includes("Sleep, mood and movement, and energy after meals"));
+  const none = base({ bodyLog: {}, moodLog: {}, days: fixture().map((e) => ({ ...e, sleepQ: "good", sym: { hf: 1 } })) });
+  assert.deepEqual([none.daily.sleep, none.daily.mood, none.daily.move], [null, null, null]);
+  assert.deepEqual([none.daily.sleepNone, none.daily.moodNone, none.daily.moveNone], ["No sleep hours or rough nights logged in this period.", "No mood check-ins in this period.", "No movement sessions logged in this period."]);
 });
 
 test("medicines and supplements: as she entered them, with the days she answered", () => {
@@ -283,14 +281,13 @@ test("each life stage: cycles are skipped honestly where they are not tracked", 
   assert.equal(detailedModel({ days: fixture().map((e) => ({ ...e, period: false })), stage: "peri", stageName: "Menopause", today: TODAY }).cycles.bleedLine, null);
 
   const pregDays = Array.from({ length: 20 }, (_, i) => ({ date: addDays(TODAY, -i), sym: { nau: 2, hb: 1, hf: 3 }, period: i === 4 }));
-  const preg = detailedModel({ days: pregDays, stage: "preg", stageName: "Pregnancy", today: TODAY, pcosOn: true, mealsOn: true, bodyLog: bodyLog() });
+  const preg = detailedModel({ days: pregDays, stage: "preg", stageName: "Pregnancy", today: TODAY, pcosOn: true, bodyLog: bodyLog() });
   assert.equal(preg.header.stage, "Pregnancy");
   assert.equal(preg.cycles.shown, false);
   assert.equal(preg.cycles.bleedLine, null);
   assert.deepEqual(preg.symptoms.rows.map((r) => r.label), ["Nausea", "Heartburn"], "the pregnancy library only");
   assert.equal(preg.symptoms.byCycle, null);
   assert.equal(preg.pcos, null);
-  assert.equal(preg.daily.meals, undefined, "Meal notes is never offered in Pregnancy");
   for (const m of [cyc, meno, preg]) { checkWording(m); assert.ok(pageCount(latin1(detailedPdf(m, PdfDoc))) >= 3); }
   assert.ok(!starterQuestions(meno).some((q) => /cycle/i.test(q)));
 });
@@ -364,7 +361,7 @@ test("the weekly write-up is never pulled in on its own: only what the caller pa
 
 test("wording: no diagnosis, interpretation, target or verdict in any string the file can print", () => {
   const pots = { ...freshEmpty(), on: true, days: { [TODAY]: { rating: 2, sym: { dizzy: 1 } } } };
-  const full = base({ months: 12, pcosOn: true, mealsOn: true, pots, glucose: { apps: ["dexcom"], days: { [TODAY]: { n: 1, min: 90, max: 90, mean: 90, last: 90, lastAt: "08:00" } } }, wear: { nightly: { temp: [], rhr: [{ day: TODAY, value: 60, valid: true }], hrv: [], sleep: [] }, names: ["Oura Ring"] } });
+  const full = base({ months: 12, pcosOn: true, pots, glucose: { apps: ["dexcom"], days: { [TODAY]: { n: 1, min: 90, max: 90, mean: 90, last: 90, lastAt: "08:00" } } }, wear: { nightly: { temp: [], rhr: [{ day: TODAY, value: 60, valid: true }], hrv: [], sleep: [] }, names: ["Oura Ring"] } });
   checkWording(full);
   for (const mo of PERIODS) checkWording(base({ months: mo }));
   for (const t of detailedTexts(full)) assert.ok(!pdfLossy(t), `not printable: ${t}`);
@@ -372,8 +369,8 @@ test("wording: no diagnosis, interpretation, target or verdict in any string the
 });
 
 test("never in the file: her name, day notes, weight, the journal or anything else it is handed", () => {
-  const m = base({ mealsOn: true, pcosOn: true });
-  const extra = base({ mealsOn: true, pcosOn: true, name: "Ada", journal: { [TODAY]: "JOURNALSENTINEL" }, regAnswers: { zip: "94110" }, acct: { email: "a@b.c" }, connLog: {}, appts: [] });
+  const m = base({ pcosOn: true });
+  const extra = base({ pcosOn: true, name: "Ada", journal: { [TODAY]: "JOURNALSENTINEL" }, regAnswers: { zip: "94110" }, acct: { email: "a@b.c" }, connLog: {}, appts: [] });
   const a = detailedPdf(m, PdfDoc), b = detailedPdf(extra, PdfDoc);
   assert.deepEqual(a, b, "extra keys change nothing");
   const s = latin1(a);
@@ -382,8 +379,8 @@ test("never in the file: her name, day notes, weight, the journal or anything el
 });
 
 test("the file: several pages, both paper sizes, the footer on each, the same bytes for the same input", () => {
-  const m = base({ pcosOn: true, mealsOn: true });
-  const a = detailedPdf(m, PdfDoc, "#5B4FA8"), b = detailedPdf(base({ pcosOn: true, mealsOn: true }), PdfDoc, "#5B4FA8");
+  const m = base({ pcosOn: true });
+  const a = detailedPdf(m, PdfDoc, "#5B4FA8"), b = detailedPdf(base({ pcosOn: true }), PdfDoc, "#5B4FA8");
   assert.deepEqual(a, b);
   const s = latin1(a);
   assert.ok(s.startsWith("%PDF-1.4"));
@@ -458,7 +455,7 @@ test("the Pro sheet: the report is a real Pro line wherever she has the Report s
   const planned = /export const PRO_PLANNED = Object\.freeze\(\[([^\]]*)\]\)/.exec(src)[1];
   assert.ok(!/PDF|report/i.test(planned), "not listed as planned any more");
   assert.equal(planned.split('", "').length, 2);
-  assert.ok(src.includes('export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(gateOn && report ? [PRO_IMPORT] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(cloud ? [PRO_CLOUD] : [])];'), "needs no server: listed with or without the AI lines, only where the Report screen exists (2026-12-21: What's affecting me with it)");
+  assert.ok(src.includes('export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(gateOn && report ? [PRO_IMPORT] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI] : []), ...(cloud ? [PRO_CLOUD] : [])];'), "needs no server: listed with or without the AI lines, only where the Report screen exists (2026-12-21: What's affecting me with it)");
   const ins = /export const PRO_INSIGHTS = Object\.freeze\(\[("[^\]]*")\]\)/.exec(src)[1];
   assert.match(ins, /^"chart", "What's affecting me", "/);
   assert.ok(!BANNED.test(ins));

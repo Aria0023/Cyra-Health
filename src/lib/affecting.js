@@ -19,7 +19,7 @@
 
    Reads: date, sym, sleepQ (through nightOf), period, flow and the import marker of each check-in; moodLog mood and energy; bodyLog sleep
    hours, movement and (PCOS on) chips; meds names and medLog ticks. Never reads a day note, journal, fertility signs
-   (cm, opk, bbt), discharge or odour, weight, meal notes or photos, device or glucose readings. */
+   (cm, opk, bbt), discharge or odour, weight, device or glucose readings. */
 import { addDays, daysBetween, nightOf, cycleStarts, cycleSpans, median, fmt, isImported } from "./engine.js";
 import { bodyDay, moveTotals } from "./bodylog.js";
 import { MODULES, MODULE_FRAMING } from "./modules.js";

@@ -1,5 +1,7 @@
 # Owner request, 2026-11-19: meal photos, with AI naming the food and estimating calories
 
+> **WITHDRAWN 2026-12-23.** The owner asked to "remove meal function from app". Meal notes and Meal photos were removed from the app, the server and the website. This file is kept as a record of what was built; nothing in it describes the current build. See docs/CYRA-BUILD-SPEC.md section 3.5i and docs/PRIVACY-AUDIT.md "2026-12-23: Meals withdrawn".
+
 Owner's words: "also need the Meal notes [...] to use algorithm or AI to identify food and calories with camera
 photo." Asked how to build it given the privacy rule, the owner chose: **"Opt-in Pro feature"**: off until she turns
 it on; she takes a photo, sees exactly what is sent, taps Send; AI returns the foods and a rough calorie range; the

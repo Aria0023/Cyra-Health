@@ -58,7 +58,7 @@ ${li("Feedback sent without “It's OK to reply to me”, which names no account
 ${li("Daily totals that name no one: Shop product opens (kept 400 days), AI use by everyone together (kept 400 days) and organization joins.", "backend/src/modules/shop/index.js (TAP_KEEP_DAYS = 400); backend/src/modules/ai/spend.js (SPEND_KEEP_DAYS = 400); backend/src/modules/orgs/index.js (org_joins: day, slug, joins)")}
 ${li("A free Pro grant made for your email stays, without your account, until it is revoked.", "backend/src/modules/subscriptions/index.js (subs_grants: email, accountIds; the account-delete hook drops the id and sets accountDeleted); public/legal/privacy.html (Pro and tips)")}
 ${li("Your subscription and its purchase records, under the store's own policy.", "src/lib/signin.js SIGNIN_COPY.deleteBody; src/lib/purchase.js STORE_LINES.whoKnows; public/legal/privacy.html (Pro and tips)")}
-${d.deletion.cantPullBack ? li("What already left, such as AI questions and meal photos, under those services' own terms.", "src/lib/disclosures.js consentDetails; public/legal/privacy.html section 5") : ""}
+${d.deletion.cantPullBack ? li("What already left, such as AI questions, under those services' own terms.", "src/lib/disclosures.js consentDetails; public/legal/privacy.html section 5") : ""}
 ${li("Records kept by sign-in, email and hosting services, under their own policies.", "backend/src/modules/accounts/index.js (email codes); backend/src/modules/oauth/index.js; render.yaml; public/legal/privacy.html section 5")}
 </ul>
 

@@ -6,7 +6,7 @@ import {
   cleanLabs, addLab, removeLab, labText, unitsFor, cleanBodyPrefs, unitsOf, cleanBodyDay, cleanBodyLog, bodyDay,
   setSleepH, addMove, removeMove, togglePcos, setWeight, moveTotals, moveText, logRows, periodDayOf,
   kgToLb, lbToKg, pctToMmolMol, mmolMolToPct,
-  MEAL_SLOTS, MEAL_KINDS, MEAL_ENERGY, MEALS_PER_DAY, cleanMeal, addMeal, setMeal, removeMeal, mealText, mealsText, mealDayWords, mealCounts, mealReportLines, mealSlotOpen,
+  keepRetiredMeals,
 } from "./bodylog.js";
 import { MODULES } from "./modules.js";
 
@@ -155,85 +155,23 @@ test("calm R5: the Logs card's Mood row shows the Mind check-in", () => {
 });
 
 
-test("meal notes: fixed lists, calorie-free (no food, amount or calorie field survives cleaning)", () => {
-  assert.deepEqual(MEAL_SLOTS.map((x) => x.label), ["Breakfast", "Lunch", "Dinner", "Snack"]);
-  assert.deepEqual(MEAL_KINDS.map((x) => x.label), ["Balanced", "Mostly carbs or sweet", "Protein-forward", "Skipped"]);
-  assert.deepEqual(MEAL_ENERGY.map((x) => x.label), ["Steady", "Dipped", "Crashed"]);
-  assert.deepEqual(cleanMeal({ id: "a1", meal: "lunch", kind: "carbs", late: true, energy: "dipped", food: "pasta", kcal: 800, photo: "x" }), { id: "a1", meal: "lunch", kind: "carbs", late: true, energy: "dipped" });
-  assert.deepEqual(cleanMeal({ id: "a2", meal: "lunch", kind: "junk", late: "yes", energy: "great" }), { id: "a2", meal: "lunch" });
-  assert.equal(cleanMeal({ meal: "brunch" }), null);
-  assert.equal(cleanMeal("lunch"), null);
-  for (const l of [...MEAL_KINDS, ...MEAL_ENERGY].map((x) => x.label)) assert.ok(!/\b(good|bad|healthy|unhealthy|calorie|weight)\b/i.test(l), l);
-});
-
-test("meal notes: a day holds up to six; add, change, remove; other fields of the day untouched", () => {
-  let log = setSleepH({}, D, 7);
-  const a = addMeal(log, D, { meal: "breakfast", id: "b1" });
-  assert.ok(a.ok); assert.equal(a.id, "b1");
-  log = setMeal(a.log, D, "b1", { kind: "balanced", energy: "steady" });
-  assert.deepEqual(bodyDay(log, D), { sleepH: 7, meals: [{ id: "b1", meal: "breakfast", kind: "balanced", energy: "steady" }] });
-  log = setMeal(log, D, "b1", { kind: null, late: true });
-  assert.deepEqual(bodyDay(log, D).meals[0], { id: "b1", meal: "breakfast", late: true, energy: "steady" });
-  assert.equal(setMeal(log, D, "nope", { kind: "carbs" }), log, "unknown id: unchanged");
-  for (let i = 0; i < 5; i++) log = addMeal(log, D, { meal: "snack", id: `s${i}` }).log;
-  assert.equal(bodyDay(log, D).meals.length, MEALS_PER_DAY);
-  assert.equal(addMeal(log, D, { meal: "snack", id: "s9" }).ok, false);
-  assert.equal(addMeal(log, D, { meal: "brunch" }).ok, false);
-  log = removeMeal(log, D, "b1");
-  assert.equal(bodyDay(log, D).meals.some((m) => m.id === "b1"), false);
-  for (let i = 0; i < 5; i++) log = removeMeal(log, D, `s${i}`);
-  assert.deepEqual(bodyDay(log, D), { sleepH: 7 });
-  // cleaning keeps at most six and drops duplicates
-  const many = cleanBodyDay({ meals: Array.from({ length: 9 }, (_, i) => ({ id: `x${i % 7}`, meal: "snack" })) });
-  assert.equal(many.meals.length, MEALS_PER_DAY);
-});
-
-test("meal notes: words for the row, the calendar and the report (no foods)", () => {
-  let log = addMeal({}, D, { meal: "lunch", id: "l" }).log;
-  log = setMeal(log, D, "l", { kind: "carbs", late: true, energy: "dipped" });
-  assert.equal(mealText(bodyDay(log, D).meals[0]), "Lunch · Mostly carbs or sweet · ate late · energy dipped");
-  assert.equal(mealsText(log, D), "Lunch · Mostly carbs or sweet · ate late · energy dipped");
-  log = addMeal(log, D, { meal: "dinner", id: "d" }).log;
-  log = setMeal(log, D, "d", { kind: "protein", energy: "steady" });
-  assert.equal(mealsText(log, D), "2 meals · energy dipped or crashed after 1");
-  assert.equal(mealDayWords(log, D), "Lunch: mostly carbs or sweet, ate late, energy dipped. Dinner: protein-forward, energy steady.");
-  assert.equal(mealsText({}, D), "");
-  const c = mealCounts(log, "2026-10-01", D);
-  assert.deepEqual(c, { notes: 2, days: 1, daysWith: { balanced: 0, carbs: 1, protein: 1, skipped: 0, late: 1 }, energyAfter: { steady: 1, dipped: 1, crashed: 0 } });
-  assert.equal(mealCounts(log, "2026-10-30", "2026-11-30").notes, 0);
-  assert.deepEqual(mealReportLines(log, "2026-10-01", D), [
-    "2 meal notes on 1 day (no foods, amounts or calories).",
-    "What meals were mostly: mostly carbs or sweet on 1 day, protein-forward on 1 day and ate late on 1 day.",
-    "Energy after meals: steady after 1 meal and dipped after 1 meal.",
-  ]);
-  assert.deepEqual(mealReportLines({}, "2026-10-01", D), []);
-});
-
-test("meal notes: the switch is off by default and only stored when on; the Logs row only while on", () => {
+/* 2026-12-23: the Meals feature was withdrawn. Notes an earlier build saved stay in storage exactly as they were (so her
+   export carries them and Delete everything removes them); nothing adds, shows or counts them. */
+test("retired meal notes: kept as stored through cleaning, never in the Logs rows, and nothing can add one", async () => {
+  const old = [{ id: "b1", meal: "breakfast", kind: "balanced", energy: "steady", est: { items: [{ name: "Oats", portion: "a bowl", low: 200, high: 300 }], sure: "low" } }, { id: "s1", meal: "snack", late: true }];
+  assert.deepEqual(cleanBodyDay({ sleepH: 7, meals: old }), { sleepH: 7, meals: old });
+  assert.deepEqual(cleanBodyLog({ [D]: { meals: old } }), { [D]: { meals: old } });
+  assert.deepEqual(cleanBodyLog(cleanBodyLog({ [D]: { meals: old } })), { [D]: { meals: old } }, "cleaning twice changes nothing");
+  assert.equal(keepRetiredMeals(null), null); assert.equal(keepRetiredMeals([]), null); assert.equal(keepRetiredMeals(["lunch", 3, null, {}]), null);
+  assert.equal(keepRetiredMeals(Array.from({ length: 9 }, (_, i) => ({ id: `x${i}`, meal: "snack" }))).length, 6);
+  assert.equal(cleanBodyDay({ meals: "lunch" }), null);
+  // nothing shows them: no Logs row, whatever the caller passes
+  assert.equal(logRows({ day: { meals: old } }).some((r) => r.id === "meals"), false);
+  assert.equal(logRows({ day: { meals: old }, mealsOn: true }).some((r) => r.id === "meals"), false);
+  // the old switch is kept as stored and switches nothing
   assert.equal("mealsOn" in cleanBodyPrefs(null), false);
   assert.equal(cleanBodyPrefs({ mealsOn: true }).mealsOn, true);
-  assert.equal("mealsOn" in cleanBodyPrefs({ mealsOn: "yes" }), false);
-  const day = { meals: [{ id: "a", meal: "snack", energy: "crashed" }] };
-  assert.equal(logRows({ day }).some((r) => r.id === "meals"), false);
-  assert.equal(logRows({ day, preg: true, mealsOn: true }).some((r) => r.id === "meals"), false);
-  const row = logRows({ day, mealsOn: true }).find((r) => r.id === "meals");
-  assert.deepEqual(row, { id: "meals", label: "Meals", icon: "bowl", tint: "body", value: "Snack · energy crashed", logged: true });
-  assert.equal(logRows({ day: {}, mealsOn: true }).find((r) => r.id === "meals").logged, false);
-});
-
-/* 2026-11-26 (docs/plans/meal-photos-findable.md): where a photo taken from the Body card can be saved. */
-test("mealSlotOpen: any meal while the day has room; on a full day only a meal already noted, never a new Snack", () => {
-  const note = (meal, i) => ({ id: `m${i}`, meal });
-  for (const s of MEAL_SLOTS) { assert.equal(mealSlotOpen([], s.id), true, s.id); assert.equal(mealSlotOpen(undefined, s.id), true, s.id); assert.equal(mealSlotOpen(null, s.id), true, s.id); }
-  const five = ["breakfast", "snack", "snack", "snack", "snack"].map(note);
-  for (const s of MEAL_SLOTS) assert.equal(mealSlotOpen(five, s.id), true, `room left: ${s.id}`);
-  const full = [...five, note("lunch", 5)];
-  assert.equal(full.length, MEALS_PER_DAY);
-  assert.equal(mealSlotOpen(full, "breakfast"), true, "already noted: its note can take the photo");
-  assert.equal(mealSlotOpen(full, "lunch"), true);
-  assert.equal(mealSlotOpen(full, "dinner"), false, "no room for a new note");
-  assert.equal(mealSlotOpen(full, "snack"), false, "a Snack is always a new note");
-  const snacks = Array.from({ length: MEALS_PER_DAY }, (_, i) => note("snack", i));
-  assert.equal(MEAL_SLOTS.some((s) => mealSlotOpen(snacks, s.id)), false, "six snacks: nowhere to save a photo");
-  assert.equal(mealSlotOpen([null, ...full.slice(1)], "lunch"), true, "a broken entry is skipped, not thrown on");
+  // nothing can write one
+  const lib = await import("./bodylog.js");
+  for (const gone of ["addMeal", "setMeal", "removeMeal", "mealText", "mealsText", "mealDayWords", "mealCounts", "mealReportLines", "MEAL_SLOTS", "cleanMeal"]) assert.equal(gone in lib, false, gone);
 });

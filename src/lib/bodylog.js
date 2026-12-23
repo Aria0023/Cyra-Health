@@ -9,20 +9,15 @@
                  pcos    PCOS module day chips: insulin-resistance signals, PCOS symptoms and the high-sugar day marker
                          (PCOS_DAY ids; ids a later build writes are kept)
                  weight  { v, unit } optional, only when she turned weight on; never on Home, never charted
-                 meals   [{ id, meal, kind?, late?, energy? }] optional meal notes (only while Meal notes is on): which
-                         meal (MEAL_SLOTS), what it was mostly (MEAL_KINDS, one), whether she ate late, and how her energy
-                         felt after (MEAL_ENERGY); at most MEALS_PER_DAY. Only if she turned on Meal photos (Pro, her own
-                         switch; lib/mealPhoto.js) and saved an answer: est { items: [{ name, portion, low, high }], sure },
-                         the foods, portion words and calorie RANGES estimated from a photo (names are plain words she
-                         can edit). No photo is ever stored, and nothing else here is free text.
+                 meals   retired 2026-12-23 (the Meals feature was withdrawn): notes an earlier build saved are kept as
+                         stored and never read (keepRetiredMeals).
    - labs      [{ id, kind, value, unit, date }] values she types from her own results (fasting glucose, HbA1c) and
                  waist measures, each dated. Stored exactly as typed in her unit; Cyra never interprets them.
-   - bodyPrefs { weightOn, weightUnit, glucoseUnit, hba1cUnit, waistUnit, mealsOn? } her units, whether weight is in her
-                 log and (only present when true) whether Meal notes is on.
+   - bodyPrefs { weightOn, weightUnit, glucoseUnit, hba1cUnit, waistUnit, mealsOn? } her units and whether weight is in her
+                 log. mealsOn (only present when true) is left from the withdrawn Meals feature and switches nothing.
 
    Tone rules (plan §7): no streaks, no grades, no "complete" counts; empty is calm ("Nothing yet"). */
 import { MODULES } from "./modules.js";
-import { cleanEst } from "./mealPhoto.js";
 import { moreLine, MORE_COPY } from "./dayMore.js";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -170,49 +165,18 @@ export function cleanBodyPrefs(raw) {
 /** Prefs with every unit filled in (her choice, else the locale's). */
 export const unitsOf = (prefs, locale) => { const p = cleanBodyPrefs(prefs), d = unitsFor(locale); return { ...p, weightUnit: p.weightUnit || d.weightUnit, glucoseUnit: p.glucoseUnit || d.glucoseUnit, hba1cUnit: p.hba1cUnit || d.hba1cUnit, waistUnit: p.waistUnit || d.waistUnit }; };
 
-/* ---------------- meal notes (optional, off by default; bodyPrefs.mealsOn) ----------------
-   A light note: which meal, what it was mostly, whether she ate late and how her energy felt after.
-   No scores, no targets, no "good" or "bad" food, and no photo is ever stored. Foods, portion words and calorie ranges
-   appear only as `est`, an estimate she saved from a photo with Meal photos on (lib/mealPhoto.js); nothing else reads it:
-   mealCounts, the patterns, the AI summary and the visit report use the fixed chips only. */
-export const MEAL_SLOTS = Object.freeze([
-  Object.freeze({ id: "breakfast", label: "Breakfast" }),
-  Object.freeze({ id: "lunch", label: "Lunch" }),
-  Object.freeze({ id: "dinner", label: "Dinner" }),
-  Object.freeze({ id: "snack", label: "Snack" }),
-]);
-/* What it was mostly: one of these (tap again to clear). "Ate late" is a separate yes/no next to them. */
-export const MEAL_KINDS = Object.freeze([
-  Object.freeze({ id: "balanced", label: "Balanced" }),
-  Object.freeze({ id: "carbs", label: "Mostly carbs or sweet" }),
-  Object.freeze({ id: "protein", label: "Protein-forward" }),
-  Object.freeze({ id: "skipped", label: "Skipped" }),
-]);
-export const MEAL_LATE = Object.freeze({ id: "late", label: "Ate late" });
-export const MEAL_ENERGY = Object.freeze([
-  Object.freeze({ id: "steady", label: "Steady" }),
-  Object.freeze({ id: "dipped", label: "Dipped" }),
-  Object.freeze({ id: "crashed", label: "Crashed" }),
-]);
-export const MEALS_PER_DAY = 6;
-/** Whether `slot` can take a note on a day that holds `meals`: a full day takes no new note, but a meal already noted
-    there can still be opened (never Snack, which repeats). */
-export const mealSlotOpen = (meals, slot) => { const l = Array.isArray(meals) ? meals : []; return l.length < MEALS_PER_DAY || (slot !== "snack" && l.some((m) => !!m && m.meal === slot)); };
-const SLOT_IDS = MEAL_SLOTS.map((x) => x.id), KIND_IDS = MEAL_KINDS.map((x) => x.id), ENERGY_IDS = MEAL_ENERGY.map((x) => x.id);
-const labelOf = (list, id) => (list.find((x) => x.id === id) || { label: id }).label;
-export const mealSlotLabel = (id) => labelOf(MEAL_SLOTS, id);
-export const mealKindLabel = (id) => labelOf(MEAL_KINDS, id);
-export const mealEnergyLabel = (id) => labelOf(MEAL_ENERGY, id);
-/** One meal note cleaned (unknown kind / energy dropped, late only when true), or null without a known meal. */
-export function cleanMeal(m) {
-  if (!isObj(m) || !SLOT_IDS.includes(m.meal)) return null;
-  const out = { id: typeof m.id === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(m.id) ? m.id : `${m.meal}`, meal: m.meal };
-  if (KIND_IDS.includes(m.kind)) out.kind = m.kind;
-  if (m.late === true) out.late = true;
-  if (ENERGY_IDS.includes(m.energy)) out.energy = m.energy;
-  const est = cleanEst(m.est);
-  if (est) out.est = est;
-  return out;
+/* ---------------- retired: meal notes (withdrawn by the owner 2026-12-23) ----------------
+   The Meals feature is gone: nothing writes, reads or shows meal notes any more. A day saved before then may still hold
+   `meals`; it is kept exactly as stored (so her export still carries it and Delete everything still removes it) and
+   never interpreted. `bodyPrefs.mealsOn` from that time is kept the same way and switches nothing. */
+const RETIRED_MEALS_MAX = 6;
+const plainJson = (v) => { try { const t = JSON.stringify(v); return typeof t === "string" && t.length <= 8000 ? JSON.parse(t) : null; } catch { return null; } };
+/** Meal notes saved by an earlier build, kept as they are (plain objects only, at most six a day); null when none. */
+export function keepRetiredMeals(v) {
+  if (!Array.isArray(v)) return null;
+  const out = [];
+  for (const m of v) { if (!isObj(m) || out.length >= RETIRED_MEALS_MAX) continue; const c = plainJson(m); if (isObj(c) && Object.keys(c).length) out.push(c); }
+  return out.length ? out : null;
 }
 
 /* ---------------- the per-day log ---------------- */
@@ -229,7 +193,7 @@ export function cleanBodyDay(d) {
   if (Array.isArray(d.move)) { const mv = []; for (const m of d.move) { const c = cleanMove(m); if (c && !mv.some((x) => x.id === c.id) && mv.length < MOVES_PER_DAY) mv.push(c); } if (mv.length) out.move = mv; }
   if (Array.isArray(d.pcos)) { const ps = []; for (const id of d.pcos) if (typeof id === "string" && ID_RE.test(id) && !ps.includes(id)) ps.push(id); if (ps.length) out.pcos = ps; }
   const w = cleanWeight(d.weight); if (w) out.weight = w;
-  if (Array.isArray(d.meals)) { const ms = []; for (const m of d.meals) { const c = cleanMeal(m); if (c && !ms.some((x) => x.id === c.id) && ms.length < MEALS_PER_DAY) ms.push(c); } if (ms.length) out.meals = ms; }
+  const rm = keepRetiredMeals(d.meals); if (rm) out.meals = rm; // retired meal notes: kept as stored, never read
   return Object.keys(out).length ? out : null;
 }
 /** Any stored value → a clean bodyLog (keys in date order, empty days dropped). */
@@ -280,86 +244,6 @@ export function moveText(log, iso) {
   return `${mv.length} sessions · ${mv.reduce((a, m) => a + m.min, 0)} min`;
 }
 
-/* ---------------- meal notes: add, change, remove, words ---------------- */
-/** Add a meal note ({ meal, id? }); { ok, log, id }. ok false when the meal is unknown or the day already holds MEALS_PER_DAY. */
-export function addMeal(log, iso, { meal, id } = {}) {
-  const d = bodyDay(log, iso);
-  const cur = d.meals || [];
-  const m = cleanMeal({ id: id || `f${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, meal });
-  if (!ISO.test(String(iso)) || !m || cur.length >= MEALS_PER_DAY || cur.some((x) => x.id === m.id)) return { ok: false, log, id: null };
-  return { ok: true, log: withDay(log, iso, { ...d, meals: [...cur, m] }), id: m.id };
-}
-/** Change one meal note: patch { meal?, kind? (null clears), late? (boolean), energy? (null clears), est? (null clears) }. Unknown id → unchanged. */
-export function setMeal(log, iso, id, patch = {}) {
-  const d = bodyDay(log, iso);
-  const cur = d.meals || [];
-  if (!cur.some((m) => m.id === id)) return isObj(log) ? log : {};
-  const next = cur.map((m) => {
-    if (m.id !== id) return m;
-    const o = { ...m };
-    if ("meal" in patch && SLOT_IDS.includes(patch.meal)) o.meal = patch.meal;
-    if ("kind" in patch) { if (KIND_IDS.includes(patch.kind)) o.kind = patch.kind; else delete o.kind; }
-    if ("late" in patch) { if (patch.late === true) o.late = true; else delete o.late; }
-    if ("energy" in patch) { if (ENERGY_IDS.includes(patch.energy)) o.energy = patch.energy; else delete o.energy; }
-    if ("est" in patch) { const est = cleanEst(patch.est); if (est) o.est = est; else delete o.est; }
-    return o;
-  });
-  return withDay(log, iso, { ...d, meals: next });
-}
-export const removeMeal = (log, iso, id) => { const d = bodyDay(log, iso); return withDay(log, iso, { ...d, meals: (d.meals || []).filter((m) => m.id !== id) }); };
-/** "Lunch · Mostly carbs or sweet · ate late · energy dipped" (only what she tapped). */
-export function mealText(m) {
-  if (!m) return "";
-  return [mealSlotLabel(m.meal), m.kind ? mealKindLabel(m.kind) : "", m.late ? "ate late" : "", m.energy ? `energy ${mealEnergyLabel(m.energy).toLowerCase()}` : ""].filter(Boolean).join(" · ");
-}
-/** The Logs row value: one meal in words, or "3 meals" (plus how many times energy dipped or crashed). "" when none. */
-export const mealsText = (log, iso) => mealsWords(bodyDay(log, iso).meals);
-/** The same words for a list of meal notes (a clean day's `meals`). */
-export function mealsWords(meals) {
-  const ms = Array.isArray(meals) ? meals : [];
-  if (!ms.length) return "";
-  if (ms.length === 1) return mealText(ms[0]);
-  const low = ms.filter((m) => m.energy === "dipped" || m.energy === "crashed").length;
-  return `${ms.length} meals${low ? ` · energy dipped or crashed after ${low}` : ""}`;
-}
-/** The calendar day card: every meal note of the day in words, one sentence ("Breakfast: balanced, energy steady. Lunch: …"). */
-export function mealDayWords(log, iso) {
-  const ms = bodyDay(log, iso).meals || [];
-  return ms.map((m) => {
-    const parts = [m.kind ? mealKindLabel(m.kind).toLowerCase() : "", m.late ? "ate late" : "", m.energy ? `energy ${mealEnergyLabel(m.energy).toLowerCase()}` : ""].filter(Boolean);
-    return `${mealSlotLabel(m.meal)}${parts.length ? `: ${parts.join(", ")}` : ""}.`;
-  }).join(" ");
-}
-/** Counts over [from, to] (ISO dates, inclusive): { notes, days, daysWith: { balanced, carbs, protein, skipped, late },
-    energyAfter: { steady, dipped, crashed } }. daysWith = days with at least one meal note of that kind; energyAfter = meal notes. */
-export function mealCounts(log, from, to) {
-  const out = { notes: 0, days: 0, daysWith: { balanced: 0, carbs: 0, protein: 0, skipped: 0, late: 0 }, energyAfter: { steady: 0, dipped: 0, crashed: 0 } };
-  const clean = cleanBodyLog(log);
-  for (const [iso, d] of Object.entries(clean)) {
-    if (iso < from || iso > to || !d.meals) continue;
-    out.days++; out.notes += d.meals.length;
-    for (const k of KIND_IDS) if (d.meals.some((m) => m.kind === k)) out.daysWith[k]++;
-    if (d.meals.some((m) => m.late)) out.daysWith.late++;
-    for (const m of d.meals) if (m.energy) out.energyAfter[m.energy]++;
-  }
-  return out;
-}
-const countList = (pairs) => pairs.filter(([, n]) => n > 0).map(([w, n]) => `${w} on ${n} ${n === 1 ? "day" : "days"}`);
-const energyList = (e) => [["steady", e.steady], ["dipped", e.dipped], ["crashed", e.crashed]].filter(([, n]) => n > 0).map(([w, n]) => `${w} after ${n} ${n === 1 ? "meal" : "meals"}`);
-const joinAnd = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
-/** The appointment summary's "Meal notes" lines: counts in words, no foods. [] when there are no meal notes. */
-export function mealReportLines(log, from, to) {
-  const c = mealCounts(log, from, to);
-  if (!c.notes) return [];
-  const kinds = countList([["balanced", c.daysWith.balanced], ["mostly carbs or sweet", c.daysWith.carbs], ["protein-forward", c.daysWith.protein], ["a skipped meal", c.daysWith.skipped], ["ate late", c.daysWith.late]]);
-  const en = energyList(c.energyAfter);
-  return [
-    `${c.notes} meal ${c.notes === 1 ? "note" : "notes"} on ${c.days} ${c.days === 1 ? "day" : "days"} (no foods, amounts or calories).`,
-    ...(kinds.length ? [`What meals were mostly: ${joinAnd(kinds)}.`] : []),
-    ...(en.length ? [`Energy after meals: ${joinAnd(en)}.`] : []),
-  ];
-}
-
 /* ---------------- the Logs card rows ---------------- */
 const SLEPT = { good: "Slept well", fair: "So-so", poor: "Rough night" };
 const FLOW_W = { spot: "Spotting", light: "Light flow", med: "Medium flow", heavy: "Heavy flow", flood: "Flooding" };
@@ -376,9 +260,9 @@ export function periodDayOf(days, iso, isPeriod) {
   return n;
 }
 /** The rows of the Logs card for a day, in order: [{ id, label, icon, tint, value, logged }].
-    ctx: { moodDay (the Mind check-in that day, calm R5), preg, entry (the check-in or null), day (bodyDay), medDay ({ medId: bool }), meds, pcosOn, weightOn, mealsOn, symLabel(id),
+    ctx: { moodDay (the Mind check-in that day, calm R5), preg, entry (the check-in or null), day (bodyDay), medDay ({ medId: bool }), meds, pcosOn, weightOn, symLabel(id),
     periodDay (0 = none), fertText }. value is a short plain line; "" when nothing is logged yet. */
-export function logRows({ moodDay = null, preg = false, entry = null, day = {}, medDay = null, meds = [], pcosOn = false, weightOn = false, mealsOn = false, symLabel = (id) => id, periodDay = 0 } = {}) {
+export function logRows({ moodDay = null, preg = false, entry = null, day = {}, medDay = null, meds = [], pcosOn = false, weightOn = false, symLabel = (id) => id, periodDay = 0 } = {}) {
   const sym = entry?.sym || {};
   const on = Object.keys(sym).filter((k) => (sym[k] || 0) > 0).sort((a, b) => sym[b] - sym[a]);
   const symV = on.length ? `${on.slice(0, 2).map(symLabel).join(", ")}${on.length > 2 ? ` +${on.length - 2}` : ""}` : entry ? "None" : "";
@@ -405,7 +289,6 @@ export function logRows({ moodDay = null, preg = false, entry = null, day = {}, 
     ...(!preg && moreLine(entry) ? [{ id: "more", label: MORE_COPY.logsLabel, icon: "sparkle", tint: "you", value: moreLine(entry), logged: true }] : []),
     { id: "note", label: "Note", icon: "note", tint: "you", value: entry?.note ? (entry.note.length > 42 ? `${entry.note.slice(0, 40)}…` : entry.note) : "", logged: !!entry?.note },
     ...(pcosOn && !preg ? [{ id: "pcos", label: "PCOS signals", icon: "sparkle", tint: "body", value: pc.length ? `${pc.slice(0, 2).map(pcosLabel).join(", ")}${pc.length > 2 ? ` +${pc.length - 2}` : ""}` : "", logged: pc.length > 0 }] : []),
-    ...(mealsOn && !preg ? [{ id: "meals", label: "Meals", icon: "bowl", tint: "body", value: mealsWords(day.meals), logged: (day.meals || []).length > 0 }] : []),
     ...(weightOn ? [{ id: "weight", label: "Weight", icon: "scale", tint: "you", value: day.weight ? `${day.weight.v} ${day.weight.unit}` : "", logged: !!day.weight }] : []),
   ];
   return rows;

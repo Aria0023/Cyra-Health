@@ -33,8 +33,6 @@ import { TERMS_URL, PRIVACY_URL, POLICY_LINKS_READY, TIP_URL, APP_STORE_ID, open
    ai flag and a server (`ai`), the backup line the optional account (`cloud`). */
 export const PRO_EVIDENCE = Object.freeze(["book", "Ask with evidence", "Answers that cite their sources, with links: PubMed, MedlinePlus, CDC, NIH, ACOG, WHO, NICE and others. You see exactly what is sent first, and only your question goes, plus a summary of your log if you tick it."]);
 export const PRO_AI = Object.freeze(["note", "A weekly write-up and chat about your log, only if you turn them on", "Written by Solia Health's AI from a summary of your log with no dates, notes or anything that names you. Each shows exactly what it would send before anything is sent."]);
-/* Meal photos (2026-11-19): listed with the other AI lines, since it needs the same server and sign-in. */
-export const PRO_MEAL = Object.freeze(["bowl", "Meal photos, only if you turn them on", "Photograph a meal and Solia Health's AI names the foods with a rough calorie range. You see the exact photo before it is sent, and Solia Health doesn't keep it. No targets and no scores."]);
 /* The detailed doctor report (plan.js detailedReport): since 2026-12-22 the Pro part of the visit report
    (lib/providerReport.js), not a card of its own. Made on the device, so it needs no
    server and no build flag. It is offered on Patterns → Report, which every life stage but Pregnancy has, so the line
@@ -67,7 +65,7 @@ export const PRO_NONE = "In this version Pro adds nothing in Pregnancy yet: the 
 /** Bring your history (components/ImportHistory.jsx, lib/trial.js canImportHistory): free in the free week, Pro after it.
     Listed only where both are true: the gate is on and she has the import card (every stage but Pregnancy, `report`). */
 export const PRO_IMPORT = Object.freeze(["calendar", "Bring your history after your free week", "Add period days from a Clue or Flo export, or a simple list of dates. The file is read on this device and never uploaded."]);
-export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(gateOn && report ? [PRO_IMPORT] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI, PRO_MEAL] : []), ...(cloud ? [PRO_CLOUD] : [])];
+export const proAddsFor = (ai, cloud = false, gateOn = false, report = false) => [...(gateOn ? [PRO_LOG] : []), ...(gateOn && report ? [PRO_IMPORT] : []), ...(report ? [PRO_INSIGHTS, PRO_REPORT] : []), ...(ai ? [PRO_EVIDENCE, PRO_AI] : []), ...(cloud ? [PRO_CLOUD] : [])];
 
 const PLANS_LAB = "Pro plans";
 /* 2026-11-15 (docs/plans/portal-subscriptions.md Task 3): a matching promotion's banner (lib/promos.js; its offering's

@@ -24,10 +24,10 @@ Guidance only, never diagnosis or medical advice.
     and every guided practice stay open.
   - Pro is $9.95 a month or $45.95 a year in the app stores (the yearly plan has its own 7-day free trial; the phone
     shows the store's own price). Pro keeps logging going and adds Ask with evidence, the weekly write-up and chat,
-    Meal photos, the detailed doctor report and, where offered, the encrypted account backup.
+    the detailed doctor report and, where offered, the encrypted account backup.
   - AI is Pro only and for paying customers only: it is not part of the free week, and not part of the yearly plan's
     free trial until the first payment goes through. A paying account gets up to 10 evidence questions, 40 chat
-    messages, 4 write-ups, 20 meal photos and 20 Ask AI answers a month, within a monthly AI spend budget for its plan
+    messages, 4 write-ups and 20 Ask AI answers a month, within a monthly AI spend budget for its plan
     ($4.00 monthly, $1.60 yearly), so no subscriber costs more in AI than the plan brings in. That includes Ask's
     optional "Also ask Solia Health's AI when the library has no answer": it is Pro only like the rest, while the
     on-device library's answers stay free for everyone (docs/MONETIZATION.md §1f).

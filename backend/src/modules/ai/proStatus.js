@@ -25,7 +25,7 @@ const ERROR_TTL_MS = 60_000;
 const MAX_CACHED = 20_000;
 const UNKNOWN = Object.freeze({ paid: true, plan: "unknown" });
 const LABEL = "AI for paying customers only";
-const WHAT = "AI (Ask with evidence, the weekly write-up, chat and Meal photos) is for paying Pro customers only, within a monthly spend budget per plan. The server asks RevenueCat whether a signed-in account is in a paid Pro period, and on which plan; the free week and a store free trial get no AI.";
+const WHAT = "AI (Ask with evidence, the weekly write-up and chat) is for paying Pro customers only, within a monthly spend budget per plan. The server asks RevenueCat whether a signed-in account is in a paid Pro period, and on which plan; the free week and a store free trial get no AI.";
 
 /** proChecker({ rc, store, clock }) → { status(accountId) → { paid, plan }, readiness() → a Readiness row }. */
 export function proChecker({ rc = null, store = null, clock = Date.now, ttlMs = PRO_TTL_MS, errorTtlMs = ERROR_TTL_MS } = {}) {
