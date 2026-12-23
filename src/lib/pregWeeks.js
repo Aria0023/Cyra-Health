@@ -7,11 +7,15 @@
    the symptom lines, for that part of pregnancy; nothing is stated as a fact about HER baby, and there is no
    diagnosis and no diet advice.
 
-   Sizes: MedlinePlus gives a length for one week only (week 16, "about 6 inches", on its "Fetus at 16 weeks" page)
-   and a weight for weeks 35 to 37 (which the week note above this card already states). So the card shows a size
-   and a size comparison on week 16 only. The first draft's week-by-week lengths and weights were written from
-   general knowledge and could not be checked, so they are NOT shown; `art` keeps a rough growth figure for the
-   decorative drawing's scale only (docs/CLINICIAN-REVIEW.md lists it as unverified, never displayed).
+   Sizes (2026-12-24): MedlinePlus gives almost no sizes, so the length shown for weeks 4 to 40, and the one weight
+   (week 41), are the typical figures published in the NHS website's "Pregnancy week-by-week" guide, read on
+   2026-12-24 and listed with each page's address in docs/CLINICIAN-REVIEW.md. They are adapted (our units, our
+   wording, our own comparisons), so under the NHS website's terms (3.6b) the card carries the standard Open
+   Government Licence attribution and does NOT name the NHS as the source; nothing suggests an endorsement. The
+   figures are baked in: the app never requests anything from nhs.uk. Before week 20 the length is head to bottom,
+   from week 20 head to heel. The size comparisons are Solia Health's own ("things around the home you can pick
+   up"), each within 15% of the length (a unit test holds this); none is a food or a flower. The drawing's scale
+   uses the same lengths.
    - The "often offered around now" lines are read from PRENATAL (lib/constants.js), the care roadmap's schedule. */
 import { PRENATAL, prenatalWhen } from "./constants.js";
 import { TERM_DAYS } from "./pregnancy.js";
@@ -22,17 +26,36 @@ export const WEEK_MAX = 41;
 /* The MedlinePlus Medical Encyclopedia pages the lines were checked against on 2026-12-23. */
 export const SOURCES = Object.freeze({
   F: Object.freeze({ title: "Fetal development", url: "https://medlineplus.gov/ency/article/002398.htm" }),
-  I: Object.freeze({ title: "Fetus at 16 weeks", url: "https://medlineplus.gov/ency/imagepages/9573.htm" }),
   S: Object.freeze({ title: "Common symptoms during pregnancy", url: "https://medlineplus.gov/ency/patientinstructions/000583.htm" }),
   A: Object.freeze({ title: "Prenatal care in your first trimester", url: "https://medlineplus.gov/ency/patientinstructions/000544.htm" }),
   B: Object.freeze({ title: "Prenatal care in your second trimester", url: "https://medlineplus.gov/ency/patientinstructions/000557.htm" }),
   C: Object.freeze({ title: "Prenatal care in your third trimester", url: "https://medlineplus.gov/ency/patientinstructions/000558.htm" }),
 });
 
-/* The one size MedlinePlus states: week -> { cm, inches, like, likeCm, src }. */
-const SIZES = Object.freeze({ 16: Object.freeze({ len: 15, inches: 6, like: "a ballpoint pen", likeCm: 14.5, src: "I" }) });
+/* The Open Government Licence v3.0, which the size figures are used under. */
+export const OGL_URL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/";
 
-/* [week, art (drawing scale only, unverified, never shown), dev[], notice[], ask]; each line ends "~" + its source. */
+/* week -> [length in cm (0 = none published), how it is measured ("" | "crl" head to bottom | "ch" head to heel),
+   our comparison, the comparison's own length in cm]. */
+const SIZES = Object.freeze({
+  4: [0.2, "", "a pinhead", 0.2], 5: [0.2, "", "the lead of a pencil, across", 0.2], 6: [0.6, "", "a small bead", 0.6],
+  7: [1, "crl", "a shirt button", 1], 8: [1.6, "crl", "a small coin", 1.8], 9: [2.2, "crl", "a postage stamp", 2.5],
+  10: [3, "crl", "a paperclip", 3.3], 11: [4.1, "crl", "a tea light candle", 3.8], 12: [5.4, "crl", "a house key", 5.5],
+  13: [7.4, "crl", "a lipstick tube", 7.5], 14: [8.5, "crl", "a bank card, end to end", 8.6], 15: [10.1, "crl", "a bar of soap", 10],
+  16: [11.6, "crl", "a pocket comb", 12], 17: [12, "crl", "a teaspoon", 13.5], 18: [14.2, "crl", "a ballpoint pen", 14.5],
+  19: [15.3, "crl", "a banknote", 15.5], 20: [25.6, "ch", "a tablet computer's long side", 25], 21: [26.7, "ch", "a dinner plate", 27],
+  22: [27.8, "ch", "a sheet of writing paper, top to bottom", 28], 23: [28.9, "ch", "a wooden spoon", 30], 24: [30, "ch", "a school ruler", 30],
+  25: [34.6, "ch", "a shoebox", 33], 26: [35.6, "ch", "a violin's body", 35.5], 27: [36.6, "ch", "a laptop, side to side", 36],
+  28: [37.6, "ch", "a large chopping board", 38], 29: [38.6, "ch", "a bowling pin", 38], 30: [39.9, "ch", "a sofa cushion", 40],
+  31: [41.1, "ch", "a coat hanger", 42], 32: [42.4, "ch", "a place mat's long side", 43], 33: [43.7, "ch", "a computer keyboard", 44],
+  34: [45, "ch", "a tabloid newspaper page, top to bottom", 44], 35: [46.2, "ch", "a rolling pin with its handles", 45], 36: [47.4, "ch", "a small backpack", 46],
+  37: [48.6, "ch", "a large pizza box, side to side", 48], 38: [49.8, "ch", "a bed pillow's short side", 50], 39: [50.7, "ch", "a soprano ukulele", 53],
+  40: [51.2, "ch", "a small cabin bag", 55],
+});
+/* The one published weight: week -> [from kg, to kg]. */
+const WEIGHTS = Object.freeze({ 41: [3, 4] });
+
+/* [week, art (the drawing's scale where no length is published: week 41 only), dev[], notice[], ask]; each line ends "~" + its source. */
 const ROWS = [
   [4, 0.1, ["The ball of cells settles into the lining of the uterus.~F", "An inner group of cells will become the embryo, and an outer group the membranes that nourish and protect it.~F"], ["It is early: a heartbeat usually cannot be heard or seen on a scan until at least week 6 or 7.~A"], "When would you like to see me for a first visit?"],
   [5, 0.2, ["The brain, spinal cord and heart begin to develop.~F", "The digestive tract starts to form.~F"], ["Tiredness is common in the first few months.~S", "Needing to pass urine more often is common early on.~S"], "Which of my regular medicines and supplements should I keep taking?"],
@@ -71,14 +94,14 @@ const ROWS = [
   [38, 49.8, ["The fine body hair is gone except on the upper arms and shoulders.~F", "Head hair is coarser and thicker.~F"], ["Most people feel tired again toward the end.~S", "Passing urine often, a little at a time, is common close to birth.~S"], "What happens if I go past my due date?"],
   [39, 50.7, ["Fingernails may reach past the fingertips.~F", "Small breast buds are present in both sexes.~F"], ["Swelling in the legs may increase as birth gets closer.~S", "Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor.~C"], "Who should I call, at any hour, when I think labour has started?"],
   [40, 51.2, ["Birth could happen any day now.~F", "It has been 38 weeks since conception.~F"], ["Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor.~C", "Most people feel tired again toward the end.~S"], "What is the plan if labour has not started in the next week?"],
-  [41, 51.7, ["A normal pregnancy lasts anywhere from 37 to 42 weeks.~F", "Extra tests to check on the baby may be done when a pregnancy goes past 40 weeks.~C"], ["Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor.~C", "Most people feel tired again toward the end.~S"], "What monitoring do you suggest now, and when would you offer induction?"],
+  [41, 51.2, ["A normal pregnancy lasts anywhere from 37 to 42 weeks.~F", "Extra tests to check on the baby may be done when a pregnancy goes past 40 weeks.~C"], ["Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor.~C", "Most people feel tired again toward the end.~S"], "What monitoring do you suggest now, and when would you offer induction?"],
 ];
 
 const split = (lines) => { const text = [], src = []; for (const l of lines) { const i = l.lastIndexOf("~"); text.push(l.slice(0, i)); src.push(l.slice(i + 1)); } return [Object.freeze(text), Object.freeze(src)]; };
 const entry = (week, art, devL, noticeL, ask, early = false) => {
   const [dev, devSrc] = split(devL), [notice, noticeSrc] = split(noticeL);
-  const z = SIZES[week] || null;
-  return Object.freeze({ week, early, art, len: z ? z.len : 0, inches: z ? z.inches : 0, like: z ? z.like : "", likeCm: z ? z.likeCm : 0, sizeSrc: z ? z.src : "", dev, devSrc, notice, noticeSrc, ask, sources: Object.freeze([...new Set([...(z ? [z.src] : []), ...devSrc, ...noticeSrc])]) });
+  const z = SIZES[week] || null, wt = WEIGHTS[week] || null;
+  return Object.freeze({ week, early, art: z ? z[0] : art, len: z ? z[0] : 0, measure: z ? z[1] : "", like: z ? z[2] : "", likeCm: z ? z[3] : 0, wt: wt ? Object.freeze(wt) : null, dev, devSrc, notice, noticeSrc, ask, sources: Object.freeze([...new Set([...devSrc, ...noticeSrc])]) });
 };
 
 export const EARLY = entry(0, 0.05,
@@ -95,9 +118,17 @@ export function weekEntry(week) {
   return WEEKS[Math.min(week, WEEK_MAX) - WEEK_MIN];
 }
 
-/** "about 15 cm (6 in)" on the week MedlinePlus gives a length for; "" on every other week. */
+const inch = (cm) => { const i = cm / 2.54; return i < 0.1 ? i.toFixed(2) : i.toFixed(1).replace(/\.0$/, ""); };
+const lb = (kg) => (kg * 2.2046).toFixed(1).replace(/\.0$/, "");
+/** "about 27.8 cm (10.9 in), head to heel", "about 6 mm (0.2 in)"; "" on a week with no published length. */
 export function lengthLabel(e) {
-  return e && e.len ? `about ${e.len} cm (${e.inches} in)` : "";
+  if (!e || !e.len) return "";
+  const fig = e.len < 1 ? `${Math.round(e.len * 10)} mm` : `${e.len} cm`;
+  return `about ${fig} (${inch(e.len)} in)${e.measure ? `, ${WEEK_COPY.measure[e.measure]}` : ""}`;
+}
+/** "about 3 to 4 kg (6.6 to 8.8 lb)" on the one week with a published weight; "" otherwise. */
+export function weightLabel(e) {
+  return e && e.wt ? `about ${e.wt[0]} to ${e.wt[1]} kg (${lb(e.wt[0])} to ${lb(e.wt[1])} lb)` : "";
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -125,7 +156,7 @@ export function offeredAround(week) {
 export const weekWhen = (week, nowWeek) => (week === nowWeek ? "now" : week < nowWeek ? "past" : "ahead");
 
 /** The illustration's numbers for a week, 0..1: how far through the 40 weeks, and the soft form's share of the ring.
-    The form grows week on week from a rough, unverified growth figure (`art`) that is never shown as a number. */
+    The form grows week on week with the typical length the card shows (`art`; week 41 carries week 40's on). */
 export function weekArt(week) {
   const w = Math.max(0, Math.min(42, Number.isInteger(week) ? week : 0));
   const e = weekEntry(w);
@@ -141,8 +172,10 @@ export const WEEK_COPY = Object.freeze({
   ahead: "Ahead",
   yours: (range) => `For you: ${range}`,
   size: "Typical length",
+  weight: "Typical weight",
+  measure: Object.freeze({ crl: "head to bottom", ch: "head to heel" }),
   like: (thing) => `About as long as ${thing}.`,
-  typical: "A typical figure for this week from MedlinePlus, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count.",
+  typical: "A typical figure for this week, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count.",
   dev: "What is usually developing",
   notice: "What you may notice",
   noticeFoot: "Common, not a checklist: you may have none of these. Anything that worries you is worth a call to your care team.",
@@ -155,7 +188,10 @@ export const WEEK_COPY = Object.freeze({
   back: "Back to this week",
   status: (w, when) => `${WEEK_COPY.weekOf(w)}, ${when === "now" ? "this week" : when === "past" ? "earlier" : "ahead"}`,
   credit: "Source: MedlinePlus (U.S. National Library of Medicine)",
+  sizeCredit: "Contains public sector information licensed under the Open Government Licence v3.0.",
+  sizeLicence: "Open Government Licence v3.0",
+  opensLicence: "Open the Open Government Licence v3.0 on nationalarchives.gov.uk",
   checked: "The lines under \u201cMore about\u201d are Solia Health\u2019s own wording, checked on 23 December 2026 against that article and these MedlinePlus Medical Encyclopedia pages:",
   opens: (title) => `Open \u201c${title}\u201d on MedlinePlus.gov`,
-  aboutText: "Most weeks show no size, because MedlinePlus gives a length for week 16 only; where a length is shown it is that one, and the comparison beside it is Solia Health's own. The lines about symptoms describe what is common in that part of pregnancy, not what will happen in a given week. Nothing on this card is worked out from anything you logged, and nothing is sent anywhere.",
+  aboutText: "The length shown is a typical published figure for that week, used under the Open Government Licence v3.0 and put into Solia Health's own words; the comparison beside it is Solia Health's own. Up to week 19 length is given head to bottom, and from week 20 head to heel, which is why the figure jumps at week 20. The lines about symptoms describe what is common in that part of pregnancy, not what will happen in a given week. Nothing on this card is worked out from anything you logged, and nothing is sent anywhere.",
 });

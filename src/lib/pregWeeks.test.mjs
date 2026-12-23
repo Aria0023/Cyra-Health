@@ -1,9 +1,9 @@
 /* Pregnancy week by week (lib/pregWeeks.js): every week has an entry, every line names the MedlinePlus page
-   it was checked against, a size shows only where MedlinePlus gives one, the wording never states a fact about her own baby or gives
+   it was checked against, a length shows on weeks 4 to 40 (the published typical figures) and one weight on week 41, the wording never states a fact about her own baby or gives
    diet advice, and the dates for a week come from her due date. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { WEEKS, EARLY, WEEK_MIN, WEEK_MAX, WEEK_COPY, weekEntry, weekDates, offeredAround, weekWhen, weekArt, lengthLabel, SOURCES } from "./pregWeeks.js";
+import { WEEKS, EARLY, WEEK_MIN, WEEK_MAX, WEEK_COPY, weekEntry, weekDates, offeredAround, weekWhen, weekArt, lengthLabel, weightLabel, SOURCES, OGL_URL } from "./pregWeeks.js";
 import { pregProgress } from "./pregnancy.js";
 
 test("one entry for every week from 4 to 41, in order, with all its parts", () => {
@@ -34,18 +34,30 @@ test("every developing and may-notice line names the MedlinePlus page it was che
   }
 });
 
-test("a size is shown only on the week MedlinePlus gives one (week 16), its comparison is within 15% and is not food or a flower", () => {
-  const food = /\b(seed|grain of rice|lentil|bean|pea|berry|blueberr|grape|olive|fig|lime|lemon|plum|peach|apple|avocado|pear|pepper|mango|banana|carrot|papaya|grapefruit|corn|cauliflower|lettuce|cabbage|coconut|pineapple|melon|squash|leek|pumpkin|watermelon|tulip|rose|flower|petal|fruit)\b/i;
+test("sizes: a published length on weeks 4 to 40, never falling; each comparison within 15% and not food or a flower; one weight, on week 41", () => {
+  const food = /\b(seed|grain of rice|lentil|bean|pea|berry|raspberr|strawberr|blueberr|grape|olive|fig|lime|lemon|plum|peach|apricot|kiwi|apple|avocado|pear|pepper|mango|banana|carrot|papaya|grapefruit|corn|cauliflower|lettuce|cabbage|coconut|pineapple|melon|squash|leek|pumpkin|watermelon|tulip|rose|flower|petal|fruit)\b/i;
   const sized = WEEKS.filter((e) => e.len);
-  assert.deepEqual(sized.map((e) => e.week), [16]);
+  assert.deepEqual(sized.map((e) => e.week), Array.from({ length: 37 }, (_, i) => i + 4));
   for (const e of sized) {
     assert.ok(Math.abs(e.likeCm - e.len) / e.len <= 0.15, `week ${e.week}: ${e.like} (${e.likeCm} cm) against ${e.len} cm`);
-    assert.ok(Math.abs(e.inches * 2.54 - e.len) <= 0.5 && !food.test(e.like) && SOURCES[e.sizeSrc]);
+    assert.ok(!food.test(e.like), `week ${e.week}: ${e.like}`);
+    assert.equal(e.measure, e.week < 7 ? "" : e.week < 20 ? "crl" : "ch", `week ${e.week} measure`);
+    assert.equal(e.art, e.len);
   }
-  for (const e of [...WEEKS, EARLY]) if (!e.len) { assert.equal(lengthLabel(e), ""); assert.equal(e.like, ""); }
-  // no weight anywhere: the week note already gives MedlinePlus's one weight (weeks 35 to 37)
+  for (let i = 1; i < sized.length; i++) assert.ok(sized[i].len >= sized[i - 1].len, `length week ${sized[i].week}`);
+  // the figures as published (a sample across the range, and the jump where the measure changes)
+  assert.deepEqual([4, 12, 16, 19, 20, 24, 40].map((w) => weekEntry(w).len), [0.2, 5.4, 11.6, 15.3, 25.6, 30, 51.2]);
+  for (const e of [weekEntry(41), EARLY]) { assert.equal(lengthLabel(e), ""); assert.equal(e.like, ""); }
+  assert.deepEqual(WEEKS.filter((e) => e.wt).map((e) => e.week), [41]);
+  // no figure inside the lines themselves: the week note already gives MedlinePlus's one weight (weeks 35 to 37)
   for (const e of WEEKS) assert.ok(![...e.dev, ...e.notice].some((x) => /\b\d[\d.,]*\s?(g|kg|kilograms?|grams?|pounds?|lb|oz|cm|mm|in(ches)?)\b/i.test(x)), `week ${e.week} states no figure`);
   for (let i = 1; i < WEEKS.length; i++) assert.ok(WEEKS[i].art >= WEEKS[i - 1].art, `drawing scale week ${WEEKS[i].week}`);
+});
+
+test("the size credit is the Open Government Licence attribution and names no health service as the source", () => {
+  assert.equal(WEEK_COPY.sizeCredit, "Contains public sector information licensed under the Open Government Licence v3.0.");
+  assert.match(OGL_URL, /^https:\/\/www\.nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/3\/$/);
+  for (const v of Object.values(WEEK_COPY)) if (typeof v === "string") assert.ok(!/\bNHS\b|nhs\.uk/i.test(v), v);
 });
 
 test("wording: nothing stated as a fact about her baby, no diet advice, no diagnosis, no instruction to have a test", () => {
@@ -55,10 +67,17 @@ test("wording: nothing stated as a fact about her baby, no diet advice, no diagn
   assert.match(WEEK_COPY.typical, /not a measurement of your pregnancy/);
 });
 
-test("labels: the one length, as MedlinePlus gives it", () => {
-  assert.equal(lengthLabel(weekEntry(16)), "about 15 cm (6 in)");
-  assert.equal(lengthLabel(weekEntry(12)), "");
+test("labels: millimetres under 1 cm, the measure from week 7, inches beside, and the one weight", () => {
+  assert.equal(lengthLabel(weekEntry(4)), "about 2 mm (0.08 in)");
+  assert.equal(lengthLabel(weekEntry(6)), "about 6 mm (0.2 in)");
+  assert.equal(lengthLabel(weekEntry(7)), "about 1 cm (0.4 in), head to bottom");
+  assert.equal(lengthLabel(weekEntry(16)), "about 11.6 cm (4.6 in), head to bottom");
+  assert.equal(lengthLabel(weekEntry(22)), "about 27.8 cm (10.9 in), head to heel");
+  assert.equal(lengthLabel(weekEntry(40)), "about 51.2 cm (20.2 in), head to heel");
   assert.equal(lengthLabel(EARLY), "");
+  assert.equal(weightLabel(weekEntry(41)), "about 3 to 4 kg (6.6 to 8.8 lb)");
+  assert.equal(weightLabel(weekEntry(42)), weightLabel(weekEntry(41)));
+  assert.equal(weightLabel(weekEntry(36)), "");
 });
 
 test("weekDates: the seven days a week falls on, from the due date, agreeing with pregProgress", () => {
@@ -98,7 +117,8 @@ test("every line a clinician should check is in docs/CLINICIAN-REVIEW.md", async
   const fs = await import("node:fs");
   const reg = fs.readFileSync(new URL("../../docs/CLINICIAN-REVIEW.md", import.meta.url), "utf8").replace(/\\\|/g, "|");
   for (const e of [...WEEKS, EARLY]) for (const s of [...e.dev, ...e.notice, e.ask]) assert.ok(reg.includes(s), `week ${e.week}: ${s}`);
-  assert.ok(reg.includes(lengthLabel(weekEntry(16))) && reg.includes(weekEntry(16).like));
+  for (const e of WEEKS) if (e.len) assert.ok(reg.includes(lengthLabel(e)) && reg.includes(e.like) && reg.includes(`/${e.week}-weeks/`), `week ${e.week} size`);
+  assert.ok(reg.includes(weightLabel(weekEntry(41))) && reg.includes("/41-weeks/"));
   for (const k of Object.keys(SOURCES)) assert.ok(reg.includes(SOURCES[k].url), k);
-  for (const k of ["typical", "noticeFoot", "offeredFoot", "aboutText", "credit", "checked"]) assert.ok(reg.includes(WEEK_COPY[k]), k);
+  for (const k of ["typical", "noticeFoot", "offeredFoot", "aboutText", "credit", "checked", "sizeCredit"]) assert.ok(reg.includes(WEEK_COPY[k]), k);
 });

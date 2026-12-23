@@ -783,21 +783,30 @@ its MedlinePlus source and "About this note" are kept inside the new card). Preg
   "what is usually developing" lines, one or two "what you may notice" lines and one question "to ask at your next
   visit". Nothing is read from her log.
 - **Checked against MedlinePlus (2026-12-23):** every developing and may-notice line carries the MedlinePlus Medical
-  Encyclopedia page it was checked against (`SOURCES`: Fetal development, Fetus at 16 weeks, Common symptoms during
+  Encyclopedia page it was checked against (`SOURCES`: Fetal development, Common symptoms during
   pregnancy, Prenatal care in your first / second / third trimester). The card shows "Source: MedlinePlus (U.S.
   National Library of Medicine)" under the lists and the size, and "About this note" links each page used that week.
   Symptom lines describe a part of pregnancy, not a single week, and the card says so.
-- **Sizes only where the source gives one.** MedlinePlus states a length for week 16 only ("about 6 inches") and a
-  weight for weeks 35 to 37 (already in the week note). So a length and Solia's own comparison ("a ballpoint pen",
-  held within 15% by a unit test, never food or flowers) show on week 16 only, and no weight is shown by this card.
-  The first draft's unverified week-by-week lengths, weights and household-object comparisons are not shown. They
-  may return only with a source or a clinician's sign-off (`SIZES` in `lib/pregWeeks.js`).
+- **Sizes (changed 2026-12-24, owner: "weeks with sizes?").** MedlinePlus gives almost no sizes, so the length on
+  weeks 4 to 40 and the one weight (week 41, "about 3 to 4 kg") are the typical figures published on the NHS
+  website's "Pregnancy week-by-week" pages, read 2026-12-24 and baked into `SIZES` / `WEIGHTS`; the app never
+  requests anything from nhs.uk. Shown as "about 27.8 cm (10.9 in), head to heel" (mm under 1 cm; head to bottom for
+  weeks 7 to 19, head to heel from 20, no measure for weeks 4 to 6), with Solia's own household-object comparison
+  (within 15% by unit test, never food or flowers) and "A typical figure for this week, not a measurement of your
+  pregnancy…". At week 16 the NHS figure is used and MedlinePlus's "about 6 inches" is not shown (one series, one
+  stated measure, never two lengths on a card). The week note keeps MedlinePlus's weight for weeks 35 to 37, so the
+  card adds none there.
+- **Credit for the sizes.** The use is an adaptation under the NHS website's terms (clause 3.6b), so the card shows
+  the standard attribution "Contains public sector information licensed under the Open Government Licence v3.0."
+  with a link to the licence (`OGL_URL`, nationalarchives.gov.uk, opened with `openExternal`), and must NOT name the
+  NHS as the source on screen or suggest endorsement (3.11); a unit test holds both. The page addresses are kept in
+  `docs/CLINICIAN-REVIEW.md` for re-checking.
 - **"Often offered around now"** is read from `PRENATAL` (the care roadmap, §7), never written twice.
 - **The drawing** (`WeekArt`) is an abstract soft form inside a ring, inline SVG in the style's `--primary` and
-  `--accent`: the ring's arc is the share of 40 weeks, the form grows week on week from a rough, unverified figure
-  (`art`) that is never shown as a number. `aria-hidden`.
+  `--accent`: the ring's arc is the share of 40 weeks, the form grows week on week with the length the card shows
+  (`art`; week 41 carries week 40's on). `aria-hidden`.
 - **Layout:** header (drawing, "This week · Week N", the note's title, "For you: {dates}"), the note, the length
-  (week 16 only), then "More about week N" (closed by default) holding the lists, then the week browser.
+  (weeks 4 to 40; the weight on week 41), then "More about week N" (closed by default) holding the lists, then the week browser.
 - **Week browser:** ‹ › buttons (44px, keep focus so she can step on), a `role="status"` line "Week 23, ahead", and
   "Back to this week" when she is elsewhere (focus then goes to the card's heading). Other weeks are labelled
   "Earlier" or "Ahead" and the card's border is dashed. The selection is UI state only and is not saved.
