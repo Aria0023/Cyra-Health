@@ -42,7 +42,8 @@ const DEMO_PROMO = Object.freeze({ id: "promo_demo01", offeringId: "spring_demo"
 import { localDay, seed, insights, predict, addDays, cycleStarts } from "../lib/engine.js";
 import { demoRows } from "../lib/signalsFixtures.js";
 import { signalsFor } from "../lib/autoTracked.js";
-import { CycleWheelDial, CycleWheelPanel } from "../components/CycleWheel.jsx";
+import { CycleWheelDial, CycleWheelPanel, CycleWheelGhost } from "../components/CycleWheel.jsx";
+import { HERO_COPY } from "../lib/home.js";
 import { wheelModel, wheelLines } from "../lib/cycleWheel.js";
 
 /* The cycle wheel on made-up logs (the Home hero ring): `lens` are past cycle lengths oldest first, `day` is today's
@@ -238,6 +239,13 @@ export default function DevGallery() {
 
         <h2 className="section-lab" id="dg-wheels">Cycle wheel</h2>
         {WHEEL_DEMOS.map(([k, t, a]) => <WheelDemo key={k} id={`dg-wheel-${k}`} title={t} args={a} />)}
+        {/* 2026-12-23: the wheel before any period start (CycleWheelGhost): a faint placeholder, nothing about her. */}
+        <section className="v2card dgwheel" id="dg-wheel-empty" aria-labelledby="dg-wheel-empty-h">
+          <h3 id="dg-wheel-empty-h" className="section-lab">No period start yet</h3>
+          <div className="homehero" data-kind="start">
+            <div className="herofig herofig-wheel herofig-ghost"><CycleWheelGhost eyebrow={HERO_COPY.noCycle} title={HERO_COPY.startHere} sub="December 22" /></div>
+          </div>
+        </section>
 
         <section className="v2card dgrings" aria-labelledby="dg-rings">
           <h2 id="dg-rings" className="sr-only">Rings</h2>

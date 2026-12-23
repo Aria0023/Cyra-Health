@@ -58,8 +58,9 @@ test("the ring with no period start says so in words; the date is small; the row
   await mockApi(page, newApiState());
   await register(page, { url: process.env.E2E_API_URL, stage: "Perimenopause", pcos: "no", signin: "email" });
   const ring = page.locator(".homehero .heroring .ringwrap");
-  await expect(ring.locator("b")).toHaveText("No cycle yet");
-  await expect(ring).toHaveAccessibleName(/^No cycle yet, [A-Z][a-z]+ \d+$/);
+  await expect(ring.locator(".cw-eyebrow")).toHaveText("No cycle yet");
+  await expect(ring.locator("b")).toHaveText("Your cycle starts here");
+  await expect(ring).toHaveAccessibleName(/^No cycle yet\. Your cycle starts here, [A-Z][a-z]+ \d+$/);
   const line = page.locator(".homehero .heroline");
   await expect(line).toContainText("Log a period start to see your cycle day");
   await line.click();

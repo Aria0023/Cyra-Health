@@ -1347,6 +1347,15 @@ html:has(.pots-run .stopbar) { scroll-padding-bottom:calc(90px + var(--sa-b)); }
 @keyframes cw-breathe { 0%, 100% { transform:scale(1); opacity:.24; } 50% { transform:scale(1.28); opacity:.1; } }
 @keyframes cw-shimmer { 0% { stroke-dashoffset:9; opacity:0; } 8% { opacity:.55; } 88% { opacity:.55; } 100% { stroke-dashoffset:-100; opacity:0; } }
 .herowheel .cw-mid { gap:0; }
+/* The wheel with no period start yet (CycleWheelGhost): the same groove and raised centre, the ribbon faint. */
+.heroring.herowheel.cw-ghost { width:240px; flex:0 1 240px; }
+.herofig-ghost .heroblob { inset:-4% 0; height:108%; }
+.cw-ghost-ribbon { opacity:.3; } .cy[data-scheme="dark"] .cw-ghost-ribbon { opacity:.38; }
+.cw-shimmer.cw-ghost-shimmer { animation-duration:11s; animation-delay:.8s; }
+.homehero[data-kind="start"] .heroring.herowheel.cw-ghost .ringmid b { font-size:23px; max-width:132px; line-height:1.14; text-wrap:balance; }
+.herowheel.cw-ghost .cw-mid .cw-eyebrow { margin-bottom:5px; }
+.herowheel.cw-ghost .cw-mid .cw-of { margin-top:5px; font-size:12.5px; }
+@media (max-width:359px) { .homehero[data-kind="start"] .heroring.herowheel.cw-ghost .ringmid b { font-size:21px; } }
 .herowheel .cw-mid .cw-eyebrow { margin:0 0 2px; font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); max-width:122px; line-height:1.2; }
 .herowheel .ringmid b { font-size:34px; }
 .herowheel .cw-mid .cw-of { margin-top:1px; font-size:12px; color:var(--soft); }

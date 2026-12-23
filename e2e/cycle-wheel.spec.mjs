@@ -3,6 +3,7 @@
    reduced motion; and it fits a 360px and a 320px phone. Screenshots land in the test's output folder. */
 import { test, expect } from "@playwright/test";
 import { register } from "./lib/onboard.mjs";
+import { mockApi, newApiState } from "./lib/api.mjs";
 import { gotoGallery } from "./lib/nav.mjs";
 
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -112,5 +113,43 @@ test("the gallery wheels: on her period, later than usual, a day selected, short
     expect(labs.length).toBeGreaterThan(0);
     for (const l of labs) expect(["Menstrual", "Follicular", "Fertile window · est.", "Fertile", "Luteal"]).toContain(l);
     await page.locator(`#dg-wheel-${id}`).screenshot({ path: info.outputPath(`gallery-${id}.png`) });
+  }
+});
+
+/* No period start yet (2026-12-23, CycleWheelGhost): the ring is a faint placeholder that says nothing about her. */
+test("Home with no period start: a faint placeholder ring, words in the middle, nothing that reads as her data", async ({ page }, info) => {
+  await mockApi(page, newApiState()); // a real account starts with no logs (the skip path seeds sample days)
+    await register(page, { url: process.env.E2E_API_URL, stage: "Perimenopause", pcos: "no", signin: "email" });
+  const hero = page.locator('.homehero[data-kind="start"]');
+  const ring = hero.locator(".heroring.cw-ghost .ringwrap");
+  await expect(ring).toHaveAttribute("role", "img");
+  await expect(ring).toHaveAccessibleName(/^No cycle yet\. Your cycle starts here, [A-Z][a-z]+ \d+$/);
+  await expect(ring.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  // a placeholder only: no today knob, numbers, names, marks, dots or countdown, and it is not a control
+  for (const sel of [".cw-today", ".cw-halo", ".cw-num", ".cw-lab", ".cw-tag", ".cw-ovu", ".cw-dot", ".cw-mark-period", ".cw-mark-fertile", ".cw-predicted", ".cw-count"]) await expect(hero.locator(sel)).toHaveCount(0);
+  await expect(page.getByRole("slider", { name: /Cycle day/ })).toHaveCount(0);
+  await expect(hero.locator(".cw-panel")).toHaveCount(0);
+  await expect(ring).not.toHaveAttribute("tabindex", /.*/);
+  expect(Number(await hero.locator(".cw-ghost-ribbon").evaluate((g) => getComputedStyle(g).opacity))).toBeLessThan(0.5);
+  // the words stay inside the raised centre, and the ring inside the screen
+  const disc = await hero.locator(".cw-glass").boundingBox(), mid = await ring.locator(".ringmid b").boundingBox(), fig = await hero.locator(".heroring").boundingBox();
+  expect(mid.x).toBeGreaterThanOrEqual(disc.x); expect(mid.x + mid.width).toBeLessThanOrEqual(disc.x + disc.width);
+  expect(fig.x).toBeGreaterThanOrEqual(0); expect(fig.x + fig.width).toBeLessThanOrEqual(390);
+  // the row under it is still the one way in
+  const line = hero.locator("button.heroline");
+  await expect(line).toContainText("Log a period start to see your cycle day");
+  await hero.screenshot({ path: info.outputPath("empty-hero.png") });
+  await line.click();
+  await expect(page.locator(".viewpanel main h1")).toBeVisible();
+});
+
+test("the placeholder ring: still under reduced motion, a slow shimmer when motion is allowed", async ({ browser }) => {
+  for (const [reducedMotion, name] of [["reduce", "none"], ["no-preference", "cw-shimmer"]]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion });
+    const page = await ctx.newPage();
+    await mockApi(page, newApiState()); // a real account starts with no logs (the skip path seeds sample days)
+    await register(page, { url: process.env.E2E_API_URL, stage: "Perimenopause", pcos: "no", signin: "email" });
+    await expect(page.locator(".cw-ghost .cw-ghost-shimmer")).toHaveCSS("animation-name", name);
+    await ctx.close();
   }
 });
