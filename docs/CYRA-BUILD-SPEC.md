@@ -809,19 +809,25 @@ Owner request 2026-12-23: a page for every week of pregnancy with her dates, a s
 weekly notes, in Solia's own way. It replaces the short "This week" note card on Pregnancy → Body (the note itself,
 its MedlinePlus source and "About this note" are kept inside the new card). Pregnancy only; no new tab.
 - **The week comes only from her due date** (`pregProgress`). No due date: no card, no week, as before.
-- **Entries:** one per week 4 to 41; weeks 0 to 3 share one "early weeks" page with no size; week 41 also serves 42.
-  Each has a typical length and weight (weeks 8 to 19 head to bottom, 20 onward head to heel, said on the card), a
-  size comparison, two or three "what is usually developing" points, one or two "what you may notice" points and one
-  question "to ask at your next visit". The card always says the figures are typical and not a measurement of her
-  pregnancy. Nothing is read from her log.
-- **Size comparisons are Solia's own:** things around the home you can pick up (a paperclip, a house key, a school
-  ruler, a bed pillow's short side). Never fruit, vegetables or flowers. A unit test holds each object within 15% of
-  the stated length and bans food words.
+- **Entries:** one per week 4 to 41; weeks 0 to 3 share one "early weeks" page; week 41 also serves 42. Each has two
+  "what is usually developing" lines, one or two "what you may notice" lines and one question "to ask at your next
+  visit". Nothing is read from her log.
+- **Checked against MedlinePlus (2026-12-23):** every developing and may-notice line carries the MedlinePlus Medical
+  Encyclopedia page it was checked against (`SOURCES`: Fetal development, Fetus at 16 weeks, Common symptoms during
+  pregnancy, Prenatal care in your first / second / third trimester). The card shows "Source: MedlinePlus (U.S.
+  National Library of Medicine)" under the lists and the size, and "About this note" links each page used that week.
+  Symptom lines describe a part of pregnancy, not a single week, and the card says so.
+- **Sizes only where the source gives one.** MedlinePlus states a length for week 16 only ("about 6 inches") and a
+  weight for weeks 35 to 37 (already in the week note). So a length and Solia's own comparison ("a ballpoint pen",
+  held within 15% by a unit test, never food or flowers) show on week 16 only, and no weight is shown by this card.
+  The first draft's unverified week-by-week lengths, weights and household-object comparisons are not shown. They
+  may return only with a source or a clinician's sign-off (`SIZES` in `lib/pregWeeks.js`).
 - **"Often offered around now"** is read from `PRENATAL` (the care roadmap, §7), never written twice.
 - **The drawing** (`WeekArt`) is an abstract soft form inside a ring, inline SVG in the style's `--primary` and
-  `--accent`: the ring's arc is the share of 40 weeks, the form grows with the typical length. `aria-hidden`.
-- **Layout:** header (drawing, "This week · Week N", the note's title, "For you: {dates}"), the note, the typical
-  size, then "More about week N" (closed by default) holding the lists, then the week browser.
+  `--accent`: the ring's arc is the share of 40 weeks, the form grows week on week from a rough, unverified figure
+  (`art`) that is never shown as a number. `aria-hidden`.
+- **Layout:** header (drawing, "This week · Week N", the note's title, "For you: {dates}"), the note, the length
+  (week 16 only), then "More about week N" (closed by default) holding the lists, then the week browser.
 - **Week browser:** ‹ › buttons (44px, keep focus so she can step on), a `role="status"` line "Week 23, ahead", and
   "Back to this week" when she is elsewhere (focus then goes to the card's heading). Other weeks are labelled
   "Earlier" or "Ahead" and the card's border is dashed. The selection is UI state only and is not saved.
@@ -831,7 +837,7 @@ its MedlinePlus source and "About this note" are kept inside the new card). Preg
 - **Loss:** the app has no pregnancy-loss or pause setting today, so there was none to honour; the wording is plain
   and never celebratory. A loss setting, when one exists, must hide this card.
 - **Clinician review:** every figure and line is listed in `docs/CLINICIAN-REVIEW.md` "Pregnancy week by week" as a
-  table to tick. The figures were written from general knowledge and are not yet verified against a named source.
+  table to tick, each line with its source page. A source check is not a clinical sign-off.
 - **Tests:** `lib/pregWeeks.test.mjs`, `e2e/preg-weeks.spec.mjs`, `e2e/preg-weeks-axe.spec.mjs` (nine styles, light
   and dark). Dev gallery: `dg-pregweek-early`, `-middle`, `-late`.
 

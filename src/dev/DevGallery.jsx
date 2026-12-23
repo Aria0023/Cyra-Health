@@ -241,8 +241,8 @@ export default function DevGallery() {
         <h2 className="section-lab" id="dg-wheels">Cycle wheel</h2>
         {WHEEL_DEMOS.map(([k, t, a]) => <WheelDemo key={k} id={`dg-wheel-${k}`} title={t} args={a} />)}
         {/* 2026-12-23: the wheel before any period start (CycleWheelGhost): a faint placeholder, nothing about her. */}
-        {/* 2026-12-23: Pregnancy week by week (components/PregWeekCard.jsx) on a made-up due date: an early, a middle and a late week. */}
-        {[[9, "early"], [22, "middle"], [36, "late"]].map(([w, k]) => (
+        {/* 2026-12-23: Pregnancy week by week (components/PregWeekCard.jsx) on a made-up due date: an early week (16, the one week with a length), a middle and a late week. */}
+        {[[16, "early"], [22, "middle"], [36, "late"]].map(([w, k]) => (
           <section className="v2card" id={`dg-pregweek-${k}`} key={k} aria-label={`Pregnancy week by week (${k}, demo)`}>
             <PregWeekCard nowWeek={22} dueIso={addDays(localDay(), 280 - 22 * 7 - 3)} startWeek={w === 22 ? null : w} />
           </section>
