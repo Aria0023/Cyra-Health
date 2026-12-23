@@ -26,6 +26,7 @@ export const HERO_COPY = Object.freeze({
   sharpens: "It sharpens as you log your periods.",
   wear: "A watch or ring adds temperature, which often rises after ovulation.",
   noCycle: "No cycle yet",
+  startHere: "Your cycle starts here",
 });
 
 /** The cycle-day ring: { kind, value 0–1, center, sub, line, note, note2 (or null), tone, action ("cal" | null) }.
@@ -57,7 +58,7 @@ export function heroModel({ stage, isMeno = false, pred = null, predWhy = null, 
     return { kind: "long", value: 1, center: `Day ${predWhy.days}`, sub: "since your last period", line: `No period on record for ${predWhy.days} days`, note, tone: "soft", action: "cal" };
   }
   // No period start yet (2026-11-25): the ring says so in words; the date sits small under it, so it never reads as a cycle day.
-  return { kind: "start", value: 0, center: HERO_COPY.noCycle, sub: fmtDate(today, { day: "numeric", month: "long" }), line: "Log a period start to see your cycle day", note: "Any cycle length works.", tone: "soft", action: "cal" };
+  return { kind: "start", value: 0, center: HERO_COPY.noCycle, invite: HERO_COPY.startHere, sub: fmtDate(today, { day: "numeric", month: "long" }), line: "Log a period start to see your cycle day", note: "Any cycle length works.", tone: "soft", action: "cal" };
 }
 
 /* ---------------- quick log tiles ---------------- */

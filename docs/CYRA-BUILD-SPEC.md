@@ -763,7 +763,17 @@ menopause, `predict()` returned one; otherwise Home keeps its plain ring). Pregn
   `aria-hidden`; everything written on the ring is also in the slider's value text, the facts list or the text list.
 - **Wording**: `WHEEL_COPY` and `PHASES`; registered in docs/CLINICIAN-REVIEW.md ("The cycle wheel as a phase ribbon").
   Not built: an "often around now" symptom chip (no honest per-day pattern exists to draw it from).
-- **Dev gallery**: `#/dev/ui` shows seven made-up cycles (`dg-wheel-*`).
+- **Dev gallery**: `#/dev/ui` shows seven made-up cycles and the placeholder ring (`dg-wheel-*`, `dg-wheel-empty`).
+
+**Before any period start (2026-12-23, `CycleWheelGhost`).** `heroModel` kind `"start"` (My Cycle, Trying to Conceive and
+Perimenopause with no period start on record) draws the same groove and raised centre with a faint ribbon (opacity .3,
+.38 in dark): the four `--cw-*` colours blended in equal quarters, so no cycle length is implied. It is a placeholder and
+carries nothing about her: no today knob, day numbers, phase names, period/fertile/ovulation marks, logged dots, panel,
+chips or countdown. The svg is `aria-hidden`; the wrapper is `role="img"` named "No cycle yet. Your cycle starts here,
+{date}" and is not a control (the "Log a period start to see your cycle day" row under it stays the one way in). A slow
+shimmer (11s) runs round it, off under reduced motion. Pregnancy and Menopause never show it (their rings are unchanged).
+Tests: `e2e/cycle-wheel.spec.mjs`, `e2e/cycle-wheel-axe.spec.mjs` (nine styles, light and dark; centre text ≥ 4.5:1).
+
 
 ### 3.5o Cycle reminders: period coming, fertile window, daily pill (2026-12-22, `lib/cycleReminders.js`, `components/CycleReminders.jsx`)
 Owner request 2026-12-22. Three optional reminders; each is off until she turns it on. Record key `cycleRemind`:

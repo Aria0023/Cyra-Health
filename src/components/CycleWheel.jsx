@@ -138,6 +138,41 @@ export function CycleWheelDial({ model, sel, onSel, center, sub }) {
   );
 }
 
+/* The wheel before any period start is known (2026-12-23): the same groove and raised centre with a faint, evenly
+   blended ribbon in the style's phase colours, so the first day already looks like the ring she will get. It is a
+   placeholder and says nothing about her: no today knob, day numbers, phase names, marks or countdown, and the four
+   colours sit in equal quarters (no cycle length is implied). The svg is decoration (aria-hidden); the words in the
+   middle carry the meaning and are the image's name. Not a control: the row under it is the way in. A slow shimmer
+   runs round it (CSS only, off under reduced motion). */
+const GHOST_N = 72, GHOST_STOPS = [[0, PHASE_VAR.menstrual], [GHOST_N / 4, PHASE_VAR.follicular], [GHOST_N / 2, PHASE_VAR.fertile], [(3 * GHOST_N) / 4, PHASE_VAR.luteal], [GHOST_N, PHASE_VAR.menstrual]];
+export function CycleWheelGhost({ eyebrow, title, sub }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const step = 360 / GHOST_N;
+  return (
+    <figure className="ring heroring herowheel cw-ghost" style={{ "--ring": "240px" }}>
+      <div className="ringwrap" role="img" aria-label={`${eyebrow}. ${title}${sub ? `, ${sub}` : ""}`}>
+        <svg className="ringsvg cw-svg" viewBox="30 30 240 240" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id={`${uid}g`} cx="0.36" cy="0.3" r="0.8"><stop offset="0" className="cw-glass-a" /><stop offset="1" className="cw-glass-b" /></radialGradient>
+            <filter id={`${uid}s`} x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="7" stdDeviation="8" className="cw-shadow" /></filter>
+          </defs>
+          <circle className="cw-groove" cx={S / 2} cy={S / 2} r={R} strokeWidth={W + 6} fill="none" />
+          <circle className="cw-glass" cx={S / 2} cy={S / 2} r={DISC_R} fill={`url(#${uid}g)`} filter={`url(#${uid}s)`} />
+          <g className="cw-ghost-ribbon">
+            {Array.from({ length: GHOST_N }, (_, i) => <path key={i} className="cw-seg" d={arc(i * step, Math.min(359.99, (i + 1) * step + 0.35), R)} strokeWidth={W} fill="none" style={{ stroke: ribbonColor(GHOST_STOPS, i + 0.5) }} />)}
+          </g>
+          <path className="cw-shimmer cw-ghost-shimmer" d={arc(0, 359.99, R)} pathLength="100" strokeWidth={W - 5} fill="none" strokeLinecap="round" />
+        </svg>
+        <span className="ringmid cw-mid" aria-hidden="true">
+          <span className="cw-eyebrow">{eyebrow}</span>
+          <b>{title}</b>
+          {sub && <span className="cw-of">{sub}</span>}
+        </span>
+      </div>
+    </figure>
+  );
+}
+
 export function CycleWheelPanel({ model, lines, sel, onSel, onOpenDay = null }) {
   const cur = model.days[sel - 1] || model.days[model.today - 1];
   const onToday = cur.today;

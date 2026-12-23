@@ -927,6 +927,13 @@ written and wired for the day it is.
 - Sources: describes the app's state; no clinical claim. The row under it is unchanged: "Log a period start to see your cycle day" / "Any cycle length works."
 - Status: Awaiting clinician sign-off
 
+### home.startHere
+- Where: Home, inside the placeholder ring when no period start is known, under the small "No cycle yet" (2026-12-23, components/CycleWheel.jsx CycleWheelGhost; spec §3.5n). The ring behind it is a faint, evenly blended band in the style's phase colours with no today mark, day numbers, phase names, fertile or ovulation marks and no countdown.
+- Text: Your cycle starts here
+- Sources: an invitation to log; describes the app's state, no clinical claim. The four colours sit in equal quarters and carry no labels, so no cycle length or phase is implied.
+- Question for the clinician: does a faint coloured ring before any period is logged risk reading as an estimate? If so it becomes a single neutral colour.
+- Status: Awaiting clinician sign-off
+
 ### home.predictionSharpens
 - Where: Home, under "Based on your sign-up answer" on the next-period row (only while the prediction rests on her sign-up answer)
 - Text: It sharpens as you log your periods. (Where the build offers a watch or ring source, followed by:) A watch or ring adds temperature, which often rises after ovulation.

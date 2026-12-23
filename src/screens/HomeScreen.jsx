@@ -15,7 +15,7 @@ import { InstallTip } from "../components/Pwa.jsx";
 import { LearnLink } from "../components/Learn.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Card, QuickTile, StepRail, Ring, Chip, EmptyNote, Sheet } from "../components/ui/index.js";
-import { CycleWheelDial, CycleWheelPanel } from "../components/CycleWheel.jsx";
+import { CycleWheelDial, CycleWheelPanel, CycleWheelGhost } from "../components/CycleWheel.jsx";
 import { dateEyebrow, greeting, TILES_MIN, TILES_MAX } from "../lib/home.js";
 import { MODULE_FRAMING } from "../lib/modules.js";
 import { t, fmtDate, fmtNumber } from "../lib/i18n.js";
@@ -173,7 +173,7 @@ export default function HomeScreen({
       <div className="homehero" data-kind={hero.kind} data-len={String(hero.center).length > 7 ? "long" : String(hero.center).length > 6 ? "mid" : undefined}>
         <p className="eyebrow homedate">{dateEyebrow(todayIso)}</p>
         <h1 className="greet">{greeting(hour)}{acct.name ? `, ${acct.name}` : ""}.</h1>
-        <div className={`herofig${wheel ? " herofig-wheel" : ""}`}>
+        <div className={`herofig${wheel ? " herofig-wheel" : hero.kind === "start" ? " herofig-wheel herofig-ghost" : ""}`}>
           <svg className="heroblob" viewBox="0 0 320 260" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
             <path className="heroblob-a" d="M150 22c38-6 82 6 106 36s26 74 6 108-58 62-102 66-86-14-106-48S34 106 56 74s56-46 94-52z" />
             <path className="heroblob-b" d="M234 34c26 4 50 24 54 50s-10 50-32 60-50 4-62-16-12-46 0-66 18-32 40-28z" />
@@ -181,8 +181,10 @@ export default function HomeScreen({
             <circle className="heroblob-c" cx="268" cy="196" r="9" />
             <circle className="heroblob-c" cx="44" cy="74" r="6" />
           </svg>
-          {/* A cycle with a prediction: the cycle wheel (one slice per day; she can move through the days). Otherwise the plain ring. */}
+          {/* A cycle with a prediction: the cycle wheel (one slice per day; she can move through the days). No period start
+              yet: the same ring as a faint placeholder. Otherwise the plain ring. */}
           {wheel ? <CycleWheelDial model={wheel.model} sel={wheelDay} onSel={setWheelSel} center={hero.center} sub={hero.sub} />
+            : hero.kind === "start" ? <CycleWheelGhost eyebrow={hero.center} title={hero.invite} sub={hero.sub} />
             : <Ring value={hero.value} center={hero.center} sub={hero.sub} size={176} stroke={13} tone={hero.tone} className="heroring" />}
         </div>
         {wheel && <CycleWheelPanel model={wheel.model} lines={wheel.lines} sel={wheelDay} onSel={setWheelSel} onOpenDay={wheel.onOpenDay} />}
