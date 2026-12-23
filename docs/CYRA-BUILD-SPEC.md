@@ -803,6 +803,38 @@ Owner request 2026-12-22. Three optional reminders; each is off until she turns 
 - Tests: `cycleReminders.test.mjs`, `e2e/cycle-reminders.spec.mjs`, `e2e/cycle-reminders-axe.spec.mjs`.
 - Not verified on a real phone (firing while closed, the daily repeat, restart, battery saver).
 
+
+### 3.5p Pregnancy week by week (2026-12-23, `lib/pregWeeks.js`, `components/PregWeekCard.jsx`)
+Owner request 2026-12-23: a page for every week of pregnancy with her dates, a small picture, a size comparison and
+weekly notes, in Solia's own way. It replaces the short "This week" note card on Pregnancy → Body (the note itself,
+its MedlinePlus source and "About this note" are kept inside the new card). Pregnancy only; no new tab.
+- **The week comes only from her due date** (`pregProgress`). No due date: no card, no week, as before.
+- **Entries:** one per week 4 to 41; weeks 0 to 3 share one "early weeks" page with no size; week 41 also serves 42.
+  Each has a typical length and weight (weeks 8 to 19 head to bottom, 20 onward head to heel, said on the card), a
+  size comparison, two or three "what is usually developing" points, one or two "what you may notice" points and one
+  question "to ask at your next visit". The card always says the figures are typical and not a measurement of her
+  pregnancy. Nothing is read from her log.
+- **Size comparisons are Solia's own:** things around the home you can pick up (a paperclip, a house key, a school
+  ruler, a bed pillow's short side). Never fruit, vegetables or flowers. A unit test holds each object within 15% of
+  the stated length and bans food words.
+- **"Often offered around now"** is read from `PRENATAL` (the care roadmap, §7), never written twice.
+- **The drawing** (`WeekArt`) is an abstract soft form inside a ring, inline SVG in the style's `--primary` and
+  `--accent`: the ring's arc is the share of 40 weeks, the form grows with the typical length. `aria-hidden`.
+- **Layout:** header (drawing, "This week · Week N", the note's title, "For you: {dates}"), the note, the typical
+  size, then "More about week N" (closed by default) holding the lists, then the week browser.
+- **Week browser:** ‹ › buttons (44px, keep focus so she can step on), a `role="status"` line "Week 23, ahead", and
+  "Back to this week" when she is elsewhere (focus then goes to the card's heading). Other weeks are labelled
+  "Earlier" or "Ahead" and the card's border is dashed. The selection is UI state only and is not saved.
+- **Plan:** free for every week, including after the free week (it is reading, not logging). Not an entitlement.
+- **Privacy:** all on the device; no request is made and nothing is stored. No new privacy claim beyond the card's
+  own "nothing is sent anywhere", which is true of the component.
+- **Loss:** the app has no pregnancy-loss or pause setting today, so there was none to honour; the wording is plain
+  and never celebratory. A loss setting, when one exists, must hide this card.
+- **Clinician review:** every figure and line is listed in `docs/CLINICIAN-REVIEW.md` "Pregnancy week by week" as a
+  table to tick. The figures were written from general knowledge and are not yet verified against a named source.
+- **Tests:** `lib/pregWeeks.test.mjs`, `e2e/preg-weeks.spec.mjs`, `e2e/preg-weeks-axe.spec.mjs` (nine styles, light
+  and dark). Dev gallery: `dg-pregweek-early`, `-middle`, `-late`.
+
 ## 4. APPLICATION FLOW (state machine)
 
 ```

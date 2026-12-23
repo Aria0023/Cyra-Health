@@ -264,6 +264,29 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .pregweek { font-family:var(--ff-num); font-weight:600; font-size:22px; color:var(--primary); white-space:nowrap; }
 .pregmeta { display:flex; flex-direction:column; gap:2px; font-size:13px; }
 .pregmeta span { color:var(--soft); font-size:12.5px; }
+/* Pregnancy week by week (components/PregWeekCard.jsx, spec §3.5p): the week card with its soft drawing and the ‹ › week browser. */
+.pregwk .pwhead { display:flex; gap:14px; align-items:center; }
+.pregwk .pwtitle { min-width:0; flex:1; } .pregwk .pwtitle .rsec { margin:0 0 4px; } .pregwk .pwtitle .rsec:focus-visible { outline:2px solid var(--primary); outline-offset:3px; border-radius:4px; }
+.pregwk .pwdates { margin:2px 0 0; font-size:var(--fs-sm); color:var(--ink); font-weight:600; }
+.pregwk .pwnote { margin:10px 0 0; }
+.pregwk .pwsize { margin-top:4px; } .pregwk .pwfig { margin:0; font-size:15.5px; line-height:1.5; color:var(--ink); } .pregwk .pwlike { margin:2px 0 0; font-size:15.5px; line-height:1.5; color:var(--ink); }
+.pregwk .rfoot { margin:6px 0 0; }
+.pregwk .pwlist { margin:0; padding-left:18px; font-size:15.5px; line-height:1.55; color:var(--ink); } .pregwk .pwlist li + li { margin-top:3px; }
+.pregwk .pwask { margin:0; font-size:15.5px; line-height:1.55; color:var(--ink); font-style:italic; }
+.pregwk .pwnav { display:flex; align-items:center; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--primary) 22%, var(--line)); }
+.pregwk .pwwhere { flex:1; text-align:center; font-size:var(--fs-sm); font-weight:600; color:var(--ink); }
+.pregwk .pwstep { width:44px; height:44px; flex-shrink:0; display:grid; place-items:center; border-radius:50%; border:1.5px solid color-mix(in srgb, var(--primary) 55%, var(--line)); background:var(--card); color:var(--ink); cursor:pointer; }
+.pregwk .pwstep:disabled { opacity:.38; cursor:default; } .pregwk .pwstep:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.pregwk .pwprev { transform:rotate(90deg); } .pregwk .pwnext { transform:rotate(-90deg); }
+.pregwk .pwback { display:block; margin:8px auto 0; min-height:44px; }
+.pregwk.pw-ahead, .pregwk.pw-past { border-style:dashed; }
+.pwart { flex-shrink:0; }
+.pwart-bed { fill:color-mix(in srgb, var(--card) 80%, var(--primary) 8%); }
+.pwart-track { fill:none; stroke:color-mix(in srgb, var(--primary) 18%, var(--card)); stroke-width:5; }
+.pwart-arc { fill:none; stroke:var(--primary); stroke-width:5; stroke-linecap:round; }
+.pwart-halo { fill:color-mix(in srgb, var(--accent) 22%, transparent); }
+.pwart-form { fill:color-mix(in srgb, var(--primary) 46%, var(--card)); }
+.pwart-bud { fill:color-mix(in srgb, var(--accent) 52%, var(--card)); }
 .pregbar { height:8px; background:color-mix(in srgb, var(--ink) 8%, var(--paper)); border-radius:4px; overflow:hidden; margin-bottom:14px; }
 .pregfill { height:100%; background:linear-gradient(90deg,var(--accent),var(--primary)); }
 .kickrow { display:flex; gap:10px; align-items:stretch; margin-bottom:12px; }
