@@ -3,7 +3,7 @@
     "light": "home-light.webp",
     "width": 780,
     "height": 1688,
-    "alt": "Solia Health's Home screen with example data: a ring showing the cycle day and phase, a card with the range of days the next period is likely to start, and Quick log buttons for symptoms, sleep, mood and movement.",
+    "alt": "Solia Health's Home screen with example data: a ring showing the cycle day, the phases and the estimated fertile window, with the range of days the next period is likely to start.",
     "dark": "home-dark.webp"
   },
   "log": {
@@ -31,7 +31,7 @@
     "light": "report-light.webp",
     "width": 780,
     "height": 1688,
-    "alt": "Solia Health's Report screen with example data: the summary for an appointment and the Download PDF button.",
+    "alt": "Solia Health's Report screen with example data: the visit report for a clinician, with the time it covers and the typical cycle and period lengths.",
     "dark": "report-dark.webp"
   }
 }
