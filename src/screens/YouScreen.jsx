@@ -51,7 +51,7 @@ import { YOU_PAGES, youPageOf, YOU_COPY, upgradeShown } from "../lib/youMenu.js"
    - App settings: Appearance and style, Language (only with two or more catalogues, lib/i18n.js pickerShown), the
      voice guide (the same device choice as inside a practice), "Finding your way", Home cards;
    - Help & about: Help (components/Feedback.jsx: short answers; with a server "Send feedback" / "Report a problem",
-     which send only on her Send), Learn, the Shop by need entry card, About & legal (not a medical device, links,
+     which send only on her Send), the Library (components/Library.jsx), Learn, the Shop by need entry card, About & legal (not a medical device, links,
      the build stamp).
    Calm R10 (compaction): each card is a title row, one summary line and its primary control; the longer explanations
    sit behind a Details ("How this works"), which keeps its text in the page while closed. Every sentence that moved is
@@ -61,7 +61,7 @@ import { YOU_PAGES, youPageOf, YOU_COPY, upgradeShown } from "../lib/youMenu.js"
    opens and changes it on her tap; Privacy's "Share anonymous usage counts" card sends nothing itself. */
 /* The stage card's illustration (2026-11-25, critique-fixes Task 6): one calm picture per life stage, components/StageArt.jsx
    (tokens only, decorative). It replaced the shared rings-and-blob drawing. */
-export default function YouScreen({ pregEnd = { mode: null, quiet: false, onOpen: () => {} }, acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, previewPro = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, dataSources = null, partner = null, learn = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null, usage = null }) {
+export default function YouScreen({ pregEnd = { mode: null, quiet: false, onOpen: () => {} }, acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, previewPro = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, dataSources = null, partner = null, learn = null, library = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null, usage = null }) {
   const offer = ai.offer || { any: false, weekly: false, chat: false };
   const prefs = ai.prefs || { weekly: false, chat: false, labs: false };
   const quiet = pregEnd.quiet;
@@ -434,8 +434,9 @@ export default function YouScreen({ pregEnd = { mode: null, quiet: false, onOpen
       {on("app") && homeCardsCard}
 
       {/* ---- Help & about. 2026-11-19: Help (components/Feedback.jsx): short answers, and in a build with a server the
-          feedback sheet; Learn (components/Learn.jsx); the Shop by need entry; About & legal with the build stamp. ---- */}
+          feedback sheet; the Library (components/Library.jsx); Learn (components/Learn.jsx); the Shop by need entry; About & legal with the build stamp. ---- */}
       {on("help") && help}
+      {on("help") && library}
       {on("help") && learn}
       {on("help") && care}
       {on("help") && legalCard}

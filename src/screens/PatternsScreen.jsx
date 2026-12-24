@@ -27,9 +27,10 @@ import { t } from "../lib/i18n.js";
    Everything is worked out on this device on render (App.jsx), never saved or sent. */
 export default function PatternsScreen({
   ins, symIds, symMap, isMeno = false, todayIso, potsOn = false, popIso = null, onGo, onAsk, onPots = null, scoreScale, fert = null,
-  timeline = null, rings, cards = [], checked = [], weekly = null, onStart, onSkip, onPractice, onPro, onHistory, onReport, aiWriteUp = null, aiWriteUpFirst = false, aiEvidence = null, historyLabel = "History", affecting = null, trends = [],
+  timeline = null, rings, cards = [], checked = [], weekly = null, onStart, onSkip, onPractice, onPro, onHistory, onReport, aiWriteUp = null, aiWriteUpFirst = false, aiEvidence = null, historyLabel = "History", affecting = null, trends = [], openKey = null,
 }) {
-  const [all, setAll] = useState(false);
+  // openKey: a card a Library topic asked for; the full list opens when that card is past the first three.
+  const [all, setAll] = useState(() => !!openKey && cards.findIndex((c) => c.key === openKey) >= CARDS_SHOWN);
   const [view, setView] = useState(null);
   const [share, setShare] = useState(false);
   const days = windowDays(ins.sorted, symIds, todayIso, 60, scoreScale);
@@ -79,7 +80,7 @@ export default function PatternsScreen({
       {/* ---- What you're learning ---- */}
       <section className="learn" aria-labelledby="learn-h">
         <div className="learnhead">
-          <h2 id="learn-h" className="sechead">{t("patterns.whatYoureLearning")}</h2>
+          <h2 id="learn-h" className="sechead" tabIndex={-1}>{t("patterns.whatYoureLearning")}</h2>
           <p className="notadvice">{NOT_ADVICE}</p>
         </div>
         {cards.length ? shown.map((c) => <PatternCard key={c.key} c={c} onView={setView} />) : <EmptyNote>{EMPTY_LINE}</EmptyNote>}

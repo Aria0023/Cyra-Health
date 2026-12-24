@@ -37,7 +37,7 @@ export default function PregTodayScreen({ onPots = null, pregWeek, pregNow = nul
     const label = GSYM[id];
     const sev = draft[id] || 0;
     return (
-      <button key={id} aria-pressed={sev > 0} aria-label={t("pregBody.severityOf3", { v0: symMap[id] || label, sev })} className={`chip sev-${sev}`} style={{ "--fc": famColor(id) }} onClick={() => setDraft((d) => ({ ...d, [id]: ((d[id] || 0) + 1) % 4 }))}>
+      <button key={id} data-sym={id} aria-pressed={sev > 0} aria-label={t("pregBody.severityOf3", { v0: symMap[id] || label, sev })} className={`chip sev-${sev}`} style={{ "--fc": famColor(id) }} onClick={() => setDraft((d) => ({ ...d, [id]: ((d[id] || 0) + 1) % 4 }))}>
         <span>{label}</span><span key={sev} className="dots" aria-hidden="true" data-tick={sev || undefined}>{sevDots(sev)}</span>
       </button>
     );

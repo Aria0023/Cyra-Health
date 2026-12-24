@@ -250,7 +250,7 @@ experiment · day N of 7", "I did it today" / "Untick today", Not today, and its
 > Privacy & your data (second row): the privacy card, anonymous counts, a link to the AI page. Solia Health's AI: its
 > own row. Plan & account: the plan card with Restore purchases, the account cards with Delete account. Devices &
 > reminders: Data sources, Check-ins and reminders, Install. App settings: Appearance and style, Language, Voice
-> guide, Finding your way, Home cards. Help & about: Help, Learn, the Shop entry, About & legal with the build stamp.
+> guide, Finding your way, Home cards. Help & about: Help, the Library (§3.5r), Learn, the Shop entry, About & legal with the build stamp.
 > Where older text in this spec or in docs/ says "You → Account", "You → Your plan", "You → Data sources", "You →
 > Modules", "You → Appearance", "You → Help" or "You → Learn", read the page above that holds that card.
 > The five tabs are unchanged. Home also has the "Ask Solia" card (Task 1) and the header a labelled Shop pill (Task 2).
@@ -862,6 +862,45 @@ neutral and the app never asks which, because the answer would change nothing it
   can write it in "My questions for the visit".
 - **Support wording:** docs/CLINICIAN-REVIEW.md, "My pregnancy has ended". Phone numbers only from the pages listed there.
 - **Tests:** `lib/pregEnd.test.mjs`, `e2e/preg-end.spec.mjs`, `e2e/preg-end-axe.spec.mjs`.
+
+### 3.5r The Library (2026-12-24, `lib/library.js`, `lib/library/*.js`, `components/Library.jsx`, `components/LibraryDoor.jsx`)
+Owner-approved layout ("five tabs inside the topic"). You → Help & about → "Open the Library". It opens as a page over the
+current tab, like the Shop; the five tabs of the app do not change. Learn's nine explainers stay where they are.
+- **Index:** topics for her life stage only (`libraryStage`: periods, ttc, preg, peri), grouped, with a search box that
+  filters titles on the device. Each row shows what she can log or try and how many products it has; no reading times, no
+  cover art. "From your log" is on top when her log holds the topic's symptom (in her last period, or in the last 30
+  days). Below, the Learn explainers her stage puts first open the same Learn sheet. 26 topics; two to four groups a stage.
+  While "My pregnancy has ended" is not followed by a choice (§3.5q) the index shows no topic and no stage.
+- **Topic:** the way back, title, one line, "In your log", three actions; then one tablist, shown one part at a time: Talk,
+  Points, What helps, Tools, Products; then the folded Sources with "Sources checked <month year>". The line under the parts
+  ("See when to get help") is on every part and moves to "When to see a clinician" inside What helps.
+- **In your log:** the cycle days of her last logged period that hold the symptom. Nothing logged is said in words, with
+  no number. The ring is decorative; the text beside it says the same. Other topics count days in the last 30, list her
+  last cycle lengths, or count her typed test results with the newest date (never the value). Counts only, never a verdict.
+  Topics where a count could mislead have none (`log: null`): baby's movements, a pregnancy test, tiredness and sleep in
+  pregnancy, and the two about visits.
+- **PCOS topics** (`module: "pcos"`) show only while her PCOS module is on, in their own two groups, in My Cycle, Trying to
+  conceive and Perimenopause. Never in Pregnancy or Menopause, where the module is not offered (`showsFor`).
+- **Menopause** shares Perimenopause's stage. Topics about a changing cycle carry `meno: false` and are left out there.
+- **When to see a clinician:** nothing is behind a tap. A long "right away" list (`seeClinician.own`) shows the topic's own
+  signs first, then the rest under "Also call right away if".
+- **Tools** open the real screens. A target is `log:<symptom>` (the full check-in at that symptom), `patterns:<symptom>`,
+  `practice:<id>`, `report`, or `open:<place>` with a place from `LIBRARY_PLACES`: flow, day note, symptom list, fertility
+  signs, ovulation test, pregnancy test, fertility summary, the two cycle reminders, calendar, cycles, the Home cycle
+  wheel, sleep hours, movement, today's mood, Connection, appointments, What I'm trying, visit questions, the fatigue
+  scale, the pregnancy week card, the kick counter, the sleep and hot flash card, PCOS signals, test results, the PCOS
+  cycle-length card and the Glucose card (offered only while it has readings). Each place lists the stages it exists in;
+  pregnancy has no Patterns, Cycles or Report target. App.jsx `libPlaces` has one way in for each.
+- **Products** are the Shop's cards, links and rules (`ProductCard`, `shopFor`, the employer's list, `quietShop`), and only
+  those the Shop tags for her stage and modules (`productsFor`). With none to show, the Products part says "No products for
+  this topic." and the row has no product tag. Pregnancy topics list none.
+- **Adding a topic is a data change:** one object in `lib/library/<stage>.js`, and its sentences in
+  docs/CLINICIAN-REVIEW.md "Library". A topic can name Learn explainers (`learn`); they sit at the end of its Talk part.
+- **Its own file:** the page and its topics are one lazy chunk (about 180 kB), loaded once for everyone shortly after the app
+  opens, so her tap asks for nothing. The service worker's precache holds it, so it works offline. If it can't load, the
+  page says so with "Try again".
+- **Free, no gate**, like Learn. No flag, like §3.5p. Privacy: docs/PRIVACY-AUDIT.md "The Library".
+- **Tests:** `lib/library.test.mjs`, `e2e/library.spec.mjs`, `e2e/library-tools.spec.mjs` (every stage and PCOS, every tool), `e2e/library-axe.spec.mjs`.
 
 ## 4. APPLICATION FLOW (state machine)
 

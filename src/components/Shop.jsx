@@ -118,7 +118,8 @@ function Rail({ id, label, note = null, items, onAll = null, ...card }) {
   );
 }
 
-function ProductCard({ item, brands, onTry, onTap, saved = [], onSave = null, idp = "" }) {
+/** One product. Also drawn, unchanged, in a Library topic's Products part (components/Library.jsx). */
+export function ProductCard({ item, brands, onTry, onTap, saved = [], onSave = null, idp = "" }) {
   const link = { href: item.href, affiliate: item.affiliate };
   const price = item.price;
   const img = item.image ? (item.image.url || `${import.meta.env.BASE_URL || "/"}${item.image.bundled}`) : null;
