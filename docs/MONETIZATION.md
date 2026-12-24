@@ -309,6 +309,9 @@ closed: an unknown feature, or a paid extension whose value isn't exactly `true`
   in-app disclosure is "Solia Health may earn a commission if you buy through this link. It never changes what we show
   you." No server call, no SDK, no tracking pixel; the `shop` flag (default on) removes it. Programs to join and how:
   `docs/AFFILIATES.md`. The order of items is set by her stage and the evidence, never by commission rate.
+  2026-12-24: the page opens on "For you" (a card that follows her cycle estimate, swipe shelves per need, a Saved
+  shelf). Ordering is still done on the device; links, labels, the "Affiliate link" marker and the commission line are
+  unchanged, and no placement is sold: picks come from the phase map in `src/lib/shopPhase.js`, in catalogue order.
 - **Backend** (`backend/src/modules`): the partners, referrals, webhooks, payouts, affiliates and
   reports modules are for development and demos (`backend/config/app-dev.json`). Production mounts
   only push and ai (`backend/config/app.json`, since L4; oauth, integrations, pulse and backup are

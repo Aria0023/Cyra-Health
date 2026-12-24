@@ -183,6 +183,7 @@ moodLog: { "2026-10-29": { mood: 2,                 // 1 Very low · 2 Low · 3 
                            energy: 1, fog: 3 } }    // optional, 1–3: Low / Some / Good; Clear / A little / Foggy
 practiceLog: [{ id: "r…", p: "slow", day: "2026-10-29", sec: 180, done: true, helped: "yes" }]   // oldest first, ≤ 400
 practiceFavs: ["slow", "winddown"]                  // library order
+shopSaved: ["heat-wrap"]                            // Shop product ids saved with the heart, oldest first (2026-12-24)
 practiceHaptics: false                              // device-only, not in backups
 ```
 Mind = Today | Practices | Journey (routes.js: views "mind", "practices", "ask"; Connection is the sub-page "connect"
@@ -2793,6 +2794,12 @@ pure reference.
 - [ ] LATER: Dexcom cloud API (needs Dexcom partner approval; docs/PASSIVE-TRACKING-PLAN.md).
 - [x] Shop by need (2026-11-14, Task C): real products by category matched on the device, affiliate links from
       src/config/affiliates.json only (committed empty), flag `shop`. Owner: join programs and paste links (docs/AFFILIATES.md).
+- [x] Shop "For this part of your cycle" and Saved (2026-12-24; `src/lib/shopPhase.js`, `components/Shop.jsx`): "By need"
+      opens on "For you": a hero card with the Home ring's line and 2 to 3 picks from an on-device phase to need map
+      (stage hero for no estimate, pregnancy, perimenopause, menopause; My Cycle never sees a fertility or pregnancy
+      pick and the fertile window is not named), a Saved shelf (heart on every card; record key `shopSaved`, in
+      backups, cleared by Delete everything), then one CSS scroll-snap shelf per need with "See all". By need / By
+      brand, evidence labels, sources, "Affiliate link" and the footer are kept. Wording: docs/CLINICIAN-REVIEW.md.
 - [x] Anonymous shop tap counts (2026-11-19, docs/plans/tracking-reports.md Task 1): opening a product sends
       `POST /api/shop/tap {productId}` and nothing else (no token, cookie or referrer; `src/lib/shopTaps.js`); the server
       keeps one total per product per day for 400 days; on by default with her device-only switch "Count my shop taps

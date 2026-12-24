@@ -118,7 +118,10 @@ test("usage counts: the look-only preview never turns it on, and the Shop and De
   await page.getByRole("dialog", { name: "What usage counts send" }).getByRole("button", { name: "Turn on" }).click();
   await gotoYou(page, "Devices & reminders");
   await page.locator("header.mast").getByRole("button", { name: "Shop", exact: true }).click();
+  await expect(page.locator("main.shoppage h1")).toBeFocused();
   await gotoTab(page, "Patterns");
+  await expect(page.locator("main.shoppage")).toHaveCount(0); // the Shop page has its own h1, so wait for Patterns itself before moving the clock
+  await expect(page.getByRole("tab", { name: "Patterns", exact: true })).toHaveAttribute("aria-selected", "true");
   await openDay(page, 1);
   await expect.poll(() => usage(state).length).toBe(1);
   expect(usage(state)[0].body.areas, "tab level and You pages only; never Devices, the Shop or a segment").toEqual(["patterns", "you", "privacy"]);

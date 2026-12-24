@@ -213,6 +213,9 @@ export const SHOP_PAGE_COPY = Object.freeze({
   coachLab: "New in this update",
   lead: "Real products and services for your stage, with an honest note on the evidence.",
   footMatched: (taps = false) => (taps ? "Matched on this device: your stage and what you log are never sent." : "Matched on this device; nothing about you is sent."),
+  // 2026-12-24 (lib/shopPhase.js): the top of the page follows her cycle estimate, and she can save products
+  footCycle: "The top of this page is chosen on this phone, from your stage and, when there is one, your cycle estimate. The Shop never sends either, and no link carries them.",
+  footSaved: "What you save with the heart stays in your record on this phone, and in your encrypted backup if you make one. No shop gets it, and Solia Health can't read it.",
   back: "Back",
   byNeed: "By need",
   byBrand: "By brand",

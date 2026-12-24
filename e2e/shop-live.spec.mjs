@@ -71,6 +71,7 @@ test("an invalid catalog falls back to the bundled one", async ({ page }) => {
   await expect.poll(() => state.sent.filter((r) => r.path === "/api/shop/catalog").length).toBe(1);
   await openShop(page);
   const shop = shop$(page);
+  await shop.getByRole("button", { name: "Ovulation & fertility", exact: true }).click(); // from "For you" to that need's full list
   await expect(shop.locator(".shopbrand h2").first()).toHaveText("Easy@Home");
   await expect(shop.locator('.shopcard[data-item="easyhome-lh"] .shopgo')).toHaveAttribute("href", "https://www.easyhomefertility.com/");
   await shop.getByRole("button", { name: "Sleep", exact: true }).click();

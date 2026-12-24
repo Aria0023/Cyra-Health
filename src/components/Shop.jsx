@@ -8,6 +8,7 @@ import { itemsIn, itemsOf } from "../lib/shopCatalog.js";
 import { isNative } from "../lib/native.js";
 import { openExternal } from "../lib/links.js";
 import { TAP_COPY } from "../lib/shopTaps.js";
+import { HERO_COPY as H, heroPicks, savedItems } from "../lib/shopPhase.js";
 
 /* Shop by need (Task C, 2026-11-14; its own page since 2026-11-15, docs/plans/plans-shop-page.md Task 3 and the owner's
    design update). A full-screen page under the current tab (#/shop, and the old #/care and #/shelf), opened from the
@@ -27,7 +28,12 @@ import { TAP_COPY } from "../lib/shopTaps.js";
    App.jsx's anonymous tap count (lib/shopTaps.js: the product id only, never awaited; nothing in a build without a
    server or with her switch off). `taps` says whether a tap can be sent, so the footer's sentences stay true.
    2026-11-15 (partner portal, Task 3): the page draws `shop` (lib/shopCatalog.js), the published catalog downloaded from
-   the server when the build has one, else the bundled catalog; both have the same shape, so the page is the same. */
+   the server when the build has one, else the bundled catalog; both have the same shape, so the page is the same.
+   2026-12-24 (lib/shopPhase.js): "By need" opens on "For you": a hero card "For this part of your cycle" (the Home ring's
+   own line, 2–3 picks chosen on this phone from the cycle estimate, or a stage hero where there is no estimate to
+   follow), her Saved shelf when she has hearted something, then one swipe shelf per need, hers first, each with "See
+   all" (the full list for that need, as before). Every card has a heart (record key shopSaved, on this device and in
+   her encrypted backup; never sent). The shelves are CSS scroll-snap only: no script, no autoplay, nothing to pause. */
 export const ShopContext = createContext(null);
 
 /** A quiet link to one category ("Don't have a device? See options"); renders nothing when the shop is off. */
@@ -42,13 +48,83 @@ export const Monogram = ({ brand, info = null, size = "sm" }) => (
   <span className={`shopmono ${size}`} data-hue={info?.hue || brandHue(brand)} aria-hidden="true">{info?.mono || monogram(brand)}</span>
 );
 
-function ProductCard({ item, brands, onTry, onTap }) {
+/** The heart: saves a product to her list on this phone. */
+function Heart({ item, saved, onSave, className = "" }) {
+  if (!onSave) return null;
+  const on = saved.includes(item.id);
+  return <button type="button" className={`shopheart ${on ? "on" : ""} ${className}`} aria-pressed={on} aria-label={on ? H.unsave(item.name) : H.save(item.name)} data-heart={item.id} onClick={() => onSave(item.id)}><Icon name="heart" size={20} /></button>;
+}
+
+/** The small ring beside the hero's line: decorative, in the stage's own UI colours (not a data ramp). */
+const MiniRing = ({ part = 0.6 }) => (
+  <svg className="shopring" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle className="shopring-track" cx="32" cy="32" r="25" fill="none" strokeWidth="7" />
+    <circle className="shopring-arc" cx="32" cy="32" r="25" fill="none" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${Math.round(157 * part)} 157`} transform="rotate(-90 32 32)" />
+    <circle className="shopring-dot" cx="32" cy="7" r="4.5" transform={`rotate(${Math.round(360 * part)} 32 32)`} />
+  </svg>
+);
+
+/** One of the hero's picks: the same facts and the same link as the product's card, smaller. */
+function PickCard({ item, brands, onTap, saved, onSave }) {
+  const link = { href: item.href, affiliate: item.affiliate };
+  const info = brands[item.brand] || null;
+  const nameId = `shoppick-${item.id}`;
+  const go = (e) => { onTap?.(item.id); if (isNative()) { e.preventDefault(); openExternal(link.href); } };
+  return (
+    <li className="shoppick" data-pick={item.id}>
+      <div className="shoppick-top"><span className="shoppick-brand"><Monogram brand={item.brand} info={info} />{item.brand}</span><Heart item={item} saved={saved} onSave={onSave} /></div>
+      <h3 className="sname" id={nameId}>{item.name}</h3>
+      <p className="shopwhy">{item.why}</p>
+      <p className="shoppills">
+        {item.tone && <span className={`ev ev-${item.tone}`}><span className="sr-only">{TONE_LABEL[item.tone]}: </span>{item.ev}</span>}
+        {link.affiliate && <span className="ppill affpill">{C.affiliate}</span>}
+      </p>
+      <a className="cta shopgo" href={link.href} target="_blank" rel={relFor(link)} aria-describedby={link.affiliate ? `${nameId}-aff` : undefined} onClick={go}>{C.open(item.brand)}<Icon name="arrow-right" size={14} /><span className="sr-only"> (opens in your browser)</span></a>
+      {link.affiliate && <p className="rfoot" id={`${nameId}-aff`}>{AFFILIATE_LINE}</p>}
+    </li>
+  );
+}
+
+function HeroCard({ hero, picks, ...card }) {
+  const part = hero.kind === "cycle" ? { menstrual: 0.1, follicular: 0.32, fertile: 0.5, luteal: 0.8, window: 0.95, later: 1 }[hero.state] : 0;
+  return (
+    <section className="shopfor" aria-labelledby="shopfor-h" data-hero={hero.kind} data-state={hero.state || "stage"}>
+      <div className="shopfor-top">
+        {hero.kind === "cycle" && <MiniRing part={part} />}
+        <div className="shopfor-text">
+          <p className="shopfor-eyebrow">{hero.eyebrow}</p>
+          <h2 className="shopfor-h" id="shopfor-h">{hero.head}</h2>
+          <p className="shopfor-sub">{hero.sub}</p>
+        </div>
+      </div>
+      {picks.length > 0 && <ul className="shoppicks" aria-label={H.picksLab}>{picks.map((i) => <PickCard key={i.id} item={i} {...card} />)}</ul>}
+      <p className="shopfor-trust"><Icon name="check" size={14} />{hero.trust}</p>
+    </section>
+  );
+}
+
+/** One swipe shelf: a heading, "See all" where there is a full list behind it, and the cards in a row. */
+function Rail({ id, label, note = null, items, onAll = null, ...card }) {
+  const hid = `shoprail-${id}`;
+  return (
+    <section className="shoprail" aria-labelledby={hid} data-rail={id}>
+      <div className="shoprail-head">
+        <h2 className="shoprail-h" id={hid}>{label}</h2>
+        {onAll && <button type="button" className="linkbtn shopseeall" aria-label={H.seeAllOf(label)} onClick={onAll}>{H.seeAll}<Icon name="arrow-right" size={13} /></button>}
+      </div>
+      {note && <p className="hint shoprail-note">{note}</p>}
+      <ul className="shopgrid multi" aria-labelledby={hid}>{items.map((i) => <ProductCard key={i.id} item={i} idp={`${id}-`} {...card} />)}</ul>
+    </section>
+  );
+}
+
+function ProductCard({ item, brands, onTry, onTap, saved = [], onSave = null, idp = "" }) {
   const link = { href: item.href, affiliate: item.affiliate };
   const price = item.price;
   const img = item.image ? (item.image.url || `${import.meta.env.BASE_URL || "/"}${item.image.bundled}`) : null;
   const info = brands[item.brand] || null;
   const hue = info?.hue || brandHue(item.brand);
-  const nameId = `shop-${item.id}`;
+  const nameId = `shop-${idp}${item.id}`;
   const go = (e) => { onTap?.(item.id); if (isNative()) { e.preventDefault(); openExternal(link.href); } };
   // The picture opens the same page for a mouse or a finger; the "Visit" link below is the one a keyboard and a screen reader use.
   const goPic = () => { onTap?.(item.id); openExternal(link.href); };
@@ -67,6 +143,7 @@ function ProductCard({ item, brands, onTry, onTap }) {
         )}
         <span className="shopimg-brand" aria-hidden="true"><Monogram brand={item.brand} info={info} size="xs" />{item.brand}</span>
       </div>
+      <Heart item={item} saved={saved} onSave={onSave} className="oncard" />
       <div className="shopcard-body">
         <p className="shopmeta" data-hue={hue}><span className="shopavail"><span className="shopdot" aria-hidden="true" />{AVAIL_LABEL[item.avail] || ""}</span>{price && <span className="shopprice">{price}</span>}</p>
         <h3 className="sname" id={nameId}>{item.name}</h3>
@@ -115,17 +192,25 @@ function BrandSection({ brand, items, ...card }) {
 
 /** The Shop page. shop: lib/shopCatalog.js (live or bundled); initial: a category id to preselect (a contextual link or
     #/shop/<category>); live: this build downloads the catalog from its server (the footer says what that request carries). */
-export function ShopPage({ shop, categories, initial = null, allow = null, live = false, taps = false, tapsAsk = null, onTap = null, onTry = null, onBack }) {
-  const firstCat = categories.some((c) => c.id === initial) ? initial : categories[0]?.id;
+export const RAIL_MAX = 6; // a shelf shows this many; "See all" opens the rest
+export function ShopPage({ shop, categories, initial = null, allow = null, live = false, taps = false, tapsAsk = null, onTap = null, onTry = null, onBack, hero = null, saved = [], onSave = null }) {
+  // null = "For you": the hero and the shelves. A need id = that need's full list (a contextual link opens straight on one).
+  const firstCat = categories.some((c) => c.id === initial) ? initial : null;
   const [mode, setMode] = useState("need");
   const [cat, setCat] = useState(firstCat);
   const [brand, setBrand] = useState(null);
   const headRef = useRef(null);
+  const listRef = useRef(null);
+  const seeAll = (id) => { setCat(id); requestAnimationFrame(() => { window.scrollTo({ top: 0, behavior: "auto" }); listRef.current?.focus({ preventScroll: true }); }); };
   useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); headRef.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => { if (initial && categories.some((c) => c.id === initial)) { setMode("need"); setCat(initial); } }, [initial]); // eslint-disable-line react-hooks/exhaustive-deps
-  const items = mode === "need" ? itemsIn(shop, cat, { allow }) : itemsOf(shop, { brand, allow });
+  const forYou = mode === "need" && cat == null;
+  const items = mode === "need" ? (cat == null ? [] : itemsIn(shop, cat, { allow })) : itemsOf(shop, { brand, allow });
   const brands = brandsOf(itemsOf(shop, { allow }));
-  const card = { brands: shop.brands, onTry, onTap };
+  const card = { brands: shop.brands, onTry, onTap, saved, onSave };
+  const rails = forYou ? categories.map((c) => ({ ...c, items: itemsIn(shop, c.id, { allow }) })).filter((r) => r.items.length) : [];
+  const kept = forYou ? savedItems(shop.items, saved, { allow }) : [];
+  const catLabel = categories.find((c) => c.id === cat)?.label || "";
   return (
     <main className="shoppage" aria-labelledby="shop-h">
       <div className="shophero">
@@ -139,6 +224,7 @@ export function ShopPage({ shop, categories, initial = null, allow = null, live 
       </div>
       {mode === "need" ? (
         <div className="shopchips" role="group" aria-label={P.needLab}>
+          <button type="button" className={`mc shopchip ${cat == null ? "on" : ""}`} aria-pressed={cat == null} data-cat="for-you" onClick={() => setCat(null)}>{H.forYou}</button>
           {categories.map((c) => <button key={c.id} type="button" className={`mc shopchip ${cat === c.id ? "on" : ""}`} aria-pressed={cat === c.id} data-cat={c.id} onClick={() => setCat(c.id)}>{c.label}</button>)}
         </div>
       ) : (
@@ -147,7 +233,18 @@ export function ShopPage({ shop, categories, initial = null, allow = null, live 
           {brands.map((b) => <button key={b} type="button" className={`mc shopchip brandchip ${brand === b ? "on" : ""}`} aria-pressed={brand === b} data-brand={b} onClick={() => setBrand(b)}><Monogram brand={b} info={shop.brands[b]} />{b}</button>)}
         </div>
       )}
-      {items.length ? groupByBrand(items).map((g) => <BrandSection key={g.brand} brand={g.brand} items={g.items} {...card} />) : <p className="hint">{P.noneHere}</p>}
+      {forYou ? (
+        <>
+          {hero && <HeroCard hero={hero} picks={heroPicks(shop.items, hero, { allow, fallback: categories })} brands={shop.brands} onTap={onTap} saved={saved} onSave={onSave} />}
+          {kept.length > 0 && <Rail id="saved" label={H.saved} note={H.savedNote} items={kept} {...card} />}
+          {rails.length ? rails.map((r) => <Rail key={r.id} id={r.id} label={r.label} items={r.items.slice(0, RAIL_MAX)} onAll={() => seeAll(r.id)} {...card} />) : <p className="hint">{P.noneHere}</p>}
+        </>
+      ) : (
+        <>
+          {mode === "need" && <h2 className="shoplist-h" tabIndex={-1} ref={listRef}>{catLabel}</h2>}
+          {items.length ? groupByBrand(items).map((g) => <BrandSection key={g.brand} brand={g.brand} items={g.items} {...card} />) : <p className="hint">{P.noneHere}</p>}
+        </>
+      )}
       <footer className="shopfoot">
         <h2 className="shopfoot-h">{P.footHead}</h2>
         <p className={`rfoot shopfoot-short${taps ? " shoptaps" : ""}`}>{P.footShort(taps)}</p>
@@ -161,6 +258,8 @@ export function ShopPage({ shop, categories, initial = null, allow = null, live 
         )}
         <Details>
           <p className="rfoot">{P.footMatched(taps)}</p>
+          <p className="rfoot shopfoot-cycle">{P.footCycle}</p>
+          <p className="rfoot shopfoot-saved">{P.footSaved}</p>
           {live && <p className="rfoot">{P.footList}</p>}
           {taps && <p className="rfoot">{TAP_COPY.foot}</p>}
           <p className="rfoot">{C.privacy}</p>
