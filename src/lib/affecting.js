@@ -146,7 +146,7 @@ export function judgePair(hi, lo, rules = AFFECT_RULES) {
  * todayIso. moodLog, bodyLog, meds, medLog, pcosOn.
  * → { items (ranked), shown, tested, thin, needs, enough }.
  */
-export function affectingModel({ entries = [], ids = null, labels = ALL_SYM, stage = "periods", stageName = "", todayIso, moodLog = {}, bodyLog = {}, meds = [], medLog = {}, pcosOn = false, rules: over = {} } = {}) {
+export function affectingModel({ entries = [], ids = null, labels = ALL_SYM, stage = "periods", stageName = "", todayIso, moodLog = {}, bodyLog = {}, meds = [], medLog = {}, pcosOn = false, rules: over = {}, cuts = [] } = {}) {
   const R = { ...AFFECT_RULES, ...over };
   const every = (Array.isArray(entries) ? entries : []).filter((e) => isObj(e) && typeof e.date === "string" && e.date <= todayIso)
     .map((e) => ({ date: e.date, sym: isObj(e.sym) ? e.sym : {}, sleepQ: e.sleepQ, period: e.period, flow: e.flow, src: e.src })) // the only fields read
@@ -170,7 +170,7 @@ export function affectingModel({ entries = [], ids = null, labels = ALL_SYM, sta
 
   /* ---- 1. cycle-timed ---- */
   const starts = cyclesHere ? cycleStarts(every) : [];
-  const spans = cyclesHere ? cycleSpans(starts).filter((s) => s.counted) : [];
+  const spans = cyclesHere ? cycleSpans(starts, cuts).filter((s) => s.counted) : [];
   const recentSpans = spans.slice(-R.cycles);
   if (cyclesHere) {
     // a hit is the symptom moderate or strong (R.level) on a logged day of the window, the bar the free cards use

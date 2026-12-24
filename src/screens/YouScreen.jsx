@@ -8,6 +8,8 @@ import ModuleRow from "../components/ModuleRow.jsx";
 import PotsAddon from "../components/pots/PotsAddon.jsx";
 import Details, { AiFacts } from "../components/Details.jsx";
 import { InstallSettings } from "../components/Pwa.jsx";
+import { PregEndRow } from "../components/PregnancyEnd.jsx";
+import { END_COPY } from "../lib/pregEnd.js";
 import { CheckinsBody, RemindersBody, CountsBody, AppearanceBody, AboutBody, PrivacyBody, reminderModel } from "../components/settingsParts.jsx";
 import { MODULE_FRAMING } from "../lib/modules.js";
 import { CADENCE } from "../lib/constants.js";
@@ -59,9 +61,10 @@ import { YOU_PAGES, youPageOf, YOU_COPY, upgradeShown } from "../lib/youMenu.js"
    opens and changes it on her tap; Privacy's "Share anonymous usage counts" card sends nothing itself. */
 /* The stage card's illustration (2026-11-25, critique-fixes Task 6): one calm picture per life stage, components/StageArt.jsx
    (tokens only, decorative). It replaced the shared rings-and-blob drawing. */
-export default function YouScreen({ acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, previewPro = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, dataSources = null, partner = null, learn = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null, usage = null }) {
+export default function YouScreen({ pregEnd = { mode: null, quiet: false, onOpen: () => {} }, acct, stage, stageName, onChangeStage, modules = [], pots = null, fertRow = null, planUnlocked = false, previewPro = false, proOwned = false, storeReady = false, onPro, ai = { available: false, on: false, set: () => {} }, sp, install = null, care = null, onRestore = null, storeLine = null, trial = null, onTour = null, account = null, signedIn = null, help = null, language = null, dataSources = null, partner = null, learn = null, signMode = "none", store = null, native = false, promo = null, onHidePromo = null, proUntil = null, guest = null, homeCards = null, page = null, onOpenPage = () => {}, onBack = () => {}, planLabel = null, planKey = null, voice = null, refs = null, orgCard = null, usage = null }) {
   const offer = ai.offer || { any: false, weekly: false, chat: false };
   const prefs = ai.prefs || { weekly: false, chat: false, labs: false };
+  const quiet = pregEnd.quiet;
   const who = acct?.anon ? "Anonymous" : acct?.name || "You";
   const { remindersHere, unavailable: remindersOff } = reminderModel({ reminders: sp.reminders, reminderSupport: sp.reminderSupport, cadence: sp.cadence });
   const anyModule = modules.length > 0 || !!fertRow;
@@ -80,10 +83,10 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
   );
   const stageCard = (
     <>
-      <Card hero tint="you" icon="user" eyebrow={t("you.yourStage")} title={stageName} level={2} className="youstage">
-        <StageArt k={stageArtKey({ stage, stageName })} className="youart" />
-        <p className="hint">{t("you.cyraIsShapedAroundOne")}</p>
-        <button type="button" className="stagechip quiet" onClick={onChangeStage}>{t("you.change", { stageName })}</button>
+      <Card hero tint="you" icon="user" eyebrow={t("you.yourStage")} title={quiet ? END_COPY.notChosen : stageName} level={2} className="youstage">
+        {!quiet && <StageArt k={stageArtKey({ stage, stageName })} className="youart" />}
+        <p className="hint">{quiet ? END_COPY.notChosenHint : t("you.cyraIsShapedAroundOne")}</p>
+        <button type="button" className="stagechip quiet" onClick={onChangeStage}>{quiet ? END_COPY.choose : t("you.change", { stageName })}</button>
         {sp.daysLogged > 0 && <p className="youfact"><Icon name="calendar" size={14} />{sp.daysLogged === 1 ? t("you.1DayLogged") : t("you.daysLogged", { daysLogged: sp.daysLogged })}</p>}
       </Card>
     </>
@@ -284,7 +287,7 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
   const aboutCard = (
     <>
       <Card id="you-about" tint="you" icon="user" title={t("you.aboutYou")} level={2} className="youset">
-        <AboutBody hideLab compact regAnswers={sp.regAnswers} onAnswer={sp.onAnswer} stage={sp.stage} stageName={sp.stageName} todayIso={sp.todayIso} />
+        <AboutBody hideLab compact regAnswers={sp.regAnswers} onAnswer={sp.onAnswer} stage={sp.stage} stageName={sp.stageName} todayIso={sp.todayIso} onPregEnd={sp.onPregEnd} />
       </Card>
     </>
   );
@@ -367,12 +370,14 @@ export default function YouScreen({ acct, stage, stageName, onChangeStage, modul
 
       {/* ---- Your profile: her stage (the same Change control), about you, condition modules, sharing with a partner ---- */}
       {on("profile") && (
-        <Card id="you-stage" tint="you" icon="user" eyebrow={t("you.yourStage")} title={stageName} level={2} className="youset youstage2">
-          <StageArt k={stageArtKey({ stage, stageName })} className="stageart-hero" />
-          <p className="hint">{t("you.cyraIsShapedAroundOne")}</p>
-          <button type="button" className="ghostbtn" onClick={onChangeStage}>{t("you.change", { stageName })}</button>
+        <Card id="you-stage" tint="you" icon="user" eyebrow={t("you.yourStage")} title={quiet ? END_COPY.notChosen : stageName} level={2} className="youset youstage2">
+          {!quiet && <StageArt k={stageArtKey({ stage, stageName })} className="stageart-hero" />}
+          <p className="hint">{quiet ? END_COPY.notChosenHint : t("you.cyraIsShapedAroundOne")}</p>
+          <button type="button" className="ghostbtn" onClick={onChangeStage}>{quiet ? END_COPY.choose : t("you.change", { stageName })}</button>
         </Card>
       )}
+      {/* Spec §3.5q: one quiet row; in Pregnancy the way to turn it off, afterwards her entries, support and undo. */}
+      {on("profile") && pregEnd.mode && <PregEndRow mode={pregEnd.mode} onOpen={pregEnd.onOpen} />}
       {on("profile") && aboutCard}
       {on("profile") && modulesCard}
       {/* 2026-11-25 (upgrade-enterprise Task 3): the organization she joined, or an invite code (builds with a server). */}

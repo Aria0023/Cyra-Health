@@ -28,7 +28,7 @@
    counted from each logged period start; no cycle phase is named, because a log alone does not show when ovulation happened.
    Charts use the data-viz soft ramp (constants.js SOFT_RAMP, never a UI palette colour): two steps far apart in
    lightness, and every bar carries its number, so a greyscale print reads the same. */
-import { cycleStarts, isExcluded, isRoughNight, isImported, daysBetween, addDays, hex2rgb } from "./engine.js";
+import { cycleStarts, isExcluded, isRoughNight, isImported, daysBetween, addDays, hex2rgb, crossesCut } from "./engine.js";
 import { ALL_SYM, GSYM, SOFT_RAMP } from "./constants.js";
 import { cleanBodyLog, cleanLabs, labText, LAB_KINDS, pcosLabel } from "./bodylog.js";
 import { cleanMoodLog, MOODS } from "./mind.js";
@@ -120,13 +120,13 @@ export function monthsIn(from, to) {
 }
 
 /* ---------- sections ---------- */
-function cyclesPart(sorted, range, cycleFlags, here, menopause) {
+function cyclesPart(sorted, range, cycleFlags, here, menopause, cuts = []) {
   const inP = (iso) => iso >= range.from && iso <= range.to;
   if (!here) {
     const bleed = menopause ? sorted.filter((e) => inP(e.date) && e.period === true).length : 0;
     return { shown: false, line: NO_CYCLES_HERE, bleedLine: bleed ? `Bleeding was logged on ${plural(bleed, "day")} in this period.` : null, rows: [], chart: [], lines: [] };
   }
-  const all = cyclesFrom(sorted);
+  const all = cyclesFrom(sorted, cuts);
   const list = all.filter((c) => inP(c.start));
   const rows = list.map((c) => {
     const ongoing = c.next == null;
@@ -164,8 +164,8 @@ function cyclesPart(sorted, range, cycleFlags, here, menopause) {
 }
 
 export const SYM_ROWS = 8;
-function symptomsPart(win, labels, starts, here, months) {
-  const cdOf = (iso) => { let s = null; for (const st of starts) { if (st <= iso) s = st; else break; } if (!s) return null; const n = daysBetween(s, iso) + 1; return n >= 1 && n <= 120 ? n : null; };
+function symptomsPart(win, labels, starts, here, months, cuts = []) {
+  const cdOf = (iso) => { let s = null; for (const st of starts) { if (st <= iso) s = st; else break; } if (!s) return null; if (crossesCut(s, iso, cuts)) return null; const n = daysBetween(s, iso) + 1; return n >= 1 && n <= 120 ? n : null; };
   const bOf = (iso) => { const cd = cdOf(iso); return cd == null ? -1 : CD_BUCKETS.findIndex(([a, b]) => cd >= a && cd <= b); };
   const mOf = (iso) => months.findIndex((m) => iso >= m.from && iso <= m.to);
   const byCycle = here && starts.length > 0;
@@ -379,7 +379,7 @@ export function starterQuestions({ range, symptoms, cycles, daily, meds, pcos, g
  * connected, else null. questions: the list she edited on the screen, or null to use the starters. writeUp: her saved
  * weekly write-up ({ writeup, day }) only when she ticked it, else null.
  */
-export function detailedModel({ days = [], stage = "periods", stageName = "", today, months = DEFAULT_PERIOD, cycleFlags = {}, meds = [], medLog = {}, bodyLog = {}, moodLog = {}, labs = [], pcosOn = false, pots = null, glucose = null, glucoseUnit = "mg/dL", wear = null, questions = null, writeUp = null, paper = "a4", symIds = null } = {}) {
+export function detailedModel({ days = [], stage = "periods", stageName = "", today, months = DEFAULT_PERIOD, cycleFlags = {}, meds = [], medLog = {}, bodyLog = {}, moodLog = {}, labs = [], pcosOn = false, pots = null, glucose = null, glucoseUnit = "mg/dL", wear = null, questions = null, writeUp = null, paper = "a4", symIds = null, cuts = [] } = {}) {
   const range = periodRange(today, months);
   const sorted = (Array.isArray(days) ? days : []).filter((e) => isObj(e) && typeof e.date === "string" && ISO.test(e.date) && e.date <= today).slice().sort((a, b) => a.date.localeCompare(b.date));
   const win = sorted.filter((e) => e.date >= range.from && !isImported(e)); // her check-ins; days brought in from another app count for cycles only
@@ -388,9 +388,9 @@ export function detailedModel({ days = [], stage = "periods", stageName = "", to
   const menopause = stageWords === "Menopause";
   const here = stage !== "preg" && !menopause;
   const mons = monthsIn(range.from, range.to);
-  const cycles = cyclesPart(sorted, range, cycleFlags, here, menopause);
+  const cycles = cyclesPart(sorted, range, cycleFlags, here, menopause, cuts);
   const starts = here ? cycleStarts(sorted) : [];
-  const symptoms = symptomsPart(win, stage === "preg" ? GSYM : ALL_SYM, starts, here, mons);
+  const symptoms = symptomsPart(win, stage === "preg" ? GSYM : ALL_SYM, starts, here, mons, cuts);
   const daily = dailyPart(win, mons, bodyLog, moodLog);
   daily.sleepRough = win.filter(isRoughNight).length;
   const medsP = medsPart(meds, medLog, range);
@@ -399,7 +399,7 @@ export function detailedModel({ days = [], stage = "periods", stageName = "", to
   const potsP = potsPart(pots, mons, range);
   const gluc = glucosePart(glucose, glucoseUnit === "mmol/L" ? "mmol/L" : "mg/dL", mons, range);
   // What's affecting me (Pro): the same model as the Patterns tab, never in Pregnancy (no Patterns there)
-  const affect = stage === "preg" ? null : affectingModel({ entries: sorted, ids: symIds, stage, stageName: stageWords === "Menopause" ? "Menopause" : stageName, todayIso: today, moodLog, bodyLog, meds, medLog, pcosOn: pcosOn === true });
+  const affect = stage === "preg" ? null : affectingModel({ entries: sorted, ids: symIds, stage, stageName: stageWords === "Menopause" ? "Menopause" : stageName, todayIso: today, moodLog, bodyLog, meds, medLog, pcosOn: pcosOn === true, cuts });
   const patterns = affect ? reportPatterns(affect) : null;
   const cnt = (f) => win.filter(f).length;
   const signals = {

@@ -185,8 +185,8 @@ export function StylePicker({ value = "soft", onChange }) {
 }
 
 /** About you: the optional answers, one collapsed Details per topic. */
-export function AboutBody({ regAnswers, onAnswer, stage, stageName, todayIso, hideLab = false, compact = false }) {
-  const answers = <AboutYou answers={regAnswers} onAnswer={onAnswer || (() => {})} stage={stage} stageName={stageName} todayIso={todayIso} />;
+export function AboutBody({ regAnswers, onAnswer, stage, stageName, todayIso, hideLab = false, compact = false, onPregEnd = null }) {
+  const answers = <AboutYou answers={regAnswers} onAnswer={onAnswer || (() => {})} stage={stage} stageName={stageName} todayIso={todayIso} onPregEnd={onPregEnd} />;
   return (
     <>
       <Lab id="set-about" icon="user" hide={hideLab} style={{ margin: "0 0 6px" }}>About you</Lab>

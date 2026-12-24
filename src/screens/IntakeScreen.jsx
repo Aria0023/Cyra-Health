@@ -1,4 +1,5 @@
 import { FEATURES } from "../lib/features.js";
+import { PregEndLink } from "../components/PregnancyEnd.jsx";
 import { intakeHint } from "../lib/disclosures.js";
 
 /* Stage intake ("change" from the header chip): four taps re-route the user to
@@ -11,7 +12,7 @@ const OBQ = [
   { key: "vms", q: "Hot flashes or night sweats recently?", opts: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
 ];
 
-export default function IntakeScreen({ org, acct, ob, setOb, obBusy, setObBusy, setStage, setStageName, setWelcome, setAppTab, setPregTab, finishOnboarding }) {
+export default function IntakeScreen({ org, acct, ob, setOb, obBusy, setObBusy, setStage, setStageName, setWelcome, setAppTab, setPregTab, finishOnboarding, onPregEnd = null }) {
   const q = OBQ[ob.step];
   return (
     <main className="obwrap">
@@ -35,6 +36,8 @@ export default function IntakeScreen({ org, acct, ob, setOb, obBusy, setObBusy, 
               }}>{label}</button>
             ))}
           </div>
+          {/* "change" from Pregnancy (spec §3.5q): the same quiet way out as You → Your profile. */}
+          {q.key === "preg" && onPregEnd && <PregEndLink onOpen={onPregEnd} />}
           <div className="obdots" aria-hidden="true">{OBQ.map((_, i) => <span key={i} className={i === ob.step ? "on" : ""} />)}</div>
           {ob.step > 0 && <button className="linkbtn obback" onClick={() => setOb({ ...ob, step: ob.step - 1 })}>Back</button>}
         </>

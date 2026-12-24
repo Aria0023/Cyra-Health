@@ -112,6 +112,8 @@ import { MORE_FORM_EMPTY, moreFormFrom, moreFormKey, moreTouched, moreShown, pil
 import DayMore, { PregTestRow } from "./components/DayMore.jsx";
 import { fertShown, isTTC, cleanFertPrefs, restoredFertPrefs, defaultTempUnit, FERT_FORM_EMPTY, fertFormFrom, fertFormKey, fertTouched, fertRead, fertWindow, fertSummary, fertSummaryLines, bbtShiftSentence, fertEmailLine, cleanFert, FERT_COPY } from "./lib/fertility.js";
 import { cleanModules, setModuleOn, isModuleOn, modulesFor } from "./lib/modules.js";
+import { cutsOf, cleanPregEnd, endPregnancy, undoEnd, markChosen, hideEnd, closeEnd, isQuiet, shopQuiet, quietShop, apptsFor, setAside, bringBack, END_COPY } from "./lib/pregEnd.js";
+import { PregEndSheet } from "./components/PregnancyEnd.jsx";
 import { cleanHomeTiles, homeTiles as tilesFor, pcosCycleCand, lastPeriodDay, heroModel, TILE_CATALOG, PREG_TILES, tileLogged, bodySteps, mindSteps, smallStep, PCOS_SIGNAL_IDS, EMPTY_LINE, dateEyebrow } from "./lib/home.js";
 import { visitModel, paperForLocale } from "./lib/visitReport.js";
 import { cleanQuestions, addQuestion } from "./lib/visitQuestions.js";
@@ -637,6 +639,9 @@ export default function CyraDemo() {
      (lib/shop.js cleanShopHint; never in a backup): coach is true once this device showed the one-time "New: Shop by
      need" hint under the header's pill. coachNow is whether the hint shows in this visit (UI only). */
   const [shopHint, setShopHint] = useState(() => cleanShopHint(null));
+  const [pregEnd, setPregEnd] = useState(null); // lib/pregEnd.js: a pregnancy that ended (record, in backups; never sent)
+  const [endStep, setEndStep] = useState(null); // its sheet: null | "confirm" | "next" | "after"
+  const [leftPreg, setLeftPreg] = useState(false); // "change" was tapped in Pregnancy: the stage questions offer the same way out
   const [shopSaved, setShopSaved] = useState([]); // lib/shopPhase.js: the products she saved with the heart (record, in backups; never sent)
   const [coachNow, setCoachNow] = useState(false);
   const shopBtnRef = useRef(null);
@@ -714,7 +719,12 @@ export default function CyraDemo() {
      so a hidden chip still counts. */
   const symIds = useMemo(() => (stage === "periods" || stage === "peri" ? trackedIds(stage, symPrefs) : SYMS), [stage, symPrefs]);
   const symMap = useMemo(() => Object.fromEntries(symIds.map((id) => [id, ALL_SYM[id]])), [symIds]);
-  const ins = useMemo(() => insights(days, symIds), [days, symIds]);
+  const endCuts = cutsOf(pregEnd);
+  const ins = useMemo(() => insights(days, symIds, new Date(), { cuts: endCuts }), [days, symIds, endCuts]);
+  const endQuiet = isQuiet(pregEnd, stage);
+  // Set aside when a pregnancy ended: kept on this device, not shown, never sent again.
+  const aiChatNow = useMemo(() => aiChat.filter((m) => !m.old), [aiChat]);
+  const aiWeeklyNow = aiWeekly?.old ? null : aiWeekly;
   /* This device's calendar day, never the UTC date. Kept as state so the whole app moves to the
      new day together: at local midnight (a timer, checked at least once a minute, since timers
      pause while a device sleeps) and whenever the app comes back (visible, focused, resumed or
@@ -759,9 +769,9 @@ export default function CyraDemo() {
     const then = ins.sorted.filter((d) => d.date <= weekAgo);
     const f = patternFindings({ sorted: then, ids: symIds, labels: symMap, starts: isMeno ? [] : ins.starts.filter((d) => d <= weekAgo), cycles: !isMeno, todayIso: weekAgo, energyId: ENERGY_ID });
     const keys = new Set([...f.sleep, ...f.cycle].map((x) => x.key));
-    if (stage === "peri" && insights(then, symIds, new Date(weekAgo + "T12:00:00")).variability >= 7) keys.add("var");
+    if (stage === "peri" && insights(then, symIds, new Date(weekAgo + "T12:00:00"), { cuts: endCuts }).variability >= 7) keys.add("var");
     return keys;
-  }, [ins, stage, symIds, symMap, isMeno, weekAgo]);
+  }, [ins, stage, symIds, symMap, isMeno, weekAgo, endCuts]);
   /* Predictions (L5, spec §6.2): the median of her last up-to-6 kept cycles (the ones she didn't mark "Don't use"),
      a likely-start range, and an honest reason when there is none. Until two cycles are kept they start from the
      registration answers (last period, usual length). No period prediction in pregnancy or menopause. */
@@ -854,7 +864,7 @@ export default function CyraDemo() {
     days, today: todayIso, months, pro: can("detailedReport", planLive), stage, stageName, flags: cycleFlags, meds, medLog, bodyLog,
     questions: visitQuestions, picked: picked || [], fertOn, tempUnit, include, labels: symMap,
     name: firstName, labs, moodLog, visit: buildVisit(),
-    ai: offer.weekly && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null,
+    ai: offer.weekly && aiPrefs.weekly && aiWeeklyNow?.writeup ? aiWeeklyNow : null, cuts: endCuts,
     detail: { pcosOn: pcosHere, pots: pots?.on === true && !isLockedPots(pots) ? pots : null, symIds },
     wear: wearOn && wearData.length ? wearData.filter((m) => m && typeof nightSkips[m.date] !== "string") : null,
     device: signals ? { nightly: signals.nightly, table: signals.table, skips: nightSkips } : null,
@@ -1340,7 +1350,7 @@ export default function CyraDemo() {
   // only when exactly one source is connected (lib/potsPatterns.js). Cycle days and cycle groups
   // use the period starts her check-ins logged (ins.starts), in a cycle stage only.
   const potsWearConnected = useMemo(() => Object.entries(wearSources).filter(([, v]) => v && !v.pending && !v.demo).map(([k]) => k), [wearSources]);
-  const potsCyc = useMemo(() => ({ starts: ins.starts, stageName }), [ins, stageName]);
+  const potsCyc = useMemo(() => ({ starts: ins.startsNow, stageName }), [ins, stageName]);
   const potsOffer = potsOk && !pots.on && !pots.since && !pots.offered && Array.isArray(regAnswers?.conditions) && regAnswers.conditions.includes("POTS or dysautonomia");
   const openPots = (simple = false) => { if (simple) setPots((p) => setPotsSettings(p, { simple: true })); setPotsSec("today"); setPotsDate(null); setShopPage(null); setPotsOpen(true); };
   const openStandTest = () => { setPotsSec("stand"); setShopPage(null); setPotsOpen(true); };
@@ -1351,7 +1361,36 @@ export default function CyraDemo() {
      stage chooser can't bring it back) and again whenever she or registration picks Pregnancy.
      Loading, restoring or adopting a record isn't a change of stage, so a restore stays literal
      (D4) and another tab's fresh answer is never cleared here. */
-  const chooseStage = (s) => { if (s === "preg") setPots(resetPregClearance); setStage(s); };
+  const chooseStage = (s) => { if (s === "preg") { setPots(resetPregClearance); setPregEnd(closeEnd); } else setPregEnd(markChosen); setLeftPreg(false); setStage(s); };
+  /* "My pregnancy has ended" (lib/pregEnd.js, spec §3.5q). Always hers to do, also after the free week. A count still
+     running and today's kicks go into the pregnancy log first, so nothing is lost; nothing is deleted. The reminders
+     follow the stage: planReminders below schedules none of the roadmap's, which cancels them on the phone. */
+  const endPregNow = (ended) => {
+    const r = endPregnancy({ pregEnd, answers: regAnswers, ended, todayIso });
+    if (kickTally) {
+      const t = kickTally.day === todayIso ? kickStop(kickTally, todayIso, Date.now(), kickSeed) : null;
+      setPregLogRaw((l) => (t ? (t.n > 0 || (t.sessions || []).length || l[todayIso] ? { ...l, [todayIso]: kickEntry(l[todayIso], t) } : l) : foldKickTally(l, kickTally, todayIso)));
+      setKickTally(null);
+    }
+    setKicks(0); setDraft({}); setEditDate(null);
+    setPots(resetPregClearance);
+    setAppTab(stage === "preg" && isYouPage(pregTab) ? pregTab : "home"); setPregTab("home");
+    setPregEnd(r.pregEnd); setRegAnswers(r.answers); setStage(r.stage); setStageName(r.stageName); setWelcome(""); setLeftPreg(false);
+    setFertSigns((p) => ({ ...p, on: null }));
+    setAiChat((c) => c.map(setAside)); setAiWeekly(setAside); setAiNote((n) => ({ ...n, weekly: null, chat: null }));
+    setEndStep("next");
+  };
+  const undoPregEnd = () => {
+    const r = undoEnd({ pregEnd, answers: regAnswers });
+    if (!r) return;
+    setPregTab(isYouPage(appTab) ? appTab : "home"); setDraft({}); setEditDate(null);
+    setPregEnd(r.pregEnd); setRegAnswers(r.answers); setStage(r.stage); setStageName(r.stageName); setWelcome("");
+    setAiChat((c) => c.map(bringBack)); setAiWeekly(bringBack);
+    setEndStep(null); ping(END_COPY.saidUndo); toHeadAfterEnd();
+  };
+  const toHeadAfterEnd = () => { requestAnimationFrame(() => requestAnimationFrame(() => { if (document.activeElement && document.activeElement !== document.body) return; const h = document.querySelector("#you-pregend button, .viewpanel main h1, main h1"); if (h) { if (!h.matches("button")) h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } })); };
+  const chooseAfterEnd = (s, name) => { if (name !== stageName) setFertSigns((p) => ({ ...p, on: null })); setStage(s); setStageName(name); setPregEnd(markChosen); setEndStep(null); ping(END_COPY.saidChosen(name)); toHeadAfterEnd(); };
+  const closeEndSheet = () => { setEndStep(null); toHeadAfterEnd(); };
   /* Kicks save as she taps (2026-12-21): each tap, undo and timed count is written to today's tally AND to today's
      entry in the pregnancy log at once, with no "Save today"; a timed count in progress lives in the tally (run), so
      it survives closing the app. Editing a past day still changes only that day's form until she saves it. After the
@@ -1620,7 +1659,7 @@ export default function CyraDemo() {
      and the Home card, all worked out here on render from the rows already on this device; nothing is fetched or sent.
      Her taps write three record keys only: confirmations (Looks right: when, how long the card had been up, from the app),
      nightSkips (Skip this night) and trackStats (device-only counts). A Looks right NEVER writes a day entry. ---- */
-  const signals = useMemo(() => (wearOn && wearData.length ? signalsFor({ rows: wearData, sources: wearSources, skips: nightSkips, days, demo: DEMO_WEARABLES }) : null), [wearOn, wearData, wearSources, nightSkips, days]);
+  const signals = useMemo(() => (wearOn && wearData.length ? signalsFor({ rows: wearData, sources: wearSources, skips: nightSkips, days, demo: DEMO_WEARABLES, cuts: endCuts }) : null), [wearOn, wearData, wearSources, nightSkips, days, endCuts]);
   const autoModel = useMemo(() => (signals ? autoCardModel({ signals, rows: wearData, sources: wearSources, skips: nightSkips, confirmations, todayIso, nowMs: Date.now(), demo: DEMO_WEARABLES, platform: isNative() ? platform() : "web" }) : null), [signals, wearData, wearSources, nightSkips, confirmations, todayIso]);
   const autoSynced = !!autoModel; // a source synced in the last 36 h (or the demo build): the phone reminder says "Confirm today (10 s)" (plan §2.5)
   const autoSyncedRef = useRef(autoSynced); autoSyncedRef.current = autoSynced;
@@ -1747,7 +1786,7 @@ export default function CyraDemo() {
   /* lib/schedule.js: plan reminders (phone only, off until she turns them on): the day before anything scheduled and, in
      pregnancy, when an unmarked roadmap item's usual time opens or is about to pass. Re-set whenever the list changes;
      off cancels them. Their words never name the item. */
-  const planList = useMemo(() => planReminders({ on: planRemind, appts, dueIso: stage === "preg" ? dueIso : "", stage, hm: NUDGE_TIME[quietHours] || null, nowMs: Date.now() }), [planRemind, appts, dueIso, stage, quietHours, todayIso]); // eslint-disable-line react-hooks/exhaustive-deps
+  const planList = useMemo(() => planReminders({ on: planRemind, appts: apptsFor(appts, stage), dueIso: stage === "preg" ? dueIso : "", stage, hm: NUDGE_TIME[quietHours] || null, nowMs: Date.now() }), [planRemind, appts, dueIso, stage, quietHours, todayIso]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!isNative() || !hydrated) return;
     schedulePlanReminders(planList).catch(() => {});
@@ -1757,7 +1796,7 @@ export default function CyraDemo() {
     if (!isNative()) return;
     setPlanRemind(true);
     // Her tap turns it on: ask for notification permission now, and say so plainly if it isn't given.
-    const list = planReminders({ on: true, appts, dueIso: stage === "preg" ? dueIso : "", stage, hm: NUDGE_TIME[quietHours] || null, nowMs: Date.now() });
+    const list = planReminders({ on: true, appts: apptsFor(appts, stage), dueIso: stage === "preg" ? dueIso : "", stage, hm: NUDGE_TIME[quietHours] || null, nowMs: Date.now() });
     (list.length ? schedulePlanReminders(list, { prompt: true }) : askNotifyPermission().then((ok) => ({ blocked: !ok })))
       .then((r) => { if (r.blocked) { setPlanRemind(false); ping(SCHED_COPY.remindBlocked); } else ping(SCHED_COPY.remindOn); }).catch(() => {});
   };
@@ -1862,7 +1901,7 @@ export default function CyraDemo() {
   /* ---- Milestones: clinical + usage. A pure function of a days array (the record it is given,
      not the state), so a save can be compared before and after; `milestones` is today's. ---- */
   const milestonesFor = (daysArr) => {
-    const di = daysArr === days ? ins : insights(daysArr, symIds);
+    const di = daysArr === days ? ins : insights(daysArr, symIds, new Date(), { cuts: endCuts });
     const ms = [];
     const total = stage === "preg" ? Object.keys(pregLog).length : di.checkins.length; // her own check-ins (days brought in from another app aren't tracking milestones)
     ms.push({ done: total >= 7, label: "First week tracked" });
@@ -1873,7 +1912,7 @@ export default function CyraDemo() {
       if (wearOn && wearData.length) ms.push({ done: !!(signals && Object.values(signals.ovulations).some((o) => o.status === "rise-seen")), label: "Temperature rise seen in a cycle" });
     }
     if (stage === "peri") {
-      const lastP = di.starts[di.starts.length - 1];
+      const lastP = di.startsNow[di.startsNow.length - 1];
       const monthsSince = lastP ? Math.floor((Date.now() - new Date(lastP + "T12:00:00")) / (30.44 * 86400000)) : null;
       ms.push({ done: di.variability != null && di.variability >= 7, label: "Cycles varying by 7+ days — a sign of the transition" });
       ms.push({ done: monthsSince != null && monthsSince >= 12, label: `12 months without a period — menopause${monthsSince != null ? ` · ${Math.min(12, monthsSince)} of 12` : ""}`, progress: monthsSince != null ? Math.min(1, monthsSince / 12) : 0 });
@@ -1940,8 +1979,10 @@ export default function CyraDemo() {
   })();
 
   // lib/schedule.js: done and skipped entries are no longer "upcoming"; a skipped one is never "past".
-  const upcoming = upcomingAppts(appts, todayIso);
-  const past = pastAppts(appts, todayIso);
+  // Outside Pregnancy the care roadmap's entries stay in the record but are never listed (lib/pregEnd.js apptsFor).
+  const shownAppts = apptsFor(appts, stage);
+  const upcoming = upcomingAppts(shownAppts, todayIso);
+  const past = pastAppts(shownAppts, todayIso);
   const daysUntil = (iso) => Math.round((new Date(iso + "T12:00:00") - new Date(todayIso + "T12:00:00")) / 86400000);
   const nextUp = [];
   // Trying to conceive with fertility signs shown (L7): the estimated fertile window leads Coming up while it is still ahead or under way.
@@ -1975,8 +2016,8 @@ export default function CyraDemo() {
   };
 
   /* ---------- on-device persistence ---------- */
-  const setters = { palIdx: setPalIdx, relationship: setRelationship, connLog: setConnLogRaw, cadence: setCadence, quietHours: setQuietHours, quickMode: setQuickMode, meds: setMedsRaw, medLog: setMedLogRaw, appts: setApptsRaw, planRemind: setPlanRemind, cycleRemind: (v) => setCycleRemind(cleanCycleRemind(v)), journal: setJournalRaw, wearSources: setWearSources, wearData: setWearData, acct: setAcct, research: setResearch, stage: setStage, stageName: setStageName, welcome: setWelcome, days: setDaysRaw, pregLog: setPregLogRaw, pulseQueue: setPulseQueue, pulseSent: setPulseSent, pulseLastSend: setPulseLastSend, pulseRev: setPulseRev, askAI: setAskAI, regAnswers: setRegAnswers, kickTally: (v) => setKickTally(cleanKickTally(v)), terraOff: (v) => setTerraOff(cleanTerraOff(v)), lastBackupAt: (v) => setLastBackupAt(typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null), reminders: (v) => { const rev = Number.isFinite(v?.rev) ? v.rev : 0; adoptedRemRev.current = rev; setReminders({ enabled: !!v?.enabled, status: "off", endpoint: typeof v?.endpoint === "string" ? v.endpoint : null, pending: cleanPending(v?.pending), rev }); }, pots: (v) => setPots(cleanPots(v)), installHint: (v) => setInstallHint((cur) => mergeInstallHint(cleanInstallHint(v), cur)), appearance: (v) => setAppearance(cleanAppearance(v)), uiStyle: (v) => setUiStyle(cleanStyle(v)), visitQuestions: (v) => setVisitQuestionsRaw(cleanQuestions(v)), uiLocale: (v) => setUiLocale(cleanLocale(v)), cycleFlags: (v) => setCycleFlags(cleanCycleFlags(v)), symPrefs: (v) => setSymPrefs(cleanSymPrefs(v)), fertSigns: (v) => setFertSigns(cleanFertPrefs(v)), modules: (v) => setModules(cleanModules(v)), homeTiles: (v) => setHomeTiles(cleanHomeTiles(v)), bodyLog: (v) => setBodyLogRaw(cleanBodyLog(v)), labs: (v) => setLabsRaw(cleanLabs(v)), bodyPrefs: (v) => setBodyPrefs(cleanBodyPrefs(v)), moodLog: (v) => setMoodLogRaw(cleanMoodLog(v)), practiceLog: (v) => setPracticeLog(cleanPracticeLog(v)), practiceFavs: (v) => setPracticeFavs(cleanPracticeFavs(v)), practiceHaptics: (v) => setPracticeHaptics(v === true), experiments: (v) => setExperimentsRaw(cleanExperiments(v)), aiPrefs: (v) => setAiPrefs(cleanAiPrefs(v)), aiChat: (v) => setAiChat(cleanAiChat(v)), aiWeekly: (v) => setAiWeekly(cleanAiWeekly(v)), cloudAccount: (v) => setCloudAccount(cleanCloudAccount(v)), homeStepSkip: (v) => setHomeStepSkip(v && typeof v.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.day) && typeof v.id === "string" ? { day: v.day, id: v.id } : null), exportLog: (v) => setExportLog(v && typeof v.month === "string" && /^\d{4}-\d{2}$/.test(v.month) && Number.isInteger(v.n) && v.n >= 0 ? { month: v.month, n: v.n } : null), nightSkips: (v) => setNightSkips(cleanNightSkips(v)), confirmations: (v) => setConfirmations(cleanConfirmations(v)), trackStats: (v) => setTrackStats(cleanTrackStats(v)), signin: (v) => setSignin((cur) => cur || cleanSignin(v)), devicesHint: (v) => setDevicesHint(cleanDevicesHint(v)), practiceVoice: (v) => setPracticeVoice(v === true), shopTapsOff: (v) => setShopTapsOff(v === true), shopTapsOn: (v) => setShopTapsOn(v === true), usageOn: (v) => setUsageOn(v === true), usageLastSend: (v) => setUsageLastSend(typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null), usageDays: (v) => setUsageDays(cleanUsageDays(v)), askCardOff: (v) => setAskCardOff(v === true), shopHint: (v) => setShopHint(cleanShopHint(v)), shopSaved: (v) => setShopSaved(cleanShopSaved(v)), trialStart: (v) => setTrialStart(cleanTrialStart(v)), guide: (v) => setGuide(cleanGuide(v)), partnerShare: (v) => setPartnerShare(cleanPartnerShare(v)), glucoseLog: (v) => setGlucoseLog(cleanGlucoseLog(v)), proChip: (v) => setProChip(cleanProChip(v)), shopCatalog: (v) => setShopCatalog(cleanShopCatalog(v)), promos: (v) => setPromos(cleanPromoCache(v)), promoHidden: (v) => setPromoHidden(cleanPromoHidden(v)), guestStart: (v) => setGuestStart(cleanGuestTime(v)), guestSeen: (v) => setGuestSeen(cleanGuestTime(v)), guestNote: (v) => setGuestNote(cleanGuestNote(v)), homeMore: (v) => setHomeMore(v === true), org: (v) => setOrg(cleanOrgRecord(v)) };
-  const values = { palIdx, relationship, connLog, cadence, quietHours, quickMode, meds, medLog, appts, planRemind, cycleRemind, journal, wearSources, wearData, acct, research, stage, stageName, welcome, days, pregLog, pulseQueue, pulseSent, pulseLastSend, pulseRev, askAI, regAnswers, reminders, terraOff, kickTally, pots, lastBackupAt, installHint, appearance, cycleFlags, symPrefs, fertSigns, exportLog, modules, homeTiles, homeStepSkip, bodyLog, labs, bodyPrefs, moodLog, practiceLog, practiceFavs, practiceHaptics, experiments, aiPrefs, aiChat, aiWeekly, cloudAccount, uiLocale, uiStyle, visitQuestions, nightSkips, confirmations, trackStats, signin, devicesHint, practiceVoice, shopTapsOff, askCardOff, shopHint, trialStart, guide, partnerShare, glucoseLog, proChip, shopCatalog, promos, promoHidden, guestStart, guestSeen, guestNote, homeMore, shopTapsOn, org, usageOn, usageLastSend, usageDays, shopSaved };
+  const setters = { pregEnd: (v) => setPregEnd(cleanPregEnd(v)), palIdx: setPalIdx, relationship: setRelationship, connLog: setConnLogRaw, cadence: setCadence, quietHours: setQuietHours, quickMode: setQuickMode, meds: setMedsRaw, medLog: setMedLogRaw, appts: setApptsRaw, planRemind: setPlanRemind, cycleRemind: (v) => setCycleRemind(cleanCycleRemind(v)), journal: setJournalRaw, wearSources: setWearSources, wearData: setWearData, acct: setAcct, research: setResearch, stage: setStage, stageName: setStageName, welcome: setWelcome, days: setDaysRaw, pregLog: setPregLogRaw, pulseQueue: setPulseQueue, pulseSent: setPulseSent, pulseLastSend: setPulseLastSend, pulseRev: setPulseRev, askAI: setAskAI, regAnswers: setRegAnswers, kickTally: (v) => setKickTally(cleanKickTally(v)), terraOff: (v) => setTerraOff(cleanTerraOff(v)), lastBackupAt: (v) => setLastBackupAt(typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null), reminders: (v) => { const rev = Number.isFinite(v?.rev) ? v.rev : 0; adoptedRemRev.current = rev; setReminders({ enabled: !!v?.enabled, status: "off", endpoint: typeof v?.endpoint === "string" ? v.endpoint : null, pending: cleanPending(v?.pending), rev }); }, pots: (v) => setPots(cleanPots(v)), installHint: (v) => setInstallHint((cur) => mergeInstallHint(cleanInstallHint(v), cur)), appearance: (v) => setAppearance(cleanAppearance(v)), uiStyle: (v) => setUiStyle(cleanStyle(v)), visitQuestions: (v) => setVisitQuestionsRaw(cleanQuestions(v)), uiLocale: (v) => setUiLocale(cleanLocale(v)), cycleFlags: (v) => setCycleFlags(cleanCycleFlags(v)), symPrefs: (v) => setSymPrefs(cleanSymPrefs(v)), fertSigns: (v) => setFertSigns(cleanFertPrefs(v)), modules: (v) => setModules(cleanModules(v)), homeTiles: (v) => setHomeTiles(cleanHomeTiles(v)), bodyLog: (v) => setBodyLogRaw(cleanBodyLog(v)), labs: (v) => setLabsRaw(cleanLabs(v)), bodyPrefs: (v) => setBodyPrefs(cleanBodyPrefs(v)), moodLog: (v) => setMoodLogRaw(cleanMoodLog(v)), practiceLog: (v) => setPracticeLog(cleanPracticeLog(v)), practiceFavs: (v) => setPracticeFavs(cleanPracticeFavs(v)), practiceHaptics: (v) => setPracticeHaptics(v === true), experiments: (v) => setExperimentsRaw(cleanExperiments(v)), aiPrefs: (v) => setAiPrefs(cleanAiPrefs(v)), aiChat: (v) => setAiChat(cleanAiChat(v)), aiWeekly: (v) => setAiWeekly(cleanAiWeekly(v)), cloudAccount: (v) => setCloudAccount(cleanCloudAccount(v)), homeStepSkip: (v) => setHomeStepSkip(v && typeof v.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.day) && typeof v.id === "string" ? { day: v.day, id: v.id } : null), exportLog: (v) => setExportLog(v && typeof v.month === "string" && /^\d{4}-\d{2}$/.test(v.month) && Number.isInteger(v.n) && v.n >= 0 ? { month: v.month, n: v.n } : null), nightSkips: (v) => setNightSkips(cleanNightSkips(v)), confirmations: (v) => setConfirmations(cleanConfirmations(v)), trackStats: (v) => setTrackStats(cleanTrackStats(v)), signin: (v) => setSignin((cur) => cur || cleanSignin(v)), devicesHint: (v) => setDevicesHint(cleanDevicesHint(v)), practiceVoice: (v) => setPracticeVoice(v === true), shopTapsOff: (v) => setShopTapsOff(v === true), shopTapsOn: (v) => setShopTapsOn(v === true), usageOn: (v) => setUsageOn(v === true), usageLastSend: (v) => setUsageLastSend(typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null), usageDays: (v) => setUsageDays(cleanUsageDays(v)), askCardOff: (v) => setAskCardOff(v === true), shopHint: (v) => setShopHint(cleanShopHint(v)), shopSaved: (v) => setShopSaved(cleanShopSaved(v)), trialStart: (v) => setTrialStart(cleanTrialStart(v)), guide: (v) => setGuide(cleanGuide(v)), partnerShare: (v) => setPartnerShare(cleanPartnerShare(v)), glucoseLog: (v) => setGlucoseLog(cleanGlucoseLog(v)), proChip: (v) => setProChip(cleanProChip(v)), shopCatalog: (v) => setShopCatalog(cleanShopCatalog(v)), promos: (v) => setPromos(cleanPromoCache(v)), promoHidden: (v) => setPromoHidden(cleanPromoHidden(v)), guestStart: (v) => setGuestStart(cleanGuestTime(v)), guestSeen: (v) => setGuestSeen(cleanGuestTime(v)), guestNote: (v) => setGuestNote(cleanGuestNote(v)), homeMore: (v) => setHomeMore(v === true), org: (v) => setOrg(cleanOrgRecord(v)) };
+  const values = { pregEnd, palIdx, relationship, connLog, cadence, quietHours, quickMode, meds, medLog, appts, planRemind, cycleRemind, journal, wearSources, wearData, acct, research, stage, stageName, welcome, days, pregLog, pulseQueue, pulseSent, pulseLastSend, pulseRev, askAI, regAnswers, reminders, terraOff, kickTally, pots, lastBackupAt, installHint, appearance, cycleFlags, symPrefs, fertSigns, exportLog, modules, homeTiles, homeStepSkip, bodyLog, labs, bodyPrefs, moodLog, practiceLog, practiceFavs, practiceHaptics, experiments, aiPrefs, aiChat, aiWeekly, cloudAccount, uiLocale, uiStyle, visitQuestions, nightSkips, confirmations, trackStats, signin, devicesHint, practiceVoice, shopTapsOff, askCardOff, shopHint, trialStart, guide, partnerShare, glucoseLog, proChip, shopCatalog, promos, promoHidden, guestStart, guestSeen, guestNote, homeMore, shopTapsOn, org, usageOn, usageLastSend, usageDays, shopSaved };
   const valuesRef = useRef(values); valuesRef.current = values;
   const stored = (k) => (k === "reminders" ? { enabled: !!reminders.enabled, endpoint: reminders.endpoint || null, pending: cleanPending(reminders.pending), rev: reminders.rev || 0 } : values[k]);
   const snapshot = () => ({ v: RECORD_VERSION, savedAt: new Date().toISOString(), phase: "app", ...Object.fromEntries(PERSISTED.map((k) => [k, stored(k)])) });
@@ -2358,7 +2399,7 @@ export default function CyraDemo() {
     // The fast log's second half is restored literally (calm R4): a backup without it clears it here.
     const restoredBody = { bodyLog: cleanBodyLog(saved.bodyLog), labs: cleanLabs(saved.labs), bodyPrefs: cleanBodyPrefs(saved.bodyPrefs) };
     // The Mind tab is restored literally too (calm R5): a backup without it clears it here.
-    Object.assign(restoredBody, { moodLog: cleanMoodLog(saved.moodLog), practiceLog: cleanPracticeLog(saved.practiceLog), practiceFavs: cleanPracticeFavs(saved.practiceFavs), shopSaved: cleanShopSaved(saved.shopSaved) });
+    Object.assign(restoredBody, { moodLog: cleanMoodLog(saved.moodLog), practiceLog: cleanPracticeLog(saved.practiceLog), practiceFavs: cleanPracticeFavs(saved.practiceFavs), shopSaved: cleanShopSaved(saved.shopSaved), pregEnd: cleanPregEnd(saved.pregEnd) });
     // So is the weekly review's experiment (calm R6).
     restoredBody.experiments = cleanExperiments(saved.experiments);
     // And her questions for the visit report: a backup without them clears them here.
@@ -3103,7 +3144,15 @@ export default function CyraDemo() {
   const installOffer = offersInstall({ mode: installMode, stored: recordInIdb }) ? { mode: installMode, onInstall: () => installNow("settings") } : null;
   const fertRow = stage === "periods" ? { on: fertOn, setOn: setFertOn, ttc, privacy: fertPrivacy } : null;
   /* Settings (calm R7): the sheet (header sliders button, every tab but You) and the You page's cards take the same props. */
+  const changeStageRef = { current: null };
+  const openPregEnd = () => { setShowSettings(false); setEndStep("confirm"); };
+  const endSheet = endStep && (
+    <PregEndSheet key={endStep} step={endStep} todayIso={todayIso} ownAppts={appts.some((a) => a && !a.plan)} quiet={endQuiet} stageName={stageName} pregLog={pregLog} labels={GSYM}
+      onConfirm={endPregNow} onChoose={chooseAfterEnd} onLater={() => { ping(END_COPY.saidLater); closeEndSheet(); }} onMore={() => changeStageRef.current?.()} onUndo={undoPregEnd}
+      onHide={() => { setPregEnd(hideEnd); ping(END_COPY.saidHide); closeEndSheet(); }} onClose={closeEndSheet} />
+  );
   const settingsProps = {
+    onPregEnd: stage === "preg" ? openPregEnd : null,
     cycleRemindRow: !(cycleOffered.period || cycleOffered.fertile || cycleOffered.pill) ? null : (hideLab) => <CycleRemindersBody hideLab={hideLab} prefs={cycleRemind} offered={cycleOffered} phone={isNative()} hasPred={!!pred} onChange={changeCycleRemind} />,
     regAnswers, onAnswer: setAnswer, daysLogged, lastBackupAt, todayIso, triggerRef: settingsBtnRef, cadence, setCadence, quietHours, setQuietHours, quickMode, setQuickMode, setShowSettings, ping,
     storageDriver, onExport: exportBackup, onImport: importBackup, onWipe: wipeDevice, keepsWeekNote, reminders, reminderSupport: reminderSupport(), onReminders: (on) => applyReminders(on),
@@ -3123,7 +3172,8 @@ export default function CyraDemo() {
           {updateRow}
         </header>
         {settingsSheet}
-        <IntakeScreen org={orgUi} acct={acct} ob={ob} setOb={setOb} obBusy={obBusy} setObBusy={setObBusy} setStage={chooseStage} setStageName={setStageName} setWelcome={setWelcome} setAppTab={setAppTab} setPregTab={setPregTab} finishOnboarding={finishOnboarding} />
+        <IntakeScreen org={orgUi} acct={acct} ob={ob} setOb={setOb} obBusy={obBusy} setObBusy={setObBusy} setStage={chooseStage} setStageName={setStageName} setWelcome={setWelcome} setAppTab={setAppTab} setPregTab={setPregTab} finishOnboarding={finishOnboarding} onPregEnd={leftPreg || regAnswers?.dueDate ? openPregEnd : null} />
+        {endSheet}
       </Shell>
     );
   }
@@ -3132,7 +3182,7 @@ export default function CyraDemo() {
      rows, no hint, day card once a day is tapped), once 3 days are logged. */
   const sixty = stage === "preg" ? null : windowDays(ins.sorted, symIds, todayIso, 60, scoreScale);
   // calm R3: Home's preview is word-based (no 0–100 axis); the full chart stays in Patterns.
-  const patternsCard = sixty ? <HomePatterns days={sixty} ids={symIds} labels={symMap} starts={isMeno ? [] : ins.starts} curLen={pred?.center || 28} onMore={() => goTab("patterns")} /> : null;
+  const patternsCard = sixty ? <HomePatterns days={sixty} ids={symIds} labels={symMap} starts={isMeno ? [] : ins.startsNow} curLen={pred?.center || 28} onMore={() => goTab("patterns")} /> : null;
   /* POTS tools open as a page under the current tab (potsOpen): the tab bar stays, with the
      current tab still selected, and a Back button at the top of the page returns to it. */
   const potsPage = potsOpen && potsTab && !shopPage;
@@ -3156,7 +3206,7 @@ export default function CyraDemo() {
   const askNow = askCard({ flag: FEATURES.ai, server: hasServer(), serverAi: aiState, guest: guest === "in", canChat: can("aiChat", planLive), chatOn: aiPrefs.chat, canEvidence: can("aiEvidence", planLive) });
   const askTo = (kind, text) => { setAskSeed({ kind, text, n: Date.now() }); pendingFocus.current = [kind === "chat" ? "#ai-chat-q" : "#ai-evidence-q", ".viewpanel main h1"]; showView("ask", { head: true }); };
   const openYouAi = () => showView("youai", { head: true }); // You → Solia Health's AI, its own page
-  const weeklyShown = can("aiPatternReports", planLive) && FEATURES.ai && hasServer() && aiPrefs.weekly && aiWeekly?.writeup ? aiWeekly : null;
+  const weeklyShown = can("aiPatternReports", planLive) && FEATURES.ai && hasServer() && aiPrefs.weekly && aiWeeklyNow?.writeup ? aiWeeklyNow : null;
   const homeView = (
     <HomeScreen
       onAddDue={openDueDate}
@@ -3166,12 +3216,12 @@ export default function CyraDemo() {
       aiWriteUp={weeklyShown ? <WriteUpHomeCard last={weeklyShown} onOpen={() => { pendingFocus.current = ["#ai-writeup .aiout", ".viewpanel main h1"]; showView("patterns", { head: true }); }} /> : null}
       guest={guest === "in" && guestNoteNow ? { line: GUEST_COPY.line(guestWhen, TRIAL_GATE), story: null, createLabel: GUEST_COPY.create, hideLabel: GUEST_COPY.hide, onCreate: () => setCreateOpen(true), onHide: () => { setGuestNoteNow(false); ping(GUEST_COPY.hidden); } } : null}
       acct={acct} stage={stage} stageName={stageName} goTab={goTab}
-      hero={heroModel({ stage, isMeno, pred, predWhy, pregWeek, tri, dueDate, lastPeriodIso: isMeno ? lastPeriodDay(ins.sorted) : null, todayIso, pcosOn: pcosHere, wearHere: SOURCES_HERE })}
+      hero={heroModel({ stage, isMeno, pred, predWhy, pregWeek, tri, dueDate, lastPeriodIso: isMeno ? lastPeriodDay(ins.sorted) : null, todayIso, pcosOn: pcosHere, wearHere: SOURCES_HERE, quiet: endQuiet })}
       wheel={homeWheel ? { model: homeWheel, lines: wheelLines(homeWheel, pred), onOpenDay: (iso) => { setSelDay(iso); goTab("cal"); } } : null}
       ttc={!!ttc} more={homeMore} setMore={setHomeMore} announcement={appCfg?.announcement || null}
       tiles={homeTileIds.map((id) => ({ ...TILE_CATALOG.find((t) => t.id === id), logged: tileLogged(id, tileCtx) }))} onTile={(id) => pickLog(id)}
       tilePicker={{ choices: TILE_CATALOG.filter((t) => tileAvail.includes(t.id)), chosen: homeTileIds, custom: homeTiles != null, set: (ids) => setHomeTiles(ids == null ? null : cleanHomeTiles(ids)) }}
-      step={homeStepSkip && homeStepSkip.day === todayIso ? null : gettingStarted(guide, { startIso: trialStart || todayIso, todayIso, preg: stage === "preg", meno: isMeno, logged: ins.checkins.length > 0 || Object.keys(pregLog || {}).length > 0, periodKnown: days.some((d) => d && d.period) || !!(regAnswers && regAnswers.lastPeriod), practiced: Array.isArray(practiceLog) && practiceLog.length > 0, backedUp: !!lastBackupAt }) || (stage !== "preg" && experimentStep(experiments, todayIso)) || smallStep({ stage, entry: todayEntryNow, pcosOn: pcosHere, todayIso, skip: homeStepSkip })}
+      step={homeStepSkip && homeStepSkip.day === todayIso ? null : gettingStarted(guide, { startIso: trialStart || todayIso, todayIso, preg: stage === "preg", meno: isMeno, logged: ins.checkins.length > 0 || Object.keys(pregLog || {}).length > 0, periodKnown: days.some((d) => d && d.period) || !!(regAnswers && regAnswers.lastPeriod) || endCuts.length > 0, practiced: Array.isArray(practiceLog) && practiceLog.length > 0, backedUp: !!lastBackupAt }) || (stage !== "preg" && experimentStep(experiments, todayIso)) || smallStep({ stage, entry: todayEntryNow, pcosOn: pcosHere, todayIso, skip: homeStepSkip })}
       onStep={(a) => { if (a.hideGuide) { setGuide((g) => ({ ...cleanGuide(g), off: true })); ping("Getting started is hidden. You can bring it back in You → App settings."); return; } if (a.view) { showView(a.view); return; } if (a.exp) { setExperiments((s) => markDay(s, todayIso, a.exp === "done")); ping(a.exp === "done" ? "Ticked for today" : "Unticked for today"); focusSel([".stepcard .stepgo"]); } else if (a.practice) setPracticeOpen({ id: a.practice, need: null }); else if (a.log) pickLog(a.log); else if (a.go) goTab(a.go); else if (a.open === "appts") setShowAppts(true); }}
       onSkipStep={() => { const st = (stage !== "preg" && experimentStep(experiments, todayIso)) || smallStep({ stage, entry: todayEntryNow, pcosOn: pcosHere, todayIso }); setHomeStepSkip({ day: todayIso, id: st ? st.id : "" }); ping("Okay, not today"); }}
       bodyRail={bodySteps({ entry: todayEntryNow, moveCount: tileCtx.moveCount, moveMin: potsMoves ? 0 : moveToday.min, preg: stage === "preg", sleepH: tileCtx.sleepH, auto: autoModel && autoModel.fresh ? { confirmed: autoModel.confirmed } : null })}
@@ -3212,8 +3262,8 @@ export default function CyraDemo() {
     <PotsScreen onBack={() => setPotsOpen(false)} pots={pots} setPots={setPotsLog} locked={!potsOk} potsSec={potsSec} setPotsSec={setPotsSec} shows={POTS_SHOWS} preg={stage === "preg"} storageDriver={storageDriver}
       sections={potsOk ? {
         today: <PotsToday pots={pots} setPots={setPotsLog} day={potsDay} todayIso={todayIso} setDay={setPotsDate} ping={ping} stage={stage} stageName={stageName} checkin={entryOn(potsDay)} symMap={stage === "preg" ? GSYM : symMap} conditions={potsConditions} onStandTest={() => { setPotsSec("stand"); setPotsFocus("stand"); }} onReport={() => setPotsSec("report")} storageDriver={storageDriver} syncDay={syncDay} />,
-        report: <PotsReport pots={pots} setPots={setPotsLog} stage={stage} stageName={stageName} todayIso={todayIso} ping={ping} firstName={firstName} checkin={potsCheckin} checkinLabels={stage === "preg" ? GSYM : symMap} starts={ins.starts} locale={typeof navigator !== "undefined" ? navigator.language : "en-US"} onHandoff={holdLock} />,
-        patterns: <PotsPatterns pots={pots} stage={stage} stageName={stageName} todayIso={todayIso} starts={ins.starts} checkin={potsCheckin} wearData={wearOn ? wearData : NO_ROWS} connected={wearOn ? potsWearConnected : NO_ROWS} />,
+        report: <PotsReport pots={pots} setPots={setPotsLog} stage={stage} stageName={stageName} todayIso={todayIso} ping={ping} firstName={firstName} checkin={potsCheckin} checkinLabels={stage === "preg" ? GSYM : symMap} starts={ins.startsNow} locale={typeof navigator !== "undefined" ? navigator.language : "en-US"} onHandoff={holdLock} />,
+        patterns: <PotsPatterns pots={pots} stage={stage} stageName={stageName} todayIso={todayIso} starts={ins.startsNow} checkin={potsCheckin} wearData={wearOn ? wearData : NO_ROWS} connected={wearOn ? potsWearConnected : NO_ROWS} />,
         stand: <StandSection pots={pots} setPots={setPotsLog} stage={stage} todayIso={todayIso} ping={ping} running={potsRun} focus={potsFocus === "stand"} onFocused={potsFocused} cyc={potsCyc}
           onStart={() => setPotsRun({ kind: "test", id: null, phase: "safety", phaseStart: Date.now(), standAt: null, done: [], interrupt: null })} />,
         move: <MovePlan pots={pots} setPots={setPotsLog} stage={stage} todayIso={todayIso} ping={ping} focus={potsFocus === "move"} onFocused={potsFocused}
@@ -3243,7 +3293,8 @@ export default function CyraDemo() {
     );
   }
   /* You (calm R2): her stage (the "· change" button moved here from the header), Settings, modules, the care shelf. */
-  const changeStage = () => { setPots(resetPregClearance); setStage(null); setOb({ step: 0, preg: null, age: null, per: null, vms: null }); setWelcome(""); };
+  const changeStage = () => { if (endQuiet && endStep == null) { setEndStep("after"); return; } setEndStep(null); setLeftPreg(stage === "preg"); setPots(resetPregClearance); setStage(null); setOb({ step: 0, preg: null, age: null, per: null, vms: null }); setWelcome(""); };
+  changeStageRef.current = changeStage;
   const modRows = modulesFor(stage, stageName).map((m) => (m.id === "pots"
     ? { id: "pots", name: m.name, short: m.short, on: potsTab }
     : { id: m.id, name: m.name, short: m.short, on: isModuleOn({ modules }, m.id), onToggle: () => { const on = !isModuleOn({ modules }, m.id); setModules((cur) => setModuleOn({ modules: cur }, m.id, on, { day: todayIso }).modules); ping(on ? `${m.name} module on` : `${m.name} module off. What you logged is kept`); } }));
@@ -3356,7 +3407,7 @@ export default function CyraDemo() {
   };
   const summaryNow = () => buildSummary({
     stage, stageName, entries: stage === "preg" ? Object.entries(pregLog || {}).map(([date, e]) => ({ ...e, date })) : ins.sorted,
-    bodyLog, moodLog, labs, includeLabs: aiPrefs.labs, pcosOn: pcosHere, experiments, todayIso,
+    bodyLog, moodLog, labs, includeLabs: aiPrefs.labs, pcosOn: pcosHere, experiments, todayIso, cuts: endCuts,
   });
   const setAiPref = (k, on) => {
     setAiPrefs((p) => cleanAiPrefs({ ...p, [k]: on }));
@@ -3376,7 +3427,7 @@ export default function CyraDemo() {
     if (guest === "in") { setAiNote((n) => ({ ...n, [kind]: GUEST_COPY.ai })); return; }
     const s = summaryNow();
     if (checkSummary(s).length) { setAiNote((n) => ({ ...n, [kind]: AI_COPY.refused })); return; }
-    setAiSendOpen({ kind, body: kind === "chat" ? chatBody({ summary: s, question, history: aiChat }) : weeklyBody(s), lines: summaryLines(s), then });
+    setAiSendOpen({ kind, body: kind === "chat" ? chatBody({ summary: s, question, history: aiChatNow }) : weeklyBody(s), lines: summaryLines(s), then });
   };
   const sendAi = async () => {
     const o = aiSendOpen;
@@ -3469,8 +3520,8 @@ export default function CyraDemo() {
     const body = bodyRing(sixty || []), mind = mindRing(moodLog, todayIso);
     // Pro "What's affecting me" (lib/affecting.js): built only with Pro, so the locked card never reads her log
     const insightsPro = can("insightsPlus", planLive);
-    const affect = insightsPro ? affectingModel({ entries: ins.sorted, ids: symIds, labels: symMap, stage, stageName, todayIso, moodLog, bodyLog, meds, medLog, pcosOn: pcosHere }) : null;
-    const hero = heroModel({ stage, isMeno, pred, predWhy, todayIso, lastPeriodIso: isMeno ? lastPeriodDay(ins.sorted) : null, pcosOn: pcosHere });
+    const affect = insightsPro ? affectingModel({ entries: ins.sorted, ids: symIds, labels: symMap, stage, stageName, todayIso, moodLog, bodyLog, meds, medLog, pcosOn: pcosHere, cuts: endCuts }) : null;
+    const hero = heroModel({ stage, isMeno, pred, predWhy, todayIso, lastPeriodIso: isMeno ? lastPeriodDay(ins.sorted) : null, pcosOn: pcosHere, quiet: endQuiet });
     const cycleLine = hero.kind === "cycle" ? `${hero.center.toLowerCase()} of this cycle, counted from your last logged period start.` : hero.kind === "meno" ? `${hero.center} ${hero.sub}.` : null;
     return (
       <PatternsScreen ins={ins} symIds={symIds} symMap={symMap} scoreScale={scoreScale} isMeno={isMeno} todayIso={todayIso} potsOn={potsTab && potsOk} popIso={justSaved}
@@ -3484,8 +3535,8 @@ export default function CyraDemo() {
         onPractice={(id) => openPractice(id)} onPro={() => setProOpen(true)}
         aiEvidence={evidenceCard("ai-evidence-p")}
         affecting={<AffectingCard pro={insightsPro} model={affect} onPro={() => setProOpen(true)} />}
-        aiWriteUp={offer.weekly && aiPrefs.weekly ? <WriteUpCard status={online ? aiState : "offline"} last={aiWeekly} busy={aiBusy === "weekly"} note={aiNote.weekly} left={aiLeft.weekly ? AI_COPY.leftWeekly(aiLeft.weekly) : null} onCheck={checkAi} onPrepare={() => prepareAi("weekly")} /> : null}
-        aiWriteUpFirst={!!aiWeekly?.writeup}
+        aiWriteUp={offer.weekly && aiPrefs.weekly ? <WriteUpCard status={online ? aiState : "offline"} last={aiWeeklyNow} busy={aiBusy === "weekly"} note={aiNote.weekly} left={aiLeft.weekly ? AI_COPY.leftWeekly(aiLeft.weekly) : null} onCheck={checkAi} onPrepare={() => prepareAi("weekly")} /> : null}
+        aiWriteUpFirst={!!aiWeeklyNow?.writeup}
         historyLabel={isMeno ? "Calendar" : "History"}
         onHistory={() => showView(isMeno ? "cal" : "cycles")}
         onReport={(pdf) => { pendingFocus.current = pdf ? ["button.route.primary", ".viewpanel main h1"] : [".viewpanel main h1"]; showView("report", { head: true }); }} />
@@ -3508,8 +3559,11 @@ export default function CyraDemo() {
      build's allow-list. The contextual links open the sheet on one category. */
   const shopNow = shopFor(SHOP_LIVE ? shopCatalog : null, { apiBase: API_BASE, affiliates: AFFILIATES, images: SHOP_IMAGES, signed: SHOP_REVIEWED.signed });
   // 2026-11-19 (lib/shopTaps.js): the anonymous tap count; only in a build with a server and the shop, and only while her switch is on.
+  const shopCats = shopCategories({ stage, ttc, pcos: pcosHere, glucose: glucoseOn });
+  // After a pregnancy ended: no pregnancy or fertility products, saved ones included, until she is trying to conceive or pregnant.
+  const shopShown = shopQuiet(pregEnd, { stage, ttc }) ? quietShop({ categories: shopCats, items: shopNow.items, allow: orgUi.partnerIds || null }) : { categories: shopCats, allow: orgUi.partnerIds || null };
   const shopTapsNow = tapsOn({ live: SHOP_LIVE, on: shopTapsOn });
-  const shopProps = { shop: shopNow, live: shopNow.source === "live", taps: shopTapsNow, tapsAsk: SHOP_LIVE ? { on: shopTapsOn, set: (on) => { setShopTapsOn(on); ping(on ? FLOW_COPY.shopTapsOnSaid : FLOW_COPY.shopTapsOffSaid); } } : null, onTap: (id) => { sendShopTap(id, { live: SHOP_LIVE, on: shopTapsOn, base: API_BASE }); }, categories: shopCategories({ stage, ttc, pcos: pcosHere, glucose: glucoseOn }), allow: orgUi.partnerIds || null };
+  const shopProps = { shop: shopNow, live: shopNow.source === "live", taps: shopTapsNow, tapsAsk: SHOP_LIVE ? { on: shopTapsOn, set: (on) => { setShopTapsOn(on); ping(on ? FLOW_COPY.shopTapsOnSaid : FLOW_COPY.shopTapsOffSaid); } } : null, onTap: (id) => { sendShopTap(id, { live: SHOP_LIVE, on: shopTapsOn, base: API_BASE }); }, categories: shopShown.categories, allow: shopShown.allow };
   const shopCtx = FEATURES.shop ? { openCategory: (c) => openShop(c) } : null;
   const closeShop = () => {
     const back = shopFrom.current; shopFrom.current = null;
@@ -3528,7 +3582,7 @@ export default function CyraDemo() {
   const youView = (
     <YouScreen orgCard={hasServer() ? <OrgCard org={org} onJoin={joinByCode} onLeave={leaveOrgNow} /> : null} page={isYouPage(curTab) ? curTab : null} onOpenPage={(v) => showView(v, { head: true })} onBack={backYou} planLabel={planNow.label} planKey={planNow.key}
       voice={voiceSupported() ? { on: practiceVoice, set: (on) => { setPracticeVoice(on === true); ping(on ? "Voice guide on" : "Voice guide off"); } } : null}
-      onTour={() => { setGuide(replayGuide(todayIso)); setHomeStepSkip(null); goTab("home"); ping("Getting started is back on Home, and each screen will show its tip again."); }} trial={{ gateOn: TRIAL_GATE && !proOwnedNow, line: trialNow }} acct={acct} stage={stage} stageName={stageName} onChangeStage={changeStage} modules={modRows} sp={settingsProps}
+      onTour={() => { setGuide(replayGuide(todayIso)); setHomeStepSkip(null); goTab("home"); ping("Getting started is back on Home, and each screen will show its tip again."); }} trial={{ gateOn: TRIAL_GATE && !proOwnedNow, line: trialNow }} acct={acct} stage={stage} stageName={stageName} onChangeStage={changeStage} pregEnd={{ mode: stage === "preg" ? "offer" : pregEnd?.open && !pregEnd.open.hidden ? "after" : null, quiet: endQuiet, onOpen: () => setEndStep(stage === "preg" ? "confirm" : "after") }} modules={modRows} sp={settingsProps}
       pots={{ pots, onOn: potsOn, onOff: potsOff }} fertRow={fertRow} install={installOffer} planUnlocked={proOn} previewPro={DEV_FLAGS.proPreview === true} proOwned={proOwnedNow} storeReady={STORE.available} onPro={() => setProOpen(true)}
       ai={{ available: aiAvailable, on: askAI, set: setAskAI, askPro: askAiPro, aiWaiting: aiWaitsForPayment(planLive), offer, prefs: aiPrefs, setPref: setAiPref }} onRestore={onRestore} storeLine={store.line || (isNative() ? null : webPriceLine(webRefs(appCfg)))} refs={webRefs(appCfg)} language={pickerShown() ? { value: uiLocale, options: availableLocales(), set: (v) => setUiLocale(cleanLocale(v)) } : null}
       guest={guest === "in" ? { youLine: GUEST_COPY.youLine(guestNear({ start: guestStart, now: guestClock, seen: guestSeen }) ? guestWhen : null), story: guestStoryNow, createLabel: GUEST_COPY.create, onCreate: () => setCreateOpen(true) } : null}
@@ -3547,12 +3601,12 @@ export default function CyraDemo() {
     const stripNow = moodStrip(moodLog, [], todayIso, 35);
     const connDays = Object.keys(connLog || {}).sort();
     return (
-    <JourneyScreen rows={moodByCycle(moodLog, stage === "preg" || isMeno ? [] : ins.starts || [], todayIso)} enough={stripNow.filter((d) => d.mood != null).length >= STRIP_MIN} sentence={stripSentence(stripNow, EMPTY_LINE)}
+    <JourneyScreen rows={moodByCycle(moodLog, stage === "preg" || isMeno ? [] : ins.startsNow || [], todayIso)} enough={stripNow.filter((d) => d.mood != null).length >= STRIP_MIN} sentence={stripSentence(stripNow, EMPTY_LINE)}
       journal={journal} jDraft={jDraft} setJDraft={setJDraft} fmt={fmt}
       onJournal={(t) => { const more = !!journal[todayIso]; setJournal((j) => ({ ...j, [todayIso]: j[todayIso] ? `${j[todayIso]}\n\n${t}` : t })); setJDraft(""); ping(more ? "Added to today's journal" : "Saved to your journal"); }}
       conn={{ line: connDays.length ? `Last logged ${fmt(connDays[connDays.length - 1])}. Private, on this device.` : "How connected you feel, not just sex. Private, on this device." }}
       onConnect={() => showView("connect", { head: true })}
-      chat={offer.chat && aiPrefs.chat ? <ChatCard status={aiState} online={online} chat={aiChat} busy={aiBusy === "chat"} note={aiNote.chat} left={aiLeft.chat ? AI_COPY.leftChat(aiLeft.chat) : null} onCheck={checkAi} onPrepare={(q, clear) => prepareAi("chat", q, clear)} onClear={() => { setAiChat([]); ping("Chat cleared from this device"); }} seed={askSeed?.kind === "chat" ? askSeed : null} onSeeded={() => setAskSeed(null)} /> : null}
+      chat={offer.chat && aiPrefs.chat ? <ChatCard status={aiState} online={online} chat={aiChatNow} busy={aiBusy === "chat"} note={aiNote.chat} left={aiLeft.chat ? AI_COPY.leftChat(aiLeft.chat) : null} onCheck={checkAi} onPrepare={(q, clear) => prepareAi("chat", q, clear)} onClear={() => { setAiChat([]); ping("Chat cleared from this device"); }} seed={askSeed?.kind === "chat" ? askSeed : null} onSeeded={() => setAskSeed(null)} /> : null}
       evidence={evidenceCard("ai-evidence", askSeed?.kind === "evidence" ? askSeed : null)}
       ask={<AskScreen embedded org={orgUi} stage={stage} askQ={askQ} setAskQ={setAskQ} runAsk={runAsk} askBusy={askBusy} askOut={askOut} askAI={askAI} setAskAI={setAskAI} aiAvailable={aiAvailable} aiPro={askAiPro} aiWaiting={aiWaitsForPayment(planLive)} onPro={() => setProOpen(true)} potsOn={potsTab && potsOk} ping={ping} />} />
     );
@@ -3664,6 +3718,7 @@ export default function CyraDemo() {
         <FeedbackSheet kind={feedbackKind} build={BUILD_STAMP} platform={isNative() ? platform() : "web"} language={getLocale()} account={signin ? { email: signin.email } : null} onClose={() => setFeedbackKind(null)}
           onSend={async (payload) => { const r = await sendFeedback(payload, { base: API_BASE, token: signin?.token || null }); if (r.ok) { setFeedbackKind(null); ping(FEEDBACK_COPY.sent[payload.kind]); } return r; }} />
       )}
+      {endSheet}
       {partnerOpen && partnerShown && <PartnerSheet prefs={partnerShare} setPrefs={setPartnerPrefs} pred={pred} ttc={ttc} phone={isNative()} onShare={sharePartner} onClose={() => setPartnerOpen(false)} />}
       {learnOpen && <LearnSheet id={learnOpen} onClose={() => setLearnOpen(null)} />}
       {orgOffer && orgOffer.slug !== orgId && <OrgJoinSheet offer={orgOffer} onJoin={joinOffered} onClose={() => setOrgOffer(null)} />}

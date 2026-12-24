@@ -34,7 +34,7 @@ export default function PatternsScreen({
   const [share, setShare] = useState(false);
   const days = windowDays(ins.sorted, symIds, todayIso, 60, scoreScale);
   const logged = days.filter((d) => d.e).length;
-  const starts = isMeno ? [] : ins.starts || [];
+  const starts = isMeno ? [] : ins.startsNow || ins.starts || [];
   const shown = all ? cards : cards.slice(0, CARDS_SHOWN);
   const srcFor = (c) => (c.detail.src ? sourcesOf(MODULES.pcos, c.detail.src) : []);
   const review = weekly && <WeeklyReview m={weekly} onStart={onStart} onSkip={onSkip} onPractice={onPractice} onPro={onPro} />;
@@ -109,7 +109,7 @@ export default function PatternsScreen({
       {/* Your trends (spec §6.2b): one line chart at a time for sleep hours, pain, basal temperature and wearable readings. */}
       <Trends topics={trends} />
       {/* Trying to conceive with fertility signs shown (L7): this cycle's signs, an observation only. */}
-      {fert && <FertilitySummary days={ins.sorted} starts={ins.starts} todayIso={todayIso} unit={fert.unit} onLog={() => onGo("today")} />}
+      {fert && <FertilitySummary days={ins.sorted} starts={ins.startsNow || ins.starts} todayIso={todayIso} unit={fert.unit} onLog={() => onGo("today")} />}
 
       {logged >= 3 && checked.length > 0 && (
         <div className="plaincard findhow">

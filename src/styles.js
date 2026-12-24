@@ -2269,6 +2269,17 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .feelwords { min-height:44px; font-size:var(--fs-sm); margin-top:4px; }
 .feelwords-g { margin:12px 0 0; } .feelwords-list { margin:6px 0 0; }
 .feelword { padding:8px 0; border-top:var(--rule); } .feelword dt { font-weight:700; font-size:16px; } .feelword dd { margin:2px 0 0; font-size:16px; line-height:1.5; color:var(--soft); }
+/* My pregnancy has ended (spec §3.5q): plain text on the sheet, a soft tinted safety line; no picture, no motion. */
+.pregendsheet p { font-size:var(--fs-md); line-height:1.5; margin:0 0 10px; color:var(--ink); } .pregendsheet p.rfoot { font-size:var(--fs-sm); color:var(--soft); } .pregendsheet p.section-lab { margin-top:16px; }
+.pregendsheet ul.pelist { margin:0 0 14px; padding-left:20px; font-size:var(--fs-md); line-height:1.5; color:var(--ink); } .pelist li + li { margin-top:4px; }
+.peopts { margin-bottom:6px; } .peopts .obopt { min-height:56px; display:grid; gap:2px; } .peopts .obopt b { font-size:16px; } .peopts .obopt span { font-size:var(--fs-sm); color:var(--soft); }
+.pregendsheet .pecare { background:color-mix(in srgb, var(--primary) 10%, var(--card)); border-radius:var(--r-inner); padding:12px 14px; margin:14px 0 8px; }
+.pesupport { margin:0 0 16px; } .pecancel { width:100%; margin-top:10px; } .pregendsheet .linkbtn, .pregendlink { min-height:44px; }
+.pregendsheet ul.pelines, .pregendsheet ul.peentries { list-style:none; margin:0 0 8px; padding:0; } .pregendsheet .ghostbtn + .rfoot { margin-top:10px; }
+.pelines li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 0; color:var(--ink); } .pelines li + li, .peentries li + li { border-top:1px solid var(--line); }
+.pelines li > span { display:grid; gap:1px; font-size:var(--fs-md); } .pelines li > span span { font-size:var(--fs-sm); color:var(--soft); }
+.petel { flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; font-weight:700; font-size:16px; color:var(--primary-text); text-decoration:underline; text-underline-offset:3px; }
+.peentries li { display:grid; gap:2px; padding:9px 0; font-size:var(--fs-md); color:var(--ink); overflow-wrap:anywhere; } .peentries li span { color:var(--soft); }
 .partnerpicks { display:grid; gap:8px; margin:6px 0 12px; }
 .partnerpicks .consentopt { min-height:48px; font-size:16px; } .partnerpicks .consentopt:disabled { opacity:.6; cursor:not-allowed; }
 .partnersheet textarea.inp { width:100%; font-size:16px; resize:vertical; }

@@ -23,7 +23,7 @@
    - Her name only when she ticks "Include my name" (default off); notes only when ticked.
    - Every printed character is WinAnsi (pdf.js winAnsi); the Report screen warns when something would print as "?". */
 import { cycleStats, periodLine } from "./cycleStats.js";
-import { cycleStarts, cycleSpans, daysBetween, isExcluded, isRoughNight, isImported, addDays } from "./engine.js";
+import { cycleStarts, cycleSpans, daysBetween, isExcluded, isRoughNight, isImported, addDays, crossesCut } from "./engine.js";
 import { ALL_SYM, GSYM } from "./constants.js";
 import { LAB_KINDS, labText, cleanBodyLog, cleanLabs } from "./bodylog.js";
 import { cleanMoodLog, moodLabel } from "./mind.js";
@@ -74,14 +74,14 @@ export { cleanQuestions, addQuestion, removeQuestion, QUESTIONS_MAX, QUESTION_LE
 export const lifeStage = (stage, stageName) => (stage === "preg" ? "Pregnancy" : stage === "peri" ? (stageName === "Menopause" ? "Menopause" : "Perimenopause") : stageName === "Trying to Conceive" ? "Trying to conceive" : "My Cycle");
 const bucketOf = (cd) => CD_BUCKETS.findIndex(([a, b]) => cd >= a && cd <= b);
 
-function cyclesPart(sorted, today, cycleFlags, here) {
+function cyclesPart(sorted, today, cycleFlags, here, cuts = []) {
   if (!here) return { shown: false, line: "Cycles are not tracked in this life stage.", strip: [] };
   const starts = cycleStarts(sorted.filter((e) => e.date <= today));
-  const spans = cycleSpans(starts);
+  const spans = cycleSpans(starts, cuts);
   const counted = spans.filter((s) => s.counted);
   const last = counted.slice(-CYCLES_SHOWN);
   const strip = last.map((s) => ({ start: s.start, len: s.len, long: s.len > LONG_CYCLE, excluded: isExcluded(s.start, cycleFlags || {}) }));
-  const cur = starts.length ? daysBetween(starts[starts.length - 1], today) + 1 : null;
+  const cur = starts.length && !crossesCut(starts[starts.length - 1], today, cuts) ? daysBetween(starts[starts.length - 1], today) + 1 : null;
   const inAvg = strip.filter((c) => !c.excluded).map((c) => c.len);
   const a = avg(inAvg);
   const lines = [];
@@ -107,8 +107,8 @@ function cyclesPart(sorted, today, cycleFlags, here) {
   };
 }
 
-function symptomsPart(win, labels, starts, here) {
-  const cdOf = (iso) => { let s = null; for (const st of starts) { if (st <= iso) s = st; else break; } if (!s) return null; const n = daysBetween(s, iso) + 1; return n >= 1 && n <= 120 ? n : null; };
+function symptomsPart(win, labels, starts, here, cuts = []) {
+  const cdOf = (iso) => { let s = null; for (const st of starts) { if (st <= iso) s = st; else break; } if (!s) return null; if (crossesCut(s, iso, cuts)) return null; const n = daysBetween(s, iso) + 1; return n >= 1 && n <= 120 ? n : null; };
   const map = new Map();
   for (const e of win) {
     if (!isObj(e.sym)) continue;
@@ -137,8 +137,8 @@ function symptomsPart(win, labels, starts, here) {
 /* Before / since a start date, over at most COMPARE_DAYS each side (the "since" side ends today; the "before" side is as
    long as the "since" side so the two are like for like). Cycle length: complete counted cycles that START on that
    side. Top symptom: days with it of the logged days on that side, TRY_MIN logged days each side at least. */
-export function treatmentsPart(meds, sorted, starts, topSym, today, here) {
-  const spans = cycleSpans(starts).filter((s) => s.counted);
+export function treatmentsPart(meds, sorted, starts, topSym, today, here, cuts = []) {
+  const spans = cycleSpans(starts, cuts).filter((s) => s.counted);
   const out = [];
   for (const m of Array.isArray(meds) ? meds : []) {
     if (!isObj(m) || typeof m.name !== "string" || !m.name.trim() || !ISO.test(String(m.started))) continue;
@@ -205,7 +205,7 @@ export function dailyPart(win, from, today, bodyLog, moodLog, who = "her") {
  * "Include my name"; meds: What I'm trying; labs; bodyLog; moodLog; cycleFlags; questions: her typed questions;
  * picked: the suggested questions she added with "Add to email and PDF" (listed after her own).
  */
-export function summaryModel({ days = [], stage = "periods", stageName = "", pcosOn = false, today, name = "", meds = [], labs = [], bodyLog = {}, moodLog = {}, cycleFlags = {}, questions = [], picked = [], paper = "a4", appendix = false, wear = null } = {}) {
+export function summaryModel({ days = [], stage = "periods", stageName = "", pcosOn = false, today, name = "", meds = [], labs = [], bodyLog = {}, moodLog = {}, cycleFlags = {}, questions = [], picked = [], paper = "a4", appendix = false, wear = null, cuts = [] } = {}) {
   const sorted = (Array.isArray(days) ? days : []).filter((e) => isObj(e) && typeof e.date === "string" && ISO.test(e.date) && e.date <= today).slice().sort((a, b) => a.date.localeCompare(b.date));
   const first = sorted.length ? sorted[0].date : today;
   const from = addDays(today, -(PERIOD_DAYS - 1)) > first ? addDays(today, -(PERIOD_DAYS - 1)) : first;
@@ -213,7 +213,7 @@ export function summaryModel({ days = [], stage = "periods", stageName = "", pco
   const logged = new Set(win.map((e) => e.date)).size;
   const stageWords = lifeStage(stage, stageName);
   const here = stage !== "preg" && stageWords !== "Menopause";
-  const cycles = cyclesPart(sorted, today, cycleFlags, here);
+  const cycles = cyclesPart(sorted, today, cycleFlags, here, cuts);
   const starts = cycles.starts || [];
   /* Passive tracking S2 (plan §2.7): with temperature nights from a wearable, page 1's Cycles section is a TABLE (newest
      first, at most CYCLE_ROWS_MAX) of start · length · bleeding days · temperature rise · luteal length; the strip stays
@@ -226,8 +226,8 @@ export function summaryModel({ days = [], stage = "periods", stageName = "", pco
   if (tableRows) { cycles.table = tableRows; cycles.tableNote = TABLE_NOTE; }
   const skipped = wear && wear.skipped && typeof wear.skipped.text === "string" ? wear.skipped : null;
   const labels = stage === "preg" ? GSYM : ALL_SYM;
-  const symAll = symptomsPart(win, labels, starts, here);
-  const treatments = treatmentsPart(meds, sorted, starts, symAll[0] || null, today, here);
+  const symAll = symptomsPart(win, labels, starts, here, cuts);
+  const treatments = treatmentsPart(meds, sorted, starts, symAll[0] || null, today, here, cuts);
   const labRows = labsPart(labs, today);
   const daily = dailyPart(win, from, today, bodyLog, moodLog);
   const qs = [];

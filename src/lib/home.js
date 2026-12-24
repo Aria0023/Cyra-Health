@@ -12,6 +12,7 @@ import { fmt, fmtRange, basisLine, periodHead, addDays } from "./engine.js";
 import { LOG_ITEMS } from "./routes.js";
 import { MODULES, longCycleCount } from "./modules.js";
 import { fmtDate } from "./i18n.js";
+import { END_COPY } from "./pregEnd.js";
 
 export const EMPTY_LINE = "A few more logs will show clearer associations.";
 const daysBetween = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000);
@@ -32,7 +33,7 @@ export const HERO_COPY = Object.freeze({
 /** The cycle-day ring: { kind, value 0–1, center, sub, line, note, note2 (or null), tone, action ("cal" | null) }.
     kind: "preg" | "cycle" | "long" | "meno" | "calm" | "start". value is how far through (never shown as a number).
     wearHere: this build offers a wearable source (lib/wearables.js SOURCES_HERE). */
-export function heroModel({ stage, isMeno = false, pred = null, predWhy = null, pregWeek = 0, tri = "", dueDate = "", lastPeriodIso = null, todayIso, pcosOn = false, wearHere = false }) {
+export function heroModel({ stage, isMeno = false, pred = null, predWhy = null, pregWeek = 0, tri = "", dueDate = "", lastPeriodIso = null, todayIso, pcosOn = false, wearHere = false, quiet = false }) {
   const today = new Date(todayIso + "T12:00:00");
   const calm = { center: String(today.getDate()), sub: fmtDate(today, { month: "long" }) };
   if (stage === "preg") {
@@ -41,6 +42,8 @@ export function heroModel({ stage, isMeno = false, pred = null, predWhy = null, 
     const left = Math.max(0, 40 - pregWeek);
     return { kind: "preg", value: clamp01(pregWeek / 40), center: `Week ${pregWeek}`, sub: tri ? `${tri} trimester` : "", line: dueDate ? `Due ${dueDate}` : "Your due date", note: left > 0 ? `About ${left} week${left === 1 ? "" : "s"} to go` : "Any day now", tone: "primary", action: null };
   }
+  // A pregnancy ended (lib/pregEnd.js): today's date and one still line, no cycle, no prompt to log a period.
+  if (quiet) return { kind: "calm", value: 0, ...calm, line: END_COPY.homeQuiet, note: END_COPY.homeQuietNote, tone: "soft", action: null, plain: true };
   if (isMeno) {
     const n = lastPeriodIso ? daysBetween(lastPeriodIso, todayIso) : null;
     if (n != null && n >= 0 && n <= 365) return { kind: "meno", value: clamp01(n / 365), center: `${n}`, sub: n === 1 ? "day since your last period" : "days since your last period", line: `Last period ${fmt(lastPeriodIso)}`, note: "Log a bleed if one comes; Solia Health keeps the count.", tone: "primary", action: "cal" };
@@ -53,6 +56,7 @@ export function heroModel({ stage, isMeno = false, pred = null, predWhy = null, 
     const note2 = told ? (wearHere ? `${HERO_COPY.sharpens} ${HERO_COPY.wear}` : HERO_COPY.sharpens) : null;
     return { kind: "cycle", value: clamp01(pred.cycleDay / Math.max(pred.center || 28, pred.cycleDay)), center: `Day ${pred.cycleDay}`, sub: pred.phase ? `${pred.phase} phase` : "", line, note, note2, tone: "primary", action: "cal" };
   }
+  if (predWhy?.kind === "waiting") return { kind: "calm", value: 0, ...calm, line: END_COPY.homeWaiting, note: END_COPY.homeWaitingNote, tone: "soft", action: null, plain: true };
   if (predWhy?.kind === "long") {
     const note = pcosOn ? MODULES.pcos.cycle.expected.text : stage === "peri" ? "Long gaps are common in perimenopause." : "Over 120 days, too long to estimate.";
     return { kind: "long", value: 1, center: `Day ${predWhy.days}`, sub: "since your last period", line: `No period on record for ${predWhy.days} days`, note, tone: "soft", action: "cal" };

@@ -1564,3 +1564,103 @@ A flag marks a week where the US range's nearest end is more than 15% from the W
 | 39 | about 50.7 cm (20 in), head to heel | about 3,403 g (7 lb 8 oz) | Most are between 2,905 g and 3,897 g (6 lb 6 oz and 8 lb 9 oz). | 3,260 to 3,505 g |  | ☐ |
 | 40 | about 51.2 cm (20.2 in), head to heel | about 3,617 g (8 lb) | Most are between 3,084 g and 4,135 g (6 lb 13 oz and 9 lb 2 oz). | 3,434 to 3,702 g |  | ☐ |
 | 41 | none | about 3 to 4 kg (6.6 to 8.8 lb) (UK guide) |  | not read (chart shown starts at week 14) |  | ☐ |
+
+## My pregnancy has ended (2026-12-24; src/lib/pregEnd.js, components/PregnancyEnd.jsx)
+
+Opened only by her, from You → Your profile, beside the due date, or on the stage questions. The app never asks how the
+pregnancy ended, so the same safety wording is shown after a loss, a birth or an abortion: please check that each line is
+right for all three. A source check is not a clinical sign-off. All pages read 2026-12-24.
+
+- U1 www.nhs.uk/conditions/miscarriage/ · U2 www.nhs.uk/pregnancy/labour-and-birth/your-body/ · U3 www.nhs.uk/tests-and-treatments/abortion/risks/ · U4 the www.nhs.uk page on help for suicidal thoughts
+- M1 medlineplus.gov/ency/article/001488.htm · M2 medlineplus.gov/ency/patientinstructions/000658.htm · M3 medlineplus.gov/postpartumdepression.html and suicide.html
+
+The wording is Solia's own. On screen the UK pages are credited only with the Open Government Licence sentence and its
+link; no health service is named and no endorsement is implied.
+
+| Care and support wording | Checked against | OK |
+|---|---|---|
+| Get medical help right away for very heavy bleeding, severe pain, chest pain, trouble breathing, or if you feel faint. | U1, U2, M1, M2 | ☐ |
+| When to get medical help | Solia's wording | ☐ |
+| Call your local emergency number (911 in the US, 999 in the UK) if you have: | Solia's wording | ☐ |
+| Very heavy bleeding, such as soaking a pad soon after putting it on | U1, U3 (soaking a pad soon after putting it on) | ☐ |
+| Bleeding with severe tummy pain, or pain in your shoulder | U1 | ☐ |
+| Fainting, or feeling like you will | U1, U2, M2 | ☐ |
+| Chest pain or trouble breathing | U2, M2 | ☐ |
+| Thoughts of harming yourself, and you're in danger now | U4 | ☐ |
+| Contact your doctor, midwife or clinic straight away if you have: | Solia's wording | ☐ |
+| A fever, or discharge that smells bad | M1, M2, U2 | ☐ |
+| Bleeding that gets heavier or doesn't stop | M1, M2 | ☐ |
+| Pain, swelling or redness in one leg | U2, M2 | ☐ |
+| A bad headache, changes in your vision, or vomiting | U2, M2 | ☐ |
+| Pain that doesn't ease, or that worries you | M2 | ☐ |
+| In the UK you can also call 111 for urgent advice. | U4 | ☐ |
+| This is general information, not a diagnosis. Your care team knows you, so ask them about anything here. | Solia's wording | ☐ |
+| Someone to talk to | Solia's wording | ☐ |
+| Low feelings can follow the end of any pregnancy. If they don't ease, or get in the way of daily life, tell your care team. | M2, M3 | ☐ |
+| If you have had a loss | Solia's wording | ☐ |
+| These services support people after pregnancy or baby loss. | Solia's wording | ☐ |
+| Sources: MedlinePlus (U.S. National Library of Medicine), and public sector information. | Solia's wording | ☐ |
+| Contains public sector information licensed under the Open Government Licence v3.0. | Solia's wording | ☐ |
+| Predictions stay off until you log a new period. Bleeding in the first weeks may not be a period. If you log it, choose Spotting so it isn't counted as one. | U1 (bleeding up to 2 weeks; up to 8 weeks before a period), M1 (cycle usually back in 4 to 6 weeks) | ☐ |
+
+| Line | Number | Page it was copied from | OK |
+|---|---|---|---|
+| 988 Suicide & Crisis Lifeline (US, call or text) | 988 | medlineplus.gov/suicide.html | ☐ |
+| Samaritans (UK, day or night) | 116 123 | U4 | ☐ |
+| Shout (UK, text the word SHOUT) | 85258 | U4 | ☐ |
+| Miscarriage UK (UK helpline) | 0303 003 6464 | U1 | ☐ |
+| Tommy's (UK, for anyone affected by baby loss) | 0800 0147 800 | U1 | ☐ |
+
+**Not found on a page we could read, so not in the app:** a US support line for pregnancy loss, and the number of the US
+maternal mental health hotline.
+
+Every other sentence of the setting:
+
+- My pregnancy has ended
+- Turns off weeks, sizes and your due date.
+- My pregnancy has ended
+- This turns off pregnancy tracking. You don't need to give a reason, and you can undo it.
+- It stays on this device, and in an encrypted backup if you save one.
+- What stops now
+- Weeks, sizes and your due date
+- Kick counts and pregnancy milestones
+- Pregnancy reminders on this phone
+- Pregnancy and fertility products in the Shop
+- What is kept
+- Nothing you logged is deleted. It moves out of sight, into this part of your profile.
+- Appointments you added yourself stay under Home. Pregnancy checkups from the roadmap are hidden.
+- If you added dates to your phone's own calendar, they stay there until you remove them.
+- The date it ended (optional)
+- Leave it empty if you'd rather not say. Solia Health then uses today.
+- Turn off pregnancy tracking
+- Cancel
+- Pregnancy tracking is off
+- What should Solia Health follow now?
+- There's no rush. You can choose later in You → Your profile.
+- My Cycle
+- Periods and how you feel
+- Perimenopause
+- Changing cycles, sleep and hot flashes
+- Not now
+- Log how you feel, or nothing at all
+- Other choices
+- Since my pregnancy ended
+- What you logged, support, and undo.
+- Not chosen yet
+- Choose what to follow whenever you like. There's no rush.
+- Choose what to follow
+- What you logged in pregnancy
+- You didn't log any days in pregnancy.
+- Check-in
+- Undo: turn pregnancy tracking back on
+- Your due date and weeks come back. Anything you logged since then is kept.
+- Take this off my profile
+- Your entries stay in your record and backups, but this page and undo go away.
+- Pregnancy tracking is back on
+- Taken off your profile
+- Okay. Choose whenever you like.
+- Here when you want it
+- Log how you feel, or nothing at all.
+- No predictions for now
+- They start again after you log a new period.
+- No predictions for now. They start again after you log a new period. Earlier periods aren't used.

@@ -51,7 +51,7 @@ const WINDOW = 30, COMPARE_MIN = 10, MAX_ROWS = 8, MAX_CYCLES = 7, MAX_QUESTIONS
 /** Recent cycles for the table: the last 7 period starts (up to 6 complete cycles plus the running one),
     oldest first, from record.js cyclesFrom (one cycle definition). */
 function cycleHistory(days, ins, cycleFlags, today) {
-  const all = cyclesFrom(days);
+  const all = cyclesFrom(days, ins.cuts || []);
   const list = all.slice(-MAX_CYCLES);
   const rows = list.map((c) => {
     const ongoing = c.next == null;
