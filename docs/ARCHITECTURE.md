@@ -202,6 +202,7 @@ check-in (`engine.js isImported`). Reading the file happens in the page and make
 | `moodLog` | the Mind check-in by day: a 1–5 face, feeling tags, optional energy and brain-fog levels (calm R5) | health log | yes | yes (literally) | yes |
 | `practiceLog` | practices she ran (≤ 400) with her "Which one helped?" answer (calm R5) | health log | yes | yes (literally) | yes |
 | `practiceFavs` | her favourite practices (calm R5) | record (setting) | yes | yes (literally) | yes |
+| `shopSaved` | Shop product ids she saved with the heart (2026-12-24, lib/shopPhase.js) | record (setting) | yes | yes (literally) | yes |
 | `practiceHaptics` | this phone vibrates gently during a practice (calm R5) | device-only | **no** (NOT_IN_BACKUP) | no (this device's kept) | no |
 | `experiments` | the weekly review's optional experiment: the one running with the days she ticked, the week whose offer she skipped, the ones she finished (calm R6) | health log | yes | yes (literally) | yes |
 | `aiPrefs` | her switches for Cyra's weekly write-up and chat and "Include lab values", `{ weekly, chat, labs }`, all false by default (calm R8) | consent, device-only | yes | no (this device's kept) | no |

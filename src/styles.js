@@ -2362,6 +2362,40 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .shopcard .morewrap { margin-top:8px; }
 .shopcard .disclosure.more { min-height:44px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
 .shoplm-ev { margin:0 0 6px; font-size:var(--fs-sm); }
+/* ---- Shop: "For this part of your cycle" (lib/shopPhase.js), the swipe shelves and the heart. UI tokens only (the ring
+   is decoration in the stage's UI colours, not a data mark). Shelves are CSS scroll-snap: nothing moves by itself. ---- */
+.shopfor { margin:0 0 18px; padding:14px 16px 14px; border-radius:var(--r-card); border:1px solid var(--edge); background:linear-gradient(165deg, color-mix(in srgb, var(--primary) 12%, var(--card)), var(--card) 70%); box-shadow:var(--sh-card); }
+.shopfor-top { display:flex; align-items:center; gap:14px; margin:0 0 12px; }
+.shopring { flex:none; width:56px; height:56px; }
+.shopring-track { stroke:color-mix(in srgb, var(--ink) 14%, transparent); }
+.shopring-arc { stroke:var(--primary); }
+.shopring-dot { fill:var(--card); stroke:var(--primary); stroke-width:3; }
+.shopfor-text { min-width:0; }
+.shopfor-eyebrow { margin:0; font:800 var(--fs-xs) var(--ff-body); letter-spacing:.09em; text-transform:uppercase; color:var(--primary-text); }
+.shopfor-h { margin:3px 0 2px; font:600 22px/1.2 var(--ff-display); color:var(--ink); }
+.shopfor-sub { margin:0; font-size:var(--fs-sm); line-height:1.45; color:var(--ink); }
+.shoppicks { list-style:none; display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -16px; padding:2px 16px 10px; scroll-padding:0 16px; scrollbar-width:thin; }
+.shoppick { flex:0 0 80%; max-width:320px; scroll-snap-align:start; display:flex; flex-direction:column; gap:4px; padding:10px 12px 12px; border-radius:16px; background:var(--card); border:1px solid var(--edge); }
+.shoppick-top { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; }
+.shoppick-brand { display:inline-flex; align-items:center; gap:8px; min-width:0; font:700 var(--fs-sm) var(--ff-body); color:var(--ink); }
+.shoppick .sname { margin:0; font-size:17px; line-height:1.25; }
+.shoppick .shopwhy { margin:0; font-size:var(--fs-sm); line-height:1.45; color:var(--ink); }
+.shoppick .shoppills { margin:4px 0 6px; }
+.shoppick .shopgo { margin-top:auto; align-self:flex-start; }
+.shopfor-trust { display:flex; align-items:flex-start; gap:6px; margin:6px 0 0; font-size:var(--fs-xs); line-height:1.45; color:var(--ink); }
+.shopfor-trust svg { flex:none; margin-top:2px; color:var(--primary-text); }
+.shoprail { margin:0 0 20px; }
+.shoprail-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 6px; }
+.shoprail-h, .shoplist-h { margin:0; font:700 var(--fs-lg) var(--ff-body); color:var(--ink); }
+.shoplist-h { margin:0 0 12px; }
+.shoplist-h:focus-visible { outline:2px solid var(--primary); outline-offset:3px; border-radius:6px; }
+.shopseeall { flex:none; display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 2px 0 8px; font-size:var(--fs-sm); }
+.shoprail-note { margin:-2px 0 8px; }
+.shopcard { position:relative; }
+.shopheart { flex:none; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; border-radius:50%; border:1px solid var(--edge); background:var(--card); color:var(--ink); cursor:pointer; }
+.shopheart.oncard { position:absolute; top:8px; right:8px; z-index:1; box-shadow:var(--sh-opt); }
+.shopheart.on { color:var(--primary-text); }
+.shopheart.on svg { fill:currentColor; }
 .shopfoot { margin:8px 0 0; padding:14px 16px; border-radius:var(--r-inner); background:color-mix(in srgb, var(--tint-you) 60%, var(--card)); }
 .shopfoot-h { margin:0 0 6px; font:600 var(--fs-md) var(--ff-body); color:var(--ink); }
 .youshopgo { display:inline-flex; align-items:center; gap:8px; }

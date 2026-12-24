@@ -4430,3 +4430,35 @@ Photos must be changed by hand (docs/STORE-SETUP.md).
   Licence attribution, no NHS name on screen, no suggestion of endorsement (3.11). For counsel: confirm this reading,
   and whether the Privacy Policy's list of pages she may choose to open (today: MedlinePlus) should also name this link.
 - No privacy claim in the UI changed.
+
+## 2026-12-24: Shop, "For this part of your cycle" and the Saved list
+
+- **What changed.** The Shop page opens on "For you": a card that picks 2 or 3 products from the cycle estimate
+  (`src/lib/shopPhase.js` `shopHero`, `heroPicks`), her Saved shelf, then one swipe shelf per need. Each card has a heart.
+- **Nothing new leaves the device.** The card only reorders catalogue items already on the device. Checked in
+  `shopPhase.test.mjs` and `e2e/shop-phase.spec.mjs`:
+  - a pick's link is `item.href`, the same URL as on its card in every phase and stage (the brand's own page; with
+    `affiliates.json` empty nothing is appended), so no link carries the phase;
+  - the anonymous tap count, where she turned it on, is still `POST /api/shop/tap {"productId"}` and nothing else,
+    from a pick as from any card;
+  - the catalogue request (`lib/shopLive.js`) is unchanged, and neither it nor `lib/shopTaps.js` reads the prediction,
+    the phase or the saved list;
+  - "See all" and the chips change React state only: no request, and the address stays `#/shop`.
+- **New sentences, each literally true of the build.**
+  - "Chosen on this phone from your cycle estimate. The Shop never sends your phase, and no link carries it."
+  - "Chosen on this phone from your stage. The Shop never sends your stage, and no link carries it."
+  - Footer (under Details): "The top of this page is chosen on this phone, from your stage and, when there is one, your
+    cycle estimate. The Shop never sends either, and no link carries them."
+  - Footer (under Details): "What you save with the heart stays in your record on this phone, and in your encrypted
+    backup if you make one. No shop gets it, and Solia Health can't read it."
+  The brief's wording "Your phase is never sent" was narrowed to "The Shop never sends your phase": elsewhere she can
+  choose to send her cycle day and phase herself (Share with a partner), so the unscoped sentence would not be
+  literally true of the whole app. No existing claim was changed or removed.
+- **New record key `shopSaved`** (product ids, oldest first, at most 100). Class: record (a setting), the same as
+  `practiceFavs`: saved with her record, handed to her other open tabs, **in the encrypted backup** (file and, where
+  she uses it, the encrypted cloud backup, which the server cannot read), restored literally, cleared by Delete
+  everything. It is not in the AI summary, the visit report, the partner message, the weekly counts or the tap count.
+- **Fertile window.** For My Cycle the card never names the window and never shows a fertility or pregnancy product;
+  no contraception product is listed anywhere in the Shop.
+- **Not verified.** No run on a real iPhone or Android phone. The live catalogue (a build with a server) was exercised
+  only through the existing mocked specs.

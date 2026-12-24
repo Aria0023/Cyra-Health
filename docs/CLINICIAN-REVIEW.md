@@ -865,6 +865,51 @@ New sources (confirm editions at review):
 - Labcorp OnDemand (LAB NETWORK): Labcorp's consumer site: you order a test online and give the sample at a Labcorp location or with a home kit.
 - Everlywell (AT-HOME TESTS): Home test kits: you collect a sample and mail it to a lab.
 
+## Shop: for this part of your cycle (2026-12-24; src/lib/shopPhase.js `HERO_COPY`, `PHASE_NEEDS`)
+The top card of the Shop page. It reorders products the catalogue already lists (each with its own reviewed "why" line and
+evidence label above); it adds no product and no claim about a product. Chosen on the device from the cycle estimate
+(lib/engine.js predict, the Home ring's own line) or from her stage. **Evidence label for every line below: framing only,
+no clinical claim** (source: none needed; the estimate's own wording is registered under the cycle ring). Not yet signed
+by a clinician: confirm at review that no line reads as advice or as treating a condition. `shopPhase.test.mjs` fails
+when a line is missing here.
+
+Which needs lead, by state (My Cycle never sees a fertility or pregnancy product here, in any state):
+
+| State (from the estimate) | My Cycle | Trying to conceive |
+|---|---|---|
+| Menstrual (cycle days 1 to 5) | Period comfort | Fertility, Lab tests |
+| Follicular | Wearables | Fertility, Wearables |
+| Fertile window (estimated) | Wearables, Sleep; the window is not named | Fertility; named as an estimate, "not contraception" |
+| Luteal | Period comfort | Pregnancy, Sleep |
+| Period any day now (likely-start range) | Period comfort | Pregnancy, Sleep |
+| Later than usual | Period comfort | Pregnancy |
+| No cycle estimate, pregnancy, perimenopause, menopause | her stage's first two needs; no phase is named | the same |
+
+Lines:
+- Eyebrows: "For this part of your cycle" · "For your stage"
+- Headlines: the ring's line ("Period in about N days", "Period any day now", "Later than usual") · "Day N of your cycle"
+  (cycle days 1 to 5) · "Fertile window, estimated" (Trying to conceive only)
+- "Things people often use on period days."
+- "Things people often keep ready."
+- "For tracking between periods."
+- "Everyday tracking and sleep." (My Cycle, during the estimated fertile window: deliberately says nothing about it)
+- "Cycles vary. Things people often keep ready."
+- "For planning the cycle ahead."
+- "For finding your fertile window."
+- "For timing. An estimate, not a confirmation of ovulation, and not contraception." (the wording of lib/fertility.js)
+- "Cycles vary."
+- "When Solia Health has a cycle estimate, this follows your cycle."
+- Stage headlines: "For tracking your cycle" · "For trying to conceive" · "For pregnancy" · "For perimenopause" · "For menopause"
+- "Things people often use in pregnancy." · "Things people often use in perimenopause." · "Things people often use around menopause."
+- Privacy lines (not clinical; docs/PRIVACY-AUDIT.md): "Chosen on this phone from your cycle estimate. The Shop never
+  sends your phase, and no link carries it." · "Chosen on this phone from your stage. The Shop never sends your stage,
+  and no link carries it."
+
+For the reviewer: (1) is "Things people often use…" acceptable beside items whose own label is "Comfort, not a treatment"
+or "Lab test; go over results with a clinician"? (2) For Trying to conceive in the luteal days the card leads with
+pregnancy tests and says only "Things people often keep ready." Confirm that is not read as advice on when to test.
+(3) "Later than usual" for My Cycle shows period comfort items and never a pregnancy test: confirm.
+
 ## Meal photos: food names and calorie ranges estimated from a photo (2026-11-19, docs/plans/meal-photos.md) — WITHDRAWN 2026-12-23
 
 **Withdrawn 2026-12-23.** The feature is removed: no photo is sent, no food is named and no calorie figure is shown anywhere. The open questions in this section are closed without an answer; nothing here needs review.

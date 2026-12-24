@@ -44,9 +44,13 @@ test("Trying to conceive: needs first, products grouped by brand, plain brand li
   await entry.getByRole("button", { name: "Shop by need" }).click();
   const shop = page$(page);
   const chips = shop.getByRole("group", { name: "Needs, yours first" }).getByRole("button");
-  await expect(chips.first()).toHaveText("Ovulation & fertility");
+  // 2026-12-24: the page opens on "For you" (the hero and the shelves, e2e/shop-phase.spec.mjs); her needs follow, in her order
+  await expect(chips.first()).toHaveText("For you");
   await expect(chips.first()).toHaveAttribute("aria-pressed", "true");
-  await expect(chips.nth(1)).toHaveText("Lab tests"); // lab tests early for Trying to conceive
+  await expect(chips.nth(1)).toHaveText("Ovulation & fertility");
+  await expect(chips.nth(2)).toHaveText("Lab tests"); // lab tests early for Trying to conceive
+  await chips.nth(1).click(); // the full list for that need
+  await expect(chips.nth(1)).toHaveAttribute("aria-pressed", "true");
   // grouped by brand: a band per brand, then its cards
   const band = shop.locator(".shopbrand").first();
   await expect(band.getByRole("heading", { level: 2 })).toHaveText("Easy@Home");
@@ -71,7 +75,7 @@ test("Trying to conceive: needs first, products grouped by brand, plain brand li
   await expect(shop.locator(".shopfoot")).toContainText("Neither carries anything about you");
   await expect(shop.locator(".shopfoot")).toContainText("Not medical advice");
   // lab tests
-  await chips.nth(1).click();
+  await chips.nth(2).click();
   await expect(shop.locator('.shopcard[data-item="everly-fertility"]')).toContainText("Women's Fertility Test");
   await expect(shop.locator(".shopbrand h2")).toContainText(["Quest Diagnostics", "Labcorp OnDemand", "Everlywell"]);
   // by brand: "All brands" first, then a brand filters
@@ -88,7 +92,7 @@ test("Trying to conceive: needs first, products grouped by brand, plain brand li
 
 test("deep links: #/shop, #/shop/<need>, and the old #/care and #/shelf open the page", async ({ page }) => {
   await register(page, { stage: "Perimenopause", pcos: "no" });
-  for (const [hash, first] of [["#/shop", "Perimenopause & menopause"], ["#/shop/sleep", "Sleep"], ["#/care", "Perimenopause & menopause"], ["#/shelf", "Perimenopause & menopause"]]) {
+  for (const [hash, first] of [["#/shop", "For you"], ["#/shop/sleep", "Sleep"], ["#/care", "For you"], ["#/shelf", "For you"]]) {
     await page.evaluate((h) => { window.location.hash = h; }, hash);
     const shop = page$(page);
     await expect(shop.getByRole("heading", { level: 1, name: "Shop by need" })).toBeVisible();
@@ -101,13 +105,13 @@ test("deep links: #/shop, #/shop/<need>, and the old #/care and #/shelf open the
 test("PCOS on: blood sugar first; the device sheet's quiet link opens wearables; the glucose card links to blood sugar", async ({ page }) => {
   await register(page, { stage: "My Cycle", pcos: "yes" });
   await page.locator("header.mast").getByRole("button", { name: "Shop", exact: true }).click();
-  await expect(page$(page).getByRole("group", { name: "Needs, yours first" }).getByRole("button").first()).toHaveText("Blood sugar");
+  await expect(page$(page).getByRole("group", { name: "Needs, yours first" }).getByRole("button").nth(1)).toHaveText("Blood sugar");
   await page$(page).getByRole("button", { name: "Back" }).click();
   await gotoTab(page, "Body");
   await page.locator(".bodydevbtn").click();
   await page.locator("#devices-sheet").getByRole("button", { name: "Don't have a device? See options" }).click();
   await expect(page.locator("#devices-sheet")).toHaveCount(0);
-  await expect(page$(page).getByRole("button", { name: "Wearables" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page$(page).getByRole("button", { name: "Wearables", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page$(page).locator('.shopcard[data-item="oura"]')).toBeVisible();
   await page$(page).getByRole("button", { name: "Back" }).click();
   await expect(page.getByRole("tab", { name: "Body", exact: true })).toHaveAttribute("aria-selected", "true");
@@ -115,7 +119,7 @@ test("PCOS on: blood sugar first; the device sheet's quiet link opens wearables;
   await page.locator('#devices-sheet .devrow[data-device="dexcom"]').getByRole("button", { name: "Connect" }).click();
   await page.locator("#devices-sheet .v2sheet-close").click();
   await page.locator("#body-glucose").getByRole("button", { name: "Blood sugar options" }).click();
-  await expect(page$(page).getByRole("button", { name: "Blood sugar" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page$(page).getByRole("button", { name: "Blood sugar", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page$(page).locator('.shopcard[data-item="labcorp-a1c"]')).toBeVisible();
 });
 
@@ -133,12 +137,12 @@ test("the shop never shows in insights, Patterns or Home; a tab switch closes th
 test("wide screens: 2 to 4 columns of cards; phones: one", async ({ page }) => {
   await register(page, { stage: "My Cycle", pcos: "no" });
   await page.locator("header.mast").getByRole("button", { name: "Shop", exact: true }).click();
-  await page$(page).getByRole("button", { name: "Ovulation & fertility" }).click();
+  await page$(page).getByRole("button", { name: "Ovulation & fertility", exact: true }).click();
   // phones: a brand with 2+ products scrolls sideways (a list; the next card peeks); a single product stays full width
   const multi = page$(page).locator(".shopgrid.multi").first();
   await expect(multi).toHaveCSS("overflow-x", "auto");
   expect(await multi.evaluate((u) => u.tagName === "UL" && u.scrollWidth > u.clientWidth)).toBe(true);
-  await page$(page).getByRole("button", { name: "Wearables" }).click();
+  await page$(page).getByRole("button", { name: "Wearables", exact: true }).click();
   const cols = async () => page$(page).locator(".shopbrand").evaluateAll((els) => Math.max(...els.map((e) => getComputedStyle(e.querySelector(".shopgrid")).gridTemplateColumns.split(" ").length)));
   expect(await cols()).toBeLessThanOrEqual(1);
   await page.setViewportSize({ width: 1280, height: 900 });
