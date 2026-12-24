@@ -28,6 +28,8 @@ for (const scheme of ["light", "dark"]) {
       const card = page.locator(".pregwk");
       await expect(card).toContainText("This week · Week 22");
       await card.getByRole("button", { name: "More about week 22" }).click();
+      await card.getByRole("button", { name: /about this note/i }).click(); // the weight's full credit and its two links
+      await expect(card).toContainText("PLoS Med 14(1): e1002220");
       await audit(page, `this week, opened, ${style} ${scheme}`);
       await card.getByRole("button", { name: "Next week" }).click();
       await card.getByRole("button", { name: "More about week 23" }).click();

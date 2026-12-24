@@ -796,6 +796,21 @@ its MedlinePlus source and "About this note" are kept inside the new card). Preg
   pregnancy…". At week 16 the NHS figure is used and MedlinePlus's "about 6 inches" is not shown (one series, one
   stated measure, never two lengths on a card). The week note keeps MedlinePlus's weight for weeks 35 to 37, so the
   card adds none there.
+- **Typical weight (added 2026-12-24, owner: "Add US data").** Weeks 14 to 34 and 38 to 40 show the estimated fetal
+  weight from Table 11 of Kiserud et al., "The World Health Organization Fetal Growth Charts", PLoS Med 14(1):
+  e1002220 (open access, CC BY 4.0), baked into `EFW` as [10th, 50th, 90th] grams exactly as printed: "about 476 g
+  (1 lb 1 oz)", then "Most are between 412 g and 548 g (15 oz and 1 lb 3 oz).", then "An estimate worked out from
+  ultrasound measurements, not a weight on a scale. How growth is going is for your care team to read, from their
+  own measurements over time." The word percentile is never used, and nothing about small or large for dates.
+  **One weight per card:** none on weeks 35 to 37 (`EFW_NOTE_WEEKS`: the week note already states MedlinePlus's
+  about 2.5 kg), the guide's own "about 3 to 4 kg" on week 41 (the chart stops at 40), none before week 14.
+  **Credit (CC BY):** a visible line under the weight, "Weight: WHO Fetal Growth Charts, Kiserud and others, PLOS
+  Medicine 2017, CC BY 4.0.", and in "About this note" the full citation, the licence by name, what Solia changed
+  (ounces and pounds, wording), no endorsement, and two links (`EFW_SOURCE`: doi.org and creativecommons.org,
+  `openExternal`, 44px). **US data:** the NICHD Fetal Growth Studies publish estimated weight only by race and
+  ethnicity, so they are a cross-check column in `docs/CLINICIAN-REVIEW.md` and are never shown; no UI string names
+  a race or ethnicity (unit test). Nothing from UpToDate or JAMA is in the app; the review table has a blank
+  "Checked against UpToDate (clinician)" column. The app requests nothing from any of these sites.
 - **Credit for the sizes.** The use is an adaptation under the NHS website's terms (clause 3.6b), so the card shows
   the standard attribution "Contains public sector information licensed under the Open Government Licence v3.0."
   with a link to the licence (`OGL_URL`, nationalarchives.gov.uk, opened with `openExternal`), and must NOT name the
@@ -806,7 +821,7 @@ its MedlinePlus source and "About this note" are kept inside the new card). Preg
   `--accent`: the ring's arc is the share of 40 weeks, the form grows week on week with the length the card shows
   (`art`; week 41 carries week 40's on). `aria-hidden`.
 - **Layout:** header (drawing, "This week · Week N", the note's title, "For you: {dates}"), the note, the length
-  (weeks 4 to 40; the weight on week 41), then "More about week N" (closed by default) holding the lists, then the week browser.
+  (weeks 4 to 40), the weight (weeks 14 to 34, 38 to 40 and 41), then "More about week N" (closed by default) holding the lists, then the week browser.
 - **Week browser:** ‹ › buttons (44px, keep focus so she can step on), a `role="status"` line "Week 23, ahead", and
   "Back to this week" when she is elsewhere (focus then goes to the card's heading). Other weeks are labelled
   "Earlier" or "Ahead" and the card's border is dashed. The selection is UI state only and is not saved.

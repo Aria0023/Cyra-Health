@@ -22,7 +22,14 @@ test("this week: dates for her, the typical length with its licence credit, the 
   await expect(lic).toHaveAttribute("href", "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/");
   expect((await lic.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await expect(card).not.toContainText(/NHS/);
-  await expect(card).not.toContainText(/\d\s?(kg|g)\b/);
+  await expect(card).toContainText("Typical weight");
+  await expect(card).toContainText("about 476 g (1 lb 1 oz)");
+  await expect(card).toContainText("Most are between 412 g and 548 g (15 oz and 1 lb 3 oz).");
+  await expect(card).toContainText("An estimate worked out from ultrasound measurements, not a weight on a scale.");
+  await expect(card).toContainText("for your care team to read");
+  await expect(card).toContainText("Weight: WHO Fetal Growth Charts, Kiserud and others, PLOS Medicine 2017, CC BY 4.0.");
+  await expect(card.locator(".pwfig")).toHaveCount(2); // one length, one weight
+  await expect(card).not.toContainText(/percentile|kilograms/i);
   await expect(card.getByText("What is usually developing")).toBeHidden();
   await card.getByRole("button", { name: "More about week 22" }).click();
   await expect(card.getByText("What is usually developing")).toBeVisible();
@@ -33,6 +40,12 @@ test("this week: dates for her, the typical length with its licence credit, the 
   await expect(card).toContainText("Source: MedlinePlus (U.S. National Library of Medicine)");
   await card.getByRole("button", { name: /about this note/i }).click();
   await expect(card.getByRole("link", { name: /Open the article on MedlinePlus\.gov/ })).toHaveAttribute("href", "https://medlineplus.gov/ency/article/002398.htm");
+  await expect(card).toContainText("PLoS Med 14(1): e1002220");
+  await expect(card).toContainText("have not reviewed or endorsed this app");
+  const art = card.getByRole("link", { name: /WHO Fetal Growth Charts article on doi\.org/ }), cc = card.getByRole("link", { name: /Creative Commons Attribution 4\.0 licence on creativecommons\.org/ });
+  await expect(art).toHaveAttribute("href", "https://doi.org/10.1371/journal.pmed.1002220");
+  await expect(cc).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
+  for (const l of [art, cc]) expect((await l.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await expect(card.getByRole("link", { name: /Common symptoms during pregnancy.*MedlinePlus\.gov/ })).toHaveAttribute("href", "https://medlineplus.gov/ency/patientinstructions/000583.htm");
   await expect(card).not.toContainText(/papaya|banana|mango|tulip|your baby is the size/i);
   await expect(card.locator("svg.pwart")).toHaveAttribute("aria-hidden", "true");
@@ -72,6 +85,28 @@ test("the week browser: ahead and earlier are labelled, the ends stop, and Back 
   await expect(card).toContainText("Typical weight");
   await expect(card).toContainText("about 3 to 4 kg (6.6 to 8.8 lb)");
   await expect(card).not.toContainText("About as long as");
+});
+
+test("one weight per card: none before week 14, and none on weeks 35 to 37 where the week note already states one", async ({ page }) => {
+  await register(page, { stage: "Pregnant", dueDate: iso(25) }); // 36 weeks + 3 days
+  await gotoTab(page, "Body");
+  const card = page.locator(".pregwk");
+  await expect(card).toContainText("This week · Week 36");
+  await expect(card).toContainText("2.5 kilograms");
+  await expect(card).toContainText("Typical length");
+  await expect(card).not.toContainText("Typical weight");
+  await expect(card).not.toContainText("WHO Fetal Growth Charts");
+  await expect(card.locator(".pwfig")).toHaveCount(1);
+  const next = card.getByRole("button", { name: "Next week" }), prev = card.getByRole("button", { name: "Previous week" });
+  await next.click(); await next.click(); // 38
+  await expect(card).toContainText("Ahead · Week 38");
+  await expect(card).toContainText("about 3,186 g (7 lb)");
+  await expect(card.locator(".pwfig")).toHaveCount(2);
+  await prev.focus();
+  for (let i = 0; i < 25; i++) await page.keyboard.press("Enter"); // 38 → 13
+  await expect(card).toContainText("Earlier · Week 13");
+  await expect(card).toContainText("Typical length");
+  await expect(card).not.toContainText("Typical weight");
 });
 
 test("no due date: no week card, nothing invented", async ({ page }) => {

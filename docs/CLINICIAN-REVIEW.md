@@ -1377,7 +1377,7 @@ Shown on Pregnancy → Body as the "This week" card, and for any other week thro
 
 **What the check found, per field.**
 - **Length (changed 2026-12-24):** MedlinePlus gives a length for one week only (week 16, "about 6 inches", measure not stated). The owner asked for sizes on every week, so the card now shows, for weeks 4 to 40, the typical length published on that week's page of the NHS website's "Pregnancy week-by-week" guide, read on 2026-12-24 (the address is in each row below). The figure is the page's own, given in cm (mm under 1 cm) with inches beside it. **NHS or MedlinePlus at week 16:** the card shows the NHS figure (about 11.6 cm, head to bottom), not MedlinePlus's "about 6 inches", because the NHS series covers every week with one stated measuring convention and MedlinePlus gives a single figure with no convention; showing both would put two different lengths on one card. Week 41's page gives no length, so none is shown. The household-object comparisons are Solia Health's own and are held within 15% of the length by a unit test; none is the NHS's (theirs are fruit).
-- **Weight (changed 2026-12-24):** MedlinePlus gives about 2.5 kg (5½ lb) for weeks 35 to 37, which the week note above the card already states, so the card adds none there. The NHS pages give one baby weight: week 41, "around 3 to 4kg", shown as "about 3 to 4 kg (6.6 to 8.8 lb)". No other week shows a weight. The first draft's weekly weights remain **not shown**.
+- **Weight (changed 2026-12-24):** MedlinePlus gives about 2.5 kg (5½ lb) for weeks 35 to 37, which the week note above the card already states, so the card adds none there. The NHS pages give one baby weight: week 41, "around 3 to 4kg", shown as "about 3 to 4 kg (6.6 to 8.8 lb)". No other week shows a weight. The first draft's weekly weights remain **not shown**. **Changed again 2026-12-24 (owner: add US data): weeks 14 to 34 and 38 to 40 now show an estimated fetal weight from the WHO Fetal Growth Charts; see "Typical weight: WHO chart, US cross-check" at the end of this section.**
 - **Measuring convention:** as the NHS pages state it: "head to bottom" on the pages for weeks 7, 9 to 12 and 14 to 19, and head to heel from week 20 ("Measurements are now taken from head to heel. In earlier weeks, babies are measured from the head to the bottom"; weeks 21 and 22 say "head to toe"). The pages for weeks 8 and 13 give the length without the words; the card labels them head to bottom on the strength of the week-20 sentence. Weeks 4 to 6 ("about 2mm long", "around 6mm long") carry no measure on the card.
 - **How the size is credited (NHS website terms and conditions, https://www.nhs.uk/our-policies/terms-and-conditions/, read 2026-12-24):** NHS website content is released under the Open Government Licence. Our use is an adaptation (our units, wording and comparisons, not refreshed), so clause 3.6(b) applies: the card carries "Contains public sector information licensed under the Open Government Licence v3.0." with a link to the licence, and, as that clause requires, does **not** name the NHS as the source on screen. Clause 3.11: nothing suggests NHS endorsement. This file records the page addresses so the figures can be re-checked; it is not shown to users. Counsel should confirm this reading.
 - **Developing lines:** all from page F for that week or week range (week 41's second line from page C).
@@ -1451,3 +1451,71 @@ Fixed wording on the card:
 | 39 | Fingernails may reach past the fingertips. [F]<br>Small breast buds are present in both sexes. [F] | Swelling in the legs may increase as birth gets closer. [S]<br>Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor. [C] | Who should I call, at any hour, when I think labour has started? | about 50.7 cm (20 in), head to heel; "About as long as a soprano ukulele." (53 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/39-weeks/ | ☐ |
 | 40 | Birth could happen any day now. [F]<br>It has been 38 weeks since conception. [F] | Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor. [C]<br>Most people feel tired again toward the end. [S] | What is the plan if labour has not started in the next week? | about 51.2 cm (20.2 in), head to heel; "About as long as a small cabin bag." (55 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/40-weeks/ | ☐ |
 | 41 | A normal pregnancy lasts anywhere from 37 to 42 weeks. [F]<br>Extra tests to check on the baby may be done when a pregnancy goes past 40 weeks. [C] | Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor. [C]<br>Most people feel tired again toward the end. [S] | What monitoring do you suggest now, and when would you offer induction? | no length; weight about 3 to 4 kg (6.6 to 8.8 lb); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/41-weeks/ | ☐ |
+
+### Typical weight: WHO chart, US cross-check (2026-12-24)
+
+Owner request 2026-12-24: add US data and weights. What was read that day, and what the card now does:
+
+- **Shown on the card (weeks 14 to 34 and 38 to 40):** the estimated fetal weight from Table 11 ("Growth chart for estimated fetal weight regardless of fetal sex") of Kiserud T, Piaggio G, Carroli G, Widmer M, Carvalho J, Neerup Jensen L, et al. (2017) The World Health Organization Fetal Growth Charts: A Multinational Longitudinal Study of Ultrasound Biometric Measurements and Estimated Fetal Weight. PLoS Med 14(1): e1002220, https://doi.org/10.1371/journal.pmed.1002220 (read at https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002220). Open access under the Creative Commons Attribution License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The table covers weeks 14 to 40. Its two published corrections (PLoS Med 14(3): e1002284 and 18(1): e1003526) concern Fig 1 and Tables 12 and 13, not Table 11. The study followed 1,387 low-risk pregnancies in ten countries (none of them the United States), so it is an international chart, not a US one.
+- **How it is shown:** the 50th percentile as "about N g", the 10th and 90th as "Most are between …", with ounces and pounds added by Solia Health. The word "percentile" is not used, and nothing about small or large for dates.
+- **US data, cross-check only:** Buck Louis GM, Grewal J, Albert PS, et al. Racial/ethnic standards for fetal growth: the NICHD Fetal Growth Studies. Am J Obstet Gynecol 2015;213(4):449.e1-449.e41, read as the author manuscript at https://pmc.ncbi.nlm.nih.gov/articles/PMC4584427/ (NIH public access; not an open licence, so no figure from it is reused in the app). It gives estimated fetal weight only as four separate standards by race and ethnicity, so nothing from it is shown; the column below is the lowest and highest of the four 50th percentiles for that week.
+- **One weight per card:** the WHO chart on weeks 14 to 34 and 38 to 40. None on weeks 35 to 37, where the week note above the card already states MedlinePlus's "about 5½ pounds (2.5 kilograms)" (the WHO chart's middle figures there are 2,527 g, 2,745 g and 2,966 g; at week 37 that is more than 15% above the note's figure, flagged below). Week 41 keeps the guide's "about 3 to 4 kg", which the chart does not reach. Weeks 4 to 13 show no weight: the chart starts at week 14.
+- **Week counting:** the chart's "gestational age (weeks)" row is shown on the card for the same numbered week ("Week 22" is 22 weeks and 0 to 6 days). The paper does not say on the page read whether a row means exact or completed weeks; a clinician should confirm the row-to-week match.
+- **Not from UpToDate or JAMA:** nothing in the app is taken from either. The last column is for the clinician to tick after checking a week against UpToDate by hand.
+
+Questions for the clinician:
+1. Is an international (WHO) estimated-weight chart acceptable for a mostly US audience, given the US study publishes only race-specific standards?
+2. Is "Most are between …" (the 10th to 90th) a fair, calm way to show the spread? Would you rather the card showed the middle figure only?
+3. Should weeks 35 to 37 show the chart's weight and the older week note lose its "about 2.5 kilograms" (which needs the note reworded)?
+4. Does the chart's week row match how the card numbers weeks?
+
+Fixed wording on the card (new):
+- An estimate worked out from ultrasound measurements, not a weight on a scale.
+- How growth is going is for your care team to read, from their own measurements over time.
+- Weight: WHO Fetal Growth Charts, Kiserud and others, PLOS Medicine 2017, CC BY 4.0.
+- Typical figures for this week, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count.
+- The weight shown on weeks 14 to 34 and 38 to 40 is the middle estimated fetal weight for that week, with the range most fall in, from Table 11 of: Kiserud T, Piaggio G, Carroli G, Widmer M, Carvalho J, Neerup Jensen L, et al. (2017) The World Health Organization Fetal Growth Charts: A Multinational Longitudinal Study of Ultrasound Biometric Measurements and Estimated Fetal Weight. PLoS Med 14(1): e1002220. It is an open access article under the Creative Commons Attribution License (CC BY 4.0). Solia Health added the ounces and pounds and wrote the wording; the authors and the World Health Organization have not reviewed or endorsed this app. The study followed pregnancies in ten countries, so the figures are international, not from any one country.
+- Most are between {10th} and {90th} ({ounces and pounds}).
+
+A flag marks a week where the US range's nearest end is more than 15% from the WHO middle figure, or (weeks 35 to 37) where the week note's 2.5 kg is.
+
+| Week | Length shown (UK guide) | WHO weight shown | WHO range shown | US (NICHD) 50th, lowest to highest of four standards | Flag | Checked against UpToDate (clinician) |
+|---|---|---|---|---|---|---|
+| 4 | about 2 mm (0.08 in) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 5 | about 2 mm (0.08 in) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 6 | about 6 mm (0.2 in) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 7 | about 1 cm (0.4 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 8 | about 1.6 cm (0.6 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 9 | about 2.2 cm (0.9 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 10 | about 3 cm (1.2 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 11 | about 4.1 cm (1.6 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 12 | about 5.4 cm (2.1 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 13 | about 7.4 cm (2.9 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 14 | about 8.5 cm (3.3 in), head to bottom | about 90 g (3.2 oz) | Most are between 78 g and 104 g (2.8 oz and 3.7 oz). | 83 to 89 g |  | ☐ |
+| 15 | about 10.1 cm (4 in), head to bottom | about 114 g (4 oz) | Most are between 99 g and 132 g (3.5 oz and 4.7 oz). | 108 to 114 g |  | ☐ |
+| 16 | about 11.6 cm (4.6 in), head to bottom | about 144 g (5.1 oz) | Most are between 124 g and 166 g (4.4 oz and 5.9 oz). | 138 to 144 g |  | ☐ |
+| 17 | about 12 cm (4.7 in), head to bottom | about 179 g (6.3 oz) | Most are between 155 g and 207 g (5.5 oz and 7.3 oz). | 173 to 180 g |  | ☐ |
+| 18 | about 14.2 cm (5.6 in), head to bottom | about 222 g (7.8 oz) | Most are between 192 g and 255 g (6.8 oz and 9 oz). | 215 to 222 g |  | ☐ |
+| 19 | about 15.3 cm (6 in), head to bottom | about 272 g (9.6 oz) | Most are between 235 g and 313 g (8.3 oz and 11 oz). | 264 to 273 g |  | ☐ |
+| 20 | about 25.6 cm (10.1 in), head to heel | about 330 g (12 oz) | Most are between 286 g and 380 g (10 oz and 13 oz). | 320 to 332 g |  | ☐ |
+| 21 | about 26.7 cm (10.5 in), head to heel | about 398 g (14 oz) | Most are between 345 g and 458 g (12 oz and 1 lb). | 385 to 401 g |  | ☐ |
+| 22 | about 27.8 cm (10.9 in), head to heel | about 476 g (1 lb 1 oz) | Most are between 412 g and 548 g (15 oz and 1 lb 3 oz). | 458 to 479 g |  | ☐ |
+| 23 | about 28.9 cm (11.4 in), head to heel | about 565 g (1 lb 4 oz) | Most are between 489 g and 650 g (1 lb 1 oz and 1 lb 7 oz). | 541 to 569 g |  | ☐ |
+| 24 | about 30 cm (11.8 in), head to heel | about 665 g (1 lb 7 oz) | Most are between 576 g and 765 g (1 lb 4 oz and 1 lb 11 oz). | 634 to 671 g |  | ☐ |
+| 25 | about 34.6 cm (13.6 in), head to heel | about 778 g (1 lb 11 oz) | Most are between 673 g and 894 g (1 lb 8 oz and 2 lb). | 740 to 785 g |  | ☐ |
+| 26 | about 35.6 cm (14 in), head to heel | about 902 g (2 lb) | Most are between 780 g and 1,038 g (1 lb 12 oz and 2 lb 5 oz). | 859 to 911 g |  | ☐ |
+| 27 | about 36.6 cm (14.4 in), head to heel | about 1,039 g (2 lb 5 oz) | Most are between 898 g and 1,196 g (2 lb and 2 lb 10 oz). | 990 to 1,052 g |  | ☐ |
+| 28 | about 37.6 cm (14.8 in), head to heel | about 1,189 g (2 lb 10 oz) | Most are between 1,026 g and 1,368 g (2 lb 4 oz and 3 lb). | 1,136 to 1,205 g |  | ☐ |
+| 29 | about 38.6 cm (15.2 in), head to heel | about 1,350 g (3 lb) | Most are between 1,165 g and 1,554 g (2 lb 9 oz and 3 lb 7 oz). | 1,293 to 1,373 g |  | ☐ |
+| 30 | about 39.9 cm (15.7 in), head to heel | about 1,523 g (3 lb 6 oz) | Most are between 1,313 g and 1,753 g (2 lb 14 oz and 3 lb 14 oz). | 1,463 to 1,555 g |  | ☐ |
+| 31 | about 41.1 cm (16.2 in), head to heel | about 1,707 g (3 lb 12 oz) | Most are between 1,470 g and 1,964 g (3 lb 4 oz and 4 lb 5 oz). | 1,642 to 1,750 g |  | ☐ |
+| 32 | about 42.4 cm (16.7 in), head to heel | about 1,901 g (4 lb 3 oz) | Most are between 1,635 g and 2,187 g (3 lb 10 oz and 4 lb 13 oz). | 1,830 to 1,958 g |  | ☐ |
+| 33 | about 43.7 cm (17.2 in), head to heel | about 2,103 g (4 lb 10 oz) | Most are between 1,807 g and 2,419 g (4 lb and 5 lb 5 oz). | 2,026 to 2,178 g |  | ☐ |
+| 34 | about 45 cm (17.7 in), head to heel | about 2,312 g (5 lb 2 oz) | Most are between 1,985 g and 2,659 g (4 lb 6 oz and 5 lb 14 oz). | 2,229 to 2,404 g |  | ☐ |
+| 35 | about 46.2 cm (18.2 in), head to heel | not shown (chart: 2,527 g; week note says about 2.5 kg) | not shown (chart: 2,167 to 2,904 g) | 2,438 to 2,634 g |  | ☐ |
+| 36 | about 47.4 cm (18.7 in), head to heel | not shown (chart: 2,745 g; week note says about 2.5 kg) | not shown (chart: 2,352 to 3,153 g) | 2,653 to 2,862 g |  | ☐ |
+| 37 | about 48.6 cm (19.1 in), head to heel | not shown (chart: 2,966 g; week note says about 2.5 kg) | not shown (chart: 2,537 to 3,403 g) | 2,855 to 3,084 g | week note's 2.5 kg differs 16% | ☐ |
+| 38 | about 49.8 cm (19.6 in), head to heel | about 3,186 g (7 lb) | Most are between 2,723 g and 3,652 g (6 lb and 8 lb 1 oz). | 3,054 to 3,299 g |  | ☐ |
+| 39 | about 50.7 cm (20 in), head to heel | about 3,403 g (7 lb 8 oz) | Most are between 2,905 g and 3,897 g (6 lb 6 oz and 8 lb 9 oz). | 3,260 to 3,505 g |  | ☐ |
+| 40 | about 51.2 cm (20.2 in), head to heel | about 3,617 g (8 lb) | Most are between 3,084 g and 4,135 g (6 lb 13 oz and 9 lb 2 oz). | 3,434 to 3,702 g |  | ☐ |
+| 41 | none | about 3 to 4 kg (6.6 to 8.8 lb) (UK guide) |  | not read (chart shown starts at week 14) |  | ☐ |
