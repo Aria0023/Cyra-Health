@@ -77,11 +77,13 @@ import { confirmDueAt } from "./lib/confirmNight.js";
 import AutoTrackedCard from "./components/AutoTrackedCard.jsx";
 import DataSourcesCard from "./components/DataSourcesCard.jsx";
 import { LearnContext, LearnSheet, LearnCard } from "./components/Learn.jsx";
+import { LibraryPage, LibraryEntryCard } from "./components/Library.jsx";
+import { libraryStage, targetOf } from "./lib/library.js";
 import { PartnerCard, PartnerSheet } from "./components/PartnerShare.jsx";
 import { HelpCard, FeedbackSheet } from "./components/Feedback.jsx";
 import { helpItems, sendFeedback, SUPPORT_EMAIL, FEEDBACK_COPY } from "./lib/feedback.js";
 import { BUILD_STAMP, PLAN_COPY } from "./lib/about.js";
-import { learnFor } from "./lib/learn.js";
+import { learnFor, learnFirst, learnOf } from "./lib/learn.js";
 import { medlineFor } from "./lib/medlineplus.js";
 import { cleanPartnerShare, partnerReminderAt, PARTNER_COPY } from "./lib/partner.js";
 import { shareText, saveFile } from "./lib/files.js";
@@ -603,6 +605,10 @@ export default function CyraDemo() {
      page is open under the current tab (UI only). shopFrom is the control that opened it, where Back returns focus. */
   const [shopPage, setShopPage] = useState(null);
   const shopFrom = useRef(null);
+  /* The Library (2026-12-24, lib/library.js): null, or { topic, tab } while its index or a topic is open over the current
+     tab (UI only: never saved, sent or put in the address). patOpen: the pattern card a topic's tool asked for. */
+  const [libPage, setLibPage] = useState(null);
+  const patOpen = useRef(null);
   /* The live Shop catalog (2026-11-15, partner portal Task 3, lib/shopCatalog.js): in a build with a server and the shop
      flag, the published catalog is downloaded when the Shop page opens and at most once a day otherwise, with one plain
      GET that carries nothing about her (lib/shopLive.js). shopCatalog is the cleaned copy and when it came (device-only,
@@ -1090,7 +1096,7 @@ export default function CyraDemo() {
   useEffect(() => { if (stage && !tabOf(curTab, navOpts)) goTab("home"); }, [stage, stageName, curTab]); // eslint-disable-line
   const focusHead = useRef(false);
   const pendingFocus = useRef(null); // selectors for the log sheet's target control, tried in order after the view renders
-  const showView = (v, { head = true } = {}) => { setPotsOpen(false); setShopPage(null); focusHead.current = head; goTab(v); };
+  const showView = (v, { head = true } = {}) => { setPotsOpen(false); setShopPage(null); setLibPage(null); patOpen.current = null; focusHead.current = head; goTab(v); };
   const showViewRef = useRef(showView); showViewRef.current = showView; // the notification handlers below call the latest one
   const selectTab = (t) => showView(viewForTab(t, lastByTab.current, navOpts));
   useEffect(() => {
@@ -1352,7 +1358,7 @@ export default function CyraDemo() {
   const potsWearConnected = useMemo(() => Object.entries(wearSources).filter(([, v]) => v && !v.pending && !v.demo).map(([k]) => k), [wearSources]);
   const potsCyc = useMemo(() => ({ starts: ins.startsNow, stageName }), [ins, stageName]);
   const potsOffer = potsOk && !pots.on && !pots.since && !pots.offered && Array.isArray(regAnswers?.conditions) && regAnswers.conditions.includes("POTS or dysautonomia");
-  const openPots = (simple = false) => { if (simple) setPots((p) => setPotsSettings(p, { simple: true })); setPotsSec("today"); setPotsDate(null); setShopPage(null); setPotsOpen(true); };
+  const openPots = (simple = false) => { if (simple) setPots((p) => setPotsSettings(p, { simple: true })); setPotsSec("today"); setPotsDate(null); setShopPage(null); setLibPage(null); setPotsOpen(true); };
   const openStandTest = () => { setPotsSec("stand"); setShopPage(null); setPotsOpen(true); };
   /* Every change of stage INTO Pregnancy asks the prenatal team's exercise answer again: a "yes"
      given before this pregnancy, or in an earlier one, never carries over. The answer is cleared
@@ -3186,7 +3192,8 @@ export default function CyraDemo() {
   /* POTS tools open as a page under the current tab (potsOpen): the tab bar stays, with the
      current tab still selected, and a Back button at the top of the page returns to it. */
   const potsPage = potsOpen && potsTab && !shopPage;
-  const overPage = potsPage || (shopPage && FEATURES.shop);
+  const libHere = libPage && !potsPage && !(shopPage && FEATURES.shop); // the Shop opens over the Library, and Back returns to it
+  const overPage = potsPage || (shopPage && FEATURES.shop) || libHere;
   const pregIs = (id) => !overPage && pregTab === id;
   const appIs = (id) => !overPage && appTab === id;
   /* Home v2 (calm R3): the loggers this stage has (the "+" sheet's list) plus PCOS signals while the module is on; her
@@ -3534,6 +3541,7 @@ export default function CyraDemo() {
         onSkip={() => { setExperiments((s) => skipWeek(s, wk.key)); ping("Skipped for this week"); focusSel([".wrexp"]); }}
         onPractice={(id) => openPractice(id)} onPro={() => setProOpen(true)}
         aiEvidence={evidenceCard("ai-evidence-p")}
+        openKey={patOpen.current}
         affecting={<AffectingCard pro={insightsPro} model={affect} onPro={() => setProOpen(true)} />}
         aiWriteUp={offer.weekly && aiPrefs.weekly ? <WriteUpCard status={online ? aiState : "offline"} last={aiWeeklyNow} busy={aiBusy === "weekly"} note={aiNote.weekly} left={aiLeft.weekly ? AI_COPY.leftWeekly(aiLeft.weekly) : null} onCheck={checkAi} onPrepare={() => prepareAi("weekly")} /> : null}
         aiWriteUpFirst={!!aiWeeklyNow?.writeup}
@@ -3573,11 +3581,36 @@ export default function CyraDemo() {
       const h = document.querySelector(".viewpanel h1"); if (h) { if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); h.focus(); }
     });
   };
+  // What a product card can do, the same on the Shop page and in a Library topic.
+  const shopActs = {
+    saved: shopSaved,
+    onSave: (id) => { const on = !shopSaved.includes(id); setShopSaved((l) => toggleSaved(l, id)); ping(on ? HERO_COPY.savedSaid : HERO_COPY.unsavedSaid); },
+    onTry: (s) => { setMeds((m) => [...m, { id: Date.now(), name: `${s.brand} ${s.name}`, kind: shelfKind(s), started: todayIso }]); ping(shelfKind(s) === "care" ? "Added to What I'm trying" : "Added — your days before and after will be compared"); },
+  };
   const shopView = shopPage && FEATURES.shop ? (
     <ShopPage key={shopPage.at} {...shopProps} initial={shopPage.cat} onBack={closeShop}
-      hero={shopHero({ stage, ttc, isMeno, pred, categories: shopProps.categories })} saved={shopSaved}
-      onSave={(id) => { const on = !shopSaved.includes(id); setShopSaved((l) => toggleSaved(l, id)); ping(on ? HERO_COPY.savedSaid : HERO_COPY.unsavedSaid); }}
-      onTry={(s) => { setMeds((m) => [...m, { id: Date.now(), name: `${s.brand} ${s.name}`, kind: shelfKind(s), started: todayIso }]); ping(shelfKind(s) === "care" ? "Added to What I'm trying" : "Added — your days before and after will be compared"); }} />
+      hero={shopHero({ stage, ttc, isMeno, pred, categories: shopProps.categories })} {...shopActs} />
+  ) : null;
+  /* The Library (spec §3.5r): her stage's topics only, drawn from the bundled text and her own log. Its products are the
+     Shop's catalogue entries under the Shop's rules (off with the Shop, an employer's list, quiet after a pregnancy
+     ended), without a server image, so opening a topic asks no server for anything. A tool opens the real screen. */
+  const libGo = (target) => {
+    const g = targetOf(target);
+    if (!g) return;
+    if (g.kind === "practice") { openPractice(g.arg); return; }
+    if (g.kind === "log") { fullForm(); showView("today", { head: true }); pendingFocus.current = [`.chip[data-sym="${g.arg}"]`, '.chips[role="group"] button.chip', ".viewpanel main h1"]; }
+    else if (g.kind === "patterns") { const key = `cycle:${g.arg}`; showView("patterns", { head: true }); patOpen.current = key; pendingFocus.current = [`[data-key="${key}"] .patview`, "#learn-h", ".viewpanel main h1"]; }
+    else showView("report", { head: true });
+  };
+  const closeLibrary = () => {
+    setLibPage(null);
+    requestAnimationFrame(() => { const b = document.querySelector("#you-library button"); if (b) b.focus(); else document.querySelector(".viewpanel h1")?.focus(); });
+  };
+  const libView = libHere ? (
+    <LibraryPage open={libPage} setOpen={setLibPage} stage={endQuiet ? null : libraryStage({ stage, ttc })} stageName={stageName}
+      entries={{ sorted: ins.sorted, starts: isMeno ? [] : ins.startsNow, todayIso, pred }} explainers={learnFirst({ stage, ttc, meno: isMeno }).map(learnOf)} onLearn={openLearn}
+      shop={FEATURES.shop ? { items: shopNow.items.filter((i) => !shopShown.allow || shopShown.allow.includes(i.id)), brands: shopNow.brands, taps: shopTapsNow, onTap: shopProps.onTap, ...shopActs } : null}
+      onGo={libGo} onBack={closeLibrary} />
   ) : null;
   const youView = (
     <YouScreen orgCard={hasServer() ? <OrgCard org={org} onJoin={joinByCode} onLeave={leaveOrgNow} /> : null} page={isYouPage(curTab) ? curTab : null} onOpenPage={(v) => showView(v, { head: true })} onBack={backYou} planLabel={planNow.label} planKey={planNow.key}
@@ -3591,6 +3624,7 @@ export default function CyraDemo() {
       account={ACCOUNTS_HERE ? { can: ACCOUNTS.available(), acct: cloudAccount.acct, sync: cloudSync, todayIso, onCreate: () => setAcctSheet("create"), onSignIn: () => setAcctSheet("signin"), onBackup: () => backupToCloud(), onSignOut: signOut, onDelete: deleteAccount, onUseBackup: resolveUseBackup, onKeepDevice: resolveKeepDevice, onPro: () => setProOpen(true) } : null}
       dataSources={SOURCES_HERE || sourcesModel.rows.length ? <DataSourcesCard m={sourcesModel} busy={wearBusy} onDevices={openDevices} onConnect={connectWear} onPause={pauseSource} onDisconnect={disconnectAny} onPrefer={preferSource} onDemo={setDemo} /> : null}
       partner={partnerShown ? <PartnerCard onOpen={() => setPartnerOpen(true)} /> : null}
+      library={<LibraryEntryCard onOpen={() => setLibPage({ topic: null, tab: null })} />}
       learn={<LearnCard items={learnFor({ stage, ttc, meno: isMeno })} topics={medlineFor({ stage, ttc, meno: isMeno, pcos: pcosHere })} onOpen={openLearn} />}
       homeCards={{ ask: !askCardOff, setAsk: (on) => { setAskCardOff(!on); ping(on ? ASK_COPY.shown : ASK_COPY.hidden); } }}
       care={FEATURES.shop ? <ShopEntryCard onOpen={() => openShop(null)} taps={shopTapsNow} /> : null}
@@ -3667,6 +3701,7 @@ export default function CyraDemo() {
         )}
         {potsPage && potsView}
         {shopView}
+        {libView}
         {stage === "preg" ? (
           <>
             {pregIs("today") && (

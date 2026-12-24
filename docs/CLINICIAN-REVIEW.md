@@ -1664,3 +1664,63 @@ Every other sentence of the setting:
 - No predictions for now
 - They start again after you log a new period.
 - No predictions for now. They start again after you log a new period. Earlier periods aren't used.
+
+## Library (2026-12-24; src/lib/library.js `LIBRARY`, components/Library.jsx, spec §3.5r)
+Topic pages in You → Help & about → Library: Talk, Points, What helps, Tools, Products, "When to see a clinician" and a
+sources list. General education only: no diagnosis, no dose, no target for her. **None of it has been reviewed by a
+clinician yet**, and the app never says it has. `library.test.mjs` fails when a topic, a sentence or a source is missing here.
+The number in brackets after each line is the source it was checked against.
+
+### library.cramps (“Period cramps”) — My Cycle only
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Dysmenorrhea: Painful Periods, FAQ046, reviewed January 2022. https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods
+- **[2]** — Jo J, Lee SH. Heat therapy for primary dysmenorrhea. Scientific Reports, 2018. https://pubmed.ncbi.nlm.nih.gov/30389956/
+- **[3]** — Armour M, et al. Self-care and lifestyle interventions in primary dysmenorrhea. BMC Complementary and Alternative Medicine, 2019. https://pubmed.ncbi.nlm.nih.gov/30654775/
+- **[4]** — Zheng Q, et al. Exercise interventions for primary dysmenorrhea. BMC Women's Health, 2024. https://pubmed.ncbi.nlm.nih.gov/39550537/
+- **[5]** — MedlinePlus (U.S. National Library of Medicine), Period Pain, updated 2024. https://medlineplus.gov/periodpain.html
+- **[6]** — NHS, Period pain, reviewed 18 March 2026 (nhs.uk/conditions/period-pain). UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — Yale Medicine, Dysmenorrhea, 2024. https://www.yalemedicine.org/conditions/dysmenorrhea
+
+**Limits of the source check, please read first:** the three research reviews [2], [3] and [4] were read only as PubMed search
+excerpts, not as full papers. The evidence labels ("Some evidence", "Usual first treatment", "Not rated yet", "Ask a
+clinician") are Solia Health's own reading of these sources and **need clinician sign-off**. The app says "Labels follow the
+sources below." The Shop's card for a heat wrap says "Strong evidence" while this topic says "Some evidence" for heat: the
+owner has that decision open.
+
+Three cautious safety sentences are kept without a named source, marked "needs a replacement source; clinician to confirm":
+the heating pad line, the fever line and the sudden or severe pain line. They rested on one MedlinePlus Medical
+Encyclopedia page, which is A.D.A.M.'s copyright and not government text, so it is no longer used or listed.
+
+Summary
+- Why they happen, what can ease them, and how your own log can help. (no health claim)
+
+Talk
+- Cramps are a throbbing or aching pain low in the belly. The pain can reach the back and thighs. Some people also have nausea, diarrhea, or a headache. [1, 5, 6, 7]
+- They come from the uterus. It makes chemicals called prostaglandins, and these make its muscle tighten and relax. Making too many of them is the usual cause of cramps. [5, 7]
+- The pain may begin a day or two before bleeding, or as it starts. Prostaglandin levels are high on the first day, then fall. That is why cramps tend to fade after a few days. [1, 5]
+- Cramps often begin in the early years of having periods. For many people they ease with age. [1, 5, 7]
+- Sometimes a condition such as endometriosis or fibroids is the cause. That pain often starts later in life and gets worse over time. [1, 5, 7]
+
+Points
+- Some pain with a period is common. [1, 5, 6]
+- Pain that keeps you from your usual day is worth a visit to a clinician. [5, 6]
+- Heat, movement, and good sleep are simple things to try. [1, 5]
+- Cramps and PMS are different. PMS often starts a week or two before a period. [5]
+- Pain that keeps getting worse, or comes when you have no period, should be checked. [5]
+
+What helps
+- Heat on the lower belly. Label: Some evidence. Try a heating pad, a hot water bottle, or a warm bath. Reviews of studies found less pain with heat, but the studies had limits. Wrap a hot water bottle in a towel. Never fall asleep with a heating pad on. [1, 2, 3, 6] The sentence "Never fall asleep with a heating pad on." **needs a replacement source; clinician to confirm**.
+- Regular movement. Label: Some evidence. Walking, biking, and swimming are all options. In studies, pain eased over several weeks of regular exercise. [1, 4]
+- Anti-inflammatory pain relievers. Label: Usual first treatment. Ibuprofen and naproxen lower the amount of prostaglandins your body makes. Do not take them if you have asthma, ulcers or other stomach problems, a bleeding problem, liver disease, or an aspirin allergy. If you are not sure, ask a clinician first. [1, 5]. Please check whether pregnancy, trying to conceive, kidney disease or blood thinners should be named too; the topic shows in My Cycle only.
+- Ways to relax. Label: Not rated yet. Meditation or yoga can make the pain easier to cope with. [1, 5]
+- Treatment from a clinician. Label: Ask a clinician. If home care is not enough, options include hormonal birth control and prescription pain relievers. [1, 5]
+
+When to see a clinician (the line "Severe or sudden pain? See when to get help" stays on every part of the topic)
+- Pain relievers and home care do not help, or pain stops your usual activities. [5, 6]
+- Your periods become heavier, more painful, or irregular. [6]
+- You are over 25 and have severe cramps for the first time. [5]
+- You bleed between periods, or have pain during sex or when you use the bathroom. [6]
+- Right away: You have a fever with pelvic pain. **needs a replacement source; clinician to confirm**
+- Right away: You have sudden or severe pain, especially if your period is more than a week late and you have been sexually active. **needs a replacement source; clinician to confirm**
+
+- Status: Awaiting clinician sign-off

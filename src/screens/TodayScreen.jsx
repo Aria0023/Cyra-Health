@@ -61,7 +61,7 @@ export default function TodayScreen({ onPots = null, pred, stage, welcome, editD
   const chip = (id) => {
     const sev = draft[id] || 0;
     return (
-      <button key={id} aria-pressed={sev > 0} aria-label={t("body.severityOf3", { v0: symMap[id], sev })} className={`chip sev-${sev}`} style={{ "--fc": famColor(id) }} onClick={() => setDraft((d) => ({ ...d, [id]: ((d[id] || 0) + 1) % 4 }))}>
+      <button key={id} data-sym={id} aria-pressed={sev > 0} aria-label={t("body.severityOf3", { v0: symMap[id], sev })} className={`chip sev-${sev}`} style={{ "--fc": famColor(id) }} onClick={() => setDraft((d) => ({ ...d, [id]: ((d[id] || 0) + 1) % 4 }))}>
         <span>{symMap[id]}</span><span key={sev} className="dots" aria-hidden="true" data-tick={sev || undefined}>{sevDots(sev)}</span>
       </button>
     );

@@ -14,7 +14,7 @@ export const YOU_PAGES = Object.freeze([
   { id: "plan", view: "youplan", slug: "plan", icon: "sparkle", tint: "patterns", title: "Plan & account", line: "Your plan, restore purchases, your account" },
   { id: "devices", view: "youdevices", slug: "devices", icon: "watch", tint: "body", title: "Devices & reminders", line: "Data sources, check-ins and reminders, install the app" },
   { id: "app", view: "youapp", slug: "settings", icon: "sliders", tint: "you", title: "App settings", line: "Appearance and style, voice guide, the tour, Home cards" },
-  { id: "help", view: "youhelp", slug: "help", icon: "book", tint: "you", title: "Help & about", line: "Answers, send feedback, Learn, the shop, about and legal" },
+  { id: "help", view: "youhelp", slug: "help", icon: "book", tint: "you", title: "Help & about", line: "Answers, send feedback, the Library, Learn, the shop, about and legal" },
 ].map(Object.freeze));
 
 export const YOU_VIEWS = Object.freeze(YOU_PAGES.map((p) => p.view));
@@ -33,7 +33,7 @@ export const SECTION_PAGE = Object.freeze({
   "you-plan": "youplan", "you-signin": "youplan", "you-guest": "youplan", "you-account": "youplan",
   "you-sources": "youdevices", "you-checkins": "youdevices", "you-install": "youdevices",
   "you-appearance": "youapp", "you-language": "youapp", "you-voice": "youapp", "you-tour": "youapp", "you-home-cards": "youapp",
-  "you-help": "youhelp", "you-learn": "youhelp", "you-shop": "youhelp", "you-about-legal": "youhelp",
+  "you-help": "youhelp", "you-library": "youhelp", "you-learn": "youhelp", "you-shop": "youhelp", "you-about-legal": "youhelp",
 });
 /** Whether You shows "Upgrade to Pro": only while she does not own Pro (a guest sees it too; the Pro sheet handles guests),
     and never in the owner's preview build where Pro is already unlocked (dev flag proPreview, 2026-12-21). */

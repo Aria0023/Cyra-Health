@@ -101,10 +101,15 @@ export const LEARN_IDS = Object.freeze(LEARN.map((e) => e.id));
 export const learnOf = (id) => LEARN.find((e) => e.id === id) || null;
 /** Its sources as plain titles. */
 export const learnSources = (e) => (e ? e.sources.map((s) => LEARN_SOURCES[s]).filter(Boolean) : []);
-/** The explainers a stage shows first on You → Learn (every one is always listed). */
-export function learnFor({ stage = "periods", ttc = false, meno = false, glucose = false } = {}) {
+/** The ids of the explainers a stage shows first (the Library, lib/library.js, lists only these). */
+export function learnFirst({ stage = "periods", ttc = false, meno = false, glucose = false } = {}) {
   const first = stage === "preg" ? ["glucose", "wearables"] : stage === "peri" ? (meno ? ["peri", "wearables"] : ["peri", "cycle", "wearables"])
     : ttc ? ["fertile", "lh", "bbt", "mucus", "cycle"] : ["cycle", "fertile", "irregular"];
   if (glucose && !first.includes("glucose")) first.push("glucose");
+  return first;
+}
+/** The explainers a stage shows first on You → Learn (every one is always listed). */
+export function learnFor(opts = {}) {
+  const first = learnFirst(opts);
   return [...first, ...LEARN_IDS.filter((id) => !first.includes(id))].map(learnOf);
 }

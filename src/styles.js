@@ -2411,6 +2411,48 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .shopfoot-h { margin:0 0 6px; font:600 var(--fs-md) var(--ff-body); color:var(--ink); }
 .youshopgo { display:inline-flex; align-items:center; gap:8px; }
 .devshop { margin-top:10px; }
+/* ---- The Library (You → Help & about; components/Library.jsx, lib/library.js; spec §3.5r). Tokens only. The bar with the
+   five parts sticks to the top while a part scrolls; the ring is drawn in the style's own UI colours, never the data ramp. ---- */
+.libpage p { margin:0; }
+.libback { display:inline-flex; align-items:center; gap:4px; min-height:44px; font-size:var(--fs-sm); }
+.libback-ico { transform:rotate(90deg); }
+.libpage h1.disp { font-size:32px; line-height:1.12; margin:2px 0 6px; }
+.libpage :is(h1, h3)[tabindex="-1"]:focus { outline:none; } .libpage h3[tabindex="-1"]:focus-visible { outline:3px solid var(--primary); outline-offset:4px; border-radius:6px; }
+.libpage p.libsum { font-size:16px; line-height:1.5; color:var(--ink); margin:0 0 16px; }
+.libpage p.libtext { font-size:16px; line-height:1.55; color:var(--ink); margin:0 0 12px; } .libpage .v2card p.libtext:last-child { margin:0; } .libpage p.libsoon { margin:0 2px var(--stack); }
+.libpage p.libfoot { font-size:13px; line-height:1.5; color:var(--ink); margin:12px 0 0; }
+.libpage :is(.libpoints, .libhelps, .libtools, .librows, .libsee ul, .libsources ul) { list-style:none; margin:0; padding:0; }
+.libown { display:flex; align-items:center; gap:14px; }
+.libown-text { min-width:0; } .libown h2 { font:600 18px/1.25 var(--ff-display); color:var(--ink); margin:4px 0; }
+.libpage .libown-text p:not(.eyebrow) { font-size:var(--fs-md); line-height:1.45; color:var(--ink); }
+.libopen { min-height:44px; padding:0; }
+.libring { flex:none; width:112px; height:112px; }
+.libring-track { fill:none; stroke:color-mix(in srgb, var(--primary) 16%, var(--card)); stroke-width:11; } .libring-day { fill:var(--soft); }
+.libring-arc { fill:none; stroke:var(--accent); stroke-width:11; stroke-linecap:round; } .libring-dot { fill:var(--card); stroke:var(--ink); stroke-width:1.4; } .libring-today { fill:var(--card); stroke:var(--primary); stroke-width:3; }
+.libring-big { font:600 19px var(--ff-display); fill:var(--ink); } .libring-small { font:600 10.5px var(--ff-body); fill:var(--ink); }
+.libacts { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:16px 0 0; } .libacts .qtile { min-height:88px; font-size:12.5px; }
+.libbar { position:sticky; top:0; z-index:5; margin:0 -16px; padding:calc(8px + var(--sa-t)) 16px 8px; } .libbar.stuck { background:color-mix(in srgb, var(--card) 92%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+.libseg { gap:2px; margin:0; } .seg.libseg .mc { flex:1 1 auto; padding:0 6px; font-size:12.5px; white-space:nowrap; overflow-wrap:normal; } .libseg .mc:focus-visible { outline-offset:-3px; } .libseg .mc.on:focus-visible { outline-color:var(--on-primary); }
+.libpage p.libhelp { margin:4px 2px 8px; font-size:var(--fs-md); line-height:1.45; color:var(--ink); } .libhelp .linkbtn { min-height:44px; padding:0 2px; }
+.libpart { scroll-margin-top:72px; border-radius:var(--r-card); } .libsee h3 { scroll-margin-top:84px; }
+.libpoints li { display:flex; gap:12px; padding:11px 0; border-top:var(--rule); font-size:16px; line-height:1.45; color:var(--ink); } .libpoints li:first-child { border-top:none; padding-top:0; } .libpoints li:last-child { padding-bottom:0; } .libpoints svg { flex:none; margin-top:2px; color:var(--primary-text); }
+.libhelps li { background:var(--card); border:1px solid var(--edge); border-radius:14px; padding:13px 14px; margin:0 0 8px; } .libhelps .ev { font-size:12px; margin:0 0 7px; } .libhelps h3 { font:600 16.5px/1.3 var(--ff-display); color:var(--ink); margin:0 0 4px; } .libpage .libhelps p { font-size:15px; line-height:1.5; color:var(--ink); }
+.libsee { border-left:4px solid var(--accent); background:var(--card); border-radius:14px; padding:14px; margin-top:14px; } .libsee h3 { font:600 17px/1.3 var(--ff-display); color:var(--ink); margin:0 0 6px; } .libsee h4 { font:700 14px var(--ff-body); color:var(--ink); margin:12px 0 4px; }
+.libsee li { position:relative; padding:0 0 0 16px; margin:6px 0; font-size:15px; line-height:1.45; color:var(--ink); } .libsee li::before { content:""; position:absolute; left:2px; top:.6em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+.libtool { display:flex; width:100%; align-items:center; gap:12px; min-height:64px; padding:12px; margin:0 0 8px; border:1px solid var(--edge); border-radius:16px; background:var(--card); color:var(--ink); font-family:var(--ff-body); text-align:left; cursor:pointer; } .libtools li:last-child .libtool { margin:0; }
+.libtool > svg, .librow > svg { flex:none; color:var(--primary-text); }
+.libtool-ico { flex:none; display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:var(--r-badge); background:var(--tintc); color:var(--primary-text); }
+.libtool-text { flex:1; min-width:0; font-size:var(--fs-md); line-height:1.4; } .libtool-text > * { display:block; } .libtool-text b { font:600 16.5px/1.3 var(--ff-display); margin:1px 0 2px; } .libtool-tab { font-size:12px; font-weight:700; color:var(--primary-text); }
+.libpage .libsources .bodypanel.more ul { padding-left:0; } .libpage .libsources li { margin:0; padding:0 0 10px; border-top:var(--rule); font-size:13px; line-height:1.4; color:var(--ink); } .libpage .libsources li:first-child { border-top:none; } .libsources li > * { display:block; } .libpage .libsources li > span { font-size:13px; line-height:1.4; }
+.libsources li .linkbtn { display:flex; align-items:flex-end; min-height:44px; padding:0 0 4px; text-align:left; font-size:var(--fs-md); line-height:1.3; } .libsources li b { padding-top:16px; font-size:var(--fs-md); }
+.libpage p.libchecked { margin:10px 0 0; font-size:13.5px; font-weight:700; color:var(--primary-text); }
+.libsearch { display:flex; align-items:center; gap:10px; min-height:50px; padding:0 16px; margin:0 0 14px; border:1px solid var(--soft); border-radius:26px; background:var(--card); color:var(--soft); } .libsearch svg { flex:none; } .libsearch:focus-within { outline:3px solid var(--primary); outline-offset:2px; }
+.libsearch input { flex:1; min-width:0; min-height:44px; padding:0; border:none; background:none; box-shadow:none; outline:none; color:var(--ink); font:400 16px var(--ff-body); } .libsearch input::placeholder { color:var(--soft); opacity:1; }
+.librow { display:flex; width:100%; align-items:center; gap:12px; min-height:64px; padding:9px 0; border:none; border-top:var(--rule); background:none; color:var(--ink); font-family:var(--ff-body); text-align:left; cursor:pointer; } .librows li:first-child .librow { border-top:none; }
+.librow-text { flex:1; min-width:0; } .librow-text b { display:block; font:600 16.5px/1.3 var(--ff-display); }
+.libtags { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; } .libtag { font-size:12px; font-weight:600; line-height:1.2; padding:4px 8px; border-radius:9px; border:1px solid var(--edge); background:var(--card); color:var(--ink); } .libtag.first { color:var(--primary-text); }
+.libpage .shopgrid { margin:0; }
+@media (max-width:359px) { .seg.libseg .mc { padding:0 3px; font-size:11.5px; } .libring { width:92px; height:92px; } }
 /* ---- The visit report (Patterns → Report; components/ProviderReport.jsx, lib/providerReport.js). Data marks wear the
    data ramp (--soft-1…4) only; every UI colour is a token. Motion is one draw-in, off under reduced motion. ---- */
 .prep { background:linear-gradient(170deg, color-mix(in srgb, var(--tint-patterns) 70%, var(--card)) 0, var(--card) 220px) var(--card); border:1px solid var(--line); border-radius:var(--r-card); padding:16px 16px 14px; margin:0 0 var(--stack); }
