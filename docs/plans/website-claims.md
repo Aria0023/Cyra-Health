@@ -40,7 +40,7 @@ section. Nothing else changes.
 | See your real patterns. | src/locales/en-ui.js splash.seeYourRealPatterns |
 | Walk into appointments with evidence. | src/locales/en-ui.js splash.walkIntoAppointmentsWithEvidence (its first half) |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor |
-| Solia Health's Home screen with example data: a ring showing the cycle day and phase, a card with the range of days the next period is likely to start, and Quick log buttons for symptoms, sleep, mood and movement. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Solia Health's Home screen with example data: a ring showing the cycle day, the phases and the estimated fertile window, with the range of days the next period is likely to start. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
 | Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
 | Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
@@ -64,7 +64,7 @@ section. Nothing else changes.
 | Solia Health's Log something sheet with example data: a list of what can be logged today, opened from the plus button. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Solia Health's Patterns screen with example data: a timeline of the last cycles with their lengths, and this week's body and mind rings. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Solia Health's Calendar with example data: a month with logged period days, the predicted next period and the estimated fertile window. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Solia Health's Report screen with example data: the summary for an appointment and the Download PDF button. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Solia Health's Report screen with example data: the visit report for a clinician, with the time it covers and the typical cycle and period lengths. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Quick log | src/screens/HomeScreen.jsx (Quick log); src/locales/en-ui.js splash.trackIn30SecondsA |
 | Log symptoms, sleep and mood in a few taps, while it's still fresh. | src/lib/routes.js LOG_ITEMS, logItemsFor (Symptoms, Sleep, Mood); src/locales/en-ui.js logSheet.oneTapOpensTheRight (most things save as you tap), splash.trackIn30SecondsA |
 | Your patterns | src/lib/patterns.js; src/lib/insights.js |

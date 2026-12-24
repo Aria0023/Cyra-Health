@@ -23,11 +23,11 @@ const QUALITY = 0.82;
 
 /* Each shot: the file name, what the alt text says (every one names the example data), and how to get there. */
 export const SHOTS = [
-  { id: "home", alt: "Solia Health's Home screen with example data: a ring showing the cycle day and phase, a card with the range of days the next period is likely to start, and Quick log buttons for symptoms, sleep, mood and movement.", go: async () => {} },
+  { id: "home", alt: "Solia Health's Home screen with example data: a ring showing the cycle day, the phases and the estimated fertile window, with the range of days the next period is likely to start.", go: async () => {} },
   { id: "log", alt: "Solia Health's Log something sheet with example data: a list of what can be logged today, opened from the plus button.", go: async (page) => { await openLog(page); } },
   { id: "patterns", alt: "Solia Health's Patterns screen with example data: a timeline of the last cycles with their lengths, and this week's body and mind rings.", go: async (page) => { await gotoTab(page, "Patterns"); } },
   { id: "calendar", alt: "Solia Health's Calendar with example data: a month with logged period days, the predicted next period and the estimated fertile window.", go: async (page) => { await gotoTab(page, "Body"); await gotoSegment(page, "Calendar"); } },
-  { id: "report", alt: "Solia Health's Report screen with example data: the summary for an appointment and the Download PDF button.", go: async (page) => { await gotoTab(page, "Patterns"); await gotoSegment(page, "Report"); } },
+  { id: "report", alt: "Solia Health's Report screen with example data: the visit report for a clinician, with the time it covers and the typical cycle and period lengths.", go: async (page) => { await gotoTab(page, "Patterns"); await gotoSegment(page, "Report"); } },
 ];
 
 /* Tips and the getting-started card are first-week helpers; a visitor should see the screen itself. */
