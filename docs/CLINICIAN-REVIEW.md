@@ -1665,11 +1665,30 @@ Every other sentence of the setting:
 - They start again after you log a new period.
 - No predictions for now. They start again after you log a new period. Earlier periods aren't used.
 
-## Library (2026-12-24; src/lib/library.js `LIBRARY`, components/Library.jsx, spec §3.5r)
+## Library (2026-12-24; topics in src/lib/library/, rules in src/lib/library.js, components/Library.jsx, spec §3.5r)
 Topic pages in You → Help & about → Library: Talk, Points, What helps, Tools, Products, "When to see a clinician" and a
 sources list. General education only: no diagnosis, no dose, no target for her. **None of it has been reviewed by a
 clinician yet**, and the app never says it has. `library.test.mjs` fails when a topic, a sentence or a source is missing here.
-The number in brackets after each line is the source it was checked against.
+The number in brackets after each line is the source it was checked against. 26 topics: 6 in My Cycle, 5 in Trying to
+conceive, 5 in Pregnancy, 5 in Perimenopause (3 of them in Menopause too) and 5 with the PCOS module.
+"Summary only" marks a source read as an abstract or search excerpt, not in full.
+
+### Read first (please start here)
+1. **Every pregnancy "Right away" list** (library.morning-sickness, library.tiredness-in-pregnancy,
+   library.sleep-in-pregnancy, library.back-pain-in-pregnancy, library.your-babys-movements), and the whole of
+   **library.your-babys-movements**. Each list shows the topic's own signs first, then the rest under "Also call right away
+   if". Please check the order as well as the words.
+2. **library.pcos-blood-sugar, the diabetes emergency line.** "Hard to wake or very confused" was left out because no source
+   that may be used was found for it. Should it be added back?
+3. **Every "Good evidence" label:** library.before-you-start-trying "Folic acid"; library.hot-flashes "Cognitive
+   behavioral therapy (CBT)"; library.pcos-hair-and-acne "Benzoyl peroxide for acne".
+4. **library.cramps:** the three sentences marked "needs a replacement source; clinician to confirm".
+5. **Pain-reliever warnings:** should they name pregnancy, kidney disease and blood thinners? library.cramps names none of
+   the three; library.headaches-around-your-period names pregnancy only; library.heavy-periods names pregnancy and blood
+   thinners. Kidney disease is in none. library.back-pain-in-pregnancy names no medicine and says to ask first.
+6. **library.spotting-between-periods:** one Talk paragraph was left out (see the note there).
+7. **The short question under the parts of each topic** (for example "Baby moving less or differently?"). These are new
+   words, drawn from each topic's own "Right away" list.
 
 ### library.cramps (“Period cramps”) — My Cycle only
 Sources (last read December 2026):
@@ -1722,5 +1741,1375 @@ When to see a clinician (the line "Severe or sudden pain? See when to get help" 
 - You bleed between periods, or have pain during sex or when you use the bathroom. [6]
 - Right away: You have a fever with pelvic pain. **needs a replacement source; clinician to confirm**
 - Right away: You have sudden or severe pain, especially if your period is more than a week late and you have been sexually active. **needs a replacement source; clinician to confirm**
+
+- Status: Awaiting clinician sign-off
+
+### library.pms-and-mood (“PMS and mood”) — My Cycle only
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Premenstrual Syndrome (PMS), reviewed 2025. https://www.acog.org/womens-health/faqs/premenstrual-syndrome
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Premenstrual syndrome (PMS), updated 2026. https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome
+- **[3]** — NHS, PMS (premenstrual syndrome), reviewed 2024. https://www.nhs.uk/conditions/pre-menstrual-syndrome/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Premenstrual dysphoric disorder (PMDD), updated 2025. https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd
+- **[5]** — Pearce and colleagues, BJGP Open, Exercise for premenstrual syndrome: a systematic review and meta-analysis of randomised controlled trials, 2020. https://pubmed.ncbi.nlm.nih.gov/32522750/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[6]** — National Institute of Mental Health, Suicide Prevention, reviewed 2026. https://www.nimh.nih.gov/health/topics/suicide-prevention
+
+**Read as a summary only:** [5].
+
+Summary
+- Why your mood can dip before a period, what may help, and when to ask for support.
+
+Talk
+- Many people notice changes in how they feel in the days before a period. Your mood may drop, or you may feel tense, tearful, or quick to anger. Your body can change too, with bloating, sore breasts, or tiredness. [1, 2, 3]
+- It is called PMS, short for premenstrual syndrome, when this happens month after month and gets in the way of normal life. The signs show up in the 5 days before a period and end within 4 days after it starts. [1, 2]
+- Nobody knows the exact cause. Shifting hormone levels likely play a part, and some people seem to feel those shifts more than others. [2, 3]
+- A smaller group, less than 5 in 100, has a severe form called PMDD. It can bring deep sadness, anger, or worry that strains work and relationships. It can be treated. [1, 2, 4]
+- Timing is a useful clue. Depression and anxiety can look a lot like PMS, and both can get worse before a period. With depression, low mood is often there all month. [1, 2]
+
+Points
+- As many as 3 in 4 women say they have had PMS signs at some point, and most say they are mild. [2]
+- The pattern matters more than any single bad day. [1]
+- A daily log over 2 to 3 months can help a clinician see what is going on. [1]
+- Low mood that stays after your period, or lasts all month, is worth talking about. [1]
+- Support exists, and you do not need to wait until things feel unbearable to ask. [2, 3]
+
+What helps
+- Regular exercise. Label: Limited evidence. Walking fast, running, cycling, and swimming all count. Guidelines suggest exercise for PMS, but the studies behind that advice have been weak. The usual advice is to keep it up all month, not only on hard days. [1, 2, 5]
+- Steady sleep and time to unwind. Label: Not rated yet. Going to bed and getting up at the same times each day may ease moodiness and tiredness. Yoga, meditation, and breathing exercises help some people. [1, 2]
+- Food and drink. Label: Not rated yet. Some people feel better with smaller, more frequent meals. Cutting back on caffeine, alcohol, salt, and sugar before a period may help too. [1, 3]
+- Vitamins and herbal products. Label: Limited evidence. Calcium, magnesium, and vitamin B6 are often sold for PMS, but there is not much proof that they work. Some products can clash with medicines, so ask a clinician or pharmacist first. [1, 2, 3]
+- Treatment from a clinician. Label: Ask a clinician. Options include talking therapy called CBT, some hormonal birth control, and medicines also used for depression. Hormonal birth control may not help mood, and for some people it makes mood worse. [1, 2, 3]
+
+When to see a clinician (the line "Thoughts of hurting yourself? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Changes in your daily habits have not helped. [3]
+- Your mood or other signs get in the way of work, school, or relationships. [1, 3]
+- You feel low or anxious for most of the month, not only before a period. [1]
+- Another health problem, such as asthma or migraine, gets worse before your period. [1, 2]
+- Right away: You have thoughts of suicide or of hurting yourself. In the US, call or text 988, the Suicide & Crisis Lifeline. [6]
+- Right away: You feel you might hurt yourself or someone else, or a life is in danger. Call 911 or your local emergency number. [4, 6]
+
+- Status: Awaiting clinician sign-off
+
+### library.heavy-periods (“Heavy periods”) — My Cycle only
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Heavy Menstrual Bleeding, reviewed 2026. https://www.acog.org/womens-health/faqs/heavy-menstrual-bleeding
+- **[2]** — NHS, Heavy periods, reviewed 2024. https://www.nhs.uk/conditions/heavy-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
+- **[4]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[5]** — NHS, Iron deficiency anaemia, reviewed 2024. https://www.nhs.uk/conditions/iron-deficiency-anaemia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[6]** — Bofill Rodriguez and colleagues, Cochrane Database of Systematic Reviews, Non-steroidal anti-inflammatory drugs for heavy menstrual bleeding, 2019. https://pubmed.ncbi.nlm.nih.gov/31535715/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[7]** — American College of Obstetricians and Gynecologists, Dysmenorrhea: Painful Periods, reviewed 2022. https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods
+- **[8]** — NHS, NSAIDs, reviewed 2026. https://www.nhs.uk/medicines/nsaids/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[9]** — Bryant-Smith and colleagues, Cochrane Database of Systematic Reviews, Antifibrinolytics for heavy menstrual bleeding, 2018. https://pubmed.ncbi.nlm.nih.gov/29656433/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — MedlinePlus, U.S. National Library of Medicine, Vaginal Bleeding, no page date shown. https://medlineplus.gov/vaginalbleeding.html
+- **[11]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+
+**Read as a summary only:** [6], [9].
+
+Summary
+- How to tell if your flow is heavy, what can cause it, and the care that can help.
+
+Talk
+- It can be hard to know if your period is heavy, since most of us only know our own. Some signs are bleeding for more than 7 days, needing to change a pad or tampon overnight, or passing clots the size of a quarter or bigger. Using two products at once to keep up is another. [1, 2]
+- Heavy bleeding is common, and about one third of women seek care for it. Being common does not mean you have to put up with it. Treatment can help if it affects your daily life. [1, 2]
+- Fibroids and polyps, which are growths in the uterus, are two possible causes. Others include not ovulating regularly, thyroid problems, and some medicines, such as blood thinners. The copper IUD can also make bleeding heavier, mostly in the first year. [1, 3]
+- Sometimes the cause is a bleeding disorder, and clues include easy bruising and frequent nosebleeds. In rare cases, heavy bleeding can be a sign of cancer in the uterus. Sometimes no cause is found. [1, 2, 4]
+- Losing a lot of blood can leave you low in iron, which is called iron deficiency anemia. It can make you tired, short of breath, or pale. [1, 5]
+
+Points
+- Bleeding for more than 7 days is a reason to talk with a clinician. [1, 4]
+- Heavy periods are a very common cause of low iron. [5]
+- Feeling worn out or short of breath can be linked to blood loss. [2, 5]
+- Medicine is often tried before any procedure. [1]
+- Dates, length, and flow from several cycles are useful to bring to a visit. [1]
+
+What helps
+- Anti-inflammatory pain relievers. Label: Some evidence. Ibuprofen may lighten heavy bleeding, though a review found that this type of medicine works less well than some prescribed options. Do not take these if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are pregnant, take blood thinners, or are not sure, ask a clinician first. [1, 6, 7, 8]
+- A check for low iron. Label: Not rated yet. A blood test can look for anemia. If your iron is low, a clinician can explain how to treat it. Meat, beans, lentils, and dark leafy greens are foods with iron. [5]
+- Writing down your flow. Label: Not rated yet. Note the start date, how many days you bled, and how heavy each day was. This gives a clinician a clearer picture than memory alone. [1]
+- Treatment from a clinician. Label: Ask a clinician. Options include hormonal birth control, a hormonal IUD, and a prescription medicine that helps blood clot. If medicine does not help enough, there are procedures that treat the cause or the lining of the uterus. [1, 2, 4, 9]
+
+When to see a clinician (the line "Soaking a pad or tampon every hour? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Your period lasts more than 7 days, or you pass clots the size of a quarter or bigger. [1]
+- Heavy bleeding keeps you from work, exercise, or other plans. [2]
+- You feel tired, weak, or short of breath a lot. [2, 3]
+- You also have severe pain, or you bleed between periods or after sex. [2]
+- Your periods have been heavy since they first began, or you bruise or bleed easily. [4]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or feel lightheaded or dizzy. Call 911 or your local emergency number. [4]
+- Right away: A sudden spell of very heavy bleeding starts, even without those signs. It should be treated right away. [4]
+- Right away: You are pregnant, or might be, and you are bleeding. [10, 11]
+
+- Status: Awaiting clinician sign-off
+
+### library.irregular-cycles (“Irregular cycles”) — My Cycle only
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Amenorrhea: Absence of Periods, reviewed 2024. https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods
+- **[2]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[3]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
+- **[5]** — NHS, Vaginal bleeding between periods or after sex, reviewed 2024. https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[6]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+
+**Read as a summary only:** none; every source was read in full.
+
+Summary
+- What counts as irregular, common reasons for it, and when it is worth a check.
+
+Talk
+- A cycle is counted from the first day of one period to the first day of the next. Most last between 21 and 35 days. [1, 2]
+- Clinicians look more closely when cycles are often outside that range, or when their length shifts by more than 7 to 9 days. Going 3 months or more with no period also counts. A different length now and then is usually not a sign of a problem. [1, 2, 3]
+- Cycles often vary in the first years of having periods and again in the years before menopause. Pregnancy and breastfeeding can pause them. Hormonal birth control can change or stop bleeding too. [1, 3, 4]
+- Stress, a lot of exercise, and big changes in weight can all play a part. So can eating disorders, some medicines, and health conditions such as PCOS or a thyroid problem. [3, 4]
+- Your body may not release an egg in every cycle when periods are irregular. That can make it take longer to get pregnant. Dates in an app are estimates, and estimates are not contraception. [2, 3]
+
+Points
+- Cycles that are often shorter than 21 days or longer than 35 days are worth raising with a clinician. [2, 3]
+- If a period is late and you could be pregnant, a test is a sensible first step. [1, 3]
+- Irregular does not always mean something is wrong. [3]
+- Treatment depends on the cause, and it is not always needed. [3, 4]
+- Long gaps between periods should not be ignored, because some causes can affect bone health. [1]
+
+What helps
+- Tracking your start dates. Label: Not rated yet. The first day of each period is the most useful thing to write down. A few months of dates can show whether your cycles really are irregular. [3]
+- Looking after stress, food, and rest. Label: Not rated yet. Long-lasting stress can upset or stop periods, and easing it can help them return. Eating enough matters too. If food or exercise has started to feel hard to manage, a clinician can point you to the right support. [1, 4]
+- Finding the cause. Label: Ask a clinician. A clinician may ask about your health, medicines, and habits. Blood tests or an ultrasound are sometimes used. [1, 2]
+- Treatment from a clinician. Label: Ask a clinician. Some people are offered hormonal birth control to make bleeding more regular. If a thyroid or other hormone problem is behind it, treating that can help. [2, 3, 4]
+
+When to see a clinician (the line "Severe pain or very heavy bleeding? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Your cycles used to be steady and have changed. [3, 4]
+- You have gone 3 months without a period and are not pregnant or breastfeeding. [1, 4]
+- Your cycles are often shorter than 21 days or longer than 35 days. [2, 3]
+- You also have new facial hair, tiredness, or very dry or oily skin. [3]
+- You are trying to get pregnant and your periods are irregular. [3]
+- You are 15 or older and have not had a first period. [1]
+- Right away: You have missed a period and have unusual bleeding with belly or pelvic pain. This needs to be checked as soon as possible. [5]
+- Right away: You have sudden, severe belly pain, shoulder pain, or weakness, or you faint, and you could be pregnant. Go to an emergency room. [6]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or dizziness. [2]
+
+- Status: Awaiting clinician sign-off
+
+### library.spotting-between-periods (“Spotting between periods”) — My Cycle only
+Sources (last read December 2026):
+- **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
+- **[2]** — NHS, Vaginal bleeding between periods or after sex, reviewed 2024. https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[4]** — American College of Obstetricians and Gynecologists, Combined Hormonal Birth Control: Pill, Patch, and Ring, reviewed 2025. https://www.acog.org/womens-health/faqs/combined-hormonal-birth-control-pill-patch-ring
+- **[5]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[6]** — MedlinePlus, U.S. National Library of Medicine, Vaginal Bleeding, no page date shown. https://medlineplus.gov/vaginalbleeding.html
+
+**Read as a summary only:** none; every source was read in full.
+
+**Left out of the app:** the draft's second paragraph of Talk, because it named the UK source. Please say whether a new sentence should replace it: "It has many possible causes, and most of the time it is not serious. Still, US guidance counts it as abnormal bleeding" and UK guidance advises always getting it checked.
+
+Summary
+- What light bleeding outside your period can mean, and why it is worth a check.
+
+Talk
+- Spotting is light bleeding that comes when you are not on your period. It is different from your usual flow. [1]
+- Hormonal birth control is a common reason. Bleeding like this is often called breakthrough bleeding. It usually settles as the body gets used to the change in hormones. [2, 3, 4]
+- Other causes include small growths in the uterus or on the cervix, such as polyps and fibroids, and some infections passed on through sex. Bleeding after sex can also come from vaginal dryness or changes on the cervix. [2, 3]
+- Bleeding outside a period can be linked to pregnancy, including an ectopic pregnancy, which needs urgent care. Less often, it can be a sign of cancer. That is the main reason not to guess at the cause on your own. [1, 2, 3, 5]
+
+Points
+- Spotting is common to see and usually not serious, but it should always be checked. [2]
+- If you could be pregnant, take a test and tell the clinician the result. [2, 3]
+- Bleeding after sex counts, even if it is light. [2, 3]
+- Any bleeding after menopause needs a visit. [1, 3]
+- Note when it happens, because timing helps a clinician work out the cause. [3]
+
+What helps
+- Writing down each spot. Label: Not rated yet. Record the dates, how long it lasted, and how heavy it was. Mention any pain, and whether it came after sex. [2, 3]
+- Checking in about birth control. Label: Ask a clinician. If spotting began after you started a new method, tell the clinician who prescribed it. Talk with them before you change or stop anything. [2, 4]
+- Simple tests. Label: Ask a clinician. A visit may include a pregnancy test, a test for sexually transmitted infections, and a pelvic exam. Sometimes an ultrasound is needed. [2, 3]
+- Treating the cause. Label: Ask a clinician. What comes next depends on what is found. An infection may need an antibiotic, and some growths can be removed. [2, 3, 6]
+
+When to see a clinician (the line "Pregnant and bleeding, or in severe pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You bleed or spot between periods, even if it is light. [1, 2, 3]
+- You bleed after sex. [2, 3]
+- You bleed at any time after menopause. [1, 3]
+- Your periods have also become heavier or longer. [1, 3]
+- Right away: You are pregnant, or might be, and you are bleeding. Contact a clinician right away. [5, 6]
+- Right away: You have missed a period and have unusual bleeding with pain in your belly or pelvis. [2]
+- Right away: You have sudden, severe pain in your belly or pelvis, shoulder pain, or weakness, or you feel faint. Go to an emergency room. [5]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or dizziness. Call 911 or your local emergency number. [3]
+
+- Status: Awaiting clinician sign-off
+
+### library.headaches-around-your-period (“Headaches around your period”) — My Cycle only
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Premenstrual Syndrome (PMS), reviewed 2025. https://www.acog.org/womens-health/faqs/premenstrual-syndrome
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Premenstrual syndrome (PMS), updated 2026. https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome
+- **[3]** — NHS, Migraine, reviewed 2026. https://www.nhs.uk/conditions/migraine/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Migraine, updated 2026. https://womenshealth.gov/a-z-topics/migraine
+- **[5]** — American College of Obstetricians and Gynecologists, Combined Hormonal Birth Control: Pill, Patch, and Ring, reviewed 2025. https://www.acog.org/womens-health/faqs/combined-hormonal-birth-control-pill-patch-ring
+- **[6]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
+- **[7]** — NHS, Headaches, reviewed 2024. https://www.nhs.uk/symptoms/headaches/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[8]** — American College of Obstetricians and Gynecologists, Dysmenorrhea: Painful Periods, reviewed 2022. https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods
+- **[9]** — NHS, NSAIDs, reviewed 2026. https://www.nhs.uk/medicines/nsaids/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[10]** — Treadwell and colleagues, Headache, Behavioral interventions for migraine prevention: A systematic review and meta-analysis, 2025. https://pubmed.ncbi.nlm.nih.gov/39968795/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[11]** — Varangot-Reille and colleagues, The Journal of Pain, Effects of Different Therapeutic Exercise Modalities on Migraine or Tension-Type Headache: A Systematic Review and Meta-Analysis with a Replicability Analysis, 2022. https://pubmed.ncbi.nlm.nih.gov/34929374/ **Summary only:** read as an abstract or search excerpt, not in full.
+
+**Read as a summary only:** [10], [11].
+
+Summary
+- Why headaches can come with your period, ways to ease them, and signs to act on fast.
+
+Talk
+- If your head tends to hurt around the same time each month, your cycle may be part of the reason. Headache is one of the physical signs of PMS. It can also be a migraine, which is more than a bad headache. [1, 2, 3]
+- A migraine often throbs, may be on one side, and can get worse when you move. You might feel sick to your stomach or want to get away from light and sound. [3]
+- Levels of estrogen and progesterone fall sharply just before a period. That drop may set off a migraine, though the link is not fully clear. Migraine attacks near a period are often longer and stronger than at other times. [3, 4]
+- Only a small share of people with migraine around their period get it at that time alone. Stress, skipped meals, tiredness, and too much caffeine can be triggers as well. [3, 4]
+- Some people have warning signs called aura, such as zigzag lines, flashing lights, or tingling. If you do, tell the clinician who handles your birth control, because methods with estrogen are not advised for people who have migraine with aura. Talk with them before you change anything. [3, 5]
+
+Points
+- Of women who get migraine, about half say it comes around their period. [6]
+- Taking pain relievers too often can lead to more headaches. [3]
+- A headache log that includes your period days can help show a link. [4]
+- Migraine cannot be cured, but it can be treated. [3, 6]
+- A headache that is sudden and extremely painful is an emergency. [3, 7]
+
+What helps
+- Rest, water, and regular meals. Label: Not rated yet. During a migraine, try lying down in a dark room. Between attacks, drink enough water, eat at regular times, and get plenty of sleep. [3]
+- Pain relievers you can buy. Label: Not rated yet. Acetaminophen and ibuprofen are common choices, and they tend to work best at the first sign of pain. Try not to use them on more than 2 days a week. For ibuprofen and medicines like it: do not take them if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are not sure, or could be pregnant, ask a clinician first. [3, 4, 8, 9]
+- Relaxation and talking therapy. Label: Limited evidence. A 2025 review found that relaxation training, mindfulness, or a talking therapy called CBT may cut how often migraine comes. The proof was rated low, and it covered migraine in general, not period migraine alone. [10]
+- Regular exercise. Label: Limited evidence. Being active is often suggested for people with migraine. One review found less pain with aerobic exercise, but rated the proof as very low. [3, 11]
+- Treatment from a clinician. Label: Ask a clinician. There are prescription medicines to treat an attack and others to prevent one. For some people whose migraine follows their cycle, hormone treatment is an option. [3, 4, 6]
+
+When to see a clinician (the line "Sudden or extremely painful headache? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You often get migraine before or during your period. [3]
+- Your headaches are getting worse, lasting longer, or have changed. [3, 6]
+- What you do at home is not helping, or you need pain relievers more than 2 days a week. [3, 4, 7]
+- You have aura and use hormonal birth control pills. [5, 6]
+- Right away: Your headache came on suddenly and is extremely painful. [3, 7]
+- Right away: You also have weakness or numbness, or trouble with speech, balance, walking, or memory. [3, 7]
+- Right away: You lose your sight, or have blurred or double vision. [3, 7]
+- Right away: You have a seizure, or feel confused or very drowsy. [3, 7]
+- Right away: You also have a very high fever, a stiff neck, or a rash that does not fade when pressed. [3, 7]
+- Right away: You have had a head injury in the last 3 months. [7]
+- Right away: You have a migraine and are pregnant or recently gave birth. [3]
+- Right away: A migraine lasts more than 72 hours, or aura lasts more than an hour. [3]
+
+- Status: Awaiting clinician sign-off
+
+### library.fertile-window (“Your fertile window”) — Trying to conceive only
+Sources (last read December 2026):
+- **[1]** — NHS (UK), Periods and fertility in the menstrual cycle, reviewed 2023. https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[2]** — American College of Obstetricians and Gynecologists, Fertility Awareness-Based Methods of Family Planning, updated 2019, reviewed 2026. https://www.acog.org/womens-health/faqs/fertility-awareness-based-methods-of-family-planning
+- **[3]** — American College of Obstetricians and Gynecologists, Trying to Get Pregnant? Here's When to Have Sex., updated 2023, reviewed 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/trying-to-get-pregnant-heres-when-to-have-sex
+- **[4]** — Gibbons and colleagues, Cochrane Database of Systematic Reviews, Timed intercourse for couples trying to conceive, 2023. https://pubmed.ncbi.nlm.nih.gov/37709293/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[5]** — American College of Obstetricians and Gynecologists, Evaluating Infertility, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/evaluating-infertility
+- **[6]** — Office on Women's Health, U.S. Department of Health and Human Services, Infertility, updated 2026. https://womenshealth.gov/a-z-topics/infertility
+- **[7]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[8]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
+
+**Read as a summary only:** [4].
+
+Summary
+- Which days matter most, why they move, and why any date is an estimate.
+
+Talk
+- Pregnancy can only start around the time an ovary releases an egg. This is called ovulation. Sperm can live in the body for several days, but an egg lasts only about a day. So the days before ovulation matter most. [1, 2, 3]
+- Specialists count about six fertile days in a cycle. They begin about five days before ovulation and end around the day it happens, or up to a day after. [2, 3]
+- Ovulation often comes about two weeks before your next period starts. It does not always fall on day 14. If your cycles run shorter or longer than 28 days, your fertile days shift too. [1, 2]
+- It is hard to know the exact day, even with careful tracking. Any window you see on a calendar is an estimate, and it is not contraception. Many healthy couples need several months, so a cycle without a pregnancy does not mean you missed your chance or did something wrong. [1, 3]
+
+Points
+- The best days are the ones just before ovulation, not after it. [2, 3]
+- Counting back from your next period tells you more than counting to day 14. [1, 2]
+- Clear, slippery, stretchy mucus is a sign that ovulation may be near. [2, 3]
+- A rise in resting temperature shows up once ovulation has already happened. [2]
+- An estimate can help you plan, but it cannot rule a day in or out. [1, 3]
+
+What helps
+- Sex every day or every other day in the window. Label: Not rated yet. This is what specialists suggest for the fertile days. You do not need to find one perfect day. If a schedule adds pressure, a looser plan is fine. [2, 3]
+- Watching cervical mucus. Label: Limited evidence. Look for mucus that turns thin and slippery. Specialists find this one of the more useful signs to check at home, but trials are too few to show that it leads to more births. Some medicines, breastfeeding, and vaginal products can change how it looks. [2, 3, 4]
+- Taking your resting temperature. Label: Not rated yet. Take it each morning before you get up. It can show a pattern over a few cycles, but it is not a good guide by itself. A fever can throw it off. [2, 5]
+- Adding an ovulation test. Label: Some evidence. A urine test can give a day or two of notice. A 2023 review found that timing sex with these tests probably raises the chance of pregnancy, mostly in people under 40 who had been trying for less than a year. Several of the studies were paid for by test makers. [4, 5]
+
+When to see a clinician (the line "Sudden, severe belly pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You are under 35 and have been trying for a year. [3, 5]
+- You are 35 or older and have been trying for six months. At 40 or older, talk with a clinician now. [3, 5]
+- Your periods are very irregular or have stopped. [3, 6]
+- You have endometriosis, polycystic ovary syndrome (PCOS), or past pelvic surgery. [3]
+- Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [7, 8]
+
+- Status: Awaiting clinician sign-off
+
+### library.using-ovulation-tests (“Using ovulation tests”) — Trying to conceive only
+Sources (last read December 2026):
+- **[1]** — MedlinePlus, U.S. National Library of Medicine, Luteinizing Hormone (LH) Levels Test, updated 2026. https://medlineplus.gov/lab-tests/luteinizing-hormone-lh-levels-test/
+- **[2]** — American College of Obstetricians and Gynecologists, Evaluating Infertility, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/evaluating-infertility
+- **[3]** — Gibbons and colleagues, Cochrane Database of Systematic Reviews, Timed intercourse for couples trying to conceive, 2023. https://pubmed.ncbi.nlm.nih.gov/37709293/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[4]** — Su and colleagues, Bioengineering & Translational Medicine, Detection of ovulation, a review of currently available methods, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5689497/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[5]** — American College of Obstetricians and Gynecologists, Trying to Get Pregnant? Here's When to Have Sex., updated 2023, reviewed 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/trying-to-get-pregnant-heres-when-to-have-sex
+- **[6]** — American College of Obstetricians and Gynecologists, Fertility Awareness-Based Methods of Family Planning, updated 2019, reviewed 2026. https://www.acog.org/womens-health/faqs/fertility-awareness-based-methods-of-family-planning
+- **[7]** — NHS (UK), Periods and fertility in the menstrual cycle, reviewed 2023. https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[8]** — American College of Obstetricians and Gynecologists, Good Health Before Pregnancy: Prepregnancy Care, updated 2020, reviewed 2025. https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care
+- **[9]** — NHS (UK), Trying to get pregnant, reviewed 2026. https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[10]** — Office on Women's Health, U.S. Department of Health and Human Services, Infertility, updated 2026. https://womenshealth.gov/a-z-topics/infertility
+- **[11]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[12]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
+
+**Read as a summary only:** [3], [4].
+
+Summary
+- What the strips look for, when to start, and what they cannot tell you.
+
+Talk
+- Ovulation tests check your urine for luteinizing hormone, or LH. A sharp rise in LH tells an ovary to release an egg. [1, 2]
+- A positive test means the rise was found. Ovulation often follows within about one to two days. That makes the day of the result, and the day or so after, a useful time for sex. [2, 3]
+- A positive result does not prove that an egg was released. Now and then a test is positive when ovulation is not coming. PCOS can cause this, because LH may already be high. [4]
+- Home tests do not work well for everyone, and results are not always right. If your periods are very irregular, predicting ovulation at home may not be worth the effort. A clinician can look into why they are irregular. [5]
+- These tests are optional. If they make you more anxious, it is fine to stop using them. [5]
+
+Points
+- The test looks for a hormone rise, not for the egg itself. [1, 2]
+- Ovulation often comes within one to two days of a positive result. [2]
+- Home results are not always right. [5]
+- Very irregular cycles make home tests much less useful. [5]
+- Sex up to five days before ovulation can lead to pregnancy, so a negative test does not rule pregnancy out. [5, 6]
+
+What helps
+- Timing sex with test results. Label: Some evidence. A 2023 review of trials found this probably raises the chance of pregnancy and birth compared with no ovulation prediction. The finding fits best for people under 40 who have tried for less than a year. Test makers paid for several of the trials, so read it with care. [3]
+- Working out when to start. Label: Not rated yet. Ovulation often comes about two weeks before the next period, so your usual cycle length is a helpful guide. If your cycles vary a lot, ask a clinician before you spend money on tests. [5, 6, 7]
+- Following your kit closely. Label: Not rated yet. Use the instructions that come with your test. Your cycle pattern and your mucus can add to what the test tells you. [1, 5]
+- Checking what else can change a result. Label: Ask a clinician. Some medicines and supplements may affect an LH test, so tell a clinician everything you take. Do not stop a prescribed medicine to get a clearer test. Ask a clinician first. [1, 8, 9]
+
+When to see a clinician (the line "Sudden, severe belly pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You are under 35 and have been trying for a year. [2, 5]
+- You are 35 or older and have been trying for six months. At 40 or older, talk with a clinician now. [2, 5]
+- Your periods are very irregular or have stopped. [5, 10]
+- You have PCOS and your results are confusing. [4, 5]
+- Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [11, 12]
+
+- Status: Awaiting clinician sign-off
+
+### library.before-you-start-trying (“Before you start trying”) — Trying to conceive only
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Good Health Before Pregnancy: Prepregnancy Care, updated 2020, reviewed 2025. https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Folic acid, updated 2026. https://womenshealth.gov/a-z-topics/folic-acid
+- **[3]** — MedlinePlus, U.S. National Library of Medicine, Preconception Care, updated 2024. https://medlineplus.gov/preconceptioncare.html
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Infertility, updated 2026. https://womenshealth.gov/a-z-topics/infertility
+- **[5]** — US Preventive Services Task Force, JAMA, Folic Acid Supplementation to Prevent Neural Tube Defects: Reaffirmation Recommendation Statement, 2023. https://pubmed.ncbi.nlm.nih.gov/37526713/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[6]** — American College of Obstetricians and Gynecologists, Evaluating Infertility, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/evaluating-infertility
+- **[7]** — NHS (UK), Trying to get pregnant, reviewed 2026. https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[8]** — American College of Obstetricians and Gynecologists, Repeated Miscarriages, updated 2023, reviewed 2026. https://www.acog.org/womens-health/faqs/repeated-miscarriages
+- **[9]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[10]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
+- **[11]** — National Institute of Mental Health, Caring for Your Mental Health, reviewed 2026. https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health
+
+**Read as a summary only:** [5].
+
+Summary
+- What to sort out ahead of time, and what to bring to a clinician.
+
+Talk
+- A baby's main organs form in the first eight weeks of pregnancy. Many people do not know they are pregnant for part of that time. That is why some steps are best taken before you start trying. [1, 2, 3]
+- A visit before pregnancy is a good first step. You can go over your health, your family history, your medicines, and any past pregnancies. You can go even if you feel well. [1, 3, 4]
+- Specialist groups advise folic acid for anyone who is planning a pregnancy, starting before it begins. It lowers the risk of serious problems with a baby's brain and spine. The right amount is not the same for everyone, so ask a clinician what fits you. [1, 2, 5]
+- Partners matter here too. Smoking, alcohol, and drugs can affect sperm. [1, 6]
+- Nobody starts from perfect health. If you are already trying, or already pregnant, you can still talk these steps over with a clinician. [1, 7]
+
+Points
+- Some steps work best when they start before pregnancy. [1, 3]
+- Folic acid is advised before pregnancy as well as early in it. [1, 5]
+- Keep taking prescribed medicines until you have talked with a clinician. [1, 7]
+- Some vaccines cannot be given in pregnancy, so check yours now. [1]
+- A long-term condition does not rule out a healthy pregnancy, but planning ahead helps. [1]
+
+What helps
+- Folic acid. Label: Good evidence. A US expert panel gives this its strongest rating for people who plan to become pregnant or could. Ask a clinician how much is right for you. Some people need a different amount, such as those who have had a pregnancy affected by a brain or spine defect, or who take certain medicines. [1, 2, 5]
+- A visit before pregnancy. Label: Not rated yet. Bring every medicine, vitamin, and herbal product you use, in its package. Ask which ones are fine to use while trying, and whether any should be changed. [1, 7]
+- Checking your vaccines. Label: Not rated yet. Ask if you are up to date, including for measles, mumps, and rubella. It is best to catch up before pregnancy, because some vaccines have to wait until after it. [1, 7]
+- Support to stop smoking, alcohol, or drugs. Label: Not rated yet. Specialists advise stopping these before pregnancy. It can be hard to do alone. A clinician can help you find support without judgment. [1, 7]
+- Food and movement that suit you. Label: Not rated yet. Balanced meals and regular activity support your health before pregnancy. If you have concerns about weight in either direction, a clinician can talk through what fits you. [1, 7]
+
+When to see a clinician (the line "Severe pain, or thoughts of suicide? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You have a long-term condition such as diabetes, high blood pressure, epilepsy, or an eating disorder. [1, 7]
+- You or your partner take any medicine, supplement, or herbal product. [1, 7]
+- You had a problem in a past pregnancy, or two or more miscarriages. [1, 8]
+- You or your partner may have a sexually transmitted infection. [1, 7]
+- You want help to stop smoking, drinking, or using drugs, or you do not feel safe with your partner. [1, 7]
+- Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [9, 10]
+- Right away: You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. [11]
+
+- Status: Awaiting clinician sign-off
+
+### library.wait-before-pregnancy-test (“The wait before a pregnancy test”) — Trying to conceive only
+Sources (last read December 2026):
+- **[1]** — NHS (UK), Periods and fertility in the menstrual cycle, reviewed 2023. https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Knowing if you are pregnant, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/knowing-if-you-are-pregnant
+- **[3]** — MedlinePlus, U.S. National Library of Medicine, Pregnancy Test, updated 2025. https://medlineplus.gov/lab-tests/pregnancy-test/
+- **[4]** — NHS (UK), Doing a pregnancy test, reviewed 2022. https://www.nhs.uk/pregnancy/trying-for-a-baby/doing-a-pregnancy-test/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[5]** — American College of Obstetricians and Gynecologists, Premenstrual Syndrome (PMS), updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/premenstrual-syndrome
+- **[6]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
+- **[7]** — Systematic review and meta-analysis, listed in PubMed, The efficacy of psychological interventions for infertile women, 2025. https://pubmed.ncbi.nlm.nih.gov/41121216/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — Randomized controlled trial, listed in PubMed, Smartphone-supported Positive Adjustment Coping Intervention (PACI) for couples undergoing fertility treatment, 2025. https://pubmed.ncbi.nlm.nih.gov/41359611/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — American College of Obstetricians and Gynecologists, Good Health Before Pregnancy: Prepregnancy Care, updated 2020, reviewed 2025. https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care
+- **[10]** — NHS (UK), Trying to get pregnant, reviewed 2026. https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[11]** — American College of Obstetricians and Gynecologists, Early Pregnancy Loss, updated 2024, reviewed 2025. https://www.acog.org/womens-health/faqs/early-pregnancy-loss
+- **[12]** — National Institute of Mental Health, Caring for Your Mental Health, reviewed 2026. https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health
+- **[13]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+
+**Read as a summary only:** [7], [8].
+
+Summary
+- When a test can give a clear answer, and how to look after yourself until then.
+
+Talk
+- After ovulation, it takes about 10 to 16 days for a period to come. Waiting to find out can stir up a lot of feelings. [1, 2]
+- Home tests look for a hormone called hCG. Your body starts to make it after a fertilized egg attaches to the uterus, and the level climbs day by day. Test too soon and there may not be enough to find, even if you are pregnant. [2, 3]
+- Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test at least 21 days after you last had sex without protection. [2, 3, 4]
+- Symptoms cannot settle the question. Sore breasts and bloating can come before a period, and they can also come early in pregnancy. Light spotting can happen in early pregnancy too, but it is not proof either way. [3, 5, 6]
+
+Points
+- A positive home test is usually right. [2, 4]
+- A negative test is less certain, above all when it is taken early. [2, 4]
+- Feeling different, or feeling nothing, does not tell you the result. [3, 5]
+- Fertility medicines can affect a test, so ask your clinic when to test. [3]
+- If the test is negative, it is not because of something you did while you waited. [2, 3]
+
+What helps
+- Choosing a test day ahead of time. Label: Not rated yet. The day your period is due is a sensible earliest date, and a week later is clearer. If you test before then, plan to test again. [2, 3, 4]
+- Following the test steps. Label: Not rated yet. Check the date on the box, use a timer, and look for the control line that shows the test worked. First morning urine often has more hCG. Avoid drinking a lot right before you test. [3]
+- Support for worry. Label: Limited evidence. Talking therapies eased anxiety in studies of people with infertility, but results were mixed overall. One small program of phone messages gave people in fertility treatment some distraction and relief while they waited. It did not clearly lower their anxiety. [7, 8]
+- Asking about medicines. Label: Ask a clinician. Keep taking what you are prescribed unless a clinician tells you to change it. Before you take something new, ask if it is fine when you might be pregnant. [9, 10]
+
+When to see a clinician (the line "Severe pain or heavy bleeding? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Your test is positive. Early care matters, and a clinician can confirm the result. [2, 3]
+- You have had two negative tests, and your period has not come or you still think you are pregnant. [3, 4]
+- You have light bleeding after a positive test. Call a clinician, even though it is often not serious. [6, 11]
+- Distress has lasted two weeks or more, or makes daily life hard. [12]
+- Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [6, 13]
+- Right away: You have heavy bleeding, or bleeding with cramps or pain, after a positive test. [6, 11]
+- Right away: You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. [12]
+
+- Status: Awaiting clinician sign-off
+
+### library.help-getting-pregnant (“When to ask for help getting pregnant”) — Trying to conceive only
+Sources (last read December 2026):
+- **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Infertility, updated 2026. https://womenshealth.gov/a-z-topics/infertility
+- **[2]** — American College of Obstetricians and Gynecologists, Trying to Get Pregnant? Here's When to Have Sex., updated 2023, reviewed 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/trying-to-get-pregnant-heres-when-to-have-sex
+- **[3]** — American College of Obstetricians and Gynecologists, Evaluating Infertility, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/evaluating-infertility
+- **[4]** — MedlinePlus, U.S. National Library of Medicine, Infertility (health topic), updated 2026. https://medlineplus.gov/infertility.html
+- **[5]** — American College of Obstetricians and Gynecologists, Treating Infertility, published 2019, reviewed 2024. https://www.acog.org/womens-health/faqs/treating-infertility
+- **[6]** — NHS (UK), Trying to get pregnant, reviewed 2026. https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — American College of Obstetricians and Gynecologists, Good Health Before Pregnancy: Prepregnancy Care, updated 2020, reviewed 2025. https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care
+- **[8]** — NHS (UK), Infertility, reviewed 2023. https://www.nhs.uk/conditions/infertility/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[9]** — Systematic review and meta-analysis, listed in PubMed, The efficacy of psychological interventions for infertile women, 2025. https://pubmed.ncbi.nlm.nih.gov/41121216/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — American College of Obstetricians and Gynecologists, Repeated Miscarriages, updated 2023, reviewed 2026. https://www.acog.org/womens-health/faqs/repeated-miscarriages
+- **[11]** — NHS (UK), IVF, reviewed 2025. https://www.nhs.uk/tests-and-treatments/ivf/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[12]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[13]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
+- **[14]** — National Institute of Mental Health, Caring for Your Mental Health, reviewed 2026. https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health
+
+**Read as a summary only:** [9].
+
+Summary
+- How long to wait, when not to wait, and what a first visit is like.
+
+Talk
+- Trouble getting pregnant is common. In the US, about 1 in 10 women ages 15 to 44 has difficulty getting pregnant or staying pregnant. [1]
+- Under 35, the usual advice is to see a clinician after a year of regular sex without birth control. From 35, it is six months. At 40 or older, ask right away. [1, 2, 3]
+- You do not have to wait that long if something already points to a problem. Irregular or missing periods, endometriosis, PCOS, and past pelvic infection are all good reasons to go early. [1, 2, 4]
+- The cause can lie with either partner, with both, or with no clear reason at all. Common causes are trouble releasing an egg and problems with sperm. It is not a sign that you did something wrong. [1, 3, 4]
+- A first visit is mostly questions and an exam. Tests may include blood work, an ultrasound, and a semen test, and they can often be done within a few cycles. [3]
+
+Points
+- Asking for help is a check, not a promise to start treatment. [3]
+- Age changes the timing: a year under 35, six months from 35, and now from 40. [1, 2, 3]
+- Both partners should be checked, not just one. [1, 3]
+- Sometimes no cause is found, and treatment may still be possible. [3, 5]
+- If sex is difficult or not possible for you, you can ask for help from the start. [6]
+
+What helps
+- Bringing your cycle record. Label: Not rated yet. You may be asked about your periods, how long you have been trying, and past pregnancies. Dates on paper are easier than memory. List your medicines and herbal products too. [3, 7]
+- Getting checked together. Label: Not rated yet. If you have a partner, go together if you can. A semen test is a common early step. [3, 4]
+- Treatment choices. Label: Ask a clinician. What is offered depends on the cause, your age, and how long you have been trying. Options include medicines that help an egg release, surgery, insemination, and in vitro fertilization (IVF). No treatment is sure to work, so ask about risks, costs, and likely results for you. [1, 4, 5, 8]
+- Emotional support. Label: Limited evidence. Fertility problems can be stressful for you and your partner. In a 2025 review, talking therapies eased anxiety and low mood in people with infertility, though results were mixed overall. Counseling or a support group may help you cope. [4, 9]
+
+When to see a clinician (the line "Severe pain, or thoughts of suicide? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You are under 35 and have been trying for a year. [2, 3]
+- You are 35 or older and have been trying for six months, or you are 40 or older and want to be pregnant. [1, 2, 3]
+- Your periods are irregular, very painful, or have stopped. [1]
+- You or your partner have a condition or past treatment that can affect fertility, such as endometriosis, PCOS, pelvic infection, a low sperm count, or cancer treatment. [1, 2, 6]
+- You have had two or more miscarriages. [1, 10]
+- You are having fertility treatment and have belly pain with bloating, vomiting, or vaginal bleeding, or you feel faint. Contact your fertility clinic as soon as possible. [11]
+- Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [12, 13]
+- Right away: You are having fertility treatment and have low belly pain on one side, swelling anywhere in your body, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly. [11]
+- Right away: You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. [14]
+
+- Status: Awaiting clinician sign-off
+
+### library.morning-sickness (“Morning sickness”) — Pregnancy only
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
+- **[2]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — NHS (UK), Severe vomiting in pregnancy, reviewed January 2023. https://www.nhs.uk/pregnancy/related-conditions/complications/severe-vomiting/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — NHS (UK), Medicines in pregnancy, reviewed November 2026. https://www.nhs.uk/pregnancy/keeping-well/medicines/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- **[6]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[7]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[8]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[9]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[10]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[11]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[12]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[13]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[14]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+
+**Read as a summary only:** none; every source was read in full.
+
+Summary
+- Why nausea comes at any hour, what may ease it, and when vomiting needs care fast.
+
+Talk
+- The name is misleading. Nausea and vomiting in pregnancy can come in the morning, at night, or all day. It is very common in the early weeks. [1, 2]
+- It usually starts before week 9. Many people feel better by about week 14, and most by week 16 to 20. For a few, it lasts longer or never fully lifts until birth. [1, 2]
+- Changing hormones are thought to play a part. It is more likely if you are carrying twins, had it badly before, get motion sick, or have migraines. It does not mean your baby is sick. [1, 2]
+- Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care. It is not caused by anything you did. [1, 3]
+
+Points
+- Nausea in pregnancy can come at any time of day. [1, 2]
+- Mild sickness usually does not harm the baby. [1, 2]
+- Ask for help early, because treatment can stop it from getting worse. [1]
+- Nausea that first starts after week 9 should be checked, as it may have another cause. [1]
+- Not being able to keep fluids down needs a call right away. [1, 2]
+
+What helps
+- Small, plain meals. Label: Not rated yet. An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. Cold food may be easier if the smell of cooking bothers you. [1, 2]
+- Small sips, often. Label: Not rated yet. Sip water through the day. Running low on fluids can make nausea worse. [1, 2]
+- Rest and fewer triggers. Label: Not rated yet. Being tired can make nausea worse, so rest when you can. Stay away from smells that set it off, and let someone else take out the trash. [1, 2]
+- Wrist pressure. Label: Limited evidence. Some people press on the inner wrist or wear a wristband made for nausea. There is some evidence that it eases symptoms. [2]
+- Treatment in pregnancy. Label: Ask a clinician. If food and rest are not enough, a clinician can talk through medicines used for nausea in pregnancy. Ask before you take anything, including vitamins, ginger products, and herbal remedies. [1, 2, 4]
+
+When to see a clinician (the line "Cannot keep fluids down? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You vomit more than once or twice a day, or feel sick for hours each day. [1, 5]
+- You are losing weight. [1, 2]
+- Nausea or vomiting starts for the first time after week 9. [1]
+- Eating changes do not help, or sickness keeps you from work or daily life. [1, 2]
+- Being sick is making you feel low, anxious, or alone. [3]
+- Right away: You have not passed urine in 8 hours, your urine is very dark, or you have kept no food down for 24 hours. [2]
+- Right away: Your heart is racing or pounding, or you are dizzy or faint when you stand. [1]
+- Right away: You start vomiting in the second half of pregnancy. [6]
+- Right away: You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [1, 2]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [7, 8, 9]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [10]
+- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [9, 10]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [6, 11]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [6, 11]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [7, 8]
+- Right away (under "Also call right away if"): You have chest pain, or you are suddenly short of breath or breathless lying down. [8]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [12]
+- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [2, 7]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [7, 10]
+- Right away (under "Also call right away if"): Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [13]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [7, 14]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [7, 9]
+
+- Status: Awaiting clinician sign-off
+
+### library.tiredness-in-pregnancy (“Tiredness in pregnancy”) — Pregnancy only
+Sources (last read December 2026):
+- **[1]** — NHS (UK), Tiredness and sleep problems in pregnancy, reviewed March 2024. https://www.nhs.uk/pregnancy/common-symptoms/tiredness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- **[3]** — NHS (UK), Iron deficiency anaemia, reviewed January 2024. https://www.nhs.uk/conditions/iron-deficiency-anaemia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+- **[5]** — Liu and colleagues, European Journal of Obstetrics & Gynecology and Reproductive Biology, Effects of exercise on pregnancy and postpartum fatigue: a systematic review and meta-analysis, 2020. https://pubmed.ncbi.nlm.nih.gov/32916639/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[6]** — American College of Obstetricians and Gynecologists, Back Pain During Pregnancy, reviewed October 2025. https://www.acog.org/womens-health/faqs/back-pain-during-pregnancy
+- **[7]** — American College of Obstetricians and Gynecologists, Exercise During Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/exercise-during-pregnancy
+- **[8]** — NHS (UK), Medicines in pregnancy, reviewed November 2026. https://www.nhs.uk/pregnancy/keeping-well/medicines/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[9]** — NHS (UK), Severe vomiting in pregnancy, reviewed January 2023. https://www.nhs.uk/pregnancy/related-conditions/complications/severe-vomiting/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[10]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[11]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[12]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[13]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[14]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[15]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[16]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[17]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
+- **[18]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[19]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+
+**Read as a summary only:** [5].
+
+Summary
+- Why you may feel worn out, simple ways to cope, and when to ask for a check.
+
+Talk
+- Many people feel tired in pregnancy, and some feel worn out. It is most common in the first 12 weeks. [1, 2]
+- Hormone changes are one reason. They can also bring nausea and strong emotions at the same time. [1]
+- Energy often comes back in the middle months. Later on, tiredness can return as your body carries more weight. Broken sleep adds to it. [1, 2]
+- Tiredness by itself will not harm you or your baby. Still, it can make daily life hard, above all before you have shared your news. [1]
+- Sometimes there is another cause. Low iron is common in pregnancy and can leave you tired and short of breath. Depression can also show up as very low energy. [3, 4]
+
+Points
+- Feeling very tired is common, most of all in the first 12 weeks. [1, 2]
+- Rest is a real need, not a sign that you are doing something wrong. [1, 2]
+- Gentle activity can help you feel less tired. [1]
+- Tiredness with breathlessness or low mood is worth a check. [3, 4]
+
+What helps
+- Rest, and let people help. Label: Not rated yet. Sit with your feet up for part of the day. Say yes when family, friends, or coworkers offer a hand. [1]
+- Gentle movement. Label: Limited evidence. A walk at lunch or a swim may lift your energy. A 2020 review noted that earlier studies did not agree with each other. Check with your clinician before you start something new. Stop and call if you bleed, leak fluid, or feel dizzy or faint, or have chest pain, a headache, calf pain or swelling, or regular painful tightenings. [1, 5, 6, 7]
+- An earlier night. Label: Not rated yet. Going to bed a little sooner, and at the same time each night, may help. A nap can make up for a rough night. Late naps can make it harder to fall asleep. [1, 2]
+- A check for other causes. Label: Ask a clinician. Ask whether a blood test for low iron makes sense for you. Do not start iron or any other supplement without asking first. [3, 8]
+
+When to see a clinician (the line "Chest pain, short of breath, or faint? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You are tired and also often short of breath. [3]
+- For two weeks or more you have felt very tired along with low mood, or have lost interest in things you enjoy. [1, 4]
+- Tiredness or poor sleep is bothering you or making daily life hard. [1]
+- Nausea or vomiting is wearing you out. [9]
+- Right away: You have chest pain, or you are suddenly short of breath or breathless lying down. [10]
+- Right away: You feel faint, very dizzy, or very weak. [11, 12]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [10, 11, 13]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [14]
+- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [13, 14]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [15, 16]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [15, 16]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [10, 11]
+- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [12, 17]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [18]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [11, 14]
+- Right away (under "Also call right away if"): Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [19]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [4, 11]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [11, 13]
+
+- Status: Awaiting clinician sign-off
+
+### library.sleep-in-pregnancy (“Sleep in pregnancy”) — Pregnancy only
+Sources (last read December 2026):
+- **[1]** — NHS (UK), Tiredness and sleep problems in pregnancy, reviewed March 2024. https://www.nhs.uk/pregnancy/common-symptoms/tiredness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- **[3]** — NHS (UK), Preventing stillbirth, reviewed April 2024. https://www.nhs.uk/conditions/stillbirth/prevention/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — American College of Obstetricians and Gynecologists, Can I sleep on my back when I'm pregnant?, reviewed January 2021. https://www.acog.org/womens-health/experts-and-stories/ask-acog/can-i-sleep-on-my-back-when-im-pregnant
+- **[5]** — Cronin and colleagues, EClinicalMedicine, Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis, 2019. https://pubmed.ncbi.nlm.nih.gov/31193832/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[6]** — NHS (UK), Medicines in pregnancy, reviewed November 2026. https://www.nhs.uk/pregnancy/keeping-well/medicines/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+- **[8]** — Shang and colleagues, Sleep Medicine, Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis, 2023. https://pubmed.ncbi.nlm.nih.gov/37952481/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[10]** — NHS (UK), Itching in pregnancy, reviewed February 2026. https://www.nhs.uk/pregnancy/related-conditions/complications/itching-and-intrahepatic-cholestasis/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[11]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[12]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[13]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[14]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[15]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[16]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[17]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
+- **[18]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[19]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+
+**Read as a summary only:** [5], [8].
+
+Summary
+- Why nights get harder, how to settle on your side, and what to ask about.
+
+Talk
+- Sleep often gets harder as your belly grows. It can be tough to get comfortable, and you may be up often to use the bathroom. Leg cramps and a busy baby can wake you too. [1, 2]
+- Vivid or upsetting dreams are common. A dream about your baby or the birth does not mean it will come true. [1]
+- From 28 weeks, the safest way to fall asleep is on your side. Left or right is fine. ACOG says side sleeping may be best from the second trimester on. Studies link falling asleep on your back late in pregnancy with a higher risk of stillbirth. [1, 3, 4, 5]
+- Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. Turn onto your side and go back to sleep. [1, 3, 4]
+
+Points
+- From 28 weeks, go to sleep on your side. [1, 3]
+- Either side is fine. [1, 3]
+- Waking up on your back is not a reason to panic. Just roll over. [1, 3]
+- Ask before you take anything for sleep, even an herbal product. [6]
+- Poor sleep with low mood deserves a talk with a clinician. [1, 7]
+
+What helps
+- Side sleeping with pillows. Label: Some evidence. Pooled studies link falling asleep on the back with a higher risk of late stillbirth, which is why side sleeping is advised. Bend your knees, and put one pillow between them and one under your belly. [1, 3, 4, 5]
+- A steady bedtime. Label: Not rated yet. Go to bed and get up at about the same time each day. Keep late afternoon and evening for being awake, not for naps. [1, 2]
+- Less caffeine and fluid at night. Label: Not rated yet. Skip coffee, tea, and cola in the evening. Drink more of your fluids earlier in the day so you get up less at night. [1, 2]
+- Winding down. Label: Not rated yet. Slow breathing or another way to relax before bed may ease worry. Talking about dreams that upset you can help too. [1]
+- Talking therapy for insomnia. Label: Limited evidence. There is a therapy made for insomnia called CBT-I. A 2023 review describes it as a first choice that may ease insomnia in pregnancy. Ask a clinician if it fits you. [1, 8]
+
+When to see a clinician (the line "Very itchy skin, or baby moving less? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Lack of sleep is bothering you or making days hard. [1]
+- You cannot sleep and also feel hopeless, or have lost interest in things you enjoy. [1, 7]
+- Worry or low mood is affecting your daily life. [9]
+- Right away: You have very itchy skin that keeps you awake or gets worse at night, or itchy palms or soles. This can be a sign of a liver condition. [10]
+- Right away: Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [11]
+- Right away: You have chest pain, or you are suddenly short of breath or breathless lying down. [9]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [9, 12, 13]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [14]
+- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [13, 14]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [15, 16]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [15, 16]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [9, 12]
+- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [17, 18]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [19]
+- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [12, 18]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [12, 14]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [7, 12]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [12, 13]
+
+- Status: Awaiting clinician sign-off
+
+### library.back-pain-in-pregnancy (“Back pain in pregnancy”) — Pregnancy only
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Back Pain During Pregnancy, reviewed October 2025. https://www.acog.org/womens-health/faqs/back-pain-during-pregnancy
+- **[2]** — NHS (UK), Back pain in pregnancy, reviewed January 2024. https://www.nhs.uk/pregnancy/common-symptoms/back-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — NHS (UK), Pelvic pain in pregnancy, reviewed December 2022. https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — American College of Obstetricians and Gynecologists, Exercise During Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/exercise-during-pregnancy
+- **[5]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[6]** — NHS (UK), Medicines in pregnancy, reviewed November 2026. https://www.nhs.uk/pregnancy/keeping-well/medicines/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — NHS (UK), Back pain, reviewed March 2026. https://www.nhs.uk/conditions/back-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[8]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[9]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[10]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[11]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[12]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[13]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
+- **[14]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[15]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[16]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[17]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+
+**Read as a summary only:** none; every source was read in full.
+
+Summary
+- Why backs ache in pregnancy, gentle ways to ease it, and the signs to call about.
+
+Talk
+- Back pain is one of the most common aches of pregnancy. It can start early and often gets worse in the later months. [1, 2]
+- Your growing belly shifts your balance and stretches the muscles that hold up your spine. Your back then has to work harder, so it may ache more by evening. [1]
+- Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this as pain low in the back, over the pubic bone, or down the thighs. [1, 2, 3]
+- The pain usually goes away after the birth, though for some it lasts for months. [1]
+- Back pain can also be an early sign of labor or an infection. That is why new pain, or pain with other signs, should be checked. [1, 2]
+
+Points
+- An achy back is very common in pregnancy. [1, 2]
+- Staying active can ease back pain for many people. [1, 4]
+- In the second or third trimester, call right away about new back pain, because it can be a sign of early labor. [2, 5]
+- Back pain with fever, bleeding, or burning when you pass urine needs a call right away. [1, 2]
+
+What helps
+- Gentle activity. Label: Not rated yet. Walking and moving in water are good choices for many people. Ask your clinician which exercises are safe for you. Stop if something hurts. [1]
+- Everyday support. Label: Not rated yet. Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. To lift, bend your knees and keep your back straight, and leave heavy things for someone else. [1, 2]
+- Side sleeping with pillows. Label: Not rated yet. Lie on your side with your knees bent. Try a pillow between your knees and one under your belly. [1]
+- Warmth or cold on sore muscles. Label: Not rated yet. Use a heating pad on its lowest setting, wrapped in a towel, on your back. A cold pack can help too. Keep either one on for a short time only. [1]
+- Physical therapy and pain relief. Label: Ask a clinician. Ask about physical therapy or a support belt. Ask which pain relief is safe for you before you take any, even one you can buy without a prescription. [1, 3, 6]
+
+When to see a clinician (the line "Severe or new back pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Back pain lasts more than two weeks. [1]
+- Pain makes it hard to walk, climb stairs, or turn over in bed. [3]
+- Pain is getting you down or keeping you from your usual day. [3]
+- Right away: You have severe back pain, or new back pain in the second or third trimester. [1, 2, 5]
+- Right away: You have pain in your side, under your ribs. [2]
+- Right away: You have pain, tingling, weakness, or numbness in both legs, or you lose feeling in a leg, your buttocks, or your genitals. Call 911. [2, 7]
+- Right away: You have back pain and trouble passing urine, or you lose control of your bladder or bowels. Call 911. [7]
+- Right away: You have back pain after a serious accident, or back pain with chest pain. Call 911. [7]
+- Right away: Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [5, 8]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [5, 9, 10]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [9, 10]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [8, 9]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [8]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [11, 12]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [11, 12]
+- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [13, 14]
+- Right away (under "Also call right away if"): You have chest pain, or you are suddenly short of breath or breathless lying down. [10]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [15]
+- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [9, 14]
+- Right away (under "Also call right away if"): Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [16]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [9, 17]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [5, 9]
+
+- Status: Awaiting clinician sign-off
+
+### library.your-babys-movements (“Your baby's movements”) — Pregnancy only
+Sources (last read December 2026):
+- **[1]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[2]** — NHS (UK), Preventing stillbirth, reviewed April 2024. https://www.nhs.uk/conditions/stillbirth/prevention/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
+- **[4]** — American College of Obstetricians and Gynecologists, Special Tests for Monitoring Fetal Well-Being, reviewed January 2026. https://www.acog.org/womens-health/faqs/special-tests-for-monitoring-fetal-well-being
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[6]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[8]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[9]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[10]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[11]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
+- **[12]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[13]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[14]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+
+**Read as a summary only:** none; every source was read in full.
+
+Summary
+- What movements feel like, getting to know the pattern, and when to call right away.
+
+Talk
+- Most people first feel movement between 16 and 24 weeks. In a first pregnancy it may be after 20 weeks. If you have felt nothing by 24 weeks, tell your midwife or clinician. [1]
+- Early movements can feel like a flutter or a swirl. Later you may feel kicks, rolls, and jerks. [1, 2]
+- There is no set number that is right for every baby. What matters is your own baby's usual pattern, and any change from it. [1, 2]
+- A baby who is not well may move less. Calling early means you and your baby can be checked and treated sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night. [1]
+- A normal count cannot tell you that your baby is well, and neither can an app or a home heartbeat monitor. If something feels different, call, whatever the count says. [1, 2]
+
+Points
+- Get to know what is usual for your baby. [1, 3]
+- Fewer movements, no movements, or a changed pattern means call now, not tomorrow. [1]
+- Babies should keep moving right up to labor and during it. [1, 2]
+- Do not use a home heartbeat monitor to check on your baby. [1]
+- No app, including Solia, can show that your baby is well. [1]
+
+What helps
+- Learning the pattern. Label: Not rated yet. Notice how your baby usually moves from day to day. You do not have to count unless your care team asks you to. [1, 4]
+- Counting, if your care team asks. Label: Not rated yet. Some clinicians ask people to time how long it takes to feel 10 movements. Advice differs from place to place, so ask how to count, how often, and when to call. If you count and feel fewer than 10 in two hours, call right away. If the pattern already feels different, do not wait to finish a count. [1, 3, 4]
+- Being checked. Label: Ask a clinician. When you call about a change, your care team will need to check the movements and the heartbeat. Call again if it happens again. [1]
+
+When to see a clinician (the line "Baby moving less or differently? See when to call" stays on every part of the topic; it is new wording, drawn from the list below)
+- You are 24 weeks and have not felt your baby move yet. Call today. [1]
+- You are not sure what is usual, or how your care team wants you to keep track. Ask before your next visit. [1, 4]
+- Right away: Your baby is moving less than usual. [1]
+- Right away: You cannot feel your baby moving anymore. [1]
+- Right away: There is any change in your baby's usual pattern of movements. Do not wait until the next day. Call even in the middle of the night. [1]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [5, 6, 7]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [8]
+- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [7, 8]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [9, 10]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [9, 10]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [5, 6]
+- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [11, 12]
+- Right away (under "Also call right away if"): You have chest pain, or you are suddenly short of breath or breathless lying down. [6]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [13]
+- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [5, 12]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [5, 8]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [5, 14]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [5, 7]
+
+- Status: Awaiting clinician sign-off
+
+### library.hot-flashes (“Hot flashes”) — Perimenopause and Menopause
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
+- **[2]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
+- **[4]** — NHS, What are menopause and perimenopause?, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/what-are-menopause-and-perimenopause/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+- **[6]** — NHS, Treatment for menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/treatment/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — Cochrane Database of Systematic Reviews, Black cohosh for menopausal symptoms, 2012. https://pubmed.ncbi.nlm.nih.gov/22972105/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — The North American Menopause Society, Menopause, The 2023 nonhormone therapy position statement, 2023. https://pubmed.ncbi.nlm.nih.gov/37252752/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[10]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[11]** — Systematic review and meta-analysis (PubMed 35904028), Effects of exercise on vasomotor symptoms in menopausal women, 2022. https://pubmed.ncbi.nlm.nih.gov/35904028/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[12]** — American College of Obstetricians and Gynecologists, Hormone Therapy for Menopause, updated October 2021, reviewed February 2024. https://www.acog.org/womens-health/faqs/hormone-therapy-for-menopause
+- **[13]** — NHS, Heart palpitations, reviewed March 2026. https://www.nhs.uk/symptoms/heart-palpitations/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[14]** — NHS, Night sweats, reviewed November 2023. https://www.nhs.uk/symptoms/night-sweats/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+
+**Read as a summary only:** [7], [8], [11].
+
+Summary
+- What a hot flash is, what has been tested, and how to describe yours.
+
+Talk
+- A hot flash is a wave of heat that comes on fast, mostly in the face, neck, and chest. You may flush and sweat, feel dizzy or anxious, or notice your heart beating hard. [1, 2, 3]
+- One can pass in seconds or go on for several minutes. Some people get a few in a month, and others get several in a day. [1, 2]
+- They are linked with the drop in hormones around menopause, and they can start while you still have periods. When they come during sleep, they are called night sweats. [3, 4]
+- Many people have them for years, and about 7 to 12 years is a common average. Some have hardly any trouble. Black women are more likely to have hot flashes that are strong and last longer. [2, 5]
+- Herbal products are often sold for hot flashes, but few have been well studied. A Cochrane review of black cohosh did not find enough evidence to support it. Some herbal products can cause serious side effects when mixed with medicines, so ask a clinician or pharmacist first. [1, 6, 7]
+
+Points
+- Hot flashes can begin before your periods stop. [1, 3]
+- How often they come, and how strong they are, differs a lot from person to person. [1, 2]
+- There are hormone and nonhormone treatments, and each has benefits and risks. [3]
+- Common tips, such as cooling down or avoiding triggers, have less proof behind them than many people think. [8]
+- "Natural" on a label does not tell you that a product is safe or that it works. [1, 6]
+
+What helps
+- Cognitive behavioral therapy (CBT). Label: Good evidence. This is a practical kind of talk therapy. The Menopause Society recommends it for hot flashes. It can lower how much they bother you, even if they still come. [8, 9, 10]
+- Layers and cooler air. Label: Limited evidence. Light clothing, a fan, or a cold drink may feel good in the moment. Studies have not clearly shown that cooling cuts down hot flashes, so think of it as comfort. [8, 9]
+- Looking for your own triggers. Label: Limited evidence. Spicy food, caffeine, hot drinks, alcohol, and smoking are often named as triggers. Research has not shown that avoiding them works for everyone. If you see a clear link in your own log, it may be worth a try. [8, 9]
+- Regular movement. Label: Limited evidence. Studies disagree on whether exercise eases hot flashes, and the evidence is weak. It has other benefits in midlife, such as slowing bone loss. [1, 8, 11]
+- Treatment from a clinician. Label: Ask a clinician. Options include hormone therapy and several nonhormone prescription medicines. Each has benefits and risks that depend on your age, your health history, and the type of medicine. A clinician can go through them with you, and the choice is shared. [10]
+
+When to see a clinician (the line "Racing heart that will not settle? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Hot flashes disturb your sleep, your work, or your day, or you want to know your options. [2, 3]
+- You keep noticing a fast or pounding heartbeat, even if you feel well. [2, 13]
+- You have heavy sweating along with a fever, a cough, or weight loss you cannot explain. [14]
+- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [2, 3, 5]
+- Right away: Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint. [13]
+
+- Status: Awaiting clinician sign-off
+
+### library.night-sweats-and-sleep (“Night sweats and sleep”) — Perimenopause and Menopause
+Sources (last read December 2026):
+- **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
+- **[2]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
+- **[3]** — NHS, Insomnia, reviewed March 2024. https://www.nhs.uk/conditions/insomnia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[5]** — NHS, Night sweats, reviewed November 2023. https://www.nhs.uk/symptoms/night-sweats/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[6]** — NHS, Sleep apnoea, reviewed May 2026. https://www.nhs.uk/conditions/sleep-apnoea/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — Moon and colleagues, Women's Health Nursing, Effects of cognitive behavioral therapy on sleep quality and insomnia severity in women with menopausal insomnia, 2025. https://pubmed.ncbi.nlm.nih.gov/41531400/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — Lam and colleagues, Menopause, Behavioral interventions for improving sleep outcomes in menopausal women, 2022. https://pubmed.ncbi.nlm.nih.gov/36067398/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[10]** — American College of Obstetricians and Gynecologists, Mood Changes During Perimenopause Are Real. Here's What to Know., published April 2023, reviewed February 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/mood-changes-during-perimenopause-are-real-heres-what-to-know
+- **[11]** — The North American Menopause Society, Menopause, The 2023 nonhormone therapy position statement, 2023. https://pubmed.ncbi.nlm.nih.gov/37252752/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[12]** — NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[13]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+- **[14]** — NHS, Heart palpitations, reviewed March 2026. https://www.nhs.uk/symptoms/heart-palpitations/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[15]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+
+**Read as a summary only:** [7], [8], [11].
+
+Summary
+- Why nights can get harder in midlife, and what may help you rest.
+
+Talk
+- Night sweats are hot flashes that happen while you sleep. They can wake you up and leave you worn out the next day. [1, 2]
+- Sweats are only one reason for a bad night. You may find it hard to fall asleep, or wake long before you planned to. A full bladder, a low mood, or worry can also break up sleep. [1, 2, 3]
+- Poor sleep can spill into the day. It may leave you short-tempered, stressed, or foggy. [3, 4]
+- Not every night sweat comes from menopause. Some medicines, low blood sugar, and alcohol can also cause them. A room or bedding that is too warm can make anyone sweat. [5]
+- Sleep apnea is another cause of broken sleep, and it can start around menopause. Breathing stops and starts during the night, often with gasps or snorts. It needs treatment, so it is worth asking about. [1, 6]
+
+Points
+- Night sweats and trouble sleeping often come together, but you can have one without the other. [1, 4]
+- Easing night sweats may also help you sleep. [1]
+- Trouble sleeping can be treated, so it is worth telling a clinician. [1, 3]
+- Loud gasping, or pauses in breathing that someone else notices, should be checked. [6]
+- If you feel sleepy, do not drive. [3]
+
+What helps
+- CBT for insomnia (CBT-I). Label: Some evidence. This program works on the habits and worries that keep you awake. In reviews of women around menopause, it improved sleep. One review rated the overall proof as very low quality, so results may vary. It can be done with a therapist or as an online program. [3, 7, 8]
+- A steady sleep routine. Label: Not rated yet. Get up at the same time each day, and go to bed when you feel sleepy. Give yourself a quiet hour first, with screens off. Caffeine and alcohol close to bedtime can keep you up. [3, 10]
+- A cooler bed and room. Label: Limited evidence. Try light nightclothes, a cool bedroom, or a fan. This can feel better, but research has not clearly shown that it reduces sweats. [10, 11, 12]
+- Movement during the day. Label: Limited evidence. In a review of studies in midlife women, exercise was linked with better sleep. The proof was rated very low quality. Finish hard exercise well before bed. [3, 8]
+- Treatment from a clinician. Label: Ask a clinician. A clinician can look for the cause and talk about options for sweats, for sleep, or for both. These include hormone and nonhormone medicines, and each has benefits and risks that depend on you. Ask before you use a sleep aid from the store. [3, 5, 9]
+
+When to see a clinician (the line "Racing heart, or thoughts of harming yourself? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Sweats often wake you, soak your sheets, or worry you. [5]
+- You also have a fever, a cough, diarrhea, or weight loss you cannot explain. [5]
+- You have slept badly for months, or poor sleep makes daily life hard. [3]
+- You gasp, snort, or stop breathing in your sleep, or you are very tired every day. [6]
+- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [1, 4, 13]
+- Right away: Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint. [14]
+- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988, the Suicide & Crisis Lifeline, at any hour. If your life is in danger, get emergency help now. [1, 15]
+
+- Status: Awaiting clinician sign-off
+
+### library.changing-periods-in-perimenopause (“Changing periods in perimenopause”) — Perimenopause only, not Menopause
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, My Periods Have Changed. Is Menopause Around the Corner?, published October 2020, reviewed February 2026. https://www.acog.org/womens-health/experts-and-stories/the-latest/my-periods-have-changed-is-menopause-around-the-corner
+- **[2]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+- **[5]** — American College of Obstetricians and Gynecologists, Perimenopausal Bleeding and Bleeding After Menopause, updated October 2020, reviewed February 2024. https://www.acog.org/womens-health/faqs/perimenopausal-bleeding-and-bleeding-after-menopause
+- **[6]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
+- **[7]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated December 2021, reviewed August 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[8]** — American College of Obstetricians and Gynecologists, Heavy Menstrual Bleeding, updated May 2021, reviewed May 2026. https://www.acog.org/womens-health/faqs/heavy-menstrual-bleeding
+- **[9]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[10]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed April 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+
+**Read as a summary only:** none; every source was read in full.
+
+Summary
+- What often shifts, which bleeding needs a check, and what to write down.
+
+Talk
+- A change in your periods is often the first sign of perimenopause. This is the stretch of years before periods stop for good. It often begins in the 40s, though some people notice signs earlier. [1, 2, 3, 4]
+- The gap between periods may get shorter or longer. Bleeding may be lighter or heavier than you are used to, and some periods may not come at all. [5, 6]
+- The reason is that your ovaries no longer release an egg every month. Without that regular release, the lining of the uterus can get too thick, and bleeding can become irregular or heavy. [5, 7]
+- You reach menopause when 12 months have gone by with no period and no spotting. In the United States this happens at about 51 or 52 on average. Until then, you can still get pregnant, even if you skip periods. [4, 5]
+- Not every change comes from perimenopause. Thyroid problems, fibroids, and small growths called polyps can also change bleeding. That is why it helps to tell a clinician what you see, even when the change seems normal. [1, 3, 5, 7]
+
+Points
+- Periods that change in timing and flow are common in perimenopause. [2, 5]
+- Bleeding between periods or after sex is not a usual part of it and should be checked. [5]
+- Any bleeding after menopause needs a visit, even if it happens once. [2, 6]
+- Blood tests for hormones are not usually needed to tell if you are in perimenopause. [4]
+- Cycle dates in an app are estimates, and estimates are not contraception. [4]
+
+What helps
+- A simple bleeding record. Label: Not rated yet. Write down the dates, how long bleeding lasts, and how heavy it is. Note any spotting too. A few weeks of notes gives a clinician something clear to work with. [7]
+- A check for the cause. Label: Ask a clinician. A clinician may suggest an exam, blood tests, an ultrasound, or a small tissue sample from the uterus. Which ones make sense depends on your bleeding and your history. [1, 5]
+- Asking about iron. Label: Ask a clinician. Losing a lot of blood can lead to low iron and anemia. If your periods are heavy, or you feel tired or short of breath, ask if a blood test makes sense. [7, 8]
+- Treatment for heavy or irregular bleeding. Label: Ask a clinician. The right choice depends on the cause. Options include hormone medicines, medicines that reduce bleeding, and procedures. Each has benefits and risks to talk through with a clinician. [5, 7, 9]
+
+When to see a clinician (the line "Soaking a pad or tampon every hour? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [2, 4, 6]
+- You bleed or spot between periods, or after sex. [5]
+- Your periods last more than 7 days, or are heavier than they used to be. [2, 7]
+- You use pads or tampons in pairs, change them during the night, or pass clots the size of a quarter or larger. [8]
+- Your periods start less than 21 days apart, or stop before you turn 40. [4, 7]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row. [7]
+- Right away: You are bleeding heavily and have chest pain, trouble breathing, or feel dizzy or lightheaded. Get emergency care. [7]
+- Right away: You could be pregnant and have sudden, strong belly pain, shoulder pain, weakness, or fainting. Get emergency care. [10]
+
+- Status: Awaiting clinician sign-off
+
+### library.mood-changes-in-perimenopause (“Mood changes in perimenopause”) — Perimenopause only, not Menopause
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Mood Changes During Perimenopause Are Real. Here's What to Know., published April 2023, reviewed February 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/mood-changes-during-perimenopause-are-real-heres-what-to-know
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
+- **[3]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — Badawy and colleagues, Journal of Affective Disorders, The risk of depression in the menopausal stages, 2024. https://pubmed.ncbi.nlm.nih.gov/38642901/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[5]** — American College of Obstetricians and Gynecologists, My Periods Have Changed. Is Menopause Around the Corner?, published October 2020, reviewed February 2026. https://www.acog.org/womens-health/experts-and-stories/the-latest/my-periods-have-changed-is-menopause-around-the-corner
+- **[6]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[7]** — National Institute of Mental Health, Depression in Women, revised 2023. https://www.nimh.nih.gov/health/publications/depression-in-women
+- **[8]** — NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[9]** — Liu and colleagues, Frontiers in Psychiatry, Effect of leisure-time physical activity on depression and depressive symptoms in menopausal women, 2025. https://pubmed.ncbi.nlm.nih.gov/39949496/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[11]** — Wang and colleagues, Journal of Affective Disorders, The effectiveness of mindfulness-based interventions on menopausal symptoms, 2025. https://pubmed.ncbi.nlm.nih.gov/40194630/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[12]** — NHS, Treatment for menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/treatment/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[13]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+
+**Read as a summary only:** [4], [9], [11].
+
+Summary
+- Why feelings can shift in these years, and when to ask for support.
+
+Talk
+- Feeling more irritable, tearful, or low on energy is common in perimenopause. About 4 in 10 women have changes like these, and they can look a lot like PMS. Unlike PMS, they may come at any time, with no link to your cycle. [1, 2]
+- Shifting hormones can affect your emotions as well as your periods. Hot flashes and broken sleep can add stress and make feelings harder to handle. Work, family, and caring for others often pile up at the same age. [1, 3]
+- Perimenopause is also a time when depression becomes more likely. A review that pooled seven studies found a higher risk than in the years before it. If you have had depression or anxiety before, it may come back. [1, 4, 5]
+- Depression is more than a bad day. Strong sadness, worry, or anger, or losing interest in things you enjoy, can be signs of it. It can also affect sleep, focus, and appetite. [6, 7]
+- Depression does not come from anything you did or did not do. Support and treatment can help, and you can ask for them at any point. [2, 6, 7]
+
+Points
+- Mood changes in perimenopause are real and common. [1]
+- They can have more than one cause, so it helps to look at sleep, stress, and health together. [1]
+- Low mood on most days for 2 weeks or longer is a reason to see a clinician. [6, 7]
+- Anxiety can happen in these years too, though it has been studied less than depression. [1]
+- Depression can be treated, with talk therapy, medicine, or both. [6]
+
+What helps
+- Talk therapy. Label: Some evidence. CBT is one kind that is used to treat depression. It may also help with low mood and worry around menopause. It can work in person or online. [2, 6, 8]
+- Regular movement. Label: Some evidence. Reviews of studies in midlife women found fewer signs of depression with exercise. They could not say for sure how big the benefit is. It can sit beside treatment, but it does not replace it. [9, 10]
+- Mindfulness practice. Label: Limited evidence. Studies found less anxiety and low mood with mindfulness training. The quality of the proof was low to moderate. [11]
+- Looking after your sleep. Label: Not rated yet. Too little sleep makes it harder to manage feelings and cope with change. Keeping the same bedtime and wake time is a simple place to start. [1, 10]
+- Treatment from a clinician. Label: Ask a clinician. Options include antidepressants and, for some people in perimenopause, hormone therapy. Both have benefits and risks that depend on you. If you already take a medicine for mood, talk with your clinician before you change anything. [1, 6, 10, 12]
+
+When to see a clinician (the line "Thoughts of harming yourself? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You feel low, empty, or hopeless most of the day, nearly every day, for 2 weeks or more. [6, 7]
+- You have lost interest in things you usually enjoy. [1, 6]
+- Worry, anger, or mood swings get in the way of work, sleep, or relationships. [1, 7]
+- You have had depression or anxiety before and feel it coming back. [5]
+- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [2, 3, 13]
+- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988, the Suicide & Crisis Lifeline, at any hour. If your life is in danger, get emergency help now. [2, 6]
+
+- Status: Awaiting clinician sign-off
+
+### library.vaginal-dryness (“Vaginal dryness”) — Perimenopause and Menopause
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Experiencing Vaginal Dryness? Here's What You Need to Know., updated October 2020, reviewed April 2026. https://www.acog.org/womens-health/experts-and-stories/the-latest/experiencing-vaginal-dryness-heres-what-you-need-to-know
+- **[2]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+- **[6]** — NHS, Vaginal dryness, reviewed July 2025. https://www.nhs.uk/symptoms/vaginal-dryness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[8]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[9]** — American College of Obstetricians and Gynecologists, Perimenopausal Bleeding and Bleeding After Menopause, updated October 2020, reviewed February 2024. https://www.acog.org/womens-health/faqs/perimenopausal-bleeding-and-bleeding-after-menopause
+- **[10]** — Danan and colleagues, Annals of Internal Medicine, Hormonal Treatments and Vaginal Moisturizers for Genitourinary Syndrome of Menopause, 2024. https://pubmed.ncbi.nlm.nih.gov/39250810/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[11]** — NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[12]** — NHS, Urinary tract infections (UTIs), reviewed July 2025. https://www.nhs.uk/conditions/urinary-tract-infections-utis/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+
+**Read as a summary only:** [10].
+
+Summary
+- A common change that can be treated, with or without hormones.
+
+Talk
+- Dryness, burning, itching, or soreness in or around the vagina is common after menopause. It can start in the years before it too. You may feel it during sex, or just when getting dressed. [1, 2]
+- Estrogen helps keep this tissue moist, thick, and stretchy. When estrogen drops, the tissue can get thinner and drier. [1, 3]
+- The bladder can be affected as well. You may need to pee more often, or get more urinary tract infections (UTIs). Clinicians group these changes under one name, genitourinary syndrome of menopause, or GSM. [1, 4]
+- Some menopause symptoms ease with time, but this one may not. Without treatment, it can get worse over the years. You can bring it up at any visit. [4, 5]
+- Menopause is not the only cause. Breastfeeding, some allergy medicines and antidepressants, cancer treatment, and scented washes can all play a part. If you think a prescribed medicine is part of it, talk with a clinician before you stop it. [1, 6, 7]
+
+Points
+- Dryness is common, and there are treatments for it. [4, 6]
+- Moisturizers and lubricants do different jobs, and you can use both. [1, 8]
+- Sex does not have to hurt, and pain is a good reason to ask for help. [1]
+- The Office on Women's Health advises against vaginal laser and other energy treatments for this, because they can cause pain and scarring. [8]
+- Bleeding after sex should be checked, even if you think dryness is the cause. [6, 9]
+
+What helps
+- Vaginal moisturizer. Label: Limited evidence. This is used every few days, not just for sex, to add moisture. A review found it may ease dryness, but the proof was weak and most studies were short. You can buy one without a prescription. Choose one made for the vagina, since other creams can irritate. [1, 3, 6, 8, 10]
+- Lubricant during sex. Label: Not rated yet. A water-based lubricant can cut down on rubbing and pain. Oil-based ones can irritate and can damage condoms. [1, 11]
+- Going easy on the skin. Label: Not rated yet. Skip scented soaps, washes, and douches in and around the vagina. Use an unscented wash if you want one. [6]
+- Treatment from a clinician. Label: Ask a clinician. Options include low-dose hormones placed in the vagina and other prescription medicines. They have benefits and risks that depend on you. If you have or have had breast cancer, talk with your cancer care team before you use any hormone, even in the vagina. [8]
+
+When to see a clinician (the line "UTI signs with a fever or confusion? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Moisturizers or lubricants have not helped, or dryness affects your daily life or sex. [6]
+- You have discharge that is unusual for you. [6]
+- You bleed after sex or between periods. [6, 9]
+- It burns when you pee, or you keep getting UTIs. [4, 12]
+- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [2, 4, 5]
+- Right away: You have signs of a UTI along with a fever, shivering, blood in your pee, or pain in your lower belly or in your back under the ribs. This may be a kidney infection. [12]
+- Right away: You have signs of a UTI and become confused, very drowsy, or have trouble speaking. Get emergency care. [12]
+
+- Status: Awaiting clinician sign-off
+
+### library.pcos-basics (“PCOS basics”) — only with the PCOS module on, in My Cycle, Trying to conceive and Perimenopause; never in Menopause
+Sources (last read December 2026):
+- **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
+- **[2]** — American College of Obstetricians and Gynecologists, Polycystic Ovary Syndrome (PCOS), updated 2022, reviewed 2025. https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos
+- **[3]** — NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[4]** — Teede and others, The Lancet, Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process, 2026. https://pubmed.ncbi.nlm.nih.gov/42119588/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[5]** — Centers for Disease Control and Prevention, Diabetes and Polycystic Ovary Syndrome (PCOS), 2024. https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html
+- **[6]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, About Polycystic Ovary Syndrome (PCOS), reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo
+- **[7]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, How do health care providers diagnose PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/diagnose
+- **[8]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
+- **[9]** — Kite and others, Systematic Reviews, Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis, 2019. https://pubmed.ncbi.nlm.nih.gov/30755271/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — Journal of Obstetrics and Gynaecology Research, The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis, 2026. https://pubmed.ncbi.nlm.nih.gov/42679860/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[11]** — Nordic summary of the international guideline, International evidence-based guideline on assessment and management of PCOS: A Nordic perspective, 2023. https://pubmed.ncbi.nlm.nih.gov/37983875/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[12]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
+- **[13]** — American College of Obstetricians and Gynecologists, Amenorrhea: Absence of Periods, reviewed 2024. https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods
+- **[14]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[15]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[16]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[17]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+
+**Read as a summary only:** [4], [9], [10], [11].
+
+Summary
+- What PCOS is, how it can show up, and what a clinician can do to help.
+
+Talk
+- PCOS is short for polycystic ovary syndrome, a common hormone condition. It can affect periods, skin, hair, mood, and the way the body uses sugar. In 2026 experts gave it a new name, polyendocrine metabolic ovarian syndrome (PMOS), so you may see both. [1, 2, 3, 4]
+- Nobody knows the exact cause. Hormones called androgens are often higher than usual, and the body may not respond well to insulin. It can run in families. [1, 2, 3]
+- PCOS looks different from one person to the next. You might have long gaps between periods, extra hair, or acne, or you might notice very little. Despite the old name, some people with PCOS have no cysts, and some people with cysts do not have PCOS. [3, 5, 6]
+- The same signs can come from other conditions. That is why a clinician makes the diagnosis, after an exam and tests. An app or a list of symptoms cannot. [1, 3, 7]
+- There is no cure, but symptoms can be treated. Having PCOS does not mean you cannot get pregnant. [1, 3, 8]
+
+Points
+- PCOS is common, and it is not your fault. [1, 2]
+- You do not need to have every sign to have PCOS. [1, 5]
+- PCOS is linked with a higher chance of type 2 diabetes and heart problems, so regular check-ups matter. [2, 3, 8]
+- Low mood and anxiety are more common with PCOS, and they deserve care too. [1, 8]
+- Many people with PCOS become pregnant, some with treatment. [1, 8]
+
+What helps
+- Regular movement. Label: Some evidence. In pooled trials, exercise lowered insulin levels in people with PCOS. Some of that research was rated very low quality, so the size of the benefit is not certain. Experts do not point to one best type, so a kind you enjoy is a fair place to start. [9, 10, 11]
+- Advice on eating that fits you. Label: Not rated yet. Experts do not single out one eating plan for PCOS. If food or weight is on your mind, a clinician or dietitian can talk through what fits you. [11, 12]
+- Support for your mood. Label: Not rated yet. Talking therapy or a support group can help when PCOS brings anxiety or low mood. [3]
+- Treatment from a clinician. Label: Ask a clinician. The plan depends on your symptoms, your health, and whether you want to get pregnant. Options include hormonal birth control, metformin, and medicines that help with ovulation. Some treatments are not safe in pregnancy, so say if you are trying or might be pregnant. [1, 2, 12]
+
+When to see a clinician (the line "Very heavy bleeding or severe pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You think you might have PCOS, or your symptoms get in the way of daily life. [3]
+- Your period has stopped for more than 3 months and you do not know why. [13]
+- Your periods are irregular and you are finding it hard to get pregnant. [14]
+- You have PCOS and have not had your blood sugar checked. [5]
+- You feel low or anxious and it is affecting your days. [1, 3]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. [15]
+- Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [16]
+- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988 for the Suicide & Crisis Lifeline. If life is in danger, call 911. [17]
+
+- Status: Awaiting clinician sign-off
+
+### library.pcos-long-gaps (“Long gaps between periods”) — only with the PCOS module on, in My Cycle, Trying to conceive and Perimenopause; never in Menopause
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Amenorrhea: Absence of Periods, reviewed 2024. https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods
+- **[2]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
+- **[5]** — American College of Obstetricians and Gynecologists, Polycystic Ovary Syndrome (PCOS), updated 2022, reviewed 2025. https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos
+- **[6]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, About Polycystic Ovary Syndrome (PCOS), reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo
+- **[7]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, How do health care providers diagnose PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/diagnose
+- **[8]** — Systematic review indexed in PubMed, Polycystic Ovarian Syndrome and the Risk of Ovarian, Endometrial, and Breast Cancer: A Systematic Review and Meta-Analysis, 2025. https://pubmed.ncbi.nlm.nih.gov/40740582/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — NHS, Missed or late periods, reviewed 2026. https://www.nhs.uk/symptoms/missed-or-late-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[10]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
+- **[11]** — Systematic review indexed in PubMed, Effect of the combined oral contraceptive pill and/or metformin in the management of polycystic ovary syndrome: A systematic review with meta-analyses, 2019. https://pubmed.ncbi.nlm.nih.gov/31087796/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[12]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
+- **[13]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+
+**Read as a summary only:** [8], [11].
+
+Summary
+- Why periods can be far apart with PCOS, and when a gap is worth a visit.
+
+Talk
+- Count a cycle from the first day of one period to the first day of the next. In adults, cycles longer than 35 days count as irregular. Some people with PCOS have fewer than eight periods a year, and some have none. [1, 2, 3, 4]
+- Ovulation is when an ovary releases an egg. With PCOS, higher androgen levels can keep that from happening each month. When ovulation is skipped, a period may come late or not at all. [4, 5, 6, 7]
+- Going several cycles without ovulating can let the lining of the uterus grow too thick. Bleeding may then be heavy or hard to predict. Over time a thick lining can raise the chance of cancer of the uterus, but there are treatments that lower that risk. [3, 4, 5, 8]
+- PCOS is not the only reason for a long gap. Pregnancy, breastfeeding, thyroid problems, stress, fast weight loss, a lot of exercise, and hormonal birth control can all do it. Gaps often stretch in the years before menopause too. [1, 2, 3, 9]
+- Long gaps can make it harder to get pregnant, but they do not rule it out. If pregnancy is possible, take a test rather than guess. [1, 2, 4, 10]
+
+Points
+- Long gaps are common with PCOS, but they are still worth raising with a clinician. [2, 4]
+- More than 3 months without a period should be checked if you do not know the reason. [1]
+- Very heavy bleeding after a long gap needs attention. [3]
+- Treatment can make periods more regular and help protect the lining of the uterus. [4, 5]
+- A written record of dates helps your clinician see the pattern. [3]
+
+What helps
+- Write down each period. Label: Not rated yet. Note the first day, how long it lasts, and how heavy it is. This shows whether your gaps are really irregular, and it helps at a visit. [2, 3]
+- A pregnancy test when one is possible. Label: Not rated yet. A missed period is often an early sign of pregnancy. A clinician may also ask you to take one. [1, 2]
+- Hormone treatment. Label: Ask a clinician. Hormonal birth control can make bleeding more regular and lower the risk to the lining of the uterus. Pills, a patch, a ring, and a hormonal IUD are some of the forms. A clinician can go over which ones are safe for you. [3, 4, 5, 12]
+- Other prescription options. Label: Ask a clinician. Metformin may help some people with PCOS have more regular periods. If you want to get pregnant, there are medicines that help the ovaries release an egg. [4, 5]
+
+When to see a clinician (the line "Very heavy bleeding or severe pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- Your period has been gone for more than 3 months and you do not know why. [1, 9]
+- Your cycles are often shorter than 21 days or longer than 35 days, or the length keeps changing by more than about a week. [2, 3]
+- You bleed for more than 7 days, between periods, or after sex. [2, 3]
+- Your periods are irregular and you are trying to get pregnant. [2]
+- You also have new hair growth, weight changes, or unusual tiredness. [2, 9]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. [3]
+- Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [13]
+
+- Status: Awaiting clinician sign-off
+
+### library.pcos-blood-sugar (“Blood sugar and PCOS”) — only with the PCOS module on, in My Cycle, Trying to conceive and Perimenopause; never in Menopause
+Sources (last read December 2026):
+- **[1]** — National Institute of Diabetes and Digestive and Kidney Diseases, Symptoms and Causes of Diabetes, reviewed 2024. https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes
+- **[2]** — American College of Obstetricians and Gynecologists, Polycystic Ovary Syndrome (PCOS), updated 2022, reviewed 2025. https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos
+- **[3]** — National Institute of Diabetes and Digestive and Kidney Diseases, Insulin Resistance and Prediabetes, reviewed 2025. https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
+- **[5]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
+- **[6]** — Centers for Disease Control and Prevention, Diabetes and Polycystic Ovary Syndrome (PCOS), 2024. https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html
+- **[7]** — NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[8]** — National Institute of Diabetes and Digestive and Kidney Diseases, Diabetes Tests and Diagnosis, reviewed 2022. https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+- **[9]** — Diabetes & Metabolic Syndrome, Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis, 2024. https://pubmed.ncbi.nlm.nih.gov/38442646/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — National Institute of Diabetes and Digestive and Kidney Diseases, Continuous Glucose Monitoring, reviewed 2023. https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes/continuous-glucose-monitoring
+- **[11]** — Scoping review indexed in PubMed, Continuous glucose monitoring in women with polycystic ovary syndrome: 4,826 records screened, six studies spanning 22 years. Zero evidence for the clinical benefits claimed in marketing. A scoping review, 2026. https://pubmed.ncbi.nlm.nih.gov/43140521/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[12]** — MedlinePlus, U.S. National Library of Medicine, Blood Glucose Test, updated 2024. https://medlineplus.gov/lab-tests/blood-glucose-test/
+- **[13]** — Kite and others, Systematic Reviews, Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis, 2019. https://pubmed.ncbi.nlm.nih.gov/30755271/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[14]** — Journal of Obstetrics and Gynaecology Research, The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis, 2026. https://pubmed.ncbi.nlm.nih.gov/42679860/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[15]** — Nordic summary of the international guideline, International evidence-based guideline on assessment and management of PCOS: A Nordic perspective, 2023. https://pubmed.ncbi.nlm.nih.gov/37983875/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[16]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
+
+**Read as a summary only:** [9], [11], [13], [14], [15].
+
+Summary
+- How PCOS and insulin are linked, and which blood sugar tests to ask about.
+
+Talk
+- Insulin is a hormone that helps move sugar from your blood into your cells for energy. With insulin resistance, the cells respond less well to it. The body may make extra insulin to keep up. [1, 2, 3]
+- Many people with PCOS have insulin resistance. Over time it can lead to prediabetes or type 2 diabetes. That is a higher chance, not a certainty. [3, 4, 5, 6]
+- Most people cannot feel insulin resistance. Dark, velvety patches of skin on the neck or in the armpits can be one sign. Because there are often no symptoms, a blood test is the way to check blood sugar. [2, 3, 7, 8]
+- A fasting test shows your blood sugar at one moment. An A1C test shows your average over about 3 months. In a glucose tolerance test, you have a sweet drink and your blood is tested again 2 hours later. One review found that the first two can miss diabetes in some people with PCOS, so ask which test suits you. [3, 8, 9]
+- A continuous glucose monitor (CGM) is a sensor that estimates your glucose every few minutes. A 2026 review found no proof yet that wearing one helps people with PCOS. The right range is personal, so ask your clinician about yours. [10, 11, 12]
+
+Points
+- Insulin resistance is common with PCOS and usually has no symptoms. [3, 5]
+- If you have PCOS, ask when your blood sugar should be checked. [6]
+- Ask before pregnancy too, since testing is advised when you are planning one. [8]
+- Being active and getting enough sleep may help your body handle sugar. [3]
+- One reading on its own does not tell you whether you have diabetes. [8, 12]
+
+What helps
+- Regular movement. Label: Some evidence. Reviews of trials in people with PCOS found lower insulin levels and less insulin resistance with exercise. Some of the evidence was rated very low quality. [13, 14]
+- Enough sleep. Label: Not rated yet. Getting enough sleep is one of the everyday steps advised for insulin resistance. PCOS is linked with sleep apnea, so mention loud snoring or pauses in breathing. [2, 3, 6]
+- Support with food. Label: Not rated yet. No single eating plan has been picked out as best for PCOS. A clinician or dietitian can talk through what fits your body, budget, and tastes. [15, 16]
+- Medicine. Label: Ask a clinician. Metformin is one option that helps the body use insulin. In the US it is not approved for PCOS itself, so ask what it could and could not do for you. [2, 4, 16]
+
+When to see a clinician (the line "Trouble breathing, fruity breath, or fainting? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You are often very thirsty, pass urine a lot, have blurred vision, or lose weight without trying. [1, 12]
+- You have sores that heal slowly, or numbness or tingling in your hands or feet. [1, 12]
+- You notice dark, velvety skin on your neck, armpits, or groin. [4, 6]
+- You have PCOS and have never had a blood sugar test. [6]
+- You are pregnant or planning to be, and have PCOS. [4, 8]
+- Right away: You have trouble breathing, breath that smells fruity, or you faint, above all if you have diabetes. Get emergency care. [1]
+- Right away: You have diabetes and have belly pain, or feel sick or throw up. [1]
+
+- Status: Awaiting clinician sign-off
+
+### library.pcos-hair-and-acne (“Extra hair growth and acne with PCOS”) — only with the PCOS module on, in My Cycle, Trying to conceive and Perimenopause; never in Menopause
+Sources (last read December 2026):
+- **[1]** — American College of Obstetricians and Gynecologists, Polycystic Ovary Syndrome (PCOS), updated 2022, reviewed 2025. https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos
+- **[2]** — NHS, Excessive hair growth (hirsutism), reviewed 2025. https://www.nhs.uk/symptoms/hirsutism/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
+- **[4]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
+- **[5]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
+- **[6]** — NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — NHS, Acne, reviewed 2026. https://www.nhs.uk/conditions/acne/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[8]** — American College of Obstetricians and Gynecologists, Skin Conditions During Pregnancy, updated 2026. https://www.acog.org/womens-health/faqs/skin-conditions-during-pregnancy
+- **[9]** — Observational study indexed in PubMed, Impact of Laser Therapy on the Quality of Life in Women Living With Polycystic Ovary Syndrome-Associated Hirsutism: An Observational Study, 2024. https://pubmed.ncbi.nlm.nih.gov/38813070/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — Clayton and others, A randomized controlled trial of laser treatment among hirsute women with polycystic ovary syndrome, 2005. https://pubmed.ncbi.nlm.nih.gov/15888157/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[11]** — American Academy of Dermatology, Journal of the American Academy of Dermatology, Guidelines of care for the management of acne vulgaris, 2024. https://pubmed.ncbi.nlm.nih.gov/38300170/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[12]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[13]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+
+**Read as a summary only:** [9], [10], [11].
+
+Summary
+- Why hair and skin can change with PCOS, and the options for each.
+
+Talk
+- Some people with PCOS grow thick, dark hair on the face, chest, belly, or thighs. The medical word for this is hirsutism, and PCOS is its most common cause. Fine, light hair in these places is usually something else. [1, 2]
+- Androgens are hormones that all women make in small amounts. When levels are higher, body hair can grow coarser and acne can flare. Hair on the scalp may get thinner at the same time. [1, 3]
+- Acne with PCOS can be severe, or go on past the teen years. It can show up on the face, chest, and upper back. [1, 3, 4]
+- Treatment can help, but results differ from person to person. Longer-lasting hair removal is not usually permanent. Hair also grows back if you stop using a cream that slows it. [2, 5]
+- PCOS can be hard to live with emotionally as well as physically. Acne can also wear down your mood and confidence. You can ask for help for that reason alone. [6, 7]
+
+Points
+- Extra hair and acne are common signs of PCOS, but other things can cause them too. [2, 6, 7]
+- Removing hair is a personal choice, not something you have to do for your health. [5]
+- Picking or scrubbing can make acne worse or leave scars. [7]
+- Some acne and hair treatments are not safe in pregnancy. [5, 8]
+- Fast new hair growth with a deeper voice needs a quick check. [2]
+
+What helps
+- Hair removal at home. Label: Not rated yet. Shaving, waxing, plucking, and hair removal creams all work for a while. They can irritate the skin, and shaving or plucking can lead to ingrown hairs. [2, 5]
+- Laser or electrolysis. Label: Limited evidence. In studies of people with PCOS, laser treatment eased facial hair and lifted quality of life for a time. In one study, hair was growing back at 6 months. Both methods may take several sessions and can cost a lot. Ask about the risks first. [2, 5, 9, 10]
+- Benzoyl peroxide for acne. Label: Good evidence. US skin specialists strongly recommend this treatment, which you put on the skin. You can buy it without a prescription, and a pharmacist can help you choose. Read labels: avoid products with retinoids if you are pregnant or trying to be. [5, 7, 8, 11]
+- Gentle skin care. Label: Not rated yet. Wash twice a day with a mild cleanser, and choose products marked non-comedogenic, which means they should not clog pores. [7]
+- Treatment from a clinician. Label: Ask a clinician. Options include hormonal birth control, medicines that block androgens, a cream that slows facial hair, and prescription acne treatment. Some of these can harm a pregnancy, so say if you are pregnant or trying. [2, 3, 5, 7, 8]
+
+When to see a clinician (the line "Sudden hair growth or a deeper voice? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You have thick, dark hair on your face, chest, belly, or back. [2]
+- Your periods are also irregular. [2, 12]
+- Your acne is painful, leaves scars, or is not getting better with treatment you bought. [7]
+- Your skin is hot, swollen, or looks infected. [7]
+- Your hair or skin is affecting your mood. [6, 7]
+- You think a medicine you take is causing the hair growth. Ask before you change or stop it. [2]
+- Right away: Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment. [2]
+- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988 for the Suicide & Crisis Lifeline. If life is in danger, call 911. [13]
+
+- Status: Awaiting clinician sign-off
+
+### library.pcos-tests (“Tests your clinician may discuss for PCOS”) — only with the PCOS module on, in My Cycle, Trying to conceive and Perimenopause; never in Menopause
+Sources (last read December 2026):
+- **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
+- **[2]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, How do health care providers diagnose PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/diagnose
+- **[3]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, About Polycystic Ovary Syndrome (PCOS), reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo
+- **[4]** — Systematic review indexed in PubMed, Evaluating the diagnostic accuracy of androgen measurement in polycystic ovary syndrome: a systematic review and diagnostic meta-analysis to inform evidence-based guidelines, 2024. https://pubmed.ncbi.nlm.nih.gov/39305127/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[5]** — American College of Obstetricians and Gynecologists, Amenorrhea: Absence of Periods, reviewed 2024. https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods
+- **[6]** — Teede and others, for the International PCOS Network, Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome, 2023. https://pubmed.ncbi.nlm.nih.gov/37580037/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[7]** — BMC Medicine, International evidence-based recommendations for polycystic ovary syndrome in adolescents, 2025. https://pubmed.ncbi.nlm.nih.gov/40069730/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[9]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
+- **[10]** — Centers for Disease Control and Prevention, Diabetes and Polycystic Ovary Syndrome (PCOS), 2024. https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Blood Glucose Test, updated 2024. https://medlineplus.gov/lab-tests/blood-glucose-test/
+- **[12]** — National Institute of Diabetes and Digestive and Kidney Diseases, Diabetes Tests and Diagnosis, reviewed 2022. https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+- **[13]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[14]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[15]** — NHS, Excessive hair growth (hirsutism), reviewed 2025. https://www.nhs.uk/symptoms/hirsutism/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[16]** — National Institute of Diabetes and Digestive and Kidney Diseases, Insulin Resistance and Prediabetes, reviewed 2025. https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance
+- **[17]** — Diabetes & Metabolic Syndrome, Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis, 2024. https://pubmed.ncbi.nlm.nih.gov/38442646/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[18]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+
+**Read as a summary only:** [4], [6], [7], [17].
+
+Summary
+- What each check looks for, and how to get ready for the visit.
+
+Talk
+- No single test can show that you have PCOS. A clinician puts together your history, an exam, and test results, and rules out other causes. [1]
+- In adults, most approaches look for at least two of three things. These are irregular periods, signs or blood levels of high androgens, and ovaries that look a certain way on a scan. So you may not need every test. [1, 2, 3]
+- Blood tests can measure androgens such as testosterone. Others check for conditions that can look like PCOS, such as thyroid problems. You may be asked to take a pregnancy test as well. [1, 4, 5]
+- An ultrasound uses sound waves to look at your ovaries and the lining of your uterus. For adults, a blood test called AMH can sometimes be used in place of the scan. Neither one is used to diagnose PCOS in teens. [1, 6, 7, 8]
+- If you do have PCOS, more checks look after your wider health. Your clinician may check blood sugar, cholesterol, and blood pressure, and ask about mood and sleep. [1, 6, 9, 10]
+
+Points
+- PCOS is diagnosed by a clinician, not by one result. [1, 8]
+- Many small follicles on a scan do not always mean PCOS. [10]
+- Some blood sugar tests need you to fast, and others do not. [11, 12]
+- You can ask what each test is for and what happens next. (no source listed in the draft)
+- Results make the most sense when you go over them with a clinician. [11]
+
+What helps
+- Bring your cycle dates. Label: Not rated yet. A few weeks or more of dates, length, and flow helps a clinician work out what is going on. [13]
+- List your medicines and family history. Label: Not rated yet. Include birth control, supplements, and anything you buy yourself. Hormonal birth control can change your periods, and some medicines can cause extra hair. Tell them if a close relative has PCOS or diabetes. [1, 5, 8, 13, 14, 15, 16]
+- Ask which blood sugar test fits. Label: Some evidence. A 2024 review found that the glucose tolerance test picked up diabetes that fasting and A1C tests can miss in people with PCOS. It takes longer and costs more, so ask what makes sense for you. [12, 16, 17]
+- Ask how to prepare. Label: Not rated yet. Find out if you need to fast, and for how long. Ask how a pelvic exam or scan will be done if you feel uneasy about it. [11]
+
+When to see a clinician (the line "Very heavy bleeding or severe pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
+- You think you might have PCOS and have not been checked. [8]
+- You have irregular periods along with extra hair, acne, or tiredness. [14]
+- Your period has stopped for more than 3 months and you do not know why. [5]
+- You ordered a test yourself and do not know what the result means. [11]
+- Right away: Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment. [15]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. [13]
+- Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [18]
 
 - Status: Awaiting clinician sign-off

@@ -13,7 +13,10 @@ const openLibrary = async (page) => { await gotoYou(page, "Help & about"); await
 const openCramps = async (page) => { await openLibrary(page); await lib$(page).locator("#lib-row-cramps").click(); await expect(lib$(page).getByRole("heading", { level: 1, name: "Period cramps" })).toBeFocused(); };
 
 test("In from You, search, a topic, and back to where she was; no request at all", async ({ page }) => {
+  // the topics are one file of the app, loaded for everyone just after the first screen (components/LibraryDoor.jsx)
+  const file = page.waitForResponse((r) => /\/assets\/Library-[^/]+\.js$/.test(r.url()));
   await register(page, { stage: "My Cycle", pcos: "no" });
+  await (await file).finished();
   await gotoYou(page, "Help & about");
   await expect(page.locator("#you-learn")).toBeVisible(); // Learn stays as it is
   const sent = []; // the browser may re-read the page's own icon when the address changes; that says nothing about her
@@ -162,14 +165,3 @@ test("After \"My pregnancy has ended\", before she chooses: no topic, no stage a
   await expect(lib$(page)).not.toContainText(/pregnan|cramp|my cycle/i);
   await expect(lib$(page).locator(".librow, .learnrow, .libsearch")).toHaveCount(0);
 });
-
-for (const [stage, extra] of [["Trying to conceive", {}], ["Pregnant", {}], ["Perimenopause", {}], ["Menopause & beyond", {}]]) {
-  test(`${stage}: no My Cycle topic, an honest line instead`, async ({ page }) => {
-    await register(page, { stage, pcos: "no", ...extra });
-    await openLibrary(page);
-    const lib = lib$(page);
-    await expect(lib).toContainText("More topics are on the way.");
-    await expect(lib).not.toContainText(/cramp/i);
-    await expect(lib.locator(".librow")).toHaveCount(0);
-  });
-}

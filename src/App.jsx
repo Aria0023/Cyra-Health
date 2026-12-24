@@ -77,7 +77,7 @@ import { confirmDueAt } from "./lib/confirmNight.js";
 import AutoTrackedCard from "./components/AutoTrackedCard.jsx";
 import DataSourcesCard from "./components/DataSourcesCard.jsx";
 import { LearnContext, LearnSheet, LearnCard } from "./components/Learn.jsx";
-import { LibraryPage, LibraryEntryCard } from "./components/Library.jsx";
+import { LibraryPageDoor, LibraryEntryCard, loadLibrary } from "./components/LibraryDoor.jsx";
 import { libraryStage, targetOf } from "./lib/library.js";
 import { PartnerCard, PartnerSheet } from "./components/PartnerShare.jsx";
 import { HelpCard, FeedbackSheet } from "./components/Feedback.jsx";
@@ -609,6 +609,8 @@ export default function CyraDemo() {
      tab (UI only: never saved, sent or put in the address). patOpen: the pattern card a topic's tool asked for. */
   const [libPage, setLibPage] = useState(null);
   const patOpen = useRef(null);
+  // The Library's topics are their own file of this app: fetched once for everyone after the first screen, never on her tap.
+  useEffect(() => { if (!stage) return undefined; const id = setTimeout(() => { loadLibrary().catch(() => {}); }, 1500); return () => clearTimeout(id); }, [!stage]); // eslint-disable-line react-hooks/exhaustive-deps
   /* The live Shop catalog (2026-11-15, partner portal Task 3, lib/shopCatalog.js): in a build with a server and the shop
      flag, the published catalog is downloaded when the Shop page opens and at most once a day otherwise, with one plain
      GET that carries nothing about her (lib/shopLive.js). shopCatalog is the cleaned copy and when it came (device-only,
@@ -1110,6 +1112,7 @@ export default function CyraDemo() {
       const hit = want ? want.map((q) => (typeof q === "string" ? document.querySelector(q) : document.querySelector(q.click))).find(Boolean) : null;
       const target = hit && want.find((q) => typeof q !== "string" && document.querySelector(q.click) === hit) ? (hit.click(), null) : hit;
       if (hit && !target) return;
+      if (target && target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1"); // a card or heading, not a control
       if (target) { target.scrollIntoView?.({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" }); target.focus({ preventScroll: true }); return; }
       if (!head) return;
       const h = document.querySelector(".viewpanel h1");
@@ -3594,12 +3597,57 @@ export default function CyraDemo() {
   /* The Library (spec §3.5r): her stage's topics only, drawn from the bundled text and her own log. Its products are the
      Shop's catalogue entries under the Shop's rules (off with the Shop, an employer's list, quiet after a pregnancy
      ended), without a server image, so opening a topic asks no server for anything. A tool opens the real screen. */
+  const toCard = (key, more = []) => { showView("patterns", { head: true }); patOpen.current = key; pendingFocus.current = [`[data-key="${key}"] .patview`, ...more, "#learn-h", ".viewpanel main h1"]; };
+  const toLog = (...sels) => { showView("today", { head: true }); pendingFocus.current = [...sels, ".viewpanel main h1"]; };
+  /* For a control whose panel opens a few frames after the view (Home's "More for today"), or sits in a folded group (You's
+     cards; opened with the group's own button): wait for it, up to half a second, then bring it into view with focus. */
+  const landOn = (sel) => {
+    const until = Date.now() + 500;
+    const look = () => {
+      const el = document.querySelector(sel), fold = el?.closest(".bodypanel[hidden]");
+      if (fold) [...document.querySelectorAll("button[aria-controls]")].find((b) => b.getAttribute("aria-controls") === fold.id)?.click();
+      if (!fold && el && el.offsetParent !== null) { requestAnimationFrame(() => { el.scrollIntoView?.({ block: "center" }); el.focus({ preventScroll: true }); }); return; }
+      if (Date.now() < until) requestAnimationFrame(look);
+    };
+    requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(look)));
+  };
+  // One way in for each of lib/library.js LIBRARY_PLACES (library.test.mjs checks the two lists match).
+  const libPlaces = {
+    flow: () => pickLog("period"),
+    note: () => pickLog("note"),
+    "symptom-list": () => { fullForm(); toLog({ click: '.chiphead button[aria-controls="sym-sheet"]' }); },
+    fertility: () => toLog(".fertsigns button"),
+    "ovulation-test": () => toLog('[aria-labelledby="fert-opk-lab"] button', ".fertsigns button"),
+    "pregnancy-test": () => toLog(".ptestrow button", ".fertsigns button"),
+    "fertility-summary": () => { showView("patterns", { head: true }); pendingFocus.current = [".fertsum", ".viewpanel main h1"]; },
+    "fertile-reminder": () => { openYouSection("you-checkins"); landOn("#cr-fertile-b"); },
+    "period-reminder": () => { openYouSection("you-checkins"); landOn("#cr-period-b"); },
+    calendar: () => showView("cal", { head: true }),
+    cycles: () => showView("cycles", { head: true }),
+    "home-cycle": () => { showView("home", { head: true }); pendingFocus.current = [".cw-dial", ".viewpanel h1"]; },
+    sleep: () => openSheet("sleep", todayIso),
+    move: () => openSheet("move", todayIso),
+    mood: () => pickLog("mood"),
+    connection: () => showView("connect", { head: true }),
+    visits: () => { setShowAppts(true); showView("home", { head: true }); landOn("#home-appts input[type=\"date\"]"); },
+    trying: () => { setShowMeds(true); showView("home", { head: true }); landOn("#home-meds input"); },
+    questions: () => { showView("report", { head: true }); pendingFocus.current = ["#q-new", "#q-h", ".viewpanel main h1"]; },
+    fatigue: () => { fullForm(); toLog('input.slider[aria-label^="Fatigue,"]'); },
+    week: () => toLog(".pregwk .pwtitle .rsec", ".pregnodue button"),
+    kicks: () => openSheet("kicks", todayIso),
+    "heat-sleep": () => toCard("sleep:hf"),
+    pcos: () => openSheet("pcos", todayIso),
+    "test-results": () => { openSheet("pcos", todayIso); focusSel(["#pcos-sheet .labkinds button"]); },
+    "cycle-length": () => toCard("pcos:pcos-cycle-length"),
+    glucose: () => toLog("#body-glucose"),
+  };
   const libGo = (target) => {
     const g = targetOf(target);
     if (!g) return;
     if (g.kind === "practice") { openPractice(g.arg); return; }
-    if (g.kind === "log") { fullForm(); showView("today", { head: true }); pendingFocus.current = [`.chip[data-sym="${g.arg}"]`, '.chips[role="group"] button.chip', ".viewpanel main h1"]; }
-    else if (g.kind === "patterns") { const key = `cycle:${g.arg}`; showView("patterns", { head: true }); patOpen.current = key; pendingFocus.current = [`[data-key="${key}"] .patview`, "#learn-h", ".viewpanel main h1"]; }
+    if (g.kind === "open") { libPlaces[g.arg]?.(); return; }
+    if (g.kind === "log") { fullForm(); toLog(`.chip[data-sym="${g.arg}"]`, 'button[aria-controls="sym-more"]', '.chips[role="group"] button.chip'); }
+    else if (g.kind === "patterns") toCard(`cycle:${g.arg}`);
     else showView("report", { head: true });
   };
   const closeLibrary = () => {
@@ -3607,8 +3655,9 @@ export default function CyraDemo() {
     requestAnimationFrame(() => { const b = document.querySelector("#you-library button"); if (b) b.focus(); else document.querySelector(".viewpanel h1")?.focus(); });
   };
   const libView = libHere ? (
-    <LibraryPage open={libPage} setOpen={setLibPage} stage={endQuiet ? null : libraryStage({ stage, ttc })} stageName={stageName}
-      entries={{ sorted: ins.sorted, starts: isMeno ? [] : ins.startsNow, todayIso, pred }} explainers={learnFirst({ stage, ttc, meno: isMeno }).map(learnOf)} onLearn={openLearn}
+    <LibraryPageDoor open={libPage} setOpen={setLibPage} stage={endQuiet ? null : libraryStage({ stage, ttc })} stageName={stageName} pcos={pcosHere} meno={isMeno} readings={!!glucoseModel}
+      entries={stage === "preg" ? { sorted: Object.keys(pregLog).sort().map((k) => ({ ...pregLog[k], date: k })), todayIso }
+        : { sorted: ins.sorted, starts: isMeno ? [] : ins.startsNow, todayIso, pred, lens: isMeno ? [] : (cyc.lens6 || []).map((x) => x.len), pcosDays: pcosHere ? Object.keys(bodyLog).sort().map((k) => ({ date: k, pcos: bodyLog[k].pcos || [] })) : [], labs: pcosHere ? labs : [] }} explainers={learnFirst({ stage, ttc, meno: isMeno }).map(learnOf)} onLearn={openLearn}
       shop={FEATURES.shop ? { items: shopNow.items.filter((i) => !shopShown.allow || shopShown.allow.includes(i.id)), brands: shopNow.brands, taps: shopTapsNow, onTap: shopProps.onTap, ...shopActs } : null}
       onGo={libGo} onBack={closeLibrary} />
   ) : null;

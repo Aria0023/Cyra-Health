@@ -4500,13 +4500,18 @@ Photos must be changed by hand (docs/STORE-SETUP.md).
 
 ## The Library (2026-12-24, spec §3.5r)
 
-- **What it is:** topic pages bundled with the app (`src/lib/library.js`), opened from You → Help & about. The search box
+- **What it is:** topic pages that ship with the app (`src/lib/library/`), opened from You → Help & about. The search box
   filters titles in memory. "In your log" and "From your log" are worked out from her entries when the page draws.
 - **What it stores:** nothing. Which topic, part or search she opened is not saved, not in the address or browser history,
   not in a backup.
 - **What it sends:** nothing. Opening the Library, a topic or a part, searching, and tapping a tool make no request
   (`e2e/library.spec.mjs` counts them). Not in the weekly usage counts, the AI summary, the visit report or the partner
   message. Learn is not in them either.
+- **Its file:** the topics are one separate file of the app (all stages together). Every open app loads it about a second and
+  a half after the first screen, whether or not she ever opens the Library, and the offline copy holds it. If she opens the
+  Library sooner, that same request happens then; it is a plain file request to the app's own address with no topic, stage or
+  anything about her in it. In the phone app it is part of the app. "In your log" for the new topics reads her days, flow,
+  fertility signs, cycle lengths, PCOS signals and the dates of typed results, all in memory; no result value is shown.
 - **Links that leave, only on her tap:** a source (the publisher's page) and a product (the Shop's own link, with
   nothing added; where the Shop's tap count is on it sends the product id and nothing else, as on the Shop page). The site she opens sees an
   ordinary visit. Product cards here draw Solia's own artwork, never an image from the server.

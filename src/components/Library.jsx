@@ -7,10 +7,12 @@ import { SHOP_COPY, SHOP_PAGE_COPY } from "../lib/shop.js";
 import { OGL_URL, WEEK_COPY } from "../lib/pregWeeks.js";
 import { openExternal } from "../lib/links.js";
 import { isNative } from "../lib/native.js";
-import { LIBRARY_COPY as C, PARTS, topicOf, topicsFor, grouped, tagsOf, searchTitles, topicLog, logWords, fromLog } from "../lib/library.js";
+import { learnOf } from "../lib/learn.js";
+import { LIBRARY_COPY as C, PARTS, grouped, tagsOf, searchTitles, topicLog, logWords, fromLog, toolsFor, productsFor } from "../lib/library.js";
+import { topicsFor } from "../lib/library/topics.js";
 
-/* The Library (2026-12-24, spec §3.5r, lib/library.js): the index of her stage's topics and the topic page. A full page
-   over the current tab, like the Shop, opened from You → Help & about beside Learn. The five tabs stay where they are.
+/* The Library (2026-12-24, spec §3.5r, lib/library.js, topics in lib/library/): the index of her stage's topics and the topic page. A full page
+   over the current tab, like the Shop, opened from You → Help & about beside Learn through components/LibraryDoor.jsx. The five tabs stay where they are.
    The topic page: a hero (the way back, title, one line, "In your log", three actions), one segmented control whose five
    parts show one at a time (a real tablist: arrows, Home and End move and select), a line that is there on every part
    and jumps to "When to see a clinician", and the folded sources.
@@ -38,14 +40,24 @@ function LogRing({ len, period, days = [], today = null, big, small }) {
   );
 }
 
+/** The ring's length and arc: her cycle with the logged period on it, or the last 30 days with no arc. */
+const ringOf = (log, entries) => (log.recent ? { len: log.len, period: 0 } : { len: entries.pred?.center || 28, period: log.len });
+
 function Tags({ tags }) {
   return <span className="libtags">{tags.map((g, i) => <span key={g} className={`libtag ${i ? "" : "first"}`}>{g}</span>)}</span>;
 }
 
-function LibraryIndex({ stage, stageName, entries, explainers, productsOf, onOpen, onLearn, onBack, back }) {
+function Notes({ notes, onLearn }) {
+  return (
+    <ul className="learnlist">
+      {notes.map((e) => <li key={e.id}><button type="button" className="learnrow" aria-haspopup="dialog" data-learn={e.id} onClick={() => onLearn(e.id)}><span>{e.title}</span><Icon name="arrow-right" size={14} /></button></li>)}
+    </ul>
+  );
+}
+
+function LibraryIndex({ stage, stageName, topics, entries, explainers, productsOf, onOpen, onLearn, onBack, back }) {
   const [q, setQ] = useState("");
   const headRef = useRef(null);
-  const topics = stage ? topicsFor(stage) : [];
   const notes = stage ? explainers : [];
   const shown = searchTitles(topics, q), shownNotes = searchTitles(notes, q);
   const lead = stage && !q.trim() ? fromLog(topics, entries) : null;
@@ -72,7 +84,7 @@ function LibraryIndex({ stage, stageName, entries, explainers, productsOf, onOpe
           {lead && (
             <Card tint="mind" className="libfromlog" aria-labelledby="lib-from-t">
               <div className="libown">
-                <LogRing len={entries.pred?.center || 28} period={lead.log.len} days={lead.today ? [] : lead.log.days} today={lead.today} big={lead.today ? `Day ${lead.today}` : logWords(lead.topic, lead.log).big} small={lead.today ? lead.of : lead.topic.log.unit} />
+                <LogRing {...ringOf(lead.log, entries)} days={lead.today ? [] : lead.log.days} today={lead.today} big={lead.today ? `Day ${lead.today}` : logWords(lead.topic, lead.log).big} small={lead.today ? lead.of : logWords(lead.topic, lead.log).small} />
                 <div className="libown-text">
                   <p className="eyebrow">{C.fromLog}</p>
                   <h2 id="lib-from-t">{lead.topic.title}</h2>
@@ -98,13 +110,10 @@ function LibraryIndex({ stage, stageName, entries, explainers, productsOf, onOpe
             </Card>
           ))}
           {q.trim() && n === 0 && <p className="libtext" aria-hidden="true">{C.none}</p>}
-          {!topics.length && !q.trim() && <p className="libtext libsoon">{C.soon}</p>}
           {shownNotes.length > 0 && (
             <Card tint="patterns" title={C.explainers} level={2} className="libnotes">
               <p className="hint">{C.explainersLead}</p>
-              <ul className="learnlist">
-                {shownNotes.map((e) => <li key={e.id}><button type="button" className="learnrow" aria-haspopup="dialog" data-learn={e.id} onClick={() => onLearn(e.id)}><span>{e.title}</span><Icon name="arrow-right" size={14} /></button></li>)}
-              </ul>
+              <Notes notes={shownNotes} onLearn={onLearn} />
             </Card>
           )}
         </>
@@ -121,9 +130,9 @@ function Source({ s }) {
     : <li>{ext(s.url, s.title)}<span>{s.org}, {s.year}</span></li>;
 }
 
-function TopicPage({ topic, tab, setTab, entries, products, shop, onGo, onBack }) {
+function TopicPage({ topic, stage, readings, tab, setTab, entries, products, shop, onGo, onLearn, onBack }) {
   const headRef = useRef(null), barRef = useRef(null), seeRef = useRef(null), jump = useRef(false);
-  const parts = PARTS.filter((p) => p.id !== "products" || products.length);
+  const parts = PARTS, notes = topic.learn.map(learnOf).filter(Boolean);
   const on = parts.some((p) => p.id === tab) ? tab : parts[0].id;
   const v = topicLog(topic, entries), w = v ? logWords(topic, v) : null;
   useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); headRef.current?.focus({ preventScroll: true }); }, []);
@@ -149,8 +158,8 @@ function TopicPage({ topic, tab, setTab, entries, products, shop, onGo, onBack }
   const seeHelp = () => { jump.current = true; if (on === "helps") toHelp(); else setTab("helps"); };
   const toHelp = () => { jump.current = false; seeRef.current?.scrollIntoView({ block: "start" }); seeRef.current?.focus({ preventScroll: true }); };
   useEffect(() => { if (jump.current && on === "helps") toHelp(); }, [on]);
-  const panel = (id, children) => (on === id || parts.some((p) => p.id === id)) && <div key={id} role="tabpanel" id={`lib-part-${id}`} aria-labelledby={`lib-tab-${id}`} tabIndex={0} hidden={on !== id} className="libpart">{children}</div>;
-  const see = topic.seeClinician;
+  const panel = (id, children) => <div key={id} role="tabpanel" id={`lib-part-${id}`} aria-labelledby={`lib-tab-${id}`} tabIndex={0} hidden={on !== id} className="libpart">{children}</div>;
+  const see = topic.seeClinician, own = see.own || see.now.length;
   return (
     <main className="libpage" aria-labelledby="lib-h">
       <Card tint="mind" className="libhero" aria-labelledby="lib-h">
@@ -159,7 +168,7 @@ function TopicPage({ topic, tab, setTab, entries, products, shop, onGo, onBack }
         <p className="libsum">{topic.summary}</p>
         {w && (
           <div className="libown" data-log={v.state}>
-            {v.state === "days" && <LogRing len={entries.pred?.center || 28} period={v.len} days={v.days} big={w.big} small={w.small} />}
+            {v.state === "days" && <LogRing {...ringOf(v, entries)} days={v.days} big={w.big} small={w.small} />}
             <div className="libown-text"><p className="eyebrow">{C.inLog}</p><h2>{w.head}</h2><p>{w.text}</p></div>
           </div>
         )}
@@ -172,7 +181,7 @@ function TopicPage({ topic, tab, setTab, entries, products, shop, onGo, onBack }
         </div>
       </div>
       <p className="libhelp">{topic.help.ask} <button type="button" className="linkbtn" onClick={seeHelp}>{topic.help.link}</button></p>
-      {panel("talk", <Card tint="patterns" icon="book" title={C.talkTitle} level={2}>{topic.talk.map((p) => <p key={p} className="libtext">{p}</p>)}</Card>)}
+      {panel("talk", <Card tint="patterns" icon="book" title={C.talkTitle} level={2}>{topic.talk.map((p) => <p key={p} className="libtext">{p}</p>)}{notes.length > 0 && <div className="libmore"><h3>{C.explainers}</h3><Notes notes={notes} onLearn={onLearn} /></div>}</Card>)}
       {panel("points", (
         <Card tint="body" icon="check" eyebrow={C.pointsEye} title={C.pointsTitle(topic.points.length)} level={2}>
           <ul className="libpoints">{topic.points.map((p) => <li key={p}><Icon name="check" size={18} /><span>{p}</span></li>)}</ul>
@@ -185,14 +194,15 @@ function TopicPage({ topic, tab, setTab, entries, products, shop, onGo, onBack }
           <div className="libsee">
             <h3 tabIndex={-1} ref={seeRef}>{C.seeTitle}</h3>
             <h4>{C.seeSoon}</h4><ul>{see.soon.map((x) => <li key={x}>{x}</li>)}</ul>
-            <h4>{C.seeNow}</h4><ul>{see.now.map((x) => <li key={x}>{x}</li>)}</ul>
+            <h4>{C.seeNow}</h4><ul>{see.now.slice(0, own).map((x) => <li key={x}>{x}</li>)}</ul>
+            {own < see.now.length && <><h4 className="libalso">{C.seeAlso}</h4><ul>{see.now.slice(own).map((x) => <li key={x}>{x}</li>)}</ul></>}
           </div>
         </Card>
       ))}
       {panel("tools", (
         <Card tint="mind" icon="sparkle" eyebrow={C.toolsEye} title={C.toolsTitle} level={2}>
           <ul className="libtools">
-            {topic.tools.map((t) => (
+            {toolsFor(topic, stage, { readings }).map((t) => (
               <li key={t.title}>
                 <button type="button" className="libtool" data-target={t.target} onClick={() => onGo(t.target)}>
                   <span className="libtool-ico" data-tint={t.tint} aria-hidden="true"><Icon name={t.icon} size={18} /></span>
@@ -206,9 +216,13 @@ function TopicPage({ topic, tab, setTab, entries, products, shop, onGo, onBack }
       ))}
       {panel("products", (
         <Card tint="body" icon="bag" eyebrow="Products" title={C.productsTitle} level={2}>
-          <ul className="shopgrid">{products.map((i) => <ProductCard key={i.id} item={i} idp="lib-" brands={shop.brands} onTap={shop.onTap} onTry={shop.onTry} saved={shop.saved} onSave={shop.onSave} />)}</ul>
-          <p className="libfoot">{SHOP_PAGE_COPY.footShort(shop.taps)}</p>
-          <p className="libfoot">{SHOP_COPY.notAdvice}</p>
+          {!products.length ? <p className="libtext">{C.noProducts}</p> : (
+            <>
+              <ul className="shopgrid">{products.map((i) => <ProductCard key={i.id} item={i} idp="lib-" brands={shop.brands} onTap={shop.onTap} onTry={shop.onTry} saved={shop.saved} onSave={shop.onSave} />)}</ul>
+              <p className="libfoot">{SHOP_PAGE_COPY.footShort(shop.taps)}</p>
+              <p className="libfoot">{SHOP_COPY.notAdvice}</p>
+            </>
+          )}
         </Card>
       ))}
       <Card tint="patterns" className="libsources">
@@ -221,23 +235,15 @@ function TopicPage({ topic, tab, setTab, entries, products, shop, onGo, onBack }
 }
 
 /** open: { topic, tab, from? } (App.jsx libPage). stage: lib/library.js libraryStage, or null while she has not chosen what
-    to follow after a pregnancy ended. entries: { sorted, starts, todayIso, pred }. shop: null with the Shop off. */
-export function LibraryPage({ open, setOpen, stage, stageName, entries, explainers, onLearn, shop, onGo, onBack }) {
-  // The Shop's entries, in the topic's order. A catalogue image that lives on the server is left out here.
-  const productsOf = (t) => (shop ? t.products.map((id) => shop.items.find((i) => i.id === id)).filter(Boolean).map((i) => (i.image?.url ? { ...i, image: null } : i)) : []);
-  const topic = open.topic && stage ? topicOf(open.topic) : null;
-  if (topic && topic.stages.includes(stage)) {
-    return <TopicPage key={topic.id} topic={topic} tab={open.tab} setTab={(tab) => setOpen((o) => (o ? { ...o, tab } : o))} entries={entries} products={productsOf(topic)} shop={shop} onGo={onGo} onBack={() => setOpen({ topic: null, tab: null, from: topic.id })} />;
+    to follow after a pregnancy ended. pcos, meno: showsFor's. readings: the Glucose card has something to show. entries: { sorted, starts, todayIso, pred, lens, pcosDays,
+    labs } (topicLog). shop: null with the Shop off. */
+export function LibraryPage({ open, setOpen, stage, pcos = false, meno = false, readings = false, stageName, entries, explainers, onLearn, shop, onGo, onBack }) {
+  const topics = stage ? topicsFor(stage, { pcos, meno }) : [];
+  // The Shop's entries for her stage, in the topic's order. A catalogue image that lives on the server is left out here.
+  const productsOf = (t) => (shop ? productsFor(t, shop.items, stage, { pcos }).map((i) => (i.image?.url ? { ...i, image: null } : i)) : []);
+  const topic = topics.find((t) => t.id === open.topic);
+  if (topic) {
+    return <TopicPage key={topic.id} topic={topic} stage={stage} readings={readings} tab={open.tab} setTab={(tab) => setOpen((o) => (o ? { ...o, tab } : o))} entries={entries} products={productsOf(topic)} shop={shop} onGo={onGo} onLearn={onLearn} onBack={() => setOpen({ topic: null, tab: null, from: topic.id })} />;
   }
-  return <LibraryIndex stage={stage} stageName={stageName} entries={entries} explainers={explainers} productsOf={productsOf} back={open.from || null} onOpen={(id) => setOpen({ topic: id, tab: null })} onLearn={onLearn} onBack={onBack} />;
-}
-
-/** You → Help & about: the way in, beside Learn. */
-export function LibraryEntryCard({ onOpen }) {
-  return (
-    <Card id="you-library" tint="mind" icon="book" eyebrow={C.title} title={C.entryTitle} level={2} className="youlibrary">
-      <p className="hint">{C.entryLead}</p>
-      <button type="button" className="ghostbtn youshopgo" onClick={onOpen}>{C.entryOpen}<Icon name="arrow-right" size={16} /></button>
-    </Card>
-  );
+  return <LibraryIndex stage={stage} stageName={stageName} topics={topics} entries={entries} explainers={explainers} productsOf={productsOf} back={open.from || null} onOpen={(id) => setOpen({ topic: id, tab: null })} onLearn={onLearn} onBack={onBack} />;
 }

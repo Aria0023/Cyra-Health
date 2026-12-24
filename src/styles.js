@@ -2419,7 +2419,7 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .libpage h1.disp { font-size:32px; line-height:1.12; margin:2px 0 6px; }
 .libpage :is(h1, h3)[tabindex="-1"]:focus { outline:none; } .libpage h3[tabindex="-1"]:focus-visible { outline:3px solid var(--primary); outline-offset:4px; border-radius:6px; }
 .libpage p.libsum { font-size:16px; line-height:1.5; color:var(--ink); margin:0 0 16px; }
-.libpage p.libtext { font-size:16px; line-height:1.55; color:var(--ink); margin:0 0 12px; } .libpage .v2card p.libtext:last-child { margin:0; } .libpage p.libsoon { margin:0 2px var(--stack); }
+.libpage p.libtext { font-size:16px; line-height:1.55; color:var(--ink); margin:0 0 12px; } .libpage .v2card p.libtext:last-child { margin:0; }
 .libpage p.libfoot { font-size:13px; line-height:1.5; color:var(--ink); margin:12px 0 0; }
 .libpage :is(.libpoints, .libhelps, .libtools, .librows, .libsee ul, .libsources ul) { list-style:none; margin:0; padding:0; }
 .libown { display:flex; align-items:center; gap:14px; }
@@ -2432,12 +2432,14 @@ ${["400", "700"].map((w) => `@font-face { font-family:'Atkinson Hyperlegible'; f
 .libring-big { font:600 19px var(--ff-display); fill:var(--ink); } .libring-small { font:600 10.5px var(--ff-body); fill:var(--ink); }
 .libacts { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:16px 0 0; } .libacts .qtile { min-height:88px; font-size:12.5px; }
 .libbar { position:sticky; top:0; z-index:5; margin:0 -16px; padding:calc(8px + var(--sa-t)) 16px 8px; } .libbar.stuck { background:color-mix(in srgb, var(--card) 92%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
-.libseg { gap:2px; margin:0; } .seg.libseg .mc { flex:1 1 auto; padding:0 6px; font-size:12.5px; white-space:nowrap; overflow-wrap:normal; } .libseg .mc:focus-visible { outline-offset:-3px; } .libseg .mc.on:focus-visible { outline-color:var(--on-primary); }
+.libseg { gap:2px; margin:0; } .seg.libseg .mc { flex:1 1 auto; min-width:44px; padding:0 6px; font-size:12.5px; white-space:nowrap; overflow-wrap:normal; } .libseg .mc:focus-visible { outline-offset:-3px; } .libseg .mc.on:focus-visible { outline-color:var(--on-primary); }
 .libpage p.libhelp { margin:4px 2px 8px; font-size:var(--fs-md); line-height:1.45; color:var(--ink); } .libhelp .linkbtn { min-height:44px; padding:0 2px; }
 .libpart { scroll-margin-top:72px; border-radius:var(--r-card); } .libsee h3 { scroll-margin-top:84px; }
 .libpoints li { display:flex; gap:12px; padding:11px 0; border-top:var(--rule); font-size:16px; line-height:1.45; color:var(--ink); } .libpoints li:first-child { border-top:none; padding-top:0; } .libpoints li:last-child { padding-bottom:0; } .libpoints svg { flex:none; margin-top:2px; color:var(--primary-text); }
 .libhelps li { background:var(--card); border:1px solid var(--edge); border-radius:14px; padding:13px 14px; margin:0 0 8px; } .libhelps .ev { font-size:12px; margin:0 0 7px; } .libhelps h3 { font:600 16.5px/1.3 var(--ff-display); color:var(--ink); margin:0 0 4px; } .libpage .libhelps p { font-size:15px; line-height:1.5; color:var(--ink); }
 .libsee { border-left:4px solid var(--accent); background:var(--card); border-radius:14px; padding:14px; margin-top:14px; } .libsee h3 { font:600 17px/1.3 var(--ff-display); color:var(--ink); margin:0 0 6px; } .libsee h4 { font:700 14px var(--ff-body); color:var(--ink); margin:12px 0 4px; }
+.libsee h4.libalso { margin-top:16px; padding-top:14px; border-top:var(--rule); }
+.libmore { margin-top:14px; padding-top:12px; border-top:var(--rule); } .libmore h3 { font:600 16.5px/1.3 var(--ff-display); color:var(--ink); margin:0 0 4px; }
 .libsee li { position:relative; padding:0 0 0 16px; margin:6px 0; font-size:15px; line-height:1.45; color:var(--ink); } .libsee li::before { content:""; position:absolute; left:2px; top:.6em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
 .libtool { display:flex; width:100%; align-items:center; gap:12px; min-height:64px; padding:12px; margin:0 0 8px; border:1px solid var(--edge); border-radius:16px; background:var(--card); color:var(--ink); font-family:var(--ff-body); text-align:left; cursor:pointer; } .libtools li:last-child .libtool { margin:0; }
 .libtool > svg, .librow > svg { flex:none; color:var(--primary-text); }
