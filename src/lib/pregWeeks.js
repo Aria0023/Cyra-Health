@@ -52,8 +52,34 @@ const SIZES = Object.freeze({
   37: [48.6, "ch", "a large pizza box, side to side", 48], 38: [49.8, "ch", "a bed pillow's short side", 50], 39: [50.7, "ch", "a soprano ukulele", 53],
   40: [51.2, "ch", "a small cabin bag", 55],
 });
-/* The one published weight: week -> [from kg, to kg]. */
+/* The one published weight in that guide: week -> [from kg, to kg]. */
 const WEIGHTS = Object.freeze({ 41: [3, 4] });
+
+/* Estimated fetal weight (2026-12-24): week -> [10th, 50th, 90th percentile] in grams, weeks 14 to 40, exactly as
+   printed in Table 11 ("Growth chart for estimated fetal weight regardless of fetal sex") of Kiserud T, Piaggio G,
+   Carroli G, et al. (2017) "The World Health Organization Fetal Growth Charts: A Multinational Longitudinal Study of
+   Ultrasound Biometric Measurements and Estimated Fetal Weight", PLoS Med 14(1): e1002220, an open access article
+   under the Creative Commons Attribution License (CC BY 4.0). Its two corrections (e1002284, e1003526) concern
+   Fig 1 and Tables 12 and 13, not this table. The figure is an estimate worked out from ultrasound measurements,
+   not a weight on a scale. The card shows the 50th as "about" and the 10th to 90th as "most are between", adds
+   ounces and pounds (our conversion: the change CC BY asks us to state), and never uses the word percentile.
+   One weight per card: this chart on weeks 14 to 34 and 38 to 40; none on weeks 35 to 37, where the week note
+   already states MedlinePlus's "about 2.5 kilograms"; the guide's own range on week 41, which this chart does not
+   reach. US figures (the NICHD Fetal Growth Studies) are published by race and ethnicity only, so they are a
+   cross-check in docs/CLINICIAN-REVIEW.md and never shown. */
+export const EFW = Object.freeze({
+  14: [78, 90, 104], 15: [99, 114, 132], 16: [124, 144, 166], 17: [155, 179, 207], 18: [192, 222, 255],
+  19: [235, 272, 313], 20: [286, 330, 380], 21: [345, 398, 458], 22: [412, 476, 548], 23: [489, 565, 650],
+  24: [576, 665, 765], 25: [673, 778, 894], 26: [780, 902, 1038], 27: [898, 1039, 1196], 28: [1026, 1189, 1368],
+  29: [1165, 1350, 1554], 30: [1313, 1523, 1753], 31: [1470, 1707, 1964], 32: [1635, 1901, 2187],
+  33: [1807, 2103, 2419], 34: [1985, 2312, 2659], 35: [2167, 2527, 2904], 36: [2352, 2745, 3153],
+  37: [2537, 2966, 3403], 38: [2723, 3186, 3652], 39: [2905, 3403, 3897], 40: [3084, 3617, 4135],
+});
+export const EFW_NOTE_WEEKS = Object.freeze([35, 36, 37]);
+export const EFW_SOURCE = Object.freeze({
+  url: "https://doi.org/10.1371/journal.pmed.1002220",
+  licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+});
 
 /* [week, art (the drawing's scale where no length is published: week 41 only), dev[], notice[], ask]; each line ends "~" + its source. */
 const ROWS = [
@@ -101,7 +127,8 @@ const split = (lines) => { const text = [], src = []; for (const l of lines) { c
 const entry = (week, art, devL, noticeL, ask, early = false) => {
   const [dev, devSrc] = split(devL), [notice, noticeSrc] = split(noticeL);
   const z = SIZES[week] || null, wt = WEIGHTS[week] || null;
-  return Object.freeze({ week, early, art: z ? z[0] : art, len: z ? z[0] : 0, measure: z ? z[1] : "", like: z ? z[2] : "", likeCm: z ? z[3] : 0, wt: wt ? Object.freeze(wt) : null, dev, devSrc, notice, noticeSrc, ask, sources: Object.freeze([...new Set([...devSrc, ...noticeSrc])]) });
+  const efw = EFW[week] && !EFW_NOTE_WEEKS.includes(week) && !wt ? Object.freeze(EFW[week].slice()) : null;
+  return Object.freeze({ week, early, art: z ? z[0] : art, len: z ? z[0] : 0, measure: z ? z[1] : "", like: z ? z[2] : "", likeCm: z ? z[3] : 0, wt: wt ? Object.freeze(wt) : null, efw, dev, devSrc, notice, noticeSrc, ask, sources: Object.freeze([...new Set([...devSrc, ...noticeSrc])]) });
 };
 
 export const EARLY = entry(0, 0.05,
@@ -125,6 +152,23 @@ export function lengthLabel(e) {
   if (!e || !e.len) return "";
   const fig = e.len < 1 ? `${Math.round(e.len * 10)} mm` : `${e.len} cm`;
   return `about ${fig} (${inch(e.len)} in)${e.measure ? `, ${WEEK_COPY.measure[e.measure]}` : ""}`;
+}
+/** Grams as she would say them in ounces and pounds: "3.2 oz", "1 lb 1 oz", "7 lb 16 oz" never (it rolls over). */
+export function imperial(g) {
+  const oz = g / 28.349523;
+  if (oz < 16) return `${oz < 10 ? oz.toFixed(1).replace(/\.0$/, "") : Math.round(oz)} oz`;
+  let l = Math.floor(oz / 16), o = Math.round(oz - l * 16);
+  if (o === 16) { l += 1; o = 0; }
+  return o ? `${l} lb ${o} oz` : `${l} lb`;
+}
+const grams = (g) => `${g.toLocaleString("en-US")} g`;
+/** "about 476 g (1 lb 1 oz)": the middle estimated weight for the week; "" where the card shows none. */
+export function efwLabel(e) {
+  return e && e.efw ? `about ${grams(e.efw[1])} (${imperial(e.efw[1])})` : "";
+}
+/** "Most are between 412 g and 548 g (15 oz and 1 lb 3 oz)."; "" where the card shows none. */
+export function efwRange(e) {
+  return e && e.efw ? `Most are between ${grams(e.efw[0])} and ${grams(e.efw[2])} (${imperial(e.efw[0])} and ${imperial(e.efw[2])}).` : "";
 }
 /** "about 3 to 4 kg (6.6 to 8.8 lb)" on the one week with a published weight; "" otherwise. */
 export function weightLabel(e) {
@@ -175,6 +219,15 @@ export const WEEK_COPY = Object.freeze({
   weight: "Typical weight",
   measure: Object.freeze({ crl: "head to bottom", ch: "head to heel" }),
   like: (thing) => `About as long as ${thing}.`,
+  efwEst: "An estimate worked out from ultrasound measurements, not a weight on a scale.",
+  efwCare: "How growth is going is for your care team to read, from their own measurements over time.",
+  efwCredit: "Weight: WHO Fetal Growth Charts, Kiserud and others, PLOS Medicine 2017, CC BY 4.0.",
+  efwAbout: "The weight shown on weeks 14 to 34 and 38 to 40 is the middle estimated fetal weight for that week, with the range most fall in, from Table 11 of: Kiserud T, Piaggio G, Carroli G, Widmer M, Carvalho J, Neerup Jensen L, et al. (2017) The World Health Organization Fetal Growth Charts: A Multinational Longitudinal Study of Ultrasound Biometric Measurements and Estimated Fetal Weight. PLoS Med 14(1): e1002220. It is an open access article under the Creative Commons Attribution License (CC BY 4.0). Solia Health added the ounces and pounds and wrote the wording; the authors and the World Health Organization have not reviewed or endorsed this app. The study followed pregnancies in ten countries, so the figures are international, not from any one country.",
+  efwOpen: "Open the WHO Fetal Growth Charts article on doi.org",
+  efwArticle: "The WHO Fetal Growth Charts article",
+  efwLicenceOpen: "Open the Creative Commons Attribution 4.0 licence on creativecommons.org",
+  efwLicence: "Creative Commons Attribution 4.0",
+  typicalBoth: "Typical figures for this week, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count.",
   typical: "A typical figure for this week, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count.",
   dev: "What is usually developing",
   notice: "What you may notice",

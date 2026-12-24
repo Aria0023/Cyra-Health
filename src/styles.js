@@ -271,8 +271,8 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .pregwk .pwnote { margin:10px 0 0; }
 .pregwk .pwsize { margin-top:4px; } .pregwk .pwfig { margin:0; font-size:15.5px; line-height:1.5; color:var(--ink); } .pregwk .pwlike { margin:2px 0 0; font-size:15.5px; line-height:1.5; color:var(--ink); }
 .pregwk .rfoot { margin:6px 0 0; }
-.pregwk .pwlic { margin:0; } .pregwk .pwlic .linkbtn { min-height:44px; font-size:var(--fs-sm); }
-.pregwk .pwlist { margin:0; padding-left:18px; font-size:15.5px; line-height:1.55; color:var(--ink); } .pregwk .pwlist li + li { margin-top:3px; } .pregwk .pwsrc { list-style:none; padding-left:0; }
+.pregwk .pwwt { margin-top:10px; } .pregwk .pwlic { margin:0; } .pregwk .pwlic .linkbtn { min-height:44px; font-size:var(--fs-sm); }
+.pregwk .pwlist { margin:0; padding-left:18px; font-size:15.5px; line-height:1.55; color:var(--ink); } .pregwk .pwlist li + li { margin-top:3px; } .pregwk .pwsrc { list-style:none; padding-left:0; } .pregwk .pwsrc .linkbtn { min-height:44px; }
 .pregwk .pwask { margin:0; font-size:15.5px; line-height:1.55; color:var(--ink); font-style:italic; }
 .pregwk .pwnav { display:flex; align-items:center; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--primary) 22%, var(--line)); }
 .pregwk .pwwhere { flex:1; text-align:center; font-size:var(--fs-sm); font-weight:600; color:var(--ink); }

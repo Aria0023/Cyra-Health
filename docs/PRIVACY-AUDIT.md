@@ -4430,3 +4430,20 @@ Photos must be changed by hand (docs/STORE-SETUP.md).
   Licence attribution, no NHS name on screen, no suggestion of endorsement (3.11). For counsel: confirm this reading,
   and whether the Privacy Policy's list of pages she may choose to open (today: MedlinePlus) should also name this link.
 - No privacy claim in the UI changed.
+
+## 2026-12-24: Pregnancy week by week, typical weights and two more links
+
+- **Nothing new leaves the device.** The estimated weights (weeks 14 to 40) are constants in `src/lib/pregWeeks.js`,
+  copied once from Table 11 of the WHO Fetal Growth Charts article (PLoS Med 14(1): e1002220, CC BY 4.0) on
+  2026-12-24. The app makes no request to plos.org, doi.org, nih.gov or anywhere else to show them, and nothing from
+  her log is used. The US (NICHD) figures used as a cross-check exist only in `docs/CLINICIAN-REVIEW.md`.
+- **Two new links she can choose to open,** both inside "About this note" on a week that shows a weight: the article
+  (`https://doi.org/10.1371/journal.pmed.1002220`, which forwards to journals.plos.org) and the licence
+  (`https://creativecommons.org/licenses/by/4.0/`). Both open with `openExternal` (system browser on the phone, new
+  tab on the web), nothing from Solia is added to the address, and each accessible name says where it goes and that
+  it opens outside the app. Those sites see the visit as any website would.
+- **Credit wording** follows CC BY 4.0: authors, title, journal, year, licence and link, a statement of what Solia
+  changed, and no suggestion of endorsement by the authors or the WHO. For counsel: confirm, and whether the Privacy
+  Policy's list of pages she may choose to open should name these two links as well.
+- **No race or ethnicity figure is shown** and none is asked of her; a unit test holds that no card string names one.
+- No privacy claim in the UI changed.

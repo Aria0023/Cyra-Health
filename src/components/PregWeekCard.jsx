@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import Details from "./Details.jsx";
 import Icon from "./Icon.jsx";
 import { PREG_COPY as C, FETAL_SOURCE_URL, weekNote } from "../lib/pregnancy.js";
-import { WEEK_COPY as W, weekEntry, weekDates, weekWhen, weekArt, offeredAround, lengthLabel, weightLabel, SOURCES, OGL_URL } from "../lib/pregWeeks.js";
+import { WEEK_COPY as W, weekEntry, weekDates, weekWhen, weekArt, offeredAround, lengthLabel, weightLabel, efwLabel, efwRange, SOURCES, OGL_URL, EFW_SOURCE } from "../lib/pregWeeks.js";
 import { rangeLabel } from "../lib/schedule.js";
 import { openExternal } from "../lib/links.js";
 import { isNative } from "../lib/native.js";
@@ -43,7 +43,8 @@ export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null })
   const note = weekNote(week);
   const dates = weekDates(week, dueIso);
   const offered = offeredAround(week);
-  const len = lengthLabel(e), wt = weightLabel(e);
+  const len = lengthLabel(e), wt = weightLabel(e), efw = efwLabel(e);
+  const ext = (url, label, text) => <a className="linkbtn" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(url); }}>{text}</a>;
   const more = e.sources.filter((k) => k !== "F"); // the Fetal development article keeps its own line and link below
   // ‹ › keep the focus so she can step on; "Back to this week" disappears, so the focus goes to the card's heading.
   const go = (w, back = false) => { setSel(w === nowWeek ? null : w); if (back) headRef.current?.focus?.(); };
@@ -67,14 +68,27 @@ export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null })
         </div>
       </div>
       {note && <p className="hint pwnote">{note.text}</p>}
-      {(len || wt) && (
+      {(len || wt || efw) && (
         <div className="pwsize">
-          <p className="lab">{len ? W.size : W.weight}</p>
-          <p className="pwfig"><b>{len || wt}</b></p>
-          {len && <p className="pwlike">{W.like(e.like)}</p>}
-          <p className="rfoot">{W.typical}</p>
-          <p className="rfoot pwcredit">{W.sizeCredit}</p>
-          <p className="pwlic"><a className="linkbtn" href={OGL_URL} target="_blank" rel="noopener noreferrer" aria-label={`${W.opensLicence} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(OGL_URL); }}>{W.sizeLicence}</a></p>
+          {len && (
+            <>
+              <p className="lab">{W.size}</p>
+              <p className="pwfig"><b>{len}</b></p>
+              <p className="pwlike">{W.like(e.like)}</p>
+            </>
+          )}
+          {(wt || efw) && (
+            <>
+              <p className="lab pwwt">{W.weight}</p>
+              <p className="pwfig"><b>{efw || wt}</b></p>
+              {efw && <p className="pwlike">{efwRange(e)}</p>}
+              {efw && <p className="rfoot">{W.efwEst} {W.efwCare}</p>}
+            </>
+          )}
+          <p className="rfoot">{len && (wt || efw) ? W.typicalBoth : W.typical}</p>
+          {(len || wt) && <p className="rfoot pwcredit">{W.sizeCredit}</p>}
+          {efw && <p className="rfoot pwcredit">{W.efwCredit}</p>}
+          {(len || wt) && <p className="pwlic">{ext(OGL_URL, W.opensLicence, W.sizeLicence)}</p>}
         </div>
       )}
       <Details key={week} label={W.more(week)}>
@@ -103,6 +117,15 @@ export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null })
       <Details label={t("pregBody.aboutThisNote")}>
         <p>{C.noteFoot}</p>
         <p>{W.aboutText}</p>
+        {efw && (
+          <>
+            <p>{W.efwAbout}</p>
+            <ul className="pwlist pwsrc">
+              <li>{ext(EFW_SOURCE.url, W.efwOpen, W.efwArticle)}</li>
+              <li>{ext(EFW_SOURCE.licenceUrl, W.efwLicenceOpen, W.efwLicence)}</li>
+            </ul>
+          </>
+        )}
         <p>{C.source}</p>
         <p><a className="linkbtn" href={FETAL_SOURCE_URL} target="_blank" rel="noopener noreferrer" aria-describedby={sid} aria-label={`${C.sourceOpen} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(FETAL_SOURCE_URL); }}>{C.sourceOpen}</a></p>
         {more.length > 0 && (
