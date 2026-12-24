@@ -2,6 +2,7 @@ import { useId } from "react";
 import Details from "./Details.jsx";
 import { ChipRow, MultiRow } from "./AnswerChips.jsx";
 import DueFromPeriod from "./DueFromPeriod.jsx";
+import { PregEndLink } from "./PregnancyEnd.jsx";
 import { contraOptions } from "../lib/dayMore.js";
 import { ANSWER_BLANK, AGE_BANDS, CYCLE_LENS, REGULARITY, EVER_PREG, BIRTHS, CONDITIONS, FAMILY_HX, MEDS, GOALS, SLEEP, ACTIVITY, toggleMulti, sanitizeZip, dueDateBounds } from "../lib/onboarding.js";
 
@@ -9,7 +10,7 @@ import { ANSWER_BLANK, AGE_BANDS, CYCLE_LENS, REGULARITY, EVER_PREG, BIRTHS, CON
    collapsed Details so no chip shows until she opens it. Every tap calls onAnswer(key, value), which App.jsx writes into
    regAnswers: on this device, in encrypted backups (without zip and age), never in any network payload. No toast per
    tap; aria-pressed carries the state. The footnotes are the registration steps' sentences, word for word. */
-export default function AboutYou({ answers, onAnswer, stage, stageName, todayIso }) {
+export default function AboutYou({ answers, onAnswer, stage, stageName, todayIso, onPregEnd = null }) {
   const a = { ...ANSWER_BLANK, ...(answers && typeof answers === "object" ? answers : {}) };
   const uid = useId();
   const id = (k) => `${uid}-${k}`;
@@ -34,6 +35,7 @@ export default function AboutYou({ answers, onAnswer, stage, stageName, todayIso
           <input className="inp" type="date" data-due="" aria-labelledby={id("due")} min={b.min} max={b.max} value={a.dueDate || ""} onChange={(e) => onAnswer("dueDate", e.target.value)} />
           <p className="rfoot">Used for your week and your care roadmap.</p>
           <DueFromPeriod idp={id("duefrom")} todayIso={todayIso} onDue={(d) => onAnswer("dueDate", d)} />
+          {onPregEnd && <PregEndLink onOpen={onPregEnd} />}
         </Details>
       )}
       <Details label="Age and ZIP">

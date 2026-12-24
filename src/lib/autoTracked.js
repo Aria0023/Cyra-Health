@@ -15,9 +15,9 @@ export const CONFIRM_BODY = "Confirm today (10 s)";
  * hasTemps, marks: { [start]: { text, detail, luteal, status } } | null, table, skipped, review }.
  * rows: wearData (demo rows included only when `demo`); sources: wearSources; skips: nightSkips; days: her day entries.
  */
-export function signalsFor({ rows = [], sources = {}, skips = {}, days = [], demo = false } = {}) {
+export function signalsFor({ rows = [], sources = {}, skips = {}, days = [], demo = false, cuts = [] } = {}) {
   const use = (Array.isArray(rows) ? rows : []).filter((r) => r && (demo || !r.demo));
-  const cycles = cyclesFrom(days);
+  const cycles = cyclesFrom(days, cuts);
   const nightly = buildNightly(use, { prefer: preferredSources(sources), skips });
   const opk = lhPositiveDays(days);
   const ovulations = cycleOvulations(cycles, nightly.temp, { opk });

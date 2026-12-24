@@ -31,7 +31,7 @@
    device has readings in this time, ON until she switches it off. It prints after page 2: only what crossed a stated
    threshold, then the temperature-rise cycle table and the skipped-nights line the old Appointment PDF carried. With
    the tick off, nothing from a connected device is in the file. */
-import { cycleStarts, cycleSpans, cycleSummary, isPeriodDay, isImported, daysBetween, addDays } from "./engine.js";
+import { cycleStarts, cycleSpans, cycleSummary, isPeriodDay, isImported, daysBetween, addDays, crossesCut } from "./engine.js";
 import { cycleStats, flowLevel, trendSeries, TREND_MIN } from "./cycleStats.js";
 import { ALL_SYM, GSYM, FAMILIES, SYM_FAMILY } from "./constants.js";
 import { wrapLines, textWidth } from "./pdf.js";
@@ -185,7 +185,7 @@ function figuresPart({ stats, cyclesOn, logged, range, top, imported }) {
 }
 
 /* One row per cycle that touches the range, oldest first; the open cycle last. */
-function cyclesPart({ sorted, starts, spans, flags, range, today }) {
+function cyclesPart({ sorted, starts, spans, flags, range, today, cuts = [] }) {
   const sum = cycleSummary({ starts, cycles: spans }, flags, today);
   const mark = new Map(sum.rows.map((r) => [r.start, r]));
   const rowOf = (start, next, len, counted, open) => {
@@ -212,7 +212,7 @@ function cyclesPart({ sorted, starts, spans, flags, range, today }) {
   };
   const rows = spans.filter((s) => s.next > range.from).map((s) => rowOf(s.start, s.next, s.len, s.counted, false));
   const last = starts.length ? starts[starts.length - 1] : null;
-  if (last && last <= today) rows.push(rowOf(last, addDays(today, 1), daysBetween(last, today) + 1, false, true));
+  if (last && last <= today && !crossesCut(last, today, cuts)) rows.push(rowOf(last, addDays(today, 1), daysBetween(last, today) + 1, false, true));
   const shown = rows.slice(-CYCLES_SCREEN);
   const scale = Math.max(28, ...shown.map((r) => r.len));
   return {
@@ -235,7 +235,7 @@ function cycleWords(r) {
 }
 
 /* Symptoms × cycle day, or × week / month when cycle days do not apply. Own check-ins only. */
-function symptomsPart({ own, starts, cyclesOn, range, labels, spans, stats }) {
+function symptomsPart({ own, starts, cyclesOn, range, labels, spans, stats, cuts = [] }) {
   const count = new Map(), strongDays = new Map();
   for (const e of own) {
     if (!isObj(e.sym)) continue;
@@ -252,7 +252,7 @@ function symptomsPart({ own, starts, cyclesOn, range, labels, spans, stats }) {
     const lens = spans.filter((s) => s.counted && s.next > range.from).map((s) => s.len);
     const n = Math.min(MAP_DAYS_MAX, Math.max(MAP_DAYS_MIN, ...lens));
     cols = Array.from({ length: n }, (_, i) => ({ key: String(i + 1), label: `Cycle day ${i + 1}`, short: String(i + 1) }));
-    colOf = (iso) => { let st = null; for (const s of starts) { if (s <= iso) st = s; else break; } if (!st) return -1; const cd = daysBetween(st, iso) + 1; return cd <= n ? cd - 1 : -2; };
+    colOf = (iso) => { let st = null; for (const s of starts) { if (s <= iso) st = s; else break; } if (!st || crossesCut(st, iso, cuts)) return -1; const cd = daysBetween(st, iso) + 1; return cd <= n ? cd - 1 : -2; };
     unit = "cycle day";
   } else if (range.n <= 100) {
     const weeks = Math.ceil(range.n / 7);
@@ -536,7 +536,7 @@ function notesPart(own) {
  * (autoTracked.js signalsFor) or null, for the Device findings part; include: her choices (cleanInclude); labels: symptom id → her label, when she renamed any.
  */
 export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = false, stage = "periods", stageName = "", flags = {}, meds = [], medLog = {}, bodyLog = {}, questions = [], wear = null, fertOn = false, tempUnit = "C", include = null, labels = null, paper = "a4",
-  name = "", labs = [], moodLog = {}, picked = [], visit = null, ai = null, detail = null, device = null } = {}) {
+  name = "", labs = [], moodLog = {}, picked = [], visit = null, ai = null, detail = null, device = null, cuts = [] } = {}) {
   const sorted = (Array.isArray(days) ? days : []).filter((e) => isObj(e) && typeof e.date === "string" && ISO.test(e.date) && e.date <= today).slice().sort((a, b) => a.date.localeCompare(b.date));
   const m = rangeFor(months, pro);
   const range = rangeOf(today, m, sorted);
@@ -547,9 +547,9 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   const stageWords = lifeStage(stage, stageName);
   const cyclesOn = stage !== "preg" && stageWords !== "Menopause";
   const starts = cyclesOn ? cycleStarts(sorted) : [];
-  const spans = cycleSpans(starts);
+  const spans = cycleSpans(starts, cuts);
   const stats = cycleStats({ sorted, starts, cycles: spans.filter((s) => s.next > range.from), flags });
-  const symptoms = symptomsPart({ own, starts, cyclesOn, range, labels, spans, stats });
+  const symptoms = symptomsPart({ own, starts, cyclesOn, range, labels, spans, stats, cuts });
   const top = symptoms.rows[0] ? { label: symptoms.rows[0].label, days: symptoms.rows[0].days } : null;
   const cleanName = String(name || "").trim().slice(0, 60);
   const aiOk = isObj(ai) && typeof ai.writeup === "string" && ai.writeup.trim() ? { writeup: ai.writeup.trim(), day: ISO.test(String(ai.day)) ? ai.day : null } : null;
@@ -558,7 +558,7 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   const labRows = labsRows(labs, today);
   // The old Detailed report's model, for its starter questions and (when ticked) its month-by-month pages. Pro only.
   const monthlyOk = !!pro && stage !== "preg";
-  const dm = monthlyOk ? detailedModel({ days, stage, stageName, today, months: m === 0 ? ([1, 3, 6].find((k) => periodRange(today, k).from <= range.from) || 12) : m, cycleFlags: flags, meds, medLog, bodyLog, moodLog, labs, pcosOn, pots: dt.pots || null, symIds: dt.symIds || null, questions: [], paper }) : null;
+  const dm = monthlyOk ? detailedModel({ days, stage, stageName, today, months: m === 0 ? ([1, 3, 6].find((k) => periodRange(today, k).from <= range.from) || 12) : m, cycleFlags: flags, meds, medLog, bodyLog, moodLog, labs, pcosOn, pots: dt.pots || null, symIds: dt.symIds || null, questions: [], paper, cuts }) : null;
   const devicePart = isObj(device) ? deviceFindings({ nightly: device.nightly, table: device.table, skips: device.skips, range, cyclesOn, today }) : null;
   const avail = { device: !!devicePart, name: !!cleanName, tables: isObj(visit), monthly: monthlyOk, ai: !!aiOk };
   for (const sdef of SECTIONS) if (sdef.needs && !avail[sdef.needs]) inc[sdef.id] = false;
@@ -579,13 +579,13 @@ export function reportModel({ days = [], today, months = DEFAULT_RANGE, pro = fa
   const add = (id, part) => { model[id] = part; model.sections.push(id); };
   if (inc.symptoms) add("symptoms", symptoms);
   if (inc.calendar) add("calendar", calendarPart({ win, starts, range, symRows: symptoms.rows, show: { flow: cyclesOn && inc.bleeding, starts: cyclesOn && inc.cycles, marks: inc.symptoms } }));
-  if (inc.cycles && cyclesOn) add("cycles", cyclesPart({ sorted, starts, spans, flags, range, today }));
+  if (inc.cycles && cyclesOn) add("cycles", cyclesPart({ sorted, starts, spans, flags, range, today, cuts }));
   if (inc.bleeding && cyclesOn) add("bleeding", bleedingPart({ win, stats, range }));
   if (inc.trends) add("trends", trendsPart({ sorted, own, bodyLog, wear, fertOn, tempUnit, range, today }));
   if (inc.device) add("device", devicePart);
   if (inc.daily) add("daily", dailyRows({ own, range, today, bodyLog, moodLog }));
   if (inc.labs) add("labs", labRows);
-  if (inc.meds) add("meds", medsPart({ meds, medLog, range, checks: inc.medChecks, treats: treatmentsPart(meds, sorted, starts, symptoms.rows[0] || null, today, cyclesOn) }));
+  if (inc.meds) add("meds", medsPart({ meds, medLog, range, checks: inc.medChecks, treats: treatmentsPart(meds, sorted, starts, symptoms.rows[0] || null, today, cyclesOn, cuts) }));
   // Her own questions first, then the suggested ones she added on the Report screen ("Add to email and PDF").
   const qs = cleanQuestions(questions);
   for (const q of (Array.isArray(picked) ? picked : []).map((x) => String(x ?? "").trim()).filter(Boolean)) if (!qs.includes(q)) qs.push(q);

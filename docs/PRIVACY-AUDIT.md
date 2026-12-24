@@ -4479,3 +4479,21 @@ Photos must be changed by hand (docs/STORE-SETUP.md).
   no contraception product is listed anywhere in the Shop.
 - **Not verified.** No run on a real iPhone or Android phone. The live catalogue (a build with a server) was exercised
   only through the existing mocked specs.
+
+## "My pregnancy has ended" (2026-12-24, spec §3.5q)
+
+**Treat `pregEnd` as the most sensitive key in the record.** It holds the day a pregnancy ended and the answers undo needs.
+
+- **Where it is:** her on-device record, her other open tabs of the app, and her encrypted backup (file or account copy;
+  the server can't read it). Restored literally; cleared by Delete everything.
+- **Where it is not:** the AI summary (`aiSummary.js` takes the days only to avoid a wrong cycle day and writes neither the
+  days nor a word about them), the partner message, the visit report, the emailed text, usage counts, Shop taps, links and
+  notifications. The app makes no request when she confirms or undoes. Checked in `pregEnd.test.mjs`.
+- **What others could infer:** if she turned on weekly counts, later counts go with the cycle group instead of the
+  pregnancy group, as for any stage change, with no name or account. If she sends an AI summary later, it names her
+  current stage. The phone keeps calls or texts she makes to a support line, and MedlinePlus sees that a page was opened.
+- **Older AI texts** (the write-up and chat, device-only) are marked `old`: kept, not shown and not sent as chat history.
+- **New sentences, each literally true of the build:** "It stays on this device, and in an encrypted backup if you save one." "Nothing you logged is deleted. It moves out of sight, into this part of your profile." "Your entries stay in your record and backups, but this page and undo go away."
+- **Not covered:** dates she exported to her phone's calendar, and files or messages she already shared. The sheet says the
+  calendar part.
+- **Not verified:** cancelling reminders on a real phone.

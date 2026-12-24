@@ -1,3 +1,4 @@
+import { END_COPY } from "../lib/pregEnd.js";
 import { useState } from "react";
 import { famColor } from "../lib/constants.js";
 import { localDay, isPeriodDay, isImported, sevDots, fmt, fmtRange } from "../lib/engine.js";
@@ -166,6 +167,7 @@ function predictionText(p) {
 function whyText(why, stage) {
   switch (why?.kind) {
     case "unsure": return "At sign-up you said your cycles are irregular or you're not sure how long they run, so there's no estimate yet. Log a couple of periods (light flow or more on the Today screen) and the calendar starts estimating your next one.";
+    case "waiting": return END_COPY.calWaiting;
     case "excluded": return why.kept
       // An Irregular / Not sure sign-up with one cycle still in use (plan() waits for two).
       ? "At sign-up you said your cycles are irregular or you're not sure how long they run, so predictions wait until two cycles are in use. Only one of yours is in use now — turn another back on in Body → Cycles, or keep logging."

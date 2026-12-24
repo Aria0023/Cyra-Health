@@ -829,12 +829,39 @@ its MedlinePlus source and "About this note" are kept inside the new card). Preg
 - **Plan:** free for every week, including after the free week (it is reading, not logging). Not an entitlement.
 - **Privacy:** all on the device; no request is made and nothing is stored. No new privacy claim beyond the card's
   own "nothing is sent anywhere", which is true of the component.
-- **Loss:** the app has no pregnancy-loss or pause setting today, so there was none to honour; the wording is plain
-  and never celebratory. A loss setting, when one exists, must hide this card.
+- **Loss:** "My pregnancy has ended" (§3.5q) removes this card with everything else about the pregnancy; the wording is
+  plain and never celebratory.
 - **Clinician review:** every figure and line is listed in `docs/CLINICIAN-REVIEW.md` "Pregnancy week by week" as a
   table to tick, each line with its source page. A source check is not a clinical sign-off.
 - **Tests:** `lib/pregWeeks.test.mjs`, `e2e/preg-weeks.spec.mjs`, `e2e/preg-weeks-axe.spec.mjs` (nine styles, light
   and dark). Dev gallery: `dg-pregweek-early`, `-middle`, `-late`.
+
+### 3.5q My pregnancy has ended (2026-12-24, `lib/pregEnd.js`, `components/PregnancyEnd.jsx`)
+Owner request 2026-12-24 ("Build loss setting"). A pregnancy can end in a loss, a birth or by choice; the words are
+neutral and the app never asks which, because the answer would change nothing it does.
+- **Ways in (hers only):** a card on You → Your profile, a link beside the due date (About you), and a link on the first
+  stage question after "change" in Pregnancy. Never on Home, never prompted, never guessed, never a notification.
+- **The sheet:** what stops, what is kept, an optional date (up to 300 days back; empty = today), one confirm, Cancel.
+  Then "Pregnancy tracking is off": My Cycle, Perimenopause or "Not now", with "Other choices" (the stage questions).
+  Trying to Conceive is never offered on it. Closing it is "Not now".
+- **On confirm:** the stage becomes My Cycle, marked "not chosen": You shows "Not chosen yet" and Home "Here when you want
+  it". Weeks, sizes, kicks, due date, pregnancy milestones, the pregnancy roadmap and its entries in Appointments go;
+  the roadmap's phone reminders are cancelled (`planReminders` gets none). The due date and "Currently" pregnant answers
+  are cleared (kept in `open.was` for undo). The kicks counted today are written to the pregnancy log first. Saved AI
+  write-up and chat are marked `old`: kept, not shown, not sent as history.
+- **Predictions wait for a new period.** `pregEnd.cuts` holds the days; the engine makes no span across one, counts no
+  cycle day from before one, and `whyNoPrediction` says `waiting`. Reports, the AI summary, patterns and the wearable cycle
+  list follow the same cuts. Earlier cycles stay in her history.
+- **Shop:** the fertility and pregnancy needs and their products (saved ones too) are hidden until she is Trying to
+  Conceive or pregnant (`quietShop`). Hearts are kept.
+- **Afterwards** the card reads "Since my pregnancy ended": choose, support, "What you logged in pregnancy" (closed), Undo,
+  and, once she has chosen, "Take this off my profile" (undo and the list go; the record keeps everything).
+- **Undo** restores Pregnancy, the due date, the answers and the AI texts, and removes that day from `cuts`; days logged
+  meanwhile stay. A new pregnancy closes undo and keeps the cuts.
+- **Visit report:** it says nothing about the ending and has no tick for it (a tick would remind her at every visit); she
+  can write it in "My questions for the visit".
+- **Support wording:** docs/CLINICIAN-REVIEW.md, "My pregnancy has ended". Phone numbers only from the pages listed there.
+- **Tests:** `lib/pregEnd.test.mjs`, `e2e/preg-end.spec.mjs`, `e2e/preg-end-axe.spec.mjs`.
 
 ## 4. APPLICATION FLOW (state machine)
 

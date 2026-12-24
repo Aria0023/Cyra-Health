@@ -114,16 +114,22 @@ export const cycleStarts = (sorted) => {
   });
   return starts.sort();
 };
+/* Days a pregnancy ended (lib/pregEnd.js cutsOf; ISO days). The time from a period before one to a period after it is not a
+   cycle, so it is never a span, and no cycle day is counted across one. */
+export const crossesCut = (startIso, iso, cuts = []) => cuts.some((c) => startIso <= c && c <= iso);
+/** The starts that still count for "now": the ones after the last cut (all of them without one). */
+export const startsAfterCut = (starts, cuts = []) => { const since = cuts.length ? cuts[cuts.length - 1] : null; return since ? starts.filter((s) => s > since) : starts; };
 /* One span per pair of consecutive starts, oldest first: { start, next, len, counted } (counted = CYCLE_MIN ≤ len ≤ CYCLE_MAX). */
-export const cycleSpans = (starts) => {
+export const cycleSpans = (starts, cuts = []) => {
   const out = [];
   for (let i = 1; i < starts.length; i++) {
+    if (cuts.some((c) => starts[i - 1] <= c && c < starts[i])) continue;
     const len = daysBetween(starts[i - 1], starts[i]);
     out.push({ start: starts[i - 1], next: starts[i], len, counted: len >= CYCLE_MIN && len <= CYCLE_MAX });
   }
   return out;
 };
-export const cycleLens = (starts) => cycleSpans(starts).filter((s) => s.counted).map((s) => s.len);
+export const cycleLens = (starts, cuts = []) => cycleSpans(starts, cuts).filter((s) => s.counted).map((s) => s.len);
 /* ---------- sleep links (L8, spec §6.1) ----------
    P(symptom moderate or strong | rough night) against P(… | good night), each day paired with its OWN "Last night"
    answer (nightOf). A link shows only with minEach days on each side, minHits moderate-or-strong days in all, a ratio of
@@ -161,8 +167,10 @@ export function sleepLink(entries, id, { from = null, to = null, ...min } = {}) 
    pairing each day with its own night under the SLEEP_LINK thresholds (sleepLink; null when there is no clear link or
    a zero base). roughNights counts isRoughNight days in the last 30. lens and variability use everything logged. These are the clinical
    markers: they keep every cycle and never read cycleFlags (her "Don't use" choices change predictions only).
-   cycles is every span between logged starts (cycleSpans), for predict() and cycleSummary(). */
-export function insights(days, ids, today = new Date()) {
+   cycles is every span between logged starts (cycleSpans), for predict() and cycleSummary(). cuts: the days a pregnancy
+   ended (lib/pregEnd.js), oldest first; since is the last one and startsNow the starts after it, so predict() and
+   cycleSummary() never reach back across a pregnancy. */
+export function insights(days, ids, today = new Date(), { cuts = [] } = {}) {
   const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date));
   const from = isoBefore(today, 29);
   const checkins = sorted.filter((d) => !isImported(d)); // her own check-ins: everything but days brought in from another app
@@ -174,11 +182,11 @@ export function insights(days, ids, today = new Date()) {
   const hfMult = okRatio(sleepLink(checkins, "hf", { from: from60 }));
   const hfMult30 = okRatio(sleepLink(checkins, "hf", { from }));
   const starts = cycleStarts(sorted);
-  const lens = cycleLens(starts);
+  const lens = cycleLens(starts, cuts);
   const variability = lens.length >= 2 ? Math.max(...lens) - Math.min(...lens) : null;
-  const lens30 = cycleLens(starts.filter((d) => d >= from));
+  const lens30 = cycleLens(starts.filter((d) => d >= from), cuts);
   const variability30 = lens30.length >= 2 ? Math.max(...lens30) - Math.min(...lens30) : null;
-  return { sorted, checkins, last30, counts, roughNights, hfMult, hfMult30, lens: lens.slice(-6), variability, lens30, variability30, starts, cycles: cycleSpans(starts) };
+  return { sorted, checkins, last30, counts, roughNights, hfMult, hfMult30, lens: lens.slice(-6), variability, lens30, variability30, starts, cycles: cycleSpans(starts, cuts), since: cuts.length ? cuts[cuts.length - 1] : null, startsNow: startsAfterCut(starts, cuts), cuts };
 }
 
 /** The intake's stage routing (spec §4.3; moved here from App.jsx in L7): the four answers { preg, age, per, vms }
@@ -279,21 +287,24 @@ function plan(ins, prior, { flags = {}, stage = null, isMeno = false, today = lo
   if (stage === "preg") return { why: null };
   if (isMeno) return { why: { kind: "meno" } };
   const todayIso = isoOf(today);
-  const starts = (ins && ins.starts) || [];
+  // After a pregnancy ended, only a period logged since then counts (lib/pregEnd.js); an earlier one never predicts.
+  const since = (ins && ins.since) || null;
+  const starts = ((ins && ins.starts) || []).filter((s) => !since || s > since);
   const told = prior ? TOLD_CYCLE_LEN[prior.cycleLen] : undefined;
   const unsure = !!prior && UNSURE_CYCLE.includes(prior.cycleLen);
   // (2) The last start: logged, or her sign-up answer while nothing is logged.
   let lastIso = starts.length ? starts[starts.length - 1] : null, seeded = false;
   if (!lastIso) {
     const lp = prior ? prior.lastPeriod : null;
-    if (told && typeof lp === "string" && ISO_KEY.test(lp) && lp <= todayIso) { lastIso = lp; seeded = true; }
+    if (told && typeof lp === "string" && ISO_KEY.test(lp) && lp <= todayIso && (!since || lp > since)) { lastIso = lp; seeded = true; }
+    else if (since) return { why: { kind: "waiting" } };
     else return { why: { kind: unsure ? "unsure" : "none" } };
   }
   // (3) Longer than Cyra predicts across.
   const d = daysBetween(lastIso, todayIso);
   if (d > CYCLE_MAX) return { why: { kind: "long", days: d } };
   // (4) The cycles she keeps: the last up-to-6 kept ones (a left-out one is replaced by the next older one).
-  const counted = ((ins && ins.cycles) || cycleSpans(starts)).filter((s) => s.counted);
+  const counted = ((ins && ins.cycles) || cycleSpans(starts)).filter((s) => s.counted && (!since || s.start > since));
   const keptAll = counted.filter((s) => !isExcluded(s.start, flags));
   const kept = keptAll.slice(-6);
   // `kept` on an "excluded" reason = how many counted cycles are still in use (0: she left every one out; 1: an
@@ -348,7 +359,7 @@ function plan(ins, prior, { flags = {}, stage = null, isMeno = false, today = lo
 export function predict(ins, prior = null, opts = {}) {
   return plan(ins, prior, opts).pred || null;
 }
-/** null when predict() gives a prediction (and in pregnancy); otherwise { kind: 'meno' | 'unsure' | 'excluded' |
+/** null when predict() gives a prediction (and in pregnancy); otherwise { kind: 'meno' | 'waiting' (a pregnancy ended and no period is logged since) | 'unsure' | 'excluded' |
     'long' | 'none', days?, kept? } (days with 'long'; kept with 'excluded': the counted cycles still in use, 0 when
     she left every one out). Built from the same plan() as predict(). */
 export function whyNoPrediction(ins, prior = null, opts = {}) {
@@ -389,7 +400,8 @@ export function cycleSummary(ins, flags, todayIso, usedStarts = []) {
     return { start: s.start, next: s.next, len: s.len, counted: s.counted, excluded: s.counted && isExcluded(s.start, flags), unusual, usual, used: usedStarts.includes(s.start) };
   });
   const rows = oldestFirst.reverse();
-  const last = starts.length ? starts[starts.length - 1] : null;
+  const newest = starts.length ? starts[starts.length - 1] : null;
+  const last = newest && !(ins && ins.since && newest <= ins.since) ? newest : null; // no running cycle across a pregnancy
   const counted = spans.filter((s) => s.counted);
   return {
     rows,

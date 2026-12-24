@@ -32,6 +32,7 @@ import { cleanCloudAccount } from "./account.js";
 import { cleanSignin } from "./signin.js";
 import { cleanGuestTime } from "./guest.js";
 import { cleanLocale } from "./i18n.js";
+import { cleanPregEnd } from "./pregEnd.js";
 import { cleanQuestions } from "./visitQuestions.js";
 import { cleanUsageDays } from "./usage.js";
 import { cleanNightSkips, cleanConfirmations, cleanTrackStats, cleanSourceExtras } from "./sources.js";
@@ -108,6 +109,7 @@ import { cleanPromoCache, cleanPromoHidden } from "./promos.js";
  * @property {{weightOn: boolean, weightUnit: ?string, glucoseUnit: ?string, hba1cUnit: ?string, waistUnit: ?string}} bodyPrefs [record] her units and whether weight is in her log (calm R4).
  * @property {Object<string, {mood?: number, tags?: string[], energy?: number, fog?: number}>} moodLog [record] the Mind check-in by local day (calm R5, lib/mind.js): a 1–5 face, feeling tags, optional energy and brain-fog levels (1–3).
  * @property {Array<{id: string, p: string, day: string, sec: number, done: boolean, helped?: "yes"|"no"}>} practiceLog [record] practices she started, oldest first, at most 400, with her "Which one helped?" answer (calm R5).
+ * @property {{cuts: string[], open: object|null}|null} [pregEnd] [record] lib/pregEnd.js (2026-12-24): the days a pregnancy ended, and the latest one while it can be undone. Especially sensitive. In backups, restored literally; never sent anywhere.
  * @property {string[]} [shopSaved] [record] lib/shopPhase.js (2026-12-24): the Shop product ids she saved with the heart, oldest first. In backups, restored literally; never sent anywhere.
  * @property {string[]} practiceFavs [record] her favourite practices, in library order (calm R5).
  * @property {{active: ({id: string, start: string, done: string[]}|null), skip: (string|null), past: {id: string, start: string, days: string[], target: number}[]}} experiments [record] the weekly review's small experiment (calm R6, lib/experiments.js): the one running and the days she ticked, the week whose offer she skipped, the ones she finished.
@@ -330,7 +332,7 @@ export function migrate(raw, { version = RECORD_VERSION, steps = MIGRATIONS } = 
    guestStart (2026-11-16, lib/guest.js) is when she first tapped "Try it first": part of her record and of backups (a
    restore keeps the earlier of the backup's and this device's, App.jsx applyRestore). guestSeen (the latest time this
    device has seen as a guest) and guestNote (the day Home last showed the guest line) are device-only, never in a backup. */
-export const PERSISTED = Object.freeze(["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "usageOn", "usageLastSend", "usageDays", "planRemind", "cycleRemind", "shopSaved"]);
+export const PERSISTED = Object.freeze(["palIdx", "relationship", "connLog", "cadence", "quietHours", "quickMode", "meds", "medLog", "appts", "journal", "wearSources", "wearData", "acct", "research", "stage", "stageName", "welcome", "days", "pregLog", "pulseQueue", "pulseSent", "pulseLastSend", "pulseRev", "askAI", "regAnswers", "reminders", "terraOff", "kickTally", "pots", "lastBackupAt", "installHint", "appearance", "cycleFlags", "symPrefs", "fertSigns", "exportLog", "modules", "homeTiles", "homeStepSkip", "bodyLog", "labs", "bodyPrefs", "moodLog", "practiceLog", "practiceFavs", "practiceHaptics", "experiments", "aiPrefs", "aiChat", "aiWeekly", "cloudAccount", "uiLocale", "uiStyle", "visitQuestions", "nightSkips", "confirmations", "trackStats", "signin", "devicesHint", "practiceVoice", "shopTapsOff", "askCardOff", "shopHint", "trialStart", "guide", "partnerShare", "glucoseLog", "proChip", "shopCatalog", "promos", "promoHidden", "guestStart", "guestSeen", "guestNote", "homeMore", "shopTapsOn", "org", "usageOn", "usageLastSend", "usageDays", "planRemind", "cycleRemind", "shopSaved", "pregEnd"]);
 /* Per-device choices a restored backup never overrides: sharing counts and asking the AI
    are consents given on this device; terraOff is this device's unfinished disconnects;
    lastBackupAt is the local day this device last made a backup (a date, nothing about her
@@ -623,6 +625,7 @@ export const RULES = Object.freeze({
   // The Mind tab (calm R5): a problem whenever the clean function would change anything.
   moodLog: (v, p) => (JSON.stringify(v) === JSON.stringify(cleanMoodLog(v)) ? [] : [`${p}: expected { YYYY-MM-DD: { mood?: 1–5, tags?, energy?: 1–3, fog?: 1–3 } } in date order, no empty days, got ${show(v)}`]),
   practiceLog: (v, p) => (JSON.stringify(v) === JSON.stringify(cleanPracticeLog(v)) ? [] : [`${p}: expected a list of { id, p (practice id), day, sec, done, helped? }, at most 400, got ${show(v)}`]),
+  pregEnd: (v, p) => (v === undefined || JSON.stringify(v) === JSON.stringify(cleanPregEnd(v)) ? [] : [`${p}: expected null or { cuts, open }, got ${show(v)}`]),
   shopSaved: (v, p) => (v === undefined || JSON.stringify(v) === JSON.stringify(cleanShopSaved(v)) ? [] : [`${p}: expected saved Shop product ids, got ${show(v)}`]),
   practiceFavs: (v, p) => (JSON.stringify(v) === JSON.stringify(cleanPracticeFavs(v)) ? [] : [`${p}: expected practice ids in library order, got ${show(v)}`]),
   practiceHaptics: (v, p) => (typeof v === "boolean" ? [] : [`${p}: expected true or false, got ${show(v)}`]),
@@ -692,14 +695,15 @@ export function upsertDay(days, entry) {
 
 /** One cycle per logged period start (engine cycleStarts: a period day with no period day in the
     5 days before it; spotting never starts one), whatever order the days are in. See Cycle. The finished
-    cycles are engine cycleSpans() (one cycle-detection implementation), plus the running one. */
-export function cyclesFrom(days) {
+    cycles are engine cycleSpans() (one cycle-detection implementation), plus the running one. cuts: the days a pregnancy
+    ended (lib/pregEnd.js); no cycle runs across one. */
+export function cyclesFrom(days, cuts = []) {
   const list = (Array.isArray(days) ? days : []).filter((d) => isObj(d) && typeof d.date === "string");
   const starts = cycleStarts(list);
   const periodDates = [...new Set(list.filter(isPeriodDay).map((d) => d.date))];
-  const spans = cycleSpans(starts);
+  const spans = cycleSpans(starts, cuts);
   const cycles = spans.map((s) => ({ start: s.start, next: s.next, length: s.len, counted: s.counted }));
-  if (starts.length) cycles.push({ start: starts[starts.length - 1], next: null, length: null, counted: false });
+  if (starts.length && !cuts.some((c) => c >= starts[starts.length - 1])) cycles.push({ start: starts[starts.length - 1], next: null, length: null, counted: false });
   return cycles.map((c) => ({ ...c, periodDays: periodDates.filter((d) => d >= c.start && (c.next == null || d < c.next)).length }));
 }
 

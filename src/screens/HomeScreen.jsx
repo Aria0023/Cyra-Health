@@ -202,7 +202,7 @@ export default function HomeScreen({
         )}
         {/* Task A: a quiet "What does this mean?" beside the ring and its phase, and beside the fertile-window row. */}
         {(hero.kind === "cycle" || hero.kind === "long") && <p className="learnrow-wrap"><LearnLink id={hero.kind === "long" ? "irregular" : "cycle"} /></p>}
-        {(hero.kind === "meno" || hero.kind === "calm") && <p className="learnrow-wrap"><LearnLink id="peri" /></p>}
+        {(hero.kind === "meno" || (hero.kind === "calm" && !hero.plain)) && <p className="learnrow-wrap"><LearnLink id="peri" /></p>}
         {heroRows.length > 0 && <div className="plaincard herorows">{heroRows.map(nextRow)}<p className="learnrow-wrap"><LearnLink id="fertile" /></p></div>}
         {/* Trying to conceive (2026-11-25): the not-for-contraception line on the fertile-window view itself (lib/signals.js
             SIGNAL_COPY.ttc, the same sentence as Learn's), whenever her ring or the fertile-window row is showing. */}

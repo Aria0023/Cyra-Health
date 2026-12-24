@@ -14,7 +14,7 @@
    SUMMARY_VOCAB, every number finite and 0–1000, and the JSON must hold nothing date-, email- or ZIP-shaped. App.jsx
    refuses to send a summary checkSummary() finds a problem with (it cannot happen with this builder).
    The same object is shown verbatim in "What Cyra will send" and sent as is (JSON.stringify of the shown object). */
-import { cycleStarts, cycleSpans, isRoughNight, isImported, addDays, daysBetween } from "./engine.js";
+import { cycleStarts, cycleSpans, isRoughNight, isImported, addDays, daysBetween, crossesCut } from "./engine.js";
 import { ALL_SYM, GSYM } from "./constants.js";
 import { PCOS_DAY, LAB_KINDS, GLUCOSE_UNITS, HBA1C_UNITS, WAIST_UNITS, cleanBodyLog, cleanLabs } from "./bodylog.js";
 import { FEELINGS, MOODS, cleanMoodLog } from "./mind.js";
@@ -74,7 +74,7 @@ export const SUMMARY_PATHS = Object.freeze(new Set([
  * @param {{ stage: string, stageName: string, entries: Array, bodyLog: Object, moodLog: Object, labs: Array,
  *   includeLabs: boolean, pcosOn: boolean, experiments: Object, todayIso: string }} input
  */
-export function buildSummary({ stage = "periods", stageName = "", entries = [], bodyLog = {}, moodLog = {}, labs = [], includeLabs = false, pcosOn = false, experiments = null, todayIso } = {}) {
+export function buildSummary({ stage = "periods", stageName = "", entries = [], bodyLog = {}, moodLog = {}, labs = [], includeLabs = false, pcosOn = false, experiments = null, todayIso, cuts = [] } = {}) {
   const today = typeof todayIso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(todayIso) ? todayIso : null;
   const life = lifeStageOf(stage, stageName);
   const out = { kind: SUMMARY_KIND, version: SUMMARY_VERSION, lifeStage: life, weeks: SUMMARY_WEEKS, daysLogged: 0 };
@@ -91,13 +91,13 @@ export function buildSummary({ stage = "periods", stageName = "", entries = [], 
   let starts = [];
   if (cyclesHere) {
     starts = cycleStarts(sorted.filter((e) => e.date <= today));
-    const lens = cycleSpans(starts).filter((s) => s.counted).map((s) => s.len).slice(-CYCLES_MAX);
+    const lens = cycleSpans(starts, cuts).filter((s) => s.counted).map((s) => s.len).slice(-CYCLES_MAX);
     const last = starts.length ? starts[starts.length - 1] : null;
-    const cd = last ? daysBetween(last, today) + 1 : null;
+    const cd = last && !crossesCut(last, today, cuts) ? daysBetween(last, today) + 1 : null; // cuts only stop a wrong cycle day; they are never in the summary
     out.cycles = { lengthsInDays: lens, currentCycleDay: cd != null && cd >= 1 && cd <= 120 ? cd : null };
     if (pcosOn) out.cycles.longerThan35Days = lens.filter((n) => n > 35).length;
   }
-  const cdOf = (iso) => { let s = null; for (const st of starts) { if (st <= iso) s = st; else break; } if (!s) return null; const n = daysBetween(s, iso) + 1; return n >= 1 && n <= 120 ? n : null; };
+  const cdOf = (iso) => { let s = null; for (const st of starts) { if (st <= iso) s = st; else break; } if (!s) return null; if (crossesCut(s, iso, cuts)) return null; const n = daysBetween(s, iso) + 1; return n >= 1 && n <= 120 ? n : null; };
   if (cyclesHere && starts.length) {
     const b = Object.fromEntries(BUCKETS.map(([k]) => [k, 0]));
     for (const e of win) { const k = bucketOf(cdOf(e.date)); if (k) b[k]++; }
@@ -211,7 +211,7 @@ export const weeklyBody = (summary) => ({ summary });
     ({ role: "me" | "cyra", text }), as { role: "user" | "assistant", text }, each cut to HISTORY_TEXT_MAX. A question answered on
     this device (kind "local") and an emergency reply (kind "urgent") are never part of it. */
 export function chatBody({ summary, question, history = [] }) {
-  const h = (Array.isArray(history) ? history : []).filter((m) => isObj(m) && (m.role === "me" || m.role === "cyra") && typeof m.text === "string" && m.text.trim() && m.kind !== "local" && m.kind !== "urgent")
+  const h = (Array.isArray(history) ? history : []).filter((m) => isObj(m) && (m.role === "me" || m.role === "cyra") && typeof m.text === "string" && m.text.trim() && m.kind !== "local" && m.kind !== "urgent" && m.old !== true)
     .slice(-HISTORY_MAX).map((m) => ({ role: m.role === "me" ? "user" : "assistant", text: m.text.trim().slice(0, HISTORY_TEXT_MAX) }));
   return { summary, question: String(question || "").trim().slice(0, QUESTION_MAX), history: h };
 }

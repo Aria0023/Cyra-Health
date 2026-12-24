@@ -22,17 +22,18 @@ export const CHAT_MAX = 40;
 export const CHAT_TEXT_MAX = 2000;
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 /** The chat on this device: [{ role: "me" | "cyra", text, kind?: "urgent" | "local", ask? }]
-    (kind "local": a question answered on this device, never sent), the last CHAT_MAX messages. */
+    (kind "local": a question answered on this device, never sent), the last CHAT_MAX messages. old: set aside when a
+    pregnancy ended (lib/pregEnd.js): kept, not shown, never sent again. The write-up below has the same mark. */
 export function cleanAiChat(v) {
   if (!Array.isArray(v)) return [];
   return v.filter((m) => isObj(m) && (m.role === "me" || m.role === "cyra") && typeof m.text === "string" && m.text.trim())
     .slice(-CHAT_MAX)
-    .map((m) => ({ role: m.role, text: m.text.slice(0, CHAT_TEXT_MAX), ...(m.kind === "urgent" || m.kind === "local" ? { kind: m.kind } : {}), ...(typeof m.ask === "string" && m.ask.trim() ? { ask: m.ask.slice(0, 300) } : {}) }));
+    .map((m) => ({ role: m.role, text: m.text.slice(0, CHAT_TEXT_MAX), ...(m.kind === "urgent" || m.kind === "local" ? { kind: m.kind } : {}), ...(typeof m.ask === "string" && m.ask.trim() ? { ask: m.ask.slice(0, 300) } : {}), ...(m.old === true ? { old: true } : {}) }));
 }
 /** The last write-up on this device: { writeup, ask, day } | null. */
 export function cleanAiWeekly(v) {
   if (!isObj(v) || typeof v.writeup !== "string" || !v.writeup.trim()) return null;
-  return { writeup: v.writeup.slice(0, 2000), ask: typeof v.ask === "string" && v.ask.trim() ? v.ask.slice(0, 300) : null, day: typeof v.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.day) ? v.day : null };
+  return { writeup: v.writeup.slice(0, 2000), ask: typeof v.ask === "string" && v.ask.trim() ? v.ask.slice(0, 300) : null, day: typeof v.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.day) ? v.day : null, ...(v.old === true ? { old: true } : {}) };
 }
 
 /** Which of these this build and plan can offer at all. */

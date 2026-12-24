@@ -38,7 +38,7 @@ import { Lab, reminderModel, CheckinsBody, RemindersBody, CountsBody, Appearance
    Calm R7: the group bodies moved to settingsParts.jsx (same markup, ids and sentences) so the You page can show them in
    cards; this sheet composes them in the same order and wrappers as before. On the You tab App.jsx closes the sheet
    and scrolls to the same controls on the page instead. */
-export default function SettingsSheet({ cycleRemindRow = null, cadence, setCadence, quietHours, setQuietHours, quickMode, setQuickMode, setShowSettings, ping, storageDriver, onExport, onImport, onWipe, keepsWeekNote, reminders, reminderSupport, onReminders, research, setResearch, stage, stageName, pots, onPotsOn, onPotsOff, daysLogged = 0, lastBackupAt = null, todayIso, triggerRef, install = null, focusTo = null, offlineCopy = false, appearance = "system", onAppearance, uiStyle = "soft", onStyle, legacyWear = false, fertRow = null, flows = [], flowCtx = {}, lock = null, potsOn = false, onHandoff = null, regAnswers = null, onAnswer = null, onDevices = null }) {
+export default function SettingsSheet({ onPregEnd = null, cycleRemindRow = null, cadence, setCadence, quietHours, setQuietHours, quickMode, setQuickMode, setShowSettings, ping, storageDriver, onExport, onImport, onWipe, keepsWeekNote, reminders, reminderSupport, onReminders, research, setResearch, stage, stageName, pots, onPotsOn, onPotsOff, daysLogged = 0, lastBackupAt = null, todayIso, triggerRef, install = null, focusTo = null, offlineCopy = false, appearance = "system", onAppearance, uiStyle = "soft", onStyle, legacyWear = false, fertRow = null, flows = [], flowCtx = {}, lock = null, potsOn = false, onHandoff = null, regAnswers = null, onAnswer = null, onDevices = null }) {
   const headRef = useRef(null);
   const installLabRef = useRef(null);
   useEffect(() => {
@@ -90,7 +90,7 @@ export default function SettingsSheet({ cycleRemindRow = null, cadence, setCaden
       </div>
       {install && <InstallSettings install={install} labRef={installLabRef} />}
       <div className="setgroup">
-        <AboutBody regAnswers={regAnswers} onAnswer={onAnswer} stage={stage} stageName={stageName} todayIso={todayIso} />
+        <AboutBody onPregEnd={onPregEnd} regAnswers={regAnswers} onAnswer={onAnswer} stage={stage} stageName={stageName} todayIso={todayIso} />
       </div>
       <div className="setgroup">
         <PrivacyBody storageDriver={storageDriver} onExport={onExport} onImport={onImport} onWipe={onWipe} ping={ping} keepsWeekNote={keepsWeekNote} daysLogged={daysLogged} lastBackupAt={lastBackupAt} todayIso={todayIso} offlineCopy={offlineCopy} legacyWear={legacyWear} onHandoff={onHandoff} flows={flows} flowCtx={flowCtx} lock={lock} potsOn={potsOn} />
