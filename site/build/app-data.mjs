@@ -17,7 +17,7 @@ const STAGES = [
   { key: "peri", card: "Perimenopause", stage: "peri", stageName: "Perimenopause" },
   { key: "meno", card: "Menopause & beyond", stage: "peri", stageName: "Menopause" },
 ];
-const ICONS = ["lock", "shield", "clock", "chart", "clipboard", "calendar", "watch", "breath", "bag", "sparkle", "book", "note", "bowl", "check", "bell", "share", "user", "heart", "chevron", "download"];
+const ICONS = ["lock", "shield", "clock", "chart", "clipboard", "calendar", "watch", "breath", "bag", "sparkle", "book", "note", "bowl", "check", "bell", "share", "user", "heart", "chevron", "download", "arrow-right", "pulse", "patterns", "smile", "drop", "lightning", "teststrip", "people", "leaf", "moon", "body", "foot", "sun", "move", "sliders", "pill", "mind", "home", "plus-circle"];
 
 /** The website's own public address, for canonical links, sharing cards and the sitemap: VITE_SITE_URL when set (a
     custom domain), else the address Render gives the static site at build time (RENDER_EXTERNAL_URL), else "" (then no
@@ -49,6 +49,13 @@ export function launchAction(on, apiBase) {
    esbuild prints "The build was canceled" into the build log. */
 const noPrebundle = { name: "solia-site-no-prebundle", enforce: "post", configResolved(c) { c.optimizeDeps.noDiscovery = true; c.optimizeDeps.include = []; } };
 
+/** One Shop product by id: its name, its brand and the Shop's own evidence line. Never a price or a link. */
+function shopItem(items, id) {
+  const i = items.find((x) => x.id === id);
+  if (!i) throw new Error(`[solia] the Shop has no "${id}" any more: update the website`);
+  return { id, name: i.name, brand: i.brand, tone: i.tone, ev: i.ev };
+}
+
 let cached = null;
 
 /** Loads the app's modules once per process. `env` is extra environment for the load (tests pin store links with it). */
@@ -60,11 +67,12 @@ export async function loadAppData() {
   const vite = await createServer({ root: ROOT, mode: "production", appType: "custom", logLevel: "silent" /* a module that fails to load still throws below; this only hides Vite's note when the helper server closes */, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] }, plugins: [noPrebundle] });
   try {
     const load = (p) => vite.ssrLoadModule(p);
-    const [constants, pricing, plans, trial, pro, features, flows, taps, feedback, links, disclosures, signin, shop, devices, learn, home, guide, onboarding, mind, org, art, icon, brand, purchase, ui] = await Promise.all([
+    const [constants, pricing, plans, trial, pro, features, flows, taps, feedback, links, disclosures, signin, shop, devices, learn, home, guide, onboarding, mind, org, art, icon, brand, purchase, ui, topics, library, weeks] = await Promise.all([
       "/src/lib/constants.js", "/src/lib/pricing.js", "/src/lib/plans.js", "/src/lib/trial.js", "/src/components/ProSheet.jsx", "/src/lib/features.js",
       "/src/lib/privacyFlows.js", "/src/lib/shopTaps.js", "/src/lib/feedback.js", "/src/lib/links.js", "/src/lib/disclosures.js", "/src/lib/signin.js",
       "/src/lib/shop.js", "/src/lib/devices.js", "/src/lib/learn.js", "/src/lib/home.js", "/src/lib/guide.js", "/src/lib/onboarding.js", "/src/lib/mind.js",
       "/src/lib/org.js", "/src/components/StageArt.jsx", "/src/components/Icon.jsx", "/src/components/BrandMark.jsx", "/src/lib/purchase.js", "/src/locales/en-ui.js",
+      "/src/lib/library/topics.js", "/src/lib/library.js", "/src/lib/pregWeeks.js",
     ].map(load));
     const env = loadEnv("production", ROOT, "VITE_");
     const svg = (C, props) => renderToStaticMarkup(React.createElement(C, props));
@@ -126,10 +134,21 @@ export async function loadAppData() {
         cantPullBack: disclosures.consentDetails(F, true).find((l) => l.startsWith("Deleting can't pull back")) || null,
       },
       shop: { lead: shop.SHOP_COPY.lead(true), privacy: shop.SHOP_COPY.privacy, notAdvice: shop.SHOP_COPY.notAdvice, affiliateLabel: shop.SHOP_COPY.affiliate, affiliateLine: shop.AFFILIATE_LINE, affiliateCount: Object.entries(affiliates).filter(([k, v]) => !k.startsWith("_") && (typeof v === "string" ? v : v && v.url)).length, tapName: taps.TAP_COPY.name, tapLine: taps.TAP_COPY.line },
+      /* The Library (spec 3.5r), whole and word for word: the topic pages show the app's own data, so the two can't differ.
+         `file` is the module a topic is written in, for the claims register. Products are the Shop's names for a topic's ids. */
+      library: {
+        topics: topics.LIBRARY.map((t) => ({ ...JSON.parse(JSON.stringify(t)), file: `src/lib/library/${t.module || t.stages[0]}.js`, items: t.products.map((id) => shopItem(shop.SHOP_ITEMS, id)) })),
+        groups: library.LIBRARY_GROUPS.map((g) => ({ ...g })),
+        copy: Object.fromEntries(Object.entries(library.LIBRARY_COPY).filter(([, v]) => typeof v === "string")),
+        checked: library.LIBRARY_COPY.checked,
+        ogl: { credit: weeks.WEEK_COPY.sizeCredit, name: weeks.WEEK_COPY.sizeLicence, url: weeks.OGL_URL },
+      },
+      products: ["heat-wrap", "period-underwear"].map((id) => shopItem(shop.SHOP_ITEMS, id)),
+      soldBy: shop.SHOP_PAGE_COPY.soldBy,
       devices: { lead: devices.DEVICE_COPY.lead },
       learn: { fertile: learn.LEARN.find((e) => e.id === "fertile").body },
       home: { sharpens: home.HERO_COPY.sharpens },
-      guide: { patterns: guide.VIEW_HINTS.patterns },
+      guide: { patterns: guide.VIEW_HINTS.patterns, mile: guide.VIEW_HINTS.mile, cycles: guide.VIEW_HINTS.cycles },
       practices: mind.PRACTICES.map((p) => ({ title: p.title, free: p.free === true })),
       symptoms: { peri: Object.values(constants.SYM), cycle: Object.values(constants.PSYM), preg: Object.values(constants.GSYM) },
       links: { appStore: links.APP_STORE_URL, playStore: links.PLAY_STORE_URL, appStoreId: links.APP_STORE_ID, supportEmail: feedback.SUPPORT_EMAIL, supportHref: feedback.supportHref(feedback.SUPPORT_EMAIL) },

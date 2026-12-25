@@ -20,7 +20,7 @@ export function deleteAccountPage(ctx, c) {
   const li = (html, src) => `<li>${c.h(html, src)}</li>`;
   return `${head(ctx, c, { title: DELETE_TITLE, description: DELETE_DESCRIPTION, extra: headSeo(ctx, c, { path: "/delete-account/", title: DELETE_TITLE, description: DELETE_DESCRIPTION.text }) })}
 <body>
-${header(ctx, c)}
+${header(ctx, c, { at: "/delete-account/" })}
 <main id="content">
 <article class="doc">
 <div class="wrap narrow">

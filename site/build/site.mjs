@@ -17,6 +17,11 @@ import { homePage, notFoundPage } from "../pages/home.mjs";
 import { supportPage } from "../pages/support.mjs";
 import { deleteAccountPage } from "../pages/delete.mjs";
 import { accessibilityPage } from "../pages/accessibility.mjs";
+import { STAGE_PAGES, topicHref } from "../pages/parts.mjs";
+import { stagePage } from "../pages/stage.mjs";
+import { libraryPage, topicPage } from "../pages/library.mjs";
+import { privacyPage, sourcesPage, pricingPage, questionsPage } from "../pages/plain.mjs";
+import { LIBRARY } from "../../src/lib/library/topics.js";
 import { robotsTxt, sitemapXml } from "./seo.mjs";
 
 export const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -72,9 +77,18 @@ export function siteContext(d) {
   };
 }
 
+const at = (id, render) => ({ id, rel: `${id}/index.html`, path: `/${id}/`, render });
 /** The site's pages: id (its folder; "" for the front page), file in the out dir, and how it is written. */
 export const PAGES = [
-  { id: "", rel: "index.html", path: "/", render: homePage },
+  { id: "", rel: "index.html", path: "/", render: homePage }, // always first (site/build/claims.mjs)
+  ...STAGE_PAGES.map((s) => at(s.id, stagePage(s.id))),
+  at("library", libraryPage),
+  // one page per topic the app has: a topic added to src/lib/library/ is on the site with the next build
+  ...LIBRARY.map((t) => at(topicHref(t).slice(1, -1), topicPage(t.id))),
+  at("privacy", privacyPage),
+  at("sources", sourcesPage),
+  at("pricing", pricingPage),
+  at("questions", questionsPage),
   { id: "support", rel: "support/index.html", path: "/support/", render: supportPage },
   { id: "delete-account", rel: "delete-account/index.html", path: "/delete-account/", render: deleteAccountPage },
   { id: "accessibility", rel: "accessibility/index.html", path: "/accessibility/", render: accessibilityPage },

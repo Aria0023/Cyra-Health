@@ -1,11 +1,11 @@
-/* axe-core on every website page (docs/plans/website.md Task 2), light and dark, at 390 and 1280px, with the questions
+/* axe-core on every website page (docs/plans/website.md Task 2), light and dark, at 320, 390 and 1280px, with the questions
    closed and then open: 0 violations and no sideways scroll. Runs in the axe project (npm run e2e:axe).
    The site's backgrounds are gradients, and axe leaves text over a gradient as "needs review", so its contrast rule
    passes only the text on flat surfaces. The rest is measured from the page's own pixels (e2e/lib/contrast.mjs): every
    line of text on every page must reach WCAG AA against the worst pixel behind it. */
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { SITE_PAGES as DEFAULT_PAGES, SIGNUP_HOME, WIDTHS, SCHEMES, openSitePage } from "./lib/site.mjs";
+import { SITE_PAGES as DEFAULT_PAGES, SIGNUP_HOME, WIDTHS, SCHEMES, inGroups, openSitePage } from "./lib/site.mjs";
 import { startFlagsServer } from "./lib/serve.mjs";
 
 /* Every website page, plus the front page of the one build with the launch-list form switched on (owner, 2026-12-17;
@@ -19,11 +19,11 @@ import { measuredContrast } from "./lib/contrast.mjs";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"];
 
 for (const scheme of SCHEMES) {
-  for (const width of WIDTHS) {
-    test(`website ${scheme} at ${width}px: no axe violations, no sideways scroll`, async ({ page }) => {
+  for (const width of WIDTHS) for (const [group, pages] of inGroups(SITE_PAGES)) {
+    test(`website ${scheme} at ${width}px, ${group}: no axe violations, no sideways scroll`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
-      for (const p of SITE_PAGES) {
+      for (const p of pages) {
         await openSitePage(page, p);
         await expect(page.getByRole("region", { name: "Privacy notice" }), `${p.id}: the privacy notice is on the page while it is audited`).toBeVisible();
         for (const open of [false, true]) {
@@ -51,8 +51,8 @@ for (const scheme of SCHEMES) {
   }
 }
 
-/* ---- design/light-glow: the light scheme moves (pools of colour drift behind the hero and the privacy sheet, the aura
-   behind the phone turns, the "Best value" badge shimmers). The audits above run with reduced motion, so they see the
+/* ---- design/light-glow: the light scheme moves (pools of colour drift behind the hero, the dots on its arc
+   travel, the "Best value" badge shimmers). The audits above run with reduced motion, so they see the
    still page only. Here the motion is on and stopped at five moments of the drift: every line of text must still reach
    AA against the pixels behind it, and the page must never scroll sideways. ---- */
 for (const width of WIDTHS) {

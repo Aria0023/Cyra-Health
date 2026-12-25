@@ -1,6 +1,7 @@
 /* The frame every website page shares: <head>, the header, the footer, a phone with a real app screenshot.
    Plain strings, no inline style and no inline script (the pages carry a strict Content-Security-Policy). */
 import { LABEL, escAttr } from "./copy.mjs";
+import { headSeo } from "../build/seo.mjs";
 
 /* Nothing but this site's own files may load, and no form can post anywhere: the browser enforces "requests nothing from
    another origin" even if a later edit slips a link in. */
@@ -11,9 +12,6 @@ export const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; font-s
 export const cspFor = (formOrigin = "") => (formOrigin ? CSP.replace("form-action 'none'", `form-action ${formOrigin}`) : CSP);
 
 const SRC_BRAND = "docs/brand/README.md the product's name";
-
-/** Where a link goes: a page when the site has it, else the fallback (an anchor on the front page). */
-export const hrefFor = (ctx, page, fallback) => (ctx.pages.includes(page) ? `/${page}/` : fallback);
 
 /* On the front page go.js comes first in <head>, before the stylesheet and the font preloads: someone who already uses the
    app is sent on as early as the browser can run a script, and nothing has been drawn yet. */
@@ -40,49 +38,89 @@ ${assets.preload.map((f) => `<link rel="preload" href="${f}" as="font" type="fon
 </head>`;
 }
 
-export function header(ctx, c, { home = false } = {}) {
-  const at = (id) => (home ? `#${id}` : `/?site=1#${id}`);
-  const nav = [["privacy", "Privacy"], ["stages", "Life stages"], ["features", "What it does"], ["pricing", "Pricing"], ["questions", "Questions"]];
+/* The header's pages and the footer's site map, one list each, so the two menus never disagree. */
+const STAGES_SRC = "src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module)";
+const STAGE_NAV = [["/my-cycle/", "My Cycle"], ["/trying-to-conceive/", "Trying to conceive"], ["/pregnancy/", "Pregnancy"], ["/menopause/", "Perimenopause and menopause"], ["/pcos/", "PCOS"]];
+const MAIN_NAV = [["/library/", "Library"], ["/pricing/", "Pricing"], ["/questions/", "Questions"], ["/privacy/", "Privacy"]];
+
+/* The menus are the browser's own popovers (popovertarget): no script, Escape and a tap outside close them, focus goes
+   back to the button, and the browser itself tells a screen reader whether the menu is open. A browser without popovers
+   shows the same links as a plain list under the header, and no button (site.css). `at` is the page's own address, or
+   the section it belongs to. */
+export function header(ctx, c, { at = "" } = {}) {
+  const here = (href) => (href === at ? ' aria-current="page"' : at.startsWith(href) ? ' aria-current="true"' : "");
+  const link = ([href, label], src = LABEL) => `<a href="${href}"${here(href)}>${c.t(label, src)}</a>`;
+  const inStages = STAGE_NAV.some(([h]) => h === at);
+  const stageLinks = () => `<ul>\n${STAGE_NAV.map((x) => `<li>${link(x, STAGES_SRC)}</li>`).join("\n")}\n</ul>`;
   return `<a class="skip" href="#content">${c.t("Skip to the content", LABEL)}</a>
 <header class="top">
 <div class="wrap top-in">
 <a class="brand" href="/?site=1">${ctx.d.brandMark}<span class="brand-name">${c.t("Solia", SRC_BRAND)}</span> <span class="brand-sub">${c.t("Health", SRC_BRAND)}</span></a>
-<nav class="top-nav" aria-label="${c.attr("Sections", LABEL)}">
-${nav.map(([id, label]) => `<a href="${at(id)}">${c.t(label, LABEL)}</a>`).join("\n")}
+<nav class="top-nav" aria-label="${c.attr("Main", LABEL)}">
+<button type="button" class="menu-btn${inStages ? " is-here" : ""}" popovertarget="stage-menu">${c.t("Life stages", LABEL)}${ctx.d.icons.chevron}</button>
+${MAIN_NAV.map((x) => link(x)).join("\n")}
 </nav>
+<button type="button" class="menu-btn menu-all" popovertarget="site-menu">${c.t("Menu", LABEL)}${ctx.d.icons.chevron}</button>
 </div>
+<nav class="menu menu-stages" id="stage-menu" popover aria-label="${c.attr("Life stage pages", LABEL)}">
+${stageLinks()}
+</nav>
+<nav class="menu menu-site" id="site-menu" popover aria-label="${c.attr("All pages", LABEL)}">
+<p>${c.t("Life stages", LABEL)}</p>
+${stageLinks()}
+<p>${c.t("Explore", LABEL)}</p>
+<ul>
+${[...MAIN_NAV, ["/sources/", "How we source"]].map((x) => `<li>${link(x)}</li>`).join("\n")}
+</ul>
+</nav>
 </header>`;
 }
 
 /* The front page says the guidance line in its hero, so its footer doesn't repeat it. */
 export function footer(ctx, c, { home = false } = {}) {
   const { d } = ctx;
-  const support = hrefFor(ctx, "support", "/?site=1#q-cancel");
-  const del = hrefFor(ctx, "delete-account", "/?site=1#q-delete");
   const L = "public/legal/";
+  const col = (id, title, items) => `<nav class="foot-nav" aria-labelledby="${id}">
+<h2 id="${id}">${c.t(title, LABEL)}</h2>
+<ul>
+${items.map(([href, label, src = LABEL]) => `<li><a href="${href}">${c.t(label, src)}</a></li>`).join("\n")}
+</ul>
+</nav>`;
   return `<footer class="foot">
 <div class="wrap foot-in">
 <div class="foot-brand">
 <a class="brand" href="/?site=1">${d.brandMark}<span class="brand-name">${c.t("Solia", SRC_BRAND)}</span> <span class="brand-sub">${c.t("Health", SRC_BRAND)}</span></a>
 ${home ? "" : `<p>${c.t(d.splash.guidance, "src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen)")}</p>`}
 </div>
-<nav class="foot-nav" aria-label="${c.attr("Policies and help", LABEL)}">
+${col("foot-stages", "Life stages", STAGE_NAV.map((x) => [...x, STAGES_SRC]))}
+${col("foot-explore", "Explore", [["/library/", "Library"], ["/pricing/", "Pricing"], ["/questions/", "Questions"], ["/?site=1#organizations", "Clinics and employers"]])}
+${col("foot-trust", "Trust", [["/privacy/", "Privacy"], ["/sources/", "How we source"], ["/legal/medical-disclaimer.html", "Medical disclaimer", `${L}medical-disclaimer.html`], ["/accessibility/", "Accessibility"]])}
+${col("foot-help", "Help", [["/support/", "Support"], ["/delete-account/", "Delete your account"]])}
+<nav class="foot-nav foot-legal" aria-label="${c.attr("Policies", LABEL)}">
 <ul>
 <li><a href="/legal/privacy.html">${c.t("Privacy Policy", `${L}privacy.html`)}</a></li>
 <li><a href="/legal/health-data.html">${c.t("Consumer Health Data Privacy Policy", `${L}health-data.html`)}</a> <span class="foot-note">${c.t("(Washington My Health My Data Act)", `${L}health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)"`)}</span></li>
 <li><a href="/legal/terms.html">${c.t("Terms of Use", `${L}terms.html`)}</a></li>
-<li><a href="/legal/medical-disclaimer.html">${c.t("Medical disclaimer", `${L}medical-disclaimer.html`)}</a></li>
-</ul>
-<ul>
-<li><a href="${support}">${c.t("Support", LABEL)}</a></li>
-<li><a href="${del}">${c.t("Delete your account", LABEL)}</a></li>
-<li><a href="${hrefFor(ctx, "accessibility", "/accessibility/")}">${c.t("Accessibility", LABEL)}</a></li>
 </ul>
 </nav>
 ${d.legalDraft ? `<p class="foot-draft">${c.t("Draft policies, awaiting attorney review.", `${L}*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft)`)}</p>\n` : ""}<p class="foot-copy">${c.t("© Solia Health", LABEL)}</p>
 </div>
 </footer>
 ${notice(ctx, c)}`;
+}
+
+/** A whole page of the site: head with its sharing card, header, main, footer. */
+export function page(ctx, c, { path, title, titleSource = LABEL, description, body, cls = "", at = path }) {
+  return `${head(ctx, c, { title, titleSource, description, extra: headSeo(ctx, c, { path, title, description: description.text }) })}
+<body${cls ? ` class="${cls}"` : ""}>
+${header(ctx, c, { at })}
+<main id="content">
+${body}
+</main>
+${footer(ctx, c)}
+</body>
+</html>
+`;
 }
 
 /* The privacy notice at the foot of every site page (owner, 2026-12-02). A notice, not a consent banner: the site sets

@@ -14,7 +14,7 @@ export function supportPage(ctx, c) {
   const p = (html, src) => `<p>${c.h(html, src)}</p>`;
   return `${head(ctx, c, { title: SUPPORT_TITLE, description: SUPPORT_DESCRIPTION, extra: headSeo(ctx, c, { path: "/support/", title: SUPPORT_TITLE, description: SUPPORT_DESCRIPTION.text }) })}
 <body>
-${header(ctx, c)}
+${header(ctx, c, { at: "/support/" })}
 <main id="content">
 <article class="doc">
 <div class="wrap narrow">

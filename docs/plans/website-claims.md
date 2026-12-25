@@ -15,7 +15,7 @@ section. Nothing else changes.
 
 ## /
 
-96 claims, 14 labels.
+118 claims, 33 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -25,30 +25,36 @@ section. Nothing else changes.
 | Skip to the content | label |
 | Solia | docs/brand/README.md the product's name |
 | Health | docs/brand/README.md the product's name |
-| Sections | label |
-| Privacy | label |
+| Main | label |
 | Life stages | label |
-| What it does | label |
+| Library | label |
 | Pricing | label |
 | Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
 | I am Heard | src/locales/en-ui.js splash.slogan |
 | Tracking that lives on your device. | src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone) |
 | Cycle, fertility, pregnancy, perimenopause and menopause. | src/lib/onboarding.js STAGE_CARDS (My Cycle, Trying to conceive, Pregnant, Perimenopause, Menopause & beyond) |
 | Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
 | Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Solia Health's Home screen with example data: a ring showing the cycle day, the phases and the estimated fertile window, with the range of days the next period is likely to start. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Track in 30 seconds a day. | src/locales/en-ui.js splash.trackIn30SecondsA |
 | See your real patterns. | src/locales/en-ui.js splash.seeYourRealPatterns |
 | Walk into appointments with evidence. | src/locales/en-ui.js splash.walkIntoAppointmentsWithEvidence (its first half) |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor |
-| Solia Health's Home screen with example data: a ring showing the cycle day, the phases and the estimated fertile window, with the range of days the next period is likely to start. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
-| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
-| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
-| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
-| No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
-| Read the Privacy Policy | public/legal/privacy.html |
 | Five life stages | src/lib/onboarding.js STAGE_CARDS |
 | One app, all five stages. One stage at a time. Changing it keeps everything you've logged. | src/lib/onboarding.js STAGE_CARDS (the five), primaryStage (one experience per person); src/locales/en-ui.js you.cyraIsShapedAroundOne (the app's own two sentences); src/screens/YouScreen.jsx (the stage card says it, above its Change control) |
+| Plus an optional PCOS module. | src/lib/modules.js (the pcos module); src/lib/onboarding.js (the PCOS question, cycle stages only); e2e/lib/onboard.mjs |
+| See the PCOS page | label |
 | My Cycle | src/lib/onboarding.js STAGE_CARDS |
 | Periods, PMS and symptoms across each cycle. | src/lib/onboarding.js STAGE_CARDS (periods & PMS); src/lib/constants.js PSYM; src/lib/routes.js LOG_ITEMS (Period, Symptoms) |
 | Trying to conceive | src/lib/onboarding.js STAGE_CARDS |
@@ -59,12 +65,31 @@ section. Nothing else changes.
 | Hot flashes, sleep and cycles that are changing. | src/lib/onboarding.js STAGE_CARDS (changing cycles); src/lib/constants.js SYM (Hot flashes, Sleep disruption); src/lib/routes.js LOG_ITEMS (Sleep, Period) |
 | Menopause & beyond | src/lib/onboarding.js STAGE_CARDS |
 | Hot flashes, sleep, mood and any bleeding. | src/lib/constants.js SYM (the library perimenopause and menopause share: src/lib/daylog.js); src/lib/routes.js LOG_ITEMS (Sleep, Mood); src/locales/en-ui.js cal.loggedDaysAndAnyBleeding |
-| Plus an optional PCOS module. | src/lib/modules.js (the pcos module); src/lib/onboarding.js (the PCOS question, cycle stages only); e2e/lib/onboard.mjs |
-| App screens | label |
-| Solia Health's Log something sheet with example data: a list of what can be logged today, opened from the plus button. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
+| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
+| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
+| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
+| Privacy in plain words | label |
+| Read the Privacy Policy | public/legal/privacy.html |
+| From the Library | label |
+| Period cramps | src/lib/library/periods.js cramps |
+| Why they happen, what can ease them, and how your own log can help. | src/lib/library/periods.js cramps |
+| Cramps are a throbbing or aching pain low in the belly. The pain can reach the back and thighs. Some people also have nausea, diarrhea, or a headache. | src/lib/library/periods.js cramps |
+| They come from the uterus. It makes chemicals called prostaglandins, and these make its muscle tighten and relax. Making too many of them is the usual cause of cramps. | src/lib/library/periods.js cramps |
+| Read about period cramps | label |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/periods.js cramps |
+| More topics | label |
+| PMS and mood | src/lib/library/periods.js pms-and-mood |
+| Your fertile window | src/lib/library/ttc.js fertile-window |
+| Morning sickness | src/lib/library/preg.js morning-sickness |
+| Your baby's movements | src/lib/library/preg.js your-babys-movements |
+| Hot flashes | src/lib/library/peri.js hot-flashes |
+| Night sweats and sleep | src/lib/library/peri.js night-sweats-and-sleep |
+| PCOS basics | src/lib/library/pcos.js pcos-basics |
+| See the whole Library | label |
+| What it does | label |
 | Solia Health's Patterns screen with example data: a timeline of the last cycles with their lengths, and this week's body and mind rings. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Solia Health's Calendar with example data: a month with logged period days, the predicted next period and the estimated fertile window. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Solia Health's Report screen with example data: the visit report for a clinician, with the time it covers and the typical cycle and period lengths. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
 | Quick log | src/screens/HomeScreen.jsx (Quick log); src/locales/en-ui.js splash.trackIn30SecondsA |
 | Log symptoms, sleep and mood in a few taps, while it's still fresh. | src/lib/routes.js LOG_ITEMS, logItemsFor (Symptoms, Sleep, Mood); src/locales/en-ui.js logSheet.oneTapOpensTheRight (most things save as you tap), splash.trackIn30SecondsA |
 | Your patterns | src/lib/patterns.js; src/lib/insights.js |
@@ -73,12 +98,23 @@ section. Nothing else changes.
 | See your logged periods and what's likely next at a glance. Estimates, not contraception. | src/locales/en-ui.js cal.loggedPeriodsPredictionsAndThe; src/screens/CalendarScreen.jsx ("Next period likely", "Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
 | Doctor summary | src/lib/providerReport.js REPORT_COPY ("The 1-month and 3-month report is free, always."; made on this device) |
 | Take a free visit report to your doctor instead of relying on memory. | src/lib/guide.js VIEW_HINTS.report (a visit report to take to your doctor); src/lib/providerReport.js REPORT_COPY.free (free, always); src/lib/pdf.js; src/lib/trial.js (exports stay open after the free week); e2e/smoke.spec.mjs (the PDF downloads without Pro ranges) |
-| Devices | src/lib/devices.js DEVICE_COPY |
-| Optional watch, ring or glucose sensor. | src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (device connections start off) |
 | Eleven free practices | src/lib/mind.js PRACTICES (the count and free: true are read at build time); src/components/ProSheet.jsx FREE_KEEPS |
 | Short guided breathing and relaxation. Wellbeing support, not treatment. | src/lib/guide.js VIEW_HINTS.mind (short guided breathing and relaxation); src/lib/mind.js PRACTICES, SUPPORT_LINE |
+| Devices | src/lib/devices.js DEVICE_COPY |
+| Optional watch, ring or glucose sensor. | src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (device connections start off) |
+| How we source health information | label |
+| Each Library topic ends with its sources and the month they were checked. | src/lib/library/topics.js (sources and checked on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
+| Evidence labels follow those sources. The topics are awaiting clinician review. | src/lib/library.js LIBRARY_COPY.labels; docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we choose sources | label |
+| Products | label |
+| Menstrual heat wraps | src/lib/shop.js SHOP_ITEMS heat-wrap |
+| Sold by ThermaCare | src/lib/shop.js SHOP_ITEMS heat-wrap; src/lib/shop.js SHOP_PAGE_COPY.soldBy |
+| Period underwear | src/lib/shop.js SHOP_ITEMS period-underwear |
+| Sold by Thinx | src/lib/shop.js SHOP_ITEMS period-underwear; src/lib/shop.js SHOP_PAGE_COPY.soldBy |
+| Comfort, not a treatment | src/lib/shop.js SHOP_ITEMS period-underwear |
 | Shop by need | src/lib/shop.js SHOP_COPY.eyebrow |
 | Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
 | Free week | src/lib/trial.js |
 | 7 days free | src/lib/trial.js TRIAL_DAYS |
 | No card, and nothing to cancel. | src/lib/trial.js (the week is counted on the device; no purchase is involved) |
@@ -100,30 +136,4937 @@ section. Nothing else changes.
 | Pro's AI features start with your first payment: they aren't part of the free week or a free trial. | src/components/ProSheet.jsx AI_PAID_ONLY; src/lib/plan.js AI_FEATURES and PRO_UNPAID_PLAN (no AI in the free week or a store free trial); src/lib/purchase.js paidPro; backend/src/modules/ai/proStatus.js and usage.js (402 pro-required) |
 | Cancel any time in the App Store or Google Play. | src/lib/pricing.js CANCEL_LINES |
 | Prices are set by the App Store and Google Play and can differ by country. | src/lib/pricing.js (header: on a phone only the store's price is shown, and the web names the US reference price); src/lib/plans.js planTiles; docs/STORE-SETUP.md |
+| What stays free, and what Pro adds | label |
 | Clinics and employers: your own version. Admins see totals only, never anyone's log. | src/lib/org.js (cleanOrgConfig, orgTheme), ORG_COPY.totals; backend/src/modules/orgs/stats.js (masked); backend/test/orgs-stats.test.mjs; e2e/orgs.spec.mjs |
-| No. It does not diagnose or treat any condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration. | public/legal/medical-disclaimer.html ("Solia Health is not a medical device"); public/legal/terms.html |
 | Is it a medical device? | public/legal/medical-disclaimer.html |
-| No. Solia Health is not a contraceptive. Its predictions are estimates and can be wrong. | src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html ("Not for birth control"); src/screens/CalendarScreen.jsx ("Estimates — not contraception.") |
+| No. It does not diagnose or treat any condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration. | public/legal/medical-disclaimer.html ("Solia Health is not a medical device"); public/legal/terms.html |
 | Is it birth control? | src/lib/learn.js; public/legal/medical-disclaimer.html |
-| On your device. Solia Health's servers don't keep a copy. So save a backup now and then. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js |
+| No. Solia Health is not a contraceptive. Its predictions are estimates and can be wrong. | src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html ("Not for birth control"); src/screens/CalendarScreen.jsx ("Estimates — not contraception.") |
 | Where is my data? | src/lib/feedback.js helpItems (Where does my data live?) |
+| On your device. Solia Health's servers don't keep a copy. So save a backup now and then. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js |
+| How do I cancel? | src/lib/feedback.js helpItems (How do I cancel Pro?) |
 | In the App Store or Google Play, where you subscribed. Deleting the app doesn't cancel it. | src/lib/feedback.js helpItems (How do I cancel Pro?); src/lib/pricing.js CANCEL_LINES |
 | Steps for each store | site/pages/support.mjs (the Support page: Cancel a subscription); src/lib/pricing.js CANCEL_LINES |
-| How do I cancel? | src/lib/feedback.js helpItems (How do I cancel Pro?) |
+| How do I delete everything? | src/lib/disclosures.js; src/lib/signin.js |
 | In the app, at any time: You → Privacy & your data → Delete everything. | src/components/DataControls.jsx (Delete everything); src/lib/youMenu.js (the page names); src/lib/disclosures.js ACCOUNT_DELETE_LINE, wipeConfirm; e2e/store-checks.spec.mjs |
 | What is deleted and kept | site/pages/delete.mjs (the page's sections) |
-| How do I delete everything? | src/lib/disclosures.js; src/lib/signin.js |
-| No. These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address. | site/pages/layout.mjs CSP (the browser refuses anything from another origin); src/lib/site.test.mjs and e2e/site.spec.mjs (fail on another origin, a cookie or stored data); render.yaml (the site is a Render static site); public/legal/privacy.html ("Every connection to our server") |
 | Does the website track me? | site/pages/layout.mjs CSP; src/lib/site.test.mjs |
-| Policies and help | label |
+| No. These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address. | site/pages/layout.mjs CSP (the browser refuses anything from another origin); src/lib/site.test.mjs and e2e/site.spec.mjs (fail on another origin, a cookie or stored data); render.yaml (the site is a Render static site); public/legal/privacy.html ("Every connection to our server") |
+| See all questions | label |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
 | Privacy Policy | public/legal/privacy.html |
 | Consumer Health Data Privacy Policy | public/legal/health-data.html |
 | (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
 | Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /my-cycle/
+
+79 claims, 29 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Five life stages | src/lib/onboarding.js STAGE_CARDS |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Periods, PMS and symptoms across each cycle. | src/lib/onboarding.js STAGE_CARDS (periods & PMS); src/lib/constants.js PSYM; src/lib/routes.js LOG_ITEMS (Period, Symptoms) |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Other stages | label |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| On this page | label |
+| What Solia does | label |
+| Screens | label |
+| From the Library | label |
+| Your privacy | label |
+| See your logged periods and what's likely next at a glance. | src/locales/en-ui.js cal.loggedPeriodsPredictionsAndThe; src/screens/CalendarScreen.jsx |
+| Patterns shows what tends to go together in your log, like short sleep and headaches. It gets clearer after a week or two of check-ins. | src/lib/guide.js VIEW_HINTS.patterns |
+| Log cramps and flow | src/lib/library/periods.js cramps |
+| Note them today, or add a day you missed. | src/lib/library/periods.js cramps |
+| Log mood, sleep, and energy | src/lib/library/periods.js pms-and-mood |
+| A quick note each day is enough. You can add a day you missed. | src/lib/library/periods.js pms-and-mood |
+| Cramps by cycle day | src/lib/library/periods.js cramps |
+| Once you have logged two period starts, see if they bunch up on certain days. | src/lib/library/periods.js cramps |
+| Calendar | src/lib/library/periods.js irregular-cycles |
+| Look back at past periods, and see the estimate for the next one when there is enough to go on. | src/lib/library/periods.js irregular-cycles |
+| Your cycle wheel | src/lib/library/periods.js spotting-between-periods |
+| Tap a day to see where spotting falls in this cycle. | src/lib/library/periods.js spotting-between-periods |
+| Period reminder | src/lib/library/periods.js irregular-cycles |
+| An optional heads-up before the first likely day. It is an estimate. | src/lib/library/periods.js irregular-cycles |
+| Visit report | src/lib/library/periods.js cramps |
+| Take your log to an appointment as a few clear charts. | src/lib/library/periods.js cramps |
+| Slow breathing | src/lib/library/periods.js cramps |
+| Three minutes. In for 4, out for 6. | src/lib/library/periods.js cramps |
+| Estimates, not contraception. | src/screens/CalendarScreen.jsx ("Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
+| Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
+| Solia Health's Home screen with example data: a ring showing the cycle day, the phases and the estimated fertile window, with the range of days the next period is likely to start. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Home | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Solia Health's Log something sheet with example data: a list of what can be logged today, opened from the plus button. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Quick log | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Solia Health's Calendar with example data: a month with logged period days, the predicted next period and the estimated fertile window. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Calendar | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Solia Health's Patterns screen with example data: a timeline of the last cycles with their lengths, and this week's body and mind rings. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Your patterns | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Solia Health's Report screen with example data: the visit report for a clinician, with the time it covers and the typical cycle and period lengths. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Doctor summary | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Around your period | src/lib/library.js LIBRARY_GROUPS |
+| Period cramps | src/lib/library/periods.js cramps |
+| Why they happen, what can ease them, and how your own log can help. | src/lib/library/periods.js cramps |
+| PMS and mood | src/lib/library/periods.js pms-and-mood |
+| Why your mood can dip before a period, what may help, and when to ask for support. | src/lib/library/periods.js pms-and-mood |
+| Headaches around your period | src/lib/library/periods.js headaches-around-your-period |
+| Why headaches can come with your period, ways to ease them, and signs to act on fast. | src/lib/library/periods.js headaches-around-your-period |
+| Bleeding | src/lib/library.js LIBRARY_GROUPS |
+| Heavy periods | src/lib/library/periods.js heavy-periods |
+| How to tell if your flow is heavy, what can cause it, and the care that can help. | src/lib/library/periods.js heavy-periods |
+| Spotting between periods | src/lib/library/periods.js spotting-between-periods |
+| What light bleeding outside your period can mean, and why it is worth a check. | src/lib/library/periods.js spotting-between-periods |
+| Cycle changes | src/lib/library.js LIBRARY_GROUPS |
+| Irregular cycles | src/lib/library/periods.js irregular-cycles |
+| What counts as irregular, common reasons for it, and when it is worth a check. | src/lib/library/periods.js irregular-cycles |
+| See the whole Library | label |
+| Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
+| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
+| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
+| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
+| Privacy in plain words | label |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| My Cycle · Solia Health | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| My Cycle in Solia Health: periods, PMS and symptoms across each cycle. | src/lib/onboarding.js STAGE_CARDS (periods & PMS); src/lib/constants.js PSYM; src/lib/routes.js LOG_ITEMS (Period, Symptoms) |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
 | Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
 | Support | label |
 | Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /trying-to-conceive/
+
+72 claims, 29 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Five life stages | src/lib/onboarding.js STAGE_CARDS |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Fertile-window estimates, ovulation tests and temperature. | src/lib/fertility.js FERT_COPY.settingTtc (cervical mucus, ovulation tests and basal temperature, with the fertile-window read on Home); src/lib/engine.js (the fertile window is estimated) |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Other stages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| On this page | label |
+| What Solia does | label |
+| Screens | label |
+| From the Library | label |
+| Your privacy | label |
+| See your estimated fertile window, and note ovulation tests, mucus and temperature if you want to. | src/lib/fertility.js FERT_COPY.settingTtc; src/lib/engine.js (the fertile window is estimated); src/lib/library/ttc.js fertile-window (all of it is optional) |
+| Each row is one cycle, with its length and your period days. Predictions get steadier after two or three cycles. | src/lib/guide.js VIEW_HINTS.cycles |
+| Fertile days on your calendar | src/lib/library/ttc.js fertile-window |
+| See your estimated window and next period. It is an estimate, not contraception. | src/lib/library/ttc.js fertile-window |
+| Log your fertility signs | src/lib/library/ttc.js fertile-window |
+| Note mucus, an ovulation test, or your temperature. All of it is optional. | src/lib/library/ttc.js fertile-window |
+| Fertility signs this cycle | src/lib/library/ttc.js using-ovulation-tests |
+| Your tests, mucus, and temperature in one short list. | src/lib/library/ttc.js using-ovulation-tests |
+| Fertile window reminder | src/lib/library/ttc.js fertile-window |
+| Get a note one to three days before your estimated window. It is off until you turn it on. | src/lib/library/ttc.js fertile-window |
+| Log your test result | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Mark it negative or positive. Nothing else in the app changes by itself. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| What I'm trying | src/lib/library/ttc.js before-you-start-trying |
+| Keep a list of the medicines, vitamins, and habits you want to talk about. | src/lib/library/ttc.js before-you-start-trying |
+| Questions for my visit | src/lib/library/ttc.js before-you-start-trying |
+| Write your questions down now so they are ready on the day. | src/lib/library/ttc.js before-you-start-trying |
+| Visit report | src/lib/library/ttc.js help-getting-pregnant |
+| Take your cycle dates and logged symptoms to the visit as a few clear pages. | src/lib/library/ttc.js help-getting-pregnant |
+| Estimates, not contraception. | src/screens/CalendarScreen.jsx ("Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
+| Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
+| Solia Health's Home screen for Trying to conceive with example data: a ring showing the cycle day and the estimated fertile window, with the days the next period is likely to start. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Home | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Solia Health's Logs screen for Trying to conceive with example data: buttons for symptoms, period, fertility signs and medicines above today's log. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Logs | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Finding your fertile days | src/lib/library.js LIBRARY_GROUPS |
+| Your fertile window | src/lib/library/ttc.js fertile-window |
+| Which days matter most, why they move, and why any date is an estimate. | src/lib/library/ttc.js fertile-window |
+| Using ovulation tests | src/lib/library/ttc.js using-ovulation-tests |
+| What the strips look for, when to start, and what they cannot tell you. | src/lib/library/ttc.js using-ovulation-tests |
+| Getting ready | src/lib/library.js LIBRARY_GROUPS |
+| Before you start trying | src/lib/library/ttc.js before-you-start-trying |
+| What to sort out ahead of time, and what to bring to a clinician. | src/lib/library/ttc.js before-you-start-trying |
+| Waiting and testing | src/lib/library.js LIBRARY_GROUPS |
+| The wait before a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
+| When a test can give a clear answer, and how to look after yourself until then. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Getting support | src/lib/library.js LIBRARY_GROUPS |
+| When to ask for help getting pregnant | src/lib/library/ttc.js help-getting-pregnant |
+| How long to wait, when not to wait, and what a first visit is like. | src/lib/library/ttc.js help-getting-pregnant |
+| See the whole Library | label |
+| Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
+| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
+| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
+| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
+| Privacy in plain words | label |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Trying to conceive · Solia Health | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Trying to conceive in Solia Health: fertile-window estimates, ovulation tests and temperature. | src/lib/fertility.js FERT_COPY.settingTtc (cervical mucus, ovulation tests and basal temperature, with the fertile-window read on Home); src/lib/engine.js (the fertile window is estimated) |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
 | Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /pregnancy/
+
+72 claims, 29 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Five life stages | src/lib/onboarding.js STAGE_CARDS |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Week by week: symptoms, kick counts and a care roadmap. | src/lib/onboarding.js STAGE_CARDS (week by week); src/lib/constants.js GSYM; src/locales/en-ui.js pregBody.kickCounter, roadmap.yourCareRoadmap; src/lib/routes.js PREG_VIEWS (Roadmap) |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Other stages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| On this page | label |
+| What Solia does | label |
+| Screens | label |
+| From the Library | label |
+| Your privacy | label |
+| Your pregnancy roadmap: what usually happens around each week, and which visits and tests to plan. | src/lib/guide.js VIEW_HINTS.mile |
+| Log symptoms, sleep and mood from Home in a few taps. | src/lib/routes.js LOG_ITEMS, logItemsFor; src/screens/HomeScreen.jsx (Quick log) |
+| This week | src/lib/library/preg.js back-pain-in-pregnancy |
+| See a question to bring to your next visit. It needs your due date. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Kick counter | src/lib/library/preg.js your-babys-movements |
+| Note movements as you feel them. It cannot tell you that all is well. | src/lib/library/preg.js your-babys-movements |
+| Log nausea | src/lib/library/preg.js morning-sickness |
+| Tap once for mild, up to three times for strong. | src/lib/library/preg.js morning-sickness |
+| Fatigue scale | src/lib/library/preg.js tiredness-in-pregnancy |
+| Slide from Energized to Wiped out in today's check-in. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Sleep hours | src/lib/library/preg.js tiredness-in-pregnancy |
+| Add how long you slept, to the half hour. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Add an appointment | src/lib/library/preg.js morning-sickness |
+| Save the date of your next visit on Home. | src/lib/library/preg.js morning-sickness |
+| Log a walk or swim | src/lib/library/preg.js back-pain-in-pregnancy |
+| Add the type and the minutes. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Bed is for sleep | src/lib/library/preg.js sleep-in-pregnancy |
+| A short plan for tonight. | src/lib/library/preg.js sleep-in-pregnancy |
+| Baby moving less or differently? | src/lib/library/preg.js your-babys-movements |
+| See when to call | src/lib/library/preg.js your-babys-movements |
+| Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
+| Solia Health's Home screen for Pregnancy with example data: a ring showing the week of pregnancy, the due date, and quick log buttons for kicks, symptoms, sleep and mood. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Home | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Solia Health's care roadmap for Pregnancy with example data: the usual rhythm of visits, and the visits, scans and tests planned for each part of pregnancy. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Care roadmap | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Early weeks | src/lib/library.js LIBRARY_GROUPS |
+| Morning sickness | src/lib/library/preg.js morning-sickness |
+| Why nausea comes at any hour, what may ease it, and when vomiting needs care fast. | src/lib/library/preg.js morning-sickness |
+| Tiredness in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Why you may feel worn out, simple ways to cope, and when to ask for a check. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Rest and comfort | src/lib/library.js LIBRARY_GROUPS |
+| Sleep in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Why nights get harder, how to settle on your side, and what to ask about. | src/lib/library/preg.js sleep-in-pregnancy |
+| Back pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Why backs ache in pregnancy, gentle ways to ease it, and the signs to call about. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Later pregnancy | src/lib/library.js LIBRARY_GROUPS |
+| Your baby's movements | src/lib/library/preg.js your-babys-movements |
+| What movements feel like, getting to know the pattern, and when to call right away. | src/lib/library/preg.js your-babys-movements |
+| See the whole Library | label |
+| Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
+| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
+| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
+| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
+| Privacy in plain words | label |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Pregnancy · Solia Health | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Pregnancy in Solia Health: week by week: symptoms, kick counts and a care roadmap. | src/lib/onboarding.js STAGE_CARDS (week by week); src/lib/constants.js GSYM; src/locales/en-ui.js pregBody.kickCounter, roadmap.yourCareRoadmap; src/lib/routes.js PREG_VIEWS (Roadmap) |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /menopause/
+
+73 claims, 29 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Five life stages | src/lib/onboarding.js STAGE_CARDS |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Perimenopause | src/lib/onboarding.js STAGE_CARDS |
+| Hot flashes, sleep and cycles that are changing. | src/lib/onboarding.js STAGE_CARDS (changing cycles); src/lib/constants.js SYM (Hot flashes, Sleep disruption); src/lib/routes.js LOG_ITEMS (Sleep, Period) |
+| Menopause & beyond | src/lib/onboarding.js STAGE_CARDS |
+| Hot flashes, sleep, mood and any bleeding. | src/lib/constants.js SYM (the library perimenopause and menopause share: src/lib/daylog.js); src/lib/routes.js LOG_ITEMS (Sleep, Mood); src/locales/en-ui.js cal.loggedDaysAndAnyBleeding |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Other stages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| On this page | label |
+| What Solia does | label |
+| Screens | label |
+| From the Library | label |
+| Your privacy | label |
+| In perimenopause, the likely dates come as a range, and it widens when your cycles do. | src/lib/library/peri.js changing-periods-in-perimenopause (the Calendar tool's own line); src/lib/engine.js |
+| In menopause, the calendar shows logged days and any bleeding you note. After menopause, periods aren't predicted. | src/locales/en-ui.js cal.loggedDaysAndAnyBleeding |
+| Log hot flashes | src/lib/library/peri.js hot-flashes |
+| Mark how strong they were today, or fill in a day you missed. | src/lib/library/peri.js hot-flashes |
+| Log the night | src/lib/library/peri.js night-sweats-and-sleep |
+| Note night sweats, how you slept, and your hours if you know them. | src/lib/library/peri.js night-sweats-and-sleep |
+| Hot flashes and rough nights | src/lib/library/peri.js hot-flashes |
+| With enough days logged, see if the two went together for you. | src/lib/library/peri.js hot-flashes |
+| Cycles | src/lib/library/peri.js changing-periods-in-perimenopause |
+| See each cycle's length and how much yours vary. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Your mood today | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Tap the face that fits today, from very low to very good. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Log dryness | src/lib/library/peri.js vaginal-dryness |
+| Mark how much it bothered you on any day. | src/lib/library/peri.js vaginal-dryness |
+| Visit report | src/lib/library/peri.js hot-flashes |
+| Show how many days you had them, and how strong they were. | src/lib/library/peri.js hot-flashes |
+| Body scan | src/lib/library/peri.js night-sweats-and-sleep |
+| Five quiet minutes to settle down, from your feet to your head. | src/lib/library/peri.js night-sweats-and-sleep |
+| Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
+| Solia Health's Home screen for Perimenopause with example data: a ring showing the cycle day, with a wide range of days for when the next period may start. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Home in perimenopause | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Solia Health's Patterns screen for Perimenopause with example data: a timeline of the last cycles with their lengths, and this week's body and mind rings. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Patterns in perimenopause | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Heat and sleep | src/lib/library.js LIBRARY_GROUPS |
+| Hot flashes | src/lib/library/peri.js hot-flashes |
+| What a hot flash is, what has been tested, and how to describe yours. | src/lib/library/peri.js hot-flashes |
+| Night sweats and sleep | src/lib/library/peri.js night-sweats-and-sleep |
+| Why nights can get harder in midlife, and what may help you rest. | src/lib/library/peri.js night-sweats-and-sleep |
+| Your changing cycle | src/lib/library.js LIBRARY_GROUPS |
+| Changing periods in perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| What often shifts, which bleeding needs a check, and what to write down. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Mood and body | src/lib/library.js LIBRARY_GROUPS |
+| Mood changes in perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Why feelings can shift in these years, and when to ask for support. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Vaginal dryness | src/lib/library/peri.js vaginal-dryness |
+| A common change that can be treated, with or without hormones. | src/lib/library/peri.js vaginal-dryness |
+| See the whole Library | label |
+| Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
+| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
+| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
+| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
+| Privacy in plain words | label |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Perimenopause and menopause · Solia Health | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Perimenopause and menopause in Solia Health: hot flashes, sleep and cycles that are changing. Hot flashes, sleep, mood and any bleeding. | src/lib/onboarding.js STAGE_CARDS (changing cycles); src/lib/constants.js SYM (Hot flashes, Sleep disruption); src/lib/routes.js LOG_ITEMS (Sleep, Period); src/lib/constants.js SYM (the library perimenopause and menopause share: src/lib/daylog.js); src/lib/routes.js LOG_ITEMS (Sleep, Mood); src/locales/en-ui.js cal.loggedDaysAndAnyBleeding |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /pcos/
+
+67 claims, 29 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Five life stages | src/lib/onboarding.js STAGE_CARDS |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Cycle lengths, PCOS signals and test results. | src/lib/modules.js (the pcos module); src/lib/library.js LIBRARY_PLACES (pcos, cycle-length, test-results) |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Other stages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| On this page | label |
+| What Solia does | label |
+| Screens | label |
+| From the Library | label |
+| Your privacy | label |
+| PCOS is an optional module. It adds its own cards to My Cycle, Trying to conceive and Perimenopause. | src/lib/modules.js (the pcos module and the stages it serves); src/lib/onboarding.js (the PCOS question) |
+| Solia Health does not diagnose PCOS. | public/legal/medical-disclaimer.html (it does not diagnose or treat any condition) |
+| PCOS signals | src/lib/library/pcos.js pcos-basics |
+| Tap what showed up today, such as extra hair or hair loss. | src/lib/library/pcos.js pcos-basics |
+| Cycle length | src/lib/library/pcos.js pcos-basics |
+| After three full cycles, see how many ran over 35 days. | src/lib/library/pcos.js pcos-basics |
+| Your cycle day | src/lib/library/pcos.js pcos-long-gaps |
+| See which day you are on. Estimates are not contraception. | src/lib/library/pcos.js pcos-long-gaps |
+| Your test results | src/lib/library/pcos.js pcos-blood-sugar |
+| Type in a fasting glucose or HbA1c result with its date. Solia Health does not interpret it. | src/lib/library/pcos.js pcos-blood-sugar |
+| Log skin breakouts | src/lib/library/pcos.js pcos-hair-and-acne |
+| Mark them as mild, moderate, or strong. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Breakouts by cycle day | src/lib/library/pcos.js pcos-hair-and-acne |
+| Once you have logged two period starts, see if they bunch up on certain days. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Visit report | src/lib/library/pcos.js pcos-basics |
+| Bring your cycles and symptoms to an appointment as clear charts and counts. | src/lib/library/pcos.js pcos-basics |
+| Five-minute movement break | src/lib/library/pcos.js pcos-blood-sugar |
+| March, stretch, or walk gently for five minutes. | src/lib/library/pcos.js pcos-blood-sugar |
+| Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
+| Solia Health's Patterns screen with the PCOS module on, with example data: a timeline of the last cycles that points out one longer than 35 days. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Your patterns | site/shots.mjs (the screen each picture is taken from); site/img/shots.json |
+| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Understanding PCOS | src/lib/library.js LIBRARY_GROUPS |
+| PCOS basics | src/lib/library/pcos.js pcos-basics |
+| What PCOS is, how it can show up, and what a clinician can do to help. | src/lib/library/pcos.js pcos-basics |
+| Tests your clinician may discuss for PCOS | src/lib/library/pcos.js pcos-tests |
+| What each check looks for, and how to get ready for the visit. | src/lib/library/pcos.js pcos-tests |
+| Signs and symptoms | src/lib/library.js LIBRARY_GROUPS |
+| Long gaps between periods | src/lib/library/pcos.js pcos-long-gaps |
+| Why periods can be far apart with PCOS, and when a gap is worth a visit. | src/lib/library/pcos.js pcos-long-gaps |
+| Blood sugar and PCOS | src/lib/library/pcos.js pcos-blood-sugar |
+| How PCOS and insulin are linked, and which blood sugar tests to ask about. | src/lib/library/pcos.js pcos-blood-sugar |
+| Extra hair growth and acne with PCOS | src/lib/library/pcos.js pcos-hair-and-acne |
+| Why hair and skin can change with PCOS, and the options for each. | src/lib/library/pcos.js pcos-hair-and-acne |
+| See the whole Library | label |
+| Your privacy, plainly | src/locales/en-ui.js splash.yourPrivacyPlainly |
+| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
+| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
+| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
+| Privacy in plain words | label |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| PCOS · Solia Health | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| PCOS in Solia Health: cycle lengths, PCOS signals and test results. | src/lib/modules.js (the pcos module); src/lib/library.js LIBRARY_PLACES (pcos, cycle-length, test-results) |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/
+
+99 claims, 23 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| What is going on, what can help, and when to see a clinician. Every topic ends with its sources. | src/lib/library.js LIBRARY_COPY (talkTitle, helpsEye, seeTitle); src/lib/library/topics.js LIBRARY (sources) |
+| The topics are awaiting clinician review. General information, not medical advice. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off"); src/lib/library.js LIBRARY_COPY.foot |
+| On this page | label |
+| My Cycle: topics | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Trying to conceive: topics | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Pregnancy: topics | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Perimenopause and menopause: topics | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| PCOS: topics | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Around your period | src/lib/library.js LIBRARY_GROUPS |
+| Period cramps | src/lib/library/periods.js cramps |
+| Why they happen, what can ease them, and how your own log can help. | src/lib/library/periods.js cramps |
+| PMS and mood | src/lib/library/periods.js pms-and-mood |
+| Why your mood can dip before a period, what may help, and when to ask for support. | src/lib/library/periods.js pms-and-mood |
+| Headaches around your period | src/lib/library/periods.js headaches-around-your-period |
+| Why headaches can come with your period, ways to ease them, and signs to act on fast. | src/lib/library/periods.js headaches-around-your-period |
+| Bleeding | src/lib/library.js LIBRARY_GROUPS |
+| Heavy periods | src/lib/library/periods.js heavy-periods |
+| How to tell if your flow is heavy, what can cause it, and the care that can help. | src/lib/library/periods.js heavy-periods |
+| Spotting between periods | src/lib/library/periods.js spotting-between-periods |
+| What light bleeding outside your period can mean, and why it is worth a check. | src/lib/library/periods.js spotting-between-periods |
+| Cycle changes | src/lib/library.js LIBRARY_GROUPS |
+| Irregular cycles | src/lib/library/periods.js irregular-cycles |
+| What counts as irregular, common reasons for it, and when it is worth a check. | src/lib/library/periods.js irregular-cycles |
+| Finding your fertile days | src/lib/library.js LIBRARY_GROUPS |
+| Your fertile window | src/lib/library/ttc.js fertile-window |
+| Which days matter most, why they move, and why any date is an estimate. | src/lib/library/ttc.js fertile-window |
+| Using ovulation tests | src/lib/library/ttc.js using-ovulation-tests |
+| What the strips look for, when to start, and what they cannot tell you. | src/lib/library/ttc.js using-ovulation-tests |
+| Getting ready | src/lib/library.js LIBRARY_GROUPS |
+| Before you start trying | src/lib/library/ttc.js before-you-start-trying |
+| What to sort out ahead of time, and what to bring to a clinician. | src/lib/library/ttc.js before-you-start-trying |
+| Waiting and testing | src/lib/library.js LIBRARY_GROUPS |
+| The wait before a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
+| When a test can give a clear answer, and how to look after yourself until then. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Getting support | src/lib/library.js LIBRARY_GROUPS |
+| When to ask for help getting pregnant | src/lib/library/ttc.js help-getting-pregnant |
+| How long to wait, when not to wait, and what a first visit is like. | src/lib/library/ttc.js help-getting-pregnant |
+| Early weeks | src/lib/library.js LIBRARY_GROUPS |
+| Morning sickness | src/lib/library/preg.js morning-sickness |
+| Why nausea comes at any hour, what may ease it, and when vomiting needs care fast. | src/lib/library/preg.js morning-sickness |
+| Tiredness in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Why you may feel worn out, simple ways to cope, and when to ask for a check. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Rest and comfort | src/lib/library.js LIBRARY_GROUPS |
+| Sleep in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Why nights get harder, how to settle on your side, and what to ask about. | src/lib/library/preg.js sleep-in-pregnancy |
+| Back pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Why backs ache in pregnancy, gentle ways to ease it, and the signs to call about. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Later pregnancy | src/lib/library.js LIBRARY_GROUPS |
+| Your baby's movements | src/lib/library/preg.js your-babys-movements |
+| What movements feel like, getting to know the pattern, and when to call right away. | src/lib/library/preg.js your-babys-movements |
+| Heat and sleep | src/lib/library.js LIBRARY_GROUPS |
+| Hot flashes | src/lib/library/peri.js hot-flashes |
+| What a hot flash is, what has been tested, and how to describe yours. | src/lib/library/peri.js hot-flashes |
+| Night sweats and sleep | src/lib/library/peri.js night-sweats-and-sleep |
+| Why nights can get harder in midlife, and what may help you rest. | src/lib/library/peri.js night-sweats-and-sleep |
+| Your changing cycle | src/lib/library.js LIBRARY_GROUPS |
+| Changing periods in perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| What often shifts, which bleeding needs a check, and what to write down. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Mood and body | src/lib/library.js LIBRARY_GROUPS |
+| Mood changes in perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Why feelings can shift in these years, and when to ask for support. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Vaginal dryness | src/lib/library/peri.js vaginal-dryness |
+| A common change that can be treated, with or without hormones. | src/lib/library/peri.js vaginal-dryness |
+| Understanding PCOS | src/lib/library.js LIBRARY_GROUPS |
+| PCOS basics | src/lib/library/pcos.js pcos-basics |
+| What PCOS is, how it can show up, and what a clinician can do to help. | src/lib/library/pcos.js pcos-basics |
+| Tests your clinician may discuss for PCOS | src/lib/library/pcos.js pcos-tests |
+| What each check looks for, and how to get ready for the visit. | src/lib/library/pcos.js pcos-tests |
+| Signs and symptoms | src/lib/library.js LIBRARY_GROUPS |
+| Long gaps between periods | src/lib/library/pcos.js pcos-long-gaps |
+| Why periods can be far apart with PCOS, and when a gap is worth a visit. | src/lib/library/pcos.js pcos-long-gaps |
+| Blood sugar and PCOS | src/lib/library/pcos.js pcos-blood-sugar |
+| How PCOS and insulin are linked, and which blood sugar tests to ask about. | src/lib/library/pcos.js pcos-blood-sugar |
+| Extra hair growth and acne with PCOS | src/lib/library/pcos.js pcos-hair-and-acne |
+| Why hair and skin can change with PCOS, and the options for each. | src/lib/library/pcos.js pcos-hair-and-acne |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Library · Solia Health | label |
+| Plain health topics for every life stage: what is going on, what can help, when to see a clinician, and the sources. | src/lib/library/topics.js LIBRARY (every topic's parts) |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/cramps/
+
+109 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Period cramps | src/lib/library/periods.js cramps |
+| Why they happen, what can ease them, and how your own log can help. | src/lib/library/periods.js cramps |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/periods.js cramps |
+| Severe or sudden pain? | src/lib/library/periods.js cramps |
+| See when to get help | src/lib/library/periods.js cramps |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Cramps are a throbbing or aching pain low in the belly. The pain can reach the back and thighs. Some people also have nausea, diarrhea, or a headache. | src/lib/library/periods.js cramps |
+| They come from the uterus. It makes chemicals called prostaglandins, and these make its muscle tighten and relax. Making too many of them is the usual cause of cramps. | src/lib/library/periods.js cramps |
+| The pain may begin a day or two before bleeding, or as it starts. Prostaglandin levels are high on the first day, then fall. That is why cramps tend to fade after a few days. | src/lib/library/periods.js cramps |
+| Cramps often begin in the early years of having periods. For many people they ease with age. | src/lib/library/periods.js cramps |
+| Sometimes a condition such as endometriosis or fibroids is the cause. That pain often starts later in life and gets worse over time. | src/lib/library/periods.js cramps |
+| Some pain with a period is common. | src/lib/library/periods.js cramps |
+| Pain that keeps you from your usual day is worth a visit to a clinician. | src/lib/library/periods.js cramps |
+| Heat, movement, and good sleep are simple things to try. | src/lib/library/periods.js cramps |
+| Cramps and PMS are different. PMS often starts a week or two before a period. | src/lib/library/periods.js cramps |
+| Pain that keeps getting worse, or comes when you have no period, should be checked. | src/lib/library/periods.js cramps |
+| Heat on the lower belly | src/lib/library/periods.js cramps |
+| Some evidence | src/lib/library/periods.js cramps |
+| Try a heating pad, a hot water bottle, or a warm bath. Reviews of studies found less pain with heat, but the studies had limits. Wrap a hot water bottle in a towel. Never fall asleep with a heating pad on. | src/lib/library/periods.js cramps |
+| Regular movement | src/lib/library/periods.js cramps |
+| Walking, biking, and swimming are all options. In studies, pain eased over several weeks of regular exercise. | src/lib/library/periods.js cramps |
+| Anti-inflammatory pain relievers | src/lib/library/periods.js cramps |
+| Usual first treatment | src/lib/library/periods.js cramps |
+| Ibuprofen and naproxen lower the amount of prostaglandins your body makes. Do not take them if you have asthma, ulcers or other stomach problems, a bleeding problem, liver disease, or an aspirin allergy. If you are not sure, ask a clinician first. | src/lib/library/periods.js cramps |
+| Ways to relax | src/lib/library/periods.js cramps |
+| Not rated yet | src/lib/library/periods.js cramps |
+| Meditation or yoga can make the pain easier to cope with. | src/lib/library/periods.js cramps |
+| Treatment from a clinician | src/lib/library/periods.js cramps |
+| Ask a clinician | src/lib/library/periods.js cramps |
+| If home care is not enough, options include hormonal birth control and prescription pain relievers. | src/lib/library/periods.js cramps |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have a fever with pelvic pain. | src/lib/library/periods.js cramps |
+| You have sudden or severe pain, especially if your period is more than a week late and you have been sexually active. | src/lib/library/periods.js cramps |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Pain relievers and home care do not help, or pain stops your usual activities. | src/lib/library/periods.js cramps |
+| Your periods become heavier, more painful, or irregular. | src/lib/library/periods.js cramps |
+| You are over 25 and have severe cramps for the first time. | src/lib/library/periods.js cramps |
+| You bleed between periods, or have pain during sex or when you use the bathroom. | src/lib/library/periods.js cramps |
+| Log cramps and flow | src/lib/library/periods.js cramps |
+| Note them today, or add a day you missed. | src/lib/library/periods.js cramps |
+| Cramps by cycle day | src/lib/library/periods.js cramps |
+| Once you have logged two period starts, see if they bunch up on certain days. | src/lib/library/periods.js cramps |
+| Slow breathing | src/lib/library/periods.js cramps |
+| Three minutes. In for 4, out for 6. | src/lib/library/periods.js cramps |
+| Visit report | src/lib/library/periods.js cramps |
+| Take your log to an appointment as a few clear charts. | src/lib/library/periods.js cramps |
+| Menstrual heat wraps | src/lib/shop.js SHOP_ITEMS heat-wrap; src/lib/library/periods.js cramps |
+| Sold by ThermaCare | src/lib/shop.js SHOP_ITEMS heat-wrap, SHOP_PAGE_COPY.soldBy |
+| Period underwear | src/lib/shop.js SHOP_ITEMS period-underwear; src/lib/library/periods.js cramps |
+| Sold by Thinx | src/lib/shop.js SHOP_ITEMS period-underwear, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Dysmenorrhea: Painful Periods (American College of Obstetricians and Gynecologists, reviewed 2022) | src/lib/library/periods.js cramps |
+| Dysmenorrhea: Painful Periods | src/lib/library/periods.js cramps |
+| American College of Obstetricians and Gynecologists, reviewed 2022 | src/lib/library/periods.js cramps |
+| Heat therapy for primary dysmenorrhea (Jo and Lee, Scientific Reports, 2018) | src/lib/library/periods.js cramps |
+| Heat therapy for primary dysmenorrhea | src/lib/library/periods.js cramps |
+| Jo and Lee, Scientific Reports, 2018 | src/lib/library/periods.js cramps |
+| Self-care and lifestyle interventions in primary dysmenorrhea (Armour and others, BMC Complementary and Alternative Medicine, 2019) | src/lib/library/periods.js cramps |
+| Self-care and lifestyle interventions in primary dysmenorrhea | src/lib/library/periods.js cramps |
+| Armour and others, BMC Complementary and Alternative Medicine, 2019 | src/lib/library/periods.js cramps |
+| Exercise interventions for primary dysmenorrhea (Zheng and others, BMC Women's Health, 2024) | src/lib/library/periods.js cramps |
+| Exercise interventions for primary dysmenorrhea | src/lib/library/periods.js cramps |
+| Zheng and others, BMC Women's Health, 2024 | src/lib/library/periods.js cramps |
+| Period Pain (MedlinePlus (U.S. National Library of Medicine), updated 2024) | src/lib/library/periods.js cramps |
+| Period Pain | src/lib/library/periods.js cramps |
+| MedlinePlus (U.S. National Library of Medicine), updated 2024 | src/lib/library/periods.js cramps |
+| Period pain | src/lib/library/periods.js cramps |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js cramps; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Dysmenorrhea (Yale Medicine, 2024) | src/lib/library/periods.js cramps |
+| Dysmenorrhea | src/lib/library/periods.js cramps |
+| Yale Medicine, 2024 | src/lib/library/periods.js cramps |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| PMS and mood | src/lib/library/periods.js pms-and-mood |
+| Heavy periods | src/lib/library/periods.js heavy-periods |
+| Irregular cycles | src/lib/library/periods.js irregular-cycles |
+| Spotting between periods | src/lib/library/periods.js spotting-between-periods |
+| Headaches around your period | src/lib/library/periods.js headaches-around-your-period |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Period cramps · Solia Health Library | src/lib/library/periods.js cramps |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/pms-and-mood/
+
+99 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| PMS and mood | src/lib/library/periods.js pms-and-mood |
+| Why your mood can dip before a period, what may help, and when to ask for support. | src/lib/library/periods.js pms-and-mood |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/periods.js pms-and-mood |
+| Thoughts of hurting yourself? | src/lib/library/periods.js pms-and-mood |
+| See when to get help | src/lib/library/periods.js pms-and-mood |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Many people notice changes in how they feel in the days before a period. Your mood may drop, or you may feel tense, tearful, or quick to anger. Your body can change too, with bloating, sore breasts, or tiredness. | src/lib/library/periods.js pms-and-mood |
+| It is called PMS, short for premenstrual syndrome, when this happens month after month and gets in the way of normal life. The signs show up in the 5 days before a period and end within 4 days after it starts. | src/lib/library/periods.js pms-and-mood |
+| Nobody knows the exact cause. Shifting hormone levels likely play a part, and some people seem to feel those shifts more than others. | src/lib/library/periods.js pms-and-mood |
+| A smaller group, less than 5 in 100, has a severe form called PMDD. It can bring deep sadness, anger, or worry that strains work and relationships. It can be treated. | src/lib/library/periods.js pms-and-mood |
+| Timing is a useful clue. Depression and anxiety can look a lot like PMS, and both can get worse before a period. With depression, low mood is often there all month. | src/lib/library/periods.js pms-and-mood |
+| As many as 3 in 4 women say they have had PMS signs at some point, and most say they are mild. | src/lib/library/periods.js pms-and-mood |
+| The pattern matters more than any single bad day. | src/lib/library/periods.js pms-and-mood |
+| A daily log over 2 to 3 months can help a clinician see what is going on. | src/lib/library/periods.js pms-and-mood |
+| Low mood that stays after your period, or lasts all month, is worth talking about. | src/lib/library/periods.js pms-and-mood |
+| Support exists, and you do not need to wait until things feel unbearable to ask. | src/lib/library/periods.js pms-and-mood |
+| Regular exercise | src/lib/library/periods.js pms-and-mood |
+| Limited evidence | src/lib/library/periods.js pms-and-mood |
+| Walking fast, running, cycling, and swimming all count. Guidelines suggest exercise for PMS, but the studies behind that advice have been weak. The usual advice is to keep it up all month, not only on hard days. | src/lib/library/periods.js pms-and-mood |
+| Steady sleep and time to unwind | src/lib/library/periods.js pms-and-mood |
+| Not rated yet | src/lib/library/periods.js pms-and-mood |
+| Going to bed and getting up at the same times each day may ease moodiness and tiredness. Yoga, meditation, and breathing exercises help some people. | src/lib/library/periods.js pms-and-mood |
+| Food and drink | src/lib/library/periods.js pms-and-mood |
+| Some people feel better with smaller, more frequent meals. Cutting back on caffeine, alcohol, salt, and sugar before a period may help too. | src/lib/library/periods.js pms-and-mood |
+| Vitamins and herbal products | src/lib/library/periods.js pms-and-mood |
+| Calcium, magnesium, and vitamin B6 are often sold for PMS, but there is not much proof that they work. Some products can clash with medicines, so ask a clinician or pharmacist first. | src/lib/library/periods.js pms-and-mood |
+| Treatment from a clinician | src/lib/library/periods.js pms-and-mood |
+| Ask a clinician | src/lib/library/periods.js pms-and-mood |
+| Options include talking therapy called CBT, some hormonal birth control, and medicines also used for depression. Hormonal birth control may not help mood, and for some people it makes mood worse. | src/lib/library/periods.js pms-and-mood |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have thoughts of suicide or of hurting yourself. In the US, call or text 988, the Suicide & Crisis Lifeline. | src/lib/library/periods.js pms-and-mood |
+| You feel you might hurt yourself or someone else, or a life is in danger. Call 911 or your local emergency number. | src/lib/library/periods.js pms-and-mood |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Changes in your daily habits have not helped. | src/lib/library/periods.js pms-and-mood |
+| Your mood or other signs get in the way of work, school, or relationships. | src/lib/library/periods.js pms-and-mood |
+| You feel low or anxious for most of the month, not only before a period. | src/lib/library/periods.js pms-and-mood |
+| Another health problem, such as asthma or migraine, gets worse before your period. | src/lib/library/periods.js pms-and-mood |
+| Log mood, sleep, and energy | src/lib/library/periods.js pms-and-mood |
+| A quick note each day is enough. You can add a day you missed. | src/lib/library/periods.js pms-and-mood |
+| Mood swings by cycle day | src/lib/library/periods.js pms-and-mood |
+| Once you have logged two period starts and enough days, see if they gather before your period. | src/lib/library/periods.js pms-and-mood |
+| Reframe one thought | src/lib/library/periods.js pms-and-mood |
+| Four minutes to look at a worry from another side. | src/lib/library/periods.js pms-and-mood |
+| Visit report | src/lib/library/periods.js pms-and-mood |
+| Show a clinician which days were hard and where they fell in your cycle. | src/lib/library/periods.js pms-and-mood |
+| Premenstrual Syndrome (PMS) (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js pms-and-mood |
+| Premenstrual Syndrome (PMS) | src/lib/library/periods.js pms-and-mood |
+| American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js pms-and-mood |
+| Premenstrual syndrome (PMS) (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js pms-and-mood |
+| Premenstrual syndrome (PMS) | src/lib/library/periods.js pms-and-mood |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js pms-and-mood |
+| PMS (premenstrual syndrome) | src/lib/library/periods.js pms-and-mood |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js pms-and-mood; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Premenstrual dysphoric disorder (PMDD) (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/periods.js pms-and-mood |
+| Premenstrual dysphoric disorder (PMDD) | src/lib/library/periods.js pms-and-mood |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/periods.js pms-and-mood |
+| Exercise for premenstrual syndrome: a systematic review and meta-analysis of randomised controlled trials (Pearce and colleagues, BJGP Open, 2020) | src/lib/library/periods.js pms-and-mood |
+| Exercise for premenstrual syndrome: a systematic review and meta-analysis of randomised controlled trials | src/lib/library/periods.js pms-and-mood |
+| Pearce and colleagues, BJGP Open, 2020 | src/lib/library/periods.js pms-and-mood |
+| Suicide Prevention (National Institute of Mental Health, reviewed 2026) | src/lib/library/periods.js pms-and-mood |
+| Suicide Prevention | src/lib/library/periods.js pms-and-mood |
+| National Institute of Mental Health, reviewed 2026 | src/lib/library/periods.js pms-and-mood |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Period cramps | src/lib/library/periods.js cramps |
+| Heavy periods | src/lib/library/periods.js heavy-periods |
+| Irregular cycles | src/lib/library/periods.js irregular-cycles |
+| Spotting between periods | src/lib/library/periods.js spotting-between-periods |
+| Headaches around your period | src/lib/library/periods.js headaches-around-your-period |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| PMS and mood · Solia Health Library | src/lib/library/periods.js pms-and-mood |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/heavy-periods/
+
+113 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Heavy periods | src/lib/library/periods.js heavy-periods |
+| How to tell if your flow is heavy, what can cause it, and the care that can help. | src/lib/library/periods.js heavy-periods |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/periods.js heavy-periods |
+| Soaking a pad or tampon every hour? | src/lib/library/periods.js heavy-periods |
+| See when to get help | src/lib/library/periods.js heavy-periods |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| It can be hard to know if your period is heavy, since most of us only know our own. Some signs are bleeding for more than 7 days, needing to change a pad or tampon overnight, or passing clots the size of a quarter or bigger. Using two products at once to keep up is another. | src/lib/library/periods.js heavy-periods |
+| Heavy bleeding is common, and about one third of women seek care for it. Being common does not mean you have to put up with it. Treatment can help if it affects your daily life. | src/lib/library/periods.js heavy-periods |
+| Fibroids and polyps, which are growths in the uterus, are two possible causes. Others include not ovulating regularly, thyroid problems, and some medicines, such as blood thinners. The copper IUD can also make bleeding heavier, mostly in the first year. | src/lib/library/periods.js heavy-periods |
+| Sometimes the cause is a bleeding disorder, and clues include easy bruising and frequent nosebleeds. In rare cases, heavy bleeding can be a sign of cancer in the uterus. Sometimes no cause is found. | src/lib/library/periods.js heavy-periods |
+| Losing a lot of blood can leave you low in iron, which is called iron deficiency anemia. It can make you tired, short of breath, or pale. | src/lib/library/periods.js heavy-periods |
+| Bleeding for more than 7 days is a reason to talk with a clinician. | src/lib/library/periods.js heavy-periods |
+| Heavy periods are a very common cause of low iron. | src/lib/library/periods.js heavy-periods |
+| Feeling worn out or short of breath can be linked to blood loss. | src/lib/library/periods.js heavy-periods |
+| Medicine is often tried before any procedure. | src/lib/library/periods.js heavy-periods |
+| Dates, length, and flow from several cycles are useful to bring to a visit. | src/lib/library/periods.js heavy-periods |
+| Anti-inflammatory pain relievers | src/lib/library/periods.js heavy-periods |
+| Some evidence | src/lib/library/periods.js heavy-periods |
+| Ibuprofen may lighten heavy bleeding, though a review found that this type of medicine works less well than some prescribed options. Do not take these if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are pregnant, take blood thinners, or are not sure, ask a clinician first. | src/lib/library/periods.js heavy-periods |
+| A check for low iron | src/lib/library/periods.js heavy-periods |
+| Not rated yet | src/lib/library/periods.js heavy-periods |
+| A blood test can look for anemia. If your iron is low, a clinician can explain how to treat it. Meat, beans, lentils, and dark leafy greens are foods with iron. | src/lib/library/periods.js heavy-periods |
+| Writing down your flow | src/lib/library/periods.js heavy-periods |
+| Note the start date, how many days you bled, and how heavy each day was. This gives a clinician a clearer picture than memory alone. | src/lib/library/periods.js heavy-periods |
+| Treatment from a clinician | src/lib/library/periods.js heavy-periods |
+| Ask a clinician | src/lib/library/periods.js heavy-periods |
+| Options include hormonal birth control, a hormonal IUD, and a prescription medicine that helps blood clot. If medicine does not help enough, there are procedures that treat the cause or the lining of the uterus. | src/lib/library/periods.js heavy-periods |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or feel lightheaded or dizzy. Call 911 or your local emergency number. | src/lib/library/periods.js heavy-periods |
+| A sudden spell of very heavy bleeding starts, even without those signs. It should be treated right away. | src/lib/library/periods.js heavy-periods |
+| You are pregnant, or might be, and you are bleeding. | src/lib/library/periods.js heavy-periods |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Your period lasts more than 7 days, or you pass clots the size of a quarter or bigger. | src/lib/library/periods.js heavy-periods |
+| Heavy bleeding keeps you from work, exercise, or other plans. | src/lib/library/periods.js heavy-periods |
+| You feel tired, weak, or short of breath a lot. | src/lib/library/periods.js heavy-periods |
+| You also have severe pain, or you bleed between periods or after sex. | src/lib/library/periods.js heavy-periods |
+| Your periods have been heavy since they first began, or you bruise or bleed easily. | src/lib/library/periods.js heavy-periods |
+| Log your flow | src/lib/library/periods.js heavy-periods |
+| Pick from Spotting up to Flooding on each day you bleed. | src/lib/library/periods.js heavy-periods |
+| Flow through your period | src/lib/library/periods.js heavy-periods |
+| After a finished cycle, see which days tend to be heaviest. | src/lib/library/periods.js heavy-periods |
+| Add a note | src/lib/library/periods.js heavy-periods |
+| Use the day note for things like clots or how often you changed a pad. | src/lib/library/periods.js heavy-periods |
+| Visit report | src/lib/library/periods.js heavy-periods |
+| Lists your period days and how many were heavy. | src/lib/library/periods.js heavy-periods |
+| Period underwear | src/lib/shop.js SHOP_ITEMS period-underwear; src/lib/library/periods.js heavy-periods |
+| Sold by Thinx | src/lib/shop.js SHOP_ITEMS period-underwear, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Heavy Menstrual Bleeding (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js heavy-periods |
+| Heavy Menstrual Bleeding | src/lib/library/periods.js heavy-periods |
+| American College of Obstetricians and Gynecologists, reviewed 2026 | src/lib/library/periods.js heavy-periods |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js heavy-periods; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js heavy-periods |
+| Period problems | src/lib/library/periods.js heavy-periods |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js heavy-periods |
+| Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js heavy-periods |
+| Abnormal Uterine Bleeding | src/lib/library/periods.js heavy-periods |
+| American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js heavy-periods |
+| Iron deficiency anaemia | src/lib/library/periods.js heavy-periods |
+| Non-steroidal anti-inflammatory drugs for heavy menstrual bleeding (Bofill Rodriguez and colleagues, Cochrane Database of Systematic Reviews, 2019) | src/lib/library/periods.js heavy-periods |
+| Non-steroidal anti-inflammatory drugs for heavy menstrual bleeding | src/lib/library/periods.js heavy-periods |
+| Bofill Rodriguez and colleagues, Cochrane Database of Systematic Reviews, 2019 | src/lib/library/periods.js heavy-periods |
+| Dysmenorrhea: Painful Periods (American College of Obstetricians and Gynecologists, reviewed 2022) | src/lib/library/periods.js heavy-periods |
+| Dysmenorrhea: Painful Periods | src/lib/library/periods.js heavy-periods |
+| American College of Obstetricians and Gynecologists, reviewed 2022 | src/lib/library/periods.js heavy-periods |
+| NSAIDs | src/lib/library/periods.js heavy-periods |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js heavy-periods; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Antifibrinolytics for heavy menstrual bleeding (Bryant-Smith and colleagues, Cochrane Database of Systematic Reviews, 2018) | src/lib/library/periods.js heavy-periods |
+| Antifibrinolytics for heavy menstrual bleeding | src/lib/library/periods.js heavy-periods |
+| Bryant-Smith and colleagues, Cochrane Database of Systematic Reviews, 2018 | src/lib/library/periods.js heavy-periods |
+| Vaginal Bleeding (MedlinePlus, U.S. National Library of Medicine, no page date shown) | src/lib/library/periods.js heavy-periods |
+| Vaginal Bleeding | src/lib/library/periods.js heavy-periods |
+| MedlinePlus, U.S. National Library of Medicine, no page date shown | src/lib/library/periods.js heavy-periods |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js heavy-periods |
+| Ectopic Pregnancy | src/lib/library/periods.js heavy-periods |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Period cramps | src/lib/library/periods.js cramps |
+| PMS and mood | src/lib/library/periods.js pms-and-mood |
+| Irregular cycles | src/lib/library/periods.js irregular-cycles |
+| Spotting between periods | src/lib/library/periods.js spotting-between-periods |
+| Headaches around your period | src/lib/library/periods.js headaches-around-your-period |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Heavy periods · Solia Health Library | src/lib/library/periods.js heavy-periods |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/irregular-cycles/
+
+98 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Irregular cycles | src/lib/library/periods.js irregular-cycles |
+| What counts as irregular, common reasons for it, and when it is worth a check. | src/lib/library/periods.js irregular-cycles |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/periods.js irregular-cycles |
+| Severe pain or very heavy bleeding? | src/lib/library/periods.js irregular-cycles |
+| See when to get help | src/lib/library/periods.js irregular-cycles |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| A cycle is counted from the first day of one period to the first day of the next. Most last between 21 and 35 days. | src/lib/library/periods.js irregular-cycles |
+| Clinicians look more closely when cycles are often outside that range, or when their length shifts by more than 7 to 9 days. Going 3 months or more with no period also counts. A different length now and then is usually not a sign of a problem. | src/lib/library/periods.js irregular-cycles |
+| Cycles often vary in the first years of having periods and again in the years before menopause. Pregnancy and breastfeeding can pause them. Hormonal birth control can change or stop bleeding too. | src/lib/library/periods.js irregular-cycles |
+| Stress, a lot of exercise, and big changes in weight can all play a part. So can eating disorders, some medicines, and health conditions such as PCOS or a thyroid problem. | src/lib/library/periods.js irregular-cycles |
+| Your body may not release an egg in every cycle when periods are irregular. That can make it take longer to get pregnant. Dates in an app are estimates, and estimates are not contraception. | src/lib/library/periods.js irregular-cycles |
+| Cycles that are often shorter than 21 days or longer than 35 days are worth raising with a clinician. | src/lib/library/periods.js irregular-cycles |
+| If a period is late and you could be pregnant, a test is a sensible first step. | src/lib/library/periods.js irregular-cycles |
+| Irregular does not always mean something is wrong. | src/lib/library/periods.js irregular-cycles |
+| Treatment depends on the cause, and it is not always needed. | src/lib/library/periods.js irregular-cycles |
+| Long gaps between periods should not be ignored, because some causes can affect bone health. | src/lib/library/periods.js irregular-cycles |
+| Tracking your start dates | src/lib/library/periods.js irregular-cycles |
+| Not rated yet | src/lib/library/periods.js irregular-cycles |
+| The first day of each period is the most useful thing to write down. A few months of dates can show whether your cycles really are irregular. | src/lib/library/periods.js irregular-cycles |
+| Looking after stress, food, and rest | src/lib/library/periods.js irregular-cycles |
+| Long-lasting stress can upset or stop periods, and easing it can help them return. Eating enough matters too. If food or exercise has started to feel hard to manage, a clinician can point you to the right support. | src/lib/library/periods.js irregular-cycles |
+| Finding the cause | src/lib/library/periods.js irregular-cycles |
+| Ask a clinician | src/lib/library/periods.js irregular-cycles |
+| A clinician may ask about your health, medicines, and habits. Blood tests or an ultrasound are sometimes used. | src/lib/library/periods.js irregular-cycles |
+| Treatment from a clinician | src/lib/library/periods.js irregular-cycles |
+| Some people are offered hormonal birth control to make bleeding more regular. If a thyroid or other hormone problem is behind it, treating that can help. | src/lib/library/periods.js irregular-cycles |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have missed a period and have unusual bleeding with belly or pelvic pain. This needs to be checked as soon as possible. | src/lib/library/periods.js irregular-cycles |
+| You have sudden, severe belly pain, shoulder pain, or weakness, or you faint, and you could be pregnant. Go to an emergency room. | src/lib/library/periods.js irregular-cycles |
+| You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or dizziness. | src/lib/library/periods.js irregular-cycles |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Your cycles used to be steady and have changed. | src/lib/library/periods.js irregular-cycles |
+| You have gone 3 months without a period and are not pregnant or breastfeeding. | src/lib/library/periods.js irregular-cycles |
+| Your cycles are often shorter than 21 days or longer than 35 days. | src/lib/library/periods.js irregular-cycles |
+| You also have new facial hair, tiredness, or very dry or oily skin. | src/lib/library/periods.js irregular-cycles |
+| You are trying to get pregnant and your periods are irregular. | src/lib/library/periods.js irregular-cycles |
+| You are 15 or older and have not had a first period. | src/lib/library/periods.js irregular-cycles |
+| Cycle statistics | src/lib/library/periods.js irregular-cycles |
+| See your typical cycle length and how much it varies. | src/lib/library/periods.js irregular-cycles |
+| Calendar | src/lib/library/periods.js irregular-cycles |
+| Look back at past periods, and see the estimate for the next one when there is enough to go on. | src/lib/library/periods.js irregular-cycles |
+| Period reminder | src/lib/library/periods.js irregular-cycles |
+| An optional heads-up before the first likely day. It is an estimate. | src/lib/library/periods.js irregular-cycles |
+| Visit report | src/lib/library/periods.js irregular-cycles |
+| Lists your recent cycles by start date and length. | src/lib/library/periods.js irregular-cycles |
+| Amenorrhea: Absence of Periods (American College of Obstetricians and Gynecologists, reviewed 2024) | src/lib/library/periods.js irregular-cycles |
+| Amenorrhea: Absence of Periods | src/lib/library/periods.js irregular-cycles |
+| American College of Obstetricians and Gynecologists, reviewed 2024 | src/lib/library/periods.js irregular-cycles |
+| Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js irregular-cycles |
+| Abnormal Uterine Bleeding | src/lib/library/periods.js irregular-cycles |
+| American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js irregular-cycles |
+| Irregular periods | src/lib/library/periods.js irregular-cycles |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js irregular-cycles; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js irregular-cycles |
+| Period problems | src/lib/library/periods.js irregular-cycles |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js irregular-cycles |
+| Vaginal bleeding between periods or after sex | src/lib/library/periods.js irregular-cycles |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js irregular-cycles; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js irregular-cycles |
+| Ectopic Pregnancy | src/lib/library/periods.js irregular-cycles |
+| American College of Obstetricians and Gynecologists, reviewed 2026 | src/lib/library/periods.js irregular-cycles |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Period cramps | src/lib/library/periods.js cramps |
+| PMS and mood | src/lib/library/periods.js pms-and-mood |
+| Heavy periods | src/lib/library/periods.js heavy-periods |
+| Spotting between periods | src/lib/library/periods.js spotting-between-periods |
+| Headaches around your period | src/lib/library/periods.js headaches-around-your-period |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Irregular cycles · Solia Health Library | src/lib/library/periods.js irregular-cycles |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/spotting-between-periods/
+
+96 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Spotting between periods | src/lib/library/periods.js spotting-between-periods |
+| What light bleeding outside your period can mean, and why it is worth a check. | src/lib/library/periods.js spotting-between-periods |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/periods.js spotting-between-periods |
+| Pregnant and bleeding, or in severe pain? | src/lib/library/periods.js spotting-between-periods |
+| See when to get help | src/lib/library/periods.js spotting-between-periods |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Spotting is light bleeding that comes when you are not on your period. It is different from your usual flow. | src/lib/library/periods.js spotting-between-periods |
+| Hormonal birth control is a common reason. Bleeding like this is often called breakthrough bleeding. It usually settles as the body gets used to the change in hormones. | src/lib/library/periods.js spotting-between-periods |
+| Other causes include small growths in the uterus or on the cervix, such as polyps and fibroids, and some infections passed on through sex. Bleeding after sex can also come from vaginal dryness or changes on the cervix. | src/lib/library/periods.js spotting-between-periods |
+| Bleeding outside a period can be linked to pregnancy, including an ectopic pregnancy, which needs urgent care. Less often, it can be a sign of cancer. That is the main reason not to guess at the cause on your own. | src/lib/library/periods.js spotting-between-periods |
+| Spotting is common to see and usually not serious, but it should always be checked. | src/lib/library/periods.js spotting-between-periods |
+| If you could be pregnant, take a test and tell the clinician the result. | src/lib/library/periods.js spotting-between-periods |
+| Bleeding after sex counts, even if it is light. | src/lib/library/periods.js spotting-between-periods |
+| Any bleeding after menopause needs a visit. | src/lib/library/periods.js spotting-between-periods |
+| Note when it happens, because timing helps a clinician work out the cause. | src/lib/library/periods.js spotting-between-periods |
+| Writing down each spot | src/lib/library/periods.js spotting-between-periods |
+| Not rated yet | src/lib/library/periods.js spotting-between-periods |
+| Record the dates, how long it lasted, and how heavy it was. Mention any pain, and whether it came after sex. | src/lib/library/periods.js spotting-between-periods |
+| Checking in about birth control | src/lib/library/periods.js spotting-between-periods |
+| Ask a clinician | src/lib/library/periods.js spotting-between-periods |
+| If spotting began after you started a new method, tell the clinician who prescribed it. Talk with them before you change or stop anything. | src/lib/library/periods.js spotting-between-periods |
+| Simple tests | src/lib/library/periods.js spotting-between-periods |
+| A visit may include a pregnancy test, a test for sexually transmitted infections, and a pelvic exam. Sometimes an ultrasound is needed. | src/lib/library/periods.js spotting-between-periods |
+| Treating the cause | src/lib/library/periods.js spotting-between-periods |
+| What comes next depends on what is found. An infection may need an antibiotic, and some growths can be removed. | src/lib/library/periods.js spotting-between-periods |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You are pregnant, or might be, and you are bleeding. Contact a clinician right away. | src/lib/library/periods.js spotting-between-periods |
+| You have missed a period and have unusual bleeding with pain in your belly or pelvis. | src/lib/library/periods.js spotting-between-periods |
+| You have sudden, severe pain in your belly or pelvis, shoulder pain, or weakness, or you feel faint. Go to an emergency room. | src/lib/library/periods.js spotting-between-periods |
+| You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or dizziness. Call 911 or your local emergency number. | src/lib/library/periods.js spotting-between-periods |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You bleed or spot between periods, even if it is light. | src/lib/library/periods.js spotting-between-periods |
+| You bleed after sex. | src/lib/library/periods.js spotting-between-periods |
+| You bleed at any time after menopause. | src/lib/library/periods.js spotting-between-periods |
+| Your periods have also become heavier or longer. | src/lib/library/periods.js spotting-between-periods |
+| Log spotting | src/lib/library/periods.js spotting-between-periods |
+| Choose Spotting under Flow today. It is kept apart from period days. | src/lib/library/periods.js spotting-between-periods |
+| Your cycle wheel | src/lib/library/periods.js spotting-between-periods |
+| Tap a day to see where spotting falls in this cycle. | src/lib/library/periods.js spotting-between-periods |
+| Add a note | src/lib/library/periods.js spotting-between-periods |
+| Jot down pain, a missed pill, or bleeding after sex. | src/lib/library/periods.js spotting-between-periods |
+| Visit report | src/lib/library/periods.js spotting-between-periods |
+| Counts your spotting days, including those away from a period. | src/lib/library/periods.js spotting-between-periods |
+| Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js spotting-between-periods |
+| Period problems | src/lib/library/periods.js spotting-between-periods |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js spotting-between-periods |
+| Vaginal bleeding between periods or after sex | src/lib/library/periods.js spotting-between-periods |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js spotting-between-periods; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js spotting-between-periods |
+| Abnormal Uterine Bleeding | src/lib/library/periods.js spotting-between-periods |
+| American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js spotting-between-periods |
+| Combined Hormonal Birth Control: Pill, Patch, and Ring (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js spotting-between-periods |
+| Combined Hormonal Birth Control: Pill, Patch, and Ring | src/lib/library/periods.js spotting-between-periods |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js spotting-between-periods |
+| Ectopic Pregnancy | src/lib/library/periods.js spotting-between-periods |
+| American College of Obstetricians and Gynecologists, reviewed 2026 | src/lib/library/periods.js spotting-between-periods |
+| Vaginal Bleeding (MedlinePlus, U.S. National Library of Medicine, no page date shown) | src/lib/library/periods.js spotting-between-periods |
+| Vaginal Bleeding | src/lib/library/periods.js spotting-between-periods |
+| MedlinePlus, U.S. National Library of Medicine, no page date shown | src/lib/library/periods.js spotting-between-periods |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Period cramps | src/lib/library/periods.js cramps |
+| PMS and mood | src/lib/library/periods.js pms-and-mood |
+| Heavy periods | src/lib/library/periods.js heavy-periods |
+| Irregular cycles | src/lib/library/periods.js irregular-cycles |
+| Headaches around your period | src/lib/library/periods.js headaches-around-your-period |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Spotting between periods · Solia Health Library | src/lib/library/periods.js spotting-between-periods |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/headaches-around-your-period/
+
+113 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Headaches around your period | src/lib/library/periods.js headaches-around-your-period |
+| Why headaches can come with your period, ways to ease them, and signs to act on fast. | src/lib/library/periods.js headaches-around-your-period |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/periods.js headaches-around-your-period |
+| Sudden or extremely painful headache? | src/lib/library/periods.js headaches-around-your-period |
+| See when to get help | src/lib/library/periods.js headaches-around-your-period |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| If your head tends to hurt around the same time each month, your cycle may be part of the reason. Headache is one of the physical signs of PMS. It can also be a migraine, which is more than a bad headache. | src/lib/library/periods.js headaches-around-your-period |
+| A migraine often throbs, may be on one side, and can get worse when you move. You might feel sick to your stomach or want to get away from light and sound. | src/lib/library/periods.js headaches-around-your-period |
+| Levels of estrogen and progesterone fall sharply just before a period. That drop may set off a migraine, though the link is not fully clear. Migraine attacks near a period are often longer and stronger than at other times. | src/lib/library/periods.js headaches-around-your-period |
+| Only a small share of people with migraine around their period get it at that time alone. Stress, skipped meals, tiredness, and too much caffeine can be triggers as well. | src/lib/library/periods.js headaches-around-your-period |
+| Some people have warning signs called aura, such as zigzag lines, flashing lights, or tingling. If you do, tell the clinician who handles your birth control, because methods with estrogen are not advised for people who have migraine with aura. Talk with them before you change anything. | src/lib/library/periods.js headaches-around-your-period |
+| Of women who get migraine, about half say it comes around their period. | src/lib/library/periods.js headaches-around-your-period |
+| Taking pain relievers too often can lead to more headaches. | src/lib/library/periods.js headaches-around-your-period |
+| A headache log that includes your period days can help show a link. | src/lib/library/periods.js headaches-around-your-period |
+| Migraine cannot be cured, but it can be treated. | src/lib/library/periods.js headaches-around-your-period |
+| A headache that is sudden and extremely painful is an emergency. | src/lib/library/periods.js headaches-around-your-period |
+| Rest, water, and regular meals | src/lib/library/periods.js headaches-around-your-period |
+| Not rated yet | src/lib/library/periods.js headaches-around-your-period |
+| During a migraine, try lying down in a dark room. Between attacks, drink enough water, eat at regular times, and get plenty of sleep. | src/lib/library/periods.js headaches-around-your-period |
+| Pain relievers you can buy | src/lib/library/periods.js headaches-around-your-period |
+| Acetaminophen and ibuprofen are common choices, and they tend to work best at the first sign of pain. Try not to use them on more than 2 days a week. For ibuprofen and medicines like it: do not take them if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are not sure, or could be pregnant, ask a clinician first. | src/lib/library/periods.js headaches-around-your-period |
+| Relaxation and talking therapy | src/lib/library/periods.js headaches-around-your-period |
+| Limited evidence | src/lib/library/periods.js headaches-around-your-period |
+| A 2025 review found that relaxation training, mindfulness, or a talking therapy called CBT may cut how often migraine comes. The proof was rated low, and it covered migraine in general, not period migraine alone. | src/lib/library/periods.js headaches-around-your-period |
+| Regular exercise | src/lib/library/periods.js headaches-around-your-period |
+| Being active is often suggested for people with migraine. One review found less pain with aerobic exercise, but rated the proof as very low. | src/lib/library/periods.js headaches-around-your-period |
+| Treatment from a clinician | src/lib/library/periods.js headaches-around-your-period |
+| Ask a clinician | src/lib/library/periods.js headaches-around-your-period |
+| There are prescription medicines to treat an attack and others to prevent one. For some people whose migraine follows their cycle, hormone treatment is an option. | src/lib/library/periods.js headaches-around-your-period |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| Your headache came on suddenly and is extremely painful. | src/lib/library/periods.js headaches-around-your-period |
+| You also have weakness or numbness, or trouble with speech, balance, walking, or memory. | src/lib/library/periods.js headaches-around-your-period |
+| You lose your sight, or have blurred or double vision. | src/lib/library/periods.js headaches-around-your-period |
+| You have a seizure, or feel confused or very drowsy. | src/lib/library/periods.js headaches-around-your-period |
+| You also have a very high fever, a stiff neck, or a rash that does not fade when pressed. | src/lib/library/periods.js headaches-around-your-period |
+| You have had a head injury in the last 3 months. | src/lib/library/periods.js headaches-around-your-period |
+| You have a migraine and are pregnant or recently gave birth. | src/lib/library/periods.js headaches-around-your-period |
+| A migraine lasts more than 72 hours, or aura lasts more than an hour. | src/lib/library/periods.js headaches-around-your-period |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You often get migraine before or during your period. | src/lib/library/periods.js headaches-around-your-period |
+| Your headaches are getting worse, lasting longer, or have changed. | src/lib/library/periods.js headaches-around-your-period |
+| What you do at home is not helping, or you need pain relievers more than 2 days a week. | src/lib/library/periods.js headaches-around-your-period |
+| You have aura and use hormonal birth control pills. | src/lib/library/periods.js headaches-around-your-period |
+| Log headaches | src/lib/library/periods.js headaches-around-your-period |
+| Mark the day and how strong it was. A note can hold what came before it. | src/lib/library/periods.js headaches-around-your-period |
+| Headaches by cycle day | src/lib/library/periods.js headaches-around-your-period |
+| Once you have logged two period starts and enough days, see if they gather around certain days. | src/lib/library/periods.js headaches-around-your-period |
+| Short muscle relaxation | src/lib/library/periods.js headaches-around-your-period |
+| Four minutes. Tense, then let go, one area at a time. | src/lib/library/periods.js headaches-around-your-period |
+| Visit report | src/lib/library/periods.js headaches-around-your-period |
+| Shows your headache days next to your cycle. | src/lib/library/periods.js headaches-around-your-period |
+| Premenstrual Syndrome (PMS) (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js headaches-around-your-period |
+| Premenstrual Syndrome (PMS) | src/lib/library/periods.js headaches-around-your-period |
+| American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js headaches-around-your-period |
+| Premenstrual syndrome (PMS) (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js headaches-around-your-period |
+| Premenstrual syndrome (PMS) | src/lib/library/periods.js headaches-around-your-period |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js headaches-around-your-period |
+| Migraine | src/lib/library/periods.js headaches-around-your-period |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js headaches-around-your-period; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Migraine (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js headaches-around-your-period |
+| Combined Hormonal Birth Control: Pill, Patch, and Ring (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js headaches-around-your-period |
+| Combined Hormonal Birth Control: Pill, Patch, and Ring | src/lib/library/periods.js headaches-around-your-period |
+| Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js headaches-around-your-period |
+| Period problems | src/lib/library/periods.js headaches-around-your-period |
+| Headaches | src/lib/library/periods.js headaches-around-your-period |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js headaches-around-your-period; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Dysmenorrhea: Painful Periods (American College of Obstetricians and Gynecologists, reviewed 2022) | src/lib/library/periods.js headaches-around-your-period |
+| Dysmenorrhea: Painful Periods | src/lib/library/periods.js headaches-around-your-period |
+| American College of Obstetricians and Gynecologists, reviewed 2022 | src/lib/library/periods.js headaches-around-your-period |
+| NSAIDs | src/lib/library/periods.js headaches-around-your-period |
+| Behavioral interventions for migraine prevention: A systematic review and meta-analysis (Treadwell and colleagues, Headache, 2025) | src/lib/library/periods.js headaches-around-your-period |
+| Behavioral interventions for migraine prevention: A systematic review and meta-analysis | src/lib/library/periods.js headaches-around-your-period |
+| Treadwell and colleagues, Headache, 2025 | src/lib/library/periods.js headaches-around-your-period |
+| Effects of Different Therapeutic Exercise Modalities on Migraine or Tension-Type Headache: A Systematic Review and Meta-Analysis with a Replicability Analysis (Varangot-Reille and colleagues, The Journal of Pain, 2022) | src/lib/library/periods.js headaches-around-your-period |
+| Effects of Different Therapeutic Exercise Modalities on Migraine or Tension-Type Headache: A Systematic Review and Meta-Analysis with a Replicability Analysis | src/lib/library/periods.js headaches-around-your-period |
+| Varangot-Reille and colleagues, The Journal of Pain, 2022 | src/lib/library/periods.js headaches-around-your-period |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Period cramps | src/lib/library/periods.js cramps |
+| PMS and mood | src/lib/library/periods.js pms-and-mood |
+| Heavy periods | src/lib/library/periods.js heavy-periods |
+| Irregular cycles | src/lib/library/periods.js irregular-cycles |
+| Spotting between periods | src/lib/library/periods.js spotting-between-periods |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Headaches around your period · Solia Health Library | src/lib/library/periods.js headaches-around-your-period |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/fertile-window/
+
+103 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Your fertile window | src/lib/library/ttc.js fertile-window |
+| Which days matter most, why they move, and why any date is an estimate. | src/lib/library/ttc.js fertile-window |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/ttc.js fertile-window |
+| Sudden, severe belly pain? | src/lib/library/ttc.js fertile-window |
+| See when to get help | src/lib/library/ttc.js fertile-window |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Pregnancy can only start around the time an ovary releases an egg. This is called ovulation. Sperm can live in the body for several days, but an egg lasts only about a day. So the days before ovulation matter most. | src/lib/library/ttc.js fertile-window |
+| Specialists count about six fertile days in a cycle. They begin about five days before ovulation and end around the day it happens, or up to a day after. | src/lib/library/ttc.js fertile-window |
+| Ovulation often comes about two weeks before your next period starts. It does not always fall on day 14. If your cycles run shorter or longer than 28 days, your fertile days shift too. | src/lib/library/ttc.js fertile-window |
+| It is hard to know the exact day, even with careful tracking. Any window you see on a calendar is an estimate, and it is not contraception. Many healthy couples need several months, so a cycle without a pregnancy does not mean you missed your chance or did something wrong. | src/lib/library/ttc.js fertile-window |
+| The best days are the ones just before ovulation, not after it. | src/lib/library/ttc.js fertile-window |
+| Counting back from your next period tells you more than counting to day 14. | src/lib/library/ttc.js fertile-window |
+| Clear, slippery, stretchy mucus is a sign that ovulation may be near. | src/lib/library/ttc.js fertile-window |
+| A rise in resting temperature shows up once ovulation has already happened. | src/lib/library/ttc.js fertile-window |
+| An estimate can help you plan, but it cannot rule a day in or out. | src/lib/library/ttc.js fertile-window |
+| Sex every day or every other day in the window | src/lib/library/ttc.js fertile-window |
+| Not rated yet | src/lib/library/ttc.js fertile-window |
+| This is what specialists suggest for the fertile days. You do not need to find one perfect day. If a schedule adds pressure, a looser plan is fine. | src/lib/library/ttc.js fertile-window |
+| Watching cervical mucus | src/lib/library/ttc.js fertile-window |
+| Limited evidence | src/lib/library/ttc.js fertile-window |
+| Look for mucus that turns thin and slippery. Specialists find this one of the more useful signs to check at home, but trials are too few to show that it leads to more births. Some medicines, breastfeeding, and vaginal products can change how it looks. | src/lib/library/ttc.js fertile-window |
+| Taking your resting temperature | src/lib/library/ttc.js fertile-window |
+| Take it each morning before you get up. It can show a pattern over a few cycles, but it is not a good guide by itself. A fever can throw it off. | src/lib/library/ttc.js fertile-window |
+| Adding an ovulation test | src/lib/library/ttc.js fertile-window |
+| Some evidence | src/lib/library/ttc.js fertile-window |
+| A urine test can give a day or two of notice. A 2023 review found that timing sex with these tests probably raises the chance of pregnancy, mostly in people under 40 who had been trying for less than a year. Several of the studies were paid for by test makers. | src/lib/library/ttc.js fertile-window |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. | src/lib/library/ttc.js fertile-window |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You are under 35 and have been trying for a year. | src/lib/library/ttc.js fertile-window |
+| You are 35 or older and have been trying for six months. At 40 or older, talk with a clinician now. | src/lib/library/ttc.js fertile-window |
+| Your periods are very irregular or have stopped. | src/lib/library/ttc.js fertile-window |
+| You have endometriosis, polycystic ovary syndrome (PCOS), or past pelvic surgery. | src/lib/library/ttc.js fertile-window |
+| Fertile days on your calendar | src/lib/library/ttc.js fertile-window |
+| See your estimated window and next period. It is an estimate, not contraception. | src/lib/library/ttc.js fertile-window |
+| Log your fertility signs | src/lib/library/ttc.js fertile-window |
+| Note mucus, an ovulation test, or your temperature. All of it is optional. | src/lib/library/ttc.js fertile-window |
+| Your cycle lengths | src/lib/library/ttc.js fertile-window |
+| Look back at how much your cycles vary. That is why the window can move. | src/lib/library/ttc.js fertile-window |
+| Fertile window reminder | src/lib/library/ttc.js fertile-window |
+| Get a note one to three days before your estimated window. It is off until you turn it on. | src/lib/library/ttc.js fertile-window |
+| Basal body thermometer | src/lib/shop.js SHOP_ITEMS easyhome-bbt; src/lib/library/ttc.js fertile-window |
+| Sold by Easy@Home | src/lib/shop.js SHOP_ITEMS easyhome-bbt, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Periods and fertility in the menstrual cycle | src/lib/library/ttc.js fertile-window |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js fertile-window; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Fertility Awareness-Based Methods of Family Planning (American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026) | src/lib/library/ttc.js fertile-window |
+| Fertility Awareness-Based Methods of Family Planning | src/lib/library/ttc.js fertile-window |
+| American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026 | src/lib/library/ttc.js fertile-window |
+| Trying to Get Pregnant? Here's When to Have Sex. (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025) | src/lib/library/ttc.js fertile-window |
+| Trying to Get Pregnant? Here's When to Have Sex. | src/lib/library/ttc.js fertile-window |
+| American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025 | src/lib/library/ttc.js fertile-window |
+| Timed intercourse for couples trying to conceive (Gibbons and colleagues, Cochrane Database of Systematic Reviews, 2023) | src/lib/library/ttc.js fertile-window |
+| Timed intercourse for couples trying to conceive | src/lib/library/ttc.js fertile-window |
+| Gibbons and colleagues, Cochrane Database of Systematic Reviews, 2023 | src/lib/library/ttc.js fertile-window |
+| Evaluating Infertility (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js fertile-window |
+| Evaluating Infertility | src/lib/library/ttc.js fertile-window |
+| American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js fertile-window |
+| Infertility (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js fertile-window |
+| Infertility | src/lib/library/ttc.js fertile-window |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js fertile-window |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js fertile-window |
+| Ectopic Pregnancy | src/lib/library/ttc.js fertile-window |
+| Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js fertile-window |
+| Bleeding During Pregnancy | src/lib/library/ttc.js fertile-window |
+| American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024 | src/lib/library/ttc.js fertile-window |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Using ovulation tests | src/lib/library/ttc.js using-ovulation-tests |
+| Before you start trying | src/lib/library/ttc.js before-you-start-trying |
+| The wait before a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
+| When to ask for help getting pregnant | src/lib/library/ttc.js help-getting-pregnant |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Your fertile window · Solia Health Library | src/lib/library/ttc.js fertile-window |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/using-ovulation-tests/
+
+115 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Using ovulation tests | src/lib/library/ttc.js using-ovulation-tests |
+| What the strips look for, when to start, and what they cannot tell you. | src/lib/library/ttc.js using-ovulation-tests |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/ttc.js using-ovulation-tests |
+| Sudden, severe belly pain? | src/lib/library/ttc.js using-ovulation-tests |
+| See when to get help | src/lib/library/ttc.js using-ovulation-tests |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Ovulation tests check your urine for luteinizing hormone, or LH. A sharp rise in LH tells an ovary to release an egg. | src/lib/library/ttc.js using-ovulation-tests |
+| A positive test means the rise was found. Ovulation often follows within about one to two days. That makes the day of the result, and the day or so after, a useful time for sex. | src/lib/library/ttc.js using-ovulation-tests |
+| A positive result does not prove that an egg was released. Now and then a test is positive when ovulation is not coming. PCOS can cause this, because LH may already be high. | src/lib/library/ttc.js using-ovulation-tests |
+| Home tests do not work well for everyone, and results are not always right. If your periods are very irregular, predicting ovulation at home may not be worth the effort. A clinician can look into why they are irregular. | src/lib/library/ttc.js using-ovulation-tests |
+| These tests are optional. If they make you more anxious, it is fine to stop using them. | src/lib/library/ttc.js using-ovulation-tests |
+| The test looks for a hormone rise, not for the egg itself. | src/lib/library/ttc.js using-ovulation-tests |
+| Ovulation often comes within one to two days of a positive result. | src/lib/library/ttc.js using-ovulation-tests |
+| Home results are not always right. | src/lib/library/ttc.js using-ovulation-tests |
+| Very irregular cycles make home tests much less useful. | src/lib/library/ttc.js using-ovulation-tests |
+| Sex up to five days before ovulation can lead to pregnancy, so a negative test does not rule pregnancy out. | src/lib/library/ttc.js using-ovulation-tests |
+| Timing sex with test results | src/lib/library/ttc.js using-ovulation-tests |
+| Some evidence | src/lib/library/ttc.js using-ovulation-tests |
+| A 2023 review of trials found this probably raises the chance of pregnancy and birth compared with no ovulation prediction. The finding fits best for people under 40 who have tried for less than a year. Test makers paid for several of the trials, so read it with care. | src/lib/library/ttc.js using-ovulation-tests |
+| Working out when to start | src/lib/library/ttc.js using-ovulation-tests |
+| Not rated yet | src/lib/library/ttc.js using-ovulation-tests |
+| Ovulation often comes about two weeks before the next period, so your usual cycle length is a helpful guide. If your cycles vary a lot, ask a clinician before you spend money on tests. | src/lib/library/ttc.js using-ovulation-tests |
+| Following your kit closely | src/lib/library/ttc.js using-ovulation-tests |
+| Use the instructions that come with your test. Your cycle pattern and your mucus can add to what the test tells you. | src/lib/library/ttc.js using-ovulation-tests |
+| Checking what else can change a result | src/lib/library/ttc.js using-ovulation-tests |
+| Ask a clinician | src/lib/library/ttc.js using-ovulation-tests |
+| Some medicines and supplements may affect an LH test, so tell a clinician everything you take. Do not stop a prescribed medicine to get a clearer test. Ask a clinician first. | src/lib/library/ttc.js using-ovulation-tests |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. | src/lib/library/ttc.js using-ovulation-tests |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You are under 35 and have been trying for a year. | src/lib/library/ttc.js using-ovulation-tests |
+| You are 35 or older and have been trying for six months. At 40 or older, talk with a clinician now. | src/lib/library/ttc.js using-ovulation-tests |
+| Your periods are very irregular or have stopped. | src/lib/library/ttc.js using-ovulation-tests |
+| You have PCOS and your results are confusing. | src/lib/library/ttc.js using-ovulation-tests |
+| Log your test | src/lib/library/ttc.js using-ovulation-tests |
+| Mark it negative or positive on the day you took it. | src/lib/library/ttc.js using-ovulation-tests |
+| See positives on your calendar | src/lib/library/ttc.js using-ovulation-tests |
+| A positive test shows on its day, next to your estimated fertile days. | src/lib/library/ttc.js using-ovulation-tests |
+| Fertility signs this cycle | src/lib/library/ttc.js using-ovulation-tests |
+| Your tests, mucus, and temperature in one short list. | src/lib/library/ttc.js using-ovulation-tests |
+| Ovulation (LH) test strips | src/lib/shop.js SHOP_ITEMS easyhome-lh; src/lib/library/ttc.js using-ovulation-tests |
+| Sold by Easy@Home | src/lib/shop.js SHOP_ITEMS easyhome-lh, SHOP_PAGE_COPY.soldBy |
+| Digital Ovulation Test | src/lib/shop.js SHOP_ITEMS clearblue-ovulation; src/lib/library/ttc.js using-ovulation-tests |
+| Sold by Clearblue | src/lib/shop.js SHOP_ITEMS clearblue-ovulation, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Luteinizing Hormone (LH) Levels Test (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/ttc.js using-ovulation-tests |
+| Luteinizing Hormone (LH) Levels Test | src/lib/library/ttc.js using-ovulation-tests |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/ttc.js using-ovulation-tests |
+| Evaluating Infertility (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js using-ovulation-tests |
+| Evaluating Infertility | src/lib/library/ttc.js using-ovulation-tests |
+| American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js using-ovulation-tests |
+| Timed intercourse for couples trying to conceive (Gibbons and colleagues, Cochrane Database of Systematic Reviews, 2023) | src/lib/library/ttc.js using-ovulation-tests |
+| Timed intercourse for couples trying to conceive | src/lib/library/ttc.js using-ovulation-tests |
+| Gibbons and colleagues, Cochrane Database of Systematic Reviews, 2023 | src/lib/library/ttc.js using-ovulation-tests |
+| Detection of ovulation, a review of currently available methods (Su and colleagues, Bioengineering & Translational Medicine, 2017) | src/lib/library/ttc.js using-ovulation-tests |
+| Detection of ovulation, a review of currently available methods | src/lib/library/ttc.js using-ovulation-tests |
+| Su and colleagues, Bioengineering & Translational Medicine, 2017 | src/lib/library/ttc.js using-ovulation-tests |
+| Trying to Get Pregnant? Here's When to Have Sex. (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025) | src/lib/library/ttc.js using-ovulation-tests |
+| Trying to Get Pregnant? Here's When to Have Sex. | src/lib/library/ttc.js using-ovulation-tests |
+| American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025 | src/lib/library/ttc.js using-ovulation-tests |
+| Fertility Awareness-Based Methods of Family Planning (American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026) | src/lib/library/ttc.js using-ovulation-tests |
+| Fertility Awareness-Based Methods of Family Planning | src/lib/library/ttc.js using-ovulation-tests |
+| American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026 | src/lib/library/ttc.js using-ovulation-tests |
+| Periods and fertility in the menstrual cycle | src/lib/library/ttc.js using-ovulation-tests |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js using-ovulation-tests; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js using-ovulation-tests |
+| Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js using-ovulation-tests |
+| American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js using-ovulation-tests |
+| Trying to get pregnant | src/lib/library/ttc.js using-ovulation-tests |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js using-ovulation-tests; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Infertility (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js using-ovulation-tests |
+| Infertility | src/lib/library/ttc.js using-ovulation-tests |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js using-ovulation-tests |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js using-ovulation-tests |
+| Ectopic Pregnancy | src/lib/library/ttc.js using-ovulation-tests |
+| Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js using-ovulation-tests |
+| Bleeding During Pregnancy | src/lib/library/ttc.js using-ovulation-tests |
+| American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024 | src/lib/library/ttc.js using-ovulation-tests |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Your fertile window | src/lib/library/ttc.js fertile-window |
+| Before you start trying | src/lib/library/ttc.js before-you-start-trying |
+| The wait before a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
+| When to ask for help getting pregnant | src/lib/library/ttc.js help-getting-pregnant |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Using ovulation tests · Solia Health Library | src/lib/library/ttc.js using-ovulation-tests |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/before-you-start-trying/
+
+114 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Before you start trying | src/lib/library/ttc.js before-you-start-trying |
+| What to sort out ahead of time, and what to bring to a clinician. | src/lib/library/ttc.js before-you-start-trying |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/ttc.js before-you-start-trying |
+| Severe pain, or thoughts of suicide? | src/lib/library/ttc.js before-you-start-trying |
+| See when to get help | src/lib/library/ttc.js before-you-start-trying |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| A baby's main organs form in the first eight weeks of pregnancy. Many people do not know they are pregnant for part of that time. That is why some steps are best taken before you start trying. | src/lib/library/ttc.js before-you-start-trying |
+| A visit before pregnancy is a good first step. You can go over your health, your family history, your medicines, and any past pregnancies. You can go even if you feel well. | src/lib/library/ttc.js before-you-start-trying |
+| Specialist groups advise folic acid for anyone who is planning a pregnancy, starting before it begins. It lowers the risk of serious problems with a baby's brain and spine. The right amount is not the same for everyone, so ask a clinician what fits you. | src/lib/library/ttc.js before-you-start-trying |
+| Partners matter here too. Smoking, alcohol, and drugs can affect sperm. | src/lib/library/ttc.js before-you-start-trying |
+| Nobody starts from perfect health. If you are already trying, or already pregnant, you can still talk these steps over with a clinician. | src/lib/library/ttc.js before-you-start-trying |
+| Some steps work best when they start before pregnancy. | src/lib/library/ttc.js before-you-start-trying |
+| Folic acid is advised before pregnancy as well as early in it. | src/lib/library/ttc.js before-you-start-trying |
+| Keep taking prescribed medicines until you have talked with a clinician. | src/lib/library/ttc.js before-you-start-trying |
+| Some vaccines cannot be given in pregnancy, so check yours now. | src/lib/library/ttc.js before-you-start-trying |
+| A long-term condition does not rule out a healthy pregnancy, but planning ahead helps. | src/lib/library/ttc.js before-you-start-trying |
+| Folic acid | src/lib/library/ttc.js before-you-start-trying |
+| Good evidence | src/lib/library/ttc.js before-you-start-trying |
+| A US expert panel gives this its strongest rating for people who plan to become pregnant or could. Ask a clinician how much is right for you. Some people need a different amount, such as those who have had a pregnancy affected by a brain or spine defect, or who take certain medicines. | src/lib/library/ttc.js before-you-start-trying |
+| A visit before pregnancy | src/lib/library/ttc.js before-you-start-trying |
+| Not rated yet | src/lib/library/ttc.js before-you-start-trying |
+| Bring every medicine, vitamin, and herbal product you use, in its package. Ask which ones are fine to use while trying, and whether any should be changed. | src/lib/library/ttc.js before-you-start-trying |
+| Checking your vaccines | src/lib/library/ttc.js before-you-start-trying |
+| Ask if you are up to date, including for measles, mumps, and rubella. It is best to catch up before pregnancy, because some vaccines have to wait until after it. | src/lib/library/ttc.js before-you-start-trying |
+| Support to stop smoking, alcohol, or drugs | src/lib/library/ttc.js before-you-start-trying |
+| Specialists advise stopping these before pregnancy. It can be hard to do alone. A clinician can help you find support without judgment. | src/lib/library/ttc.js before-you-start-trying |
+| Food and movement that suit you | src/lib/library/ttc.js before-you-start-trying |
+| Balanced meals and regular activity support your health before pregnancy. If you have concerns about weight in either direction, a clinician can talk through what fits you. | src/lib/library/ttc.js before-you-start-trying |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. | src/lib/library/ttc.js before-you-start-trying |
+| You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. | src/lib/library/ttc.js before-you-start-trying |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You have a long-term condition such as diabetes, high blood pressure, epilepsy, or an eating disorder. | src/lib/library/ttc.js before-you-start-trying |
+| You or your partner take any medicine, supplement, or herbal product. | src/lib/library/ttc.js before-you-start-trying |
+| You had a problem in a past pregnancy, or two or more miscarriages. | src/lib/library/ttc.js before-you-start-trying |
+| You or your partner may have a sexually transmitted infection. | src/lib/library/ttc.js before-you-start-trying |
+| You want help to stop smoking, drinking, or using drugs, or you do not feel safe with your partner. | src/lib/library/ttc.js before-you-start-trying |
+| Add your visit | src/lib/library/ttc.js before-you-start-trying |
+| Save the date of your checkup under Appointments. | src/lib/library/ttc.js before-you-start-trying |
+| Questions for my visit | src/lib/library/ttc.js before-you-start-trying |
+| Write your questions down now so they are ready on the day. | src/lib/library/ttc.js before-you-start-trying |
+| What I'm trying | src/lib/library/ttc.js before-you-start-trying |
+| Keep a list of the medicines, vitamins, and habits you want to talk about. | src/lib/library/ttc.js before-you-start-trying |
+| Log your period starts | src/lib/library/ttc.js before-you-start-trying |
+| A few cycles on record gives you something clear to share. | src/lib/library/ttc.js before-you-start-trying |
+| Prenatal multivitamin with folic acid | src/lib/shop.js SHOP_ITEMS prenatal; src/lib/library/ttc.js before-you-start-trying |
+| Sold by Nature Made | src/lib/shop.js SHOP_ITEMS prenatal, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js before-you-start-trying |
+| Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js before-you-start-trying |
+| American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js before-you-start-trying |
+| Folic acid (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js before-you-start-trying |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js before-you-start-trying |
+| Preconception Care (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/ttc.js before-you-start-trying |
+| Preconception Care | src/lib/library/ttc.js before-you-start-trying |
+| MedlinePlus, U.S. National Library of Medicine, updated 2024 | src/lib/library/ttc.js before-you-start-trying |
+| Infertility (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js before-you-start-trying |
+| Infertility | src/lib/library/ttc.js before-you-start-trying |
+| Folic Acid Supplementation to Prevent Neural Tube Defects: Reaffirmation Recommendation Statement (US Preventive Services Task Force, JAMA, 2023) | src/lib/library/ttc.js before-you-start-trying |
+| Folic Acid Supplementation to Prevent Neural Tube Defects: Reaffirmation Recommendation Statement | src/lib/library/ttc.js before-you-start-trying |
+| US Preventive Services Task Force, JAMA, 2023 | src/lib/library/ttc.js before-you-start-trying |
+| Evaluating Infertility (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js before-you-start-trying |
+| Evaluating Infertility | src/lib/library/ttc.js before-you-start-trying |
+| American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js before-you-start-trying |
+| Trying to get pregnant | src/lib/library/ttc.js before-you-start-trying |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js before-you-start-trying; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Repeated Miscarriages (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026) | src/lib/library/ttc.js before-you-start-trying |
+| Repeated Miscarriages | src/lib/library/ttc.js before-you-start-trying |
+| American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026 | src/lib/library/ttc.js before-you-start-trying |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js before-you-start-trying |
+| Ectopic Pregnancy | src/lib/library/ttc.js before-you-start-trying |
+| Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js before-you-start-trying |
+| Bleeding During Pregnancy | src/lib/library/ttc.js before-you-start-trying |
+| American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024 | src/lib/library/ttc.js before-you-start-trying |
+| Caring for Your Mental Health (National Institute of Mental Health, reviewed 2026) | src/lib/library/ttc.js before-you-start-trying |
+| Caring for Your Mental Health | src/lib/library/ttc.js before-you-start-trying |
+| National Institute of Mental Health, reviewed 2026 | src/lib/library/ttc.js before-you-start-trying |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Your fertile window | src/lib/library/ttc.js fertile-window |
+| Using ovulation tests | src/lib/library/ttc.js using-ovulation-tests |
+| The wait before a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
+| When to ask for help getting pregnant | src/lib/library/ttc.js help-getting-pregnant |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Before you start trying · Solia Health Library | src/lib/library/ttc.js before-you-start-trying |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/wait-before-pregnancy-test/
+
+119 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| The wait before a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
+| When a test can give a clear answer, and how to look after yourself until then. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/ttc.js wait-before-pregnancy-test |
+| Severe pain or heavy bleeding? | src/lib/library/ttc.js wait-before-pregnancy-test |
+| See when to get help | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| After ovulation, it takes about 10 to 16 days for a period to come. Waiting to find out can stir up a lot of feelings. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Home tests look for a hormone called hCG. Your body starts to make it after a fertilized egg attaches to the uterus, and the level climbs day by day. Test too soon and there may not be enough to find, even if you are pregnant. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test at least 21 days after you last had sex without protection. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Symptoms cannot settle the question. Sore breasts and bloating can come before a period, and they can also come early in pregnancy. Light spotting can happen in early pregnancy too, but it is not proof either way. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| A positive home test is usually right. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| A negative test is less certain, above all when it is taken early. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Feeling different, or feeling nothing, does not tell you the result. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Fertility medicines can affect a test, so ask your clinic when to test. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| If the test is negative, it is not because of something you did while you waited. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Choosing a test day ahead of time | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Not rated yet | src/lib/library/ttc.js wait-before-pregnancy-test |
+| The day your period is due is a sensible earliest date, and a week later is clearer. If you test before then, plan to test again. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Following the test steps | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Check the date on the box, use a timer, and look for the control line that shows the test worked. First morning urine often has more hCG. Avoid drinking a lot right before you test. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Support for worry | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Limited evidence | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Talking therapies eased anxiety in studies of people with infertility, but results were mixed overall. One small program of phone messages gave people in fertility treatment some distraction and relief while they waited. It did not clearly lower their anxiety. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Asking about medicines | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Ask a clinician | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Keep taking what you are prescribed unless a clinician tells you to change it. Before you take something new, ask if it is fine when you might be pregnant. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| You have heavy bleeding, or bleeding with cramps or pain, after a positive test. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Your test is positive. Early care matters, and a clinician can confirm the result. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| You have had two negative tests, and your period has not come or you still think you are pregnant. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| You have light bleeding after a positive test. Call a clinician, even though it is often not serious. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Distress has lasted two weeks or more, or makes daily life hard. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Log your test result | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Mark it negative or positive. Nothing else in the app changes by itself. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Check your estimated period date | src/lib/library/ttc.js wait-before-pregnancy-test |
+| See the range of days when your next period may start. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| 5-4-3-2-1 grounding | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Two minutes. Name what you notice with each sense. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Three-minute pause | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Breath, body, then the room around you. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Early Result pregnancy test | src/lib/shop.js SHOP_ITEMS pregnancy-test; src/lib/library/ttc.js wait-before-pregnancy-test |
+| Sold by First Response | src/lib/shop.js SHOP_ITEMS pregnancy-test, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Periods and fertility in the menstrual cycle | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Knowing if you are pregnant (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Knowing if you are pregnant | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Pregnancy Test (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Pregnancy Test | src/lib/library/ttc.js wait-before-pregnancy-test |
+| MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Doing a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2022. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Premenstrual Syndrome (PMS) (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Premenstrual Syndrome (PMS) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Bleeding During Pregnancy | src/lib/library/ttc.js wait-before-pregnancy-test |
+| American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| The efficacy of psychological interventions for infertile women (Systematic review and meta-analysis, listed in PubMed, 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| The efficacy of psychological interventions for infertile women | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Systematic review and meta-analysis, listed in PubMed, 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Smartphone-supported Positive Adjustment Coping Intervention (PACI) for couples undergoing fertility treatment (Randomized controlled trial, listed in PubMed, 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Smartphone-supported Positive Adjustment Coping Intervention (PACI) for couples undergoing fertility treatment | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Randomized controlled trial, listed in PubMed, 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js wait-before-pregnancy-test |
+| American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Trying to get pregnant | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Early Pregnancy Loss (American College of Obstetricians and Gynecologists, updated 2024, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Early Pregnancy Loss | src/lib/library/ttc.js wait-before-pregnancy-test |
+| American College of Obstetricians and Gynecologists, updated 2024, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Caring for Your Mental Health (National Institute of Mental Health, reviewed 2026) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Caring for Your Mental Health | src/lib/library/ttc.js wait-before-pregnancy-test |
+| National Institute of Mental Health, reviewed 2026 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Ectopic Pregnancy | src/lib/library/ttc.js wait-before-pregnancy-test |
+| American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Your fertile window | src/lib/library/ttc.js fertile-window |
+| Using ovulation tests | src/lib/library/ttc.js using-ovulation-tests |
+| Before you start trying | src/lib/library/ttc.js before-you-start-trying |
+| When to ask for help getting pregnant | src/lib/library/ttc.js help-getting-pregnant |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| The wait before a pregnancy test · Solia Health Library | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/help-getting-pregnant/
+
+119 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| When to ask for help getting pregnant | src/lib/library/ttc.js help-getting-pregnant |
+| How long to wait, when not to wait, and what a first visit is like. | src/lib/library/ttc.js help-getting-pregnant |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/ttc.js help-getting-pregnant |
+| Severe pain, or thoughts of suicide? | src/lib/library/ttc.js help-getting-pregnant |
+| See when to get help | src/lib/library/ttc.js help-getting-pregnant |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Trouble getting pregnant is common. In the US, about 1 in 10 women ages 15 to 44 has difficulty getting pregnant or staying pregnant. | src/lib/library/ttc.js help-getting-pregnant |
+| Under 35, the usual advice is to see a clinician after a year of regular sex without birth control. From 35, it is six months. At 40 or older, ask right away. | src/lib/library/ttc.js help-getting-pregnant |
+| You do not have to wait that long if something already points to a problem. Irregular or missing periods, endometriosis, PCOS, and past pelvic infection are all good reasons to go early. | src/lib/library/ttc.js help-getting-pregnant |
+| The cause can lie with either partner, with both, or with no clear reason at all. Common causes are trouble releasing an egg and problems with sperm. It is not a sign that you did something wrong. | src/lib/library/ttc.js help-getting-pregnant |
+| A first visit is mostly questions and an exam. Tests may include blood work, an ultrasound, and a semen test, and they can often be done within a few cycles. | src/lib/library/ttc.js help-getting-pregnant |
+| Asking for help is a check, not a promise to start treatment. | src/lib/library/ttc.js help-getting-pregnant |
+| Age changes the timing: a year under 35, six months from 35, and now from 40. | src/lib/library/ttc.js help-getting-pregnant |
+| Both partners should be checked, not just one. | src/lib/library/ttc.js help-getting-pregnant |
+| Sometimes no cause is found, and treatment may still be possible. | src/lib/library/ttc.js help-getting-pregnant |
+| If sex is difficult or not possible for you, you can ask for help from the start. | src/lib/library/ttc.js help-getting-pregnant |
+| Bringing your cycle record | src/lib/library/ttc.js help-getting-pregnant |
+| Not rated yet | src/lib/library/ttc.js help-getting-pregnant |
+| You may be asked about your periods, how long you have been trying, and past pregnancies. Dates on paper are easier than memory. List your medicines and herbal products too. | src/lib/library/ttc.js help-getting-pregnant |
+| Getting checked together | src/lib/library/ttc.js help-getting-pregnant |
+| If you have a partner, go together if you can. A semen test is a common early step. | src/lib/library/ttc.js help-getting-pregnant |
+| Treatment choices | src/lib/library/ttc.js help-getting-pregnant |
+| Ask a clinician | src/lib/library/ttc.js help-getting-pregnant |
+| What is offered depends on the cause, your age, and how long you have been trying. Options include medicines that help an egg release, surgery, insemination, and in vitro fertilization (IVF). No treatment is sure to work, so ask about risks, costs, and likely results for you. | src/lib/library/ttc.js help-getting-pregnant |
+| Emotional support | src/lib/library/ttc.js help-getting-pregnant |
+| Limited evidence | src/lib/library/ttc.js help-getting-pregnant |
+| Fertility problems can be stressful for you and your partner. In a 2025 review, talking therapies eased anxiety and low mood in people with infertility, though results were mixed overall. Counseling or a support group may help you cope. | src/lib/library/ttc.js help-getting-pregnant |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. | src/lib/library/ttc.js help-getting-pregnant |
+| You are having fertility treatment and have low belly pain on one side, swelling anywhere in your body, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly. | src/lib/library/ttc.js help-getting-pregnant |
+| You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. | src/lib/library/ttc.js help-getting-pregnant |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You are under 35 and have been trying for a year. | src/lib/library/ttc.js help-getting-pregnant |
+| You are 35 or older and have been trying for six months, or you are 40 or older and want to be pregnant. | src/lib/library/ttc.js help-getting-pregnant |
+| Your periods are irregular, very painful, or have stopped. | src/lib/library/ttc.js help-getting-pregnant |
+| You or your partner have a condition or past treatment that can affect fertility, such as endometriosis, PCOS, pelvic infection, a low sperm count, or cancer treatment. | src/lib/library/ttc.js help-getting-pregnant |
+| You have had two or more miscarriages. | src/lib/library/ttc.js help-getting-pregnant |
+| You are having fertility treatment and have belly pain with bloating, vomiting, or vaginal bleeding, or you feel faint. Contact your fertility clinic as soon as possible. | src/lib/library/ttc.js help-getting-pregnant |
+| Visit report | src/lib/library/ttc.js help-getting-pregnant |
+| Take your cycle dates and logged symptoms to the visit as a few clear pages. | src/lib/library/ttc.js help-getting-pregnant |
+| Your cycle lengths | src/lib/library/ttc.js help-getting-pregnant |
+| See how long your recent cycles were and how much they varied. | src/lib/library/ttc.js help-getting-pregnant |
+| Questions for my visit | src/lib/library/ttc.js help-getting-pregnant |
+| Save what you want to ask, such as which tests come first. | src/lib/library/ttc.js help-getting-pregnant |
+| Slow breathing | src/lib/library/ttc.js help-getting-pregnant |
+| Three minutes. In for 4, out for 6. | src/lib/library/ttc.js help-getting-pregnant |
+| Infertility (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js help-getting-pregnant |
+| Infertility | src/lib/library/ttc.js help-getting-pregnant |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js help-getting-pregnant |
+| Trying to Get Pregnant? Here's When to Have Sex. (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025) | src/lib/library/ttc.js help-getting-pregnant |
+| Trying to Get Pregnant? Here's When to Have Sex. | src/lib/library/ttc.js help-getting-pregnant |
+| American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025 | src/lib/library/ttc.js help-getting-pregnant |
+| Evaluating Infertility (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
+| Evaluating Infertility | src/lib/library/ttc.js help-getting-pregnant |
+| American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js help-getting-pregnant |
+| Infertility (health topic) (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/ttc.js help-getting-pregnant |
+| Infertility (health topic) | src/lib/library/ttc.js help-getting-pregnant |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/ttc.js help-getting-pregnant |
+| Treating Infertility (American College of Obstetricians and Gynecologists, published 2019, reviewed 2024) | src/lib/library/ttc.js help-getting-pregnant |
+| Treating Infertility | src/lib/library/ttc.js help-getting-pregnant |
+| American College of Obstetricians and Gynecologists, published 2019, reviewed 2024 | src/lib/library/ttc.js help-getting-pregnant |
+| Trying to get pregnant | src/lib/library/ttc.js help-getting-pregnant |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js help-getting-pregnant; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js help-getting-pregnant |
+| Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js help-getting-pregnant |
+| American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js help-getting-pregnant |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js help-getting-pregnant; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| The efficacy of psychological interventions for infertile women (Systematic review and meta-analysis, listed in PubMed, 2025) | src/lib/library/ttc.js help-getting-pregnant |
+| The efficacy of psychological interventions for infertile women | src/lib/library/ttc.js help-getting-pregnant |
+| Systematic review and meta-analysis, listed in PubMed, 2025 | src/lib/library/ttc.js help-getting-pregnant |
+| Repeated Miscarriages (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
+| Repeated Miscarriages | src/lib/library/ttc.js help-getting-pregnant |
+| American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026 | src/lib/library/ttc.js help-getting-pregnant |
+| IVF | src/lib/library/ttc.js help-getting-pregnant |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/ttc.js help-getting-pregnant; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
+| Ectopic Pregnancy | src/lib/library/ttc.js help-getting-pregnant |
+| Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js help-getting-pregnant |
+| Bleeding During Pregnancy | src/lib/library/ttc.js help-getting-pregnant |
+| American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024 | src/lib/library/ttc.js help-getting-pregnant |
+| Caring for Your Mental Health (National Institute of Mental Health, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
+| Caring for Your Mental Health | src/lib/library/ttc.js help-getting-pregnant |
+| National Institute of Mental Health, reviewed 2026 | src/lib/library/ttc.js help-getting-pregnant |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Your fertile window | src/lib/library/ttc.js fertile-window |
+| Using ovulation tests | src/lib/library/ttc.js using-ovulation-tests |
+| Before you start trying | src/lib/library/ttc.js before-you-start-trying |
+| The wait before a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| When to ask for help getting pregnant · Solia Health Library | src/lib/library/ttc.js help-getting-pregnant |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/morning-sickness/
+
+129 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Morning sickness | src/lib/library/preg.js morning-sickness |
+| Why nausea comes at any hour, what may ease it, and when vomiting needs care fast. | src/lib/library/preg.js morning-sickness |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/preg.js morning-sickness |
+| Cannot keep fluids down? | src/lib/library/preg.js morning-sickness |
+| See when to get help | src/lib/library/preg.js morning-sickness |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| The name is misleading. Nausea and vomiting in pregnancy can come in the morning, at night, or all day. It is very common in the early weeks. | src/lib/library/preg.js morning-sickness |
+| It usually starts before week 9. Many people feel better by about week 14, and most by week 16 to 20. For a few, it lasts longer or never fully lifts until birth. | src/lib/library/preg.js morning-sickness |
+| Changing hormones are thought to play a part. It is more likely if you are carrying twins, had it badly before, get motion sick, or have migraines. It does not mean your baby is sick. | src/lib/library/preg.js morning-sickness |
+| Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care. It is not caused by anything you did. | src/lib/library/preg.js morning-sickness |
+| Nausea in pregnancy can come at any time of day. | src/lib/library/preg.js morning-sickness |
+| Mild sickness usually does not harm the baby. | src/lib/library/preg.js morning-sickness |
+| Ask for help early, because treatment can stop it from getting worse. | src/lib/library/preg.js morning-sickness |
+| Nausea that first starts after week 9 should be checked, as it may have another cause. | src/lib/library/preg.js morning-sickness |
+| Not being able to keep fluids down needs a call right away. | src/lib/library/preg.js morning-sickness |
+| Small, plain meals | src/lib/library/preg.js morning-sickness |
+| Not rated yet | src/lib/library/preg.js morning-sickness |
+| An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. Cold food may be easier if the smell of cooking bothers you. | src/lib/library/preg.js morning-sickness |
+| Small sips, often | src/lib/library/preg.js morning-sickness |
+| Sip water through the day. Running low on fluids can make nausea worse. | src/lib/library/preg.js morning-sickness |
+| Rest and fewer triggers | src/lib/library/preg.js morning-sickness |
+| Being tired can make nausea worse, so rest when you can. Stay away from smells that set it off, and let someone else take out the trash. | src/lib/library/preg.js morning-sickness |
+| Wrist pressure | src/lib/library/preg.js morning-sickness |
+| Limited evidence | src/lib/library/preg.js morning-sickness |
+| Some people press on the inner wrist or wear a wristband made for nausea. There is some evidence that it eases symptoms. | src/lib/library/preg.js morning-sickness |
+| Treatment in pregnancy | src/lib/library/preg.js morning-sickness |
+| Ask a clinician | src/lib/library/preg.js morning-sickness |
+| If food and rest are not enough, a clinician can talk through medicines used for nausea in pregnancy. Ask before you take anything, including vitamins, ginger products, and herbal remedies. | src/lib/library/preg.js morning-sickness |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have not passed urine in 8 hours, your urine is very dark, or you have kept no food down for 24 hours. | src/lib/library/preg.js morning-sickness |
+| Your heart is racing or pounding, or you are dizzy or faint when you stand. | src/lib/library/preg.js morning-sickness |
+| You start vomiting in the second half of pregnancy. | src/lib/library/preg.js morning-sickness |
+| You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js morning-sickness |
+| Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
+| You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js morning-sickness |
+| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js morning-sickness |
+| Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js morning-sickness |
+| You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js morning-sickness |
+| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js morning-sickness |
+| You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js morning-sickness |
+| You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js morning-sickness |
+| One leg is swollen, painful, or a different color. | src/lib/library/preg.js morning-sickness |
+| You feel faint, very dizzy, or very weak. | src/lib/library/preg.js morning-sickness |
+| It burns or hurts when you pass urine. | src/lib/library/preg.js morning-sickness |
+| Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. | src/lib/library/preg.js morning-sickness |
+| You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. | src/lib/library/preg.js morning-sickness |
+| You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. | src/lib/library/preg.js morning-sickness |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You vomit more than once or twice a day, or feel sick for hours each day. | src/lib/library/preg.js morning-sickness |
+| You are losing weight. | src/lib/library/preg.js morning-sickness |
+| Nausea or vomiting starts for the first time after week 9. | src/lib/library/preg.js morning-sickness |
+| Eating changes do not help, or sickness keeps you from work or daily life. | src/lib/library/preg.js morning-sickness |
+| Being sick is making you feel low, anxious, or alone. | src/lib/library/preg.js morning-sickness |
+| Log nausea | src/lib/library/preg.js morning-sickness |
+| Tap once for mild, up to three times for strong. | src/lib/library/preg.js morning-sickness |
+| Day note | src/lib/library/preg.js morning-sickness |
+| Write down what stayed down and what set it off. | src/lib/library/preg.js morning-sickness |
+| Add an appointment | src/lib/library/preg.js morning-sickness |
+| Save the date of your next visit on Home. | src/lib/library/preg.js morning-sickness |
+| Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js morning-sickness |
+| Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js morning-sickness |
+| American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js morning-sickness |
+| Vomiting and morning sickness | src/lib/library/preg.js morning-sickness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Severe vomiting in pregnancy | src/lib/library/preg.js morning-sickness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Medicines in pregnancy | src/lib/library/preg.js morning-sickness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js morning-sickness |
+| Body changes and discomforts | src/lib/library/preg.js morning-sickness |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js morning-sickness |
+| Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js morning-sickness |
+| Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js morning-sickness |
+| American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js morning-sickness |
+| Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js morning-sickness |
+| Pregnancy complications | src/lib/library/preg.js morning-sickness |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js morning-sickness |
+| Pregnancy symptoms you need to get help for | src/lib/library/preg.js morning-sickness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js morning-sickness |
+| Preterm Labor and Birth | src/lib/library/preg.js morning-sickness |
+| American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js morning-sickness |
+| Stomach pain in pregnancy | src/lib/library/preg.js morning-sickness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Pre-eclampsia | src/lib/library/preg.js morning-sickness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| DVT (deep vein thrombosis) | src/lib/library/preg.js morning-sickness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Your baby's movements | src/lib/library/preg.js morning-sickness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js morning-sickness |
+| Depression During Pregnancy | src/lib/library/preg.js morning-sickness |
+| American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js morning-sickness |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Tiredness in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Sleep in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Back pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Your baby's movements | src/lib/library/preg.js your-babys-movements |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Morning sickness · Solia Health Library | src/lib/library/preg.js morning-sickness |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/tiredness-in-pregnancy/
+
+137 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Tiredness in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Why you may feel worn out, simple ways to cope, and when to ask for a check. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/preg.js tiredness-in-pregnancy |
+| Chest pain, short of breath, or faint? | src/lib/library/preg.js tiredness-in-pregnancy |
+| See when to get help | src/lib/library/preg.js tiredness-in-pregnancy |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Many people feel tired in pregnancy, and some feel worn out. It is most common in the first 12 weeks. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Hormone changes are one reason. They can also bring nausea and strong emotions at the same time. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Energy often comes back in the middle months. Later on, tiredness can return as your body carries more weight. Broken sleep adds to it. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Tiredness by itself will not harm you or your baby. Still, it can make daily life hard, above all before you have shared your news. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Sometimes there is another cause. Low iron is common in pregnancy and can leave you tired and short of breath. Depression can also show up as very low energy. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Feeling very tired is common, most of all in the first 12 weeks. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Rest is a real need, not a sign that you are doing something wrong. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Gentle activity can help you feel less tired. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Tiredness with breathlessness or low mood is worth a check. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Rest, and let people help | src/lib/library/preg.js tiredness-in-pregnancy |
+| Not rated yet | src/lib/library/preg.js tiredness-in-pregnancy |
+| Sit with your feet up for part of the day. Say yes when family, friends, or coworkers offer a hand. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Gentle movement | src/lib/library/preg.js tiredness-in-pregnancy |
+| Limited evidence | src/lib/library/preg.js tiredness-in-pregnancy |
+| A walk at lunch or a swim may lift your energy. A 2020 review noted that earlier studies did not agree with each other. Check with your clinician before you start something new. Stop and call if you bleed, leak fluid, or feel dizzy or faint, or have chest pain, a headache, calf pain or swelling, or regular painful tightenings. | src/lib/library/preg.js tiredness-in-pregnancy |
+| An earlier night | src/lib/library/preg.js tiredness-in-pregnancy |
+| Going to bed a little sooner, and at the same time each night, may help. A nap can make up for a rough night. Late naps can make it harder to fall asleep. | src/lib/library/preg.js tiredness-in-pregnancy |
+| A check for other causes | src/lib/library/preg.js tiredness-in-pregnancy |
+| Ask a clinician | src/lib/library/preg.js tiredness-in-pregnancy |
+| Ask whether a blood test for low iron makes sense for you. Do not start iron or any other supplement without asking first. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js tiredness-in-pregnancy |
+| You feel faint, very dizzy, or very weak. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
+| You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js tiredness-in-pregnancy |
+| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js tiredness-in-pregnancy |
+| You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js tiredness-in-pregnancy |
+| You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js tiredness-in-pregnancy |
+| You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js tiredness-in-pregnancy |
+| One leg is swollen, painful, or a different color. | src/lib/library/preg.js tiredness-in-pregnancy |
+| It burns or hurts when you pass urine. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. | src/lib/library/preg.js tiredness-in-pregnancy |
+| You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. | src/lib/library/preg.js tiredness-in-pregnancy |
+| You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You are tired and also often short of breath. | src/lib/library/preg.js tiredness-in-pregnancy |
+| For two weeks or more you have felt very tired along with low mood, or have lost interest in things you enjoy. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Tiredness or poor sleep is bothering you or making daily life hard. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Nausea or vomiting is wearing you out. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Fatigue scale | src/lib/library/preg.js tiredness-in-pregnancy |
+| Slide from Energized to Wiped out in today's check-in. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Sleep hours | src/lib/library/preg.js tiredness-in-pregnancy |
+| Add how long you slept, to the half hour. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Slow breathing | src/lib/library/preg.js tiredness-in-pregnancy |
+| Three minutes, sitting down. In for 4, out for 6. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Add an appointment | src/lib/library/preg.js tiredness-in-pregnancy |
+| Save the date of your next visit on Home. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Tiredness and sleep problems in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Body changes and discomforts | src/lib/library/preg.js tiredness-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Iron deficiency anaemia | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Depression During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Effects of exercise on pregnancy and postpartum fatigue: a systematic review and meta-analysis (Liu and colleagues, European Journal of Obstetrics & Gynecology and Reproductive Biology, 2020) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Effects of exercise on pregnancy and postpartum fatigue: a systematic review and meta-analysis | src/lib/library/preg.js tiredness-in-pregnancy |
+| Liu and colleagues, European Journal of Obstetrics & Gynecology and Reproductive Biology, 2020 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Back Pain During Pregnancy (American College of Obstetricians and Gynecologists, reviewed October 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Back Pain During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed October 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Exercise During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Exercise During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Medicines in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Severe vomiting in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Pregnancy symptoms you need to get help for | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy complications | src/lib/library/preg.js tiredness-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Vomiting and morning sickness | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Preterm Labor and Birth | src/lib/library/preg.js tiredness-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Stomach pain in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pre-eclampsia | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| DVT (deep vein thrombosis) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Your baby's movements | src/lib/library/preg.js tiredness-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Morning sickness | src/lib/library/preg.js morning-sickness |
+| Sleep in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Back pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Your baby's movements | src/lib/library/preg.js your-babys-movements |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Tiredness in pregnancy · Solia Health Library | src/lib/library/preg.js tiredness-in-pregnancy |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/sleep-in-pregnancy/
+
+139 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Sleep in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Why nights get harder, how to settle on your side, and what to ask about. | src/lib/library/preg.js sleep-in-pregnancy |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/preg.js sleep-in-pregnancy |
+| Very itchy skin, or baby moving less? | src/lib/library/preg.js sleep-in-pregnancy |
+| See when to get help | src/lib/library/preg.js sleep-in-pregnancy |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Sleep often gets harder as your belly grows. It can be tough to get comfortable, and you may be up often to use the bathroom. Leg cramps and a busy baby can wake you too. | src/lib/library/preg.js sleep-in-pregnancy |
+| Vivid or upsetting dreams are common. A dream about your baby or the birth does not mean it will come true. | src/lib/library/preg.js sleep-in-pregnancy |
+| From 28 weeks, the safest way to fall asleep is on your side. Left or right is fine. ACOG says side sleeping may be best from the second trimester on. Studies link falling asleep on your back late in pregnancy with a higher risk of stillbirth. | src/lib/library/preg.js sleep-in-pregnancy |
+| Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. Turn onto your side and go back to sleep. | src/lib/library/preg.js sleep-in-pregnancy |
+| From 28 weeks, go to sleep on your side. | src/lib/library/preg.js sleep-in-pregnancy |
+| Either side is fine. | src/lib/library/preg.js sleep-in-pregnancy |
+| Waking up on your back is not a reason to panic. Just roll over. | src/lib/library/preg.js sleep-in-pregnancy |
+| Ask before you take anything for sleep, even an herbal product. | src/lib/library/preg.js sleep-in-pregnancy |
+| Poor sleep with low mood deserves a talk with a clinician. | src/lib/library/preg.js sleep-in-pregnancy |
+| Side sleeping with pillows | src/lib/library/preg.js sleep-in-pregnancy |
+| Some evidence | src/lib/library/preg.js sleep-in-pregnancy |
+| Pooled studies link falling asleep on the back with a higher risk of late stillbirth, which is why side sleeping is advised. Bend your knees, and put one pillow between them and one under your belly. | src/lib/library/preg.js sleep-in-pregnancy |
+| A steady bedtime | src/lib/library/preg.js sleep-in-pregnancy |
+| Not rated yet | src/lib/library/preg.js sleep-in-pregnancy |
+| Go to bed and get up at about the same time each day. Keep late afternoon and evening for being awake, not for naps. | src/lib/library/preg.js sleep-in-pregnancy |
+| Less caffeine and fluid at night | src/lib/library/preg.js sleep-in-pregnancy |
+| Skip coffee, tea, and cola in the evening. Drink more of your fluids earlier in the day so you get up less at night. | src/lib/library/preg.js sleep-in-pregnancy |
+| Winding down | src/lib/library/preg.js sleep-in-pregnancy |
+| Slow breathing or another way to relax before bed may ease worry. Talking about dreams that upset you can help too. | src/lib/library/preg.js sleep-in-pregnancy |
+| Talking therapy for insomnia | src/lib/library/preg.js sleep-in-pregnancy |
+| Limited evidence | src/lib/library/preg.js sleep-in-pregnancy |
+| There is a therapy made for insomnia called CBT-I. A 2023 review describes it as a first choice that may ease insomnia in pregnancy. Ask a clinician if it fits you. | src/lib/library/preg.js sleep-in-pregnancy |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have very itchy skin that keeps you awake or gets worse at night, or itchy palms or soles. This can be a sign of a liver condition. | src/lib/library/preg.js sleep-in-pregnancy |
+| Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. | src/lib/library/preg.js sleep-in-pregnancy |
+| You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js sleep-in-pregnancy |
+| Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
+| You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js sleep-in-pregnancy |
+| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js sleep-in-pregnancy |
+| Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js sleep-in-pregnancy |
+| You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js sleep-in-pregnancy |
+| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js sleep-in-pregnancy |
+| You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js sleep-in-pregnancy |
+| You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js sleep-in-pregnancy |
+| One leg is swollen, painful, or a different color. | src/lib/library/preg.js sleep-in-pregnancy |
+| You feel faint, very dizzy, or very weak. | src/lib/library/preg.js sleep-in-pregnancy |
+| It burns or hurts when you pass urine. | src/lib/library/preg.js sleep-in-pregnancy |
+| You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. | src/lib/library/preg.js sleep-in-pregnancy |
+| You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. | src/lib/library/preg.js sleep-in-pregnancy |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Lack of sleep is bothering you or making days hard. | src/lib/library/preg.js sleep-in-pregnancy |
+| You cannot sleep and also feel hopeless, or have lost interest in things you enjoy. | src/lib/library/preg.js sleep-in-pregnancy |
+| Worry or low mood is affecting your daily life. | src/lib/library/preg.js sleep-in-pregnancy |
+| Sleep hours | src/lib/library/preg.js sleep-in-pregnancy |
+| Add last night, to the half hour. | src/lib/library/preg.js sleep-in-pregnancy |
+| Slow breathing | src/lib/library/preg.js sleep-in-pregnancy |
+| Three minutes before bed. In for 4, out for 6. | src/lib/library/preg.js sleep-in-pregnancy |
+| Bed is for sleep | src/lib/library/preg.js sleep-in-pregnancy |
+| A short plan for tonight. | src/lib/library/preg.js sleep-in-pregnancy |
+| Add an appointment | src/lib/library/preg.js sleep-in-pregnancy |
+| Save the date of your next visit on Home. | src/lib/library/preg.js sleep-in-pregnancy |
+| Tiredness and sleep problems in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Body changes and discomforts | src/lib/library/preg.js sleep-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js sleep-in-pregnancy |
+| Preventing stillbirth | src/lib/library/preg.js sleep-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Can I sleep on my back when I'm pregnant? (American College of Obstetricians and Gynecologists, reviewed January 2021) | src/lib/library/preg.js sleep-in-pregnancy |
+| Can I sleep on my back when I'm pregnant? | src/lib/library/preg.js sleep-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed January 2021 | src/lib/library/preg.js sleep-in-pregnancy |
+| Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis (Cronin and colleagues, EClinicalMedicine, 2019) | src/lib/library/preg.js sleep-in-pregnancy |
+| Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis | src/lib/library/preg.js sleep-in-pregnancy |
+| Cronin and colleagues, EClinicalMedicine, 2019 | src/lib/library/preg.js sleep-in-pregnancy |
+| Medicines in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js sleep-in-pregnancy |
+| Depression During Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js sleep-in-pregnancy |
+| Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis (Shang and colleagues, Sleep Medicine, 2023) | src/lib/library/preg.js sleep-in-pregnancy |
+| Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis | src/lib/library/preg.js sleep-in-pregnancy |
+| Shang and colleagues, Sleep Medicine, 2023 | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy symptoms you need to get help for | src/lib/library/preg.js sleep-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Itching in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed February 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Your baby's movements | src/lib/library/preg.js sleep-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy complications | src/lib/library/preg.js sleep-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js sleep-in-pregnancy |
+| Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js sleep-in-pregnancy |
+| Preterm Labor and Birth | src/lib/library/preg.js sleep-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js sleep-in-pregnancy |
+| Stomach pain in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js sleep-in-pregnancy |
+| Pre-eclampsia | src/lib/library/preg.js sleep-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js sleep-in-pregnancy |
+| Vomiting and morning sickness | src/lib/library/preg.js sleep-in-pregnancy |
+| DVT (deep vein thrombosis) | src/lib/library/preg.js sleep-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Morning sickness | src/lib/library/preg.js morning-sickness |
+| Tiredness in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Back pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Your baby's movements | src/lib/library/preg.js your-babys-movements |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Sleep in pregnancy · Solia Health Library | src/lib/library/preg.js sleep-in-pregnancy |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/back-pain-in-pregnancy/
+
+134 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Back pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Why backs ache in pregnancy, gentle ways to ease it, and the signs to call about. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/preg.js back-pain-in-pregnancy |
+| Severe or new back pain? | src/lib/library/preg.js back-pain-in-pregnancy |
+| See when to get help | src/lib/library/preg.js back-pain-in-pregnancy |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Back pain is one of the most common aches of pregnancy. It can start early and often gets worse in the later months. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Your growing belly shifts your balance and stretches the muscles that hold up your spine. Your back then has to work harder, so it may ache more by evening. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this as pain low in the back, over the pubic bone, or down the thighs. | src/lib/library/preg.js back-pain-in-pregnancy |
+| The pain usually goes away after the birth, though for some it lasts for months. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Back pain can also be an early sign of labor or an infection. That is why new pain, or pain with other signs, should be checked. | src/lib/library/preg.js back-pain-in-pregnancy |
+| An achy back is very common in pregnancy. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Staying active can ease back pain for many people. | src/lib/library/preg.js back-pain-in-pregnancy |
+| In the second or third trimester, call right away about new back pain, because it can be a sign of early labor. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Back pain with fever, bleeding, or burning when you pass urine needs a call right away. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Gentle activity | src/lib/library/preg.js back-pain-in-pregnancy |
+| Not rated yet | src/lib/library/preg.js back-pain-in-pregnancy |
+| Walking and moving in water are good choices for many people. Ask your clinician which exercises are safe for you. Stop if something hurts. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Everyday support | src/lib/library/preg.js back-pain-in-pregnancy |
+| Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. To lift, bend your knees and keep your back straight, and leave heavy things for someone else. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Side sleeping with pillows | src/lib/library/preg.js back-pain-in-pregnancy |
+| Lie on your side with your knees bent. Try a pillow between your knees and one under your belly. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Warmth or cold on sore muscles | src/lib/library/preg.js back-pain-in-pregnancy |
+| Use a heating pad on its lowest setting, wrapped in a towel, on your back. A cold pack can help too. Keep either one on for a short time only. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Physical therapy and pain relief | src/lib/library/preg.js back-pain-in-pregnancy |
+| Ask a clinician | src/lib/library/preg.js back-pain-in-pregnancy |
+| Ask about physical therapy or a support belt. Ask which pain relief is safe for you before you take any, even one you can buy without a prescription. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have severe back pain, or new back pain in the second or third trimester. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have pain in your side, under your ribs. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have pain, tingling, weakness, or numbness in both legs, or you lose feeling in a leg, your buttocks, or your genitals. Call 911. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have back pain and trouble passing urine, or you lose control of your bladder or bowels. Call 911. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have back pain after a serious accident, or back pain with chest pain. Call 911. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
+| You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js back-pain-in-pregnancy |
+| It burns or hurts when you pass urine. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js back-pain-in-pregnancy |
+| One leg is swollen, painful, or a different color. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You feel faint, very dizzy, or very weak. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Back pain lasts more than two weeks. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pain makes it hard to walk, climb stairs, or turn over in bed. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pain is getting you down or keeping you from your usual day. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Log back pain | src/lib/library/preg.js back-pain-in-pregnancy |
+| Tap once for mild, up to three times for strong. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Log a walk or swim | src/lib/library/preg.js back-pain-in-pregnancy |
+| Add the type and the minutes. | src/lib/library/preg.js back-pain-in-pregnancy |
+| This week | src/lib/library/preg.js back-pain-in-pregnancy |
+| See a question to bring to your next visit. It needs your due date. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Add an appointment | src/lib/library/preg.js back-pain-in-pregnancy |
+| Save the date of your next visit on Home. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Back Pain During Pregnancy (American College of Obstetricians and Gynecologists, reviewed October 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Back Pain During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed October 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Pelvic pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed December 2022. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Exercise During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Exercise During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Preterm Labor and Birth | src/lib/library/preg.js back-pain-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Medicines in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Back pain | src/lib/library/preg.js back-pain-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Stomach pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy complications | src/lib/library/preg.js back-pain-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy symptoms you need to get help for | src/lib/library/preg.js back-pain-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pre-eclampsia | src/lib/library/preg.js back-pain-in-pregnancy |
+| Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Vomiting and morning sickness | src/lib/library/preg.js back-pain-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| DVT (deep vein thrombosis) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Your baby's movements | src/lib/library/preg.js back-pain-in-pregnancy |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Depression During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Morning sickness | src/lib/library/preg.js morning-sickness |
+| Tiredness in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Sleep in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Your baby's movements | src/lib/library/preg.js your-babys-movements |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Back pain in pregnancy · Solia Health Library | src/lib/library/preg.js back-pain-in-pregnancy |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/your-babys-movements/
+
+119 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Your baby's movements | src/lib/library/preg.js your-babys-movements |
+| What movements feel like, getting to know the pattern, and when to call right away. | src/lib/library/preg.js your-babys-movements |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/preg.js your-babys-movements |
+| Baby moving less or differently? | src/lib/library/preg.js your-babys-movements |
+| See when to call | src/lib/library/preg.js your-babys-movements |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Most people first feel movement between 16 and 24 weeks. In a first pregnancy it may be after 20 weeks. If you have felt nothing by 24 weeks, tell your midwife or clinician. | src/lib/library/preg.js your-babys-movements |
+| Early movements can feel like a flutter or a swirl. Later you may feel kicks, rolls, and jerks. | src/lib/library/preg.js your-babys-movements |
+| There is no set number that is right for every baby. What matters is your own baby's usual pattern, and any change from it. | src/lib/library/preg.js your-babys-movements |
+| A baby who is not well may move less. Calling early means you and your baby can be checked and treated sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night. | src/lib/library/preg.js your-babys-movements |
+| A normal count cannot tell you that your baby is well, and neither can an app or a home heartbeat monitor. If something feels different, call, whatever the count says. | src/lib/library/preg.js your-babys-movements |
+| Get to know what is usual for your baby. | src/lib/library/preg.js your-babys-movements |
+| Fewer movements, no movements, or a changed pattern means call now, not tomorrow. | src/lib/library/preg.js your-babys-movements |
+| Babies should keep moving right up to labor and during it. | src/lib/library/preg.js your-babys-movements |
+| Do not use a home heartbeat monitor to check on your baby. | src/lib/library/preg.js your-babys-movements |
+| No app, including Solia, can show that your baby is well. | src/lib/library/preg.js your-babys-movements |
+| Learning the pattern | src/lib/library/preg.js your-babys-movements |
+| Not rated yet | src/lib/library/preg.js your-babys-movements |
+| Notice how your baby usually moves from day to day. You do not have to count unless your care team asks you to. | src/lib/library/preg.js your-babys-movements |
+| Counting, if your care team asks | src/lib/library/preg.js your-babys-movements |
+| Some clinicians ask people to time how long it takes to feel 10 movements. Advice differs from place to place, so ask how to count, how often, and when to call. If you count and feel fewer than 10 in two hours, call right away. If the pattern already feels different, do not wait to finish a count. | src/lib/library/preg.js your-babys-movements |
+| Being checked | src/lib/library/preg.js your-babys-movements |
+| Ask a clinician | src/lib/library/preg.js your-babys-movements |
+| When you call about a change, your care team will need to check the movements and the heartbeat. Call again if it happens again. | src/lib/library/preg.js your-babys-movements |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| Your baby is moving less than usual. | src/lib/library/preg.js your-babys-movements |
+| You cannot feel your baby moving anymore. | src/lib/library/preg.js your-babys-movements |
+| There is any change in your baby's usual pattern of movements. Do not wait until the next day. Call even in the middle of the night. | src/lib/library/preg.js your-babys-movements |
+| Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
+| You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js your-babys-movements |
+| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js your-babys-movements |
+| Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js your-babys-movements |
+| You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js your-babys-movements |
+| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js your-babys-movements |
+| You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js your-babys-movements |
+| You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js your-babys-movements |
+| You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js your-babys-movements |
+| One leg is swollen, painful, or a different color. | src/lib/library/preg.js your-babys-movements |
+| You feel faint, very dizzy, or very weak. | src/lib/library/preg.js your-babys-movements |
+| It burns or hurts when you pass urine. | src/lib/library/preg.js your-babys-movements |
+| You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. | src/lib/library/preg.js your-babys-movements |
+| You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. | src/lib/library/preg.js your-babys-movements |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You are 24 weeks and have not felt your baby move yet. Call today. | src/lib/library/preg.js your-babys-movements |
+| You are not sure what is usual, or how your care team wants you to keep track. Ask before your next visit. | src/lib/library/preg.js your-babys-movements |
+| Kick counter | src/lib/library/preg.js your-babys-movements |
+| Note movements as you feel them. It cannot tell you that all is well. | src/lib/library/preg.js your-babys-movements |
+| This week | src/lib/library/preg.js your-babys-movements |
+| See a question to bring to your next visit. It needs your due date. | src/lib/library/preg.js your-babys-movements |
+| Day note | src/lib/library/preg.js your-babys-movements |
+| Write down what you noticed, after you have called. | src/lib/library/preg.js your-babys-movements |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Preventing stillbirth | src/lib/library/preg.js your-babys-movements |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js your-babys-movements |
+| Prenatal care and tests | src/lib/library/preg.js your-babys-movements |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js your-babys-movements |
+| Special Tests for Monitoring Fetal Well-Being (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js your-babys-movements |
+| Special Tests for Monitoring Fetal Well-Being | src/lib/library/preg.js your-babys-movements |
+| American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js your-babys-movements |
+| Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js your-babys-movements |
+| Pregnancy complications | src/lib/library/preg.js your-babys-movements |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js your-babys-movements |
+| Pregnancy symptoms you need to get help for | src/lib/library/preg.js your-babys-movements |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js your-babys-movements |
+| Preterm Labor and Birth | src/lib/library/preg.js your-babys-movements |
+| Stomach pain in pregnancy | src/lib/library/preg.js your-babys-movements |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js your-babys-movements |
+| Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js your-babys-movements |
+| American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js your-babys-movements |
+| Pre-eclampsia | src/lib/library/preg.js your-babys-movements |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js your-babys-movements |
+| Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js your-babys-movements |
+| American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js your-babys-movements |
+| Vomiting and morning sickness | src/lib/library/preg.js your-babys-movements |
+| DVT (deep vein thrombosis) | src/lib/library/preg.js your-babys-movements |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js your-babys-movements |
+| Depression During Pregnancy | src/lib/library/preg.js your-babys-movements |
+| American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js your-babys-movements |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Morning sickness | src/lib/library/preg.js morning-sickness |
+| Tiredness in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| Sleep in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| Back pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Your baby's movements · Solia Health Library | src/lib/library/preg.js your-babys-movements |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/hot-flashes/
+
+115 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Hot flashes | src/lib/library/peri.js hot-flashes |
+| What a hot flash is, what has been tested, and how to describe yours. | src/lib/library/peri.js hot-flashes |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/peri.js hot-flashes |
+| Racing heart that will not settle? | src/lib/library/peri.js hot-flashes |
+| See when to get help | src/lib/library/peri.js hot-flashes |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| A hot flash is a wave of heat that comes on fast, mostly in the face, neck, and chest. You may flush and sweat, feel dizzy or anxious, or notice your heart beating hard. | src/lib/library/peri.js hot-flashes |
+| One can pass in seconds or go on for several minutes. Some people get a few in a month, and others get several in a day. | src/lib/library/peri.js hot-flashes |
+| They are linked with the drop in hormones around menopause, and they can start while you still have periods. When they come during sleep, they are called night sweats. | src/lib/library/peri.js hot-flashes |
+| Many people have them for years, and about 7 to 12 years is a common average. Some have hardly any trouble. Black women are more likely to have hot flashes that are strong and last longer. | src/lib/library/peri.js hot-flashes |
+| Herbal products are often sold for hot flashes, but few have been well studied. A Cochrane review of black cohosh did not find enough evidence to support it. Some herbal products can cause serious side effects when mixed with medicines, so ask a clinician or pharmacist first. | src/lib/library/peri.js hot-flashes |
+| Hot flashes can begin before your periods stop. | src/lib/library/peri.js hot-flashes |
+| How often they come, and how strong they are, differs a lot from person to person. | src/lib/library/peri.js hot-flashes |
+| There are hormone and nonhormone treatments, and each has benefits and risks. | src/lib/library/peri.js hot-flashes |
+| Common tips, such as cooling down or avoiding triggers, have less proof behind them than many people think. | src/lib/library/peri.js hot-flashes |
+| "Natural" on a label does not tell you that a product is safe or that it works. | src/lib/library/peri.js hot-flashes |
+| Cognitive behavioral therapy (CBT) | src/lib/library/peri.js hot-flashes |
+| Good evidence | src/lib/library/peri.js hot-flashes |
+| This is a practical kind of talk therapy. The Menopause Society recommends it for hot flashes. It can lower how much they bother you, even if they still come. | src/lib/library/peri.js hot-flashes |
+| Layers and cooler air | src/lib/library/peri.js hot-flashes |
+| Limited evidence | src/lib/library/peri.js hot-flashes |
+| Light clothing, a fan, or a cold drink may feel good in the moment. Studies have not clearly shown that cooling cuts down hot flashes, so think of it as comfort. | src/lib/library/peri.js hot-flashes |
+| Looking for your own triggers | src/lib/library/peri.js hot-flashes |
+| Spicy food, caffeine, hot drinks, alcohol, and smoking are often named as triggers. Research has not shown that avoiding them works for everyone. If you see a clear link in your own log, it may be worth a try. | src/lib/library/peri.js hot-flashes |
+| Regular movement | src/lib/library/peri.js hot-flashes |
+| Studies disagree on whether exercise eases hot flashes, and the evidence is weak. It has other benefits in midlife, such as slowing bone loss. | src/lib/library/peri.js hot-flashes |
+| Treatment from a clinician | src/lib/library/peri.js hot-flashes |
+| Ask a clinician | src/lib/library/peri.js hot-flashes |
+| Options include hormone therapy and several nonhormone prescription medicines. Each has benefits and risks that depend on your age, your health history, and the type of medicine. A clinician can go through them with you, and the choice is shared. | src/lib/library/peri.js hot-flashes |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint. | src/lib/library/peri.js hot-flashes |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Hot flashes disturb your sleep, your work, or your day, or you want to know your options. | src/lib/library/peri.js hot-flashes |
+| You keep noticing a fast or pounding heartbeat, even if you feel well. | src/lib/library/peri.js hot-flashes |
+| You have heavy sweating along with a fever, a cough, or weight loss you cannot explain. | src/lib/library/peri.js hot-flashes |
+| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js hot-flashes |
+| Log hot flashes | src/lib/library/peri.js hot-flashes |
+| Mark how strong they were today, or fill in a day you missed. | src/lib/library/peri.js hot-flashes |
+| Hot flashes and rough nights | src/lib/library/peri.js hot-flashes |
+| With enough days logged, see if the two went together for you. | src/lib/library/peri.js hot-flashes |
+| Slow breathing | src/lib/library/peri.js hot-flashes |
+| A calm three minutes when you want one. It is not a treatment for hot flashes. | src/lib/library/peri.js hot-flashes |
+| Visit report | src/lib/library/peri.js hot-flashes |
+| Show how many days you had them, and how strong they were. | src/lib/library/peri.js hot-flashes |
+| Menopause-trained clinicians, by video | src/lib/shop.js SHOP_ITEMS midi; src/lib/library/peri.js hot-flashes |
+| Sold by Midi Health | src/lib/shop.js SHOP_ITEMS midi, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js hot-flashes |
+| The Menopause Years | src/lib/library/peri.js hot-flashes |
+| American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js hot-flashes |
+| Symptoms of menopause and perimenopause | src/lib/library/peri.js hot-flashes |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js hot-flashes; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Menopause symptoms and relief (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js hot-flashes |
+| Menopause symptoms and relief | src/lib/library/peri.js hot-flashes |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js hot-flashes |
+| What are menopause and perimenopause? | src/lib/library/peri.js hot-flashes |
+| Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js hot-flashes |
+| Menopause basics | src/lib/library/peri.js hot-flashes |
+| Treatment for menopause and perimenopause | src/lib/library/peri.js hot-flashes |
+| Black cohosh for menopausal symptoms (Cochrane Database of Systematic Reviews, 2012) | src/lib/library/peri.js hot-flashes |
+| Black cohosh for menopausal symptoms | src/lib/library/peri.js hot-flashes |
+| Cochrane Database of Systematic Reviews, 2012 | src/lib/library/peri.js hot-flashes |
+| The 2023 nonhormone therapy position statement (The North American Menopause Society, Menopause, 2023) | src/lib/library/peri.js hot-flashes |
+| The 2023 nonhormone therapy position statement | src/lib/library/peri.js hot-flashes |
+| The North American Menopause Society, Menopause, 2023 | src/lib/library/peri.js hot-flashes |
+| Things you can do to help menopause and perimenopause symptoms | src/lib/library/peri.js hot-flashes |
+| Menopause treatment (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js hot-flashes |
+| Menopause treatment | src/lib/library/peri.js hot-flashes |
+| Effects of exercise on vasomotor symptoms in menopausal women (Systematic review and meta-analysis (PubMed 35904028), 2022) | src/lib/library/peri.js hot-flashes |
+| Effects of exercise on vasomotor symptoms in menopausal women | src/lib/library/peri.js hot-flashes |
+| Systematic review and meta-analysis (PubMed 35904028), 2022 | src/lib/library/peri.js hot-flashes |
+| Hormone Therapy for Menopause (American College of Obstetricians and Gynecologists, updated October 2021, reviewed February 2024) | src/lib/library/peri.js hot-flashes |
+| Hormone Therapy for Menopause | src/lib/library/peri.js hot-flashes |
+| American College of Obstetricians and Gynecologists, updated October 2021, reviewed February 2024 | src/lib/library/peri.js hot-flashes |
+| Heart palpitations | src/lib/library/peri.js hot-flashes |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/peri.js hot-flashes; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Night sweats | src/lib/library/peri.js hot-flashes |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2023. | src/lib/library/peri.js hot-flashes; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Night sweats and sleep | src/lib/library/peri.js night-sweats-and-sleep |
+| Changing periods in perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Mood changes in perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Vaginal dryness | src/lib/library/peri.js vaginal-dryness |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Hot flashes · Solia Health Library | src/lib/library/peri.js hot-flashes |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/night-sweats-and-sleep/
+
+126 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Night sweats and sleep | src/lib/library/peri.js night-sweats-and-sleep |
+| Why nights can get harder in midlife, and what may help you rest. | src/lib/library/peri.js night-sweats-and-sleep |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/peri.js night-sweats-and-sleep |
+| Racing heart, or thoughts of harming yourself? | src/lib/library/peri.js night-sweats-and-sleep |
+| See when to get help | src/lib/library/peri.js night-sweats-and-sleep |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Night sweats are hot flashes that happen while you sleep. They can wake you up and leave you worn out the next day. | src/lib/library/peri.js night-sweats-and-sleep |
+| Sweats are only one reason for a bad night. You may find it hard to fall asleep, or wake long before you planned to. A full bladder, a low mood, or worry can also break up sleep. | src/lib/library/peri.js night-sweats-and-sleep |
+| Poor sleep can spill into the day. It may leave you short-tempered, stressed, or foggy. | src/lib/library/peri.js night-sweats-and-sleep |
+| Not every night sweat comes from menopause. Some medicines, low blood sugar, and alcohol can also cause them. A room or bedding that is too warm can make anyone sweat. | src/lib/library/peri.js night-sweats-and-sleep |
+| Sleep apnea is another cause of broken sleep, and it can start around menopause. Breathing stops and starts during the night, often with gasps or snorts. It needs treatment, so it is worth asking about. | src/lib/library/peri.js night-sweats-and-sleep |
+| Night sweats and trouble sleeping often come together, but you can have one without the other. | src/lib/library/peri.js night-sweats-and-sleep |
+| Easing night sweats may also help you sleep. | src/lib/library/peri.js night-sweats-and-sleep |
+| Trouble sleeping can be treated, so it is worth telling a clinician. | src/lib/library/peri.js night-sweats-and-sleep |
+| Loud gasping, or pauses in breathing that someone else notices, should be checked. | src/lib/library/peri.js night-sweats-and-sleep |
+| If you feel sleepy, do not drive. | src/lib/library/peri.js night-sweats-and-sleep |
+| CBT for insomnia (CBT-I) | src/lib/library/peri.js night-sweats-and-sleep |
+| Some evidence | src/lib/library/peri.js night-sweats-and-sleep |
+| This program works on the habits and worries that keep you awake. In reviews of women around menopause, it improved sleep. One review rated the overall proof as very low quality, so results may vary. It can be done with a therapist or as an online program. | src/lib/library/peri.js night-sweats-and-sleep |
+| A steady sleep routine | src/lib/library/peri.js night-sweats-and-sleep |
+| Not rated yet | src/lib/library/peri.js night-sweats-and-sleep |
+| Get up at the same time each day, and go to bed when you feel sleepy. Give yourself a quiet hour first, with screens off. Caffeine and alcohol close to bedtime can keep you up. | src/lib/library/peri.js night-sweats-and-sleep |
+| A cooler bed and room | src/lib/library/peri.js night-sweats-and-sleep |
+| Limited evidence | src/lib/library/peri.js night-sweats-and-sleep |
+| Try light nightclothes, a cool bedroom, or a fan. This can feel better, but research has not clearly shown that it reduces sweats. | src/lib/library/peri.js night-sweats-and-sleep |
+| Movement during the day | src/lib/library/peri.js night-sweats-and-sleep |
+| In a review of studies in midlife women, exercise was linked with better sleep. The proof was rated very low quality. Finish hard exercise well before bed. | src/lib/library/peri.js night-sweats-and-sleep |
+| Treatment from a clinician | src/lib/library/peri.js night-sweats-and-sleep |
+| Ask a clinician | src/lib/library/peri.js night-sweats-and-sleep |
+| A clinician can look for the cause and talk about options for sweats, for sleep, or for both. These include hormone and nonhormone medicines, and each has benefits and risks that depend on you. Ask before you use a sleep aid from the store. | src/lib/library/peri.js night-sweats-and-sleep |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint. | src/lib/library/peri.js night-sweats-and-sleep |
+| You have thoughts of suicide or of harming yourself. In the US, call or text 988, the Suicide & Crisis Lifeline, at any hour. If your life is in danger, get emergency help now. | src/lib/library/peri.js night-sweats-and-sleep |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Sweats often wake you, soak your sheets, or worry you. | src/lib/library/peri.js night-sweats-and-sleep |
+| You also have a fever, a cough, diarrhea, or weight loss you cannot explain. | src/lib/library/peri.js night-sweats-and-sleep |
+| You have slept badly for months, or poor sleep makes daily life hard. | src/lib/library/peri.js night-sweats-and-sleep |
+| You gasp, snort, or stop breathing in your sleep, or you are very tired every day. | src/lib/library/peri.js night-sweats-and-sleep |
+| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js night-sweats-and-sleep |
+| Log the night | src/lib/library/peri.js night-sweats-and-sleep |
+| Note night sweats, how you slept, and your hours if you know them. | src/lib/library/peri.js night-sweats-and-sleep |
+| Bed is for sleep | src/lib/library/peri.js night-sweats-and-sleep |
+| A two-minute plan for tonight. | src/lib/library/peri.js night-sweats-and-sleep |
+| Body scan | src/lib/library/peri.js night-sweats-and-sleep |
+| Five quiet minutes to settle down, from your feet to your head. | src/lib/library/peri.js night-sweats-and-sleep |
+| Visit report | src/lib/library/peri.js night-sweats-and-sleep |
+| Bring your rough nights and night sweats to a visit as clear charts. | src/lib/library/peri.js night-sweats-and-sleep |
+| CBT-i Coach app (free) | src/lib/shop.js SHOP_ITEMS cbti-coach; src/lib/library/peri.js night-sweats-and-sleep |
+| Sold by US Department of Veterans Affairs | src/lib/shop.js SHOP_ITEMS cbti-coach, SHOP_PAGE_COPY.soldBy |
+| Digital CBT-I program | src/lib/shop.js SHOP_ITEMS sleepio; src/lib/library/peri.js night-sweats-and-sleep |
+| Sold by Sleepio | src/lib/shop.js SHOP_ITEMS sleepio, SHOP_PAGE_COPY.soldBy |
+| Cooling bedding | src/lib/shop.js SHOP_ITEMS cooling-bedding; src/lib/library/peri.js night-sweats-and-sleep |
+| Sold by Slumber Cloud | src/lib/shop.js SHOP_ITEMS cooling-bedding, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Menopause symptoms and relief (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js night-sweats-and-sleep |
+| Menopause symptoms and relief | src/lib/library/peri.js night-sweats-and-sleep |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js night-sweats-and-sleep |
+| The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js night-sweats-and-sleep |
+| The Menopause Years | src/lib/library/peri.js night-sweats-and-sleep |
+| American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js night-sweats-and-sleep |
+| Insomnia | src/lib/library/peri.js night-sweats-and-sleep |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Symptoms of menopause and perimenopause | src/lib/library/peri.js night-sweats-and-sleep |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Night sweats | src/lib/library/peri.js night-sweats-and-sleep |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2023. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Sleep apnoea | src/lib/library/peri.js night-sweats-and-sleep |
+| Effects of cognitive behavioral therapy on sleep quality and insomnia severity in women with menopausal insomnia (Moon and colleagues, Women's Health Nursing, 2025) | src/lib/library/peri.js night-sweats-and-sleep |
+| Effects of cognitive behavioral therapy on sleep quality and insomnia severity in women with menopausal insomnia | src/lib/library/peri.js night-sweats-and-sleep |
+| Moon and colleagues, Women's Health Nursing, 2025 | src/lib/library/peri.js night-sweats-and-sleep |
+| Behavioral interventions for improving sleep outcomes in menopausal women (Lam and colleagues, Menopause, 2022) | src/lib/library/peri.js night-sweats-and-sleep |
+| Behavioral interventions for improving sleep outcomes in menopausal women | src/lib/library/peri.js night-sweats-and-sleep |
+| Lam and colleagues, Menopause, 2022 | src/lib/library/peri.js night-sweats-and-sleep |
+| Menopause treatment (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js night-sweats-and-sleep |
+| Menopause treatment | src/lib/library/peri.js night-sweats-and-sleep |
+| Mood Changes During Perimenopause Are Real. Here's What to Know. (American College of Obstetricians and Gynecologists, published April 2023, reviewed February 2025) | src/lib/library/peri.js night-sweats-and-sleep |
+| Mood Changes During Perimenopause Are Real. Here's What to Know. | src/lib/library/peri.js night-sweats-and-sleep |
+| American College of Obstetricians and Gynecologists, published April 2023, reviewed February 2025 | src/lib/library/peri.js night-sweats-and-sleep |
+| The 2023 nonhormone therapy position statement (The North American Menopause Society, Menopause, 2023) | src/lib/library/peri.js night-sweats-and-sleep |
+| The 2023 nonhormone therapy position statement | src/lib/library/peri.js night-sweats-and-sleep |
+| The North American Menopause Society, Menopause, 2023 | src/lib/library/peri.js night-sweats-and-sleep |
+| Things you can do to help menopause and perimenopause symptoms | src/lib/library/peri.js night-sweats-and-sleep |
+| Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js night-sweats-and-sleep |
+| Menopause basics | src/lib/library/peri.js night-sweats-and-sleep |
+| Heart palpitations | src/lib/library/peri.js night-sweats-and-sleep |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Depression (National Institute of Mental Health, revised 2024) | src/lib/library/peri.js night-sweats-and-sleep |
+| Depression | src/lib/library/peri.js night-sweats-and-sleep |
+| National Institute of Mental Health, revised 2024 | src/lib/library/peri.js night-sweats-and-sleep |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Hot flashes | src/lib/library/peri.js hot-flashes |
+| Changing periods in perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Mood changes in perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Vaginal dryness | src/lib/library/peri.js vaginal-dryness |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Night sweats and sleep · Solia Health Library | src/lib/library/peri.js night-sweats-and-sleep |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/changing-periods-in-perimenopause/
+
+111 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Changing periods in perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| What often shifts, which bleeding needs a check, and what to write down. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/peri.js changing-periods-in-perimenopause |
+| Soaking a pad or tampon every hour? | src/lib/library/peri.js changing-periods-in-perimenopause |
+| See when to get help | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| A change in your periods is often the first sign of perimenopause. This is the stretch of years before periods stop for good. It often begins in the 40s, though some people notice signs earlier. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| The gap between periods may get shorter or longer. Bleeding may be lighter or heavier than you are used to, and some periods may not come at all. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| The reason is that your ovaries no longer release an egg every month. Without that regular release, the lining of the uterus can get too thick, and bleeding can become irregular or heavy. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| You reach menopause when 12 months have gone by with no period and no spotting. In the United States this happens at about 51 or 52 on average. Until then, you can still get pregnant, even if you skip periods. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Not every change comes from perimenopause. Thyroid problems, fibroids, and small growths called polyps can also change bleeding. That is why it helps to tell a clinician what you see, even when the change seems normal. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Periods that change in timing and flow are common in perimenopause. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Bleeding between periods or after sex is not a usual part of it and should be checked. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Any bleeding after menopause needs a visit, even if it happens once. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Blood tests for hormones are not usually needed to tell if you are in perimenopause. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Cycle dates in an app are estimates, and estimates are not contraception. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| A simple bleeding record | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Not rated yet | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Write down the dates, how long bleeding lasts, and how heavy it is. Note any spotting too. A few weeks of notes gives a clinician something clear to work with. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| A check for the cause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Ask a clinician | src/lib/library/peri.js changing-periods-in-perimenopause |
+| A clinician may suggest an exam, blood tests, an ultrasound, or a small tissue sample from the uterus. Which ones make sense depends on your bleeding and your history. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Asking about iron | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Losing a lot of blood can lead to low iron and anemia. If your periods are heavy, or you feel tired or short of breath, ask if a blood test makes sense. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Treatment for heavy or irregular bleeding | src/lib/library/peri.js changing-periods-in-perimenopause |
+| The right choice depends on the cause. Options include hormone medicines, medicines that reduce bleeding, and procedures. Each has benefits and risks to talk through with a clinician. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You soak a pad or tampon every hour for more than 2 hours in a row. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| You are bleeding heavily and have chest pain, trouble breathing, or feel dizzy or lightheaded. Get emergency care. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| You could be pregnant and have sudden, strong belly pain, shoulder pain, weakness, or fainting. Get emergency care. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| You bleed or spot between periods, or after sex. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Your periods last more than 7 days, or are heavier than they used to be. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| You use pads or tampons in pairs, change them during the night, or pass clots the size of a quarter or larger. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Your periods start less than 21 days apart, or stop before you turn 40. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Log your flow | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Choose from spotting to flooding, on any day you bleed. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Cycles | src/lib/library/peri.js changing-periods-in-perimenopause |
+| See each cycle's length and how much yours vary. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Calendar | src/lib/library/peri.js changing-periods-in-perimenopause |
+| The likely dates come as a range, and it widens when your cycles do. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Visit report | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Show your period dates, flow, and spotting in one place. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Period underwear | src/lib/shop.js SHOP_ITEMS period-underwear; src/lib/library/peri.js changing-periods-in-perimenopause |
+| Sold by Thinx | src/lib/shop.js SHOP_ITEMS period-underwear, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| My Periods Have Changed. Is Menopause Around the Corner? (American College of Obstetricians and Gynecologists, published October 2020, reviewed February 2026) | src/lib/library/peri.js changing-periods-in-perimenopause |
+| My Periods Have Changed. Is Menopause Around the Corner? | src/lib/library/peri.js changing-periods-in-perimenopause |
+| American College of Obstetricians and Gynecologists, published October 2020, reviewed February 2026 | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Symptoms of menopause and perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js changing-periods-in-perimenopause; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js changing-periods-in-perimenopause |
+| The Menopause Years | src/lib/library/peri.js changing-periods-in-perimenopause |
+| American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Menopause basics | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Perimenopausal Bleeding and Bleeding After Menopause (American College of Obstetricians and Gynecologists, updated October 2020, reviewed February 2024) | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Perimenopausal Bleeding and Bleeding After Menopause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| American College of Obstetricians and Gynecologists, updated October 2020, reviewed February 2024 | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Menopause symptoms and relief (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Menopause symptoms and relief | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, updated December 2021, reviewed August 2025) | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Abnormal Uterine Bleeding | src/lib/library/peri.js changing-periods-in-perimenopause |
+| American College of Obstetricians and Gynecologists, updated December 2021, reviewed August 2025 | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Heavy Menstrual Bleeding (American College of Obstetricians and Gynecologists, updated May 2021, reviewed May 2026) | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Heavy Menstrual Bleeding | src/lib/library/peri.js changing-periods-in-perimenopause |
+| American College of Obstetricians and Gynecologists, updated May 2021, reviewed May 2026 | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Menopause treatment (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Menopause treatment | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2026) | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Ectopic Pregnancy | src/lib/library/peri.js changing-periods-in-perimenopause |
+| American College of Obstetricians and Gynecologists, reviewed April 2026 | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Hot flashes | src/lib/library/peri.js hot-flashes |
+| Night sweats and sleep | src/lib/library/peri.js night-sweats-and-sleep |
+| Mood changes in perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Vaginal dryness | src/lib/library/peri.js vaginal-dryness |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Changing periods in perimenopause · Solia Health Library | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/mood-changes-in-perimenopause/
+
+114 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Mood changes in perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Why feelings can shift in these years, and when to ask for support. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/peri.js mood-changes-in-perimenopause |
+| Thoughts of harming yourself? | src/lib/library/peri.js mood-changes-in-perimenopause |
+| See when to get help | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Feeling more irritable, tearful, or low on energy is common in perimenopause. About 4 in 10 women have changes like these, and they can look a lot like PMS. Unlike PMS, they may come at any time, with no link to your cycle. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Shifting hormones can affect your emotions as well as your periods. Hot flashes and broken sleep can add stress and make feelings harder to handle. Work, family, and caring for others often pile up at the same age. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Perimenopause is also a time when depression becomes more likely. A review that pooled seven studies found a higher risk than in the years before it. If you have had depression or anxiety before, it may come back. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Depression is more than a bad day. Strong sadness, worry, or anger, or losing interest in things you enjoy, can be signs of it. It can also affect sleep, focus, and appetite. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Depression does not come from anything you did or did not do. Support and treatment can help, and you can ask for them at any point. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Mood changes in perimenopause are real and common. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| They can have more than one cause, so it helps to look at sleep, stress, and health together. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Low mood on most days for 2 weeks or longer is a reason to see a clinician. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Anxiety can happen in these years too, though it has been studied less than depression. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Depression can be treated, with talk therapy, medicine, or both. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Talk therapy | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Some evidence | src/lib/library/peri.js mood-changes-in-perimenopause |
+| CBT is one kind that is used to treat depression. It may also help with low mood and worry around menopause. It can work in person or online. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Regular movement | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Reviews of studies in midlife women found fewer signs of depression with exercise. They could not say for sure how big the benefit is. It can sit beside treatment, but it does not replace it. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Mindfulness practice | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Limited evidence | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Studies found less anxiety and low mood with mindfulness training. The quality of the proof was low to moderate. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Looking after your sleep | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Not rated yet | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Too little sleep makes it harder to manage feelings and cope with change. Keeping the same bedtime and wake time is a simple place to start. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Treatment from a clinician | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Ask a clinician | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Options include antidepressants and, for some people in perimenopause, hormone therapy. Both have benefits and risks that depend on you. If you already take a medicine for mood, talk with your clinician before you change anything. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have thoughts of suicide or of harming yourself. In the US, call or text 988, the Suicide & Crisis Lifeline, at any hour. If your life is in danger, get emergency help now. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You feel low, empty, or hopeless most of the day, nearly every day, for 2 weeks or more. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| You have lost interest in things you usually enjoy. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Worry, anger, or mood swings get in the way of work, sleep, or relationships. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| You have had depression or anxiety before and feel it coming back. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Your mood today | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Tap the face that fits today, from very low to very good. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Reframe one thought | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Four minutes to look at a worry in a fairer way. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Three-minute pause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Notice your breath, your body, and then the room. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Visit report | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Bring the days you logged mood swings or anxiety, and say how it has been. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Mood Changes During Perimenopause Are Real. Here's What to Know. (American College of Obstetricians and Gynecologists, published April 2023, reviewed February 2025) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Mood Changes During Perimenopause Are Real. Here's What to Know. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| American College of Obstetricians and Gynecologists, published April 2023, reviewed February 2025 | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Menopause symptoms and relief (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Menopause symptoms and relief | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Symptoms of menopause and perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js mood-changes-in-perimenopause; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| The risk of depression in the menopausal stages (Badawy and colleagues, Journal of Affective Disorders, 2024) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| The risk of depression in the menopausal stages | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Badawy and colleagues, Journal of Affective Disorders, 2024 | src/lib/library/peri.js mood-changes-in-perimenopause |
+| My Periods Have Changed. Is Menopause Around the Corner? (American College of Obstetricians and Gynecologists, published October 2020, reviewed February 2026) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| My Periods Have Changed. Is Menopause Around the Corner? | src/lib/library/peri.js mood-changes-in-perimenopause |
+| American College of Obstetricians and Gynecologists, published October 2020, reviewed February 2026 | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Depression (National Institute of Mental Health, revised 2024) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Depression | src/lib/library/peri.js mood-changes-in-perimenopause |
+| National Institute of Mental Health, revised 2024 | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Depression in Women (National Institute of Mental Health, revised 2023) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Depression in Women | src/lib/library/peri.js mood-changes-in-perimenopause |
+| National Institute of Mental Health, revised 2023 | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Things you can do to help menopause and perimenopause symptoms | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Effect of leisure-time physical activity on depression and depressive symptoms in menopausal women (Liu and colleagues, Frontiers in Psychiatry, 2025) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Effect of leisure-time physical activity on depression and depressive symptoms in menopausal women | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Liu and colleagues, Frontiers in Psychiatry, 2025 | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Menopause treatment (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Menopause treatment | src/lib/library/peri.js mood-changes-in-perimenopause |
+| The effectiveness of mindfulness-based interventions on menopausal symptoms (Wang and colleagues, Journal of Affective Disorders, 2025) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| The effectiveness of mindfulness-based interventions on menopausal symptoms | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Wang and colleagues, Journal of Affective Disorders, 2025 | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Treatment for menopause and perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Menopause basics | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Hot flashes | src/lib/library/peri.js hot-flashes |
+| Night sweats and sleep | src/lib/library/peri.js night-sweats-and-sleep |
+| Changing periods in perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Vaginal dryness | src/lib/library/peri.js vaginal-dryness |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Mood changes in perimenopause · Solia Health Library | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/vaginal-dryness/
+
+107 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Vaginal dryness | src/lib/library/peri.js vaginal-dryness |
+| A common change that can be treated, with or without hormones. | src/lib/library/peri.js vaginal-dryness |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/peri.js vaginal-dryness |
+| UTI signs with a fever or confusion? | src/lib/library/peri.js vaginal-dryness |
+| See when to get help | src/lib/library/peri.js vaginal-dryness |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Dryness, burning, itching, or soreness in or around the vagina is common after menopause. It can start in the years before it too. You may feel it during sex, or just when getting dressed. | src/lib/library/peri.js vaginal-dryness |
+| Estrogen helps keep this tissue moist, thick, and stretchy. When estrogen drops, the tissue can get thinner and drier. | src/lib/library/peri.js vaginal-dryness |
+| The bladder can be affected as well. You may need to pee more often, or get more urinary tract infections (UTIs). Clinicians group these changes under one name, genitourinary syndrome of menopause, or GSM. | src/lib/library/peri.js vaginal-dryness |
+| Some menopause symptoms ease with time, but this one may not. Without treatment, it can get worse over the years. You can bring it up at any visit. | src/lib/library/peri.js vaginal-dryness |
+| Menopause is not the only cause. Breastfeeding, some allergy medicines and antidepressants, cancer treatment, and scented washes can all play a part. If you think a prescribed medicine is part of it, talk with a clinician before you stop it. | src/lib/library/peri.js vaginal-dryness |
+| Dryness is common, and there are treatments for it. | src/lib/library/peri.js vaginal-dryness |
+| Moisturizers and lubricants do different jobs, and you can use both. | src/lib/library/peri.js vaginal-dryness |
+| Sex does not have to hurt, and pain is a good reason to ask for help. | src/lib/library/peri.js vaginal-dryness |
+| The Office on Women's Health advises against vaginal laser and other energy treatments for this, because they can cause pain and scarring. | src/lib/library/peri.js vaginal-dryness |
+| Bleeding after sex should be checked, even if you think dryness is the cause. | src/lib/library/peri.js vaginal-dryness |
+| Vaginal moisturizer | src/lib/library/peri.js vaginal-dryness |
+| Limited evidence | src/lib/library/peri.js vaginal-dryness |
+| This is used every few days, not just for sex, to add moisture. A review found it may ease dryness, but the proof was weak and most studies were short. You can buy one without a prescription. Choose one made for the vagina, since other creams can irritate. | src/lib/library/peri.js vaginal-dryness |
+| Lubricant during sex | src/lib/library/peri.js vaginal-dryness |
+| Not rated yet | src/lib/library/peri.js vaginal-dryness |
+| A water-based lubricant can cut down on rubbing and pain. Oil-based ones can irritate and can damage condoms. | src/lib/library/peri.js vaginal-dryness |
+| Going easy on the skin | src/lib/library/peri.js vaginal-dryness |
+| Skip scented soaps, washes, and douches in and around the vagina. Use an unscented wash if you want one. | src/lib/library/peri.js vaginal-dryness |
+| Treatment from a clinician | src/lib/library/peri.js vaginal-dryness |
+| Ask a clinician | src/lib/library/peri.js vaginal-dryness |
+| Options include low-dose hormones placed in the vagina and other prescription medicines. They have benefits and risks that depend on you. If you have or have had breast cancer, talk with your cancer care team before you use any hormone, even in the vagina. | src/lib/library/peri.js vaginal-dryness |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have signs of a UTI along with a fever, shivering, blood in your pee, or pain in your lower belly or in your back under the ribs. This may be a kidney infection. | src/lib/library/peri.js vaginal-dryness |
+| You have signs of a UTI and become confused, very drowsy, or have trouble speaking. Get emergency care. | src/lib/library/peri.js vaginal-dryness |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Moisturizers or lubricants have not helped, or dryness affects your daily life or sex. | src/lib/library/peri.js vaginal-dryness |
+| You have discharge that is unusual for you. | src/lib/library/peri.js vaginal-dryness |
+| You bleed after sex or between periods. | src/lib/library/peri.js vaginal-dryness |
+| It burns when you pee, or you keep getting UTIs. | src/lib/library/peri.js vaginal-dryness |
+| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js vaginal-dryness |
+| Log dryness | src/lib/library/peri.js vaginal-dryness |
+| Mark how much it bothered you on any day. | src/lib/library/peri.js vaginal-dryness |
+| Add bladder symptoms | src/lib/library/peri.js vaginal-dryness |
+| Bladder urgency and burning when peeing can join your list. | src/lib/library/peri.js vaginal-dryness |
+| Connection | src/lib/library/peri.js vaginal-dryness |
+| Note pain or dryness after intimacy, in your own private log. | src/lib/library/peri.js vaginal-dryness |
+| Visit report | src/lib/library/peri.js vaginal-dryness |
+| Let the chart start the talk if this is hard to bring up. | src/lib/library/peri.js vaginal-dryness |
+| Experiencing Vaginal Dryness? Here's What You Need to Know. (American College of Obstetricians and Gynecologists, updated October 2020, reviewed April 2026) | src/lib/library/peri.js vaginal-dryness |
+| Experiencing Vaginal Dryness? Here's What You Need to Know. | src/lib/library/peri.js vaginal-dryness |
+| American College of Obstetricians and Gynecologists, updated October 2020, reviewed April 2026 | src/lib/library/peri.js vaginal-dryness |
+| Symptoms of menopause and perimenopause | src/lib/library/peri.js vaginal-dryness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js vaginal-dryness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js vaginal-dryness |
+| The Menopause Years | src/lib/library/peri.js vaginal-dryness |
+| American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js vaginal-dryness |
+| Menopause symptoms and relief (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js vaginal-dryness |
+| Menopause symptoms and relief | src/lib/library/peri.js vaginal-dryness |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js vaginal-dryness |
+| Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js vaginal-dryness |
+| Menopause basics | src/lib/library/peri.js vaginal-dryness |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2025. | src/lib/library/peri.js vaginal-dryness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Depression (National Institute of Mental Health, revised 2024) | src/lib/library/peri.js vaginal-dryness |
+| Depression | src/lib/library/peri.js vaginal-dryness |
+| National Institute of Mental Health, revised 2024 | src/lib/library/peri.js vaginal-dryness |
+| Menopause treatment (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js vaginal-dryness |
+| Menopause treatment | src/lib/library/peri.js vaginal-dryness |
+| Perimenopausal Bleeding and Bleeding After Menopause (American College of Obstetricians and Gynecologists, updated October 2020, reviewed February 2024) | src/lib/library/peri.js vaginal-dryness |
+| Perimenopausal Bleeding and Bleeding After Menopause | src/lib/library/peri.js vaginal-dryness |
+| American College of Obstetricians and Gynecologists, updated October 2020, reviewed February 2024 | src/lib/library/peri.js vaginal-dryness |
+| Hormonal Treatments and Vaginal Moisturizers for Genitourinary Syndrome of Menopause (Danan and colleagues, Annals of Internal Medicine, 2024) | src/lib/library/peri.js vaginal-dryness |
+| Hormonal Treatments and Vaginal Moisturizers for Genitourinary Syndrome of Menopause | src/lib/library/peri.js vaginal-dryness |
+| Danan and colleagues, Annals of Internal Medicine, 2024 | src/lib/library/peri.js vaginal-dryness |
+| Things you can do to help menopause and perimenopause symptoms | src/lib/library/peri.js vaginal-dryness |
+| Urinary tract infections (UTIs) | src/lib/library/peri.js vaginal-dryness |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Hot flashes | src/lib/library/peri.js hot-flashes |
+| Night sweats and sleep | src/lib/library/peri.js night-sweats-and-sleep |
+| Changing periods in perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
+| Mood changes in perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Vaginal dryness · Solia Health Library | src/lib/library/peri.js vaginal-dryness |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/pcos-basics/
+
+126 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| PCOS basics | src/lib/library/pcos.js pcos-basics |
+| What PCOS is, how it can show up, and what a clinician can do to help. | src/lib/library/pcos.js pcos-basics |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/pcos.js pcos-basics |
+| Very heavy bleeding or severe pain? | src/lib/library/pcos.js pcos-basics |
+| See when to get help | src/lib/library/pcos.js pcos-basics |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| PCOS is short for polycystic ovary syndrome, a common hormone condition. It can affect periods, skin, hair, mood, and the way the body uses sugar. In 2026 experts gave it a new name, polyendocrine metabolic ovarian syndrome (PMOS), so you may see both. | src/lib/library/pcos.js pcos-basics |
+| Nobody knows the exact cause. Hormones called androgens are often higher than usual, and the body may not respond well to insulin. It can run in families. | src/lib/library/pcos.js pcos-basics |
+| PCOS looks different from one person to the next. You might have long gaps between periods, extra hair, or acne, or you might notice very little. Despite the old name, some people with PCOS have no cysts, and some people with cysts do not have PCOS. | src/lib/library/pcos.js pcos-basics |
+| The same signs can come from other conditions. That is why a clinician makes the diagnosis, after an exam and tests. An app or a list of symptoms cannot. | src/lib/library/pcos.js pcos-basics |
+| There is no cure, but symptoms can be treated. Having PCOS does not mean you cannot get pregnant. | src/lib/library/pcos.js pcos-basics |
+| PCOS is common, and it is not your fault. | src/lib/library/pcos.js pcos-basics |
+| You do not need to have every sign to have PCOS. | src/lib/library/pcos.js pcos-basics |
+| PCOS is linked with a higher chance of type 2 diabetes and heart problems, so regular check-ups matter. | src/lib/library/pcos.js pcos-basics |
+| Low mood and anxiety are more common with PCOS, and they deserve care too. | src/lib/library/pcos.js pcos-basics |
+| Many people with PCOS become pregnant, some with treatment. | src/lib/library/pcos.js pcos-basics |
+| Regular movement | src/lib/library/pcos.js pcos-basics |
+| Some evidence | src/lib/library/pcos.js pcos-basics |
+| In pooled trials, exercise lowered insulin levels in people with PCOS. Some of that research was rated very low quality, so the size of the benefit is not certain. Experts do not point to one best type, so a kind you enjoy is a fair place to start. | src/lib/library/pcos.js pcos-basics |
+| Advice on eating that fits you | src/lib/library/pcos.js pcos-basics |
+| Not rated yet | src/lib/library/pcos.js pcos-basics |
+| Experts do not single out one eating plan for PCOS. If food or weight is on your mind, a clinician or dietitian can talk through what fits you. | src/lib/library/pcos.js pcos-basics |
+| Support for your mood | src/lib/library/pcos.js pcos-basics |
+| Talking therapy or a support group can help when PCOS brings anxiety or low mood. | src/lib/library/pcos.js pcos-basics |
+| Treatment from a clinician | src/lib/library/pcos.js pcos-basics |
+| Ask a clinician | src/lib/library/pcos.js pcos-basics |
+| The plan depends on your symptoms, your health, and whether you want to get pregnant. Options include hormonal birth control, metformin, and medicines that help with ovulation. Some treatments are not safe in pregnancy, so say if you are trying or might be pregnant. | src/lib/library/pcos.js pcos-basics |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. | src/lib/library/pcos.js pcos-basics |
+| You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. | src/lib/library/pcos.js pcos-basics |
+| You have thoughts of suicide or of harming yourself. In the US, call or text 988 for the Suicide & Crisis Lifeline. If life is in danger, call 911. | src/lib/library/pcos.js pcos-basics |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You think you might have PCOS, or your symptoms get in the way of daily life. | src/lib/library/pcos.js pcos-basics |
+| Your period has stopped for more than 3 months and you do not know why. | src/lib/library/pcos.js pcos-basics |
+| Your periods are irregular and you are finding it hard to get pregnant. | src/lib/library/pcos.js pcos-basics |
+| You have PCOS and have not had your blood sugar checked. | src/lib/library/pcos.js pcos-basics |
+| You feel low or anxious and it is affecting your days. | src/lib/library/pcos.js pcos-basics |
+| PCOS signals | src/lib/library/pcos.js pcos-basics |
+| Tap what showed up today, such as extra hair or hair loss. | src/lib/library/pcos.js pcos-basics |
+| Cycle length | src/lib/library/pcos.js pcos-basics |
+| After three full cycles, see how many ran over 35 days. | src/lib/library/pcos.js pcos-basics |
+| Slow breathing | src/lib/library/pcos.js pcos-basics |
+| Three minutes. In for 4, out for 6. | src/lib/library/pcos.js pcos-basics |
+| Visit report | src/lib/library/pcos.js pcos-basics |
+| Bring your cycles and symptoms to an appointment as clear charts and counts. | src/lib/library/pcos.js pcos-basics |
+| Polycystic ovary syndrome (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/pcos.js pcos-basics |
+| Polycystic ovary syndrome | src/lib/library/pcos.js pcos-basics |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/pcos.js pcos-basics |
+| Polycystic Ovary Syndrome (PCOS) (American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025) | src/lib/library/pcos.js pcos-basics |
+| Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-basics |
+| American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025 | src/lib/library/pcos.js pcos-basics |
+| Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-basics |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-basics; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process (Teede and others, The Lancet, 2026) | src/lib/library/pcos.js pcos-basics |
+| Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process | src/lib/library/pcos.js pcos-basics |
+| Teede and others, The Lancet, 2026 | src/lib/library/pcos.js pcos-basics |
+| Diabetes and Polycystic Ovary Syndrome (PCOS) (Centers for Disease Control and Prevention, 2024) | src/lib/library/pcos.js pcos-basics |
+| Diabetes and Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-basics |
+| Centers for Disease Control and Prevention, 2024 | src/lib/library/pcos.js pcos-basics |
+| About Polycystic Ovary Syndrome (PCOS) (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-basics |
+| About Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-basics |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026 | src/lib/library/pcos.js pcos-basics |
+| How do health care providers diagnose PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-basics |
+| How do health care providers diagnose PCOS? | src/lib/library/pcos.js pcos-basics |
+| What are the symptoms of PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-basics |
+| What are the symptoms of PCOS? | src/lib/library/pcos.js pcos-basics |
+| Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis (Kite and others, Systematic Reviews, 2019) | src/lib/library/pcos.js pcos-basics |
+| Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis | src/lib/library/pcos.js pcos-basics |
+| Kite and others, Systematic Reviews, 2019 | src/lib/library/pcos.js pcos-basics |
+| The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis (Journal of Obstetrics and Gynaecology Research, 2026) | src/lib/library/pcos.js pcos-basics |
+| The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis | src/lib/library/pcos.js pcos-basics |
+| Journal of Obstetrics and Gynaecology Research, 2026 | src/lib/library/pcos.js pcos-basics |
+| International evidence-based guideline on assessment and management of PCOS: A Nordic perspective (Nordic summary of the international guideline, 2023) | src/lib/library/pcos.js pcos-basics |
+| International evidence-based guideline on assessment and management of PCOS: A Nordic perspective | src/lib/library/pcos.js pcos-basics |
+| Nordic summary of the international guideline, 2023 | src/lib/library/pcos.js pcos-basics |
+| What are the treatments for PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-basics |
+| What are the treatments for PCOS? | src/lib/library/pcos.js pcos-basics |
+| Amenorrhea: Absence of Periods (American College of Obstetricians and Gynecologists, reviewed 2024) | src/lib/library/pcos.js pcos-basics |
+| Amenorrhea: Absence of Periods | src/lib/library/pcos.js pcos-basics |
+| American College of Obstetricians and Gynecologists, reviewed 2024 | src/lib/library/pcos.js pcos-basics |
+| Irregular periods | src/lib/library/pcos.js pcos-basics |
+| Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/pcos.js pcos-basics |
+| Abnormal Uterine Bleeding | src/lib/library/pcos.js pcos-basics |
+| American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/pcos.js pcos-basics |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/pcos.js pcos-basics |
+| Ectopic Pregnancy | src/lib/library/pcos.js pcos-basics |
+| American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/pcos.js pcos-basics |
+| Depression (National Institute of Mental Health, revised 2024) | src/lib/library/pcos.js pcos-basics |
+| Depression | src/lib/library/pcos.js pcos-basics |
+| National Institute of Mental Health, revised 2024 | src/lib/library/pcos.js pcos-basics |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| Long gaps between periods | src/lib/library/pcos.js pcos-long-gaps |
+| Blood sugar and PCOS | src/lib/library/pcos.js pcos-blood-sugar |
+| Extra hair growth and acne with PCOS | src/lib/library/pcos.js pcos-hair-and-acne |
+| Tests your clinician may discuss for PCOS | src/lib/library/pcos.js pcos-tests |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| PCOS basics · Solia Health Library | src/lib/library/pcos.js pcos-basics |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/pcos-long-gaps/
+
+116 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Long gaps between periods | src/lib/library/pcos.js pcos-long-gaps |
+| Why periods can be far apart with PCOS, and when a gap is worth a visit. | src/lib/library/pcos.js pcos-long-gaps |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/pcos.js pcos-long-gaps |
+| Very heavy bleeding or severe pain? | src/lib/library/pcos.js pcos-long-gaps |
+| See when to get help | src/lib/library/pcos.js pcos-long-gaps |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Count a cycle from the first day of one period to the first day of the next. In adults, cycles longer than 35 days count as irregular. Some people with PCOS have fewer than eight periods a year, and some have none. | src/lib/library/pcos.js pcos-long-gaps |
+| Ovulation is when an ovary releases an egg. With PCOS, higher androgen levels can keep that from happening each month. When ovulation is skipped, a period may come late or not at all. | src/lib/library/pcos.js pcos-long-gaps |
+| Going several cycles without ovulating can let the lining of the uterus grow too thick. Bleeding may then be heavy or hard to predict. Over time a thick lining can raise the chance of cancer of the uterus, but there are treatments that lower that risk. | src/lib/library/pcos.js pcos-long-gaps |
+| PCOS is not the only reason for a long gap. Pregnancy, breastfeeding, thyroid problems, stress, fast weight loss, a lot of exercise, and hormonal birth control can all do it. Gaps often stretch in the years before menopause too. | src/lib/library/pcos.js pcos-long-gaps |
+| Long gaps can make it harder to get pregnant, but they do not rule it out. If pregnancy is possible, take a test rather than guess. | src/lib/library/pcos.js pcos-long-gaps |
+| Long gaps are common with PCOS, but they are still worth raising with a clinician. | src/lib/library/pcos.js pcos-long-gaps |
+| More than 3 months without a period should be checked if you do not know the reason. | src/lib/library/pcos.js pcos-long-gaps |
+| Very heavy bleeding after a long gap needs attention. | src/lib/library/pcos.js pcos-long-gaps |
+| Treatment can make periods more regular and help protect the lining of the uterus. | src/lib/library/pcos.js pcos-long-gaps |
+| A written record of dates helps your clinician see the pattern. | src/lib/library/pcos.js pcos-long-gaps |
+| Write down each period | src/lib/library/pcos.js pcos-long-gaps |
+| Not rated yet | src/lib/library/pcos.js pcos-long-gaps |
+| Note the first day, how long it lasts, and how heavy it is. This shows whether your gaps are really irregular, and it helps at a visit. | src/lib/library/pcos.js pcos-long-gaps |
+| A pregnancy test when one is possible | src/lib/library/pcos.js pcos-long-gaps |
+| A missed period is often an early sign of pregnancy. A clinician may also ask you to take one. | src/lib/library/pcos.js pcos-long-gaps |
+| Hormone treatment | src/lib/library/pcos.js pcos-long-gaps |
+| Ask a clinician | src/lib/library/pcos.js pcos-long-gaps |
+| Hormonal birth control can make bleeding more regular and lower the risk to the lining of the uterus. Pills, a patch, a ring, and a hormonal IUD are some of the forms. A clinician can go over which ones are safe for you. | src/lib/library/pcos.js pcos-long-gaps |
+| Other prescription options | src/lib/library/pcos.js pcos-long-gaps |
+| Metformin may help some people with PCOS have more regular periods. If you want to get pregnant, there are medicines that help the ovaries release an egg. | src/lib/library/pcos.js pcos-long-gaps |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. | src/lib/library/pcos.js pcos-long-gaps |
+| You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. | src/lib/library/pcos.js pcos-long-gaps |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| Your period has been gone for more than 3 months and you do not know why. | src/lib/library/pcos.js pcos-long-gaps |
+| Your cycles are often shorter than 21 days or longer than 35 days, or the length keeps changing by more than about a week. | src/lib/library/pcos.js pcos-long-gaps |
+| You bleed for more than 7 days, between periods, or after sex. | src/lib/library/pcos.js pcos-long-gaps |
+| Your periods are irregular and you are trying to get pregnant. | src/lib/library/pcos.js pcos-long-gaps |
+| You also have new hair growth, weight changes, or unusual tiredness. | src/lib/library/pcos.js pcos-long-gaps |
+| Log a period start | src/lib/library/pcos.js pcos-long-gaps |
+| Add today, or a day you missed. Any cycle length works. | src/lib/library/pcos.js pcos-long-gaps |
+| Cycle length | src/lib/library/pcos.js pcos-long-gaps |
+| After three full cycles, see how many ran over 35 days. | src/lib/library/pcos.js pcos-long-gaps |
+| Your cycle day | src/lib/library/pcos.js pcos-long-gaps |
+| See which day you are on. Estimates are not contraception. | src/lib/library/pcos.js pcos-long-gaps |
+| Visit report | src/lib/library/pcos.js pcos-long-gaps |
+| Lists your cycles with their dates and lengths. | src/lib/library/pcos.js pcos-long-gaps |
+| Early Result pregnancy test | src/lib/shop.js SHOP_ITEMS pregnancy-test; src/lib/library/pcos.js pcos-long-gaps |
+| Sold by First Response | src/lib/shop.js SHOP_ITEMS pregnancy-test, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Amenorrhea: Absence of Periods (American College of Obstetricians and Gynecologists, reviewed 2024) | src/lib/library/pcos.js pcos-long-gaps |
+| Amenorrhea: Absence of Periods | src/lib/library/pcos.js pcos-long-gaps |
+| American College of Obstetricians and Gynecologists, reviewed 2024 | src/lib/library/pcos.js pcos-long-gaps |
+| Irregular periods | src/lib/library/pcos.js pcos-long-gaps |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-long-gaps; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/pcos.js pcos-long-gaps |
+| Abnormal Uterine Bleeding | src/lib/library/pcos.js pcos-long-gaps |
+| American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/pcos.js pcos-long-gaps |
+| Polycystic ovary syndrome (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/pcos.js pcos-long-gaps |
+| Polycystic ovary syndrome | src/lib/library/pcos.js pcos-long-gaps |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/pcos.js pcos-long-gaps |
+| Polycystic Ovary Syndrome (PCOS) (American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025) | src/lib/library/pcos.js pcos-long-gaps |
+| Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-long-gaps |
+| American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025 | src/lib/library/pcos.js pcos-long-gaps |
+| About Polycystic Ovary Syndrome (PCOS) (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-long-gaps |
+| About Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-long-gaps |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026 | src/lib/library/pcos.js pcos-long-gaps |
+| How do health care providers diagnose PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-long-gaps |
+| How do health care providers diagnose PCOS? | src/lib/library/pcos.js pcos-long-gaps |
+| Polycystic Ovarian Syndrome and the Risk of Ovarian, Endometrial, and Breast Cancer: A Systematic Review and Meta-Analysis (Systematic review indexed in PubMed, 2025) | src/lib/library/pcos.js pcos-long-gaps |
+| Polycystic Ovarian Syndrome and the Risk of Ovarian, Endometrial, and Breast Cancer: A Systematic Review and Meta-Analysis | src/lib/library/pcos.js pcos-long-gaps |
+| Systematic review indexed in PubMed, 2025 | src/lib/library/pcos.js pcos-long-gaps |
+| Missed or late periods | src/lib/library/pcos.js pcos-long-gaps |
+| What are the symptoms of PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-long-gaps |
+| What are the symptoms of PCOS? | src/lib/library/pcos.js pcos-long-gaps |
+| Effect of the combined oral contraceptive pill and/or metformin in the management of polycystic ovary syndrome: A systematic review with meta-analyses (Systematic review indexed in PubMed, 2019) | src/lib/library/pcos.js pcos-long-gaps |
+| Effect of the combined oral contraceptive pill and/or metformin in the management of polycystic ovary syndrome: A systematic review with meta-analyses | src/lib/library/pcos.js pcos-long-gaps |
+| Systematic review indexed in PubMed, 2019 | src/lib/library/pcos.js pcos-long-gaps |
+| What are the treatments for PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-long-gaps |
+| What are the treatments for PCOS? | src/lib/library/pcos.js pcos-long-gaps |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/pcos.js pcos-long-gaps |
+| Ectopic Pregnancy | src/lib/library/pcos.js pcos-long-gaps |
+| American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/pcos.js pcos-long-gaps |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| PCOS basics | src/lib/library/pcos.js pcos-basics |
+| Blood sugar and PCOS | src/lib/library/pcos.js pcos-blood-sugar |
+| Extra hair growth and acne with PCOS | src/lib/library/pcos.js pcos-hair-and-acne |
+| Tests your clinician may discuss for PCOS | src/lib/library/pcos.js pcos-tests |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Long gaps between periods · Solia Health Library | src/lib/library/pcos.js pcos-long-gaps |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/pcos-blood-sugar/
+
+130 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Blood sugar and PCOS | src/lib/library/pcos.js pcos-blood-sugar |
+| How PCOS and insulin are linked, and which blood sugar tests to ask about. | src/lib/library/pcos.js pcos-blood-sugar |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/pcos.js pcos-blood-sugar |
+| Trouble breathing, fruity breath, or fainting? | src/lib/library/pcos.js pcos-blood-sugar |
+| See when to get help | src/lib/library/pcos.js pcos-blood-sugar |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Insulin is a hormone that helps move sugar from your blood into your cells for energy. With insulin resistance, the cells respond less well to it. The body may make extra insulin to keep up. | src/lib/library/pcos.js pcos-blood-sugar |
+| Many people with PCOS have insulin resistance. Over time it can lead to prediabetes or type 2 diabetes. That is a higher chance, not a certainty. | src/lib/library/pcos.js pcos-blood-sugar |
+| Most people cannot feel insulin resistance. Dark, velvety patches of skin on the neck or in the armpits can be one sign. Because there are often no symptoms, a blood test is the way to check blood sugar. | src/lib/library/pcos.js pcos-blood-sugar |
+| A fasting test shows your blood sugar at one moment. An A1C test shows your average over about 3 months. In a glucose tolerance test, you have a sweet drink and your blood is tested again 2 hours later. One review found that the first two can miss diabetes in some people with PCOS, so ask which test suits you. | src/lib/library/pcos.js pcos-blood-sugar |
+| A continuous glucose monitor (CGM) is a sensor that estimates your glucose every few minutes. A 2026 review found no proof yet that wearing one helps people with PCOS. The right range is personal, so ask your clinician about yours. | src/lib/library/pcos.js pcos-blood-sugar |
+| Insulin resistance is common with PCOS and usually has no symptoms. | src/lib/library/pcos.js pcos-blood-sugar |
+| If you have PCOS, ask when your blood sugar should be checked. | src/lib/library/pcos.js pcos-blood-sugar |
+| Ask before pregnancy too, since testing is advised when you are planning one. | src/lib/library/pcos.js pcos-blood-sugar |
+| Being active and getting enough sleep may help your body handle sugar. | src/lib/library/pcos.js pcos-blood-sugar |
+| One reading on its own does not tell you whether you have diabetes. | src/lib/library/pcos.js pcos-blood-sugar |
+| Regular movement | src/lib/library/pcos.js pcos-blood-sugar |
+| Some evidence | src/lib/library/pcos.js pcos-blood-sugar |
+| Reviews of trials in people with PCOS found lower insulin levels and less insulin resistance with exercise. Some of the evidence was rated very low quality. | src/lib/library/pcos.js pcos-blood-sugar |
+| Enough sleep | src/lib/library/pcos.js pcos-blood-sugar |
+| Not rated yet | src/lib/library/pcos.js pcos-blood-sugar |
+| Getting enough sleep is one of the everyday steps advised for insulin resistance. PCOS is linked with sleep apnea, so mention loud snoring or pauses in breathing. | src/lib/library/pcos.js pcos-blood-sugar |
+| Support with food | src/lib/library/pcos.js pcos-blood-sugar |
+| No single eating plan has been picked out as best for PCOS. A clinician or dietitian can talk through what fits your body, budget, and tastes. | src/lib/library/pcos.js pcos-blood-sugar |
+| Medicine | src/lib/library/pcos.js pcos-blood-sugar |
+| Ask a clinician | src/lib/library/pcos.js pcos-blood-sugar |
+| Metformin is one option that helps the body use insulin. In the US it is not approved for PCOS itself, so ask what it could and could not do for you. | src/lib/library/pcos.js pcos-blood-sugar |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| You have trouble breathing, breath that smells fruity, or you faint, above all if you have diabetes. Get emergency care. | src/lib/library/pcos.js pcos-blood-sugar |
+| You have diabetes and have belly pain, or feel sick or throw up. | src/lib/library/pcos.js pcos-blood-sugar |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You are often very thirsty, pass urine a lot, have blurred vision, or lose weight without trying. | src/lib/library/pcos.js pcos-blood-sugar |
+| You have sores that heal slowly, or numbness or tingling in your hands or feet. | src/lib/library/pcos.js pcos-blood-sugar |
+| You notice dark, velvety skin on your neck, armpits, or groin. | src/lib/library/pcos.js pcos-blood-sugar |
+| You have PCOS and have never had a blood sugar test. | src/lib/library/pcos.js pcos-blood-sugar |
+| You are pregnant or planning to be, and have PCOS. | src/lib/library/pcos.js pcos-blood-sugar |
+| Your test results | src/lib/library/pcos.js pcos-blood-sugar |
+| Type in a fasting glucose or HbA1c result with its date. Solia Health does not interpret it. | src/lib/library/pcos.js pcos-blood-sugar |
+| Glucose card | src/lib/library/pcos.js pcos-blood-sugar |
+| Your readings from the last week, as your phone shared them. | src/lib/library/pcos.js pcos-blood-sugar |
+| Five-minute movement break | src/lib/library/pcos.js pcos-blood-sugar |
+| March, stretch, or walk gently for five minutes. | src/lib/library/pcos.js pcos-blood-sugar |
+| Visit report | src/lib/library/pcos.js pcos-blood-sugar |
+| Your typed results appear with their dates, next to your cycles. | src/lib/library/pcos.js pcos-blood-sugar |
+| HbA1c blood sugar test you order online | src/lib/shop.js SHOP_ITEMS labcorp-a1c; src/lib/library/pcos.js pcos-blood-sugar |
+| Sold by Labcorp OnDemand | src/lib/shop.js SHOP_ITEMS labcorp-a1c, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Symptoms and Causes of Diabetes (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2024) | src/lib/library/pcos.js pcos-blood-sugar |
+| Symptoms and Causes of Diabetes | src/lib/library/pcos.js pcos-blood-sugar |
+| National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2024 | src/lib/library/pcos.js pcos-blood-sugar |
+| Polycystic Ovary Syndrome (PCOS) (American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025) | src/lib/library/pcos.js pcos-blood-sugar |
+| Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-blood-sugar |
+| American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025 | src/lib/library/pcos.js pcos-blood-sugar |
+| Insulin Resistance and Prediabetes (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2025) | src/lib/library/pcos.js pcos-blood-sugar |
+| Insulin Resistance and Prediabetes | src/lib/library/pcos.js pcos-blood-sugar |
+| National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2025 | src/lib/library/pcos.js pcos-blood-sugar |
+| Polycystic ovary syndrome (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/pcos.js pcos-blood-sugar |
+| Polycystic ovary syndrome | src/lib/library/pcos.js pcos-blood-sugar |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/pcos.js pcos-blood-sugar |
+| What are the symptoms of PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-blood-sugar |
+| What are the symptoms of PCOS? | src/lib/library/pcos.js pcos-blood-sugar |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026 | src/lib/library/pcos.js pcos-blood-sugar |
+| Diabetes and Polycystic Ovary Syndrome (PCOS) (Centers for Disease Control and Prevention, 2024) | src/lib/library/pcos.js pcos-blood-sugar |
+| Diabetes and Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-blood-sugar |
+| Centers for Disease Control and Prevention, 2024 | src/lib/library/pcos.js pcos-blood-sugar |
+| Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-blood-sugar |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-blood-sugar; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Diabetes Tests and Diagnosis (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2022) | src/lib/library/pcos.js pcos-blood-sugar |
+| Diabetes Tests and Diagnosis | src/lib/library/pcos.js pcos-blood-sugar |
+| National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2022 | src/lib/library/pcos.js pcos-blood-sugar |
+| Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis (Diabetes & Metabolic Syndrome, 2024) | src/lib/library/pcos.js pcos-blood-sugar |
+| Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis | src/lib/library/pcos.js pcos-blood-sugar |
+| Diabetes & Metabolic Syndrome, 2024 | src/lib/library/pcos.js pcos-blood-sugar |
+| Continuous Glucose Monitoring (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2023) | src/lib/library/pcos.js pcos-blood-sugar |
+| Continuous Glucose Monitoring | src/lib/library/pcos.js pcos-blood-sugar |
+| National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2023 | src/lib/library/pcos.js pcos-blood-sugar |
+| Continuous glucose monitoring in women with polycystic ovary syndrome: 4,826 records screened, six studies spanning 22 years. Zero evidence for the clinical benefits claimed in marketing. A scoping review (Scoping review indexed in PubMed, 2026) | src/lib/library/pcos.js pcos-blood-sugar |
+| Continuous glucose monitoring in women with polycystic ovary syndrome: 4,826 records screened, six studies spanning 22 years. Zero evidence for the clinical benefits claimed in marketing. A scoping review | src/lib/library/pcos.js pcos-blood-sugar |
+| Scoping review indexed in PubMed, 2026 | src/lib/library/pcos.js pcos-blood-sugar |
+| Blood Glucose Test (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/pcos.js pcos-blood-sugar |
+| Blood Glucose Test | src/lib/library/pcos.js pcos-blood-sugar |
+| MedlinePlus, U.S. National Library of Medicine, updated 2024 | src/lib/library/pcos.js pcos-blood-sugar |
+| Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis (Kite and others, Systematic Reviews, 2019) | src/lib/library/pcos.js pcos-blood-sugar |
+| Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis | src/lib/library/pcos.js pcos-blood-sugar |
+| Kite and others, Systematic Reviews, 2019 | src/lib/library/pcos.js pcos-blood-sugar |
+| The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis (Journal of Obstetrics and Gynaecology Research, 2026) | src/lib/library/pcos.js pcos-blood-sugar |
+| The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis | src/lib/library/pcos.js pcos-blood-sugar |
+| Journal of Obstetrics and Gynaecology Research, 2026 | src/lib/library/pcos.js pcos-blood-sugar |
+| International evidence-based guideline on assessment and management of PCOS: A Nordic perspective (Nordic summary of the international guideline, 2023) | src/lib/library/pcos.js pcos-blood-sugar |
+| International evidence-based guideline on assessment and management of PCOS: A Nordic perspective | src/lib/library/pcos.js pcos-blood-sugar |
+| Nordic summary of the international guideline, 2023 | src/lib/library/pcos.js pcos-blood-sugar |
+| What are the treatments for PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-blood-sugar |
+| What are the treatments for PCOS? | src/lib/library/pcos.js pcos-blood-sugar |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| PCOS basics | src/lib/library/pcos.js pcos-basics |
+| Long gaps between periods | src/lib/library/pcos.js pcos-long-gaps |
+| Extra hair growth and acne with PCOS | src/lib/library/pcos.js pcos-hair-and-acne |
+| Tests your clinician may discuss for PCOS | src/lib/library/pcos.js pcos-tests |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Blood sugar and PCOS · Solia Health Library | src/lib/library/pcos.js pcos-blood-sugar |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/pcos-hair-and-acne/
+
+116 claims, 25 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Extra hair growth and acne with PCOS | src/lib/library/pcos.js pcos-hair-and-acne |
+| Why hair and skin can change with PCOS, and the options for each. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/pcos.js pcos-hair-and-acne |
+| Sudden hair growth or a deeper voice? | src/lib/library/pcos.js pcos-hair-and-acne |
+| See when to get help | src/lib/library/pcos.js pcos-hair-and-acne |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| Some people with PCOS grow thick, dark hair on the face, chest, belly, or thighs. The medical word for this is hirsutism, and PCOS is its most common cause. Fine, light hair in these places is usually something else. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Androgens are hormones that all women make in small amounts. When levels are higher, body hair can grow coarser and acne can flare. Hair on the scalp may get thinner at the same time. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Acne with PCOS can be severe, or go on past the teen years. It can show up on the face, chest, and upper back. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Treatment can help, but results differ from person to person. Longer-lasting hair removal is not usually permanent. Hair also grows back if you stop using a cream that slows it. | src/lib/library/pcos.js pcos-hair-and-acne |
+| PCOS can be hard to live with emotionally as well as physically. Acne can also wear down your mood and confidence. You can ask for help for that reason alone. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Extra hair and acne are common signs of PCOS, but other things can cause them too. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Removing hair is a personal choice, not something you have to do for your health. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Picking or scrubbing can make acne worse or leave scars. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Some acne and hair treatments are not safe in pregnancy. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Fast new hair growth with a deeper voice needs a quick check. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Hair removal at home | src/lib/library/pcos.js pcos-hair-and-acne |
+| Not rated yet | src/lib/library/pcos.js pcos-hair-and-acne |
+| Shaving, waxing, plucking, and hair removal creams all work for a while. They can irritate the skin, and shaving or plucking can lead to ingrown hairs. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Laser or electrolysis | src/lib/library/pcos.js pcos-hair-and-acne |
+| Limited evidence | src/lib/library/pcos.js pcos-hair-and-acne |
+| In studies of people with PCOS, laser treatment eased facial hair and lifted quality of life for a time. In one study, hair was growing back at 6 months. Both methods may take several sessions and can cost a lot. Ask about the risks first. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Benzoyl peroxide for acne | src/lib/library/pcos.js pcos-hair-and-acne |
+| Good evidence | src/lib/library/pcos.js pcos-hair-and-acne |
+| US skin specialists strongly recommend this treatment, which you put on the skin. You can buy it without a prescription, and a pharmacist can help you choose. Read labels: avoid products with retinoids if you are pregnant or trying to be. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Gentle skin care | src/lib/library/pcos.js pcos-hair-and-acne |
+| Wash twice a day with a mild cleanser, and choose products marked non-comedogenic, which means they should not clog pores. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Treatment from a clinician | src/lib/library/pcos.js pcos-hair-and-acne |
+| Ask a clinician | src/lib/library/pcos.js pcos-hair-and-acne |
+| Options include hormonal birth control, medicines that block androgens, a cream that slows facial hair, and prescription acne treatment. Some of these can harm a pregnancy, so say if you are pregnant or trying. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment. | src/lib/library/pcos.js pcos-hair-and-acne |
+| You have thoughts of suicide or of harming yourself. In the US, call or text 988 for the Suicide & Crisis Lifeline. If life is in danger, call 911. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You have thick, dark hair on your face, chest, belly, or back. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Your periods are also irregular. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Your acne is painful, leaves scars, or is not getting better with treatment you bought. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Your skin is hot, swollen, or looks infected. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Your hair or skin is affecting your mood. | src/lib/library/pcos.js pcos-hair-and-acne |
+| You think a medicine you take is causing the hair growth. Ask before you change or stop it. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Extra hair and hair loss | src/lib/library/pcos.js pcos-hair-and-acne |
+| Tap the chip on days you notice it. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Log skin breakouts | src/lib/library/pcos.js pcos-hair-and-acne |
+| Mark them as mild, moderate, or strong. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Breakouts by cycle day | src/lib/library/pcos.js pcos-hair-and-acne |
+| Once you have logged two period starts, see if they bunch up on certain days. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Visit report | src/lib/library/pcos.js pcos-hair-and-acne |
+| Take your logged symptoms and cycles to an appointment as clear charts. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Polycystic Ovary Syndrome (PCOS) (American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-hair-and-acne |
+| American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025 | src/lib/library/pcos.js pcos-hair-and-acne |
+| Excessive hair growth (hirsutism) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/pcos.js pcos-hair-and-acne; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Polycystic ovary syndrome (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Polycystic ovary syndrome | src/lib/library/pcos.js pcos-hair-and-acne |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/pcos.js pcos-hair-and-acne |
+| What are the symptoms of PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
+| What are the symptoms of PCOS? | src/lib/library/pcos.js pcos-hair-and-acne |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026 | src/lib/library/pcos.js pcos-hair-and-acne |
+| What are the treatments for PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
+| What are the treatments for PCOS? | src/lib/library/pcos.js pcos-hair-and-acne |
+| Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-hair-and-acne; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Acne | src/lib/library/pcos.js pcos-hair-and-acne |
+| Skin Conditions During Pregnancy (American College of Obstetricians and Gynecologists, updated 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Skin Conditions During Pregnancy | src/lib/library/pcos.js pcos-hair-and-acne |
+| American College of Obstetricians and Gynecologists, updated 2026 | src/lib/library/pcos.js pcos-hair-and-acne |
+| Impact of Laser Therapy on the Quality of Life in Women Living With Polycystic Ovary Syndrome-Associated Hirsutism: An Observational Study (Observational study indexed in PubMed, 2024) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Impact of Laser Therapy on the Quality of Life in Women Living With Polycystic Ovary Syndrome-Associated Hirsutism: An Observational Study | src/lib/library/pcos.js pcos-hair-and-acne |
+| Observational study indexed in PubMed, 2024 | src/lib/library/pcos.js pcos-hair-and-acne |
+| A randomized controlled trial of laser treatment among hirsute women with polycystic ovary syndrome (Clayton and others, 2005) | src/lib/library/pcos.js pcos-hair-and-acne |
+| A randomized controlled trial of laser treatment among hirsute women with polycystic ovary syndrome | src/lib/library/pcos.js pcos-hair-and-acne |
+| Clayton and others, 2005 | src/lib/library/pcos.js pcos-hair-and-acne |
+| Guidelines of care for the management of acne vulgaris (American Academy of Dermatology, Journal of the American Academy of Dermatology, 2024) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Guidelines of care for the management of acne vulgaris | src/lib/library/pcos.js pcos-hair-and-acne |
+| American Academy of Dermatology, Journal of the American Academy of Dermatology, 2024 | src/lib/library/pcos.js pcos-hair-and-acne |
+| Irregular periods | src/lib/library/pcos.js pcos-hair-and-acne |
+| Depression (National Institute of Mental Health, revised 2024) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Depression | src/lib/library/pcos.js pcos-hair-and-acne |
+| National Institute of Mental Health, revised 2024 | src/lib/library/pcos.js pcos-hair-and-acne |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| PCOS basics | src/lib/library/pcos.js pcos-basics |
+| Long gaps between periods | src/lib/library/pcos.js pcos-long-gaps |
+| Blood sugar and PCOS | src/lib/library/pcos.js pcos-blood-sugar |
+| Tests your clinician may discuss for PCOS | src/lib/library/pcos.js pcos-tests |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Extra hair growth and acne with PCOS · Solia Health Library | src/lib/library/pcos.js pcos-hair-and-acne |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /library/pcos-tests/
+
+131 claims, 26 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Library | src/lib/library.js LIBRARY_COPY |
+| PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
+| Tests your clinician may discuss for PCOS | src/lib/library/pcos.js pcos-tests |
+| What each check looks for, and how to get ready for the visit. | src/lib/library/pcos.js pcos-tests |
+| Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/pcos.js pcos-tests |
+| Very heavy bleeding or severe pain? | src/lib/library/pcos.js pcos-tests |
+| See when to get help | src/lib/library/pcos.js pcos-tests |
+| Track this in the app | label |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| On this page | label |
+| What is going on | src/lib/library.js LIBRARY_COPY.talkTitle |
+| Key points | src/lib/library.js LIBRARY_COPY.pointsEye |
+| What can help | src/lib/library.js LIBRARY_COPY.helpsEye |
+| When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
+| In the app | label |
+| Products | label |
+| Sources | src/lib/library.js LIBRARY_COPY.sources |
+| No single test can show that you have PCOS. A clinician puts together your history, an exam, and test results, and rules out other causes. | src/lib/library/pcos.js pcos-tests |
+| In adults, most approaches look for at least two of three things. These are irregular periods, signs or blood levels of high androgens, and ovaries that look a certain way on a scan. So you may not need every test. | src/lib/library/pcos.js pcos-tests |
+| Blood tests can measure androgens such as testosterone. Others check for conditions that can look like PCOS, such as thyroid problems. You may be asked to take a pregnancy test as well. | src/lib/library/pcos.js pcos-tests |
+| An ultrasound uses sound waves to look at your ovaries and the lining of your uterus. For adults, a blood test called AMH can sometimes be used in place of the scan. Neither one is used to diagnose PCOS in teens. | src/lib/library/pcos.js pcos-tests |
+| If you do have PCOS, more checks look after your wider health. Your clinician may check blood sugar, cholesterol, and blood pressure, and ask about mood and sleep. | src/lib/library/pcos.js pcos-tests |
+| PCOS is diagnosed by a clinician, not by one result. | src/lib/library/pcos.js pcos-tests |
+| Many small follicles on a scan do not always mean PCOS. | src/lib/library/pcos.js pcos-tests |
+| Some blood sugar tests need you to fast, and others do not. | src/lib/library/pcos.js pcos-tests |
+| You can ask what each test is for and what happens next. | src/lib/library/pcos.js pcos-tests |
+| Results make the most sense when you go over them with a clinician. | src/lib/library/pcos.js pcos-tests |
+| Bring your cycle dates | src/lib/library/pcos.js pcos-tests |
+| Not rated yet | src/lib/library/pcos.js pcos-tests |
+| A few weeks or more of dates, length, and flow helps a clinician work out what is going on. | src/lib/library/pcos.js pcos-tests |
+| List your medicines and family history | src/lib/library/pcos.js pcos-tests |
+| Include birth control, supplements, and anything you buy yourself. Hormonal birth control can change your periods, and some medicines can cause extra hair. Tell them if a close relative has PCOS or diabetes. | src/lib/library/pcos.js pcos-tests |
+| Ask which blood sugar test fits | src/lib/library/pcos.js pcos-tests |
+| Some evidence | src/lib/library/pcos.js pcos-tests |
+| A 2024 review found that the glucose tolerance test picked up diabetes that fasting and A1C tests can miss in people with PCOS. It takes longer and costs more, so ask what makes sense for you. | src/lib/library/pcos.js pcos-tests |
+| Ask how to prepare | src/lib/library/pcos.js pcos-tests |
+| Find out if you need to fast, and for how long. Ask how a pelvic exam or scan will be done if you feel uneasy about it. | src/lib/library/pcos.js pcos-tests |
+| Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
+| What the labels mean | site/pages/plain.mjs sourcesPage |
+| Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
+| Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment. | src/lib/library/pcos.js pcos-tests |
+| You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. | src/lib/library/pcos.js pcos-tests |
+| You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. | src/lib/library/pcos.js pcos-tests |
+| Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
+| You think you might have PCOS and have not been checked. | src/lib/library/pcos.js pcos-tests |
+| You have irregular periods along with extra hair, acne, or tiredness. | src/lib/library/pcos.js pcos-tests |
+| Your period has stopped for more than 3 months and you do not know why. | src/lib/library/pcos.js pcos-tests |
+| You ordered a test yourself and do not know what the result means. | src/lib/library/pcos.js pcos-tests |
+| Your cycles | src/lib/library/pcos.js pcos-tests |
+| See the dates and lengths a clinician is likely to ask about. | src/lib/library/pcos.js pcos-tests |
+| Your test results | src/lib/library/pcos.js pcos-tests |
+| Keep fasting glucose and HbA1c results in one place, each with its date. | src/lib/library/pcos.js pcos-tests |
+| Visit report | src/lib/library/pcos.js pcos-tests |
+| Your cycles, symptoms, typed results, and your own questions in one file. | src/lib/library/pcos.js pcos-tests |
+| HbA1c blood sugar test you order online | src/lib/shop.js SHOP_ITEMS labcorp-a1c; src/lib/library/pcos.js pcos-tests |
+| Sold by Labcorp OnDemand | src/lib/shop.js SHOP_ITEMS labcorp-a1c, SHOP_PAGE_COPY.soldBy |
+| Thyroid tests you order online | src/lib/shop.js SHOP_ITEMS quest-thyroid; src/lib/library/pcos.js pcos-tests |
+| Sold by Quest Diagnostics | src/lib/shop.js SHOP_ITEMS quest-thyroid, SHOP_PAGE_COPY.soldBy |
+| Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
+| Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
+| Polycystic ovary syndrome (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/pcos.js pcos-tests |
+| Polycystic ovary syndrome | src/lib/library/pcos.js pcos-tests |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/pcos.js pcos-tests |
+| How do health care providers diagnose PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-tests |
+| How do health care providers diagnose PCOS? | src/lib/library/pcos.js pcos-tests |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026 | src/lib/library/pcos.js pcos-tests |
+| About Polycystic Ovary Syndrome (PCOS) (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-tests |
+| About Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-tests |
+| Evaluating the diagnostic accuracy of androgen measurement in polycystic ovary syndrome: a systematic review and diagnostic meta-analysis to inform evidence-based guidelines (Systematic review indexed in PubMed, 2024) | src/lib/library/pcos.js pcos-tests |
+| Evaluating the diagnostic accuracy of androgen measurement in polycystic ovary syndrome: a systematic review and diagnostic meta-analysis to inform evidence-based guidelines | src/lib/library/pcos.js pcos-tests |
+| Systematic review indexed in PubMed, 2024 | src/lib/library/pcos.js pcos-tests |
+| Amenorrhea: Absence of Periods (American College of Obstetricians and Gynecologists, reviewed 2024) | src/lib/library/pcos.js pcos-tests |
+| Amenorrhea: Absence of Periods | src/lib/library/pcos.js pcos-tests |
+| American College of Obstetricians and Gynecologists, reviewed 2024 | src/lib/library/pcos.js pcos-tests |
+| Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome (Teede and others, for the International PCOS Network, 2023) | src/lib/library/pcos.js pcos-tests |
+| Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome | src/lib/library/pcos.js pcos-tests |
+| Teede and others, for the International PCOS Network, 2023 | src/lib/library/pcos.js pcos-tests |
+| International evidence-based recommendations for polycystic ovary syndrome in adolescents (BMC Medicine, 2025) | src/lib/library/pcos.js pcos-tests |
+| International evidence-based recommendations for polycystic ovary syndrome in adolescents | src/lib/library/pcos.js pcos-tests |
+| BMC Medicine, 2025 | src/lib/library/pcos.js pcos-tests |
+| Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-tests |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-tests; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| What are the symptoms of PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-tests |
+| What are the symptoms of PCOS? | src/lib/library/pcos.js pcos-tests |
+| Diabetes and Polycystic Ovary Syndrome (PCOS) (Centers for Disease Control and Prevention, 2024) | src/lib/library/pcos.js pcos-tests |
+| Diabetes and Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-tests |
+| Centers for Disease Control and Prevention, 2024 | src/lib/library/pcos.js pcos-tests |
+| Blood Glucose Test (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/pcos.js pcos-tests |
+| Blood Glucose Test | src/lib/library/pcos.js pcos-tests |
+| MedlinePlus, U.S. National Library of Medicine, updated 2024 | src/lib/library/pcos.js pcos-tests |
+| Diabetes Tests and Diagnosis (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2022) | src/lib/library/pcos.js pcos-tests |
+| Diabetes Tests and Diagnosis | src/lib/library/pcos.js pcos-tests |
+| National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2022 | src/lib/library/pcos.js pcos-tests |
+| Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/pcos.js pcos-tests |
+| Abnormal Uterine Bleeding | src/lib/library/pcos.js pcos-tests |
+| American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/pcos.js pcos-tests |
+| Irregular periods | src/lib/library/pcos.js pcos-tests |
+| Excessive hair growth (hirsutism) | src/lib/library/pcos.js pcos-tests |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/pcos.js pcos-tests; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Insulin Resistance and Prediabetes (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2025) | src/lib/library/pcos.js pcos-tests |
+| Insulin Resistance and Prediabetes | src/lib/library/pcos.js pcos-tests |
+| National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2025 | src/lib/library/pcos.js pcos-tests |
+| Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis (Diabetes & Metabolic Syndrome, 2024) | src/lib/library/pcos.js pcos-tests |
+| Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis | src/lib/library/pcos.js pcos-tests |
+| Diabetes & Metabolic Syndrome, 2024 | src/lib/library/pcos.js pcos-tests |
+| Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/pcos.js pcos-tests |
+| Ectopic Pregnancy | src/lib/library/pcos.js pcos-tests |
+| American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/pcos.js pcos-tests |
+| Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
+| This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| More topics | label |
+| PCOS basics | src/lib/library/pcos.js pcos-basics |
+| Long gaps between periods | src/lib/library/pcos.js pcos-long-gaps |
+| Blood sugar and PCOS | src/lib/library/pcos.js pcos-blood-sugar |
+| Extra hair growth and acne with PCOS | src/lib/library/pcos.js pcos-hair-and-acne |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Tests your clinician may discuss for PCOS · Solia Health Library | src/lib/library/pcos.js pcos-tests |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /privacy/
+
+52 claims, 30 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Where your log lives | label |
+| Solia Health's servers don't keep a copy. | src/lib/disclosures.js storeCopyLine (the app's own line in Privacy & your data, for a build without account backup); src/lib/features.js (cloudBackup is off); src/lib/storage.js; docs/PRIVACY-AUDIT.md |
+| That also means we can't get it back for you. Save an encrypted backup now and then, and keep the file and its passphrase somewhere safe. | src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js |
+| An encrypted backup is locked with your passphrase on this device before it becomes a file. Without the passphrase it can't be opened. | src/lib/privacyFlows.js FLOW_COPY.details.backupLocked |
+| No ad networks, no trackers. | package.json (no advertising or analytics dependency); public/legal/privacy.html (the short version, section 6); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
+| What can leave your device | label |
+| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| This is the app's own list, from You → Privacy & your data. Each one happens only if you turn it on, connect it, or send or save it yourself. | src/lib/privacyFlows.js flowRows; src/lib/features.js (every opt-in starts off); src/components/PrivacyFlows.jsx; src/lib/youMenu.js (the page name) |
+| Reminders | src/lib/privacyFlows.js FLOW_COPY.names.remindersPhone |
+| Your phone shows them itself. Nothing is sent. | src/lib/privacyFlows.js FLOW_COPY.lines.remindersPhone |
+| Ask Solia Health's AI | src/lib/privacyFlows.js FLOW_COPY.names.ai |
+| Only a question you type, and only when Solia Health's written library can't answer it (part of Pro). It goes through Solia Health's server to Anthropic, which keeps it for a limited time; while you're signed in, your sign-in goes with it so it counts toward your monthly AI allowance. | src/lib/privacyFlows.js FLOW_COPY.lines.ai |
+| Solia Health's weekly write-up | src/lib/privacyFlows.js FLOW_COPY.names.aiWeekly |
+| When you ask for one: a summary of your last 8 weeks (counts, averages and cycle lengths; no dates, notes or anything that names you). You see exactly what will be sent first. It goes through Solia Health's server to Anthropic, which keeps it for a limited time. | src/lib/privacyFlows.js FLOW_COPY.lines.aiWeekly |
+| Chat about your log | src/lib/privacyFlows.js FLOW_COPY.names.aiChat |
+| Each message you send: your question, your last few chat messages and the same summary. You see exactly what will be sent first. It goes through Solia Health's server to Anthropic, which keeps it for a limited time. | src/lib/privacyFlows.js FLOW_COPY.lines.aiChat |
+| Wearable connections | src/lib/privacyFlows.js FLOW_COPY.names.wearables |
+| This device sends its Oura sign-in, or its Fitbit, Garmin or Whoop connection key, to Solia Health's server, which brings your readings back without saving them to disk. Terra, which connects Fitbit, Garmin and Whoop, keeps its own copy. | src/lib/privacyFlows.js FLOW_COPY.lines.wearables |
+| Count my shop taps anonymously | src/lib/privacyFlows.js FLOW_COPY.names.shopTaps |
+| When you open a product in the Shop, Solia Health's server gets that product's id and nothing else, and adds one to that product's total for the day. No account, no device id, no stage and nothing you logged goes with it. | src/lib/privacyFlows.js FLOW_COPY.lines.shopTaps |
+| Feedback you send | src/lib/privacyFlows.js FLOW_COPY.names.feedback |
+| Only when you press Send in You → Help & about: your message, whether it's feedback or a problem, the app version, web, iOS or Android, and the app's language. Nothing from your log is attached. Your account email goes with it only if you turn on "It's OK to reply to me". | src/lib/privacyFlows.js FLOW_COPY.lines.feedback |
+| Backups and files you make | src/lib/privacyFlows.js FLOW_COPY.names.files |
+| They go only where you save or send them. Solia Health's servers don't receive them. | src/lib/privacyFlows.js FLOW_COPY.lines.files |
+| Other connections | label |
+| Any request to Solia Health's server shows your device's internet address and app or browser type. Solia Health's own code doesn't keep the address. | src/lib/privacyFlows.js FLOW_COPY.other.server |
+| Your Solia Health account: when you sign in, Solia Health's server keeps how you signed in, your email and your name if the service shared it, when you made the account and the last day you used your account (a date, not a time; the app tells the server the account is in use when it opens). Never your health log. Apple, Google or Facebook learns that you signed in to Solia Health. Sign out or delete the account in You → Plan & account. | src/lib/privacyFlows.js FLOW_COPY.other.signin; backend/src/modules/accounts/index.js |
+| RevenueCat, which handles Pro for the stores, gets an anonymous id, or your account number if you're signed in; never your email or anything you log. | src/lib/purchase.js STORE_LINES.whoKnows |
+| If you join an organization: your organization sees how many people joined, never what you log. | src/lib/org.js ORG_COPY.privacy; backend/src/modules/orgs/stats.js |
+| Deleting it | label |
+| In the app, at any time: You → Privacy & your data → Delete everything. | src/components/DataControls.jsx (Delete everything); src/lib/youMenu.js (the page names); src/lib/disclosures.js ACCOUNT_DELETE_LINE, wipeConfirm; e2e/store-checks.spec.mjs |
+| What is deleted and kept | site/pages/delete.mjs (the page's sections) |
+| This website | label |
+| These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address. | site/pages/layout.mjs CSP; src/lib/site.test.mjs; e2e/site.spec.mjs; render.yaml (a Render static site); public/legal/privacy.html (This website) |
+| Source links in the Library open other organizations' websites, which have their own privacy rules. | site/pages/parts.mjs sourceItem (the only links that leave the site, beside the store pages); site/pages/layout.mjs head (referrer policy no-referrer) |
+| The full policies | label |
+| This page is a short version. The policies say it in full. | public/legal/privacy.html; public/legal/health-data.html |
+| Read the Privacy Policy | public/legal/privacy.html |
+| Read the Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| Privacy in plain words | label |
+| Your health log lives on your device. | src/locales/en-ui.js splash.yourHealthLogLivesOn (first sentence); src/lib/storage.js (IndexedDB on the web, and on a phone the app's own files, kept out of iCloud and device backup); src/lib/disclosures.js storeCopyLine |
+| On this page | label |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Privacy in plain words · Solia Health | label |
+| Where your health log lives, what can leave your device and when, and how to delete it. | src/lib/privacyFlows.js FLOW_COPY; src/lib/storage.js; src/lib/disclosures.js |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /sources/
+
+47 claims, 29 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Where we look, in order | label |
+| ACOG and UK public sector health information | src/lib/library/topics.js (the sources on every topic) |
+| The American College of Obstetricians and Gynecologists, and public sector health information from the United Kingdom. | src/lib/library/topics.js (the sources on every topic) |
+| Systematic reviews | src/lib/library/topics.js (the sources on every topic) |
+| Papers that gather and weigh the studies on one question. Some topics also name a guideline or a single study. | src/lib/library/topics.js (the sources on every topic) |
+| US government health sources | src/lib/library/topics.js (the sources on every topic) |
+| Such as the Office on Women's Health, the National Institutes of Health and MedlinePlus. | src/lib/library/topics.js (the sources on every topic) |
+| Academic medical centers | src/lib/library/topics.js (the sources on every topic) |
+| Hospitals and clinics that are part of a university. | src/lib/library/topics.js (the sources on every topic) |
+| What the labels mean | label |
+| Each thing under "What can help" has a label. The labels are Solia Health's own reading of the sources. | docs/CLINICIAN-REVIEW.md (Library): the labels are Solia Health's own reading; src/lib/library.js LIBRARY_COPY.helpsEye |
+| Good evidence | src/lib/library/topics.js helps[].label |
+| The sources give it strong support. | src/lib/library/topics.js (how the topics use this label); docs/CLINICIAN-REVIEW.md (Library) |
+| Some evidence | src/lib/library/topics.js helps[].label |
+| Studies or reviews point to a benefit, with limits. | src/lib/library/topics.js (how the topics use this label); docs/CLINICIAN-REVIEW.md (Library) |
+| Limited evidence | src/lib/library/topics.js helps[].label |
+| Studies are few, small or weak. | src/lib/library/topics.js (how the topics use this label); docs/CLINICIAN-REVIEW.md (Library) |
+| Usual first treatment | src/lib/library/topics.js helps[].label |
+| The sources describe it as a usual first step. | src/lib/library/topics.js (how the topics use this label); docs/CLINICIAN-REVIEW.md (Library) |
+| Ask a clinician | src/lib/library/topics.js helps[].label |
+| Something to decide with a clinician. | src/lib/library/topics.js (how the topics use this label); docs/CLINICIAN-REVIEW.md (Library) |
+| Not rated yet | src/lib/library/topics.js helps[].label |
+| Our sources mention it, and we have not given it an evidence label. | src/lib/library/topics.js (how the topics use this label); docs/CLINICIAN-REVIEW.md (Library) |
+| What is not done yet | label |
+| The Library topics and their labels are awaiting clinician review. No clinician has signed them off yet. | docs/CLINICIAN-REVIEW.md (Library): every topic is "Awaiting clinician sign-off" |
+| Some research papers were read as published summaries, not in full. | docs/CLINICIAN-REVIEW.md (Library): "Read as a summary only" |
+| The sources were last checked in December 2026. | src/lib/library/topics.js checked |
+| General information, not medical advice. For anything medical, talk with your clinician. | src/lib/library.js LIBRARY_COPY.foot; src/locales/en-ui.js splash.guidanceNeverADiagnosisFor |
+| How we credit sources | label |
+| Naming a source does not mean it endorses Solia Health. | src/lib/library.js LIBRARY_COPY.foot |
+| Contains public sector information licensed under the Open Government Licence v3.0. | src/lib/pregWeeks.js WEEK_COPY.sizeCredit |
+| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| See the whole Library | label |
+| How we source our health content | label |
+| Each Library topic ends with its sources and the month they were checked. | src/lib/library/topics.js (sources and checked on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
+| On this page | label |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| How we source our health content · Solia Health | label |
+| Where the Library's health information comes from, what the evidence labels mean, and what has not been checked yet. | src/lib/library/topics.js (sources and labels); docs/CLINICIAN-REVIEW.md |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /pricing/
+
+52 claims, 23 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Pricing | label |
+| Pro is sold only in the iPhone and Android apps. Nothing is sold on the web. | src/lib/plans.js PLANS_COPY.webOnly |
+| Free week | src/lib/trial.js |
+| 7 days free | src/lib/trial.js TRIAL_DAYS |
+| No card, and nothing to cancel. | src/lib/trial.js (the week is counted on the device; no purchase is involved) |
+| Best value | src/lib/plans.js PLANS_COPY.best |
+| Yearly | src/lib/pricing.js planLines; src/lib/plans.js webTiles |
+| $45.95 a year | src/lib/pricing.js PRO_PRODUCTS (the US reference price); src/lib/plans.js webTiles |
+| About $3.82 a month | src/lib/pricing.js perMonthOf; src/lib/plans.js webTiles |
+| Free for 7 days, then $45.95 a year. Renews every year until you cancel. | src/lib/pricing.js planLines (terms, with the reference price: the trial, then the price, and that it renews); src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |
+| Monthly | src/lib/pricing.js planLines; src/lib/plans.js webTiles |
+| $9.95 a month | src/lib/pricing.js PRO_PRODUCTS (the US reference price); src/lib/plans.js webTiles |
+| Renews every month until you cancel. | src/lib/pricing.js planLines (terms, with the reference price: the trial, then the price, and that it renews); src/lib/pricing.js PRO_PRODUCTS.annual.trialDays; docs/STORE-SETUP.md |
+| What Pro adds | src/components/ProSheet.jsx (the sheet's title) |
+| Keep logging after your free week | src/components/ProSheet.jsx proAddsFor; src/lib/plan.js PRO_PLAN |
+| Check-ins, periods, symptoms, medicines, notes and everything else you track, with your patterns and predictions kept up to date. | src/components/ProSheet.jsx proAddsFor (the app's own line) |
+| Bring your history after your free week | src/components/ProSheet.jsx proAddsFor; src/lib/plan.js PRO_PLAN |
+| Add past period days from a file or a simple list of dates. The file is read on your device and never uploaded. | src/components/ProSheet.jsx proAddsFor (the app's own line) |
+| What's affecting me | src/components/ProSheet.jsx proAddsFor (PRO_INSIGHTS); src/lib/plan.js PRO_PLAN.insightsPlus; src/lib/affecting.js (worked out on the device; Patterns, every life stage but Pregnancy) |
+| Deeper patterns from your own log: what tends to come before or with your period, what lines up with the next day, and what's changed over your last few cycles. Each is counted, and named only when it holds up across your cycles. Worked out on this device; nothing is sent. | src/components/ProSheet.jsx proAddsFor (the app's own line) |
+| A detailed doctor report | src/components/ProSheet.jsx proAddsFor (PRO_REPORT); src/lib/plan.js PRO_PLAN.detailedReport; src/lib/providerReport.js (the Pro ranges and pages of the visit report, made on the device; Patterns → Report, every life stage but Pregnancy) |
+| Your visit report over 6 months, 12 months or everything you've logged, with month-by-month pages for symptoms, sleep, mood and movement, the days you marked medicines taken, the patterns worth discussing and questions suggested from your log. Made on this device; nothing is sent to make it. Part of Pro, never a separate charge. | src/components/ProSheet.jsx proAddsFor (the app's own line) |
+| Ask with evidence | src/components/ProSheet.jsx proAddsFor; src/lib/plan.js PRO_PLAN |
+| Answers that cite their sources, with links: PubMed, MedlinePlus, CDC, NIH, ACOG, WHO, NICE and others. You see exactly what is sent first, and only your question goes, plus a summary of your log if you tick it. | src/components/ProSheet.jsx proAddsFor (the app's own line) |
+| A weekly write-up and chat about your log, only if you turn them on | src/components/ProSheet.jsx proAddsFor; src/lib/plan.js PRO_PLAN |
+| Written by Solia Health's AI from a summary of your log with no dates, notes or anything that names you. Each shows exactly what it would send before anything is sent. | src/components/ProSheet.jsx proAddsFor (the app's own line) |
+| Pro's AI features start with your first payment: they aren't part of the free week or a free trial. | src/components/ProSheet.jsx AI_PAID_ONLY; src/lib/plan.js AI_FEATURES and PRO_UNPAID_PLAN (no AI in the free week or a store free trial); src/lib/purchase.js paidPro; backend/src/modules/ai/proStatus.js and usage.js (402 pro-required) |
+| Cancel any time in the App Store or Google Play. | src/lib/pricing.js CANCEL_LINES |
+| Prices are set by the App Store and Google Play and can differ by country. | src/lib/pricing.js (header: on a phone only the store's price is shown, and the web names the US reference price); src/lib/plans.js planTiles; docs/STORE-SETUP.md |
+| After the free week | label |
+| Your first 7 days include all logging and tracking; Pro adds the extras. After that, without Pro, everything you logged stays yours to open, export as a PDF, spreadsheet or backup, or delete, and safety guidance and every guided practice stay free. | src/components/ProSheet.jsx FREE_KEEPS_TRIAL; src/lib/trial.js canLog |
+| If you subscribe during your free week, the yearly plan's 7 free days start when you subscribe, and the monthly plan is charged from that day. | src/lib/plans.js freeWeekLine; src/lib/pricing.js PRO_PRODUCTS (the yearly plan's 7 free days) |
+| If Pro ends, nothing you logged is changed or deleted, and you can always open, export or delete it. | src/lib/pricing.js KEEP_LINE; src/lib/trial.js |
+| How to cancel, for each store | site/pages/support.mjs (the Support page: Cancel a subscription); src/lib/pricing.js CANCEL_LINES |
+| Coming soon to the App Store | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Coming soon to Google Play | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Pricing · Solia Health | label |
+| A free week, then an optional Pro subscription through the App Store or Google Play. | src/lib/trial.js TRIAL_DAYS; src/lib/pricing.js PRO_PRODUCTS; src/lib/plans.js |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
+| Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
+| © Solia Health | label |
+| Privacy notice | label |
+| No cookies. No trackers. This website stores nothing on your device. | site/pages/layout.mjs CSP (nothing loads from another origin); site/static/notice.js and site/static/go.js (neither stores, reads or sends anything); package.json (no advertising or analytics dependency); src/lib/site.test.mjs; e2e/site.spec.mjs (a real browser: no cookie, nothing in localStorage, sessionStorage, IndexedDB or a cache, no worker, after Got it too); public/legal/privacy.html (This website) |
+| Got it | site/static/notice.js (hides the notice for this page view, in memory only) |
+
+## /questions/
+
+50 claims, 27 labels.
+
+| Words | Made true by |
+| --- | --- |
+| Questions | label |
+| About Solia Health | label |
+| Is it a medical device? | public/legal/medical-disclaimer.html |
+| No. It does not diagnose or treat any condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration. | public/legal/medical-disclaimer.html ("Solia Health is not a medical device"); public/legal/terms.html |
+| Is it birth control? | src/lib/learn.js; public/legal/medical-disclaimer.html |
+| No. Solia Health is not a contraceptive. Its predictions are estimates and can be wrong. | src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html ("Not for birth control"); src/screens/CalendarScreen.jsx ("Estimates — not contraception.") |
+| Can I follow more than one life stage? | src/lib/onboarding.js primaryStage |
+| One stage at a time. Changing it keeps everything you've logged. | src/locales/en-ui.js you.cyraIsShapedAroundOne; src/lib/onboarding.js primaryStage |
+| Do I need a watch or ring? | src/lib/devices.js DEVICE_COPY |
+| No. Optional. Solia Health works fully without a device. A watch or ring adds your nightly temperature, resting heart rate, HRV and sleep; a glucose sensor adds your blood glucose. Connect or disconnect any time. | src/lib/devices.js DEVICE_COPY.lead |
+| Your data | label |
+| Where is my data? | src/lib/feedback.js helpItems (Where does my data live?) |
+| On your device. Solia Health's servers don't keep a copy. So save a backup now and then. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js |
+| How do I delete everything? | src/lib/disclosures.js; src/lib/signin.js |
+| In the app, at any time: You → Privacy & your data → Delete everything. | src/components/DataControls.jsx (Delete everything); src/lib/youMenu.js (the page names); src/lib/disclosures.js ACCOUNT_DELETE_LINE, wipeConfirm; e2e/store-checks.spec.mjs |
+| What is deleted and kept | site/pages/delete.mjs (the page's sections) |
+| Does the website track me? | site/pages/layout.mjs CSP; src/lib/site.test.mjs |
+| No. These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address. | site/pages/layout.mjs CSP (the browser refuses anything from another origin); src/lib/site.test.mjs and e2e/site.spec.mjs (fail on another origin, a cookie or stored data); render.yaml (the site is a Render static site); public/legal/privacy.html ("Every connection to our server") |
+| What can leave my device? | src/lib/privacyFlows.js FLOW_COPY.label |
+| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| Privacy in plain words | site/pages/plain.mjs privacyPage |
+| Plans | label |
+| What happens after the free week? | src/lib/feedback.js helpItems (How does the free week work?) |
+| Your first 7 days include all logging and tracking; Pro adds the extras. After that, without Pro, everything you logged stays yours to open, export as a PDF, spreadsheet or backup, or delete, and safety guidance and every guided practice stay free. | src/components/ProSheet.jsx FREE_KEEPS_TRIAL; src/lib/trial.js canLog |
+| How do I cancel? | src/lib/feedback.js helpItems (How do I cancel Pro?) |
+| In the App Store or Google Play, where you subscribed. Deleting the app doesn't cancel it. | src/lib/feedback.js helpItems (How do I cancel Pro?); src/lib/pricing.js CANCEL_LINES |
+| Steps for each store | site/pages/support.mjs (the Support page: Cancel a subscription); src/lib/pricing.js CANCEL_LINES |
+| What happens to my log if Pro ends? | src/lib/pricing.js KEEP_LINE |
+| If Pro ends, nothing you logged is changed or deleted, and you can always open, export or delete it. | src/lib/pricing.js KEEP_LINE; src/lib/trial.js |
+| Does Solia Health earn from the Shop? | src/lib/shop.js AFFILIATE_LINE |
+| It can. Some product links may be affiliate links: Solia Health may earn a commission. Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE, SHOP_COPY.notAdvice; src/config/affiliates.json; public/legal/privacy.html section 5 |
+| The Library | label |
+| Has a clinician checked the Library? | docs/CLINICIAN-REVIEW.md (Library) |
+| Not yet. The topics are awaiting clinician review. Each one ends with its sources. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off"); src/lib/library/topics.js (sources) |
+| How we source our health content | site/pages/plain.mjs sourcesPage |
+| What if something feels urgent? | public/legal/medical-disclaimer.html |
+| Call your local emergency number (911 in the United States). If you are thinking about harming yourself, in the United States call or text 988. | public/legal/medical-disclaimer.html (the emergency notice); public/legal/terms.html; site/pages/support.mjs |
+| Get help from Support | label |
+| Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
+| Questions · Solia Health | label |
+| Short answers about Solia Health: medical questions, your data, plans and the Library. | site/pages/plain.mjs (what the page holds) |
+| Skip to the content | label |
+| Solia | docs/brand/README.md the product's name |
+| Health | docs/brand/README.md the product's name |
+| Main | label |
+| Life stages | label |
+| Library | label |
+| Pricing | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
+| Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
+| Privacy Policy | public/legal/privacy.html |
+| Consumer Health Data Privacy Policy | public/legal/health-data.html |
+| (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
+| Terms of Use | public/legal/terms.html |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 | Privacy notice | label |
@@ -132,7 +5075,7 @@ section. Nothing else changes.
 
 ## /support/
 
-21 claims, 16 labels.
+26 claims, 24 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -142,12 +5085,22 @@ section. Nothing else changes.
 | Skip to the content | label |
 | Solia | docs/brand/README.md the product's name |
 | Health | docs/brand/README.md the product's name |
-| Sections | label |
-| Privacy | label |
+| Main | label |
 | Life stages | label |
-| What it does | label |
+| Library | label |
 | Pricing | label |
 | Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
 | Support | label |
 | Get help | label |
 | In the app. Open You → Help & about. | src/lib/youMenu.js (the page name); src/components/Feedback.jsx (HelpCard); src/lib/feedback.js helpItems |
@@ -160,14 +5113,17 @@ section. Nothing else changes.
 | Restore purchases | src/locales/en-ui.js pro.restorePurchases |
 | Open You → Plan & account and tap Restore purchases. Use the account you subscribed with. | src/lib/purchase.js restorePurchases; src/screens/YouScreen.jsx; docs/STORE-SETUP.md section 5a; e2e/store-checks.spec.mjs |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
-| Policies and help | label |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Delete your account | label |
+| Policies | label |
 | Privacy Policy | public/legal/privacy.html |
 | Consumer Health Data Privacy Policy | public/legal/health-data.html |
 | (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
 | Terms of Use | public/legal/terms.html |
-| Medical disclaimer | public/legal/medical-disclaimer.html |
-| Delete your account | label |
-| Accessibility | label |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 | Privacy notice | label |
@@ -176,7 +5132,7 @@ section. Nothing else changes.
 
 ## /delete-account/
 
-34 claims, 19 labels.
+39 claims, 27 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -186,12 +5142,22 @@ section. Nothing else changes.
 | Skip to the content | label |
 | Solia | docs/brand/README.md the product's name |
 | Health | docs/brand/README.md the product's name |
-| Sections | label |
-| Privacy | label |
+| Main | label |
 | Life stages | label |
-| What it does | label |
+| Library | label |
 | Pricing | label |
 | Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
 | Delete your Solia Health account and data | label |
 | You can do it yourself, in the app, at any time. | backend/src/modules/accounts/index.js; src/components/DataControls.jsx; src/components/AccountParts.jsx; e2e/store-checks.spec.mjs |
 | Delete your account | label |
@@ -220,14 +5186,17 @@ section. Nothing else changes.
 | By email. An email address for deletion requests has not been set up yet. Until it is, use the steps above in the app. | src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL is not set in this build) |
 | An email can delete what is on our server, not the log on your device. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; backend/src/modules/accounts/index.js |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
-| Policies and help | label |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Policies | label |
 | Privacy Policy | public/legal/privacy.html |
 | Consumer Health Data Privacy Policy | public/legal/health-data.html |
 | (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
 | Terms of Use | public/legal/terms.html |
-| Medical disclaimer | public/legal/medical-disclaimer.html |
-| Support | label |
-| Accessibility | label |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 | Privacy notice | label |
@@ -236,7 +5205,7 @@ section. Nothing else changes.
 
 ## /accessibility/
 
-25 claims, 16 labels.
+30 claims, 24 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -246,16 +5215,26 @@ section. Nothing else changes.
 | Skip to the content | label |
 | Solia | docs/brand/README.md the product's name |
 | Health | docs/brand/README.md the product's name |
-| Sections | label |
-| Privacy | label |
+| Main | label |
 | Life stages | label |
-| What it does | label |
+| Library | label |
 | Pricing | label |
 | Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
 | Accessibility | label |
 | This website is built and tested to meet WCAG 2.1 Level AA. | e2e/site-axe.spec.mjs (wcag2a, wcag2aa, wcag21a, wcag21aa); e2e/site-wcag.spec.mjs |
 | What the automated tests check | e2e/site-axe.spec.mjs; e2e/site-wcag.spec.mjs; package.json (e2e, e2e:axe) |
-| Every page with axe-core, light and dark, at phone and desktop widths. | e2e/site-axe.spec.mjs; e2e/lib/site.mjs (SITE_PAGES, WIDTHS 390 and 1280, SCHEMES light and dark) |
+| Every page with axe-core, light and dark, at phone and desktop widths. | e2e/site-axe.spec.mjs; e2e/lib/site.mjs (SITE_PAGES, WIDTHS 320, 390 and 1280, SCHEMES light and dark) |
 | Text contrast, measured against the colours behind each line. | e2e/lib/contrast.mjs; e2e/site-axe.spec.mjs |
 | Keyboard only: every link and question in order, a visible focus outline, a working skip link. | e2e/site-wcag.spec.mjs |
 | 320 pixels wide, text at twice its size and wider text spacing: nothing cut off. | e2e/site-wcag.spec.mjs |
@@ -266,16 +5245,19 @@ section. Nothing else changes.
 | The app screenshots are pictures. Each has a text description. | site/img/shots.json (alt text for every screenshot); src/lib/site.test.mjs |
 | Report a barrier | label |
 | In the app. Open You → Help & about. An email address for reports has not been set up yet. | src/lib/youMenu.js (the page name); src/components/Feedback.jsx (HelpCard); src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL is not set in this build) |
-| Last reviewed 1 December 2026. | site/pages/accessibility.mjs ACCESSIBILITY_REVIEWED |
+| Last reviewed 24 December 2026. | site/pages/accessibility.mjs ACCESSIBILITY_REVIEWED |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
-| Policies and help | label |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
 | Privacy Policy | public/legal/privacy.html |
 | Consumer Health Data Privacy Policy | public/legal/health-data.html |
 | (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
 | Terms of Use | public/legal/terms.html |
-| Medical disclaimer | public/legal/medical-disclaimer.html |
-| Support | label |
-| Delete your account | label |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 | Privacy notice | label |
@@ -284,7 +5266,7 @@ section. Nothing else changes.
 
 ## /404.html
 
-12 claims, 17 labels.
+17 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -293,25 +5275,38 @@ section. Nothing else changes.
 | Skip to the content | label |
 | Solia | docs/brand/README.md the product's name |
 | Health | docs/brand/README.md the product's name |
-| Sections | label |
-| Privacy | label |
+| Main | label |
 | Life stages | label |
-| What it does | label |
+| Library | label |
 | Pricing | label |
 | Questions | label |
+| Privacy | label |
+| Menu | label |
+| Life stage pages | label |
+| My Cycle | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Trying to conceive | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Pregnancy | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| PCOS | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/modules.js (the PCOS module) |
+| All pages | label |
+| Explore | label |
+| How we source | label |
 | This page doesn't exist | label |
 | The address may have changed. | render.yaml (unknown addresses get 404.html) |
 | Go to the Solia Health website | label |
 | Guidance, never a diagnosis. For anything medical, talk with your clinician. | src/locales/en-ui.js splash.guidanceNeverADiagnosisFor (the app's first screen) |
-| Policies and help | label |
+| Clinics and employers | label |
+| Trust | label |
+| Medical disclaimer | public/legal/medical-disclaimer.html |
+| Accessibility | label |
+| Help | label |
+| Support | label |
+| Delete your account | label |
+| Policies | label |
 | Privacy Policy | public/legal/privacy.html |
 | Consumer Health Data Privacy Policy | public/legal/health-data.html |
 | (Washington My Health My Data Act) | public/legal/health-data.html: "required by Washington's My Health My Data Act (RCW 19.373)" |
 | Terms of Use | public/legal/terms.html |
-| Medical disclaimer | public/legal/medical-disclaimer.html |
-| Support | label |
-| Delete your account | label |
-| Accessibility | label |
 | Draft policies, awaiting attorney review. | public/legal/*.html: every page carries the "Draft, not in effect" notice (checked at build time, site/build/app-data.mjs legalDraft) |
 | © Solia Health | label |
 | Privacy notice | label |

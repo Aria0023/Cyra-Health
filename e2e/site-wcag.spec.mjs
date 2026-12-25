@@ -4,7 +4,7 @@
    link text out of context; text for pictures; 44px targets.
    bypassCSP lets the test add its own override style sheets (text size, text spacing): nothing else is loaded. */
 import { test, expect } from "@playwright/test";
-import { SITE_PAGES as DEFAULT_PAGES, SIGNUP_HOME, openSitePage } from "./lib/site.mjs";
+import { SITE_PAGES as DEFAULT_PAGES, SIGNUP_HOME, inGroups, openSitePage } from "./lib/site.mjs";
 import { startFlagsServer } from "./lib/serve.mjs";
 
 /* Every website page, plus the front page of the one build with the launch-list form switched on (owner, 2026-12-17;
@@ -72,10 +72,10 @@ const OVERLAPS = () => {
 
 const openAll = (page) => page.evaluate(() => { for (const d of document.querySelectorAll("details")) d.open = true; });
 
-for (const width of [390, 1280]) {
-  test(`keyboard at ${width}px: every link and question in order, a visible focus outline, the skip link and the questions work`, async ({ page }) => {
+for (const width of [390, 1280]) for (const [group, pages] of inGroups(SITE_PAGES, 6)) {
+  test(`keyboard at ${width}px, ${group}: every link and question in order, a visible focus outline, the skip link and the questions work`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
-    for (const p of SITE_PAGES) {
+    for (const p of pages) {
       await openSitePage(page, p);
       const count = await page.evaluate(MARK_REACHABLE);
       expect(count, `${p.id}: something to reach`).toBeGreaterThan(5);
@@ -127,6 +127,7 @@ for (const width of [390, 1280]) {
 }
 
 test("reflow at 320px: no sideways scroll and no text cut off, questions closed and open", async ({ page }) => {
+  test.setTimeout(240_000);
   await page.setViewportSize({ width: 320, height: 640 });
   for (const p of SITE_PAGES) {
     await openSitePage(page, p);
@@ -138,15 +139,15 @@ test("reflow at 320px: no sideways scroll and no text cut off, questions closed 
   }
 });
 
-for (const width of [390, 1280]) {
-  test(`text at 200% and the WCAG 1.4.12 text spacing at ${width}px: nothing cut off or overlapping`, async ({ page }) => {
+for (const width of [390, 1280]) for (const [group, pages] of inGroups(SITE_PAGES)) {
+  test(`text at 200% and the WCAG 1.4.12 text spacing at ${width}px, ${group}: nothing cut off or overlapping`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const sheets = {
       "text at 200%": "html { font-size: 200% !important; }",
       "text spacing": "* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-bottom: 2em !important; }",
     };
     for (const [name, css] of Object.entries(sheets)) {
-      for (const p of SITE_PAGES) {
+      for (const p of pages) {
         await openSitePage(page, p);
         await page.addStyleTag({ content: css });
         await openAll(page);
@@ -160,13 +161,14 @@ for (const width of [390, 1280]) {
 }
 
 test("forced colours: the system's colours apply everywhere, and every button, card and question keeps an edge", async ({ page }) => {
+  test.setTimeout(240_000);
   for (const scheme of ["light", "dark"]) {
     await page.emulateMedia({ forcedColors: "active", colorScheme: scheme });
     for (const p of SITE_PAGES) {
       await openSitePage(page, p);
       const r = await page.evaluate(() => {
         const opted = [...document.querySelectorAll("*")].filter((el) => getComputedStyle(el).forcedColorAdjust === "none").map((el) => el.tagName.toLowerCase());
-        const edgeless = [...document.querySelectorAll(".btn, .soon, .promises li, .stage, .plan, .pro, summary, .note, .notice")].filter((el) => el.getClientRects().length)
+        const edgeless = [...document.querySelectorAll(".btn, .soon, .menu-all, .feat, .prod, .plan, .pro, .see, .src, .pv, .track, summary, .note, .notice")].filter((el) => el.getClientRects().length)
           .filter((el) => { const cs = getComputedStyle(el); const side = (s) => cs[`border${s}Style`] !== "none" && parseFloat(cs[`border${s}Width`]) > 0; return el.tagName === "SUMMARY" ? !(side("Top") || getComputedStyle(el.parentElement).borderTopStyle !== "none") : !(side("Top") && side("Bottom")); })
           .map((el) => `${el.tagName.toLowerCase()}.${el.className}`);
         const body = getComputedStyle(document.body);
@@ -180,6 +182,7 @@ test("forced colours: the system's colours apply everywhere, and every button, c
 });
 
 test("reduced motion is honoured: no transition, animation or smooth scrolling", async ({ page }) => {
+  test.setTimeout(240_000);
   const moving = () => ({
     moving: [...document.querySelectorAll("*")].filter((el) => { const cs = getComputedStyle(el); return cs.transitionDuration.split(",").some((t) => parseFloat(t) > 0) || (cs.animationName !== "none" && cs.animationDuration.split(",").some((t) => parseFloat(t) > 0)); }).map((el) => `${el.tagName.toLowerCase()}.${el.className}`),
     smooth: getComputedStyle(document.documentElement).scrollBehavior === "smooth",
@@ -196,6 +199,7 @@ test("reduced motion is honoured: no transition, animation or smooth scrolling",
 });
 
 test("the document basics, link text, text for pictures and 44px targets on every page", async ({ page }) => {
+  test.setTimeout(360_000);
   const titles = new Set();
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -207,7 +211,7 @@ test("the document basics, link text, text for pictures and 44px targets on ever
         const links = [...document.querySelectorAll("a[href]")].map((a) => ({ name: name(a), href: new URL(a.getAttribute("href"), location.href).href.replace(/#content$/, "") }));
         const byName = {};
         for (const l of links) (byName[l.name] ||= new Set()).add(l.href);
-        const navs = [...document.querySelectorAll("nav")].map((n) => n.getAttribute("aria-label"));
+        const navs = [...document.querySelectorAll("nav")].map((n) => n.getAttribute("aria-label") || document.getElementById(n.getAttribute("aria-labelledby"))?.textContent.trim());
         const skip = document.querySelector(".skip"); skip.focus();
         // a link or control standing on its own (not a word in a sentence) is a 44px target
         const own = [...document.querySelectorAll("a[href], summary, button")].filter((el) => el.getClientRects().length && (el === skip || name(el.parentElement) === name(el) || el.closest("nav, .cta, .top, summary") || el.tagName !== "A"));

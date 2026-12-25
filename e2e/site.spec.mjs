@@ -1,23 +1,23 @@
 /* The website (docs/plans/website.md Task 2). What the page tells a visitor about itself has to be true in a real
    browser: it asks no other origin for anything, sets no cookie, keeps nothing, and creates no database or worker; its
    own strict policy blocks nothing it needs. Plus the basics a marketing page must not get wrong: one h1, landmarks, a
-   skip link, sized pictures that load, 44px targets, no sideways scroll, links that go somewhere. */
+   skip link, sized pictures that load, 44px targets, no sideways scroll, links that go somewhere. Every page of the list is opened, a group at a time. */
 import { test, expect } from "@playwright/test";
-import { SITE_PAGES, SIGNUP_HOME, WIDTHS, openSitePage } from "./lib/site.mjs";
+import { SITE_PAGES, SIGNUP_HOME, WIDTHS, CREDITED, inGroups, openSitePage } from "./lib/site.mjs";
 import { SITE_ADDRESS, API_BASE, startFlagsServer } from "./lib/serve.mjs";
 
 const SITE = () => process.env.E2E_SITE_URL;
 
-for (const width of WIDTHS) {
-  test(`at ${width}px: no request leaves this origin, no cookie, nothing stored, nothing blocked; pictures, targets and layout hold`, async ({ page, context }) => {
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
+for (const width of WIDTHS) for (const [group, pages] of inGroups(SITE_PAGES)) {
+  test(`at ${width}px, ${group}: no request leaves this origin, no cookie, nothing stored, nothing blocked; pictures, targets and layout hold`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: width < 1000 ? 844 : 800 });
     const origin = new URL(SITE()).origin;
     const requests = [], errors = [], setCookie = [];
     page.on("request", (r) => { if (!r.url().startsWith("data:")) requests.push(r.url()); });
     page.on("response", (r) => { if (r.headers()["set-cookie"]) setCookie.push(r.url()); });
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     page.on("pageerror", (e) => errors.push(String(e)));
-    for (const p of SITE_PAGES) {
+    for (const p of pages) {
       errors.length = 0;
       await openSitePage(page, p);
       // 404 answers log "Failed to load resource" for the page itself: that is the page's own status, not a blocked file
@@ -31,7 +31,7 @@ for (const width of WIDTHS) {
       const pics = await page.evaluate(() => [...document.images].map((i) => ({ src: i.currentSrc, ok: i.complete && i.naturalWidth > 0, ratio: i.naturalWidth / i.naturalHeight, attr: Number(i.getAttribute("width")) / Number(i.getAttribute("height")), alt: i.alt })));
       for (const pic of pics) { expect(pic.ok, pic.src).toBe(true); expect(Math.abs(pic.ratio - pic.attr), `${pic.src}: width/height match the file`).toBeLessThan(0.01); expect(pic.alt.length).toBeGreaterThan(20); }
       // targets: every button-like link, nav link, footer link and question is at least 44px tall
-      const small = await page.evaluate(() => [...document.querySelectorAll(".btn, .top-nav a, .foot-nav a, .brand, summary")].filter((el) => el.offsetParent !== null).map((el) => ({ text: el.textContent.trim().slice(0, 30), h: Math.round(el.getBoundingClientRect().height) })).filter((x) => x.h < 44));
+      const small = await page.evaluate(() => [...document.querySelectorAll(".btn, .top-nav a, .menu-btn, .foot-nav a, .rail a, .tlist a, .stage a, .go, .brand, summary")].filter((el) => el.offsetParent !== null).map((el) => ({ text: el.textContent.trim().slice(0, 30), h: Math.round(el.getBoundingClientRect().height) })).filter((x) => x.h < 44));
       expect(small, `${p.id}: targets under 44px`).toEqual([]);
       // the faces really are Fraunces and Karla, from this origin
       const faces = await page.evaluate(() => ({ h1: getComputedStyle(document.querySelector("h1")).fontFamily, body: getComputedStyle(document.body).fontFamily, loaded: [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "")) }));
@@ -64,7 +64,50 @@ for (const width of WIDTHS) {
   });
 }
 
-test("the front page: skip link, section links, questions by keyboard, every link goes somewhere, the web app opens", async ({ page, request }) => {
+/* The header's two menus are the browser's own popovers: no script of ours, so they open with JavaScript off too. */
+test("the menus: life stages on a wide window, everything on a phone; by click and by keyboard, Escape closes", async ({ page }) => {
+  for (const [width, menu, first, count] of [[1280, "Life stages", "Life stage pages", 5], [390, "Menu", "All pages", 10], [320, "Menu", "All pages", 10]]) {
+    await page.setViewportSize({ width, height: 844 });
+    await openSitePage(page, SITE_PAGES[0]);
+    const button = page.getByRole("button", { name: menu, exact: true }), nav = page.getByRole("navigation", { name: first });
+    await expect(nav).toBeHidden();
+    await button.click();
+    await expect(nav).toBeVisible();
+    await expect(nav.getByRole("link")).toHaveCount(count);
+    for (const a of await nav.getByRole("link").all()) { const b = await a.boundingBox(); expect(b.height).toBeGreaterThanOrEqual(44); expect(b.x >= 0 && b.x + b.width <= width).toBe(true); }
+    await page.keyboard.press("Escape");
+    await expect(nav).toBeHidden();
+    // the keyboard: Enter opens it, Tab goes into it, Enter follows the link
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(nav).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(nav.getByRole("link").first()).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("h1")).toHaveText("My Cycle");
+    await expect(page.locator('.menu a[aria-current="page"]').first()).toHaveAttribute("href", "/my-cycle/");
+  }
+});
+
+/* A Library topic, read by someone who needs it fast: the way to "When to see a clinician" is at the top, and the list is
+   there without opening anything. */
+test("a topic page: from the question at the top straight to when to call, the whole list in the open", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openSitePage(page, SITE_PAGES.find((p) => p.id === "library/your-babys-movements"));
+  const go = page.locator("main").getByRole("link", { name: "See when to call" });
+  expect((await go.boundingBox()).y).toBeLessThan(700);
+  await go.click();
+  await expect(page).toHaveURL(/#clinician$/);
+  await expect(page.locator("#clinician")).toBeInViewport();
+  await expect(page.locator(".see")).toContainText("Your baby is moving less than usual.");
+  await expect(page.locator("main details")).toHaveCount(0);
+  // the pregnancy page leads to the same place
+  await openSitePage(page, SITE_PAGES.find((p) => p.id === "pregnancy"));
+  await page.getByRole("link", { name: "See when to call" }).click();
+  await expect(page).toHaveURL(/\/library\/your-babys-movements\/#clinician$/);
+});
+
+test("the front page: skip link, section links, questions by keyboard, the app's prices", async ({ page }) => {
   await openSitePage(page, SITE_PAGES[0]);
   // the skip link is the first stop and lands on the content
   await page.keyboard.press("Tab");
@@ -89,7 +132,10 @@ test("the front page: skip link, section links, questions by keyboard, every lin
   await expect(page.locator("#pricing")).toContainText("Prices are set by the App Store and Google Play and can differ by country");
   await expect(page.locator("#pricing")).toContainText("Cancel any time in the App Store or Google Play.");
   await expect(page.locator("#pricing .plan-terms")).toHaveText(["Free for 7 days, then $45.95 a year. Renews every year until you cancel.", "Renews every month until you cancel."]);
-  // every link on every page answers
+});
+
+test("every link on every page answers, the only ones that leave are the Library's sources, and no page offers the web app", async ({ page, request }) => {
+  test.setTimeout(240_000);
   const seen = new Set();
   for (const p of SITE_PAGES) {
     await openSitePage(page, p);
@@ -97,9 +143,10 @@ test("the front page: skip link, section links, questions by keyboard, every lin
     const hrefs = await page.evaluate(() => [...document.querySelectorAll('a[href], link[href]:not([rel="canonical"]), script[src], img[src], source[srcset]')].map((el) => el.getAttribute("href") || el.getAttribute("src") || el.getAttribute("srcset")));
     for (const h of hrefs) if (!h.startsWith("#") && !h.startsWith("mailto:")) seen.add(h.split("#")[0]);
   }
+  for (const h of [...seen]) if (CREDITED.has(h)) seen.delete(h); // named, never opened here
   for (const h of seen) { expect(h.startsWith("/"), `${h} stays on this site`).toBe(true); expect((await request.get(`${SITE()}${h}`)).status(), h).toBe(200); }
   // no page offers the web app (the owner's decision, 2026-12-01), and it still answers at its own address
-  for (const p of SITE_PAGES) { await openSitePage(page, p); await expect(page.locator('a[href^="/app/"]'), p.id).toHaveCount(0); }
+  expect([...seen].filter((h) => h.startsWith("/app/") && !/\/(icons|assets)\/|\.(png|svg|ico)$/.test(h))).toEqual([]);
   await page.goto(`${SITE()}/app/`);
   await expect(page.getByRole("button", { name: "Get started" })).toBeVisible();
 });
@@ -130,11 +177,12 @@ test("support and delete-account: the real steps, the support address only when 
   await expect(page.locator("#request ~ p").first()).toHaveText("By email. An email address for deletion requests has not been set up yet. Until it is, use the steps above in the app.");
   // and the front page's footer and questions now lead to the two pages
   await openSitePage(page, SITE_PAGES[0]);
-  await expect(page.locator(".foot-nav").getByRole("link", { name: "Support" })).toHaveAttribute("href", "/support/");
+  await expect(page.locator(".foot-nav").getByRole("link", { name: "Support", exact: true })).toHaveAttribute("href", "/support/");
   await expect(page.locator(".foot-nav").getByRole("link", { name: "Delete your account" })).toHaveAttribute("href", "/delete-account/");
 });
 
 test("search and sharing: canonical, the card and its 1200x630 image, no rating anywhere, robots, sitemap, the app is noindex", async ({ page, request }) => {
+  test.setTimeout(240_000);
   const site = process.env.E2E_SITE_URL;
   for (const p of SITE_PAGES.filter((x) => !x.status)) {
     await openSitePage(page, p);
@@ -169,7 +217,7 @@ test("search and sharing: canonical, the card and its 1200x630 image, no rating 
   expect(robots.headers()["content-type"]).toContain("text/plain");
   expect(await robots.text()).toBe(`# Solia Health\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE_ADDRESS}/sitemap.xml\n`);
   const sitemap = await (await request.get(`${site}/sitemap.xml`)).text();
-  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])).toEqual([`${SITE_ADDRESS}/`, `${SITE_ADDRESS}/support/`, `${SITE_ADDRESS}/delete-account/`, `${SITE_ADDRESS}/accessibility/`]);
+  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])).toEqual(SITE_PAGES.filter((x) => !x.status).map((p) => `${SITE_ADDRESS}${p.id === "home" ? "/" : p.path}`));
   // the app is not for search engines; the legal drafts keep their own noindex
   expect(await (await request.get(`${site}/app/`)).text()).toContain('<meta name="robots" content="noindex" />');
   expect(await (await request.get(`${site}/legal/privacy.html`)).text()).toContain('<meta name="robots" content="noindex, nofollow">');
@@ -191,6 +239,7 @@ test.describe("launch list", () => {
   test.afterAll(async () => { await srv?.stop(); });
 
   test("off by default and with the backend address alone; on, a plain form that posts her typed address to our backend only", async ({ page, context }) => {
+    test.setTimeout(240_000);
     const policy = () => page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
     for (const site of [process.env.E2E_SITE_URL, process.env.E2E_API_SITE_URL]) {
       for (const p of SITE_PAGES) { await openSitePage(page, p, { site }); await expect(page.locator("form, input"), `${p.id}: a form while switched off`).toHaveCount(0); expect(await policy()).toMatch(/form-action 'none'$/); }
