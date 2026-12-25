@@ -33,6 +33,9 @@ import { TRIAL_DAYS } from "./trial.js";
 import { webTiles } from "./plans.js";
 import { DEFAULT_FEATURES } from "./features.js";
 import { FLOW_COPY } from "./privacyFlows.js";
+import { LIBRARY } from "./library/topics.js";
+import { LIBRARY_COPY } from "./library.js";
+import { OGL_URL } from "./pregWeeks.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -199,11 +202,16 @@ const D = await loadAppData();
 const PAGES = renderPages(D);
 const page = (rel) => PAGES.find((p) => p.rel === rel);
 const HOME = page("index.html").html;
+const STAGE_PATHS = ["my-cycle", "trying-to-conceive", "pregnancy", "menopause", "pcos"];
+/* A page's claims without the Library's own sentences: those are health text, frozen and reviewed with the topics
+   (src/lib/library.test.mjs), and use words the marketing rules ban ("Not rated yet", "a leading cause"). */
+const fromLibrary = (claim) => /^src\/lib\/library\//.test(claim.source);
 const CSS = siteCss(D);
 const withLinks = (links) => renderPages({ ...D, links: { ...D.links, ...links } }).find((p) => p.rel === "index.html").html;
 
 test("every site page is a complete, accessible document; only the front page loads go.js", () => {
-  assert.deepEqual(PAGES.map((p) => p.rel), ["index.html", "support/index.html", "delete-account/index.html", "accessibility/index.html", "404.html"]);
+  assert.deepEqual(PAGES.map((p) => p.rel), ["index.html", ...STAGE_PATHS.map((p) => `${p}/index.html`), "library/index.html", ...LIBRARY.map((t) => `library/${t.id}/index.html`), ...["privacy", "sources", "pricing", "questions", "support", "delete-account", "accessibility"].map((p) => `${p}/index.html`), "404.html"]);
+  assert.equal(LIBRARY.length, 26);
   for (const { rel, html } of PAGES) {
     assert.match(html, /^<!doctype html>\n<html lang="en">/, rel);
     assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/, rel);
@@ -228,8 +236,9 @@ test("every site page is a complete, accessible document; only the front page lo
 });
 
 test("the sections come in the brief's order", () => {
+  // the owner's choice of 2026-12-24: the arc hero, the reading-room sections, then Products, Pricing and Questions
   // concise layout (owner, 2026-12-01): what Pro adds sits inside Pricing, and clinics and employers is one line
-  const order = ["hero-h", "privacy-h", "stages-h", "features-h", "pricing-h", "pro-h", "organizations", "questions-h", "close-h", "<footer"].map((id) => HOME.indexOf(id.startsWith("<") ? id : `id="${id}"`));
+  const order = ["hero-h", "stages-h", "privacy-h", "library-h", "features-h", "sourcing-h", "products-h", "pricing-h", "pro-h", "organizations", "questions-h", "close-h", "<footer"].map((id) => HOME.indexOf(id.startsWith("<") ? id : `id="${id}"`));
   assert.ok(order.every((i) => i > 0), "every section is there");
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   const qs = ["q-medical", "q-contraception", "q-data", "q-cancel", "q-delete", "q-tracking"].map((id) => HOME.indexOf(`id="${id}"`));
@@ -287,8 +296,14 @@ test("no page, stylesheet or script references another origin, sets a cookie, or
     for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) assert.ok(/\ssrc="\//.test(m[1]) && !m[2].trim() || /type="application\/ld\+json"/.test(m[1]), `${rel}: an inline script`);
     assert.ok(!/<style\b|\sstyle="|\son[a-z]+="|javascript:/i.test(html), `${rel}: inline style, an event attribute or a javascript: link`);
     assert.ok(!/http-equiv="(set-cookie|refresh)"/i.test(html), `${rel}: a cookie or refresh meta`);
-    // a link that leaves the site is only ever a store page, set at build time
-    for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) assert.ok(sameOrigin(href) || href.startsWith("#") || href.startsWith("mailto:"), `${rel}: <a href="${href}">`);
+    // a link that leaves the site is only ever a store page, set at build time, or a Library source and its licence
+    const topic = LIBRARY.find((t) => rel === `library/${t.id}/index.html`);
+    const credited = topic ? [...topic.sources.map((x) => x.url), OGL_URL] : rel === "sources/index.html" ? [OGL_URL] : [];
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g)) {
+      const url = href.replace(/&amp;/g, "&");
+      assert.ok(sameOrigin(url) || url.startsWith("#") || url.startsWith("mailto:") || credited.includes(url), `${rel}: <a href="${href}">`);
+      if (credited.includes(url)) assert.match(tag, / rel="noopener noreferrer"/, `${rel}: ${href}`);
+    }
   }
   for (const [, u] of CSS.matchAll(/url\(([^)]+)\)/g)) assert.ok(sameOrigin(u.replace(/["']/g, "")), `site.css: url(${u})`);
   assert.ok(!/@import/.test(CSS), "site.css imports nothing");
@@ -429,8 +444,9 @@ test("the privacy rows are the app's rows for the features this build ships, and
 });
 
 test("copy rules: no testimonials, numbers of users, ratings, awards, outcome promises, HIPAA or age claims", () => {
-  for (const { rel, html } of PAGES) {
-    const text = plain(html.replace(/<head>[\s\S]*?<\/head>/, (h) => h.replace(/<(link|script)[^>]*>/g, "")));
+  for (const { rel, html, claims } of PAGES) {
+    let text = plain(html.replace(/<head>[\s\S]*?<\/head>/, (h) => h.replace(/<(link|script)[^>]*>/g, "")));
+    for (const c of claims.filter(fromLibrary).sort((a, b) => b.text.length - a.text.length)) text = text.split(c.text).join(" ");
     const banned = [/testimonial/i, /\b\d[\d,.]*\+?\s*(million|thousand|k)?\s*(users|women|people|downloads|reviews)\b/i, /★|⭐|\bstars?\b|\brated\b|\brating/i, /award/i, /as seen in|featured in/i,
       /clinically (proven|tested|validated)/i, /doctor[- ]recommended|recommended by (doctors|clinicians)/i, /HIPAA/i, /\bcures?\b(?! or prevent)/i, /guarantee/i, /\b(1[2-9]|21)\+|years? (old|of age)|\bminimum age|\bunder 1[38]\b|\bover 1[38]\b/i,
       /\byour (PCOS|endometriosis|infertility|condition|diagnosis|disease)\b/i, /#1|\bbest\b(?! value)|most accurate|most trusted|leading/i, /\bFDA[- ](approved|cleared)\b(?<!not been reviewed or cleared)/i];
@@ -570,7 +586,7 @@ test("the faces are the app's own font files, served by the site itself", () => 
 test("screenshots are committed, sized and described; the stage illustrations and icons are the app's", () => {
   const shots = JSON.parse(read("site/img/shots.json"));
   const used = [...HOME.matchAll(/<img src="\/site\/img\/([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)"/g)];
-  assert.equal(used.length, 5, "five phones on the front page");
+  assert.equal(used.length, 2, "two phones on the front page: Home inside the arc, and Your patterns");
   assert.equal((HOME.match(/<img\b/g) || []).length, used.length, "every img has src, width, height and alt");
   for (const [, file, w, h, alt] of used) {
     const s = Object.values(shots).find((x) => x.light === file);
@@ -581,11 +597,66 @@ test("screenshots are committed, sized and described; the stage illustrations an
     assert.ok(HOME.includes(`<source media="(prefers-color-scheme: dark)" srcset="/site/img/${s.dark}">`), `${file}: its dark twin`);
   }
   assert.equal((HOME.match(/fetchpriority="high"/g) || []).length, 1, "only the first phone loads eagerly");
-  assert.equal((HOME.match(/loading="lazy"/g) || []).length, 4);
+  assert.equal((HOME.match(/loading="lazy"/g) || []).length, 1);
   assert.deepEqual([...HOME.matchAll(/<li class="stage" data-stage="([a-z]+)">/g)].map((m) => m[1]), ["cycle", "ttc", "preg", "peri", "meno"]);
-  assert.deepEqual([...HOME.matchAll(/<svg class="stageart" data-art="([a-z]+)"/g)].map((m) => m[1]), ["cycle", "ttc", "preg", "peri", "meno"], "StageArt, rendered from src/components/StageArt.jsx");
+  assert.deepEqual([...HOME.matchAll(/<svg class="stageart" data-art="([a-z]+)"/g)].map((m) => m[1]), ["cycle", "ttc", "preg", "peri", "meno", "cycle", "ttc", "preg", "peri", "meno"], "StageArt, rendered from src/components/StageArt.jsx: on the arc, then in the list");
   assert.ok(HOME.includes('<svg class="brandmark" aria-hidden="true"'));
   assert.ok(!/<svg(?![^>]*aria-hidden="true")/.test(HOME), "every drawing is decorative: the words beside it carry the meaning");
+});
+
+/* ---------- the stage pages, the Library and the plain pages (owner, 2026-12-24) ---------- */
+
+test("every link inside the site resolves: the page exists, and so does the place on it", () => {
+  const ids = Object.fromEntries(PAGES.map((p) => [`/${p.rel.replace(/index\.html$/, "")}`, [...p.html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])]));
+  let checked = 0;
+  for (const { rel, html } of PAGES) for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"/g)) {
+    const u = new URL(href.replace(/&amp;/g, "&"), "https://x.example");
+    if (u.pathname.startsWith("/legal/")) assert.ok(fs.existsSync(path.join(ROOT, "public", u.pathname)), `${rel}: ${href}`);
+    else {
+      assert.ok(ids[u.pathname], `${rel}: ${href} is not a page of the site`);
+      if (u.hash) assert.ok(ids[u.pathname].includes(u.hash.slice(1)), `${rel}: ${href} has no target`);
+    }
+    checked++;
+  }
+  assert.ok(checked > 1000, `${checked} links checked`);
+  // and nothing is an orphan: every page but the 404 is linked from another page
+  const linked = new Set(PAGES.flatMap((p) => [...p.html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)/g)].map((m) => m[1])));
+  for (const p of Object.keys(ids)) if (p !== "/404.html") assert.ok(linked.has(p), `${p} is linked from nowhere`);
+});
+
+test("a topic page is the app's topic, whole: every part, every sign to act on, every source, with nothing folded away", () => {
+  for (const t of LIBRARY) {
+    const { html } = page(`library/${t.id}/index.html`), text = plain(html);
+    const lines = [t.title, t.summary, ...t.talk, ...t.points, ...t.helps.flatMap((h) => [h.title, h.label, h.body]), ...t.seeClinician.now, ...t.seeClinician.soon, t.help.ask, t.help.link, ...t.tools.flatMap((x) => [x.title, x.line]), ...t.sources.map((x) => x.title), LIBRARY_COPY.checked(t.checked), LIBRARY_COPY.foot];
+    for (const line of lines) assert.ok(text.includes(plain(line)), `${t.id}: "${line.slice(0, 60)}"`);
+    assert.ok(!/<details|\shidden(?=[\s>])(?![^<]*Got it)/.test(html), `${t.id}: something is folded away`);
+    assert.ok(html.indexOf('href="#clinician"') < html.indexOf('id="talk"'), `${t.id}: the way to "When to see a clinician" comes before the reading`);
+    // sources: public sector pages are credited by their licence and never linked or named; every other source is a link
+    for (const x of t.sources) assert.ok(x.ogl ? !x.url || !html.includes(x.url) : html.includes(`href="${x.url.replace(/&/g, "&amp;")}"`), `${t.id}: ${x.title}`);
+    assert.ok(!/\bNHS\b|nhs\.uk/i.test(html), `${t.id}: names the public sector site`);
+    assert.ok(text.includes("This topic is awaiting clinician review."), t.id);
+    assert.ok(!/\$\d/.test(text), `${t.id}: a price`);
+  }
+});
+
+test("no page says or implies that a clinician has reviewed the content", () => {
+  for (const { rel, html } of PAGES) assert.ok(!/medically reviewed|clinician[- ]reviewed|reviewed by (a|our|an) |doctor[- ]approved|expert[- ]reviewed|verified by/i.test(plain(html)), rel);
+  assert.ok(plain(page("sources/index.html").html).includes("No clinician has signed them off yet."));
+  assert.ok(!/\bNHS\b/.test(plain(page("sources/index.html").html)));
+});
+
+test("stage pages: every topic of the stage, real screens, and links to the rest", () => {
+  const seen = [];
+  for (const p of STAGE_PATHS) {
+    const { html } = page(`${p}/index.html`);
+    const topics = [...html.matchAll(/href="\/library\/([a-z-]+)\/"/g)].map((m) => m[1]);
+    assert.ok(new Set(topics).size >= 5, p); seen.push(...new Set(topics));
+    const imgs = [...html.matchAll(/<img src="\/site\/img\/([^"]+)" width="\d+" height="\d+" alt="([^"]+)"[^>]*>/g)];
+    assert.ok(imgs.length > 0 && imgs.every((m) => fs.existsSync(path.join(ROOT, "site", "img", m[1])) && /example data/.test(m[2])), `${p}: screens`);
+    assert.equal(imgs.length, (html.match(/<img\b/g) || []).length, p);
+    assert.equal(imgs.length, (html.match(/loading="lazy"/g) || []).length, `${p}: pictures below the fold load late`);
+  }
+  assert.deepEqual([...new Set(seen)].sort(), LIBRARY.map((t) => t.id).sort(), "every topic is on a stage page");
 });
 
 /* ---------- Task 3: support, delete your account, search and sharing ---------- */
@@ -680,6 +751,8 @@ test("search and sharing: canonical and the sitemap only with a known address; t
   // with an address
   const at = renderPages({ ...D, site: { url: "https://soliahealth.example" } });
   const paths = { "index.html": "/", "support/index.html": "/support/", "delete-account/index.html": "/delete-account/", "accessibility/index.html": "/accessibility/" };
+  for (const p of PAGES) if (p.rel !== "404.html") paths[p.rel] ||= `/${p.rel.replace(/index\.html$/, "")}`;
+  assert.equal(new Set(at.map((p) => p.html.match(/<title>([^<]+)</)[1])).size, at.length, "every page has its own title");
   for (const p of at) {
     if (!paths[p.rel]) { assert.ok(!p.html.includes('rel="canonical"')); continue; }
     assert.ok(p.html.includes(`<link rel="canonical" href="https://soliahealth.example${paths[p.rel]}">`) && p.html.includes(`<meta property="og:url" content="https://soliahealth.example${paths[p.rel]}">`), p.rel);

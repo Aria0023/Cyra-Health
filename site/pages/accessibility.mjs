@@ -8,7 +8,7 @@ import { headSeo } from "../build/seo.mjs";
 export const ACCESSIBILITY_TITLE = "Accessibility · Solia Health";
 export const ACCESSIBILITY_DESCRIPTION = { text: "How the Solia Health website is built and tested for accessibility, and how to report a barrier.", source: "site/pages/accessibility.mjs (what the page holds)" };
 /** The day this statement was last checked against the tests it names. Change it when the statement changes. */
-export const ACCESSIBILITY_REVIEWED = "1 December 2026";
+export const ACCESSIBILITY_REVIEWED = "24 December 2026";
 
 const AXE = "e2e/site-axe.spec.mjs";
 const WCAG = "e2e/site-wcag.spec.mjs";
@@ -20,7 +20,7 @@ export function accessibilityPage(ctx, c) {
   const li = (html, src) => `<li>${c.h(html, src)}</li>`;
   return `${head(ctx, c, { title: ACCESSIBILITY_TITLE, description: ACCESSIBILITY_DESCRIPTION, extra: headSeo(ctx, c, { path: "/accessibility/", title: ACCESSIBILITY_TITLE, description: ACCESSIBILITY_DESCRIPTION.text }) })}
 <body>
-${header(ctx, c)}
+${header(ctx, c, { at: "/accessibility/" })}
 <main id="content">
 <article class="doc">
 <div class="wrap narrow">
@@ -29,7 +29,7 @@ ${header(ctx, c)}
 
 <h2 id="tested">${c.t("What the automated tests check", `${AXE}; ${WCAG}; package.json (e2e, e2e:axe)`)}</h2>
 <ul class="bul">
-${li("Every page with axe-core, light and dark, at phone and desktop widths.", `${AXE}; e2e/lib/site.mjs (SITE_PAGES, WIDTHS 390 and 1280, SCHEMES light and dark)`)}
+${li("Every page with axe-core, light and dark, at phone and desktop widths.", `${AXE}; e2e/lib/site.mjs (SITE_PAGES, WIDTHS 320, 390 and 1280, SCHEMES light and dark)`)}
 ${li("Text contrast, measured against the colours behind each line.", `e2e/lib/contrast.mjs; ${AXE}`)}
 ${li("Keyboard only: every link and question in order, a visible focus outline, a working skip link.", WCAG)}
 ${li("320 pixels wide, text at twice its size and wider text spacing: nothing cut off.", WCAG)}

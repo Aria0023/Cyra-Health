@@ -33,5 +33,54 @@
     "height": 1688,
     "alt": "Solia Health's Report screen with example data: the visit report for a clinician, with the time it covers and the typical cycle and period lengths.",
     "dark": "report-dark.webp"
+  },
+  "ttc-home": {
+    "light": "ttc-home-light.webp",
+    "width": 780,
+    "height": 1688,
+    "alt": "Solia Health's Home screen for Trying to conceive with example data: a ring showing the cycle day and the estimated fertile window, with the days the next period is likely to start.",
+    "dark": "ttc-home-dark.webp"
+  },
+  "ttc-body": {
+    "light": "ttc-body-light.webp",
+    "width": 780,
+    "height": 1688,
+    "alt": "Solia Health's Logs screen for Trying to conceive with example data: buttons for symptoms, period, fertility signs and medicines above today's log.",
+    "dark": "ttc-body-dark.webp"
+  },
+  "preg-home": {
+    "light": "preg-home-light.webp",
+    "width": 780,
+    "height": 1688,
+    "alt": "Solia Health's Home screen for Pregnancy with example data: a ring showing the week of pregnancy, the due date, and quick log buttons for kicks, symptoms, sleep and mood.",
+    "dark": "preg-home-dark.webp"
+  },
+  "preg-roadmap": {
+    "light": "preg-roadmap-light.webp",
+    "width": 780,
+    "height": 1688,
+    "alt": "Solia Health's care roadmap for Pregnancy with example data: the usual rhythm of visits, and the visits, scans and tests planned for each part of pregnancy.",
+    "dark": "preg-roadmap-dark.webp"
+  },
+  "peri-home": {
+    "light": "peri-home-light.webp",
+    "width": 780,
+    "height": 1688,
+    "alt": "Solia Health's Home screen for Perimenopause with example data: a ring showing the cycle day, with a wide range of days for when the next period may start.",
+    "dark": "peri-home-dark.webp"
+  },
+  "peri-patterns": {
+    "light": "peri-patterns-light.webp",
+    "width": 780,
+    "height": 1688,
+    "alt": "Solia Health's Patterns screen for Perimenopause with example data: a timeline of the last cycles with their lengths, and this week's body and mind rings.",
+    "dark": "peri-patterns-dark.webp"
+  },
+  "pcos-patterns": {
+    "light": "pcos-patterns-light.webp",
+    "width": 780,
+    "height": 1688,
+    "alt": "Solia Health's Patterns screen with the PCOS module on, with example data: a timeline of the last cycles that points out one longer than 35 days.",
+    "dark": "pcos-patterns-dark.webp"
   }
 }
