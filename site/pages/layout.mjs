@@ -109,10 +109,23 @@ ${d.legalDraft ? `<p class="foot-draft">${c.t("Draft policies, awaiting attorney
 ${notice(ctx, c)}`;
 }
 
+/** A section of the page as one flat band from edge to edge (owner, 2026-12-25: "some seperation between section"), its
+    matter in the page's own width inside it. tone: plain | iris | sky | rose | peach | mint | blush (site.css .band-*);
+    label: the id of the heading that names the section (without one it is a plain block); cls: more classes on the band;
+    wrap: the classes, and any attributes, of the box inside. Neighbours never share a tone, except a `join`ed one. */
+export function band(tone, inner, { id = "", label = "", cls = "", wrap = "", attrs = "" } = {}) {
+  const tag = label ? "section" : "div";
+  return `<${tag} class="band band-${tone}${cls ? ` ${cls}` : ""}"${id ? ` id="${id}"` : ""}${label ? ` aria-labelledby="${label}"` : ""}>
+<div class="wrap${wrap ? ` ${wrap}` : ""}"${attrs}>
+${inner}
+</div>
+</${tag}>`;
+}
+
 /** A whole page of the site: head with its sharing card, header, main, footer. */
-export function page(ctx, c, { path, title, titleSource = LABEL, description, body, cls = "", at = path }) {
+export function page(ctx, c, { path, title, titleSource = LABEL, description, body, at = path }) {
   return `${head(ctx, c, { title, titleSource, description, extra: headSeo(ctx, c, { path, title, description: description.text }) })}
-<body${cls ? ` class="${cls}"` : ""}>
+<body>
 ${header(ctx, c, { at })}
 <main id="content">
 ${body}

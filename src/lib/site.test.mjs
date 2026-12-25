@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
-import { siteDark, mixHex, duskStops, DUSK, siteLight, stageLight, pastelOf, meshTop, themeColors } from "../../site/build/tokens.mjs";
+import { siteDark, siteLight, siteFills, stageTile, mixHex, pastelOf, themeColors, HUES, TONE } from "../../site/build/tokens.mjs";
 import { loadAppData, siteUrl, launchAction } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
@@ -246,6 +246,21 @@ test("the sections come in the brief's order", () => {
   for (const href of ["/legal/privacy.html", "/legal/health-data.html", "/legal/terms.html", "/legal/medical-disclaimer.html"]) { assert.ok(HOME.includes(`href="${href}"`), href); assert.ok(fs.existsSync(path.join(ROOT, "public", href)), `${href} exists`); }
   assert.match(HOME, /Consumer Health Data Privacy Policy<\/a> <span class="foot-note">\(Washington My Health My Data Act\)/);
   assert.ok(HOME.includes("© Solia Health"));
+});
+
+/* "some seperation between section" (owner, 2026-12-25): every page is bands from edge to edge, and no two that touch are alike. */
+test("every page is a run of bands: a tinted one first, white between, no two neighbours the same", () => {
+  const css = read("site/css/site.css");
+  for (const { rel, html } of PAGES) {
+    const main = html.slice(html.indexOf('<main id="content">'), html.indexOf("</main>"));
+    const run = [...main.matchAll(/class="band band-([a-z]+)([^"]*)"/g)].map((m) => ({ tone: m[1], join: m[2].includes("join") }));
+    assert.ok(run.length >= (rel === "404.html" ? 1 : 2), `${rel}: ${run.length} bands`);
+    assert.notEqual(run[0].tone, "plain", `${rel}: the band under the white header is tinted`);
+    run.forEach((b, i) => { if (i) assert.equal(b.tone === run[i - 1].tone, b.join, `${rel}: band ${i + 1} (${b.tone}) after ${run[i - 1].tone}`); });
+    for (const b of run) if (b.tone !== "plain") assert.ok(css.includes(`.band-${b.tone} {`), b.tone);
+  }
+  const home = [...HOME.matchAll(/class="band band-([a-z]+)/g)].map((m) => m[1]);
+  assert.deepEqual(home, ["iris", "plain", "sky", "plain", "rose", "plain", "peach", "plain", "plain", "iris", "blush"], "the order the owner chose, then the close");
 });
 
 /* The privacy notice (owner, 2026-12-02): a notice, not a consent banner, because there is nothing to accept or refuse. */
@@ -503,67 +518,60 @@ test("the site's colours are the app's Soft tokens, generated; site.css itself h
   const viz = new Set([...Object.values(RAMPS), ...Object.values(RAMPS_DARK)].flat(Infinity).concat(SOFT_RAMP.light, SOFT_RAMP.dark, FAMILIES.flatMap((f) => Object.values(f).filter((v) => typeof v === "string" && v.startsWith("#")))).map((v) => String(v).toLowerCase()));
   const used = new Set((CSS.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
   const ui = new Set([...Object.values(PALETTES).flat().flatMap((p) => [...Object.values(p), ...Object.values(p.dark)]), ...Object.values(SCHEME_TOKENS.light), ...Object.values(SCHEME_TOKENS.dark)].filter((v) => typeof v === "string").flatMap((v) => v.match(/#[0-9a-fA-F]{6}\b/g) || []).map((v) => v.toLowerCase()));
-  /* ---- dark-dusk: the website's dark scheme, "Dusk with light cards" (2026-12-03). Every hex it adds is pinned here: the
-     four stops of the dusk page are blends of the app's light-scheme Periwinkle, Lavender and Rose primaries, mixed a step
-     toward its light ink (the only generated mixes); everything else is an app UI token, used as it is. ---- */
-  const dusk = siteDark(D.tokens), stops = duskStops(D.tokens);
-  const lavender = stagePalettes("peri", "Perimenopause")[0].primary, rose = stagePalettes("preg", "Pregnancy")[0].primary;
-  assert.deepEqual({ ...DUSK }, { deepen: 0.16, violet: 0.5, plum: 0.45, rose: 0.8 });
-  assert.deepEqual(stops, [mixHex(mixHex(base.primary, lavender, 0.5), base.ink, 0.16), mixHex(lavender, base.ink, 0.16), mixHex(mixHex(lavender, rose, 0.45), base.ink, 0.16), mixHex(mixHex(lavender, rose, 0.8), base.ink, 0.16)]);
-  assert.deepEqual([dusk["--dusk-1"], dusk["--dusk-2"], dusk["--dusk-3"], dusk["--dusk-4"], dusk["--paper"]], [...stops, stops[0]], "the page is the four stops, and its paper (the browser's theme colour) the first");
-  assert.equal(siteContext(D).theme.dark, stops[0]);
-  // text on the page is the app's white and its dark-scheme ink; a card gets the app's light tokens back
-  assert.deepEqual([dusk["--ink"], dusk["--soft"], dusk["--line"], dusk["--primary"], dusk["--card"], dusk["--night"]], [base.card, base.dark.ink, base.dark.soft, base.card, base.card, base.dark.paper]);
-  assert.deepEqual([dusk["--day-ink"], dusk["--day-soft"], dusk["--day-line"], dusk["--day-paper"], dusk["--day-edge"], dusk["--day-primary"], dusk["--day-accent"]], [base.ink, base.soft, base.line, base.paper, SCHEME_TOKENS.light["--edge"], base.primary, base.accent]);
-  // six of the app's palettes, each as its deep light-scheme primary and its pastel dark-scheme primary
+  /* ---- "Tinted bands" (owner, 2026-12-25). Every hex the look adds is generated from an app UI token: the fills and the
+     day bands from Aura's four domain tints and the Menopause teal, the tiles from six palettes' own primaries, the night bands
+     from the same primaries mixed into the page and the ink. ---- */
+  const aura = STYLE_SKINS.aura.light, card = base.card, ink = base.ink;
   const hues = { periwinkle: PALETTES.periods[0], sky: PALETTES.periods[1], lavender: PALETTES.peri[0], seafoam: PALETTES.peri[1], rose: PALETTES.preg[0], apricot: PALETTES.preg[2] };
   assert.deepEqual(Object.keys(D.tokens.hues), Object.keys(hues));
-  for (const [id, p] of Object.entries(hues)) { assert.equal(p.id, id); assert.equal(dusk[`--${id}-deep`], p.primary, `${id}: deep`); assert.equal(dusk[`--${id}-pastel`], p.dark.primary, `${id}: pastel`); }
-  // each life-stage card: its own stage's deep colours for its drawing and its pastel ones for its surface
-  for (const [k, p] of Object.entries(stage)) assert.ok(tokens.includes(`[data-stage="${k}"]{--hue-p:${p.primary};--hue-a:${p.accent};--pastel-p:${p.dark.primary};--pastel-a:${p.dark.accent}}`), `${k}: its own colours`);
-  assert.equal(mixHex("#000000", "#FFFFFF", 0.5), "#808080");
-  assert.ok(tokens.includes(`--dusk-1:${stops[0]}`) && tokens.indexOf(`--dusk-1:${stops[0]}`) > tokens.indexOf(`--paper:${base.dark.paper}`), "the dusk comes after the app's own dark tokens");
-  // the page stays deep enough for its light text: white and the quiet ink both reach AA on every stop
+  for (const [id, p] of Object.entries(hues)) assert.deepEqual([p.id, D.tokens.hues[id]], [id, { light: p.primary, dark: p.dark.primary }]);
+  const names = ["iris", "sky", "rose", "peach", "mint"];
+  assert.deepEqual({ ...HUES }, { iris: "lavender", sky: "sky", rose: "rose", peach: "apricot", mint: "seafoam" });
+  const fills = siteFills(D.tokens), day = siteLight(D.tokens), night = siteDark(D.tokens);
+  const from = { iris: aura["--tint-you"], sky: aura["--tint-mind"], rose: aura["--tint-body"], peach: aura["--tint-patterns"], mint: hues.seafoam.primary };
+  for (const h of names) {
+    assert.equal(fills[`--fill-${h}`], mixHex(card, from[h], TONE.fill[h]), `${h}: the fill`);
+    assert.equal(fills[`--${h}-deep`], hues[HUES[h]].primary, `${h}: the deep hue`);
+    assert.equal(day[`--band-${h}`], fills[`--fill-${h}`], `${h}: by day the band is the fill`);
+    assert.deepEqual([day[`--tile-${h}`], night[`--tile-${h}`]], [hues[HUES[h]].primary, hues[HUES[h]].dark.primary], `${h}: the icon tile, deep by day and pastel at night`);
+  }
+  assert.deepEqual([fills["--pic-peach"], fills["--pic-iris"]], [aura["--tint-patterns"], aura["--tint-you"]]);
+  assert.deepEqual([day["--band-plain"], day["--tile-ink"], day["--soft"]], [card, card, mixHex(base.soft, ink, 0.3)]);
+  assert.deepEqual([night["--ink"], night["--soft"], night["--line"], night["--primary"], night["--card"], night["--night"]], [card, base.dark.ink, base.dark.soft, card, card, base.dark.paper]);
+  assert.deepEqual([night["--day-ink"], night["--day-soft"], night["--day-line"], night["--day-paper"], night["--day-edge"], night["--day-primary"], night["--day-accent"]], [ink, day["--soft"], base.line, base.paper, SCHEME_TOKENS.light["--edge"], base.primary, base.accent], "inside a box at night, the day's words");
+  assert.equal(mixHex("#000000", "#FFFFFF", 0.5), "#808080"); assert.equal(pastelOf("#808080"), "#DEDEDE", "a grey stays grey");
+  for (const [k, p] of Object.entries(stage)) {
+    assert.deepEqual(stageTile(D.tokens.stages[k], card), { "--stage-fill": mixHex(card, pastelOf(p.primary), 0.42), "--stage-p": p.primary, "--stage-a": p.accent }, k);
+    assert.ok(tokens.includes(`[data-stage="${k}"]{--stage-fill:${mixHex(card, pastelOf(p.primary), 0.42)};`), `${k}: its own tile`);
+  }
+  // the words keep their contrast on every band, both schemes; the icon on every tile; neighbours are told apart
   const lum = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
-  for (const stop of stops) { assert.ok(ratio(dusk["--ink"], stop) >= 6, `white on ${stop}`); assert.ok(ratio(dusk["--soft"], stop) >= 4.5, `quiet text on ${stop}`); assert.ok(ratio(dusk["--card"], stop) >= 6, `a white card stands clear of ${stop}`); }
-  for (const v of stops) ui.add(v.toLowerCase());
-  /* ---- end dark-dusk ---- */
-  // ---- design/light-glow: the light scheme's own values (site/build/tokens.mjs siteLight, stageLight, pastelOf) ----
-  // "Pastel glow" (2026-12-03): each value is a LIGHT value of one of the app's gradient styles (STYLE_SKINS aura, sky, blush,
-  // mint, sunset), or is generated from a LIGHT colour of the Soft palette or of a life stage's palette. Nothing else.
-  const glow = siteLight(D.tokens), skin = (id) => STYLE_SKINS[id].light, hexes = (v) => String(v).match(/#[0-9a-fA-F]{6}\b/g) || [];
-  assert.equal(glow["--soft"], mixHex(base.soft, base.ink, 0.3), "quiet text leans toward the ink, to keep AA on the pastel mesh");
-  assert.deepEqual([glow["--glow-lilac"], glow["--glow-sky"], glow["--glow-peach"]], [skin("aura")["--wash-a"], skin("aura")["--wash-b"], skin("aura")["--wash-c"]], "Aura's three washes");
-  assert.deepEqual([glow["--glow-blush"], glow["--glow-honey"]], [skin("blush")["--wash-b"], skin("blush")["--wash-c"]], "Blush's washes");
-  assert.deepEqual([glow["--glow-mist"], glow["--glow-peri"]], [skin("sky")["--wash-b"], skin("sky")["--wash-c"]], "Sky's washes");
-  assert.equal(glow["--glow-iris"], skin("sunset")["--wash-c"]); assert.equal(glow["--glow-mint"], skin("mint")["--wash-a"]);
-  for (const k of Object.keys(glow).filter((x) => x.startsWith("--glow-"))) assert.match(glow[k], /^rgba\(\d+,\d+,\d+,\.\d\d\)$/, `${k} is a wash of the app's`);
-  assert.deepEqual([glow["--pastel-sky"], glow["--pastel-blush"], glow["--pastel-peach"], glow["--pastel-lilac"]], [skin("aura")["--tint-mind"], skin("aura")["--tint-body"], skin("aura")["--tint-patterns"], skin("aura")["--tint-you"]], "Aura's domain tints");
-  for (let i = 0; i < 5; i++) assert.equal(glow[`--ico-${i}`], skin("aura")[`--ico-${i}`], `the gradient icon circle ${i}`);
-  assert.deepEqual([glow["--ico-ink"], glow["--sh-ico"], glow["--sh-glow"]], [skin("aura")["--ico-ink"], skin("aura")["--sh-ico"], skin("aura")["--sh-card"]]);
-  assert.deepEqual(["iris", "rose", "sky", "sun", "mint"].map((n) => glow[`--lit-${n}`]), [0, 1, 2, 3, 4].map((i) => hexes(skin("aura")[`--ico-${i}`])[0]), "a glow is the light end of an icon circle");
-  assert.deepEqual([glow["--hue-iris"], glow["--hue-blush"]], [skin("aura")["--primary"], skin("blush")["--primary"]], "the gradient styles' primaries");
-  assert.equal(Object.keys(glow).length, 29, "a new light value needs its own assertion here");
-  // a life stage's card is lit by the pastel of its own LIGHT colours: the same hue, fuller and light
-  assert.equal(pastelOf("#808080"), "#DEDEDE", "a grey stays grey"); assert.equal(pastelOf(base.primary), "#CAD1F2"); assert.equal(pastelOf(stage.meno.primary), "#C9F2F2");
-  for (const [k, p] of Object.entries(stage)) {
-    assert.deepEqual(stageLight(D.tokens.stages[k]), { "--stage-lit": pastelOf(p.primary), "--stage-lit-2": pastelOf(p.accent) }, k);
-    assert.ok(tokens.includes(`[data-stage="${k}"]{--stage-lit:${pastelOf(p.primary)};--stage-lit-2:${pastelOf(p.accent)}}`), `${k}: its own pastels light its card`);
+  for (const [scheme, t, inks] of [["light", day, [ink, day["--soft"], base.primary]], ["dark", night, [card, night["--soft"], night["--link-night"], night["--warm-night"]]]]) {
+    const bands = Object.keys(t).filter((k) => k.startsWith("--band-"));
+    assert.deepEqual(bands.map((k) => k.slice(7)).sort(), ["blush", "foot", "iris", "mint", "peach", "plain", "rose", "sky"]);
+    for (const k of bands) for (const c of inks) assert.ok(ratio(c, t[k]) >= 4.5, `${scheme}: ${c} on ${k} is ${ratio(c, t[k]).toFixed(2)}`);
+    assert.equal(new Set(bands.map((k) => t[k])).size, bands.length, `${scheme}: every band its own colour`);
+    for (const h of names) assert.ok(ratio(t["--tile-ink"], t[`--tile-${h}`]) >= 4.5, `${scheme}: the icon on its ${h} tile`);
   }
-  // they are written for the light scheme only, after the app's own tokens, and none of them is a data-viz colour
-  assert.ok(tokens.includes(`@media (prefers-color-scheme:light){:root{--soft:${glow["--soft"]};`), "the light values come in their own light-only block");
-  assert.ok(tokens.indexOf("@media (prefers-color-scheme:light)") > tokens.indexOf(`--soft:${base.soft}`), "after the app's own");
-  for (const h of [...Object.values(glow), ...Object.values(stage).flatMap((p) => [pastelOf(p.primary), pastelOf(p.accent)])].flatMap(hexes).map((v) => v.toLowerCase())) { assert.ok(!viz.has(h), `${h} is a data-viz colour`); ui.add(h); }
-  // the browser's own chrome in light is the top of the mesh: Sunset's lavender wash at half strength over the white card
-  assert.equal(meshTop(D.tokens), mixHex(base.card, "#C8A5F5", 0.25)); assert.equal(skin("sunset")["--wash-c"], "rgba(200,165,245,.50)");
-  assert.deepEqual(themeColors(D.tokens), { light: meshTop(D.tokens), dark: dusk["--paper"] });
-  assert.ok(HOME.includes(`<meta name="theme-color" content="${meshTop(D.tokens)}" media="(prefers-color-scheme: light)">`), "the light theme colour is on the page");
+  for (const h of names) for (const c of [ink, day["--soft"], base.primary]) assert.ok(ratio(c, fills[`--fill-${h}`]) >= 4.5, `${c} on the ${h} box`);
+  // the site's own values come after the app's, and none of them is a data-viz colour
+  assert.ok(tokens.includes(`@media (prefers-color-scheme:light){:root{--soft:${day["--soft"]};`) && tokens.indexOf(`--soft:${day["--soft"]}`) > tokens.indexOf(`--soft:${base.soft}`));
+  assert.ok(tokens.indexOf(`--band-plain:${night["--band-plain"]}`) > tokens.indexOf(`--paper:${base.dark.paper}`));
+  for (const v of [...Object.values(fills), ...Object.values(day), ...Object.values(night), ...Object.keys(stage).flatMap((k) => Object.values(stageTile(D.tokens.stages[k], card)))].map((x) => x.toLowerCase())) { if (/^#/.test(v)) { assert.ok(!viz.has(v) || ui.has(v), `${v} is a data-viz colour`); ui.add(v); } }
+  // the browser's own chrome is the header's band
+  assert.deepEqual(themeColors(D.tokens), { light: card, dark: night["--band-plain"] });
+  assert.deepEqual(siteContext(D).theme, themeColors(D.tokens));
+  assert.ok(HOME.includes(`<meta name="theme-color" content="${card}" media="(prefers-color-scheme: light)">`), "the light theme colour is on the page");
+  // flat: no gradient painted, nothing glassy, a shadow only under what floats (the skip link, the menus, the notice)
+  const flat = read("site/css/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.deepEqual((flat.match(/[\w-]+:\s*[^;{}]*gradient\(/g) || []).map((x) => x.split(":")[0]), ["-webkit-mask", "mask"], "a gradient only fades the phone's foot");
+  assert.ok(!/backdrop-filter|@keyframes|animation/.test(flat));
+  assert.deepEqual([...flat.matchAll(/([^{}]+)\{[^{}]*box-shadow/g)].map((m) => m[1].trim()), [".skip:focus", ".menu", ".notice"]);
   // its motion is CSS only and written only for a visitor who has not asked for less (e2e/site-wcag.spec.mjs sees the page)
   const still = (css) => { let out = "", i = 0; for (;;) { const at = css.indexOf("@media", i); if (at < 0) return out + css.slice(i); const open = css.indexOf("{", at); if (!/prefers-reduced-motion:\s*no-preference/.test(css.slice(at, open))) { out += css.slice(i, open + 1); i = open + 1; continue; } let depth = 1, j = open + 1; for (; depth > 0; j++) depth += css[j] === "{" ? 1 : css[j] === "}" ? -1 : 0; out += css.slice(i, at); i = j; } };
   assert.equal(still("a{b:c}@media (x) and (prefers-reduced-motion: no-preference){d{animation:e}@media (hover){f{g:h}}}i{j:k}"), "a{b:c}i{j:k}");
   assert.deepEqual(still(read("site/css/site.css").replace(/\/\*[\s\S]*?\*\//g, "")).match(/@keyframes|animation|transition|scroll-behavior:\s*smooth/g) || [], [], "motion outside prefers-reduced-motion: no-preference");
-  // ---- end design/light-glow ----
   for (const c of used) assert.ok(ui.has(c), `${c} in the site's CSS is not a UI token`);
   for (const c of used) assert.ok(!viz.has(c) || ui.has(c), `${c} is a data-viz colour`);
   assert.ok(!/--ramp-|--fam-/.test(CSS));

@@ -6,8 +6,11 @@ It records what the owner has chosen and rejected. `CLAUDE.md` hard rules win ov
 ## The look
 - **Blended, soft, high-end.** Pastel tones that melt into each other, with clear contrast for text. The owner's reference is the original Soft style.
 - **Never monotone.** Every card or box needs its own gentle shade or another cue so the eye can separate it from its neighbours.
-- **Website by day:** Pastel glow (pastel mesh, frosted cards, gradient icon chips).
-- **Website by night:** Dusk with light cards (periwinkle-violet into rose-plum page, light cards). Night must not read as dark, flat or one colour.
+- **Website: Tinted bands** (owner's choice, 2026-12-25). The owner said of the earlier glowing pastel look: "i like the color scheme but too childish? maybe tone it down more high end, with some seperation between section.?" Three mock-ups were shown and the owner chose B.
+  - **By day:** each section is a flat, very pale tinted band with a hard edge, with white between: violet, white, sky, white, blush, white, peach, white, violet. Icons sit in small deep tiles (blue, rose, clay, green, violet).
+  - **By night:** the same bands in deep violet, blue, plum and teal, with light boxes and pastel icon tiles. Night must not read as dark, flat or one colour.
+  - **Long reading pages** (Library topics, legal) stay mostly white: a tinted band at the top and tinted boxes for what matters, "When to see a clinician" most of all.
+  - **Gone from the website:** the full-page pastel wash, frosted glass, glows, gradient icon chips. Do not bring them back.
 - **App:** Aura is the default (owner request 2026-12-20; was Soft). Nine styles stay. Bloom is gone and does not come back.
 - **Rejected:** Cream, Bold contrast, heavy saturated blocks, flat grey or single-hue screens.
 
@@ -19,7 +22,7 @@ It records what the owner has chosen and rejected. `CLAUDE.md` hard rules win ov
 
 ## Motion
 - **No Three.js and no GSAP.** The owner saw a live demo of both on 2026-12-17 (3D spheres behind the website headline, staggered entrances, a self-drawing and a 3D cycle ring in the app) and rejected it. Do not propose them again unless the owner raises it.
-- Keep the gentle CSS motion the website already has. Anything animated needs a still version under `prefers-reduced-motion: reduce`.
+- On the website nothing moves by itself since the Tinted bands look (2026-12-25): only soft hover changes and smooth scrolling. Anything animated needs a still version under `prefers-reduced-motion: reduce`.
 - The site makes no third-party requests, so nothing is ever loaded from another company's server.
 
 ## Always

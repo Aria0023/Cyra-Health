@@ -1,7 +1,7 @@
 /* /support/ — the App Store "Support URL" (docs/plans/website.md Task 3): how to get help, how to cancel on each store,
    how to restore purchases. The answers are the app's own Help answers (src/lib/feedback.js helpItems) wherever it has one. */
 import { LABEL, esc } from "./copy.mjs";
-import { head, header, footer } from "./layout.mjs";
+import { band, head, header, footer } from "./layout.mjs";
 import { headSeo } from "../build/seo.mjs";
 
 const HELP = "src/lib/feedback.js helpItems";
@@ -17,10 +17,8 @@ export function supportPage(ctx, c) {
 ${header(ctx, c, { at: "/support/" })}
 <main id="content">
 <article class="doc">
-<div class="wrap narrow">
-<h1>${c.t("Support", LABEL)}</h1>
-
-<h2 id="help">${c.t("Get help", LABEL)}</h2>
+${band("sky", `<h1>${c.t("Support", LABEL)}</h1>`, { cls: "head", wrap: "narrow" })}
+${band("plain", `<h2 id="help">${c.t("Get help", LABEL)}</h2>
 ${mail
     ? p(`<strong>Write to us.</strong> Send your question to <a href="${d.links.supportHref}">${esc(mail)}</a>.`, "src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL at build time), supportHref")
     : p("<strong>In the app.</strong> Open You → Help &amp; about.", "src/lib/youMenu.js (the page name); src/components/Feedback.jsx (HelpCard); src/lib/feedback.js helpItems")}
@@ -35,9 +33,7 @@ ${p(`<strong>On Android.</strong> ${esc(d.pricing.cancel.play)}`, "src/lib/prici
 ${p(esc(d.pricing.keep), "src/lib/pricing.js KEEP_LINE; src/lib/trial.js")}
 
 <h2 id="restore">${c.t("Restore purchases", "src/locales/en-ui.js pro.restorePurchases")}</h2>
-${p("Open You → Plan &amp; account and tap Restore purchases. Use the account you subscribed with.", "src/lib/purchase.js restorePurchases; src/screens/YouScreen.jsx; docs/STORE-SETUP.md section 5a; e2e/store-checks.spec.mjs")}
-
-</div>
+${p("Open You → Plan &amp; account and tap Restore purchases. Use the account you subscribed with.", "src/lib/purchase.js restorePurchases; src/screens/YouScreen.jsx; docs/STORE-SETUP.md section 5a; e2e/store-checks.spec.mjs")}`, { wrap: "narrow" })}
 </article>
 </main>
 ${footer(ctx, c)}

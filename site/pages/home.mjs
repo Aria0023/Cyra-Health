@@ -3,7 +3,7 @@
    the sentence, the page uses the app's own string (ctx.d, read by site/build/app-data.mjs); the rest is written here
    and names the file that makes it true. No testimonials, numbers of users, ratings, awards or health promises. */
 import { LABEL, escAttr } from "./copy.mjs";
-import { head, header, footer, phone } from "./layout.mjs";
+import { band, head, header, footer, phone } from "./layout.mjs";
 import { UI, STAGE_LINES, PCOS_MODULE, VOW, arrow, chip, go, keep, plans, productNote, question, sixQuestions, storeButtons, topicHref, topicList, topicSrc } from "./parts.mjs";
 import { headSeo, softwareApplication } from "../build/seo.mjs";
 
@@ -18,10 +18,8 @@ export const HOME_DESCRIPTION = { text: "Cycle, pregnancy and menopause tracking
    and its drawings are decoration, hidden from a screen reader; the line above names the stages in words. */
 function hero(ctx, c) {
   const { d } = ctx;
-  const arc = `<svg class="arc" viewBox="0 0 1000 520" aria-hidden="true" focusable="false"><defs><linearGradient id="arc-g" x1="0" x2="1"><stop class="g1" offset="0"/><stop class="g2" offset=".25"/><stop class="g3" offset=".5"/><stop class="g4" offset=".75"/><stop class="g5" offset="1"/></linearGradient></defs><path class="arc-band" stroke="url(#arc-g)" d="M70 510 A430 430 0 0 1 930 510"/><path class="arc-dots" d="M118 510 A382 382 0 0 1 882 510"/></svg>`;
-  return `<section class="hero" aria-labelledby="hero-h">
-<div class="wrap">
-<p class="slogan">${c.t(d.splash.slogan, `${UI} splash.slogan`)}</p>
+  const arc = `<svg class="arc" viewBox="0 0 1000 520" aria-hidden="true" focusable="false"><defs><linearGradient id="arc-g" x1="0" x2="1"><stop class="g1" offset="0"/><stop class="g2" offset=".25"/><stop class="g3" offset=".5"/><stop class="g4" offset=".75"/><stop class="g5" offset="1"/></linearGradient></defs><path class="arc-band" stroke="url(#arc-g)" d="M70 510 A430 430 0 0 1 930 510"/></svg>`;
+  return band("iris", `<p class="slogan">${c.t(d.splash.slogan, `${UI} splash.slogan`)}</p>
 <h1 id="hero-h">${c.t(HERO_HEADLINE, "src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone)")}</h1>
 <p class="lead">${c.t("Cycle, fertility, pregnancy, perimenopause and menopause.", "src/lib/onboarding.js STAGE_CARDS (My Cycle, Trying to conceive, Pregnant, Perimenopause, Menopause & beyond)")}</p>
 ${storeButtons(ctx, c)}
@@ -36,9 +34,7 @@ ${phone(ctx, c, "home", { eager: true })}
 <li>${chip(ctx, "chart", 1)}<span>${c.t(d.splash.patterns, `${UI} splash.seeYourRealPatterns`)}</span></li>
 <li>${chip(ctx, "clipboard", 3)}<span>${c.t("Walk into appointments with evidence.", `${UI} splash.walkIntoAppointmentsWithEvidence (its first half)`)}</span></li>
 </ul>
-<p class="fine">${c.t(d.splash.guidance, `${UI} splash.guidanceNeverADiagnosisFor`)}</p>
-</div>
-</section>`;
+<p class="fine">${c.t(d.splash.guidance, `${UI} splash.guidanceNeverADiagnosisFor`)}</p>`, { cls: "hero", label: "hero-h" });
 }
 
 /* The five stages as an index: each row is one link to that stage's page. Information for anyone reading; it sets nothing
@@ -46,8 +42,7 @@ ${phone(ctx, c, "home", { eager: true })}
 function stages(ctx, c) {
   const { d } = ctx;
   const to = { cycle: "/my-cycle/", ttc: "/trying-to-conceive/", preg: "/pregnancy/", peri: "/menopause/", meno: "/menopause/" };
-  return `<section class="wrap asec" id="stages" aria-labelledby="stages-h">
-<div class="lab">
+  return band("plain", `<div class="lab">
 <h2 id="stages-h">${c.t("Five life stages", "src/lib/onboarding.js STAGE_CARDS")}</h2>
 <p>${c.h(`<strong>One app, all five stages.</strong> ${keep(d.app.oneStage)}`, `src/lib/onboarding.js STAGE_CARDS (the five), primaryStage (one experience per person); ${UI} you.cyraIsShapedAroundOne (the app's own two sentences); src/screens/YouScreen.jsx (the stage card says it, above its Change control)`)}</p>
 <p class="fine">${c.t(...PCOS_MODULE)}</p>
@@ -58,16 +53,13 @@ ${d.stages.map((s) => `<li class="stage" data-stage="${s.key}"><a href="${to[s.k
 <div class="stage-art">${s.art}</div>
 <div class="stage-text"><h3>${c.t(s.label, "src/lib/onboarding.js STAGE_CARDS")}</h3><p class="stage-sub">${c.t(...STAGE_LINES[s.key])}</p></div>${arrow(ctx)}
 </a></li>`).join("\n")}
-</ol>
-</section>`;
+</ol>`, { id: "stages", label: "stages-h", wrap: "asec" });
 }
 
 /* The app's own promises, large (A's band). No promise is worded more strongly than the app words it (docs/PRIVACY-AUDIT.md). */
 function privacy(ctx, c) {
   const { d } = ctx;
-  return `<section class="apriv" id="privacy" aria-labelledby="privacy-h">
-<div class="wrap">
-<h2 id="privacy-h">${c.t(d.splash.privacyTitle, `${UI} splash.yourPrivacyPlainly`)}</h2>
+  return band("sky", `<h2 id="privacy-h">${c.t(d.splash.privacyTitle, `${UI} splash.yourPrivacyPlainly`)}</h2>
 <div class="say">
 <p class="vow-line">${c.t(...VOW.line)}</p>
 <p class="vow-fact">${c.t(...VOW.fact(d))}</p>
@@ -77,17 +69,14 @@ function privacy(ctx, c) {
 <div class="acts">
 ${go(ctx, c, "/privacy/", "Privacy in plain words")}
 <p class="more"><a href="/legal/privacy.html">${c.t("Read the Privacy Policy", "public/legal/privacy.html")}</a></p>
-</div>
-</div>
-</section>`;
+</div>`, { id: "privacy", label: "privacy-h", cls: "apriv" });
 }
 
 function library(ctx, c) {
   const { d } = ctx, L = d.library;
   const lead = L.topics.find((t) => t.id === "cramps"), src = topicSrc(lead);
   const more = ["pms-and-mood", "fertile-window", "morning-sickness", "your-babys-movements", "hot-flashes", "night-sweats-and-sleep", "pcos-basics"].map((id) => L.topics.find((t) => t.id === id));
-  return `<section class="wrap alib" id="library" aria-labelledby="library-h">
-<article class="feat">
+  return band("plain", `<article class="feat">
 <p class="crumb">${c.t("From the Library", LABEL)}</p>
 <h2 id="library-h">${c.t(lead.title, src)}</h2>
 <p class="lead">${c.t(lead.summary, src)}</p>
@@ -100,8 +89,7 @@ ${go(ctx, c, topicHref(lead), "Read about period cramps")}
 <h3>${c.t("More topics", LABEL)}</h3>
 ${topicList(ctx, c, more)}
 ${go(ctx, c, "/library/", "See the whole Library")}
-</div>
-</section>`;
+</div>`, { id: "library", label: "library-h", wrap: "alib" });
 }
 
 function features(ctx, c) {
@@ -117,30 +105,26 @@ function features(ctx, c) {
     ["breath", `${cap(words[count] || String(count))}${allFree ? " free" : ""} practices`, "src/lib/mind.js PRACTICES (the count and free: true are read at build time); src/components/ProSheet.jsx FREE_KEEPS", `Short guided breathing and relaxation. ${d.supportLine}`, "src/lib/guide.js VIEW_HINTS.mind (short guided breathing and relaxation); src/lib/mind.js PRACTICES, SUPPORT_LINE"],
     ["watch", "Devices", "src/lib/devices.js DEVICE_COPY", "Optional watch, ring or glucose sensor.", "src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (device connections start off)"],
   ];
-  return `<section class="wrap asec tool" id="features" aria-labelledby="features-h">
-<div class="lab">
+  return band("rose", `<div class="lab">
 <h2 id="features-h">${c.t("What it does", LABEL)}</h2>
 ${phone(ctx, c, "patterns")}
 </div>
 <ul class="does">
 ${DOES.map(([icon, title, titleSrc, text, src], i) => `<li>${chip(ctx, icon, [1, 3, 2, 4, 0, 1][i])}<div><h3>${c.t(title, titleSrc)}</h3><p>${c.t(text, src)}</p></div></li>`).join("\n")}
-</ul>
-</section>`;
+</ul>`, { id: "features", label: "features-h", wrap: "asec" });
 }
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function sourcing(ctx, c) {
-  return `<section class="wrap asec" id="sourcing" aria-labelledby="sourcing-h">
-<div class="lab">
+  return band("plain", `<div class="lab">
 <h2 id="sourcing-h">${c.t("How we source health information", LABEL)}</h2>
 </div>
 <div class="sourcing">
 <p class="big">${c.t("Each Library topic ends with its sources and the month they were checked.", "src/lib/library/topics.js (sources and checked on every topic); src/components/Library.jsx; src/lib/library.test.mjs")}</p>
 <p>${c.t("Evidence labels follow those sources. The topics are awaiting clinician review.", "src/lib/library.js LIBRARY_COPY.labels; docs/CLINICIAN-REVIEW.md (every topic: \"Awaiting clinician sign-off\")")}</p>
 ${go(ctx, c, "/sources/", "How we choose sources")}
-</div>
-</section>`;
+</div>`, { id: "sourcing", label: "sourcing-h", wrap: "asec" });
 }
 
 /* Products as B draws them: a picture band, the Shop's name, who sells it; the Shop's own comfort note where it has one.
@@ -149,41 +133,33 @@ function products(ctx, c) {
   const { d } = ctx;
   const art = { "heat-wrap": "sun", "period-underwear": "drop" };
   const src = "src/lib/shop.js SHOP_ITEMS";
-  return `<section class="wrap bsec" id="products" aria-labelledby="products-h">
-<h2 id="products-h">${c.t("Products", LABEL)}</h2>
+  return band("peach", `<h2 id="products-h">${c.t("Products", LABEL)}</h2>
 <ul class="prods">
 ${d.products.map((p) => `<li class="prod p-${p.id}"><div class="pic" aria-hidden="true"><span>${d.icons[art[p.id]]}</span></div><div class="pt"><h3>${c.t(p.name, `${src} ${p.id}`)}</h3><p>${c.t(d.soldBy(p.brand), `${src} ${p.id}; src/lib/shop.js SHOP_PAGE_COPY.soldBy`)}</p>${p.tone === "comfort" ? `<span class="ev ev-comfort">${c.t(p.ev, `${src} ${p.id}`)}</span>` : ""}</div></li>`).join("\n")}
 <li class="prod note-p">${chip(ctx, "bag", 4)}<h3>${c.t("Shop by need", "src/lib/shop.js SHOP_COPY.eyebrow")}</h3>
 ${productNote(d, c)}</li>
-</ul>
-</section>`;
+</ul>`, { id: "products", label: "products-h", wrap: "bsec" });
 }
 
 function pricing(ctx, c) {
-  return `<section class="wrap bsec" id="pricing" aria-labelledby="pricing-h">
-<h2 id="pricing-h">${c.t("Pricing", LABEL)}</h2>
+  return band("plain", `<h2 id="pricing-h">${c.t("Pricing", LABEL)}</h2>
 ${plans(ctx, c)}
-${go(ctx, c, "/pricing/", "What stays free, and what Pro adds")}
-</section>`;
+${go(ctx, c, "/pricing/", "What stays free, and what Pro adds")}`, { id: "pricing", label: "pricing-h", wrap: "bsec" });
 }
 
-/* One line. Its privacy promise is the app's own (ORG_COPY.totals), in short. */
+/* One line, on the white of Pricing above it. Its privacy promise is the app's own (ORG_COPY.totals), in short. */
 function orgs(ctx, c) {
   const { d } = ctx;
   const mail = d.links.supportEmail;
-  return `<div class="wrap">
-<p class="orgs" id="organizations">${c.h("<strong>Clinics and employers:</strong> your own version. Admins see totals only, never anyone's log.", "src/lib/org.js (cleanOrgConfig, orgTheme), ORG_COPY.totals; backend/src/modules/orgs/stats.js (masked); backend/test/orgs-stats.test.mjs; e2e/orgs.spec.mjs")}${mail ? ` ${c.h(`Write to <a href="${d.links.supportHref}">${keep(mail)}</a>.`, "src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL at build time)")}` : ""}</p>
-</div>`;
+  return band("plain", `<p class="orgs" id="organizations">${c.h("<strong>Clinics and employers:</strong> your own version. Admins see totals only, never anyone's log.", "src/lib/org.js (cleanOrgConfig, orgTheme), ORG_COPY.totals; backend/src/modules/orgs/stats.js (masked); backend/test/orgs-stats.test.mjs; e2e/orgs.spec.mjs")}${mail ? ` ${c.h(`Write to <a href="${d.links.supportHref}">${keep(mail)}</a>.`, "src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL at build time)")}` : ""}</p>`, { cls: "join" });
 }
 
 function questions(ctx, c) {
-  return `<section class="wrap bsec" id="questions" aria-labelledby="questions-h">
-<h2 id="questions-h">${c.t("Questions", LABEL)}</h2>
+  return band("iris", `<h2 id="questions-h">${c.t("Questions", LABEL)}</h2>
 <div class="qs">
 ${sixQuestions(ctx).map((q) => question(ctx, c, q)).join("\n")}
 </div>
-${go(ctx, c, "/questions/", "See all questions")}
-</section>`;
+${go(ctx, c, "/questions/", "See all questions")}`, { id: "questions", label: "questions-h", wrap: "bsec" });
 }
 
 /* The launch list (owner, 2026-12-17: "Add it, switched off"). Shown only when the build turns it on
@@ -211,12 +187,9 @@ function launchList(ctx, c) {
 /* The page closes on its headline and the two stores (the same tags or buttons as the hero; never the web app). A plain
    block, not a named region: its heading repeats the hero's, and two regions may not share a name (axe landmark-unique). */
 function closing(ctx, c) {
-  return `<div class="close">
-<div class="wrap">
-<h2 id="close-h">${c.t(HERO_HEADLINE, "src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone)")}</h2>
+  return band("blush", `<h2 id="close-h">${c.t(HERO_HEADLINE, "src/lib/storage.js (the record: IndexedDB in a browser, the app's own files on a phone)")}</h2>
 ${storeButtons(ctx, c)}
-${launchList(ctx, c)}</div>
-</div>`;
+${launchList(ctx, c)}`, { cls: "close" });
 }
 
 export function homePage(ctx, c) {
@@ -253,15 +226,11 @@ export function notFoundPage(ctx, c) {
 <body>
 ${header(ctx, c)}
 <main id="content">
-<section class="band lone">
-<div class="wrap narrow">
-<h1>${c.t("This page doesn't exist", LABEL)}</h1>
+${band("rose", `<h1>${c.t("This page doesn't exist", LABEL)}</h1>
 <p class="lead">${c.t("The address may have changed.", "render.yaml (unknown addresses get 404.html)")}</p>
 <div class="cta">
 <a class="btn btn-primary" href="/?site=1">${c.t("Go to the Solia Health website", LABEL)}</a>
-</div>
-</div>
-</section>
+</div>`, { cls: "lone", wrap: "narrow" })}
 </main>
 ${footer(ctx, c)}
 </body>

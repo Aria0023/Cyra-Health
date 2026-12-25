@@ -1,8 +1,8 @@
 /* axe-core on every website page (docs/plans/website.md Task 2), light and dark, at 320, 390 and 1280px, with the questions
    closed and then open: 0 violations and no sideways scroll. Runs in the axe project (npm run e2e:axe).
-   The site's backgrounds are gradients, and axe leaves text over a gradient as "needs review", so its contrast rule
-   passes only the text on flat surfaces. The rest is measured from the page's own pixels (e2e/lib/contrast.mjs): every
-   line of text on every page must reach WCAG AA against the worst pixel behind it. */
+   Beside axe's own contrast rule, every line of text on every page is measured from the page's own pixels
+   (e2e/lib/contrast.mjs) and must reach WCAG AA against the worst pixel behind it; and in both schemes every focus
+   outline must reach 3:1 against the band it lies on. */
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { SITE_PAGES as DEFAULT_PAGES, SIGNUP_HOME, WIDTHS, SCHEMES, inGroups, openSitePage } from "./lib/site.mjs";
@@ -31,9 +31,7 @@ for (const scheme of SCHEMES) {
           const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
           const bad = r.violations.map((v) => `${v.id} (${v.impact}): ${v.help} — ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
           expect(bad, `${p.id} ${scheme} ${width}${open ? " (questions open)" : ""}: axe violations`).toEqual([]);
-          // axe's contrast rule ran on the page's text: passed on flat surfaces, or left "needs review" over the gradients
-          // (a page with no flat surface, since the header's web-app button went, has only those), which is why every
-          // line is then measured from the pixels below
+          // axe's contrast rule ran on the page's text; every line is measured from the pixels below as well
           expect([...r.passes, ...r.incomplete].some((x) => x.id === "color-contrast"), `${p.id}: contrast was checked`).toBe(true);
         }
         // every line of text, the open answers included, against the pixels really behind it
@@ -51,30 +49,48 @@ for (const scheme of SCHEMES) {
   }
 }
 
-/* ---- design/light-glow: the light scheme moves (pools of colour drift behind the hero, the dots on its arc
-   travel, the "Best value" badge shimmers). The audits above run with reduced motion, so they see the
-   still page only. Here the motion is on and stopped at five moments of the drift: every line of text must still reach
-   AA against the pixels behind it, and the page must never scroll sideways. ---- */
-for (const width of WIDTHS) {
-  test(`website light at ${width}px with motion on: text keeps AA contrast and nothing scrolls sideways at any moment of the drift`, async ({ page }) => {
+/* The look is still (owner, 2026-12-25: toned down): with motion allowed nothing on a page moves on its own. And the bands
+   really are bands: each reaches both edges of the window, touches the next, and differs from it. */
+for (const scheme of SCHEMES) for (const width of WIDTHS) {
+  test(`website ${scheme} at ${width}px: bands from edge to edge, each unlike its neighbour, a focus outline that shows on every one, nothing moving`, async ({ page }) => {
+    test.setTimeout(240_000);
     await page.setViewportSize({ width, height: 900 });
-    await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
-    for (const home of [DEFAULT_PAGES[0], SIGNUP_HOME]) {
-      await openSitePage(page, home);
-      expect(await page.evaluate(() => document.getAnimations().length), "the light scheme moves").toBeGreaterThan(3);
-      for (const at of [0, 0.25, 0.5, 0.75, 1]) {
-        await page.evaluate((t) => {
-          for (const a of document.getAnimations()) { a.pause(); a.currentTime = a.effect.getComputedTiming().duration * t; }
-          // at once (with motion on the page scrolls smoothly): measured at the end of the page, where the notice lies over no text
-          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
-        }, at);
-        expect(await page.evaluate(() => document.querySelector("footer").getBoundingClientRect().bottom <= document.getElementById("notice").getBoundingClientRect().top + 1), "the notice is clear of the page while contrast is measured").toBe(true);
-        const contrast = await measuredContrast(page);
-        expect(contrast.checked, "lines of text measured").toBeGreaterThan(15);
-        expect(contrast.failures.map((f) => `${f.ratio}:1 (needs ${f.need}) "${f.text}" ${f.tag}`), `${home.id} light ${width} at ${at} of the drift: text below AA contrast, measured`).toEqual([]);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), `light ${width} at ${at} of the drift: sideways scroll`).toBe(false);
-      }
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "no-preference" });
+    for (const p of SITE_PAGES) {
+      await openSitePage(page, p);
+      expect(await page.evaluate(() => document.getAnimations().length), `${p.id}: something moves on its own`).toBe(0);
+      const r = await page.evaluate(() => {
+        const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+        const rgb = (css) => { probe.clearRect(0, 0, 1, 1); probe.fillStyle = css; probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data]; };
+        const lum = (c) => { const [r, g, b] = c.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+        const strips = [document.querySelector(".top"), ...document.querySelectorAll(".band"), document.querySelector(".foot")];
+        const boxes = strips.map((el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, color: getComputedStyle(el).backgroundColor, join: el.classList.contains("join"), cls: el.className }; });
+        const wide = document.documentElement.clientWidth, out = [];
+        boxes.forEach((b, i) => {
+          if (Math.abs(b.left) > 0.5 || Math.abs(b.right - wide) > 0.5) out.push(`${b.cls}: not edge to edge`);
+          if (rgb(b.color)[3] !== 255) out.push(`${b.cls}: not a solid colour`);
+          if (i && Math.abs(b.top - boxes[i - 1].bottom) > 0.5) out.push(`${b.cls}: a gap above it`);
+          if (i && (b.color === boxes[i - 1].color) !== b.join) out.push(`${b.cls}: the same colour as the band above it`);
+        });
+        // the outline each link and control would get, against the nearest painted surface it is drawn on
+        const weak = []; let seen = 0;
+        for (const el of document.querySelectorAll("a[href], summary, button, input")) {
+          if (!el.getClientRects().length || el.classList.contains("skip")) continue;
+          el.focus({ focusVisible: true, preventScroll: true });
+          if (document.activeElement !== el) continue; // inside a closed answer or menu: nobody can reach it
+          seen++;
+          const cs = getComputedStyle(el), line = rgb(cs.outlineColor);
+          let up = el.parentElement;
+          while (up && rgb(getComputedStyle(up).backgroundColor)[3] !== 255) up = up.parentElement;
+          const on = rgb(getComputedStyle(up || document.body).backgroundColor), got = ratio(line.slice(0, 3), on.slice(0, 3));
+          if (cs.outlineStyle === "none" || parseFloat(cs.outlineWidth) < 3 || got < 3) weak.push(`${(el.textContent || el.id).trim().slice(0, 30)}: ${cs.outlineStyle} ${got.toFixed(2)}`);
+        }
+        return { out, weak, seen };
+      });
+      expect(r.out, `${p.id} ${scheme} ${width}`).toEqual([]);
+      expect(r.seen, `${p.id}: links and controls measured`).toBeGreaterThan(8);
+      expect(r.weak, `${p.id} ${scheme} ${width}: focus outlines under 3:1`).toEqual([]);
     }
   });
 }
-/* ---- end design/light-glow ---- */

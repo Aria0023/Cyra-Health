@@ -1,23 +1,28 @@
-/* Solia Health website. The app's default Soft style on a wider page: the same palette and scheme tokens (written above
-   this file at build time by site/build/tokens.mjs from src/lib/constants.js), Fraunces for headings and Karla for text,
-   soft blended washes, round shapes, light and dark by the visitor's system setting.
+/* Solia Health website. The app's own palette on a wider page: tokens written above this file at build time by
+   site/build/tokens.mjs from src/lib/constants.js, Fraunces for headings and Karla for text, light and dark by the
+   visitor's system setting.
+   The look is "Tinted bands" (owner, 2026-12-25: "tone it down more high end, with some seperation between section"):
+   every section is one flat, very quiet tint from edge to edge beside its neighbour, white in between; small deep icon
+   tiles; hairlines. No gradient behind text, no glass, no glow, no shadow but under what really floats (a menu, the notice).
    NO COLOUR LITERAL below: every colour is a token or a color-mix() of tokens (src/lib/site.test.mjs scans this file).
    UI palette tokens only; no data-viz ramp is used here. */
 :root {
-  --primary-text: color-mix(in srgb, var(--primary) 82%, var(--ink));
-  --accent-text: color-mix(in srgb, var(--accent) 82%, var(--ink));
-  --tint: color-mix(in srgb, var(--primary) 8%, var(--card));
-  --tint-edge: color-mix(in srgb, var(--primary) 18%, var(--edge));
-  --r-card: 24px;
-  --r-big: 34px;
+  --primary-text: color-mix(in srgb, var(--primary) 74%, var(--ink));
+  --accent-text: color-mix(in srgb, var(--accent) 74%, var(--ink));
+  /* a hairline between rows, the edge of a box, and the wash under the pointer */
+  --hair: color-mix(in srgb, var(--ink) 20%, transparent);
+  --box-edge: color-mix(in srgb, var(--ink) 16%, var(--card));
+  --hover: color-mix(in srgb, var(--primary) 9%, transparent);
+  --see-edge: color-mix(in srgb, var(--accent) 78%, var(--card));
+  --r-card: 14px;
+  --r-big: 16px;
+  --r-btn: 10px;
   --wrap: 1160px;
   --gutter: clamp(20px, 5vw, 40px);
-  --hair: color-mix(in srgb, var(--line) 55%, transparent);
-  --rule: var(--ink);
+  --band-y: clamp(52px, 6.4vw, 92px);
 }
-/* dark-dusk: on the dusk page itself (site/build/tokens.mjs siteDark) coloured text is light: links a breath of periwinkle
-   off the white ink, the slogan a warm peach. Hairlines and hover tints are the white ink, thinned. */
-@media (prefers-color-scheme: dark) { :root { --primary-text: color-mix(in srgb, var(--periwinkle-pastel) 28%, var(--ink)); --accent-text: color-mix(in srgb, var(--apricot-pastel) 50%, var(--ink)); --tint: color-mix(in srgb, var(--ink) 14%, transparent); --tint-edge: color-mix(in srgb, var(--ink) 32%, transparent); --edge: color-mix(in srgb, var(--ink) 24%, transparent); --press: var(--paper); } }
+/* at night the words on a band are light: links a breath of periwinkle off the white ink, the slogan a warm peach */
+@media (prefers-color-scheme: dark) { :root { --primary-text: var(--link-night); --accent-text: var(--warm-night); --hair: color-mix(in srgb, var(--ink) 30%, transparent); --hover: color-mix(in srgb, var(--ink) 14%, transparent); --see-edge: var(--day-accent); } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
 body {
@@ -25,14 +30,13 @@ body {
   /* modern-web-guidance visually-stable-font-fallbacks: scale a fallback font to the web font's x-height, so text keeps
      its size and the page doesn't jump when Karla or Fraunces arrives */
   font-size-adjust: from-font;
-  /* the app's own wash (styles.js .cy): lavender to sky to pink across the top of the paper, fading into it */
-  background: linear-gradient(180deg, transparent 0, var(--paper) 640px) no-repeat, linear-gradient(105deg, var(--wash-a), var(--wash-b) 52%, var(--wash-c)) no-repeat, var(--paper);
-  background-size: 100% 640px, 100% 640px, auto;
+  /* the bands below paint the page; the footer's tint runs on under the resting notice, to the end of the window */
+  background: var(--band-foot);
 }
 img, svg { max-width: 100%; }
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-h1, h2, .plan-price, .brand-name, .slogan { font-family: var(--ff-display); font-weight: 600; letter-spacing: -.012em; text-wrap: balance; }
+h1, h2, .plan-price, .brand-name, .slogan { font-family: var(--ff-display); font-weight: 500; letter-spacing: -.012em; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 1.35rem + 2.9vw, 3.15rem); line-height: 1.08; }
 h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.65rem); line-height: 1.12; }
 h3 { font: 600 1.22rem/1.25 var(--ff-display); letter-spacing: -.01em; }
@@ -53,46 +57,58 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .lead { font-size: clamp(1.1rem, 1rem + .5vw, 1.28rem); line-height: 1.55; color: var(--soft); max-width: 40em; }
 .fine { font-size: .96rem; color: var(--soft); }
 .skip { position: absolute; left: -9999px; top: 0; }
-.skip:focus { left: 16px; top: 16px; z-index: 10; padding: 12px 18px; border-radius: 999px; background: var(--card); box-shadow: var(--sh-lift); }
+.skip:focus { left: 16px; top: 16px; z-index: 10; padding: 12px 18px; border-radius: var(--r-btn); background: var(--card); box-shadow: var(--sh-lift); }
 
-/* ---- buttons: the app's pill, filled or quiet ---- */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; font: 700 1.02rem/1.2 var(--ff-body); text-decoration: none; text-align: center; }
-.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 8px 20px -10px var(--primary); }
-.btn-primary:hover { background: color-mix(in srgb, var(--primary) 88%, var(--ink)); }
-.btn-quiet { background: var(--card); border-color: var(--line); color: var(--ink); box-shadow: var(--sh-opt); }
-.btn-quiet:hover { background: var(--tint); }
-.soon { display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border: 1px dashed var(--line); border-radius: 999px; font: 700 .96rem/1.2 var(--ff-body); color: var(--soft); }
+/* ---- buttons ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 1px solid transparent; border-radius: var(--r-btn); font: 700 1.02rem/1.2 var(--ff-body); text-decoration: none; text-align: center; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { background: color-mix(in srgb, var(--primary) 86%, var(--day-ink, var(--ink))); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 /* While no store address is set the hero's only actions are the two "Coming soon" lines: shown as calm status tags with
    a dot, not as buttons (they are not links). */
-.soon { gap: 10px; border-style: solid; border-color: var(--tint-edge); background: var(--tint); color: var(--ink); }
-.soon::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
-.chip-ico { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 11%, var(--card)); color: var(--primary-text); }
+.soon { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 20px; border: 1px solid var(--box-edge); border-radius: var(--r-btn); background: var(--card); color: var(--ink); font: 700 .96rem/1.2 var(--ff-body); }
+.soon::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--dot-1); }
+.soon + .soon::before { background: var(--dot-2); }
+/* an icon tile: violet, or its neighbour's hue */
+.chip-ico { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: var(--tile-iris); color: var(--tile-ink); }
+.k1 { background: var(--tile-rose); } .k2 { background: var(--tile-sky); } .k3 { background: var(--tile-peach); } .k4 { background: var(--tile-mint); }
+
+/* ---- the bands: a section is one flat colour from edge to edge (site/pages/layout.mjs band) ---- */
+.band { padding: var(--band-y) 0; background: var(--band-plain); }
+.band-iris { background: var(--band-iris); } .band-sky { background: var(--band-sky); } .band-rose { background: var(--band-rose); }
+.band-peach { background: var(--band-peach); } .band-mint { background: var(--band-mint); } .band-blush { background: var(--band-blush); }
+/* two blocks on one band */
+.join { padding-top: 0; }
+.band:has(+ .join) { padding-bottom: 28px; }
+/* the tinted band at the top of a page */
+.head { padding: clamp(28px, 4vw, 56px) 0; }
+/* a short section among several */
+.short { padding: clamp(40px, 4.6vw, 64px) 0; }
 
 /* ---- header ---- */
-.top { padding: 18px 0 6px; }
+.top { padding: 14px 0; background: var(--band-plain); }
 .top-in { display: flex; align-items: center; gap: 18px; }
 .brand { display: inline-flex; align-items: baseline; gap: 0; min-height: 44px; color: var(--ink); text-decoration: none; margin-right: auto; }
 .brand .brandmark { align-self: center; width: 34px; height: 34px; margin: -5px 10px 0 0; color: var(--brand); }
 .brand-name { font-size: 1.55rem; line-height: 1; }
 .brand-sub { margin-left: 4px; font: 700 .68rem/1 var(--ff-body); letter-spacing: .14em; text-transform: uppercase; color: var(--primary-text); }
 .top-nav { display: none; gap: 2px; }
-.top-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 700; font-size: .98rem; color: var(--ink); text-decoration: none; }
-.top-nav a:hover { background: var(--tint); }
+.top-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-btn); font-weight: 700; font-size: .98rem; color: var(--ink); text-decoration: none; }
+.top-nav a:hover { background: var(--hover); }
 .top-nav a[aria-current], .menu-btn.is-here { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 7px; text-decoration-color: var(--primary); }
 /* the two menus: the browser's own popover, laid under the header (which scrolls with the page) */
-.menu-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 14px; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--ink); font: 700 .98rem/1.2 var(--ff-body); cursor: pointer; }
+.menu-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 14px; border: 1px solid transparent; border-radius: var(--r-btn); background: none; color: var(--ink); font: 700 .98rem/1.2 var(--ff-body); cursor: pointer; }
 .menu-btn svg { width: 18px; height: 18px; }
-.menu-btn:hover { background: var(--tint); }
-.menu-all { padding: 0 14px 0 18px; border-color: var(--tint-edge); background: var(--card); }
-.menu { width: min(21rem, calc(100vw - 2 * var(--gutter))); padding: 12px; border: 1px solid var(--tint-edge); border-radius: var(--r-card); background: var(--card); color: var(--ink); box-shadow: var(--sh-lift); }
+.menu-btn:hover { background: var(--hover); }
+.menu-all { padding: 0 14px 0 18px; border-color: var(--box-edge); background: var(--card); }
+.menu { width: min(21rem, calc(100vw - 2 * var(--gutter))); padding: 12px; border: 1px solid var(--box-edge); border-radius: var(--r-card); background: var(--card); color: var(--ink); box-shadow: var(--sh-lift); }
 .menu[popover] { position: absolute; inset: 5rem max(var(--gutter), calc(50vw - var(--wrap) / 2)) auto auto; margin: 0; }
 .menu-stages[popover] { right: calc(max(var(--gutter), 50vw - var(--wrap) / 2) + 8.2rem); }
 .menu p { padding: 6px 12px 2px; font-size: .94rem; font-weight: 700; color: var(--soft); }
 .menu ul + p { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--hair); }
-.menu a { display: flex; align-items: center; min-height: 44px; padding: 4px 12px; border-radius: 14px; color: var(--ink); font-weight: 700; text-decoration: none; }
-.menu a:hover { background: var(--tint); }
-.menu a[aria-current] { background: var(--tint); color: var(--primary-text); }
+.menu a { display: flex; align-items: center; min-height: 44px; padding: 4px 12px; border-radius: var(--r-btn); color: var(--ink); font-weight: 700; text-decoration: none; }
+.menu a:hover { background: var(--hover); }
+.menu a[aria-current] { background: var(--fill-iris); color: var(--primary-text); }
 @supports not selector(:popover-open) { .menu-btn, .menu-stages { display: none; } .menu-site { position: static; width: auto; margin: 0 var(--gutter); } }
 @media (min-width: 940px) { .top-nav { display: flex; } .menu-all, .menu-site { display: none; } }
 @media (max-width: 939px) { .menu-stages { display: none; } }
@@ -108,10 +124,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .ring { position: absolute; inset: 0 0 auto; aspect-ratio: 1000 / 520; }
 .arc { display: block; width: 100%; height: 100%; }
 .arc path { fill: none; stroke-linecap: round; }
-.arc-band { stroke-width: 26; opacity: .72; }
-.arc-dots { stroke: var(--card); stroke-width: 3; stroke-dasharray: 1 15; }
-.g1 { stop-color: var(--arc-1); } .g2 { stop-color: var(--arc-2); } .g3 { stop-color: var(--arc-3); } .g4 { stop-color: var(--arc-4); } .g5 { stop-color: var(--arc-5); }
-.node { position: absolute; display: grid; place-items: center; width: 14%; aspect-ratio: 1; padding: 1.6%; border: 5px solid var(--card); border-radius: 50%; transform: translate(-50%, -50%); }
+.arc-band { stroke-width: 12; }
+.g1 { stop-color: var(--arc-iris); } .g2 { stop-color: var(--arc-sky); } .g3 { stop-color: var(--arc-mint); } .g4 { stop-color: var(--arc-peach); } .g5 { stop-color: var(--arc-rose); }
+.node { position: absolute; display: grid; place-items: center; width: 14%; aspect-ratio: 1; padding: 1.6%; border: 2px solid var(--box-edge); border-radius: 50%; background: var(--card); transform: translate(-50%, -50%); }
 .node svg, .stage-art svg, .bigart svg { display: block; width: 100%; height: auto; }
 .n1 { left: 8.4%; top: 94%; } .n2 { left: 16.1%; top: 47.2%; } .n3 { left: 50%; top: 15.4%; } .n4 { left: 83.9%; top: 47.2%; } .n5 { left: 91.6%; top: 94%; }
 /* the phone fades out at its foot: the arc is the picture, the screen its middle */
@@ -122,7 +137,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .hero .fine { margin-top: 20px; }
 @media (max-width: 760px) {
   .stagearc { aspect-ratio: 350 / 372; margin-top: 40px; }
-  .node { width: 17%; border-width: 3px; }
+  .node { width: 17%; }
   .mid { top: 14%; padding: 4px 18px 0; }
   .mid .phone { width: min(172px, 48vw); padding: 5px; border-radius: 30px; }
   .mid .phone img { border-radius: 26px; }
@@ -130,18 +145,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 }
 
 /* ---- a phone with a real screenshot ---- */
-.phone { width: min(270px, 66vw); padding: 8px; border-radius: 44px; background: var(--card); border: 1px solid var(--edge); box-shadow: 0 34px 60px -36px color-mix(in srgb, var(--primary) 55%, transparent), var(--sh-lift); }
+.phone { width: min(270px, 66vw); padding: 8px; border-radius: 44px; background: var(--card); border: 1px solid var(--box-edge); }
 .phone img { display: block; width: 100%; height: auto; border-radius: 36px; background: var(--paper); }
 
-/* ---- bands ---- */
-.band { padding: clamp(36px, 5vw, 60px) 0; }
+/* the page that isn't there */
 .lone { min-height: 52vh; display: grid; align-items: center; }
 .lone h1 { margin-bottom: 18px; }
+.lone .cta { margin-top: 24px; }
 
-/* ---- design A, "Reading Room": text first, on hairlines. A section is its heading at the left, its matter at the right ---- */
-.asec { display: grid; gap: 22px 56px; padding-top: clamp(20px, 3vw, 40px); padding-bottom: clamp(44px, 6vw, 80px); }
-.asec::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--rule); }
-.asec h2, .alib h2, .body h2, .ahead h1 { font-weight: 500; }
+/* ---- a section is its heading at the left, its matter at the right ---- */
+.asec { display: grid; gap: 22px 56px; }
 .lab h2 { margin-bottom: 14px; font-size: clamp(1.8rem, 1.5rem + 1vw, 2.15rem); }
 .lab p { max-width: 24em; color: var(--soft); }
 .lab p strong { color: var(--ink); }
@@ -151,21 +164,20 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 /* the five stages as an index; each row's drawing sits on its own stage's colours */
 .stage { border-bottom: 1px solid var(--hair); }
 .stage a { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 14px 0; color: var(--ink); text-decoration: none; }
-.stage-art { padding: 8px 12px; border: 1px solid var(--s-edge); border-radius: 20px; }
+.stage-art { padding: 8px 12px; border-radius: 10px; background: var(--stage-fill); }
 .stage h3 { font-size: clamp(1.35rem, 1.05rem + 1.4vw, 2rem); font-weight: 500; }
 .stage-sub { color: var(--soft); }
 .stage a:hover h3, .tlist a:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-@media (max-width: 700px) { .stage a { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 14px; } .stage-art { padding: 6px 8px; border-radius: 16px; } .stage-sub { font-size: 1rem; line-height: 1.4; } }
+@media (max-width: 700px) { .stage a { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 14px; } .stage-art { padding: 6px 8px; } .stage-sub { font-size: 1rem; line-height: 1.4; } }
 @media (max-width: 15em) { .stage a { grid-template-columns: minmax(0, 1fr) auto; } .stage .stage-art { display: none; } }
 /* the privacy band: the four promises, one after another, in two inks */
-.apriv { padding: clamp(48px, 6vw, 80px) 0 clamp(38px, 5vw, 68px); }
 .apriv h2 { font: 700 1rem/1.3 var(--ff-body); letter-spacing: 0; color: var(--primary-text); }
 .say { max-width: 54rem; margin: 14px 0 18px; font: 500 clamp(1.75rem, 1.1rem + 2.9vw, 3.1rem)/1.18 var(--ff-display); letter-spacing: -.018em; }
 .say .vow-fact { color: var(--primary-text); }
 .acts { display: flex; flex-wrap: wrap; gap: 0 28px; }
 /* one topic opened, and a list of others */
-.alib { display: grid; gap: 28px 64px; padding-top: clamp(44px, 6vw, 84px); padding-bottom: clamp(44px, 6vw, 84px); }
-.feat { padding: clamp(24px, 3.4vw, 42px); border: 1px solid var(--s-edge); border-radius: var(--r-big); box-shadow: var(--s-shadow); }
+.alib { display: grid; gap: 28px 64px; }
+.feat { padding: clamp(24px, 3.4vw, 42px); border: 1px solid transparent; border-radius: var(--r-big); background: var(--fill-rose); }
 .feat h2 { margin-bottom: 8px; font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem); }
 .feat .lead { margin-bottom: 18px; }
 .feat p + p { margin-top: 12px; }
@@ -188,7 +200,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .sourcing .go { margin-top: 8px; }
 
 /* ---- reading pages (design A): a tall title, a contents list beside the text ---- */
-.ahead { display: grid; gap: 26px 56px; align-items: center; padding-top: clamp(20px, 3.4vw, 46px); padding-bottom: clamp(26px, 4vw, 50px); }
+.ahead { display: grid; gap: 26px 56px; align-items: center; }
 .ahead h1 { font-size: clamp(2.35rem, 1.5rem + 4vw, 4.6rem); line-height: 1.04; letter-spacing: -.024em; }
 .ahead .lead { margin-top: 14px; }
 .ahead .lead + .lead { margin-top: 6px; }
@@ -202,28 +214,31 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 /* the way to "When to see a clinician", at the top of every topic */
 .ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 14px; font-weight: 700; }
 .ask a { display: inline-flex; align-items: center; min-height: 44px; }
-.bigart { padding: 30px 36px; border: 1px solid var(--s-edge); border-radius: var(--r-big); }
-@media (min-width: 900px) { .ahead:not(.topic) { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); } .ahead:not(:has(.bigart)) { grid-template-columns: minmax(0, 1fr); } }
+.bigart { padding: 30px 36px; border: 1px solid transparent; border-radius: var(--r-big); background: var(--card); }
+@media (min-width: 900px) { .ahead:has(.bigart) { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); } .ahead:has(.rail) { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); } }
 @media (max-width: 899px) { .bigart { max-width: 300px; padding: 18px 24px; } }
-.read { position: relative; display: grid; gap: 30px 72px; padding-top: clamp(22px, 3.4vw, 42px); padding-bottom: clamp(30px, 5vw, 64px); }
-.read::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--rule); }
+.read, .sec { display: grid; gap: 30px 64px; }
+.band:has(> .read), .doc > .band:not(.head) { padding: clamp(36px, 4.6vw, 64px) 0; }
 .rail { min-width: 0; }
 .rail-h { margin-bottom: 6px; font-weight: 700; }
 .rail nav a { display: flex; align-items: center; min-height: 44px; padding: 4px 0 4px 16px; border-left: 3px solid var(--hair); color: var(--ink); font-weight: 600; text-decoration: none; }
 .rail nav a:hover { border-color: var(--primary); text-decoration: underline; }
 .railnote { margin-top: 28px; }
-.track { margin-top: 26px; padding: 20px; border: 1px solid var(--s-edge); border-radius: var(--r-card); box-shadow: var(--s-shadow); }
+.track { margin-top: 26px; padding: 20px; border: 1px solid transparent; border-radius: var(--r-card); background: var(--fill-iris); }
 .track-h { margin-bottom: 12px; font: 600 1.22rem/1.25 var(--ff-display); }
-.track .cta .soon:nth-child(n) { min-height: 0; padding: 0; border-color: transparent; background: none; box-shadow: none; line-height: 1.4; }
+.track .soon { min-height: 0; padding: 0; border-color: transparent; background: none; line-height: 1.4; }
 .body { min-width: 0; }
-.body > section { padding-bottom: clamp(38px, 5vw, 62px); }
-.body h2 { margin-bottom: 16px; font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.25rem); }
-.body > section > p { max-width: 38em; font-size: 1.12rem; line-height: 1.65; }
-.body > section > p + p { margin-top: 16px; }
-.body > section > p.fine, .body > section > .fine { max-width: 44em; margin-top: 16px; font-size: .98rem; line-height: 1.5; }
-.body > section > .open, .open { font: 500 clamp(1.3rem, 1.15rem + .8vw, 1.58rem)/1.4 var(--ff-display); letter-spacing: -.01em; }
+.body > section { padding-bottom: clamp(44px, 5.4vw, 68px); }
+.body > section:last-child { padding-bottom: 0; }
+.body h2, .sec > h2 { margin-bottom: 16px; font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.25rem); }
+:is(.body > section, .text) > p { max-width: 38em; font-size: 1.12rem; line-height: 1.65; }
+:is(.body > section, .text) > p + p { margin-top: 16px; }
+:is(.body > section, .text) > .fine { max-width: 44em; margin-top: 16px; font-size: .98rem; line-height: 1.5; }
+:is(.body > section, .text) > .open, .open { font: 500 clamp(1.3rem, 1.15rem + .8vw, 1.58rem)/1.4 var(--ff-display); letter-spacing: -.01em; }
 .fine a { font-weight: 700; }
+.sec > h2 { font-size: clamp(1.6rem, 1.4rem + .8vw, 1.9rem); }
 .tgroup + .tgroup, .tgroup + .go { margin-top: 26px; }
+.tgroup + .more { margin-top: 16px; }
 .tgroup h3 { font: 700 1rem/1.4 var(--ff-body); letter-spacing: 0; color: var(--primary-text); }
 .keep { border-top: 1px solid var(--hair); }
 .keep li { padding: 14px 0; border-bottom: 1px solid var(--hair); font: 500 1.22rem/1.42 var(--ff-display); }
@@ -233,13 +248,15 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .helps p { flex: 1 1 100%; max-width: 42em; }
 .labels li { justify-content: flex-start; }
 .labels p { flex: 1 1 16em; }
-.ev { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font: 700 .9rem/1.35 var(--ff-body); letter-spacing: 0; background: var(--ev-comfort-bg); color: var(--ev-comfort-ink); }
+.ev { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 6px; font: 700 .9rem/1.35 var(--ff-body); letter-spacing: 0; background: var(--ev-comfort-bg); color: var(--ev-comfort-ink); }
 .ev-mixed { background: var(--ev-mixed-bg); color: var(--ev-mixed-ink); }
+.ev-strong { background: var(--fill-mint); color: var(--good); }
+.ev-clinical { background: var(--fill-iris); color: var(--primary-text); }
 .steps { display: grid; gap: 0; counter-reset: step; border-top: 1px solid var(--hair); }
 .steps li { position: relative; padding: 16px 0 16px 52px; border-bottom: 1px solid var(--hair); counter-increment: step; }
 .steps li::before { content: counter(step); position: absolute; left: 2px; top: 12px; font: 500 1.9rem/1.2 var(--ff-display); color: var(--primary-text); }
-/* when to see a clinician: always open, every line of it, in a card of its own */
-.body > section.see { margin-bottom: clamp(38px, 5vw, 62px); padding: clamp(20px, 3vw, 32px); border: 2px solid var(--see-edge); border-radius: var(--r-card); background: var(--card); }
+/* when to see a clinician: always open, every line of it, in the one box on the page with a strong edge */
+.body > section.see { margin-bottom: clamp(44px, 5.4vw, 68px); padding: clamp(20px, 3vw, 32px); border: 2px solid var(--see-edge); border-radius: var(--r-card); background: var(--fill-rose); }
 .see-in { display: grid; gap: 22px 32px; }
 .see h3 { margin-bottom: 6px; font: 700 1.06rem/1.4 var(--ff-body); letter-spacing: 0; }
 .see ul { display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; }
@@ -264,7 +281,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .names li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 13px 0; border-bottom: 1px solid var(--hair); }
 .names b { font: 500 1.2rem/1.35 var(--ff-display); }
 .names span { color: var(--soft); }
-.body > section.src, .body > section.pv { margin-bottom: clamp(38px, 5vw, 62px); padding: clamp(22px, 3.2vw, 38px); border: 1px solid var(--s-edge); border-radius: var(--r-big); box-shadow: var(--s-shadow); }
+.body > section.src, .body > section.pv { margin-bottom: clamp(44px, 5.4vw, 68px); padding: clamp(22px, 3.2vw, 38px); border: 1px solid transparent; border-radius: var(--r-big); background: var(--fill-peach); }
+.body > section.pv { background: var(--fill-sky); }
+.body > section:is(.src, .pv):last-child { margin-bottom: 0; }
 .src h2 { margin-bottom: 8px; }
 .src ol { display: grid; gap: 14px 36px; margin: 16px 0; }
 .src li { min-width: 0; line-height: 1.4; }
@@ -274,21 +293,18 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .src li b + span { margin-top: 6px; }
 @media (min-width: 760px) { .src ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* the contents list sits beside the text and stays in view; on a small screen it comes first, two links a row */
-@media (min-width: 900px) { .read { grid-template-columns: minmax(0, min(13.75rem, 32%)) minmax(0, 1fr); } .rail { position: sticky; top: 24px; align-self: start; } }
+@media (min-width: 900px) { .read, .sec { grid-template-columns: minmax(0, min(15rem, 32%)) minmax(0, 1fr); } .rail { position: sticky; top: 24px; align-self: start; } }
 @media (max-width: 899px) { .rail nav ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.5em, 100%), 1fr)); gap: 0 18px; } .rail .railnote, .rail .track { display: none; } }
 
 /* ---- design B sections: Products, Pricing, Questions ---- */
-.bsec { padding-top: clamp(26px, 3.6vw, 44px); padding-bottom: clamp(26px, 3.6vw, 44px); }
-.bsec > h2 { margin-bottom: 20px; }
+.bsec > h2 { margin-bottom: 26px; }
 .bsec > .go { margin-top: 10px; }
-.bhead { padding-top: clamp(20px, 3.4vw, 46px); padding-bottom: clamp(26px, 4vw, 48px); }
 .bhead h1 { font-size: clamp(2.35rem, 1.5rem + 3.4vw, 4.2rem); font-weight: 500; }
 .bhead .lead { margin-top: 12px; }
-.qgroup { margin-top: 34px; }
-.qgroup h2 { margin-bottom: 14px; font-size: 1.6rem; }
 .prods { display: grid; gap: 18px; }
-.prod { overflow: hidden; border: 1px solid var(--s-edge); border-radius: var(--r-card); box-shadow: var(--s-shadow); }
-.pic { display: grid; place-items: center; min-height: 120px; }
+.prod { overflow: hidden; border: 1px solid var(--box-edge); border-radius: var(--r-card); background: var(--card); }
+.pic { display: grid; place-items: center; min-height: 120px; background: var(--pic-peach); color: var(--peach-deep); }
+.p-period-underwear .pic { background: var(--pic-iris); color: var(--iris-deep); }
 .pic span { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--card); }
 .pic svg { width: 38px; height: 38px; }
 .pt { padding: 20px 22px 22px; }
@@ -303,20 +319,21 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 @media (min-width: 760px) { .prods { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pic { min-height: 150px; } }
 
 /* ---- pricing: three plans in a row, and what Pro adds under them ---- */
-.pricing { display: grid; gap: 14px; margin-top: 20px; }
+.pricing { display: grid; gap: 14px; }
 .plans { display: grid; gap: 14px; }
-.plan { position: relative; display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: var(--r-card); border: 1px solid var(--edge); background: var(--card); box-shadow: var(--sh-card); }
-.plan-best { border: 2px solid var(--primary); padding: 19px 19px 17px; }
-.plan-badge { position: absolute; top: -13px; left: 18px; padding: 4px 12px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font: 700 .84rem/1.2 var(--ff-body); }
+.plan { position: relative; display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: var(--r-card); border: 1px solid transparent; background: var(--fill-peach); }
+.plans > .plan:nth-child(3) { background: var(--fill-iris); }
+.plans > .plan-best { background: var(--card); border: 2px solid var(--primary); padding: 19px 19px 17px; }
+.plan-badge { position: absolute; top: -13px; left: 18px; padding: 4px 12px; border-radius: 6px; background: var(--primary); color: var(--on-primary); font: 700 .84rem/1.2 var(--ff-body); }
 .plan h2, .plan h3 { font: 600 1.05rem/1.3 var(--ff-display); letter-spacing: 0; color: var(--soft); }
 .plan-price { margin-top: 2px; font-size: 1.7rem; line-height: 1.15; }
 .plan-note { margin-top: 4px; color: var(--soft); }
 .plan-terms { margin-top: 0; padding-top: 12px; font-size: .96rem; line-height: 1.45; color: var(--soft); }
-.pro { padding: 20px; border-radius: var(--r-card); border: 1px solid var(--tint-edge); background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, var(--card)) 0, color-mix(in srgb, var(--accent) 7%, var(--card)) 100%); }
+.pro { padding: 22px 20px; border-radius: var(--r-card); border: 1px solid transparent; background: var(--fill-rose); }
 .pro > h2, .pro > h3 { font: 600 1.3rem/1.2 var(--ff-display); letter-spacing: -.01em; }
 .pro-list { display: grid; gap: 10px; margin-top: 12px; }
 .pro-list li { display: flex; gap: 12px; align-items: center; font-weight: 700; line-height: 1.3; }
-.pro-list .chip-ico { width: 36px; height: 36px; background: var(--card); }
+.pro-list .chip-ico { width: 36px; height: 36px; border-radius: 9px; }
 .pro-list .chip-ico svg { width: 18px; height: 18px; }
 .pro-full .pro-list { gap: 20px 28px; }
 .pro-full .pro-list li { align-items: flex-start; font-weight: 400; }
@@ -326,37 +343,34 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 @media (min-width: 700px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 620px) { .pro-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .pro-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pro-full .pro-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.after { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--s-edge); border-radius: var(--r-card); }
-.after h2 { margin-bottom: 10px; font-size: 1.6rem; }
 .after p { max-width: 46em; }
 .after p + p { margin-top: 10px; }
-.after + .cta { margin-top: 24px; }
+.after .cta { margin-top: 24px; }
 
 /* ---- clinics and employers: one line ---- */
-.orgs { padding: 16px 20px; border: 1px solid var(--tint-edge); border-radius: var(--r-card); background: var(--card); line-height: 1.5; }
+.orgs { padding: 16px 20px; border: 1px solid transparent; border-radius: var(--r-card); background: var(--fill-sky); line-height: 1.5; }
 
 /* ---- the close: the headline again and the two stores (design A) ---- */
-.close { margin-top: clamp(20px, 3vw, 40px); padding: clamp(44px, 5vw, 70px) 0 clamp(30px, 4vw, 56px); border-top: 1px solid var(--hair); }
+.close { padding: clamp(56px, 6vw, 84px) 0; }
 .close .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 28px; }
-.close h2 { max-width: 11em; font-weight: 500; }
+.close h2 { max-width: 11em; }
 /* the launch-list form, only in a build that turns it on (site/pages/home.mjs launchList): a card under the store lines */
-.launch { width: 100%; max-width: 34em; margin-top: 6px; padding: 18px 20px 14px; border: 1px solid var(--tint-edge); border-radius: var(--r-card); background: var(--card); text-align: left; }
+.launch { width: 100%; max-width: 34em; margin-top: 6px; padding: 18px 20px 14px; border: 1px solid var(--box-edge); border-radius: var(--r-card); background: var(--card); text-align: left; }
 .launch label { display: block; margin-bottom: 8px; font-weight: 700; }
 .launch-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.launch input { flex: 1 1 13em; width: 0; min-width: 0; min-height: 50px; padding: 0 18px; border: 1px solid var(--soft); border-radius: 999px; background: var(--card); color: var(--ink); font: 400 1.02rem/1.2 var(--ff-body); }
+.launch input { flex: 1 1 13em; width: 0; min-width: 0; min-height: 50px; padding: 0 18px; border: 1px solid var(--soft); border-radius: var(--r-btn); background: var(--card); color: var(--ink); font: 400 1.02rem/1.2 var(--ff-body); }
 .launch .btn { flex: 0 1 auto; }
 .launch .fine { margin: 10px 0 0; }
 .launch-hp, .launch-hp[hidden] { display: none; }
 input:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 
 /* ---- questions ---- */
-.qs { margin-top: 8px; }
-/* each question is a card of its own, its chevron on a round chip (padded out to 38px) */
-.q { margin-bottom: 10px; padding: 3px 12px 3px 18px; border: 1px solid var(--tint-edge); border-radius: 20px; background: var(--card); }
+/* each question is a white card of its own, its chevron on a round tint (padded out to 38px) */
+.q { margin-bottom: 10px; padding: 3px 12px 3px 18px; border: 1px solid var(--box-edge); border-radius: var(--r-btn); background: var(--card); }
 .q summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 8px 0; cursor: pointer; list-style: none; }
 .q summary::-webkit-details-marker { display: none; }
 .q summary h3 { font-size: 1.12rem; }
-.q summary svg { flex: none; box-sizing: content-box; padding: 8px; border-radius: 50%; background: var(--tint); color: var(--primary); }
+.q summary svg { flex: none; box-sizing: content-box; padding: 8px; border-radius: 50%; background: var(--fill-iris); color: var(--primary-text); }
 .q[open] summary svg { transform: rotate(180deg); }
 .q-body { padding: 0 0 16px; max-width: 42em; }
 .q-body p + p { margin-top: 6px; }
@@ -365,20 +379,20 @@ input:focus-visible, button:focus-visible { outline: 3px solid var(--primary); o
 }
 
 /* ---- pages of plain reading (support, delete your account) ---- */
-.doc { padding: clamp(28px, 5vw, 56px) 0 clamp(56px, 8vw, 96px); }
-.doc h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); margin-bottom: 18px; }
-.doc h2 { font-size: clamp(1.4rem, 1.2rem + .9vw, 1.75rem); margin: 44px 0 12px; }
+.doc h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); }
+.doc h2 { font-size: clamp(1.4rem, 1.2rem + .9vw, 1.75rem); margin: 40px 0 12px; padding-top: 36px; border-top: 1px solid var(--hair); }
+.doc h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .doc h3 { font: 700 1.14rem/1.3 var(--ff-body); letter-spacing: 0; margin: 22px 0 6px; }
 .doc p, .doc li { max-width: 42em; }
 .doc p + p, .doc ul + p, .doc ol + p, .doc p + ul, .doc p + ol { margin-top: 12px; }
 .doc ul.bul, .doc ol.num { padding-left: 1.3em; display: grid; gap: 8px; }
 .doc ul.bul { list-style: disc; }
 .doc ol.num { list-style: decimal; }
-.doc .note { margin: 22px 0; padding: 18px 22px; border-radius: var(--r-card); border: 1px solid var(--tint-edge); background: var(--tint); }
-.doc .lead { margin-bottom: 8px; }
+.doc .note { margin: 22px 0; padding: 18px 22px; border-radius: var(--r-card); border: 2px solid var(--see-edge); background: var(--fill-rose); }
+.doc .lead { margin-top: 14px; }
 
 /* ---- footer: the site map, then the policies ---- */
-.foot { margin-top: 0; padding: 34px 0 32px; border-top: 1px solid var(--edge); font-size: .98rem; }
+.foot { padding: 40px 0 32px; background: var(--band-foot); font-size: .98rem; }
 .foot-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); gap: 18px 28px; }
 .foot-brand, .foot-legal, .foot-draft, .foot-copy { grid-column: 1 / -1; }
 .foot-brand p { margin-top: 4px; color: var(--soft); max-width: 26em; }
@@ -395,7 +409,7 @@ input:focus-visible, button:focus-visible { outline: 3px solid var(--primary); o
 /* ---- the privacy notice: a slim card that stays at the bottom of the window. It is the last thing in the page and
    sticks (not fixed), so at the end of the page it rests under the footer and never covers anything there; nothing
    animates. While it shows, a link or button that takes focus is scrolled clear of it. ---- */
-.notice { position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; width: calc(100% - 24px); max-width: 780px; margin: 0 auto 12px; padding: 8px 10px 8px 20px; border: 1px solid var(--tint-edge); border-radius: var(--r-card); background: var(--card); box-shadow: var(--sh-lift); font-size: .98rem; line-height: 1.4; }
+.notice { position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; width: calc(100% - 24px); max-width: 780px; margin: 0 auto 12px; padding: 8px 10px 8px 20px; border: 1px solid var(--box-edge); border-radius: var(--r-card); background: var(--card); box-shadow: var(--sh-lift); font-size: .98rem; line-height: 1.4; }
 .notice[hidden] { display: none; }
 .notice p { flex: 1 1 15em; padding: 6px 0; }
 .notice-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-left: auto; }
@@ -406,269 +420,39 @@ html:has(.notice:not([hidden])) { scroll-padding-bottom: 11rem; }
 /* a small or much-enlarged window: the notice would take too much of it, so it rests at the end of the page instead */
 @media (max-height: 30em), (max-width: 17em) { .notice { position: static; } html:has(.notice:not([hidden])) { scroll-padding-bottom: 0; } }
 
+/* ---- the two schemes. By day the icon tiles are deep, at night pastel ---- */
+:root {
+  --dot-1: var(--sky-deep); --dot-2: var(--rose-deep);
+}
+
+/* At night the bands are the same hues, deep and flat, in the same order (site/build/tokens.mjs siteDark), so the page is
+   never one colour. The words on them are light. Every box keeps its light surface: the app's light tokens come back inside
+   it (--day-*), so its text stays dark on light. e2e/site-axe.spec.mjs measures every line. */
+@media (prefers-color-scheme: dark) {
+  .soon, .phone, .node, .stage-art, .bigart, .feat, .track, .see, .src, .pv, .prod, .menu, .menu-all, .ev, .plan, .pro, .orgs, .launch, .q, .notice, .doc .note, .skip {
+    color-scheme: light;
+    --ink: var(--day-ink); --soft: var(--day-soft); --line: var(--day-line); --edge: var(--day-edge); --paper: var(--day-paper);
+    --primary: var(--day-primary); --accent: var(--day-accent); --on-primary: var(--card); --brand: var(--day-primary);
+    --primary-text: color-mix(in srgb, var(--primary) 74%, var(--ink)); --accent-text: color-mix(in srgb, var(--accent) 74%, var(--ink));
+    --hair: color-mix(in srgb, var(--ink) 20%, transparent); --hover: color-mix(in srgb, var(--primary) 9%, transparent);
+    color: var(--ink);
+  }
+  /* a stage's drawing in its own deep colours, on its own light tile */
+  .node, .stage-art, .bigart { --primary: var(--stage-p); --accent: var(--stage-a); }
+  .slogan, .brand-sub { color: var(--accent-text); }
+  /* these two are boxes that take focus themselves, so the outline is drawn on the band outside them */
+  .skip:focus-visible, .menu-all:focus-visible { outline-color: var(--card); }
+  .phone img { background: var(--night); }
+  /* the evidence labels sit on the band itself: light chips, dark words */
+  .ev { background: var(--card); color: var(--ink); }
+  .ev-mixed { background: var(--fill-peach); } .ev-strong { background: var(--fill-mint); } .ev-clinical { background: var(--fill-iris); }
+  .pt .ev { background: var(--fill-iris); }
+}
+
+/* The only motion: a colour under the pointer, a chevron that turns, a smooth jump to a heading; and none of it for a
+   visitor who asks for less (e2e/site-wcag.spec.mjs). Nothing moves on its own. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .btn, .menu-btn, .top-nav a { transition: background-color .15s ease; }
   .q summary svg { transition: transform .2s ease; }
 }
-
-/* the cards, each in its own hue; --s-* are named in both schemes below */
-.feat { background: linear-gradient(135deg, var(--s-base) 40%, var(--s-rose)); }
-.track { background: linear-gradient(160deg, var(--s-lilac), var(--s-base)); }
-.src { background: linear-gradient(150deg, var(--s-peach), var(--s-base) 46%); }
-.pv { background: linear-gradient(110deg, var(--s-sky), var(--s-lilac) 55%, var(--s-rose)); }
-.prod { background: var(--s-base); }
-.note-p { background: linear-gradient(150deg, var(--s-mint), var(--s-base)); }
-.p-heat-wrap .pic { background: linear-gradient(120deg, var(--s-peach), color-mix(in srgb, var(--arc-4) 45%, var(--card))); }
-.p-period-underwear .pic { background: linear-gradient(120deg, var(--s-lilac), color-mix(in srgb, var(--arc-1) 45%, var(--card))); }
-.pic { color: var(--primary-text); }
-.after { background: linear-gradient(135deg, var(--s-sky), var(--s-base) 60%); }
-
-/* dark-dusk: "Dusk with light cards" (owner, 2026-12-03: "I like the lighter version but make more lively. The darker one
-   is monotone and not inspiring"). The dark scheme is the light scheme at night. The page is a mid-deep, saturated dusk:
-   periwinkle-violet at the top, through violet and plum, to rose-plum at the foot (site/build/tokens.mjs duskStops), with
-   a sky-blue haze in one top corner and a rose one behind the phone. Every box on it is a LIGHT card in the app's own
-   pastels (sky, periwinkle, lavender, blush, peach, mint), each life-stage card in its stage's colour. Text on the page is
-   light; inside a card the app's light tokens come back (--day-*), so text there is dark on light. Tokens only, and
-   e2e/site-axe.spec.mjs measures every line for AA against the pixels behind it. */
-@media (prefers-color-scheme: dark) {
-  /* the page: the dusk, top to foot, under hazes of other colours at the same depth (so it is never one hue, and the
-     light text keeps its contrast): rose behind the phone, sky in the top corner and again a third of the way down,
-     rose two thirds down, periwinkle near the foot */
-  body {
-    background:
-      radial-gradient(64vw 640px at 100% 320px, color-mix(in srgb, var(--rose-deep) 62%, transparent) 0, transparent 72%) no-repeat,
-      radial-gradient(72vw 560px at 0 0, color-mix(in srgb, var(--sky-deep) 56%, transparent) 0, transparent 70%) no-repeat,
-      radial-gradient(76vw 820px at 0 36%, color-mix(in srgb, var(--sky-deep) 52%, transparent) 0, transparent 72%) no-repeat,
-      radial-gradient(76vw 820px at 100% 66%, color-mix(in srgb, var(--rose-deep) 58%, transparent) 0, transparent 72%) no-repeat,
-      radial-gradient(76vw 760px at 0 91%, color-mix(in srgb, var(--periwinkle-deep) 52%, transparent) 0, transparent 72%) no-repeat,
-      linear-gradient(180deg, var(--dusk-1) 0, var(--dusk-2) 30%, var(--dusk-3) 64%, var(--dusk-4) 100%) no-repeat,
-      var(--dusk-4);
-  }
-  :root {
-    --hair: color-mix(in srgb, var(--ink) 30%, transparent); --rule: color-mix(in srgb, var(--ink) 62%, transparent);
-    --s-edge: color-mix(in srgb, var(--card) 72%, transparent);
-    --s-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 85%, transparent), 0 2px 5px color-mix(in srgb, var(--night) 16%, transparent), 0 28px 48px -30px color-mix(in srgb, var(--night) 80%, transparent);
-    --s-sky: color-mix(in srgb, var(--sky-pastel) 56%, var(--card)); --s-rose: color-mix(in srgb, var(--rose-pastel) 50%, var(--card)); --s-peach: color-mix(in srgb, var(--apricot-pastel) 54%, var(--card));
-    --s-lilac: color-mix(in srgb, var(--lavender-pastel) 56%, var(--card)); --s-mint: color-mix(in srgb, var(--seafoam-pastel) 52%, var(--card)); --s-base: var(--card);
-    --arc-1: var(--periwinkle-pastel); --arc-2: var(--sky-pastel); --arc-3: var(--seafoam-pastel); --arc-4: var(--apricot-pastel); --arc-5: var(--rose-pastel);
-    --see-edge: var(--rose-pastel);
-  }
-  /* a last warm light behind the closing line */
-  .close { background: radial-gradient(50% 50% at 50% 46%, color-mix(in srgb, var(--rose-pastel) 16%, transparent) 0, transparent 100%) no-repeat; }
-
-  /* a light card: the app's light scheme again, so everything in it is dark on light */
-  .soon, .chip-ico, .phone, .node, .stage-art, .bigart, .feat, .track, .see, .src, .pv, .prod, .after, .menu, .menu-all, .ev, .plan, .pro, .orgs, .launch, .q, .notice, .doc .note, .skip, .btn-quiet {
-    color-scheme: light;
-    --ink: var(--day-ink); --soft: color-mix(in srgb, var(--day-soft) 80%, var(--day-ink)); --line: var(--day-line); --edge: var(--day-edge); --paper: var(--day-paper);
-    --primary: var(--day-primary); --accent: var(--day-accent); --on-primary: var(--card); --brand: var(--day-primary); --press: var(--day-ink);
-    --primary-text: color-mix(in srgb, var(--primary) 82%, var(--ink)); --accent-text: color-mix(in srgb, var(--accent) 82%, var(--ink));
-    --tint: color-mix(in srgb, var(--primary) 8%, var(--card)); --tint-edge: color-mix(in srgb, var(--primary) 18%, var(--edge)); --hair: color-mix(in srgb, var(--line) 55%, transparent);
-    color: var(--ink);
-  }
-  /* depth: a card floats on the dusk, with a lit top edge and a deep shadow under it */
-  .plan, .pro, .orgs, .launch, .q, .notice, .doc .note { border-color: color-mix(in srgb, var(--card) 72%, transparent); }
-  .plan, .pro, .orgs, .launch, .q, .notice, .doc .note { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 85%, transparent), 0 2px 5px color-mix(in srgb, var(--night) 16%, transparent), 0 28px 48px -30px color-mix(in srgb, var(--night) 80%, transparent); }
-
-  /* on the page itself */
-  .slogan, .brand-sub { color: var(--accent-text); }
-  .btn-primary:hover { background: color-mix(in srgb, var(--primary) 88%, var(--press)); }
-  .skip:focus-visible { outline-color: var(--card); }
-
-  /* the hero: two pastel tags, three icon circles in three colours, a warm halo behind the phone */
-  .soon { border-color: color-mix(in srgb, var(--card) 72%, transparent); background: linear-gradient(115deg, var(--card) 30%, color-mix(in srgb, var(--sky-pastel) 46%, var(--card))); box-shadow: 0 14px 26px -18px color-mix(in srgb, var(--night) 80%, transparent); }
-  .cta .soon:nth-child(2) { --primary: var(--rose-deep); background: linear-gradient(115deg, var(--card) 30%, color-mix(in srgb, var(--rose-pastel) 44%, var(--card))); }
-  .chip-ico { background: color-mix(in srgb, var(--periwinkle-pastel) 50%, var(--card)); }
-  .k1 { --primary: var(--rose-deep); background: color-mix(in srgb, var(--rose-pastel) 58%, var(--card)); }
-  .k2 { --primary: var(--sky-deep); background: color-mix(in srgb, var(--sky-pastel) 64%, var(--card)); }
-  .k3 { --primary: var(--apricot-deep); background: color-mix(in srgb, var(--apricot-pastel) 64%, var(--card)); }
-  .k4 { --primary: var(--seafoam-deep); background: color-mix(in srgb, var(--seafoam-pastel) 60%, var(--card)); }
-  /* the arc's five circles and every stage drawing: the stage's own pastel, its drawing in the stage's deep colours */
-  .node, .stage-art, .bigart { --primary: var(--hue-p); --accent: var(--hue-a); background: linear-gradient(160deg, color-mix(in srgb, var(--pastel-p) 58%, var(--card)) 0, var(--card) 56%, color-mix(in srgb, var(--pastel-a) 46%, var(--card)) 100%); }
-  .node { box-shadow: 0 18px 30px -18px color-mix(in srgb, var(--night) 85%, transparent); }
-
-  /* the phones: a light frame round the app's own dark screen, each in its own pastel */
-  .phone { border-color: color-mix(in srgb, var(--card) 72%, transparent); background: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--lavender-pastel) 46%, var(--card))); box-shadow: 0 2px 6px color-mix(in srgb, var(--night) 22%, transparent), 0 38px 60px -34px color-mix(in srgb, var(--night) 90%, transparent); }
-  .phone img { background: var(--night); }
-  .plate:nth-child(4n+1) .phone { background: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--sky-pastel) 60%, var(--card))); }
-  .plate:nth-child(4n+2) .phone { background: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--rose-pastel) 54%, var(--card))); }
-  .plate:nth-child(4n+3) .phone { background: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--apricot-pastel) 60%, var(--card))); }
-  .plate:nth-child(4n) .phone { background: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--seafoam-pastel) 58%, var(--card))); }
-
-  /* the privacy band: sky to rose, thin enough that the white words keep their contrast */
-  .apriv { background: linear-gradient(110deg, color-mix(in srgb, var(--sky-deep) 46%, transparent), color-mix(in srgb, var(--lavender-deep) 34%, transparent) 50%, color-mix(in srgb, var(--rose-deep) 46%, transparent)); }
-  /* evidence labels: a pastel each, dark words */
-  .ev-comfort { background: color-mix(in srgb, var(--lavender-pastel) 30%, var(--card)); }
-  .ev-mixed { background: color-mix(in srgb, var(--apricot-pastel) 62%, var(--card)); }
-  .ev-strong { background: color-mix(in srgb, var(--seafoam-pastel) 62%, var(--card)); }
-  .ev-clinical { background: color-mix(in srgb, var(--periwinkle-pastel) 58%, var(--card)); }
-  .ev { color: var(--day-ink); }
-
-  /* pricing: peach, periwinkle and lavender plans; what Pro adds in mint and sky */
-  .plans > .plan:nth-child(1) { background: linear-gradient(180deg, color-mix(in srgb, var(--apricot-pastel) 58%, var(--card)) 0, var(--card) 74%); }
-  .plan-best { background: linear-gradient(180deg, color-mix(in srgb, var(--periwinkle-pastel) 64%, var(--card)) 0, var(--card) 74%); border-color: var(--card); box-shadow: 0 0 0 3px color-mix(in srgb, var(--periwinkle-pastel) 55%, transparent), 0 2px 5px color-mix(in srgb, var(--night) 16%, transparent), 0 28px 48px -30px color-mix(in srgb, var(--night) 80%, transparent); }
-  .plans > .plan:nth-child(3) { background: linear-gradient(180deg, color-mix(in srgb, var(--lavender-pastel) 62%, var(--card)) 0, var(--card) 74%); }
-  .plan-badge { background: var(--apricot-pastel); color: var(--ink); box-shadow: 0 0 0 2px var(--card); }
-  .pro { background: linear-gradient(135deg, color-mix(in srgb, var(--seafoam-pastel) 58%, var(--card)) 0, color-mix(in srgb, var(--sky-pastel) 46%, var(--card)) 100%); }
-
-  /* clinics and employers: a peach card; each question: a white one */
-  .orgs { background: linear-gradient(115deg, color-mix(in srgb, var(--apricot-pastel) 50%, var(--card)) 0, var(--card) 72%); }
-  /* the launch list: a periwinkle card */
-  .launch { background: linear-gradient(115deg, color-mix(in srgb, var(--periwinkle-pastel) 50%, var(--card)) 0, var(--card) 72%); }
-  /* its chevron sits on a pastel dot, a different one on each */
-  .q summary svg { background: color-mix(in srgb, var(--dot, var(--periwinkle-pastel)) 58%, var(--card)); }
-  .q:nth-child(6n+1) summary svg { --primary: var(--sky-deep); --dot: var(--sky-pastel); }
-  .q:nth-child(6n+2) summary svg { --primary: var(--rose-deep); --dot: var(--rose-pastel); }
-  .q:nth-child(6n+3) summary svg { --primary: var(--apricot-deep); --dot: var(--apricot-pastel); }
-  .q:nth-child(6n+4) summary svg { --primary: var(--seafoam-deep); --dot: var(--seafoam-pastel); }
-  .q:nth-child(6n+5) summary svg { --primary: var(--lavender-deep); --dot: var(--lavender-pastel); }
-  .q:nth-child(6n) summary svg { --primary: var(--periwinkle-deep); --dot: var(--periwinkle-pastel); }
-  .doc .note { background: linear-gradient(135deg, color-mix(in srgb, var(--sky-pastel) 50%, var(--card)) 0, var(--card) 72%); }
-  /* the footer: the dusk a shade deeper, down to the end of the page (the shadow carries it under the resting notice) */
-  .foot { --veil: color-mix(in srgb, var(--night) 26%, transparent); background: var(--veil); box-shadow: 0 240px 0 var(--veil); }
-  .notice { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card) 85%, transparent), 0 2px 6px color-mix(in srgb, var(--night) 30%, transparent), 0 18px 40px -14px color-mix(in srgb, var(--night) 85%, transparent); }
-}
-
-/* ---- design/light-glow: the light scheme, "Pastel glow with motion" (owner, 2026-12-03: "I like the lighter version but
-   make more lively"; she loved pastel wellness screens where lavender, sky, blush and peach melt into each other, and the
-   app's gradient styles were made from them). Tokens only, and the app's own LIGHT values (site/build/tokens.mjs siteLight,
-   from constants.js STYLE_SKINS aura / sky / blush / mint / sunset, beside the Soft palette):
-     the page    a pastel mesh of the gradient styles' washes (--glow-*) on the white card colour, repeating down the page
-     the boxes   frosted white glass above it, each casting a soft glow of its own colour; a life stage wears its own
-     the chips   the styles' gradient icon circles (--ico-0 … --ico-4), one hue after another
-     motion      in the block after this one, and only without prefers-reduced-motion; everything here is still
-   Text keeps the Soft ink; quiet and coloured text lean toward it (site-axe measures every line against the real pixels). */
-@media (prefers-color-scheme: light) {
-  :root {
-    --primary-text: color-mix(in srgb, var(--primary) 74%, var(--ink));
-    --accent-text: color-mix(in srgb, var(--accent) 74%, var(--ink));
-    /* white glass, in three weights, and its bright rim */
-    --glass-thin: color-mix(in srgb, var(--card) 52%, transparent);
-    --glass: color-mix(in srgb, var(--card) 76%, transparent);
-    --glass-thick: color-mix(in srgb, var(--card) 86%, transparent);
-    --glass-edge: color-mix(in srgb, var(--card) 92%, transparent);
-    /* one pool of the mesh is --mesh-r tall; six of them, left and right in turn, make one repeat of the page's pattern */
-    --mesh-r: clamp(250px, 36vw, 540px);
-    --mesh-t: calc(var(--mesh-r) * 5.4);
-    /* the cards' surfaces, by hue (the dark scheme names its own) */
-    --s-edge: var(--glass-edge); --s-shadow: var(--sh-glow); --s-base: var(--glass-thick);
-    --s-sky: var(--pastel-sky); --s-rose: var(--pastel-blush); --s-peach: var(--pastel-peach); --s-lilac: var(--pastel-lilac); --s-mint: color-mix(in srgb, var(--lit-mint) 28%, var(--card));
-    --arc-1: var(--lit-iris); --arc-2: var(--lit-sky); --arc-3: var(--lit-mint); --arc-4: var(--lit-sun); --arc-5: var(--lit-rose);
-    --see-edge: color-mix(in srgb, var(--accent) 45%, var(--card));
-  }
-  /* the mesh: lavender, sky, blush, peach, mint and lilac pools over a slow wash of peach, mist, periwinkle and honey. Each
-     pool is one layer, whole inside its own tile and set down the page by its position, so the pattern repeats with no seam
-     on a page of any length */
-  body {
-    background-color: var(--card);
-    background-image:
-      radial-gradient(ellipse 58% var(--mesh-r) at 0% 50%, var(--glow-iris), transparent),
-      radial-gradient(ellipse 54% var(--mesh-r) at 100% 50%, var(--glow-sky), transparent),
-      radial-gradient(ellipse 56% var(--mesh-r) at 14% 50%, var(--glow-blush), transparent),
-      radial-gradient(ellipse 54% var(--mesh-r) at 96% 50%, var(--glow-peach), transparent),
-      radial-gradient(ellipse 56% var(--mesh-r) at 4% 50%, color-mix(in srgb, var(--glow-mint) 82%, transparent), transparent),
-      radial-gradient(ellipse 54% var(--mesh-r) at 90% 50%, var(--glow-lilac), transparent),
-      linear-gradient(180deg, color-mix(in srgb, var(--glow-peach) 42%, transparent) 0, color-mix(in srgb, var(--glow-mist) 34%, transparent) 25%, color-mix(in srgb, var(--glow-peri) 60%, transparent) 50%, color-mix(in srgb, var(--glow-honey) 40%, transparent) 75%, color-mix(in srgb, var(--glow-peach) 42%, transparent) 100%);
-    background-size: 100% var(--mesh-t);
-    background-repeat: repeat-y;
-    background-position: 0 calc(var(--mesh-t) * -.5), 0 calc(var(--mesh-t) * -.333), 0 calc(var(--mesh-t) * -.167), 0 0, 0 calc(var(--mesh-t) * .167), 0 calc(var(--mesh-t) * .333), 0 0;
-  }
-  /* long reading sits on a white veil over the mesh */
-  .room main { background: linear-gradient(transparent, color-mix(in srgb, var(--card) 46%, transparent) 200px calc(100% - 200px), transparent); }
-  .btn-primary { background: linear-gradient(120deg, var(--primary), var(--hue-iris)); box-shadow: 0 10px 22px -10px var(--hue-iris); }
-  .btn-primary:hover { background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 86%, var(--ink)), color-mix(in srgb, var(--hue-iris) 86%, var(--ink))); }
-  .btn-quiet { background: var(--glass); border-color: var(--glass-edge); }
-  .btn-quiet:hover, .top-nav a:hover, .top-nav .menu-btn:hover { background: var(--card); }
-  /* the section links rest on one pill of glass */
-  .top-nav { border-radius: 999px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--sh-glow); }
-
-  /* the icon chips: the gradient styles' icon circles, a different hue for each neighbour */
-  .chip-ico, .pro-list .chip-ico { background: var(--ico-0); color: var(--ico-ink); box-shadow: var(--sh-ico); }
-  .k1, .pro-list .k1 { background: var(--ico-1); } .k2, .pro-list .k2 { background: var(--ico-2); } .k3, .pro-list .k3 { background: var(--ico-3); } .k4, .pro-list .k4 { background: var(--ico-4); }
-  .menu-all { background: var(--glass-thick); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
-  .menu { border-color: var(--glass-edge); }
-
-  /* a glass box casts a glow of its own colour (--cast) beneath it, on top of the gradient styles' own card shadow; --lift is
-     how far it falls (the motion block raises it under the pointer) */
-  .phone, .plan, .pro { border-color: var(--glass-edge); box-shadow: 0 var(--lift, 24px) calc(var(--lift, 24px) + 14px) -24px var(--cast), var(--sh-glow); }
-
-  /* the hero: two pools of colour behind the words, and the arc in all five */
-  .hero { position: relative; isolation: isolate; }
-  .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; aspect-ratio: 1; border-radius: 50%; pointer-events: none; }
-  .hero::before { width: min(520px, 96vw); left: max(-120px, -22vw); top: 8%; background: radial-gradient(closest-side, var(--glow-sky), transparent); }
-  .hero::after { width: min(540px, 92vw); left: 24%; bottom: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-honey) 86%, transparent), transparent); }
-  .soon { background: var(--glass-thick); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
-  .soon::before { background: var(--ico-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lit-sky) 30%, transparent); }
-  .soon + .soon::before { background: var(--ico-1); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lit-rose) 30%, transparent); }
-  .phone { --lift: 34px; --cast: color-mix(in srgb, var(--hue-iris) 70%, transparent); background: var(--glass-thick); }
-  .plate:nth-child(4n+1) .phone { --cast: color-mix(in srgb, var(--lit-sky) 90%, transparent); }
-  .plate:nth-child(4n+2) .phone { --cast: color-mix(in srgb, var(--lit-rose) 90%, transparent); }
-  .plate:nth-child(4n+3) .phone { --cast: color-mix(in srgb, var(--lit-mint) 90%, transparent); }
-  .plate:nth-child(4n) .phone { --cast: color-mix(in srgb, var(--lit-sun) 90%, transparent); }
-
-  /* the arc's circles and every stage drawing: lit by the stage's own pastels (tokens.mjs stageLight) */
-  .node, .stage-art, .bigart { background: linear-gradient(150deg, var(--stage-lit), var(--card) 62%, var(--stage-lit-2)); }
-  .node { box-shadow: var(--sh-glow); }
-  .apriv { background: linear-gradient(110deg, color-mix(in srgb, var(--pastel-sky) 74%, transparent), color-mix(in srgb, var(--pastel-lilac) 78%, transparent) 50%, color-mix(in srgb, var(--pastel-blush) 74%, transparent)); }
-  .ev-strong { background: color-mix(in srgb, var(--good) 13%, var(--card)); color: var(--good); }
-  .ev-clinical { background: var(--pastel-lilac); color: var(--primary-text); }
-
-  /* pricing: glass plans, each lit from above by its own pastel; the best one is solid, in a ring of colour */
-  .plan { --cast: color-mix(in srgb, var(--lit-sun) 80%, transparent); background: linear-gradient(180deg, var(--pastel-peach) 0, var(--glass-thick) 66%); }
-  .plans > .plan:nth-child(3) { --cast: color-mix(in srgb, var(--lit-iris) 80%, transparent); background: linear-gradient(180deg, var(--pastel-lilac) 0, var(--glass-thick) 66%); }
-  .plans > .plan-best { --cast: color-mix(in srgb, var(--hue-iris) 80%, transparent); background: linear-gradient(180deg, var(--pastel-sky) 0, var(--card) 66%) padding-box, linear-gradient(140deg, var(--lit-sky), var(--hue-iris) 50%, var(--lit-rose)) border-box; border-color: transparent; }
-  /* three of the app's filled colours, each AA under the badge's white words, twice over so the shimmer can run on */
-  .plan-badge { background: linear-gradient(90deg, var(--primary) 0, var(--hue-iris) 16.6%, var(--hue-blush) 33.3%, var(--primary) 50%, var(--hue-iris) 66.6%, var(--hue-blush) 83.3%, var(--primary) 100%); background-size: 200% 100%; box-shadow: 0 8px 16px -8px var(--hue-iris); }
-  .pro { --cast: color-mix(in srgb, var(--lit-rose) 80%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--pastel-blush) 90%, transparent) 0, var(--glass) 55%, color-mix(in srgb, var(--pastel-peach) 90%, transparent) 100%); }
-
-  /* clinics and employers: a glass card lit in peach from its near end */
-  .orgs { background: linear-gradient(115deg, var(--pastel-peach) 0, var(--glass-thick) 72%); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
-  /* the launch list: a glass card lit in lilac */
-  .launch { background: linear-gradient(115deg, var(--pastel-lilac) 0, var(--glass-thick) 72%); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
-
-  /* questions: each a glass card, its chevron on a gradient icon circle, one hue after another */
-  .q { background: var(--glass-thick); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
-  .q summary svg { background: var(--ico-2); color: var(--ico-ink); box-shadow: var(--sh-ico); }
-  .q:nth-child(5n+2) summary svg { background: var(--ico-1); }
-  .q:nth-child(5n+3) summary svg { background: var(--ico-3); }
-  .q:nth-child(5n+4) summary svg { background: var(--ico-4); }
-  .q:nth-child(5n) summary svg { background: var(--ico-0); }
-
-  /* pages of plain reading: a white veil over the mesh, so long text sits on a calm surface */
-  .doc { background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--card) 64%, transparent) 120px, color-mix(in srgb, var(--card) 64%, transparent) calc(100% - 120px), transparent 100%); }
-  .doc .note { background: var(--glass); border-color: var(--glass-edge); box-shadow: var(--sh-glow); }
-
-  /* the footer: a veil of glass down to the end of the page (the shadow carries it under the resting notice) */
-  .foot { background: var(--glass-thin); border-top-color: var(--glass-edge); box-shadow: 0 240px 0 var(--glass-thin); }
-  /* the notice lies over whatever scrolls beneath it, so its glass is nearly solid and blurs what is behind */
-  .notice { background: color-mix(in srgb, var(--card) 93%, transparent); border-color: var(--glass-edge); box-shadow: var(--sh-lift); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
-
-  /* someone who asks for less transparency gets solid white boxes */
-  @media (prefers-reduced-transparency: reduce) {
-    :root { --glass-thin: var(--card); --glass: var(--card); --glass-thick: var(--card); }
-    .notice { -webkit-backdrop-filter: none; backdrop-filter: none; }
-    .notice { background: var(--card); }
-  }
-}
-
-/* The light scheme's motion, CSS only and only for a visitor who has not asked for less: the pools of colour behind the
-   hero and the privacy sheet drift slowly, the aura behind the phone turns, the "Best value" badge shimmers, and a box
-   (a stage, a plan, a phone, a promise, a question) lifts a little under the pointer. Decoration only: no words and no picture move on their own. With
-   prefers-reduced-motion nothing here applies (e2e/site-wcag.spec.mjs), and the still page is the block above. */
-@media (prefers-color-scheme: light) and (prefers-reduced-motion: no-preference) {
-  @keyframes glow-drift-a { to { transform: translate3d(7vw, 34px, 0) scale(1.12); } }
-  @keyframes glow-drift-b { to { transform: translate3d(-7vw, -26px, 0) scale(1.1); } }
-  @keyframes glow-dots { to { stroke-dashoffset: -160; } }
-  @keyframes glow-sheen { to { background-position: 100% 0; } }
-  .hero::before { animation: glow-drift-a 22s ease-in-out infinite alternate; }
-  .hero::after { animation: glow-drift-b 28s ease-in-out infinite alternate; }
-  .arc-dots { animation: glow-dots 24s linear infinite; }
-  .plan-badge { animation: glow-sheen 9s linear infinite; }
-  .plan, .pro, .q, .prod, .plate .phone { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; }
-  @media (hover: hover) {
-    .plan:hover, .pro:hover { --lift: 36px; transform: translateY(-6px); }
-    .plate .phone:hover { --lift: 46px; transform: translateY(-6px); }
-    .q:hover, .prod:hover { transform: translateY(-3px); }
-  }
-}
-/* ---- end design/light-glow ---- */
