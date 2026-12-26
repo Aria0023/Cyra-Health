@@ -2,7 +2,7 @@
    It names the standard the site is built and tested against and says only what is really tested, by which file. No
    "ADA compliant", "fully accessible" or certification claim: a unit test scans every page for those words. */
 import { LABEL, esc } from "./copy.mjs";
-import { head, header, footer } from "./layout.mjs";
+import { band, head, header, footer } from "./layout.mjs";
 import { headSeo } from "../build/seo.mjs";
 
 export const ACCESSIBILITY_TITLE = "Accessibility · Solia Health";
@@ -23,11 +23,9 @@ export function accessibilityPage(ctx, c) {
 ${header(ctx, c, { at: "/accessibility/" })}
 <main id="content">
 <article class="doc">
-<div class="wrap narrow">
-<h1>${c.t("Accessibility", LABEL)}</h1>
-<p class="lead">${c.t("This website is built and tested to meet WCAG 2.1 Level AA.", `${AXE} (wcag2a, wcag2aa, wcag21a, wcag21aa); ${WCAG}`)}</p>
-
-<h2 id="tested">${c.t("What the automated tests check", `${AXE}; ${WCAG}; package.json (e2e, e2e:axe)`)}</h2>
+${band("iris", `<h1>${c.t("Accessibility", LABEL)}</h1>
+<p class="lead">${c.t("This website is built and tested to meet WCAG 2.1 Level AA.", `${AXE} (wcag2a, wcag2aa, wcag21a, wcag21aa); ${WCAG}`)}</p>`, { cls: "head", wrap: "narrow" })}
+${band("plain", `<h2 id="tested">${c.t("What the automated tests check", `${AXE}; ${WCAG}; package.json (e2e, e2e:axe)`)}</h2>
 <ul class="bul">
 ${li("Every page with axe-core, light and dark, at phone and desktop widths.", `${AXE}; e2e/lib/site.mjs (SITE_PAGES, WIDTHS 320, 390 and 1280, SCHEMES light and dark)`)}
 ${li("Text contrast, measured against the colours behind each line.", `e2e/lib/contrast.mjs; ${AXE}`)}
@@ -47,8 +45,7 @@ ${li("The app screenshots are pictures. Each has a text description.", "site/img
 ${mail
     ? p(`<strong>By email.</strong> Write to <a href="mailto:${esc(mail)}?subject=${encodeURIComponent("Accessibility")}">${esc(mail)}</a> to report a barrier, or to ask for anything here in another form.`, "src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL at build time)")
     : p("<strong>In the app.</strong> Open You → Help &amp; about. An email address for reports has not been set up yet.", "src/lib/youMenu.js (the page name); src/components/Feedback.jsx (HelpCard); src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL is not set in this build)")}
-${p(`Last reviewed ${esc(ACCESSIBILITY_REVIEWED)}.`, "site/pages/accessibility.mjs ACCESSIBILITY_REVIEWED")}
-</div>
+${p(`Last reviewed ${esc(ACCESSIBILITY_REVIEWED)}.`, "site/pages/accessibility.mjs ACCESSIBILITY_REVIEWED")}`, { wrap: "narrow" })}
 </article>
 </main>
 ${footer(ctx, c)}

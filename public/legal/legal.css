@@ -1,27 +1,36 @@
-/* Solia Health legal pages. Plain, readable, light and dark. Contrast: body text >= 12:1, links >= 7:1, muted >= 4.5:1
-   on their backgrounds in both themes (checked by the axe test in e2e/legal.spec.mjs). */
+/* Solia Health legal pages. Plain, readable, light and dark, in the website's "Tinted bands" look (2026-12-25): a white
+   page with a tinted band at the top and quiet tinted boxes. These files are served as they are, so the colours are
+   written here; each is the website's own token (site/build/tokens.mjs; src/lib/legal.test.mjs compares them), and only
+   the draft notice and the [placeholders] have an amber of their own. Contrast: body text >= 7:1, links and muted text
+   >= 4.5:1 on their backgrounds in both themes (checked by the axe test in e2e/legal-axe.spec.mjs). */
 :root {
-  --bg: #fbf8f6; --ink: #1d1a1c; --muted: #575058; --line: #e3dcd8; --link: #6b2552; --card: #ffffff;
+  --bg: #ffffff; --ink: #1e2132; --muted: #474a5f; --line: #d2d3d6; --link: #3f4d8f; --card: #f1ecfb;
+  --band: #f1ecfb; --foot: #e9ecf6; --note: #fdeef3;
   --draft-bg: #fff4d6; --draft-ink: #4a3500; --draft-line: #e0b84a; --ph-bg: #ffe9a8; --ph-ink: #3d2c00;
-  --focus: #6b2552;
+  --focus: #3f4d8f;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161315; --ink: #f1ecee; --muted: #b9afb5; --line: #3a3236; --link: #f0a9d4; --card: #1f1b1e;
+    --bg: #454480; --ink: #ffffff; --muted: #e9eaf3; --line: #7d7ca6; --link: #e6eafc; --card: #353661;
+    --band: #353661; --foot: #2f3862; --note: #623d66;
     --draft-bg: #3a2e0c; --draft-ink: #ffe7a6; --draft-line: #8a6d1f; --ph-bg: #5a4610; --ph-ink: #fff3cc;
-    --focus: #f0a9d4;
+    --focus: #ffffff;
   }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--ink);
+  margin: 0; background: var(--foot); color: var(--ink);
   font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 .skip { position: absolute; left: -9999px; top: 0; }
 .skip:focus { left: 16px; top: 16px; background: var(--card); color: var(--link); padding: 10px 14px; z-index: 10; }
-main, header.top, footer.bottom { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-header.top { padding-top: 28px; }
+/* bands run from edge to edge; what is in them keeps one reading width */
+.in { max-width: 792px; margin: 0 auto; padding: 0 16px; }
+header.top { padding: 22px max(16px, calc(50% - 380px)); background: var(--bg); }
+main { padding-bottom: 56px; background: var(--bg); }
+.head { margin-bottom: 32px; padding: 18px 0 22px; background: var(--band); }
+.head .meta { margin-bottom: 0; }
 header.top a.brand { color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: .01em; }
 h1 { font-size: 1.9rem; line-height: 1.2; margin: 18px 0 6px; }
 h2 { font-size: 1.3rem; line-height: 1.3; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
@@ -34,7 +43,7 @@ a:focus-visible, .skip:focus { outline: 3px solid var(--focus); outline-offset: 
 .meta { color: var(--muted); font-size: .95rem; margin: 0 0 18px; }
 .caps { text-transform: none; font-weight: 600; }
 .notice {
-  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--link);
+  background: var(--note); border: 1px solid var(--line); border-left: 4px solid var(--link);
   border-radius: 10px; padding: 14px 16px; margin: 18px 0;
 }
 .draft {
@@ -50,7 +59,7 @@ a:focus-visible, .skip:focus { outline: 3px solid var(--focus); outline-offset: 
 table { border-collapse: collapse; width: 100%; font-size: .95rem; }
 th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid var(--line); }
 th { background: var(--card); }
-footer.bottom { color: var(--muted); font-size: .92rem; padding-top: 24px; padding-bottom: 48px; margin-top: 40px; border-top: 1px solid var(--line); }
+footer.bottom { color: var(--muted); font-size: .92rem; padding: 24px max(16px, calc(50% - 380px)) 48px; }
 footer.bottom a { display: inline-block; min-height: 44px; line-height: 44px; margin-right: 18px; }
 .cards { list-style: none; padding: 0; }
 .cards li { margin: 10px 0; }

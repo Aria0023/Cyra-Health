@@ -3,7 +3,7 @@
    the Library's topics for that stage (every one opens a real screen: src/lib/library.js LIBRARY_PLACES,
    e2e/library-tools.spec.mjs), so a page can't promise a tool the app lacks. */
 import { LABEL } from "./copy.mjs";
-import { page, phone } from "./layout.mjs";
+import { band, page, phone } from "./layout.mjs";
 import { STAGE_PAGES, STAGE_LINES, PCOS_LINE, VOW, UI, go, storeButtons, toolList, contents, topicGroups, topicHref, topicsOf, topicSrc } from "./parts.mjs";
 
 const ESTIMATE = ["Estimates, not contraception.", "src/screens/CalendarScreen.jsx (\"Estimates — not contraception.\"); src/lib/engine.js (the prediction is a range)"];
@@ -59,8 +59,7 @@ export function stagePage(id) {
     const urgent = P.urgent && d.library.topics.find((t) => t.id === P.urgent);
     const art = d.stages.find((x) => x.key === s.art).art;
     const lines = s.keys.length ? s.keys.map((k) => STAGE_LINES[k]) : [PCOS_LINE];
-    return page(ctx, c, { path: `/${s.id}/`, title: stageTitle(s), titleSource: "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js", description: stageDescription(s), cls: "room", body: `<div class="wrap ahead" data-stage="${s.art}">
-<div>
+    return page(ctx, c, { path: `/${s.id}/`, title: stageTitle(s), titleSource: "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js", description: stageDescription(s), body: `${band(s.tone, `<div>
 <p class="crumb"><a href="/?site=1#stages">${c.t("Five life stages", "src/lib/onboarding.js STAGE_CARDS")}</a></p>
 <h1>${c.t(s.name, "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js")}</h1>
 ${s.keys.length > 1
@@ -68,10 +67,8 @@ ${s.keys.length > 1
     : `<p class="lead">${c.t(...lines[0])}</p>`}
 ${storeButtons(ctx, c)}
 </div>
-<div class="bigart">${art}</div>
-</div>
-<div class="wrap read">
-${contents(c, [["does", "What Solia does"], ["screens", "Screens"], ["topics", "From the Library"], ["promise", "Your privacy"]], `<nav class="railnote" aria-labelledby="others">
+<div class="bigart">${art}</div>`, { cls: "head", wrap: "ahead", attrs: ` data-stage="${s.art}"` })}
+${band("plain", `${contents(c, [["does", "What Solia does"], ["screens", "Screens"], ["topics", "From the Library"], ["promise", "Your privacy"]], `<nav class="railnote" aria-labelledby="others">
 <p id="others" class="rail-h">${c.t("Other stages", LABEL)}</p>
 <ul>
 ${STAGE_PAGES.filter((x) => x !== s).map((x) => `<li><a href="/${x.id}/">${c.t(x.name, "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js")}</a></li>`).join("\n")}
@@ -86,25 +83,24 @@ ${toolList(ctx, c, tools)}
 ${urgent ? `<p class="ask">${c.t(urgent.help.ask, topicSrc(urgent))} <a href="${topicHref(urgent)}#clinician">${c.t(urgent.help.link, topicSrc(urgent))}</a></p>` : ""}
 <p class="fine">${P.note ? `${c.t(...P.note)} ` : ""}${c.t("Your first 7 days include all logging and tracking. After that, logging is part of Pro.", "src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG)")}</p>
 </section>
-<section aria-labelledby="screens">
-<h2 id="screens">${c.t("Screens", LABEL)}</h2>
+</div>`, { wrap: "read" })}
+${band(s.tone, `<h2 id="screens">${c.t("Screens", LABEL)}</h2>
+<div class="text">
 <div class="plates">
 ${P.shots.map(([shot, name]) => `<div class="plate">${phone(ctx, c, shot)}<h3>${c.t(name, SHOT_SRC)}</h3></div>`).join("\n")}
 </div>
 <p class="fine">${c.t("Real screens, with example data.", "site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED)")}</p>
-</section>
-<section aria-labelledby="topics">
-<h2 id="topics">${c.t("From the Library", LABEL)}</h2>
+</div>`, { label: "screens", wrap: "sec" })}
+${band("plain", `<h2 id="topics">${c.t("From the Library", LABEL)}</h2>
+<div>
 ${topicGroups(ctx, c, topicsOf(d, s))}
 ${go(ctx, c, "/library/", "See the whole Library")}
-</section>
-<section class="pv" aria-labelledby="promise">
-<h2 id="promise">${c.t(d.splash.privacyTitle, `${UI} splash.yourPrivacyPlainly`)}</h2>
+</div>`, { label: "topics", wrap: "sec" })}
+${band("sky", `<h2 id="promise">${c.t(d.splash.privacyTitle, `${UI} splash.yourPrivacyPlainly`)}</h2>
+<div class="text">
 <p class="open">${c.t(...VOW.line)}</p>
 <p>${c.t(...VOW.fact(d))} ${c.t(...VOW.choose)} ${c.t(...VOW.trackers)}</p>
 ${go(ctx, c, "/privacy/", "Privacy in plain words")}
-</section>
-</div>
-</div>` });
+</div>`, { label: "promise", wrap: "sec" })}` });
   };
 }

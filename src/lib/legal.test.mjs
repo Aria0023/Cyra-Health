@@ -95,3 +95,16 @@ test("the policy sentences corrected on 2026-12-19 stay true of the build (docs/
   assert.match(h, /anonymous weekly counts, where offered/);
   assert.match(h, /Your encrypted backup \(where offered\)/);
 });
+
+test("the legal pages wear the website's bands, in the website's own colours", async () => {
+  const { loadAppData } = await import("../../site/build/app-data.mjs");
+  const { siteDark, siteFills, siteLight, mixHex } = await import("../../site/build/tokens.mjs");
+  const { tokens } = await loadAppData();
+  const L = siteLight(tokens), D = siteDark(tokens), F = siteFills(tokens), p = tokens.palette.light;
+  const css = read("legal.css"), dark = css.slice(css.indexOf("@media"));
+  const has = (part, scheme, o) => { for (const [k, v] of Object.entries(o)) assert.ok(part.includes(`--${k}: ${v.toLowerCase()};`), `${scheme} --${k} is ${v}`); };
+  const link = mixHex(p.ink, p.primary, 0.74);
+  has(css.slice(0, css.indexOf("@media")), "light", { bg: L["--band-plain"], ink: p.ink, muted: L["--soft"], line: mixHex(p.card, p.ink, 0.2), link, focus: link, card: F["--fill-iris"], band: L["--band-iris"], foot: L["--band-foot"], note: F["--fill-rose"] });
+  has(dark, "dark", { bg: D["--band-plain"], ink: D["--ink"], muted: D["--soft"], line: mixHex(D["--band-plain"], D["--ink"], 0.3), link: D["--link-night"], focus: D["--ink"], card: D["--band-iris"], band: D["--band-iris"], foot: D["--band-foot"], note: D["--band-rose"] });
+  for (const f of PAGES) assert.match(read(f), /<main id="content">\n<div class="head"><div class="in">\n<div class="draft"[\s\S]*?<h1>[\s\S]*?<p class="meta">[\s\S]*?<\/div><\/div>\n<div class="in">/, `${f}: the draft notice and the title sit in the tinted band`);
+});

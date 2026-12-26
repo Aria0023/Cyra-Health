@@ -3,7 +3,7 @@
    shortens, reorders or rewrites it, and the whole "When to see a clinician" list is always on the page. What only the app
    can do (her log, the buttons that open a screen) becomes a plain list under "In the app". */
 import { LABEL } from "./copy.mjs";
-import { page } from "./layout.mjs";
+import { band, page } from "./layout.mjs";
 import { STAGE_PAGES, contents, productNote, sourceItem, stagePageOf, storeButtons, toolList, topicGroups, topicHref, topicList, topicsOf, topicSrc } from "./parts.mjs";
 
 const COPY = "src/lib/library.js LIBRARY_COPY";
@@ -14,23 +14,17 @@ export const LIBRARY_DESCRIPTION = { text: "Plain health topics for every life s
 
 export function libraryPage(ctx, c) {
   const { d } = ctx;
-  return page(ctx, c, { path: "/library/", title: LIBRARY_TITLE, description: LIBRARY_DESCRIPTION, cls: "room", body: `<div class="wrap ahead">
-<div>
+  return page(ctx, c, { path: "/library/", title: LIBRARY_TITLE, description: LIBRARY_DESCRIPTION, body: `${band("iris", `<div>
 <h1>${c.t("Library", COPY)}</h1>
 <p class="lead">${c.t("What is going on, what can help, and when to see a clinician. Every topic ends with its sources.", `${COPY} (talkTitle, helpsEye, seeTitle); ${TOPICS} (sources)`)}</p>
 <p class="fine">${c.t("The topics are awaiting clinician review. General information, not medical advice.", `docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off"); ${COPY}.foot`)}</p>
 </div>
-</div>
-<div class="wrap read">
-${contents(c, STAGE_PAGES.map((s) => [s.id, s.name, "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js", `${s.name}: topics`]))}
-<div class="body">
-${STAGE_PAGES.map((s) => `<section aria-labelledby="${s.id}">
-<h2 id="${s.id}">${c.t(s.name, "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js")}</h2>
-${topicGroups(ctx, c, topicsOf(d, s))}
-</section>`).join("\n")}
-<p class="more"><a href="/sources/">${c.t("How we source our health content", "site/pages/plain.mjs sourcesPage")}</a></p>
-</div>
-</div>` });
+${contents(c, STAGE_PAGES.map((s) => [s.id, s.name, "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js", `${s.name}: topics`]))}`, { cls: "head", wrap: "ahead" })}
+${STAGE_PAGES.map((s, i) => band(i % 2 ? s.tone : "plain", `<h2 id="${s.id}">${c.t(s.name, "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js")}</h2>
+<div>
+${topicGroups(ctx, c, topicsOf(d, s))}${i === STAGE_PAGES.length - 1 ? `
+<p class="more"><a href="/sources/">${c.t("How we source our health content", "site/pages/plain.mjs sourcesPage")}</a></p>` : ""}
+</div>`, { label: s.id, wrap: "sec" })).join("\n")}` });
 }
 
 /** The page of one topic, as { title, description } and its render function. */
@@ -47,17 +41,14 @@ export function topicPage(topicId) {
     const others = topicsOf(d, stage).filter((x) => x.id !== t.id);
     const parts = [["talk", K.talkTitle, `${COPY}.talkTitle`], ["points", K.pointsEye, `${COPY}.pointsEye`], ["helps", K.helpsEye, `${COPY}.helpsEye`], ["clinician", K.seeTitle, `${COPY}.seeTitle`], ["app", "In the app", LABEL], ...(t.items.length ? [["products", "Products", LABEL]] : []), ["sources", K.sources, `${COPY}.sources`]];
     const h2 = (id) => { const p = parts.find((x) => x[0] === id); return `<h2 id="${id}">${c.t(p[1], p[2])}</h2>`; };
-    return page(ctx, c, { path: topicHref(t), title: topicTitle(t), titleSource: src, description: { text: t.summary, source: src }, cls: "room", at: topicHref(t), body: `<div class="wrap ahead topic">
-<div>
+    return page(ctx, c, { path: topicHref(t), title: topicTitle(t), titleSource: src, description: { text: t.summary, source: src }, at: topicHref(t), body: `${band(stage.tone, `<div>
 <p class="crumb"><a href="/library/">${c.t("Library", COPY)}</a> <a href="/${stage.id}/">${c.t(stage.name, "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js")}</a></p>
 <h1>${c.t(t.title, src)}</h1>
 <p class="lead">${c.t(t.summary, src)}</p>
 <p class="date">${c.t(L.checked(t.checked), `${COPY}.checked; ${src}`)}</p>
 <p class="ask">${c.t(t.help.ask, src)} <a href="#clinician">${c.t(t.help.link, src)}</a></p>
-</div>
-</div>
-<div class="wrap read">
-${contents(c, parts, `<div class="track">
+</div>`, { cls: "head", wrap: "ahead" })}
+${band("plain", `${contents(c, parts, `<div class="track">
 <p class="track-h">${c.t("Track this in the app", LABEL)}</p>
 ${storeButtons(ctx, c)}
 </div>
@@ -120,7 +111,6 @@ ${t.sources.map((s) => sourceItem(ctx, c, s, src)).join("\n")}
 <h2 id="more">${c.t("More topics", LABEL)}</h2>
 ${topicList(ctx, c, others, { two: true })}
 </section>
-</article>
-</div>` });
+</article>`, { wrap: "read" })}` });
   };
 }

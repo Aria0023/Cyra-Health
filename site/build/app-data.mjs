@@ -86,14 +86,11 @@ export async function loadAppData() {
     const base = constants.PALETTES.periods[0];
     const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
     const PALETTE_KEYS = ["primary", "accent", "paper", "card", "ink", "soft", "line"];
-    /* The app's gradient styles (You → Appearance → Style: Aura, Sky, Blush, Mint, Sunset), LIGHT values only: the three
-       washes of each pastel gradient, its fuller domain tints, its frosted-card shadow and the gradient icon circles.
-       The website's light scheme paints its pastel mesh, glows and icon chips with them (tokens.mjs siteLight). */
-    const SKIN_IDS = ["aura", "sky", "blush", "mint", "sunset"];
-    const SKIN_KEYS = ["--primary", "--wash-a", "--wash-b", "--wash-c", "--tint-mind", "--tint-body", "--tint-patterns", "--tint-you", "--sh-card", "--sh-ico", "--ico-0", "--ico-1", "--ico-2", "--ico-3", "--ico-4", "--ico-ink"];
-    /* dark-dusk (the website's dark scheme, "Dusk with light cards"): six of the app's own UI palettes by id, each as
-       its deep light-scheme primary and its pastel dark-scheme primary, for the pastel cards and icon circles. */
-    const DUSK_HUES = [["periwinkle", "periods"], ["sky", "periods"], ["lavender", "peri"], ["seafoam", "peri"], ["rose", "preg"], ["apricot", "preg"]];
+    /* The four domain tints of Aura, the app's default style (LIGHT values), and six of the app's own UI palettes by id, each
+       as its deep light-scheme primary and its pastel dark-scheme primary: the website's bands, boxes, icon tiles and arc
+       are made of them (tokens.mjs siteFills, siteLight, siteDark). */
+    const TINTS = { mind: "--tint-mind", body: "--tint-body", patterns: "--tint-patterns", you: "--tint-you" };
+    const SITE_HUES = [["periwinkle", "periods"], ["sky", "periods"], ["lavender", "peri"], ["seafoam", "peri"], ["rose", "preg"], ["apricot", "preg"]];
     const hue = ([id, stage]) => { const p = constants.PALETTES[stage].find((x) => x.id === id); if (!p) throw new Error(`[solia] the app has no "${id}" palette any more: update the website`); return [id, { light: p.primary, dark: p.dark.primary }]; };
     cached = {
       tokens: {
@@ -101,8 +98,8 @@ export async function loadAppData() {
         scheme: { light: { ...constants.SCHEME_TOKENS.light }, dark: { ...constants.SCHEME_TOKENS.dark } },
         shape: { ...constants.STYLE_SHAPE.soft },
         stages: Object.fromEntries(STAGES.map((s) => [s.key, palette(s)])),
-        skins: Object.fromEntries(SKIN_IDS.map((id) => [id, pick(constants.STYLE_SKINS[id].light, SKIN_KEYS)])),
-        hues: Object.fromEntries(DUSK_HUES.map(hue)),
+        tints: Object.fromEntries(Object.entries(TINTS).map(([k, v]) => [k, constants.STYLE_SKINS.aura.light[v]])),
+        hues: Object.fromEntries(SITE_HUES.map(hue)),
       },
       stages: STAGES.map((s) => ({ key: s.key, label: s.card, sub: onboarding.STAGE_CARDS.find(([l]) => l === s.card)[1], art: svg(art.default, { k: s.key }) })),
       icons: Object.fromEntries(ICONS.map((name) => [name, svg(icon.default, { name, size: 22 })])),

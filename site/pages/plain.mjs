@@ -1,22 +1,18 @@
 /* The site's four pages about Solia Health itself (owner, 2026-12-24): privacy in plain words, how the health content is
    sourced, pricing, and every question. Prices, plan lines and privacy lines are the app's own strings. */
 import { LABEL } from "./copy.mjs";
-import { page } from "./layout.mjs";
+import { band, page } from "./layout.mjs";
 import { UI, VOW, contents, keep, plans, question, sixQuestions, storeButtons } from "./parts.mjs";
 
 const FLOWS = "src/lib/privacyFlows.js FLOW_COPY";
-const read = (c, { title, titleSrc = LABEL, lead, items, body, extra = "" }) => `<div class="wrap ahead topic">
-<div>
+const read = (c, { tone, title, titleSrc = LABEL, lead, items, body, extra = "" }) => `${band(tone, `<div>
 <h1>${c.t(title, titleSrc)}</h1>
 <p class="lead">${c.t(...lead)}</p>
-</div>
-</div>
-<div class="wrap read">
-${contents(c, items, extra)}
+</div>`, { cls: "head", wrap: "ahead" })}
+${band("plain", `${contents(c, items, extra)}
 <div class="body">
 ${body}
-</div>
-</div>`;
+</div>`, { wrap: "read" })}`;
 
 /* ---- privacy in plain words ---- */
 export const PRIVACY_TITLE = "Privacy in plain words · Solia Health";
@@ -30,8 +26,8 @@ export function privacyPage(ctx, c) {
   const h2 = (id, text, src = LABEL) => `<h2 id="${id}">${c.t(text, src)}</h2>`;
   const p = (text, src) => `<p>${c.t(text, src)}</p>`;
   const flow = (id) => `<li><h3>${c.t(F.names[id], `${FLOWS}.names.${id}`)}</h3><p>${c.t(F.lines[id], `${FLOWS}.lines.${id}`)}</p></li>`;
-  return page(ctx, c, { path: "/privacy/", title: PRIVACY_TITLE, description: PRIVACY_DESCRIPTION, cls: "room", body: read(c, {
-    title: "Privacy in plain words", lead: VOW.line,
+  return page(ctx, c, { path: "/privacy/", title: PRIVACY_TITLE, description: PRIVACY_DESCRIPTION, body: read(c, {
+    tone: "sky", title: "Privacy in plain words", lead: VOW.line,
     items: [["lives", "Where your log lives"], ["leave", "What can leave your device"], ["others", "Other connections"], ["delete", "Deleting it"], ["site", "This website"], ["policy", "The full policies"]],
     body: `<section aria-labelledby="lives">
 ${h2("lives", "Where your log lives")}
@@ -96,8 +92,8 @@ export function sourcesPage(ctx, c) {
   const h2 = (id, text) => `<h2 id="${id}">${c.t(text, LABEL)}</h2>`;
   const months = [...new Set(L.topics.map((t) => t.checked))];
   const step = (title, line) => `<li><h3>${c.t(title, TOPICS)}</h3><p>${c.t(line, TOPICS)}</p></li>`;
-  return page(ctx, c, { path: "/sources/", title: SOURCES_TITLE, description: SOURCES_DESCRIPTION, cls: "room", body: read(c, {
-    title: "How we source our health content", lead: ["Each Library topic ends with its sources and the month they were checked.", "src/lib/library/topics.js (sources and checked on every topic); src/components/Library.jsx; src/lib/library.test.mjs"],
+  return page(ctx, c, { path: "/sources/", title: SOURCES_TITLE, description: SOURCES_DESCRIPTION, body: read(c, {
+    tone: "peach", title: "How we source our health content", lead: ["Each Library topic ends with its sources and the month they were checked.", "src/lib/library/topics.js (sources and checked on every topic); src/components/Library.jsx; src/lib/library.test.mjs"],
     items: [["order", "Where we look, in order"], ["labels", "What the labels mean"], ["review", "What is not done yet"], ["credit", "How we credit sources"]],
     body: `<section aria-labelledby="order">
 ${h2("order", "Where we look, in order")}
@@ -135,21 +131,19 @@ export const PRICING_TITLE = "Pricing · Solia Health";
 export const PRICING_DESCRIPTION = { text: "A free week, then an optional Pro subscription through the App Store or Google Play.", source: "src/lib/trial.js TRIAL_DAYS; src/lib/pricing.js PRO_PRODUCTS; src/lib/plans.js" };
 export function pricingPage(ctx, c) {
   const { d } = ctx;
-  return page(ctx, c, { path: "/pricing/", title: PRICING_TITLE, description: PRICING_DESCRIPTION, body: `<section class="wrap bhead" id="pricing" aria-labelledby="pricing-h">
-<h1 id="pricing-h">${c.t("Pricing", LABEL)}</h1>
-<p class="lead">${c.t(d.pricing.webOnly, "src/lib/plans.js PLANS_COPY.webOnly")}</p>
-${plans(ctx, c, { h: "h2", full: true })}
+  return page(ctx, c, { path: "/pricing/", title: PRICING_TITLE, description: PRICING_DESCRIPTION, body: `<section id="pricing" aria-labelledby="pricing-h">
+${band("iris", `<h1 id="pricing-h">${c.t("Pricing", LABEL)}</h1>
+<p class="lead">${c.t(d.pricing.webOnly, "src/lib/plans.js PLANS_COPY.webOnly")}</p>`, { cls: "head", wrap: "bhead" })}
+${band("plain", plans(ctx, c, { h: "h2", full: true }))}
 </section>
-<section class="wrap bsec" aria-labelledby="after-h">
-<div class="note after">
-<h2 id="after-h">${c.t("After the free week", LABEL)}</h2>
+${band("sky", `<h2 id="after-h">${c.t("After the free week", LABEL)}</h2>
+<div class="after">
 <p>${c.t(d.pricing.freeKeeps, "src/components/ProSheet.jsx FREE_KEEPS_TRIAL; src/lib/trial.js canLog")}</p>
 <p>${c.t("If you subscribe during your free week, the yearly plan's 7 free days start when you subscribe, and the monthly plan is charged from that day.", "src/lib/plans.js freeWeekLine; src/lib/pricing.js PRO_PRODUCTS (the yearly plan's 7 free days)")}</p>
 <p>${c.t(d.pricing.keep, "src/lib/pricing.js KEEP_LINE; src/lib/trial.js")}</p>
 <p class="more"><a href="/support/">${c.t("How to cancel, for each store", "site/pages/support.mjs (the Support page: Cancel a subscription); src/lib/pricing.js CANCEL_LINES")}</a></p>
-</div>
 ${storeButtons(ctx, c)}
-</section>` });
+</div>`, { label: "after-h", wrap: "sec" })}` });
 }
 
 /* ---- questions ---- */
@@ -174,14 +168,10 @@ export function questionsPage(ctx, c) {
       { id: "q-reviewed", q: "Has a clinician checked the Library?", src: "docs/CLINICIAN-REVIEW.md (Library)", body: [["<strong>Not yet.</strong> The topics are awaiting clinician review. Each one ends with its sources.", "docs/CLINICIAN-REVIEW.md (every topic: \"Awaiting clinician sign-off\"); src/lib/library/topics.js (sources)"], ["How we source our health content", "site/pages/plain.mjs sourcesPage", "/sources/"]] },
       { id: "q-urgent", q: "What if something feels urgent?", src: "public/legal/medical-disclaimer.html", body: [["Call your local emergency number (911 in the United States). If you are thinking about harming yourself, in the United States call or text 988.", "public/legal/medical-disclaimer.html (the emergency notice); public/legal/terms.html; site/pages/support.mjs"]] }]],
   ];
-  return page(ctx, c, { path: "/questions/", title: QUESTIONS_TITLE, description: QUESTIONS_DESCRIPTION, body: `<div class="wrap bhead">
-<h1>${c.t("Questions", LABEL)}</h1>
-${groups.map(([id, title, list]) => `<section class="qgroup" aria-labelledby="${id}">
-<h2 id="${id}">${c.t(title, LABEL)}</h2>
+  return page(ctx, c, { path: "/questions/", title: QUESTIONS_TITLE, description: QUESTIONS_DESCRIPTION, body: `${band("iris", `<h1>${c.t("Questions", LABEL)}</h1>`, { cls: "head", wrap: "bhead" })}
+${groups.map(([id, title, list], i) => band(["plain", "sky", "plain", "rose"][i], `<h2 id="${id}">${c.t(title, LABEL)}</h2>
 <div class="qs">
 ${list.map((q) => question(ctx, c, q)).join("\n")}
-</div>
-</section>`).join("\n")}
-<p class="more"><a href="/support/">${c.t("Get help from Support", LABEL)}</a></p>
-</div>` });
+</div>${i === groups.length - 1 ? `
+<p class="more"><a href="/support/">${c.t("Get help from Support", LABEL)}</a></p>` : ""}`, { label: id, wrap: "bsec", cls: "short" })).join("\n")}` });
 }

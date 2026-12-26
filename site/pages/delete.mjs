@@ -6,7 +6,7 @@
      backend/src/modules/subscriptions/index.js  the account number is dropped from a free Pro grant; the grant row stays
      backend/src/modules/shop/index.js (taps, 400 days), ai/spend.js (400 days), orgs/index.js (join totals): totals that name no one */
 import { LABEL, esc } from "./copy.mjs";
-import { head, header, footer } from "./layout.mjs";
+import { band, head, header, footer } from "./layout.mjs";
 import { headSeo } from "../build/seo.mjs";
 
 const ACCOUNTS = "backend/src/modules/accounts/index.js";
@@ -23,11 +23,9 @@ export function deleteAccountPage(ctx, c) {
 ${header(ctx, c, { at: "/delete-account/" })}
 <main id="content">
 <article class="doc">
-<div class="wrap narrow">
-<h1>${c.t("Delete your Solia Health account and data", LABEL)}</h1>
-<p class="lead">${c.t("You can do it yourself, in the app, at any time.", `${ACCOUNTS}; src/components/DataControls.jsx; src/components/AccountParts.jsx; e2e/store-checks.spec.mjs`)}</p>
-
-<h2 id="account">${c.t("Delete your account", LABEL)}</h2>
+${band("peach", `<h1>${c.t("Delete your Solia Health account and data", LABEL)}</h1>
+<p class="lead">${c.t("You can do it yourself, in the app, at any time.", `${ACCOUNTS}; src/components/DataControls.jsx; src/components/AccountParts.jsx; e2e/store-checks.spec.mjs`)}</p>`, { cls: "head", wrap: "narrow" })}
+${band("plain", `<h2 id="account">${c.t("Delete your account", LABEL)}</h2>
 <ol class="num">
 ${li("Open Solia Health and tap <strong>You</strong>.", "src/lib/routes.js TABS; e2e/lib/nav.mjs")}
 ${li("Open <strong>Plan &amp; account</strong>.", "src/lib/youMenu.js; e2e/store-checks.spec.mjs")}
@@ -66,8 +64,7 @@ ${li("Records kept by sign-in, email and hosting services, under their own polic
 ${mail
     ? p(`<strong>By email.</strong> Write to <a href="mailto:${esc(mail)}?subject=${encodeURIComponent("Delete my Solia Health account")}">${esc(mail)}</a> from the email address you signed in with.`, "src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL at build time)")
     : p("<strong>By email.</strong> An email address for deletion requests has not been set up yet. Until it is, use the steps above in the app.", "src/lib/feedback.js SUPPORT_EMAIL (VITE_SUPPORT_EMAIL is not set in this build)")}
-${p("An email can delete what is on our server, not the log on your device.", "src/lib/storage.js; src/lib/disclosures.js storeCopyLine; backend/src/modules/accounts/index.js")}
-</div>
+${p("An email can delete what is on our server, not the log on your device.", "src/lib/storage.js; src/lib/disclosures.js storeCopyLine; backend/src/modules/accounts/index.js")}`, { wrap: "narrow" })}
 </article>
 </main>
 ${footer(ctx, c)}

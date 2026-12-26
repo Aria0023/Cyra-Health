@@ -13,53 +13,72 @@ const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** `amount` of `toward` mixed into `base` (both #RRGGBB), as #RRGGBB. */
 export const mixHex = (base, toward, amount) => { const a = rgbOf(base), b = rgbOf(toward); return `#${a.map((v, i) => hex2(v + (b[i] - v) * amount)).join("")}`; };
 
-/* ---- dark-dusk: the website's dark scheme, "Dusk with light cards" (owner, 2026-12-03: "I like the lighter version but
-   make more lively. The darker one is monotone and not inspiring"). The dark scheme is the light one at night: a
-   mid-deep saturated page that flows from periwinkle-violet at the top to rose-plum at the foot, with LIGHT cards on it.
-   Nothing is typed by hand. The page's four stops are blends of the app's own light-scheme primaries (Periwinkle,
-   Lavender, Rose: the colours of My Cycle, Perimenopause and Pregnancy), each mixed a step toward the app's light ink so
-   the page stays deep at night; text on the page is the app's white and its dark-scheme ink; inside a card the app's light tokens come
-   back (--day-*), so text there is dark on light; and each of six app palettes arrives as a pair, its deep light-scheme
-   primary (--<id>-deep) and its pastel dark-scheme primary (--<id>-pastel), for the pastel cards and icon circles.
-   The app itself is unchanged. ---- */
-export const DUSK = Object.freeze({ deepen: 0.16, violet: 0.5, plum: 0.45, rose: 0.8 });
-/** The four stops of the page, top to foot: periwinkle-violet, violet, plum, rose-plum. */
-export function duskStops(tokens) {
-  const ink = tokens.palette.light.ink, periwinkle = tokens.palette.light.primary, lavender = tokens.stages.peri.light.primary, rose = tokens.stages.preg.light.primary;
-  const deep = (c) => mixHex(c, ink, DUSK.deepen);
-  return [deep(mixHex(periwinkle, lavender, DUSK.violet)), deep(lavender), deep(mixHex(lavender, rose, DUSK.plum)), deep(mixHex(lavender, rose, DUSK.rose))];
+/* ---- the website's look, "Tinted bands" (owner, 2026-12-25, shown three samples: "too childish? maybe tone it down more
+   high end, with some seperation between section", keeping the colours; she chose B). Every section is one flat, very
+   quiet tint from edge to edge, next to white; small tiles and accents wear the same hues, deep. The app is unchanged.
+   Nothing is typed by hand. All of it comes from the app's own UI tokens (src/lib/constants.js):
+     --fill-*   the quiet tints: a call-out box, a card, and by day the bands themselves. The same in both schemes, because
+                a box keeps its light surface and dark words at night
+     --band-*   what is painted from edge to edge behind a section. By day the fill, with white for "plain"; at night the
+                same hue, deep, so the order of the bands reads there too and the page is never one colour
+     --tile-*   the icon tiles: the deep hue under a white icon by day, its pastel under a dark icon at night
+     --arc-*    the front page's arc, each hue let down with the card colour */
+export const TONE = Object.freeze({
+  fill: { iris: 0.62, sky: 0.62, rose: 0.5, peach: 0.56, mint: 0.1 }, // how much of the tint goes into the card colour
+  blush: 0.78, foot: 0.12, // the closing band, and the footer (the brand's periwinkle)
+  arc: { iris: 0.66, sky: 0.58, mint: 0.5, peach: 0.52, rose: 0.6 },
+  // at night: how far the page's violet and each hue go into the ink, then how much of the hue goes into the page (so the bands are kin)
+  night: { plain: 0.36, deep: 0.36, hue: 0.62, peach: 0.48, blush: 0.86, violet: 0.4, foot: 0.62 },
+  soft: 0.3,
+});
+/** Which of the app's palettes each hue of the site is (tokens.hues). */
+export const HUES = Object.freeze({ iris: "lavender", sky: "sky", rose: "rose", peach: "apricot", mint: "seafoam" });
+const each = (prefix, f) => Object.fromEntries(Object.keys(HUES).map((h) => [`--${prefix}-${h}`, f(h)]));
+
+/** The quiet tints and the deep hues, the same in both schemes: the app's domain tints (Aura's, the default style) let down into the card,
+    and the light-scheme primaries of its palettes; the product pictures sit on the tint whole. */
+export function siteFills(tokens) {
+  const { card } = tokens.palette.light, t = tokens.tints;
+  const from = { iris: t.you, sky: t.mind, rose: t.body, peach: t.patterns, mint: tokens.hues.seafoam.light };
+  return { ...each("fill", (h) => mixHex(card, from[h], TONE.fill[h])), ...Object.fromEntries(Object.entries(HUES).map(([h, id]) => [`--${h}-deep`, tokens.hues[id].light])), "--pic-peach": t.patterns, "--pic-iris": t.you };
 }
-/** The site's dark scheme: the dusk page, light text on it, and the app's light tokens for the cards. */
-export function siteDark(tokens) {
-  const L = tokens.palette.light, D = tokens.palette.dark, dusk = duskStops(tokens);
+/** By day: white and the quiet tints in turn, deep tiles, dark ink. */
+export function siteLight(tokens) {
+  const p = tokens.palette.light, deep = (h) => tokens.hues[HUES[h]].light, fills = siteFills(tokens);
   return {
-    "--dusk-1": dusk[0], "--dusk-2": dusk[1], "--dusk-3": dusk[2], "--dusk-4": dusk[3], "--paper": dusk[0],
-    // on the page: white ink, the app's dark-scheme ink for quiet text, white for the filled button and the focus ring
-    "--ink": L.card, "--soft": D.ink, "--line": D.soft, "--primary": L.card, "--card": L.card,
-    // in a card: the app's light scheme again
-    "--day-ink": L.ink, "--day-soft": L.soft, "--day-line": L.line, "--day-paper": L.paper, "--day-edge": tokens.scheme.light["--edge"], "--day-primary": L.primary, "--day-accent": L.accent,
-    // the deepest shade, for shadows under the cards: the app's dark paper
-    "--night": D.paper,
-    ...Object.fromEntries(Object.entries(tokens.hues).flatMap(([id, h]) => [[`--${id}-deep`, h.light], [`--${id}-pastel`, h.dark]])),
+    // quiet text leans toward the ink, so it keeps its contrast on every band
+    "--soft": mixHex(p.soft, p.ink, TONE.soft),
+    "--band-plain": p.card, ...each("band", (h) => fills[`--fill-${h}`]),
+    "--band-blush": mixHex(p.card, tokens.tints.body, TONE.blush), "--band-foot": mixHex(p.card, p.primary, TONE.foot),
+    ...each("tile", deep), "--tile-ink": p.card,
+    ...each("arc", (h) => mixHex(p.card, deep(h), TONE.arc[h])),
   };
 }
-/* each life-stage card: its own stage's deep colours for its drawing and its pastel ones for its surface */
-const duskStage = (s) => `--hue-p:${s.light.primary};--hue-a:${s.light.accent};--pastel-p:${s.dark.primary};--pastel-a:${s.dark.accent}`;
-/* ---- end dark-dusk ---- */
+/** At night: the same bands as deep, flat hues, light words on them, and the app's light tokens (--day-*) for the boxes. */
+export function siteDark(tokens) {
+  const L = tokens.palette.light, D = tokens.palette.dark, hue = (h) => tokens.hues[HUES[h]];
+  const N = TONE.night, plain = mixHex(mixHex(L.primary, hue("iris").light, 0.5), L.ink, N.plain);
+  const night = (h, share = N.hue) => mixHex(plain, mixHex(hue(h).light, L.ink, N.deep), share);
+  return {
+    "--band-plain": plain, ...each("band", (h) => night(h, N[h])),
+    // the page is itself violet, so its violet band is the page, a step deeper
+    "--band-iris": mixHex(plain, L.ink, N.violet),
+    "--band-blush": night("rose", N.blush), "--band-foot": mixHex(L.primary, L.ink, N.foot), "--paper": plain,
+    // on a band: white ink, the app's dark-scheme ink for quiet text, white for the filled button and the focus ring
+    "--ink": L.card, "--soft": D.ink, "--line": D.soft, "--primary": L.card, "--card": L.card,
+    // in a box: the app's light scheme again
+    "--day-ink": L.ink, "--day-soft": mixHex(L.soft, L.ink, TONE.soft), "--day-line": L.line, "--day-paper": L.paper, "--day-edge": tokens.scheme.light["--edge"], "--day-primary": L.primary, "--day-accent": L.accent,
+    // behind a dark screenshot while it loads: the app's dark paper
+    "--night": D.paper,
+    ...each("tile", (h) => hue(h).dark), "--tile-ink": L.ink,
+    ...each("arc", (h) => hue(h).dark),
+    // coloured words on a band: links a breath of periwinkle off white, the slogan a warm peach
+    "--link-night": mixHex(L.card, tokens.hues.periwinkle.dark, 0.28), "--warm-night": mixHex(L.card, hue("peach").dark, 0.5),
+  };
+}
 
-/* ---- design/light-glow: the website's light scheme, "Pastel glow" (owner, 2026-12-03: "I like the lighter version but
-   make more lively") ----
-   Nothing is typed by hand: every value is one the app's own gradient styles already use in LIGHT (constants.js
-   STYLE_SKINS aura / sky / blush / mint / sunset, read by app-data.mjs). The page's pastel mesh is painted with their
-   washes, the glass cards carry their frosted-card shadow, the icon chips are their gradient icon circles, and the glow
-   under a card is the light end of one of those circles. Quiet text moves toward the ink, so it keeps AA on the deepest
-   pastel of the mesh. The app itself is unchanged, and so is the dark scheme. */
-const LIGHT_SOFT = 0.3;
-const PASTEL = { gain: 1.5, cap: 0.62, light: 0.87 };
-const ICO = ["iris", "rose", "sky", "sun", "mint"]; // the five icon circles, by hue: --ico-0 … --ico-4
-const hexes = (v) => String(v).match(/#[0-9a-fA-F]{6}\b/g) || [];
-/** A colour's own pastel: the same hue (HSL), fuller (saturation x gain, at most cap) and light, as #RRGGBB. A life-stage
-    card is lit by the pastel of its own stage colours, so the tint stays clean beside the mesh instead of greying. */
+const PASTEL = { gain: 1.5, cap: 0.4, light: 0.87 };
+/** A colour's own pastel: the same hue (HSL), fuller (saturation x gain, at most cap) and light, as #RRGGBB. */
 export function pastelOf(hex, { gain = PASTEL.gain, cap = PASTEL.cap, light = PASTEL.light } = {}) {
   const [r, g, b] = rgbOf(hex).map((v) => v / 255);
   const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
@@ -69,33 +88,8 @@ export function pastelOf(hex, { gain = PASTEL.gain, cap = PASTEL.cap, light = PA
   const rgb = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(h) % 6];
   return `#${rgb.map((v) => hex2((v + m) * 255)).join("")}`;
 }
-/** The two pastels a life stage's card is lit by, from its LIGHT primary and accent. */
-export const stageLight = (s) => ({ "--stage-lit": pastelOf(s.light.primary), "--stage-lit-2": pastelOf(s.light.accent) });
-/** The site's own light values, taken from the app's light gradient styles. */
-export function siteLight(tokens) {
-  const p = tokens.palette.light, { aura, sky, blush, mint, sunset } = tokens.skins;
-  return {
-    "--soft": mixHex(p.soft, p.ink, LIGHT_SOFT),
-    // the mesh: washes of the five gradient styles (lilac, sky and peach are Aura's own three)
-    "--glow-lilac": aura["--wash-a"], "--glow-sky": aura["--wash-b"], "--glow-peach": aura["--wash-c"],
-    "--glow-blush": blush["--wash-b"], "--glow-honey": blush["--wash-c"], "--glow-iris": sunset["--wash-c"], "--glow-mint": mint["--wash-a"], "--glow-mist": sky["--wash-b"], "--glow-peri": sky["--wash-c"],
-    // the fuller domain tints of the gradient styles, for the top of a glass card
-    "--pastel-sky": aura["--tint-mind"], "--pastel-blush": aura["--tint-body"], "--pastel-peach": aura["--tint-patterns"], "--pastel-lilac": aura["--tint-you"],
-    // the gradient icon circles, their ink and their shadow, and the frosted card's shadow
-    ...Object.fromEntries(ICO.map((_, i) => [`--ico-${i}`, aura[`--ico-${i}`]])), "--ico-ink": aura["--ico-ink"], "--sh-ico": aura["--sh-ico"], "--sh-glow": aura["--sh-card"],
-    // the light end of each icon circle: the colour of a glow
-    ...Object.fromEntries(ICO.map((name, i) => [`--lit-${name}`, hexes(aura[`--ico-${i}`])[0]])),
-    // the gradient styles' own primaries (each AA under white text), for a filled gradient
-    "--hue-iris": aura["--primary"], "--hue-blush": blush["--primary"],
-  };
-}
-/** The colour at the top of the light mesh, for the browser's own chrome: the wash there (Sunset's lavender), at half its
-    strength, over the card colour. */
-export function meshTop(tokens) {
-  const [r, g, b, a] = String(siteLight(tokens)["--glow-iris"]).match(/[\d.]+/g).map(Number);
-  return mixHex(tokens.palette.light.card, `#${[r, g, b].map(hex2).join("")}`, a / 2);
-}
-/* ---- end design/light-glow ---- */
+/** The surface under a life stage's drawing, from its own LIGHT primary, and (for the light boxes at night) its deep colours. */
+export const stageTile = (s, card) => ({ "--stage-fill": mixHex(card, pastelOf(s.light.primary), 0.42), "--stage-p": s.light.primary, "--stage-a": s.light.accent });
 
 /** The :root tokens (light, then dark by the visitor's system setting) and one [data-stage] rule per life stage. */
 export function tokensCss(tokens) {
@@ -108,13 +102,13 @@ export function tokensCss(tokens) {
     `:root{color-scheme:light dark;${decls(light)}}`,
     ...stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.light)}}`),
     `@media (prefers-color-scheme:dark){:root{${decls(dark)}}${stages.map(([k, s]) => `[data-stage="${k}"]{${stageDecls(s.dark)}}`).join("")}}`,
-    // dark-dusk: the dusk page and the light cards' tokens, then each life-stage card's own colours
-    `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{${duskStage(s)}}`).join("")}}`,
-    // design/light-glow: the light scheme's own values, after the app's (so they win in light only)
-    `@media (prefers-color-scheme:light){:root{${decls(siteLight(tokens))}}${stages.map(([k, s]) => `[data-stage="${k}"]{${decls(stageLight(s))}}`).join("")}}`,
+    // the site's own values, after the app's: what both schemes share, then each scheme's bands and tiles
+    `:root{${decls(siteFills(tokens))}}`,
+    ...stages.map(([k, s]) => `[data-stage="${k}"]{${decls(stageTile(s, tokens.palette.light.card))}}`),
+    `@media (prefers-color-scheme:light){:root{${decls(siteLight(tokens))}}}`,
+    `@media (prefers-color-scheme:dark){:root{${decls(siteDark(tokens))}}}`,
   ].join("\n");
 }
 
-/** The two theme-color values for the browser's own chrome: in dark the site's paper; in light (design/light-glow) the top of
-    the pastel mesh, which is its first wash at half strength over the card colour. */
-export const themeColors = (tokens) => ({ light: meshTop(tokens), dark: siteDark(tokens)["--paper"] });
+/** The two theme-color values for the browser's own chrome: the header's band in each scheme. */
+export const themeColors = (tokens) => ({ light: siteLight(tokens)["--band-plain"], dark: siteDark(tokens)["--band-plain"] });

@@ -36,7 +36,8 @@ Baselines on 530af43: 737 unit, 148 backend, 120 e2e, 74 axe, 0 lint errors / 23
 
 ## Task 2 — "Website: what Solia Health is, and where to get it"
 Static HTML and CSS under a `site/` source folder, no React bundle, at most a few lines of inline-free JS (CSP
-friendly). Self-hosted fonts already in the repo (Fraunces, Karla). It must look like the app's default Soft style:
+friendly). (The look below was replaced on 2026-12-25 by "Tinted bands": `docs/DESIGN-TASTE.md`.)
+Self-hosted fonts already in the repo (Fraunces, Karla). It must look like the app's default Soft style:
 the same palette tokens, soft blended gradients, the stage illustrations (StageArt), light and dark
 (`prefers-color-scheme`). Load the `frontend-design` skill if you have it. Real screenshots of the app in a phone
 frame, captured with Playwright from the demo seed and committed as optimised images with width/height and alt text.

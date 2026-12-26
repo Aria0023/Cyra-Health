@@ -23,13 +23,14 @@ ${one(links.playStore, "Get it on Google Play", "Coming soon to Google Play")}
 }
 
 /* ---- life stages ---- */
-/** The life-stage pages. Information about each stage for anyone who visits; nothing here chooses a stage in the app. */
+/** The life-stage pages. Information about each stage for anyone who visits; nothing here chooses a stage in the app.
+    tone: the tint of the stage's band, on its own page, in the Library and at the top of its topics. */
 export const STAGE_PAGES = [
-  { id: "my-cycle", name: "My Cycle", art: "cycle", keys: ["cycle"], topics: (t) => t.stages[0] === "periods" && t.module !== "pcos" },
-  { id: "trying-to-conceive", name: "Trying to conceive", art: "ttc", keys: ["ttc"], topics: (t) => t.stages[0] === "ttc" },
-  { id: "pregnancy", name: "Pregnancy", art: "preg", keys: ["preg"], topics: (t) => t.stages[0] === "preg" },
-  { id: "menopause", name: "Perimenopause and menopause", art: "peri", keys: ["peri", "meno"], topics: (t) => t.stages[0] === "peri" },
-  { id: "pcos", name: "PCOS", art: "cycle", keys: [], topics: (t) => t.module === "pcos" },
+  { id: "my-cycle", name: "My Cycle", art: "cycle", tone: "iris", keys: ["cycle"], topics: (t) => t.stages[0] === "periods" && t.module !== "pcos" },
+  { id: "trying-to-conceive", name: "Trying to conceive", art: "ttc", tone: "peach", keys: ["ttc"], topics: (t) => t.stages[0] === "ttc" },
+  { id: "pregnancy", name: "Pregnancy", art: "preg", tone: "rose", keys: ["preg"], topics: (t) => t.stages[0] === "preg" },
+  { id: "menopause", name: "Perimenopause and menopause", art: "peri", tone: "mint", keys: ["peri", "meno"], topics: (t) => t.stages[0] === "peri" },
+  { id: "pcos", name: "PCOS", art: "cycle", tone: "iris", keys: [], topics: (t) => t.module === "pcos" },
 ];
 export const stagePageOf = (topic) => STAGE_PAGES.find((s) => s.topics(topic));
 export const topicsOf = (d, stage) => d.library.topics.filter(stage.topics);
