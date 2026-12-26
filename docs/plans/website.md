@@ -65,6 +65,9 @@ Sections, in order:
 8. **Questions:** Is it a medical device or a diagnosis? (no) · Can I use it as birth control? (no: "Solia Health
    is not a contraceptive.") · Where is my data? · How do I cancel? · How do I delete my account and data? · Does
    the website track me?
+   (Replaced 2026-12-26, owner: "the questions seem illogical". The front page now answers: What is Solia Health? ·
+   How is it different? · Where is my data kept? · Is it free? · Is it a medical device? · Is it birth control? The
+   other questions are on `/questions/`, in four groups. No other app is named or compared with.)
 9. **Footer:** Privacy Policy, Consumer Health Data Privacy Policy (its own clearly named link on the homepage:
    Washington My Health My Data Act), Terms, Medical disclaimer, Support, Delete your account, "© Solia Health".
 

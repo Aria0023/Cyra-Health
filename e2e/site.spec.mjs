@@ -53,7 +53,7 @@ for (const width of WIDTHS) for (const [group, pages] of inGroups(SITE_PAGES)) {
       await openSitePage(page, p);
       await expect(bar, `${p.id}: the notice is back on the next load, because nothing remembered it`).toBeVisible();
     }
-    // the claims of "Does the website track me?"
+    // the claims of "Does this website track me?"
     expect(requests.filter((u) => !u.startsWith(origin)), "requests to another origin").toEqual([]);
     expect(setCookie, "responses that set a cookie").toEqual([]);
     expect(await context.cookies(), "cookies").toEqual([]);
@@ -118,13 +118,13 @@ test("the front page: skip link, section links, questions by keyboard, the app's
   await expect(page.locator(".hero .soon")).toHaveText(["Coming soon to the App Store", "Coming soon to Google Play"]);
   await expect(page.locator('.hero a[href*="apple.com"], .hero a[href*="google.com"]')).toHaveCount(0);
   // a question opens and closes from the keyboard
-  const q = page.locator("#q-tracking");
+  const q = page.locator("#q-data");
   await expect(q).not.toHaveAttribute("open", "");
   await q.locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(q).toHaveAttribute("open", "");
-  await expect(q).toContainText("These pages set no cookies and load nothing from other sites.");
-  await expect(q).toContainText("our host receives the usual request details, such as your IP address");
+  await expect(q).toContainText("On your device.");
+  await expect(q).toContainText("servers don't keep a copy");
   await page.keyboard.press("Enter");
   await expect(q).not.toHaveAttribute("open", "");
   // the pricing is the app's
@@ -132,6 +132,21 @@ test("the front page: skip link, section links, questions by keyboard, the app's
   await expect(page.locator("#pricing")).toContainText("Prices are set by the App Store and Google Play and can differ by country");
   await expect(page.locator("#pricing")).toContainText("Cancel any time in the App Store or Google Play.");
   await expect(page.locator("#pricing .plan-terms")).toHaveText(["Free for 7 days, then $45.95 a year. Renews every year until you cancel.", "Renews every month until you cancel."]);
+});
+
+test("the Questions page: what it is comes first, and an answer opened by keyboard leads to the page it names", async ({ page }) => {
+  await openSitePage(page, SITE_PAGES.find((p) => p.id === "questions"));
+  await expect(page.locator("main h2")).toHaveText(["About Solia Health", "Your privacy and data", "Plans and price", "Health information"]);
+  await expect(page.locator("main details h3").first()).toHaveText("What is Solia Health?");
+  const track = page.locator("#q-tracking");
+  await track.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(track).toContainText("These pages set no cookies and load nothing from other sites.");
+  await expect(track).toContainText("our host receives the usual request details, such as your IP address");
+  const leaves = page.locator("#q-leaves");
+  await leaves.locator("summary").click();
+  await leaves.getByRole("link", { name: "See the full list" }).click();
+  await expect(page.locator("h1")).toHaveText("Privacy in plain words");
 });
 
 test("every link on every page answers, the only ones that leave are the Library's sources, and no page offers the web app", async ({ page, request }) => {

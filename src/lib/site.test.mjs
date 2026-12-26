@@ -241,11 +241,36 @@ test("the sections come in the brief's order", () => {
   const order = ["hero-h", "stages-h", "privacy-h", "library-h", "features-h", "sourcing-h", "products-h", "pricing-h", "pro-h", "organizations", "questions-h", "close-h", "<footer"].map((id) => HOME.indexOf(id.startsWith("<") ? id : `id="${id}"`));
   assert.ok(order.every((i) => i > 0), "every section is there");
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  const qs = ["q-medical", "q-contraception", "q-data", "q-cancel", "q-delete", "q-tracking"].map((id) => HOME.indexOf(`id="${id}"`));
+  const qs = ["q-what", "q-different", "q-data", "q-free", "q-medical", "q-contraception"].map((id) => HOME.indexOf(`id="${id}"`));
   assert.ok(qs.every((i) => i > 0) && [...qs].sort((a, b) => a - b).every((v, i) => v === qs[i]), "the six questions, in order");
   for (const href of ["/legal/privacy.html", "/legal/health-data.html", "/legal/terms.html", "/legal/medical-disclaimer.html"]) { assert.ok(HOME.includes(`href="${href}"`), href); assert.ok(fs.existsSync(path.join(ROOT, "public", href)), `${href} exists`); }
   assert.match(HOME, /Consumer Health Data Privacy Policy<\/a> <span class="foot-note">\(Washington My Health My Data Act\)/);
   assert.ok(HOME.includes("© Solia Health"));
+});
+
+/* The Questions page (owner, 2026-12-26: "the questions seem illogical"): what it is first, then the rest in the order a first
+   visitor asks; every answer is whole sentences; no other app is named or compared with, and nothing is called the only or the most. */
+test("the questions: four groups in order, whole answers, no other app named, prices and account rules read from the app", () => {
+  const html = page("questions/index.html").html, main = html.slice(html.indexOf('<main id="content">'), html.indexOf("</main>"));
+  assert.deepEqual([...main.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map((m) => m[1]), ["About Solia Health", "Your privacy and data", "Plans and price", "Health information"]);
+  assert.deepEqual([...main.matchAll(/<details class="q" id="([^"]+)">/g)].map((m) => m[1]), [
+    "q-what", "q-who", "q-different", "q-track", "q-accurate", "q-medical", "q-contraception", "q-stage", "q-device", "q-when",
+    "q-data", "q-sell", "q-leaves", "q-account", "q-phone", "q-delete", "q-tracking",
+    "q-free", "q-cost", "q-adds", "q-week", "q-cancel", "q-keep", "q-shop",
+    "q-sources", "q-reviewed", "q-doctor", "q-urgent"]);
+  const answer = (id, from = html) => { const s = from.slice(from.indexOf(`id="${id}"`)); return plain(s.slice(s.indexOf('<div class="q-body">'), s.indexOf("</details>"))); };
+  for (const [, id] of main.matchAll(/<details class="q" id="([^"]+)">/g)) assert.ok(answer(id).split(" ").length >= 14, `${id}: a whole answer`);
+  const text = plain(main);
+  assert.ok(!/\b(Clue|Flo|Ovia|Natural Cycles|Stardust)\b|\bthe only\b|\bmost private\b|unlike other|medically reviewed|web app|—/i.test(text), "no other app, no superlative, no review claim, no em dash");
+  assert.ok(answer("q-cost").includes(`${D.pricing.tiles[0].price} or ${D.pricing.tiles[1].price}.`));
+  assert.ok(answer("q-reviewed").startsWith("Not yet."));
+  assert.ok(answer("q-account").startsWith("Not to start. You can try Solia Health as a guest for 2 days."));
+  const as = (more) => answer("q-account", renderPages({ ...D, account: { ...D.account, ...more } }).find((p) => p.rel === "questions/index.html").html);
+  assert.ok(as({ guest: "" }).startsWith("Yes.") && as({ required: false }).startsWith("No."), "the answer follows the build's sign-in rules");
+  // the store answer follows the store links, like the buttons
+  assert.equal(answer("q-when"), "The iPhone app is coming soon to the App Store. The Android app is coming soon to Google Play. We don't have a date to share yet.");
+  const out = renderPages({ ...D, links: { ...D.links, playStore: "https://play.google.com/store/apps/details?id=com.cyrahealth.app" } }).find((p) => p.rel === "questions/index.html").html;
+  assert.equal(answer("q-when", out), "The iPhone app is coming soon to the App Store. The Android app is on Google Play now.");
 });
 
 /* "some seperation between section" (owner, 2026-12-25): every page is bands from edge to edge, and no two that touch are alike. */
@@ -297,7 +322,7 @@ test("the privacy notice: on every site page, last in the page, not a dialog, an
   assert.ok(policy.includes('Every page of the website also shows a short privacy notice; a second small script hides it when you press "Got it". It keeps that only until the page is loaded again, so it stores nothing, and it sends nothing.'), "the policy's This website section names the second script");
 });
 
-/* The claim "this website loads nothing from another origin and sets no cookie" (Questions → Does the website track me?). */
+/* The claim "this website loads nothing from another origin and sets no cookie" (Questions → Does this website track me?). */
 test("no page, stylesheet or script references another origin, sets a cookie, or carries inline script or style", () => {
   const sameOrigin = (u) => u.startsWith("/") && !u.startsWith("//");
   for (const { rel, html } of PAGES) {
@@ -739,7 +764,8 @@ test("delete your account: the real steps, and what the backend really deletes a
   assert.ok(mailed.includes('<a href="mailto:help@solia.example?subject=Delete%20my%20Solia%20Health%20account">help@solia.example</a>') && !plain(mailed).includes("has not been set up yet"));
   // the front page now leads here, and to Support
   assert.ok(HOME.includes('<a href="/support/">Support</a>') && HOME.includes('<a href="/delete-account/">Delete your account</a>'));
-  assert.ok(HOME.includes('<a href="/delete-account/">What is deleted and kept</a>') && HOME.includes('<a href="/support/">Steps for each store</a>'));
+  const QUESTIONS = page("questions/index.html").html;
+  assert.ok(QUESTIONS.includes('<a href="/delete-account/">What is deleted and kept</a>') && QUESTIONS.includes('<a href="/support/">Steps for each store</a>'));
 });
 
 test("search and sharing: canonical and the sitemap only with a known address; the card; no rating, ever", () => {
