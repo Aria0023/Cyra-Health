@@ -15,7 +15,7 @@ section. Nothing else changes.
 
 ## /
 
-118 claims, 33 labels.
+120 claims, 35 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -138,20 +138,24 @@ section. Nothing else changes.
 | Prices are set by the App Store and Google Play and can differ by country. | src/lib/pricing.js (header: on a phone only the store's price is shown, and the web names the US reference price); src/lib/plans.js planTiles; docs/STORE-SETUP.md |
 | What stays free, and what Pro adds | label |
 | Clinics and employers: your own version. Admins see totals only, never anyone's log. | src/lib/org.js (cleanOrgConfig, orgTheme), ORG_COPY.totals; backend/src/modules/orgs/stats.js (masked); backend/test/orgs-stats.test.mjs; e2e/orgs.spec.mjs |
+| What is Solia Health? | src/lib/onboarding.js STAGE_CARDS |
+| A private health tracker for your cycle, trying to conceive, pregnancy, perimenopause and menopause. | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/storage.js (the record is kept on the device) |
+| You log how you feel in a few taps and see what tends to go together. In every stage except pregnancy, you can also make a visit report to take to your doctor. | src/lib/routes.js LOG_ITEMS, PREG_VIEWS (no Report in pregnancy); src/locales/en-ui.js logSheet.oneTapOpensTheRight; src/lib/guide.js VIEW_HINTS.patterns; src/lib/providerReport.js |
+| How is it different from other tracking apps? | label |
+| We can only speak for Solia Health. Here is what you get with us: | label |
+| Your log stays with you. It lives on your device, and our servers don't keep a copy. There are no ad networks and no trackers. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/features.js (cloudBackup is off); package.json (no advertising or analytics dependency); public/legal/privacy.html section 6; e2e/privacy.spec.mjs |
+| One app for five life stages. When your stage changes, everything you logged comes with you. | src/lib/onboarding.js STAGE_CARDS; src/locales/en-ui.js you.cyraIsShapedAroundOne |
+| Made to help at appointments. A visit report turns your log into a few clear charts, in every stage except pregnancy. | src/lib/providerReport.js REPORT_COPY.lead; src/lib/routes.js PREG_VIEWS (no Report in pregnancy) |
+| Sources you can check. Every Library topic lists where its information comes from. | src/lib/library/topics.js (sources on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
+| Where is my data kept? | src/lib/feedback.js helpItems (Where does my data live?) |
+| On your device. What you log is saved there, and Solia Health's servers don't keep a copy. That also means we can't see your log or get it back for you, so save a backup now and then. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js; public/legal/privacy.html section 2 |
+| Is it free? | src/lib/trial.js TRIAL_DAYS |
+| The first 7 days are free, with all logging and tracking and no card needed. After that, adding new entries needs Pro, our paid plan. | src/lib/trial.js TRIAL_DAYS, canLog (the week is counted on the device; no purchase is involved) |
+| Without Pro, you can still open, export or delete everything you logged. Every guided practice and our safety guidance stay free too. | src/components/ProSheet.jsx FREE_KEEPS_TRIAL; src/lib/trial.js; src/lib/mind.js PRACTICES (free: true) |
 | Is it a medical device? | public/legal/medical-disclaimer.html |
-| No. It does not diagnose or treat any condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration. | public/legal/medical-disclaimer.html ("Solia Health is not a medical device"); public/legal/terms.html |
+| No. It shows patterns in what you log and gives general health information. It does not diagnose or treat any condition, and it does not replace your clinician. It has not been reviewed or cleared by the U.S. Food and Drug Administration. | public/legal/medical-disclaimer.html ("Solia Health is not a medical device"); public/legal/terms.html |
 | Is it birth control? | src/lib/learn.js; public/legal/medical-disclaimer.html |
-| No. Solia Health is not a contraceptive. Its predictions are estimates and can be wrong. | src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html ("Not for birth control"); src/screens/CalendarScreen.jsx ("Estimates — not contraception.") |
-| Where is my data? | src/lib/feedback.js helpItems (Where does my data live?) |
-| On your device. Solia Health's servers don't keep a copy. So save a backup now and then. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js |
-| How do I cancel? | src/lib/feedback.js helpItems (How do I cancel Pro?) |
-| In the App Store or Google Play, where you subscribed. Deleting the app doesn't cancel it. | src/lib/feedback.js helpItems (How do I cancel Pro?); src/lib/pricing.js CANCEL_LINES |
-| Steps for each store | site/pages/support.mjs (the Support page: Cancel a subscription); src/lib/pricing.js CANCEL_LINES |
-| How do I delete everything? | src/lib/disclosures.js; src/lib/signin.js |
-| In the app, at any time: You → Privacy & your data → Delete everything. | src/components/DataControls.jsx (Delete everything); src/lib/youMenu.js (the page names); src/lib/disclosures.js ACCOUNT_DELETE_LINE, wipeConfirm; e2e/store-checks.spec.mjs |
-| What is deleted and kept | site/pages/delete.mjs (the page's sections) |
-| Does the website track me? | site/pages/layout.mjs CSP; src/lib/site.test.mjs |
-| No. These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address. | site/pages/layout.mjs CSP (the browser refuses anything from another origin); src/lib/site.test.mjs and e2e/site.spec.mjs (fail on another origin, a cookie or stored data); render.yaml (the site is a Render static site); public/legal/privacy.html ("Every connection to our server") |
+| No. Solia Health is not a contraceptive. Its predictions are estimates and can be wrong, even if your cycles are regular, so do not use it to prevent pregnancy. | src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html ("Not for birth control"); src/screens/CalendarScreen.jsx ("Estimates — not contraception.") |
 | See all questions | label |
 | Clinics and employers | label |
 | Trust | label |
@@ -4991,51 +4995,97 @@ section. Nothing else changes.
 
 ## /questions/
 
-50 claims, 27 labels.
+90 claims, 33 labels.
 
 | Words | Made true by |
 | --- | --- |
 | Questions | label |
 | About Solia Health | label |
+| What is Solia Health? | src/lib/onboarding.js STAGE_CARDS |
+| A private health tracker for your cycle, trying to conceive, pregnancy, perimenopause and menopause. | src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/storage.js (the record is kept on the device) |
+| You log how you feel in a few taps and see what tends to go together. In every stage except pregnancy, you can also make a visit report to take to your doctor. | src/lib/routes.js LOG_ITEMS, PREG_VIEWS (no Report in pregnancy); src/locales/en-ui.js logSheet.oneTapOpensTheRight; src/lib/guide.js VIEW_HINTS.patterns; src/lib/providerReport.js |
+| Who is it for? | src/lib/onboarding.js STAGE_CARDS |
+| People in any of five life stages: tracking a cycle, trying to conceive, pregnancy, perimenopause or menopause. You pick your stage when you start, and the app is set up around it. | src/lib/onboarding.js STAGE_CARDS, primaryStage, stageSummary; src/screens/RegisterScreen.jsx |
+| There is also an optional PCOS module for the cycle, trying to conceive and perimenopause stages. | src/lib/onboarding.js PCOS_STAGES; src/lib/modules.js (the pcos module) |
+| How is it different from other tracking apps? | label |
+| We can only speak for Solia Health. Here is what you get with us: | label |
+| Your log stays with you. It lives on your device, and our servers don't keep a copy. There are no ad networks and no trackers. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/features.js (cloudBackup is off); package.json (no advertising or analytics dependency); public/legal/privacy.html section 6; e2e/privacy.spec.mjs |
+| One app for five life stages. When your stage changes, everything you logged comes with you. | src/lib/onboarding.js STAGE_CARDS; src/locales/en-ui.js you.cyraIsShapedAroundOne |
+| Made to help at appointments. A visit report turns your log into a few clear charts, in every stage except pregnancy. | src/lib/providerReport.js REPORT_COPY.lead; src/lib/routes.js PREG_VIEWS (no Report in pregnancy) |
+| Sources you can check. Every Library topic lists where its information comes from. | src/lib/library/topics.js (sources on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
+| What can I track? | label |
+| In every stage: symptoms, mood, sleep, movement, medicines and notes. | src/lib/routes.js LOG_ITEMS, logItemsFor; src/App.jsx (logItems: only Period, PCOS signals and Kicks depend on the stage) |
+| Depending on your stage: periods and flow, ovulation tests, cervical mucus, basal temperature, baby kick counts, hot flashes, night sweats, and any bleeding after menopause. | src/lib/routes.js LOG_ITEMS (Period, Kicks); src/lib/fertility.js (cervical mucus, ovulation tests, basal temperature); src/components/KickCounter.jsx; src/lib/constants.js SYM; src/locales/en-ui.js cal.loggedDaysAndAnyBleeding |
+| How accurate are the predictions? | label |
+| They are estimates, and they can be wrong. Solia Health works them out from the periods you log, and they get steadier after two or three cycles. If your cycles vary, the predicted range gets wider. Never rely on them to prevent pregnancy. | src/lib/engine.js predict (the median of up to six logged cycles, with a range as wide as they vary); src/lib/guide.js VIEW_HINTS.cycles; src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html ("Not for birth control") |
 | Is it a medical device? | public/legal/medical-disclaimer.html |
-| No. It does not diagnose or treat any condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration. | public/legal/medical-disclaimer.html ("Solia Health is not a medical device"); public/legal/terms.html |
+| No. It shows patterns in what you log and gives general health information. It does not diagnose or treat any condition, and it does not replace your clinician. It has not been reviewed or cleared by the U.S. Food and Drug Administration. | public/legal/medical-disclaimer.html ("Solia Health is not a medical device"); public/legal/terms.html |
 | Is it birth control? | src/lib/learn.js; public/legal/medical-disclaimer.html |
-| No. Solia Health is not a contraceptive. Its predictions are estimates and can be wrong. | src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html ("Not for birth control"); src/screens/CalendarScreen.jsx ("Estimates — not contraception.") |
-| Can I follow more than one life stage? | src/lib/onboarding.js primaryStage |
-| One stage at a time. Changing it keeps everything you've logged. | src/locales/en-ui.js you.cyraIsShapedAroundOne; src/lib/onboarding.js primaryStage |
+| No. Solia Health is not a contraceptive. Its predictions are estimates and can be wrong, even if your cycles are regular, so do not use it to prevent pregnancy. | src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html ("Not for birth control"); src/screens/CalendarScreen.jsx ("Estimates — not contraception.") |
+| What if my life stage changes? | src/lib/onboarding.js primaryStage |
+| Change it in the app at any time. Everything you've logged is kept. Solia Health follows one stage at a time, so what you see fits where you are now. | src/locales/en-ui.js you.cyraIsShapedAroundOne; src/lib/onboarding.js primaryStage, STEP_COPY.stage; src/screens/YouScreen.jsx (the stage card's Change control) |
 | Do I need a watch or ring? | src/lib/devices.js DEVICE_COPY |
-| No. Optional. Solia Health works fully without a device. A watch or ring adds your nightly temperature, resting heart rate, HRV and sleep; a glucose sensor adds your blood glucose. Connect or disconnect any time. | src/lib/devices.js DEVICE_COPY.lead |
-| Your data | label |
-| Where is my data? | src/lib/feedback.js helpItems (Where does my data live?) |
-| On your device. Solia Health's servers don't keep a copy. So save a backup now and then. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js |
-| How do I delete everything? | src/lib/disclosures.js; src/lib/signin.js |
-| In the app, at any time: You → Privacy & your data → Delete everything. | src/components/DataControls.jsx (Delete everything); src/lib/youMenu.js (the page names); src/lib/disclosures.js ACCOUNT_DELETE_LINE, wipeConfirm; e2e/store-checks.spec.mjs |
-| What is deleted and kept | site/pages/delete.mjs (the page's sections) |
-| Does the website track me? | site/pages/layout.mjs CSP; src/lib/site.test.mjs |
-| No. These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address. | site/pages/layout.mjs CSP (the browser refuses anything from another origin); src/lib/site.test.mjs and e2e/site.spec.mjs (fail on another origin, a cookie or stored data); render.yaml (the site is a Render static site); public/legal/privacy.html ("Every connection to our server") |
+| No. Solia Health works fully without a device. If you have a watch or ring, connecting it can add your sleep, resting heart rate, heart rate variability and nightly temperature. A glucose sensor can add your blood glucose. You can disconnect at any time. | src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (wearables, deviceSync) |
+| When can I get it? | label |
+| The iPhone app is coming soon to the App Store. The Android app is coming soon to Google Play. We don't have a date to share yet. | src/lib/links.js APP_STORE_URL / PLAY_STORE_URL (VITE_APP_STORE_URL, VITE_PLAY_STORE_URL at build time) |
+| Your privacy and data | label |
+| Where is my data kept? | src/lib/feedback.js helpItems (Where does my data live?) |
+| On your device. What you log is saved there, and Solia Health's servers don't keep a copy. That also means we can't see your log or get it back for you, so save a backup now and then. | src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js; public/legal/privacy.html section 2 |
+| Do you sell my data or show ads? | label |
+| No. We don't sell your data, and the app has no ad networks and no trackers. | public/legal/privacy.html section 6 (What we never do); package.json (no advertising or analytics dependency); docs/MONETIZATION.md sections 6 and 7; e2e/privacy.spec.mjs |
+| The app does have a Shop with products people often use at each stage. Your stage and what you log are never sent to the shops. | src/lib/shop.js SHOP_COPY.lead, SHOP_COPY.privacy; public/legal/privacy.html section 5 |
 | What can leave my device? | src/lib/privacyFlows.js FLOW_COPY.label |
-| Nothing about your health leaves unless you choose. | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
-| Privacy in plain words | site/pages/plain.mjs privacyPage |
-| Plans | label |
+| Nothing about your health leaves unless you choose. Here is what you can choose to send: | src/locales/en-ui.js splash.yourHealthLogLivesOn (second sentence: only a feature she turns on, which says what it sends, or a message she writes to us); src/lib/features.js (every opt-in starts off); src/lib/privacyFlows.js flowRows; docs/PRIVACY-AUDIT.md |
+| AI, part of Pro: the questions you type and, for some features, a summary of your log with no dates, notes or name. You see the summary before it is sent. It goes through our server to Anthropic, which keeps it for a limited time. | src/lib/privacyFlows.js FLOW_COPY.lines.ai, lines.aiWeekly, lines.aiChat; src/lib/aiSummary.js; src/components/ProSheet.jsx PRO_EVIDENCE, PRO_AI; backend/src/modules/ai/index.js |
+| Some devices: readings from Oura, Fitbit, Garmin or Whoop pass through our server to reach your phone. Terra, the service that connects Fitbit, Garmin and Whoop, keeps its own copy. Readings from Apple Health or Health Connect are never sent to a server. | src/lib/privacyFlows.js FLOW_COPY.lines.wearables; src/lib/devices.js; src/lib/feedback.js helpItems (How do I connect a watch or ring?) |
+| Files and feedback: backups and reports go only where you send them. Feedback reaches us only when you press Send. | src/lib/privacyFlows.js FLOW_COPY.lines.files, lines.feedback |
+| A few things that aren't about your health are sent too, such as your sign-in details. | src/lib/privacyFlows.js FLOW_COPY.other.signin, other.server; src/lib/purchase.js STORE_LINES.whoKnows; public/legal/privacy.html section 3 |
+| See the full list | site/pages/plain.mjs privacyPage |
+| Do I need an account? | src/lib/signin.js |
+| Not to start. You can try Solia Health as a guest for 2 days. After that, the app asks you to create a free account by signing in. | src/lib/signin.js signinMode, REQUIRE_SIGNIN; src/lib/guest.js GUEST_HOURS, guestSpan; render.yaml (VITE_REQUIRE_SIGNIN, VITE_GUEST_HOURS) |
+| Your account keeps how you signed in, your email, and your name if it was shared. It never holds your health log. | src/lib/privacyFlows.js FLOW_COPY.other.signin; backend/src/modules/accounts/index.js |
+| What if I lose or change my phone? | src/lib/backup.js |
+| Your log moves with a backup file. Make one in You → Privacy & your data, lock it with a passphrase you choose, and keep it somewhere other than your phone. Open it with the same passphrase on your new phone to bring your log back. | src/components/DataControls.jsx (Encrypted backup, Restore from an encrypted backup); src/lib/backup.js encryptBackup, decryptBackup; src/lib/youMenu.js (the page name) |
+| Without a backup, we can't recover your log. Signing in on a new phone doesn't bring it back, and we can't reset your passphrase. | src/lib/feedback.js helpItems (Where does my data live?); src/components/DataControls.jsx; src/lib/features.js (cloudBackup is off) |
+| How do I delete everything? | src/lib/disclosures.js; src/lib/signin.js |
+| In the app, at any time: You → Privacy & your data → Delete everything. This clears your log from your device and deletes your Solia Health account if you made one. It can't be undone, and it doesn't cancel a Pro subscription. | src/components/DataControls.jsx (Delete everything); src/lib/youMenu.js (the page names); src/lib/disclosures.js ACCOUNT_DELETE_LINE, wipeConfirm; src/lib/signin.js SIGNIN_COPY.deleteBody; e2e/store-checks.spec.mjs |
+| What is deleted and kept | site/pages/delete.mjs (the page's sections) |
+| Does this website track me? | site/pages/layout.mjs CSP; src/lib/site.test.mjs |
+| No. These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address. | site/pages/layout.mjs CSP (the browser refuses anything from another origin); src/lib/site.test.mjs and e2e/site.spec.mjs (fail on another origin, a cookie or stored data); render.yaml (the site is a Render static site); public/legal/privacy.html ("Every connection to our server") |
+| Plans and price | label |
+| Is it free? | src/lib/trial.js TRIAL_DAYS |
+| The first 7 days are free, with all logging and tracking and no card needed. After that, adding new entries needs Pro, our paid plan. | src/lib/trial.js TRIAL_DAYS, canLog (the week is counted on the device; no purchase is involved) |
+| Without Pro, you can still open, export or delete everything you logged. Every guided practice and our safety guidance stay free too. | src/components/ProSheet.jsx FREE_KEEPS_TRIAL; src/lib/trial.js; src/lib/mind.js PRACTICES (free: true) |
+| What does Pro cost? | src/lib/pricing.js PRO_PRODUCTS |
+| $45.95 a year or $9.95 a month. The yearly plan starts with 7 free days. Each plan renews until you cancel. | src/lib/pricing.js PRO_PRODUCTS, planLines; src/lib/plans.js webTiles |
+| These are US prices. The App Store and Google Play set the final price, and it can differ by country. | src/lib/pricing.js (header: on a phone only the store's price is shown, and the web names the US reference price); docs/STORE-SETUP.md |
+| What does Pro add? | src/components/ProSheet.jsx proAddsFor |
+| Pro lets you keep logging after the free week. It also adds deeper patterns from your log and a more detailed doctor report, in every stage except pregnancy. AI features, such as answers that cite their sources, start with your first payment. | src/components/ProSheet.jsx proAddsFor, PRO_LOG, PRO_INSIGHTS, PRO_REPORT, PRO_EVIDENCE, AI_PAID_ONLY; src/lib/plan.js PRO_PLAN, AI_FEATURES; src/lib/routes.js PREG_VIEWS (no Patterns or Report in pregnancy) |
+| See everything Pro adds | site/pages/plain.mjs pricingPage |
 | What happens after the free week? | src/lib/feedback.js helpItems (How does the free week work?) |
-| Your first 7 days include all logging and tracking; Pro adds the extras. After that, without Pro, everything you logged stays yours to open, export as a PDF, spreadsheet or backup, or delete, and safety guidance and every guided practice stay free. | src/components/ProSheet.jsx FREE_KEEPS_TRIAL; src/lib/trial.js canLog |
+| You aren't charged, and nothing is deleted. The free week simply ends. To add new entries, subscribe to Pro whenever you like. Until then you can still open, export or delete what you logged. | src/lib/trial.js (the week is counted on the device; no purchase is involved), canLog, TRIAL_COPY.sheetBody |
 | How do I cancel? | src/lib/feedback.js helpItems (How do I cancel Pro?) |
-| In the App Store or Google Play, where you subscribed. Deleting the app doesn't cancel it. | src/lib/feedback.js helpItems (How do I cancel Pro?); src/lib/pricing.js CANCEL_LINES |
+| In the App Store or Google Play, wherever you subscribed. Solia Health can't cancel Pro for you, and deleting the app doesn't cancel it either. | src/lib/feedback.js helpItems (How do I cancel Pro?); src/lib/pricing.js CANCEL_LINES |
 | Steps for each store | site/pages/support.mjs (the Support page: Cancel a subscription); src/lib/pricing.js CANCEL_LINES |
 | What happens to my log if Pro ends? | src/lib/pricing.js KEEP_LINE |
-| If Pro ends, nothing you logged is changed or deleted, and you can always open, export or delete it. | src/lib/pricing.js KEEP_LINE; src/lib/trial.js |
+| It stays yours. If Pro ends, nothing you logged is changed or deleted, and you can always open, export or delete it. You need Pro again only to add new entries. | src/lib/pricing.js KEEP_LINE; src/lib/trial.js canLog |
 | Does Solia Health earn from the Shop? | src/lib/shop.js AFFILIATE_LINE |
-| It can. Some product links may be affiliate links: Solia Health may earn a commission. Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE, SHOP_COPY.notAdvice; src/config/affiliates.json; public/legal/privacy.html section 5 |
-| The Library | label |
-| Has a clinician checked the Library? | docs/CLINICIAN-REVIEW.md (Library) |
-| Not yet. The topics are awaiting clinician review. Each one ends with its sources. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off"); src/lib/library/topics.js (sources) |
+| It can. Some product links may be affiliate links: Solia Health may earn a commission. That never changes what we show you. A product in the Shop is not medical advice or an endorsement of it as a treatment. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5; src/lib/shop.js SHOP_COPY.notAdvice |
+| Health information | label |
+| Where does the health information come from? | src/lib/library/topics.js (the sources on every topic) |
+| From published medical sources. We look first to the American College of Obstetricians and Gynecologists and UK public sector health information, then to reviews of studies, US government health sources and academic medical centers. Every Library topic lists its sources and the month they were checked. | src/lib/library/topics.js (the sources on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
+| Has a clinician checked the Library? | docs/CLINICIAN-REVIEW.md (Library) |
+| Not yet. The topics are awaiting clinician review, and no clinician has signed them off. Please treat them as general information, and talk with your clinician about anything medical. | docs/CLINICIAN-REVIEW.md (Library): every topic is "Awaiting clinician sign-off"; src/lib/library.js LIBRARY_COPY.foot |
+| Can I share my log with my doctor? | src/lib/providerReport.js |
+| Yes, with a visit report. The app turns your log into a PDF on your device, and you choose who gets it. Reports covering 1 or 3 months are always free. Pro adds longer reports with more detail. | src/lib/providerReport.js FREE_RANGES, REPORT_COPY.free; src/lib/pdf.js; src/lib/plan.js PRO_PLAN.detailedReport; src/lib/trial.js (exports stay open after the free week) |
+| The pregnancy stage doesn't have a visit report. | src/lib/routes.js PREG_VIEWS (no Report in pregnancy) |
 | What if something feels urgent? | public/legal/medical-disclaimer.html |
-| Call your local emergency number (911 in the United States). If you are thinking about harming yourself, in the United States call or text 988. | public/legal/medical-disclaimer.html (the emergency notice); public/legal/terms.html; site/pages/support.mjs |
+| Get help right away. Call your local emergency number (911 in the United States). If you are thinking about harming yourself, in the United States call or text 988. Solia Health does not watch over you and can't call for help. | public/legal/medical-disclaimer.html (the emergency notice; What Solia Health does not do); public/legal/terms.html; site/pages/support.mjs |
 | Get help from Support | label |
 | Solia Health: cycle, fertility, pregnancy, perimenopause and menopause tracking that lives on your device. A phone shows the app's Home screen with example data. | site/img/og.jpg (drawn by site/cards.mjs from the front page's headline and the Home screenshot); src/lib/onboarding.js STAGE_CARDS; src/lib/storage.js |
 | Questions · Solia Health | label |
-| Short answers about Solia Health: medical questions, your data, plans and the Library. | site/pages/plain.mjs (what the page holds) |
+| What Solia Health is, what it tracks, how your data is kept private, what it costs and where the health information comes from. | site/pages/plain.mjs questionsPage (what the page holds) |
 | Skip to the content | label |
 | Solia | docs/brand/README.md the product's name |
 | Health | docs/brand/README.md the product's name |

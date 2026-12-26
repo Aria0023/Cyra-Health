@@ -155,23 +155,27 @@ ${body.filter(Boolean).map(([html, s, href]) => (href ? `<p class="more"><a href
 </div>
 </details>`;
 
-/** The six questions the front page answers; the Questions page answers more. */
+/** The six questions the front page answers, in the order a first visitor asks; the Questions page answers more. */
 export function sixQuestions(ctx) {
   const { d } = ctx;
   return [
+    { id: "q-what", q: "What is Solia Health?", src: "src/lib/onboarding.js STAGE_CARDS", body: [
+      ["<strong>A private health tracker</strong> for your cycle, trying to conceive, pregnancy, perimenopause and menopause.", "src/lib/onboarding.js STAGE_CARDS (the five stages); src/lib/storage.js (the record is kept on the device)"],
+      ["You log how you feel in a few taps and see what tends to go together. In every stage except pregnancy, you can also make a visit report to take to your doctor.", `src/lib/routes.js LOG_ITEMS, PREG_VIEWS (no Report in pregnancy); ${UI} logSheet.oneTapOpensTheRight; src/lib/guide.js VIEW_HINTS.patterns; src/lib/providerReport.js`]] },
+    { id: "q-different", q: "How is it different from other tracking apps?", src: LABEL, body: [
+      ["We can only speak for Solia Health. Here is what you get with us:", LABEL],
+      ["<strong>Your log stays with you.</strong> It lives on your device, and our servers don't keep a copy. There are no ad networks and no trackers.", "src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/features.js (cloudBackup is off); package.json (no advertising or analytics dependency); public/legal/privacy.html section 6; e2e/privacy.spec.mjs"],
+      ["<strong>One app for five life stages.</strong> When your stage changes, everything you logged comes with you.", `src/lib/onboarding.js STAGE_CARDS; ${UI} you.cyraIsShapedAroundOne`],
+      ["<strong>Made to help at appointments.</strong> A visit report turns your log into a few clear charts, in every stage except pregnancy.", "src/lib/providerReport.js REPORT_COPY.lead; src/lib/routes.js PREG_VIEWS (no Report in pregnancy)"],
+      ["<strong>Sources you can check.</strong> Every Library topic lists where its information comes from.", "src/lib/library/topics.js (sources on every topic); src/components/Library.jsx; src/lib/library.test.mjs"]] },
+    { id: "q-data", q: "Where is my data kept?", src: "src/lib/feedback.js helpItems (Where does my data live?)", body: [
+      [`<strong>On your device.</strong> What you log is saved there, and ${keep(d.privacy.storeCopy)} That also means we can't see your log or get it back for you, so save a backup now and then.`, "src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js; public/legal/privacy.html section 2"]] },
+    { id: "q-free", q: "Is it free?", src: "src/lib/trial.js TRIAL_DAYS", body: [
+      [`<strong>The first ${d.pricing.trialDays} days are free,</strong> with all logging and tracking and no card needed. After that, adding new entries needs Pro, our paid plan.`, "src/lib/trial.js TRIAL_DAYS, canLog (the week is counted on the device; no purchase is involved)"],
+      ["Without Pro, you can still open, export or delete everything you logged. Every guided practice and our safety guidance stay free too.", "src/components/ProSheet.jsx FREE_KEEPS_TRIAL; src/lib/trial.js; src/lib/mind.js PRACTICES (free: true)"]] },
     { id: "q-medical", q: "Is it a medical device?", src: "public/legal/medical-disclaimer.html", body: [
-      ["<strong>No.</strong> It does not diagnose or treat any condition. It has not been reviewed or cleared by the U.S. Food and Drug Administration.", "public/legal/medical-disclaimer.html (\"Solia Health is not a medical device\"); public/legal/terms.html"]] },
+      ["<strong>No.</strong> It shows patterns in what you log and gives general health information. It does not diagnose or treat any condition, and it does not replace your clinician. It has not been reviewed or cleared by the U.S. Food and Drug Administration.", "public/legal/medical-disclaimer.html (\"Solia Health is not a medical device\"); public/legal/terms.html"]] },
     { id: "q-contraception", q: "Is it birth control?", src: "src/lib/learn.js; public/legal/medical-disclaimer.html", body: [
-      [`<strong>No.</strong> ${keep(d.learn.fertile[4])} Its predictions are estimates and can be wrong.`, "src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html (\"Not for birth control\"); src/screens/CalendarScreen.jsx (\"Estimates — not contraception.\")"]] },
-    { id: "q-data", q: "Where is my data?", src: "src/lib/feedback.js helpItems (Where does my data live?)", body: [
-      [`<strong>On your device.</strong> ${keep(d.privacy.storeCopy)} So save a backup now and then.`, "src/lib/storage.js; src/lib/disclosures.js storeCopyLine; src/lib/feedback.js helpItems (Where does my data live?); src/lib/backup.js"]] },
-    { id: "q-cancel", q: "How do I cancel?", src: "src/lib/feedback.js helpItems (How do I cancel Pro?)", body: [
-      ["<strong>In the App Store or Google Play,</strong> where you subscribed. Deleting the app doesn't cancel it.", "src/lib/feedback.js helpItems (How do I cancel Pro?); src/lib/pricing.js CANCEL_LINES"],
-      ["Steps for each store", "site/pages/support.mjs (the Support page: Cancel a subscription); src/lib/pricing.js CANCEL_LINES", "/support/"]] },
-    { id: "q-delete", q: "How do I delete everything?", src: "src/lib/disclosures.js; src/lib/signin.js", body: [
-      ["<strong>In the app, at any time:</strong> You → Privacy &amp; your data → Delete everything.", "src/components/DataControls.jsx (Delete everything); src/lib/youMenu.js (the page names); src/lib/disclosures.js ACCOUNT_DELETE_LINE, wipeConfirm; e2e/store-checks.spec.mjs"],
-      ["What is deleted and kept", "site/pages/delete.mjs (the page's sections)", "/delete-account/"]] },
-    { id: "q-tracking", q: "Does the website track me?", src: "site/pages/layout.mjs CSP; src/lib/site.test.mjs", body: [
-      ["<strong>No.</strong> These pages set no cookies and load nothing from other sites. Like any website, our host receives the usual request details, such as your IP address.", "site/pages/layout.mjs CSP (the browser refuses anything from another origin); src/lib/site.test.mjs and e2e/site.spec.mjs (fail on another origin, a cookie or stored data); render.yaml (the site is a Render static site); public/legal/privacy.html (\"Every connection to our server\")"]] },
+      [`<strong>No.</strong> ${keep(d.learn.fertile[4])} Its predictions are estimates and can be wrong, even if your cycles are regular, so do not use it to prevent pregnancy.`, "src/lib/learn.js LEARN fertile; public/legal/medical-disclaimer.html (\"Not for birth control\"); src/screens/CalendarScreen.jsx (\"Estimates — not contraception.\")"]] },
   ];
 }

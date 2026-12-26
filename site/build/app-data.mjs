@@ -67,12 +67,12 @@ export async function loadAppData() {
   const vite = await createServer({ root: ROOT, mode: "production", appType: "custom", logLevel: "silent" /* a module that fails to load still throws below; this only hides Vite's note when the helper server closes */, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] }, plugins: [noPrebundle] });
   try {
     const load = (p) => vite.ssrLoadModule(p);
-    const [constants, pricing, plans, trial, pro, features, flows, taps, feedback, links, disclosures, signin, shop, devices, learn, home, guide, onboarding, mind, org, art, icon, brand, purchase, ui, topics, library, weeks] = await Promise.all([
+    const [constants, pricing, plans, trial, pro, features, flows, taps, feedback, links, disclosures, signin, shop, devices, learn, home, guide, onboarding, mind, org, art, icon, brand, purchase, ui, topics, library, weeks, guest] = await Promise.all([
       "/src/lib/constants.js", "/src/lib/pricing.js", "/src/lib/plans.js", "/src/lib/trial.js", "/src/components/ProSheet.jsx", "/src/lib/features.js",
       "/src/lib/privacyFlows.js", "/src/lib/shopTaps.js", "/src/lib/feedback.js", "/src/lib/links.js", "/src/lib/disclosures.js", "/src/lib/signin.js",
       "/src/lib/shop.js", "/src/lib/devices.js", "/src/lib/learn.js", "/src/lib/home.js", "/src/lib/guide.js", "/src/lib/onboarding.js", "/src/lib/mind.js",
       "/src/lib/org.js", "/src/components/StageArt.jsx", "/src/components/Icon.jsx", "/src/components/BrandMark.jsx", "/src/lib/purchase.js", "/src/locales/en-ui.js",
-      "/src/lib/library/topics.js", "/src/lib/library.js", "/src/lib/pregWeeks.js",
+      "/src/lib/library/topics.js", "/src/lib/library.js", "/src/lib/pregWeeks.js", "/src/lib/guest.js",
     ].map(load));
     const env = loadEnv("production", ROOT, "VITE_");
     const svg = (C, props) => renderToStaticMarkup(React.createElement(C, props));
@@ -123,6 +123,8 @@ export async function loadAppData() {
         storeCopy: disclosures.storeCopyLine(false),
       },
       help: Object.fromEntries(feedback.helpItems({ trialGate: false, native: true, server: true, wearables: !!F.wearables, deviceSync: !!F.deviceSync, accounts: !!F.cloudBackup }).map((i) => [i.id, i])),
+      /* whether the app asks for an account, and how long a guest may use it first ("2 days"; "" = no guest window) */
+      account: { required: signin.REQUIRE_SIGNIN, guest: guest.GUEST_HOURS > 0 ? guest.guestSpan(guest.GUEST_HOURS) : "" },
       deletion: {
         wipeWeb: disclosures.wipeConfirm(F, false, false).trim(), wipePhone: disclosures.wipeConfirm(F, true, false).trim(),
         moreWeb: disclosures.wipeMore(F, false), morePhone: disclosures.wipeMore(F, true),
