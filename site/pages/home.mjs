@@ -92,7 +92,7 @@ ${go(ctx, c, "/library/", "See the whole Library")}
 </div>`, { id: "library", label: "library-h", wrap: "alib" });
 }
 
-/* Six things in words and icons: the hero has the site's one picture of the app (owner, 2026-12-27). */
+/* Six things in words and icons: the hero has the page's one picture of the app (owner, 2026-12-27). */
 function features(ctx, c) {
   const { d } = ctx;
   const count = d.practices.length;

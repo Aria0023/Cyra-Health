@@ -11,9 +11,12 @@ It records what the owner has chosen and rejected. `CLAUDE.md` hard rules win ov
   - **By night:** the same bands in deep violet, blue, plum and teal, with light boxes and pastel icon tiles. Night must not read as dark, flat or one colour.
   - **Long reading pages** (Library topics, legal) stay mostly white: a tinted band at the top and tinted boxes for what matters, "When to see a clinician" most of all.
   - **Gone from the website:** the full-page pastel wash, frosted glass, glows, gradient icon chips. Do not bring them back.
-- **Website: one app screen, in the hero, and no more** (owner, 2026-12-27). The owner said: "i would be careful not to show too much of phone interface, otherwise others will rip it." After mock-ups: "no no i liked the circular attached before, i meant the rest of site like "Screens" revealed too much".
+- **Website: one whole-app phone, in the hero, and a cropped sneak peek on each stage page** (owner, 2026-12-27). The owner said: "i would be careful not to show too much of phone interface, otherwise others will rip it." After mock-ups: "no no i liked the circular attached before, i meant the rest of site like "Screens" revealed too much".
   - The front page hero stays as it is: the arc, the five stage drawings and the one phone with the cycle ring.
-  - No "Screens" section and no other app screenshot on any page. Features are described in words and icons.
+  - Shown the site with no other screens, with a screenshot of three phones cut off by a banner: "almost, maybe sneak peak at like clue, here is screen shot". So each stage page has one band, "A sneak peek": three phones side by side, the middle one larger and in front, all cut off by the foot of a tinted panel. About half of each screen shows, never more than 55%.
+  - The hidden part of a screen must not exist on the site: the three are cropped as they are captured and saved as one flattened picture (`site/shots.mjs` PEEKS). Never crop a full screenshot with CSS.
+  - It must look like Solia, not like the reference ("make sure there not copied or even look like it,"): our phone frame, our band tints a step deeper, no blob shapes, no violet panel (My Cycle uses rose, PCOS sky).
+  - No "Screens" section, no captions per screen, and no other app screenshot on any page. Features are described in words and icons.
   - The build publishes only the pictures a page uses. Do not add an app screenshot without asking the owner.
 - **App:** Aura is the default (owner request 2026-12-20; was Soft). Nine styles stay. Bloom is gone and does not come back.
 - **Rejected:** Cream, Bold contrast, heavy saturated blocks, flat grey or single-hue screens.

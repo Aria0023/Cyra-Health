@@ -152,18 +152,24 @@ export function notice(ctx, c) {
 </section>`;
 }
 
-/** A phone showing one committed screenshot (site/img/shots.json), light or dark with the visitor's scheme. */
-export function phone(ctx, c, id, { eager = false, cls = "" } = {}) {
+/** One committed picture (site/img/shots.json), light or dark with the visitor's scheme. */
+function picture(ctx, c, id, eager = false) {
   const s = ctx.shots[id];
   if (!s) throw new Error(`[solia] no screenshot "${id}" in site/img/shots.json: run npm run site:shots`);
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
-  return `<figure class="phone${cls ? ` ${cls}` : ""}">
-<picture>
+  return `<picture>
 <source media="(prefers-color-scheme: dark)" srcset="${ctx.assets.img}${s.dark}">
 <img src="${ctx.assets.img}${s.light}" width="${s.width}" height="${s.height}" alt="${c.attr(s.alt, "site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED)")}" ${load}>
-</picture>
-</figure>`;
+</picture>`;
 }
+/** A phone showing one screenshot: the front page's hero. */
+export const phone = (ctx, c, id, { eager = false, cls = "" } = {}) => `<figure class="phone${cls ? ` ${cls}` : ""}">
+${picture(ctx, c, id, eager)}
+</figure>`;
+/** A banner with the tops of three phones, one picture (site/shots.mjs PEEKS), on a panel a step deeper than its band. */
+export const peek = (ctx, c, id, tone) => `<figure class="peek peek-${tone}">
+${picture(ctx, c, `peek-${id}`)}
+</figure>`;
 
 export const iconChip = (ctx, name) => `<span class="chip-ico" aria-hidden="true">${ctx.d.icons[name]}</span>`;
 export const mailto = (email) => `mailto:${escAttr(email)}`;

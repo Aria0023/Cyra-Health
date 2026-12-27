@@ -1,14 +1,18 @@
 /* One page per life stage, plus the PCOS module (owner, 2026-12-24). Information for anyone who visits: a page never sets a
    stage in the app, where each person has exactly one. "What Solia does" is the app's own tool names and lines, taken from
    the Library's topics for that stage (every one opens a real screen: src/lib/library.js LIBRARY_PLACES,
-   e2e/library-tools.spec.mjs), so a page can't promise a tool the app lacks. In words only: these pages show no picture of
-   the app's screens (owner, 2026-12-27: "\"Screens\" revealed too much"). */
+   e2e/library-tools.spec.mjs), so a page can't promise a tool the app lacks. The tools are in
+   words only; the one picture of the app is "A sneak peek", the tops of three screens (owner, 2026-12-27: "\"Screens\"
+   revealed too much", then "almost, maybe sneak peak"; docs/DESIGN-TASTE.md). */
 import { LABEL } from "./copy.mjs";
-import { band, page } from "./layout.mjs";
+import { band, page, peek } from "./layout.mjs";
 import { STAGE_PAGES, STAGE_LINES, PCOS_LINE, VOW, UI, go, storeButtons, toolList, contents, topicGroups, topicHref, topicsOf, topicSrc } from "./parts.mjs";
 
 const ESTIMATE = ["Estimates, not contraception.", "src/screens/CalendarScreen.jsx (\"Estimates — not contraception.\"); src/lib/engine.js (the prediction is a range)"];
 /* tools: "topic id:target"; open: the page's opening lines. */
+/* The sneak peek's tint is the stage's own, except on the two violet pages: a violet panel behind phones is another app's
+   look (owner: "make sure there not copied or even look like it"). My Cycle takes the rose of its drawing, PCOS the sky. */
+const PEEK_TONE = { "my-cycle": "rose", pcos: "sky" };
 const PAGES = {
   "my-cycle": {
     open: (d) => [["See your logged periods and what's likely next at a glance.", `${UI} cal.loggedPeriodsPredictionsAndThe; src/screens/CalendarScreen.jsx`], [d.guide.patterns, "src/lib/guide.js VIEW_HINTS.patterns"]],
@@ -42,7 +46,7 @@ export const stageDescription = (s) => {
 };
 
 export function stagePage(id) {
-  const s = STAGE_PAGES.find((x) => x.id === id), P = PAGES[id];
+  const s = STAGE_PAGES.find((x) => x.id === id), P = PAGES[id], peekTone = PEEK_TONE[id] || s.tone;
   return (ctx, c) => {
     const { d } = ctx;
     const tools = P.tools.map((key) => {
@@ -63,7 +67,7 @@ ${s.keys.length > 1
 ${storeButtons(ctx, c)}
 </div>
 <div class="bigart">${art}</div>`, { cls: "head", wrap: "ahead", attrs: ` data-stage="${s.art}"` })}
-${band("plain", `${contents(c, [["does", "What Solia does"], ["topics", "From the Library"], ["promise", "Your privacy"]], `<nav class="railnote" aria-labelledby="others">
+${band("plain", `${contents(c, [["does", "What Solia does"], ["peek", "A sneak peek"], ["topics", "From the Library"], ["promise", "Your privacy"]], `<nav class="railnote" aria-labelledby="others">
 <p id="others" class="rail-h">${c.t("Other stages", LABEL)}</p>
 <ul>
 ${STAGE_PAGES.filter((x) => x !== s).map((x) => `<li><a href="/${x.id}/">${c.t(x.name, "src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js")}</a></li>`).join("\n")}
@@ -79,12 +83,15 @@ ${urgent ? `<p class="ask">${c.t(urgent.help.ask, topicSrc(urgent))} <a href="${
 <p class="fine">${P.note ? `${c.t(...P.note)} ` : ""}${c.t("Your first 7 days include all logging and tracking. After that, logging is part of Pro.", "src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG)")}</p>
 </section>
 </div>`, { wrap: "read" })}
-${band(s.tone, `<h2 id="topics">${c.t("From the Library", LABEL)}</h2>
+${band(peekTone, `<h2 id="peek">${c.t("A sneak peek", LABEL)}</h2>
+${peek(ctx, c, s.id, peekTone)}
+<p class="fine">${c.t("Real screens, with example data.", "site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED)")}</p>`, { label: "peek", wrap: "bsec" })}
+${band("plain", `<h2 id="topics">${c.t("From the Library", LABEL)}</h2>
 <div>
 ${topicGroups(ctx, c, topicsOf(d, s))}
 ${go(ctx, c, "/library/", "See the whole Library")}
 </div>`, { label: "topics", wrap: "sec" })}
-${band("plain", `<h2 id="promise">${c.t(d.splash.privacyTitle, `${UI} splash.yourPrivacyPlainly`)}</h2>
+${band("sky", `<h2 id="promise">${c.t(d.splash.privacyTitle, `${UI} splash.yourPrivacyPlainly`)}</h2>
 <div class="text">
 <p class="open">${c.t(...VOW.line)}</p>
 <p>${c.t(...VOW.fact(d))} ${c.t(...VOW.choose)} ${c.t(...VOW.trackers)}</p>

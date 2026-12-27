@@ -12,5 +12,40 @@
     "height": 1688,
     "alt": "Solia Health's Log something sheet with example data: a list of what can be logged today, opened from the plus button.",
     "dark": "log-dark.webp"
+  },
+  "peek-my-cycle": {
+    "light": "peek-my-cycle-light.webp",
+    "width": 1820,
+    "height": 784,
+    "alt": "A cropped preview of three Solia Health screens for My Cycle, with example data: Calendar, Home and Patterns. Only the top of each screen shows.",
+    "dark": "peek-my-cycle-dark.webp"
+  },
+  "peek-trying-to-conceive": {
+    "light": "peek-trying-to-conceive-light.webp",
+    "width": 1820,
+    "height": 784,
+    "alt": "A cropped preview of three Solia Health screens for Trying to conceive, with example data: Logs, Home and Calendar. Only the top of each screen shows.",
+    "dark": "peek-trying-to-conceive-dark.webp"
+  },
+  "peek-pregnancy": {
+    "light": "peek-pregnancy-light.webp",
+    "width": 1820,
+    "height": 784,
+    "alt": "A cropped preview of three Solia Health screens for Pregnancy, with example data: Calendar, Home and Care roadmap. Only the top of each screen shows.",
+    "dark": "peek-pregnancy-dark.webp"
+  },
+  "peek-menopause": {
+    "light": "peek-menopause-light.webp",
+    "width": 1820,
+    "height": 784,
+    "alt": "A cropped preview of three Solia Health screens for Perimenopause and menopause, with example data: Patterns in perimenopause, Home in perimenopause and Calendar in menopause. Only the top of each screen shows.",
+    "dark": "peek-menopause-dark.webp"
+  },
+  "peek-pcos": {
+    "light": "peek-pcos-light.webp",
+    "width": 1820,
+    "height": 784,
+    "alt": "A cropped preview of three Solia Health screens for PCOS, with example data: Cycles, Home and Patterns. Only the top of each screen shows.",
+    "dark": "peek-pcos-dark.webp"
   }
 }

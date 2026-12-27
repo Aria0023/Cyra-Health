@@ -191,8 +191,9 @@ script on the front page (`site/static/go.js`, which opens the web app for someo
   `docs/plans/website-claims.md` (`npm run site:claims` rewrites it; the unit tests fail if it is out of date).
 - **It loads nothing from anywhere else and sets no cookie**, and each page carries a Content-Security-Policy that says so.
   Unit tests and `e2e/site.spec.mjs` fail if that changes.
-- `npm run site:shots` retakes the two app screenshots in `site/img/` (from the demo seed, light and dark): Home, for the
-  front page, and the log sheet, for the ad kit only. The build publishes only the pictures a page uses.
+- `npm run site:shots` retakes the app pictures in `site/img/` (from the demo seed, light and dark): Home, for the front
+  page; the log sheet, for the ad kit only; and the five "A sneak peek" banners of the stage pages, each one flattened
+  picture of the tops of three screens (`SHOTS_ONLY=peek` retakes only these). The build publishes only the pictures a page uses.
 - Download buttons read `VITE_APP_STORE_URL` / `VITE_PLAY_STORE_URL` at build time (unset = "Coming soon …" as text).
 
 ## Phone apps (iOS / Android)

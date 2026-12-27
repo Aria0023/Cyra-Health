@@ -101,7 +101,8 @@ export function renderPages(d) {
   return PAGES.map((p) => { const c = makeCopy(p.rel); const html = p.render(ctx, c); return { id: p.id, rel: p.rel, html, claims: c.claims }; });
 }
 
-/** The files of site/img/ the pages really use (the hero's screenshot and the sharing card). Only these are published
+/** The files of site/img/ the pages really use (the hero's screenshot, the five cropped
+    sneak peeks and the sharing card). Only these are published
     (owner, 2026-12-27: "careful not to show too much of phone interface"); the ad kit's own sources stay in the repo. */
 export const usedImages = (pages) => [...new Set(pages.flatMap((p) => [...p.html.matchAll(/\/site\/img\/([\w-]+\.(?:webp|jpg))/g)].map((m) => m[1])))].sort();
 
