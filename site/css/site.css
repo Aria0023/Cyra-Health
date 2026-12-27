@@ -159,7 +159,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .lab p { max-width: 24em; color: var(--soft); }
 .lab p strong { color: var(--ink); }
 .lab .fine { margin-top: 12px; }
-.lab .phone { width: 236px; margin-top: 22px; }
 @media (min-width: 860px) { .asec { grid-template-columns: minmax(0, 3.6fr) minmax(0, 8.4fr); } }
 /* the five stages as an index; each row's drawing sits on its own stage's colours */
 .stage { border-bottom: 1px solid var(--hair); }
@@ -196,6 +195,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .does h3 { margin-bottom: 4px; font-size: 1.4rem; }
 .does p { color: var(--soft); }
 @media (min-width: 700px) { .does { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; } .does li { grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; } }
+@media (min-width: 960px) { .does { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .sourcing .big { max-width: 24em; margin-bottom: 14px; font: 500 clamp(1.4rem, 1.2rem + .9vw, 1.75rem)/1.3 var(--ff-display); }
 .sourcing .go { margin-top: 8px; }
 
@@ -272,11 +272,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .body > section > p + .helps { margin-top: 20px; }
 .body > section > p + .rows { margin-top: 22px; }
 @media (min-width: 900px) { .rows:not(.flows) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; } }
-.plates { display: flex; flex-wrap: wrap; gap: 28px; }
-.plate { width: min(236px, 100%); }
-.plate .phone { width: 100%; }
-@media (max-width: 560px) { .plates { gap: 22px 16px; } .plate { width: calc(50% - 8px); } .plate .phone { padding: 5px; border-radius: 28px; } .plate .phone img { border-radius: 23px; } .plate h3 { margin-top: 10px; font-size: 1.02rem; } }
-.plate h3 { margin-top: 14px; text-align: center; }
 .names { border-top: 1px solid var(--hair); }
 .names li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 13px 0; border-bottom: 1px solid var(--hair); }
 .names b { font: 500 1.2rem/1.35 var(--ff-display); }

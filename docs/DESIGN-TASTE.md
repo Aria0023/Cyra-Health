@@ -11,13 +11,17 @@ It records what the owner has chosen and rejected. `CLAUDE.md` hard rules win ov
   - **By night:** the same bands in deep violet, blue, plum and teal, with light boxes and pastel icon tiles. Night must not read as dark, flat or one colour.
   - **Long reading pages** (Library topics, legal) stay mostly white: a tinted band at the top and tinted boxes for what matters, "When to see a clinician" most of all.
   - **Gone from the website:** the full-page pastel wash, frosted glass, glows, gradient icon chips. Do not bring them back.
+- **Website: one app screen, in the hero, and no more** (owner, 2026-12-27). The owner said: "i would be careful not to show too much of phone interface, otherwise others will rip it." After mock-ups: "no no i liked the circular attached before, i meant the rest of site like "Screens" revealed too much".
+  - The front page hero stays as it is: the arc, the five stage drawings and the one phone with the cycle ring.
+  - No "Screens" section and no other app screenshot on any page. Features are described in words and icons.
+  - The build publishes only the pictures a page uses. Do not add an app screenshot without asking the owner.
 - **App:** Aura is the default (owner request 2026-12-20; was Soft). Nine styles stay. Bloom is gone and does not come back.
 - **Rejected:** Cream, Bold contrast, heavy saturated blocks, flat grey or single-hue screens.
 
 ## Layout and words
 - The five app tabs never change. Do not add a sixth.
 - Keep screens light: do not hide important things (products, AI, membership), and do not pile everything on one page.
-- Website copy is brief. Say what it does, not how it works. Keep the images.
+- Website copy is brief. Say what it does, not how it works. Keep the hero phone and the drawings.
 - In messages to the owner, use plain words and **bold lead-ins**.
 
 ## Motion

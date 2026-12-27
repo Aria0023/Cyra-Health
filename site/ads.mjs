@@ -9,7 +9,7 @@
    Every line is a public claim and has to be literally true of the build, like the website's: each has `src`, the app
    or backend file that makes it true. Wording rules the lines were written to are in RULES below; they are a working
    checklist, NOT legal advice.
-   Nothing here is shipped in dist/: site/build/site.mjs copies only site/img/. */
+   Nothing here is shipped in dist/: site/build/site.mjs copies only the pictures a page uses. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

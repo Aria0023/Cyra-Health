@@ -101,6 +101,10 @@ export function renderPages(d) {
   return PAGES.map((p) => { const c = makeCopy(p.rel); const html = p.render(ctx, c); return { id: p.id, rel: p.rel, html, claims: c.claims }; });
 }
 
+/** The files of site/img/ the pages really use (the hero's screenshot and the sharing card). Only these are published
+    (owner, 2026-12-27: "careful not to show too much of phone interface"); the ad kit's own sources stay in the repo. */
+export const usedImages = (pages) => [...new Set(pages.flatMap((p) => [...p.html.matchAll(/\/site\/img\/([\w-]+\.(?:webp|jpg))/g)].map((m) => m[1])))].sort();
+
 /** Writes the site into outDir (which already holds app/). Returns the files written, relative to outDir. */
 export async function buildSite({ outDir, data = null }) {
   const d = data || await loadAppData();
@@ -112,8 +116,9 @@ export async function buildSite({ outDir, data = null }) {
   put(site("notice.js"), read("static", "notice.js"));
   put(site("site.css"), siteCss(d));
   for (const f of siteFonts().files) put(site(`fonts/${f.name}`), fs.readFileSync(f.from));
-  for (const name of fs.readdirSync(path.join(SITE_DIR, "img")).filter((n) => /\.(webp|jpg)$/.test(n))) put(site(`img/${name}`), read("img", name));
-  for (const p of renderPages(d)) put(p.rel, p.html);
+  const pages = renderPages(d);
+  for (const name of usedImages(pages)) put(site(`img/${name}`), read("img", name));
+  for (const p of pages) put(p.rel, p.html);
   put("robots.txt", robotsTxt(d.site.url));
   const sitemap = sitemapXml(d.site.url, PAGES.filter((p) => p.path).map((p) => p.path));
   if (sitemap) put("sitemap.xml", sitemap);

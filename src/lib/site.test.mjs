@@ -18,7 +18,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
-import { renderPages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
+import { renderPages, usedImages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
 import { siteDark, siteLight, siteFills, stageTile, mixHex, pastelOf, themeColors, HUES, TONE } from "../../site/build/tokens.mjs";
 import { loadAppData, siteUrl, launchAction } from "../../site/build/app-data.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
@@ -619,7 +619,7 @@ test("the faces are the app's own font files, served by the site itself", () => 
 test("screenshots are committed, sized and described; the stage illustrations and icons are the app's", () => {
   const shots = JSON.parse(read("site/img/shots.json"));
   const used = [...HOME.matchAll(/<img src="\/site\/img\/([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)"/g)];
-  assert.equal(used.length, 2, "two phones on the front page: Home inside the arc, and Your patterns");
+  assert.deepEqual(used.map((m) => m[1]), ["home-light.webp"], "one phone on the front page: Home inside the arc");
   assert.equal((HOME.match(/<img\b/g) || []).length, used.length, "every img has src, width, height and alt");
   for (const [, file, w, h, alt] of used) {
     const s = Object.values(shots).find((x) => x.light === file);
@@ -629,8 +629,7 @@ test("screenshots are committed, sized and described; the stage illustrations an
     for (const f of [s.light, s.dark]) { const b = fs.readFileSync(path.join(ROOT, "site", "img", f)); assert.equal(b.subarray(0, 4).toString(), "RIFF"); assert.equal(b.subarray(8, 12).toString(), "WEBP"); assert.ok(b.length < 120_000, `${f} is ${b.length} bytes`); }
     assert.ok(HOME.includes(`<source media="(prefers-color-scheme: dark)" srcset="/site/img/${s.dark}">`), `${file}: its dark twin`);
   }
-  assert.equal((HOME.match(/fetchpriority="high"/g) || []).length, 1, "only the first phone loads eagerly");
-  assert.equal((HOME.match(/loading="lazy"/g) || []).length, 1);
+  assert.equal((HOME.match(/fetchpriority="high"/g) || []).length, 1, "the hero's picture loads first");
   assert.deepEqual([...HOME.matchAll(/<li class="stage" data-stage="([a-z]+)">/g)].map((m) => m[1]), ["cycle", "ttc", "preg", "peri", "meno"]);
   assert.deepEqual([...HOME.matchAll(/<svg class="stageart" data-art="([a-z]+)"/g)].map((m) => m[1]), ["cycle", "ttc", "preg", "peri", "meno", "cycle", "ttc", "preg", "peri", "meno"], "StageArt, rendered from src/components/StageArt.jsx: on the arc, then in the list");
   assert.ok(HOME.includes('<svg class="brandmark" aria-hidden="true"'));
@@ -678,18 +677,25 @@ test("no page says or implies that a clinician has reviewed the content", () => 
   assert.ok(!/\bNHS\b/.test(plain(page("sources/index.html").html)));
 });
 
-test("stage pages: every topic of the stage, real screens, and links to the rest", () => {
+test("stage pages: every topic of the stage, what Solia does in words, no picture of a screen, and links to the rest", () => {
   const seen = [];
   for (const p of STAGE_PATHS) {
     const { html } = page(`${p}/index.html`);
     const topics = [...html.matchAll(/href="\/library\/([a-z-]+)\/"/g)].map((m) => m[1]);
     assert.ok(new Set(topics).size >= 5, p); seen.push(...new Set(topics));
-    const imgs = [...html.matchAll(/<img src="\/site\/img\/([^"]+)" width="\d+" height="\d+" alt="([^"]+)"[^>]*>/g)];
-    assert.ok(imgs.length > 0 && imgs.every((m) => fs.existsSync(path.join(ROOT, "site", "img", m[1])) && /example data/.test(m[2])), `${p}: screens`);
-    assert.equal(imgs.length, (html.match(/<img\b/g) || []).length, p);
-    assert.equal(imgs.length, (html.match(/loading="lazy"/g) || []).length, `${p}: pictures below the fold load late`);
+    assert.ok(!/<img\b|<picture\b|id="screens"|href="#screens"/.test(html), `${p}: no app screens`);
+    assert.equal((html.match(/<ul class="rows">[\s\S]*?<\/ul>/)[0].match(/<li>/g) || []).length, 8, `${p}: the tools, in words`);
   }
   assert.deepEqual([...new Set(seen)].sort(), LIBRARY.map((t) => t.id).sort(), "every topic is on a stage page");
+});
+
+/* "careful not to show too much of phone interface, otherwise others will rip it" (owner, 2026-12-27) */
+test("the site publishes one app screen: the hero's, light and dark, beside the sharing card", () => {
+  assert.deepEqual(usedImages(PAGES), ["home-dark.webp", "home-light.webp", "og.jpg"]);
+  for (const { rel, html } of PAGES) assert.equal((html.match(/<img\b/g) || []).length, rel === "index.html" ? 1 : 0, rel);
+  // the repo keeps only those and the ad kit's own source
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, "site", "img")).sort(), ["home-dark.webp", "home-light.webp", "log-dark.webp", "log-light.webp", "og.jpg", "shots.json"]);
+  assert.ok(read("site/build/site.mjs").includes("for (const name of usedImages(pages)) put("), "the build copies what the pages use, not the folder");
 });
 
 /* ---------- Task 3: support, delete your account, search and sharing ---------- */
@@ -893,7 +899,7 @@ test("ad kit: ADS.md is generated and says it is not legal advice; twelve pictur
     assert.ok(!/https?:\/\//.test(c.html.replace(/xmlns="http:\/\/www\.w3\.org\/[^"]+"/g, "")), "a card loads nothing from anywhere: fonts and pictures are inside it");
   }
   assert.deepEqual(fs.readdirSync(ADS_DIR).sort(), cards.map((c) => path.basename(c.out)).sort(), "nothing else in docs/marketing/ads/");
-  // not shipped: the site builder copies site/img/ only, and the ads are not there
+  // not shipped: the site builder copies only the pictures the pages use, and the ads are not there
   const builder = read("site/build/site.mjs");
   assert.ok(!/marketing|ads\.mjs/.test(builder.replace(/\/\*[\s\S]*?\*\//g, "")));
   assert.ok(!fs.readdirSync(path.join(ROOT, "site", "img")).some((f) => /privacy-first|life-stages|quick-log/.test(f)));

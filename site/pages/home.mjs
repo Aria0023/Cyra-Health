@@ -92,6 +92,7 @@ ${go(ctx, c, "/library/", "See the whole Library")}
 </div>`, { id: "library", label: "library-h", wrap: "alib" });
 }
 
+/* Six things in words and icons: the hero has the site's one picture of the app (owner, 2026-12-27). */
 function features(ctx, c) {
   const { d } = ctx;
   const count = d.practices.length;
@@ -105,13 +106,10 @@ function features(ctx, c) {
     ["breath", `${cap(words[count] || String(count))}${allFree ? " free" : ""} practices`, "src/lib/mind.js PRACTICES (the count and free: true are read at build time); src/components/ProSheet.jsx FREE_KEEPS", `Short guided breathing and relaxation. ${d.supportLine}`, "src/lib/guide.js VIEW_HINTS.mind (short guided breathing and relaxation); src/lib/mind.js PRACTICES, SUPPORT_LINE"],
     ["watch", "Devices", "src/lib/devices.js DEVICE_COPY", "Optional watch, ring or glucose sensor.", "src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (device connections start off)"],
   ];
-  return band("rose", `<div class="lab">
-<h2 id="features-h">${c.t("What it does", LABEL)}</h2>
-${phone(ctx, c, "patterns")}
-</div>
+  return band("rose", `<h2 id="features-h">${c.t("What it does", LABEL)}</h2>
 <ul class="does">
 ${DOES.map(([icon, title, titleSrc, text, src], i) => `<li>${chip(ctx, icon, [1, 3, 2, 4, 0, 1][i])}<div><h3>${c.t(title, titleSrc)}</h3><p>${c.t(text, src)}</p></div></li>`).join("\n")}
-</ul>`, { id: "features", label: "features-h", wrap: "asec" });
+</ul>`, { id: "features", label: "features-h", wrap: "bsec" });
 }
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
