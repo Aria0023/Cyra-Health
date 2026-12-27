@@ -111,11 +111,11 @@ ${notice(ctx, c)}`;
 
 /** A section of the page as one flat band from edge to edge (owner, 2026-12-25: "some seperation between section"), its
     matter in the page's own width inside it. tone: plain | iris | sky | rose | peach | mint | blush (site.css .band-*);
-    label: the id of the heading that names the section (without one it is a plain block); cls: more classes on the band;
+    label: the id of the heading that names the section (without one it is a plain block); name: a spoken name instead, already escaped, for a section with no heading; cls: more classes on the band;
     wrap: the classes, and any attributes, of the box inside. Neighbours never share a tone, except a `join`ed one. */
-export function band(tone, inner, { id = "", label = "", cls = "", wrap = "", attrs = "" } = {}) {
-  const tag = label ? "section" : "div";
-  return `<${tag} class="band band-${tone}${cls ? ` ${cls}` : ""}"${id ? ` id="${id}"` : ""}${label ? ` aria-labelledby="${label}"` : ""}>
+export function band(tone, inner, { id = "", label = "", name = "", cls = "", wrap = "", attrs = "" } = {}) {
+  const tag = label || name ? "section" : "div";
+  return `<${tag} class="band band-${tone}${cls ? ` ${cls}` : ""}"${id ? ` id="${id}"` : ""}${label ? ` aria-labelledby="${label}"` : ""}${name ? ` aria-label="${name}"` : ""}>
 <div class="wrap${wrap ? ` ${wrap}` : ""}"${attrs}>
 ${inner}
 </div>
@@ -166,10 +166,12 @@ function picture(ctx, c, id, eager = false) {
 export const phone = (ctx, c, id, { eager = false, cls = "" } = {}) => `<figure class="phone${cls ? ` ${cls}` : ""}">
 ${picture(ctx, c, id, eager)}
 </figure>`;
-/** A banner with the tops of three phones, one picture (site/shots.mjs PEEKS), on a panel a step deeper than its band. */
-export const peek = (ctx, c, id, tone) => `<figure class="peek peek-${tone}">
-${picture(ctx, c, `peek-${id}`)}
-</figure>`;
+/** Two round windows on the app (site/shots.mjs WINDOWS): one line in the front page's five hues runs over the first and on
+    under the second. */
+export const portholes = (ctx, c, stage) => `<div class="ports">
+<svg class="arc" viewBox="0 0 1000 500" aria-hidden="true" focusable="false"><defs><linearGradient id="arc-g" x1="0" x2="1"><stop class="g1" offset="0"/><stop class="g2" offset=".25"/><stop class="g3" offset=".5"/><stop class="g4" offset=".75"/><stop class="g5" offset="1"/></linearGradient></defs><path class="arc-band" stroke="url(#arc-g)" d="M33.5 375 A250 250 0 1 1 500 250 A250 250 0 1 0 966.5 125"/></svg>
+${Object.keys(ctx.shots).filter((id) => id.startsWith(`window-${stage}-`)).map((id) => `<figure class="port">\n${picture(ctx, c, id)}\n</figure>`).join("\n")}
+</div>`;
 
 export const iconChip = (ctx, name) => `<span class="chip-ico" aria-hidden="true">${ctx.d.icons[name]}</span>`;
 export const mailto = (email) => `mailto:${escAttr(email)}`;

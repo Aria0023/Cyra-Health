@@ -21,7 +21,7 @@ import { nativeDistProblems } from "../../site/build/native-check.mjs";
 import { renderPages, usedImages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
 import { siteDark, siteLight, siteFills, stageTile, mixHex, pastelOf, themeColors, HUES, TONE } from "../../site/build/tokens.mjs";
 import { loadAppData, siteUrl, launchAction } from "../../site/build/app-data.mjs";
-import { PEEKS, PEEK_KEEP, peekAlt } from "../../site/shots.mjs";
+import { WINDOWS, windowAlt, windowId, windowShare } from "../../site/shots.mjs";
 import { robotsTxt, sitemapXml, OG_IMAGE } from "../../site/build/seo.mjs";
 import { adConcepts, storeListing, adCards, adsMarkdown, AD_SIZES, LIMITS, RULES, ADS_DIR, ADS_FILE } from "../../site/ads.mjs";
 import { tokensCss } from "../../site/build/tokens.mjs";
@@ -678,21 +678,24 @@ test("no page says or implies that a clinician has reviewed the content", () => 
   assert.ok(!/\bNHS\b/.test(plain(page("sources/index.html").html)));
 });
 
-test("stage pages: every topic of the stage, what Solia does in words, one sneak peek, and links to the rest", () => {
+test("stage pages: every topic of the stage, what Solia does in words, two round windows without a word, and links to the rest", () => {
   const seen = [];
   for (const p of STAGE_PATHS) {
     const { html } = page(`${p}/index.html`);
     const topics = [...html.matchAll(/href="\/library\/([a-z-]+)\/"/g)].map((m) => m[1]);
     assert.ok(new Set(topics).size >= 5, p); seen.push(...new Set(topics));
     assert.ok(!/id="screens"|href="#screens"/.test(html), `${p}: the Screens section is gone`);
-    assert.equal((html.match(/<img\b/g) || []).length, 1, `${p}: one picture, the sneak peek`);
-    const img = html.match(/<figure class="peek peek-([a-z]+)">[\s\S]*?<\/figure>/);
-    assert.ok(img && html.includes('<h2 id="peek">A sneak peek</h2>') && html.includes('href="#peek"'), p);
-    assert.ok(img[0].includes(`srcset="/site/img/peek-${p}-dark.webp"`) && img[0].includes(`src="/site/img/peek-${p}-light.webp"`), `${p}: its own banner, light and dark`);
-    assert.match(img[0], /alt="A cropped preview of three Solia Health screens for [^"]+, with example data: [^"]+ and [^"]+\. Only the top of each screen shows\." loading="lazy"/, p);
-    assert.notEqual(img[1], "iris", `${p}: no violet panel`);
-    assert.ok(html.indexOf('id="does"') < html.indexOf('id="peek"') && html.indexOf('id="peek"') < html.indexOf('id="topics"'), `${p}: after What Solia does`);
-    assert.ok(html.includes("Real screens, with example data."), p);
+    assert.equal((html.match(/<img\b/g) || []).length, 2, `${p}: two pictures`);
+    const band = html.match(/<section class="band band-([a-z]+)" aria-label="Parts of two real app screens, with example data">([\s\S]*?)<\/section>/);
+    assert.ok(band, `${p}: the windows' band, named for a screen reader`);
+    assert.equal(plain(band[2]), "", `${p}: pictures only, no words (owner, 2026-12-27: "just image")`);
+    assert.ok(!/sneak pea?k/i.test(html) && !/<h[1-6]|<a\b/.test(band[2]), p);
+    const imgs = [...band[2].matchAll(/<figure class="port">\s*<picture>\s*<source media="\(prefers-color-scheme: dark\)" srcset="\/site\/img\/([\w-]+)-dark\.webp">\s*<img src="\/site\/img\/([\w-]+)-light\.webp" width="860" height="860" alt="([^"]+)" loading="lazy" decoding="async">/g)];
+    const own = WINDOWS.find((x) => x.page === p);
+    assert.deepEqual(imgs.map((m) => m.slice(1)), own.windows.map((w) => [windowId(own, w), windowId(own, w), windowAlt(own, w)]), `${p}: its own two, light and dark, the dial first`);
+    for (const [, , , alt] of imgs) assert.match(alt, /^Part of a real Solia Health screen for .+, with example data: .+\.$/, p);
+    assert.notEqual(band[1], "iris", `${p}: no violet block`);
+    const at = html.indexOf(band[0]); assert.ok(html.indexOf('id="does"') < at && at < html.indexOf('id="topics"'), `${p}: after What Solia does`);
     assert.equal((html.match(/<ul class="rows">[\s\S]*?<\/ul>/)[0].match(/<li>/g) || []).length, 8, `${p}: the tools, in words`);
   }
   assert.deepEqual([...new Set(seen)].sort(), LIBRARY.map((t) => t.id).sort(), "every topic is on a stage page");
@@ -701,25 +704,30 @@ test("stage pages: every topic of the stage, what Solia does in words, one sneak
 /* "careful not to show too much of phone interface, otherwise others will rip it" (owner, 2026-12-27) */
 /** [width, height] of a WebP with an alpha channel (its VP8X header). */
 const webpSize = (b) => { assert.equal(b.subarray(12, 16).toString(), "VP8X"); return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1]; };
-test("the site publishes one whole screen, the hero's, and five cropped sneak peeks; no hidden half of a screen", () => {
-  const peeks = STAGE_PATHS.flatMap((p) => ["dark", "light"].map((s) => `peek-${p}-${s}.webp`));
+test("the site publishes one whole screen, the hero's, and two round windows per stage page, each a small part of a screen", () => {
+  const windows = WINDOWS.flatMap((p) => p.windows.flatMap((w) => ["dark", "light"].map((s) => `${windowId(p, w)}-${s}.webp`)));
   const shots = JSON.parse(read("site/img/shots.json"));
-  assert.deepEqual(usedImages(PAGES), ["home-dark.webp", "home-light.webp", "og.jpg", ...peeks].sort());
-  for (const { rel, html } of PAGES) assert.equal((html.match(/<img\b/g) || []).length, rel === "index.html" || STAGE_PATHS.includes(path.dirname(rel)) ? 1 : 0, rel);
+  assert.deepEqual(usedImages(PAGES), ["home-dark.webp", "home-light.webp", "og.jpg", ...windows].sort());
+  for (const { rel, html } of PAGES) assert.equal((html.match(/<img\b/g) || []).length, rel === "index.html" ? 1 : STAGE_PATHS.includes(path.dirname(rel)) ? 2 : 0, rel);
   // the repo keeps only those and the ad kit's own source
-  assert.deepEqual(fs.readdirSync(path.join(ROOT, "site", "img")).sort(), ["home-dark.webp", "home-light.webp", "log-dark.webp", "log-light.webp", "og.jpg", "shots.json", ...peeks].sort());
-  // cropped when captured (never by the stylesheet), to at most 55% of the screen, and flattened into one wide picture
-  assert.ok(PEEK_KEEP.side >= 0.45 && PEEK_KEEP.side <= PEEK_KEEP.middle && PEEK_KEEP.middle <= 0.55);
-  assert.ok(read("site/shots.mjs").includes("clip: { x: 0, y: 0, width: VIEW.width, height: Math.floor(VIEW.height * shot.keep) }"));
-  assert.deepEqual(PEEKS.map((p) => p.id).sort(), STAGE_PATHS.map((p) => `peek-${p}`).sort());
-  for (const p of PEEKS) {
-    const s = shots[p.id];
-    assert.equal(p.screens.length, 3); assert.equal(s.alt, peekAlt(p));
-    for (const f of [s.light, s.dark]) {
-      const b = fs.readFileSync(path.join(ROOT, "site", "img", f));
-      assert.deepEqual(webpSize(b), [s.width, s.height], f); assert.ok(b.length < 120_000, `${f} is ${b.length} bytes`);
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, "site", "img")).sort(), ["home-dark.webp", "home-light.webp", "log-dark.webp", "log-light.webp", "og.jpg", "shots.json", ...windows].sort());
+  assert.deepEqual(Object.keys(shots).sort(), ["home", "log", ...WINDOWS.flatMap((p) => p.windows.map((w) => windowId(p, w)))].sort());
+  // cropped when captured (never by the stylesheet), and never more than 55% of the screen
+  assert.ok(read("site/shots.mjs").includes("width: 2 * w.r, height: 2 * w.r }") && read("site/shots.mjs").includes('page.screenshot({ type: "png", clip })'));
+  assert.deepEqual(WINDOWS.map((p) => p.page).sort(), [...STAGE_PATHS].sort());
+  for (const p of WINDOWS) {
+    assert.equal(p.windows.length, 2, `${p.page}: exactly two windows`);
+    assert.equal(new Set(p.windows.map((w) => w.at)).size, 2, `${p.page}: of two different screens`);
+    for (const w of p.windows) {
+      const id = windowId(p, w), s = shots[id];
+      assert.ok(windowShare(w) > 0 && windowShare(w) <= 0.55, `${id} keeps ${windowShare(w)} of the screen`);
+      assert.equal(s.alt, windowAlt(p, w));
+      for (const f of [s.light, s.dark]) {
+        const b = fs.readFileSync(path.join(ROOT, "site", "img", f));
+        assert.deepEqual(webpSize(b), [860, 860], `${f}: a round window's square, not a phone's shape`); assert.deepEqual([s.width, s.height], [860, 860]);
+        assert.ok(b.length < 120_000, `${f} is ${b.length} bytes`);
+      }
     }
-    assert.ok(s.width > 2 * s.height, `${p.id}: wide, not a phone's height`);
   }
   assert.ok(read("site/build/site.mjs").includes("for (const name of usedImages(pages)) put("), "the build copies what the pages use, not the folder");
 });

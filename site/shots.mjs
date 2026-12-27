@@ -3,7 +3,7 @@
    optimised WebP in site/img/ with their sizes in site/img/shots.json. Run by hand when the app's look changes:
      npm run site:shots            (builds dist-shots/, gitignored, then captures)
      SHOTS_SKIP_BUILD=1 npm run site:shots
-     SHOTS_ONLY=peek npm run site:shots   (only the five "A sneak peek" banners)
+     SHOTS_ONLY=windows npm run site:shots   (only the stage pages' ten round windows)
    Chromium is the one the e2e harness uses (e2e/lib/browser.mjs); nothing is installed or downloaded. The build has the
    shipping default features and no server, so every screen is one the public web app can show. */
 import { spawnSync } from "node:child_process";
@@ -15,8 +15,6 @@ import { chromiumExecutable } from "../e2e/lib/browser.mjs";
 import { register } from "../e2e/lib/onboard.mjs";
 import { gotoSegment, gotoTab, openLog } from "../e2e/lib/nav.mjs";
 import { serveStatic } from "./build/serve.mjs";
-import { loadAppData } from "./build/app-data.mjs";
-import { siteCss } from "./build/site.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = "dist-shots";
@@ -33,47 +31,30 @@ export const SHOTS = [
   { id: "log", alt: "Solia Health's Log something sheet with example data: a list of what can be logged today, opened from the plus button.", go: async (page) => { await openLog(page); } },
 ];
 
-/* "A sneak peek" (owner, 2026-12-27: "almost, maybe sneak peak at like clue"): one banner per life-stage page, three phones
-   side by side and cut off by the banner's foot. A screen is cut here, as it is captured, and the three are flattened into
-   one picture, so the hidden part of a screen is in no file, in the repo or on the site. PEEK_KEEP: how much of a screen's
-   height is kept, from the top. Each screen: its name in the alt text, how to get there, and `who` when it belongs to
-   another registration than the banner's (the menopause page covers two stages). Left, middle, right. */
-export const PEEK_KEEP = Object.freeze({ middle: 0.54, side: 0.5 });
+/* Two round windows per life-stage page (owner, 2026-12-27: "just image can probably use 2 screens"): the stage's dial on
+   Home, and a part of one other screen. A screen is cut here, as it is captured, and rounded, so the rest of it is in no
+   file, in the repo or on the site. A window is a circle on the phone's screen: `r` its radius in CSS px, centred on the
+   element `at`, or `x`, `y` from that element's top left corner. `shows` is the alt text's own part. */
 const inWeeks = (n) => { const d = new Date(); d.setDate(d.getDate() + n * 7); return d.toISOString().slice(0, 10); };
 const seg = (tab, segment) => async (page) => { await gotoTab(page, tab); if (segment) await gotoSegment(page, segment); };
-const HOME = { name: "Home", go: async () => {} };
-const CALENDAR = { name: "Calendar", go: seg("Body", "Calendar") };
-const PATTERNS = { name: "Patterns", go: seg("Patterns") };
-export const PEEKS = [
-  { id: "peek-my-cycle", of: "My Cycle", who: { stage: "My Cycle", pcos: "no" }, screens: [CALENDAR, HOME, PATTERNS] },
-  { id: "peek-trying-to-conceive", of: "Trying to conceive", who: { stage: "Trying to conceive", pcos: "no" }, screens: [{ name: "Logs", go: seg("Body") }, HOME, CALENDAR] },
-  { id: "peek-pregnancy", of: "Pregnancy", who: { stage: "Pregnant", dueDate: inWeeks(14) }, screens: [CALENDAR, HOME, { name: "Care roadmap", go: seg("Patterns") }] },
-  { id: "peek-menopause", of: "Perimenopause and menopause", who: { stage: "Perimenopause", pcos: "no" }, screens: [{ ...PATTERNS, name: "Patterns in perimenopause" }, { ...HOME, name: "Home in perimenopause" }, { ...CALENDAR, name: "Calendar in menopause", who: { stage: "Menopause & beyond" } }] },
-  { id: "peek-pcos", of: "PCOS", who: { stage: "My Cycle", pcos: "yes" }, screens: [{ name: "Cycles", go: seg("Body", "Cycles") }, HOME, PATTERNS] },
+const dial = (r, shows = "the Home dial with the cycle day in its middle") => ({ id: "home", go: seg("Home"), at: ".homehero .heroring", r, shows });
+export const WINDOWS = [
+  { page: "my-cycle", of: "My Cycle", who: { stage: "My Cycle", pcos: "no" }, windows: [dial(149),
+    { id: "calendar", go: seg("Body", "Calendar"), at: ".calgrid", x: 169, y: 140, r: 128, shows: "days of the month in Calendar" }] },
+  { page: "trying-to-conceive", of: "Trying to conceive", who: { stage: "Trying to conceive", pcos: "no" }, windows: [dial(149),
+    { id: "logs", go: seg("Body"), at: ".bodylog", x: 183, y: 107, r: 130, shows: "Logs, with buttons for the period and for fertility signs above the days of the week" }] },
+  { page: "pregnancy", of: "Pregnancy", who: { stage: "Pregnant", dueDate: inWeeks(14) }, windows: [dial(116, "the Home ring with the week of pregnancy in its middle"),
+    { id: "calendar", go: seg("Body", "Calendar"), at: ".calgrid", x: 116, y: 165, r: 124, shows: "Calendar, with each pregnancy week marked on the day it starts" }] },
+  { page: "menopause", of: "Perimenopause", who: { stage: "Perimenopause", pcos: "no" }, windows: [dial(149),
+    { id: "patterns", go: seg("Patterns"), at: ".tlcard", x: 147, y: 117, r: 134, shows: "the cycle timeline in Patterns, with one bar for each cycle" }] },
+  { page: "pcos", of: "PCOS", who: { stage: "My Cycle", pcos: "yes" }, windows: [dial(149),
+    { id: "cycles", go: seg("Body", "Cycles"), at: ".pcoslong", x: 129, y: 109, r: 117, shows: "the Long cycles card in Cycles, which counts cycles longer than 35 days" }] },
 ];
-export const peekAlt = ({ of, screens: [a, b, c] }) => `A cropped preview of three Solia Health screens for ${of}, with example data: ${a.name}, ${b.name} and ${c.name}. Only the top of each screen shows.`;
-
-/* The banner's picture, in CSS px at its full size on the page: the hero's own phone frame (site.css .phone), the middle one
-   larger and in front. Transparent around the phones; the panel behind them is the page's (site.css .peek). */
-const PEEK = { width: 1040, top: 26, middle: 372, side: 316, tuck: 17, frame: 9, scale: 1.75 };
-const peekScreenHeight = (frameWidth, keep) => Math.floor((frameWidth - 2 * PEEK.frame) * (VIEW.height * keep) / VIEW.width);
-const PEEK_HEIGHT = PEEK.top + PEEK.frame + peekScreenHeight(PEEK.middle, PEEK_KEEP.middle);
-function peekHtml(css, pngs) {
-  const mid = (PEEK.width - PEEK.middle) / 2;
-  const at = [mid - PEEK.side + PEEK.tuck, mid, mid + PEEK.middle - PEEK.tuck];
-  const phones = pngs.map((png, i) => {
-    const w = i === 1 ? PEEK.middle : PEEK.side;
-    const top = i === 1 ? PEEK.top : PEEK_HEIGHT - PEEK.frame - peekScreenHeight(PEEK.side, PEEK_KEEP.side);
-    return `<figure class="phone${i === 1 ? " mid-phone" : ""}" style="left:${at[i]}px;top:${top}px;width:${w}px"><img src="data:image/png;base64,${png.toString("base64")}" alt=""></figure>`;
-  }).join("");
-  return `<!doctype html><html lang="en"><head><style>${css}
-html,body{height:${PEEK_HEIGHT}px;overflow:hidden;background:none}
-.phone{position:absolute;padding-bottom:0;border-bottom:0;border-radius:42px 42px 0 0;box-shadow:0 10px 26px color-mix(in srgb, var(--day-ink, var(--ink)) 14%, transparent)}
-.phone img{border-radius:34px 34px 0 0}
-.mid-phone{z-index:1;border-radius:48px 48px 0 0;box-shadow:0 14px 40px color-mix(in srgb, var(--day-ink, var(--ink)) 24%, transparent)}
-.mid-phone img{border-radius:40px 40px 0 0}
-</style></head><body>${phones}</body></html>`;
-}
+export const windowId = (p, w) => `window-${p.page}-${w.id}`;
+export const windowAlt = (p, w) => `Part of a real Solia Health screen for ${p.of}, with example data: ${w.shows}.`;
+/** How much of the phone's screen a window shows, 0 to 1. */
+export const windowShare = (w) => (Math.PI * w.r ** 2) / (VIEW.width * VIEW.height);
+const WINDOW_PX = 860; // the published picture: twice its largest size on a page
 
 /* Tips and the getting-started card are first-week helpers; a visitor should see the screen itself. */
 async function tidy(page) {
@@ -102,34 +83,28 @@ async function toWebp(page, png) {
   return Buffer.from(b64, "base64");
 }
 
-const whoIs = (peek, screen) => JSON.stringify(screen.who || peek.who);
-async function peeks(browser, server, meta) {
-  const css = siteCss(await loadAppData());
-  const all = PEEKS.flatMap((p) => p.screens.map((s, i) => ({ key: `${p.id}:${i}`, who: whoIs(p, s), go: s.go, keep: i === 1 ? PEEK_KEEP.middle : PEEK_KEEP.side })));
-  for (const scheme of ["light", "dark"]) {
-    const taken = {};
-    for (const who of new Set(all.map((s) => s.who))) {
-      const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: "reduce" });
-      const page = await ctx.newPage();
-      await register(page, { url: `${server.url}/app`, ...JSON.parse(who) });
-      await expect(page.locator(".cy")).toHaveAttribute("data-scheme", scheme);
-      for (const shot of all.filter((s) => s.who === who)) {
-        await gotoTab(page, "Home");
-        await shot.go(page);
-        await tidy(page);
-        taken[shot.key] = await page.screenshot({ type: "png", clip: { x: 0, y: 0, width: VIEW.width, height: Math.floor(VIEW.height * shot.keep) } });
-      }
-      await ctx.close();
-    }
-    const ctx = await browser.newContext({ viewport: { width: PEEK.width, height: PEEK_HEIGHT }, deviceScaleFactor: PEEK.scale, colorScheme: scheme, offline: true });
+async function windows(browser, server, meta) {
+  for (const scheme of ["light", "dark"]) for (const p of WINDOWS) {
+    const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 4, colorScheme: scheme, reducedMotion: "reduce" });
     const page = await ctx.newPage();
-    for (const p of PEEKS) {
-      await page.setContent(peekHtml(css, p.screens.map((_, i) => taken[`${p.id}:${i}`])), { waitUntil: "load" });
-      const png = await page.screenshot({ type: "png", omitBackground: true });
-      const webp = await toWebp(page, png), file = `${p.id}-${scheme}.webp`;
+    await register(page, { url: `${server.url}/app`, ...p.who });
+    await expect(page.locator(".cy")).toHaveAttribute("data-scheme", scheme);
+    for (const w of p.windows) {
+      await w.go(page);
+      await tidy(page);
+      const box = await page.locator(w.at).boundingBox();
+      const clip = { x: box.x + (w.x ?? box.width / 2) - w.r, y: box.y + (w.y ?? box.height / 2) - w.r, width: 2 * w.r, height: 2 * w.r };
+      if (clip.x < 0 || clip.y < 0 || clip.x + clip.width > VIEW.width || clip.y + clip.height > VIEW.height) throw new Error(`${windowId(p, w)}: the window is not wholly on the screen`);
+      const png = await page.screenshot({ type: "png", clip });
+      // rounded at the size it is published, with nothing outside the circle
+      const flat = await browser.newContext({ viewport: { width: WINDOW_PX, height: WINDOW_PX }, offline: true });
+      const sheet = await flat.newPage();
+      await sheet.setContent(`<style>html,body{margin:0;background:none}img{display:block;width:100%;border-radius:50%}</style><img alt="" src="data:image/png;base64,${png.toString("base64")}">`, { waitUntil: "load" });
+      const webp = await toWebp(sheet, await sheet.screenshot({ type: "png", omitBackground: true })), id = windowId(p, w), file = `${id}-${scheme}.webp`;
+      await flat.close();
       fs.writeFileSync(path.join(OUT, file), webp);
-      meta[p.id] = { ...(meta[p.id] || {}), [scheme]: file, width: png.readUInt32BE(16), height: png.readUInt32BE(20), alt: peekAlt(p) };
-      console.log(`[solia] ${file}  ${(webp.length / 1024).toFixed(0)} kB`);
+      meta[id] = { ...(meta[id] || {}), [scheme]: file, width: WINDOW_PX, height: WINDOW_PX, alt: windowAlt(p, w) };
+      console.log(`[solia] ${file}  ${(webp.length / 1024).toFixed(0)} kB  ${(100 * windowShare(w)).toFixed(1)}% of the screen`);
     }
     await ctx.close();
   }
@@ -144,10 +119,11 @@ async function main() {
   const server = await serveStatic({ root: path.join(ROOT, DIST) });
   const executablePath = chromiumExecutable();
   const browser = await chromium.launch(executablePath ? { executablePath } : {});
-  const kept = path.join(OUT, "shots.json"), onlyPeek = process.env.SHOTS_ONLY === "peek";
-  const meta = onlyPeek && fs.existsSync(kept) ? JSON.parse(fs.readFileSync(kept, "utf8")) : {};
+  const kept = path.join(OUT, "shots.json"), onlyWindows = process.env.SHOTS_ONLY === "windows";
+  const had = onlyWindows && fs.existsSync(kept) ? JSON.parse(fs.readFileSync(kept, "utf8")) : {};
+  const meta = Object.fromEntries(SHOTS.filter((s) => had[s.id]).map((s) => [s.id, had[s.id]]));
   try {
-    if (!onlyPeek) for (const scheme of ["light", "dark"]) {
+    if (!onlyWindows) for (const scheme of ["light", "dark"]) {
       const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: "reduce" });
       const page = await ctx.newPage();
       await register(page, { url: `${server.url}/app`, stage: "My Cycle", pcos: "no" });
@@ -168,7 +144,7 @@ async function main() {
       }
       await ctx.close();
     }
-    await peeks(browser, server, meta);
+    await windows(browser, server, meta);
   } finally { await browser.close(); await server.stop(); }
   fs.writeFileSync(kept, JSON.stringify(meta, null, 2) + "\n");
 }

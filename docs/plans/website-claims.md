@@ -176,7 +176,7 @@ section. Nothing else changes.
 
 ## /my-cycle/
 
-70 claims, 29 labels.
+71 claims, 28 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -192,7 +192,6 @@ section. Nothing else changes.
 | PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
 | On this page | label |
 | What Solia does | label |
-| A sneak peek | label |
 | From the Library | label |
 | Your privacy | label |
 | See your logged periods and what's likely next at a glance. | src/locales/en-ui.js cal.loggedPeriodsPredictionsAndThe; src/screens/CalendarScreen.jsx |
@@ -215,8 +214,9 @@ section. Nothing else changes.
 | Three minutes. In for 4, out for 6. | src/lib/library/periods.js cramps |
 | Estimates, not contraception. | src/screens/CalendarScreen.jsx ("Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
 | Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
-| A cropped preview of three Solia Health screens for My Cycle, with example data: Calendar, Home and Patterns. Only the top of each screen shows. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for My Cycle, with example data: the Home dial with the cycle day in its middle. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for My Cycle, with example data: days of the month in Calendar. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Parts of two real app screens, with example data | site/shots.mjs WINDOWS (captured from the app with the demo seed, VITE_DEMO_SEED) |
 | Around your period | src/lib/library.js LIBRARY_GROUPS |
 | Period cramps | src/lib/library/periods.js cramps |
 | Why they happen, what can ease them, and how your own log can help. | src/lib/library/periods.js cramps |
@@ -282,7 +282,7 @@ section. Nothing else changes.
 
 ## /trying-to-conceive/
 
-69 claims, 29 labels.
+70 claims, 28 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -298,7 +298,6 @@ section. Nothing else changes.
 | PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
 | On this page | label |
 | What Solia does | label |
-| A sneak peek | label |
 | From the Library | label |
 | Your privacy | label |
 | See your estimated fertile window, and note ovulation tests, mucus and temperature if you want to. | src/lib/fertility.js FERT_COPY.settingTtc; src/lib/engine.js (the fertile window is estimated); src/lib/library/ttc.js fertile-window (all of it is optional) |
@@ -321,8 +320,9 @@ section. Nothing else changes.
 | Take your cycle dates and logged symptoms to the visit as a few clear pages. | src/lib/library/ttc.js help-getting-pregnant |
 | Estimates, not contraception. | src/screens/CalendarScreen.jsx ("Estimates — not contraception."); src/lib/engine.js (the prediction is a range) |
 | Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
-| A cropped preview of three Solia Health screens for Trying to conceive, with example data: Logs, Home and Calendar. Only the top of each screen shows. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for Trying to conceive, with example data: the Home dial with the cycle day in its middle. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for Trying to conceive, with example data: Logs, with buttons for the period and for fertility signs above the days of the week. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Parts of two real app screens, with example data | site/shots.mjs WINDOWS (captured from the app with the demo seed, VITE_DEMO_SEED) |
 | Finding your fertile days | src/lib/library.js LIBRARY_GROUPS |
 | Your fertile window | src/lib/library/ttc.js fertile-window |
 | Which days matter most, why they move, and why any date is an estimate. | src/lib/library/ttc.js fertile-window |
@@ -387,7 +387,7 @@ section. Nothing else changes.
 
 ## /pregnancy/
 
-69 claims, 29 labels.
+70 claims, 28 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -403,7 +403,6 @@ section. Nothing else changes.
 | PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
 | On this page | label |
 | What Solia does | label |
-| A sneak peek | label |
 | From the Library | label |
 | Your privacy | label |
 | Your pregnancy roadmap: what usually happens around each week, and which visits and tests to plan. | src/lib/guide.js VIEW_HINTS.mile |
@@ -427,8 +426,9 @@ section. Nothing else changes.
 | Baby moving less or differently? | src/lib/library/preg.js your-babys-movements |
 | See when to call | src/lib/library/preg.js your-babys-movements |
 | Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
-| A cropped preview of three Solia Health screens for Pregnancy, with example data: Calendar, Home and Care roadmap. Only the top of each screen shows. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for Pregnancy, with example data: the Home ring with the week of pregnancy in its middle. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for Pregnancy, with example data: Calendar, with each pregnancy week marked on the day it starts. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Parts of two real app screens, with example data | site/shots.mjs WINDOWS (captured from the app with the demo seed, VITE_DEMO_SEED) |
 | Early weeks | src/lib/library.js LIBRARY_GROUPS |
 | Morning sickness | src/lib/library/preg.js morning-sickness |
 | Why nausea comes at any hour, what may ease it, and when vomiting needs care fast. | src/lib/library/preg.js morning-sickness |
@@ -492,7 +492,7 @@ section. Nothing else changes.
 
 ## /menopause/
 
-70 claims, 29 labels.
+71 claims, 28 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -511,7 +511,6 @@ section. Nothing else changes.
 | PCOS | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
 | On this page | label |
 | What Solia does | label |
-| A sneak peek | label |
 | From the Library | label |
 | Your privacy | label |
 | In perimenopause, the likely dates come as a range, and it widens when your cycles do. | src/lib/library/peri.js changing-periods-in-perimenopause (the Calendar tool's own line); src/lib/engine.js |
@@ -533,8 +532,9 @@ section. Nothing else changes.
 | Body scan | src/lib/library/peri.js night-sweats-and-sleep |
 | Five quiet minutes to settle down, from your feet to your head. | src/lib/library/peri.js night-sweats-and-sleep |
 | Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
-| A cropped preview of three Solia Health screens for Perimenopause and menopause, with example data: Patterns in perimenopause, Home in perimenopause and Calendar in menopause. Only the top of each screen shows. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for Perimenopause, with example data: the Home dial with the cycle day in its middle. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for Perimenopause, with example data: the cycle timeline in Patterns, with one bar for each cycle. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Parts of two real app screens, with example data | site/shots.mjs WINDOWS (captured from the app with the demo seed, VITE_DEMO_SEED) |
 | Heat and sleep | src/lib/library.js LIBRARY_GROUPS |
 | Hot flashes | src/lib/library/peri.js hot-flashes |
 | What a hot flash is, what has been tested, and how to describe yours. | src/lib/library/peri.js hot-flashes |
@@ -598,7 +598,7 @@ section. Nothing else changes.
 
 ## /pcos/
 
-66 claims, 29 labels.
+67 claims, 28 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -614,7 +614,6 @@ section. Nothing else changes.
 | Perimenopause and menopause | src/lib/onboarding.js STAGE_CARDS; src/lib/modules.js |
 | On this page | label |
 | What Solia does | label |
-| A sneak peek | label |
 | From the Library | label |
 | Your privacy | label |
 | PCOS is an optional module. It adds its own cards to My Cycle, Trying to conceive and Perimenopause. | src/lib/modules.js (the pcos module and the stages it serves); src/lib/onboarding.js (the PCOS question) |
@@ -636,8 +635,9 @@ section. Nothing else changes.
 | Five-minute movement break | src/lib/library/pcos.js pcos-blood-sugar |
 | March, stretch, or walk gently for five minutes. | src/lib/library/pcos.js pcos-blood-sugar |
 | Your first 7 days include all logging and tracking. After that, logging is part of Pro. | src/lib/trial.js TRIAL_DAYS, canLog; src/components/ProSheet.jsx FREE_KEEPS_TRIAL, proAddsFor (PRO_LOG) |
-| A cropped preview of three Solia Health screens for PCOS, with example data: Cycles, Home and Patterns. Only the top of each screen shows. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
-| Real screens, with example data. | site/shots.mjs (captured from the app with the demo seed, VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for PCOS, with example data: the Home dial with the cycle day in its middle. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for PCOS, with example data: the Long cycles card in Cycles, which counts cycles longer than 35 days. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Parts of two real app screens, with example data | site/shots.mjs WINDOWS (captured from the app with the demo seed, VITE_DEMO_SEED) |
 | Understanding PCOS | src/lib/library.js LIBRARY_GROUPS |
 | PCOS basics | src/lib/library/pcos.js pcos-basics |
 | What PCOS is, how it can show up, and what a clinician can do to help. | src/lib/library/pcos.js pcos-basics |
