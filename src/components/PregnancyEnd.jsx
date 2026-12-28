@@ -4,7 +4,7 @@ import Details from "./Details.jsx";
 import { isNative } from "../lib/native.js";
 import { openExternal } from "../lib/links.js";
 import { fmtDate } from "../lib/i18n.js";
-import { OGL_URL } from "../lib/pregWeeks.js";
+import { OGL_URL, OGL_NAME } from "../lib/ogl.js";
 import { END_COPY as C, TALK_LINES, LOSS_LINES, LOSS_LINKS, endedBounds, pregEntries } from "../lib/pregEnd.js";
 
 /* "My pregnancy has ended" (spec §3.5q, lib/pregEnd.js). Calm and neutral: no reason asked, no picture, no motion of its
@@ -39,7 +39,7 @@ function Support() {
         <p>{C.careUk}</p>
         <p className="rfoot">{C.careFoot}</p>
         <p className="rfoot">{C.source} {C.licence}</p>
-        <p>{ext(OGL_URL, "Open Government Licence v3.0")}</p>
+        <p>{ext(OGL_URL, OGL_NAME)}</p>
       </Details>
       <Details label={C.talkHead}><p>{C.talkLead}</p><Lines lines={TALK_LINES} /></Details>
       <Details label={C.lossHead}><p>{C.lossLead}</p><Lines lines={LOSS_LINES} />{LOSS_LINKS.map((l) => <p key={l.id}>{ext(l.url, l.label)}</p>)}</Details>

@@ -121,7 +121,7 @@ ${h2("review", "What is not done yet")}
 <section class="src" aria-labelledby="credit">
 ${h2("credit", "How we credit sources")}
 <p>${c.t("Naming a source does not mean it endorses Solia Health.", "src/lib/library.js LIBRARY_COPY.foot")}</p>
-<p>${c.t(L.ogl.credit, "src/lib/pregWeeks.js WEEK_COPY.sizeCredit")} <a href="${L.ogl.url}" rel="noopener noreferrer">${c.t(L.ogl.name, "src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL")}</a></p>
+<p>${c.t(L.ogl.credit, "src/lib/ogl.js OGL_CREDIT")} <a href="${L.ogl.url}" rel="noopener noreferrer">${c.t(L.ogl.name, "src/lib/ogl.js OGL_NAME, OGL_URL")}</a></p>
 <p class="more"><a href="/library/">${c.t("See the whole Library", LABEL)}</a></p>
 </section>` }) });
 }
