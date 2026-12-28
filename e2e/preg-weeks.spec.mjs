@@ -7,7 +7,7 @@ import { gotoTab } from "./lib/nav.mjs";
 
 const iso = (plusDays) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + plusDays); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-test("this week: dates for her, the typical length with its licence credit, the lists with their MedlinePlus source and the roadmap line", async ({ page }) => {
+test("this week: dates for her, the typical length with its licence credit, the lists with their source and the roadmap line", async ({ page }) => {
   await register(page, { stage: "Pregnant", dueDate: iso(123) }); // 22 weeks + 3 days
   await gotoTab(page, "Body");
   const card = page.locator(".pregwk");
@@ -37,16 +37,18 @@ test("this week: dates for her, the typical length with its licence credit, the 
   await expect(card).toContainText("To ask at your next visit");
   await expect(card).toContainText("Often offered around now");
   await expect(card).toContainText("Anatomy scan (weeks 18–22)");
-  await expect(card).toContainText("Source: MedlinePlus (U.S. National Library of Medicine)");
+  await expect(card).toContainText("Source: Office on Women's Health (U.S. Department of Health and Human Services)");
   await card.getByRole("button", { name: /about this note/i }).click();
-  await expect(card.getByRole("link", { name: /Open the article on MedlinePlus\.gov/ })).toHaveAttribute("href", "https://medlineplus.gov/ency/article/002398.htm");
+  await expect(card.getByRole("link", { name: /Open “Stages of pregnancy” on womenshealth\.gov/ })).toHaveAttribute("href", "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy");
   await expect(card).toContainText("PLoS Med 14(1): e1002220");
   await expect(card).toContainText("have not reviewed or endorsed this app");
   const art = card.getByRole("link", { name: /WHO Fetal Growth Charts article on doi\.org/ }), cc = card.getByRole("link", { name: /Creative Commons Attribution 4\.0 licence on creativecommons\.org/ });
   await expect(art).toHaveAttribute("href", "https://doi.org/10.1371/journal.pmed.1002220");
   await expect(cc).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
   for (const l of [art, cc]) expect((await l.boundingBox()).height).toBeGreaterThanOrEqual(44);
-  await expect(card.getByRole("link", { name: /Common symptoms during pregnancy.*MedlinePlus\.gov/ })).toHaveAttribute("href", "https://medlineplus.gov/ency/patientinstructions/000583.htm");
+  await expect(card.getByRole("link", { name: /Open “Body changes and discomforts” on womenshealth\.gov/ })).toHaveAttribute("href", "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts");
+  await expect(card.getByRole("link", { name: /Open “About Pregnancy” on nichd\.nih\.gov/ })).toHaveAttribute("href", "https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo");
+  await expect(card).not.toContainText(/MedlinePlus|Encyclopedia/);
   await expect(card).not.toContainText(/papaya|banana|mango|tulip|your baby is the size/i);
   await expect(card.locator("svg.pwart")).toHaveAttribute("aria-hidden", "true");
   await expect(card.getByRole("button", { name: "Back to this week" })).toHaveCount(0);
@@ -92,7 +94,7 @@ test("one weight per card: none before week 14, and none on weeks 35 to 37 where
   await gotoTab(page, "Body");
   const card = page.locator(".pregwk");
   await expect(card).toContainText("This week · Week 36");
-  await expect(card).toContainText("2.5 kilograms");
+  await expect(card).toContainText("6 to 6½ pounds (2.7 to 2.9 kilograms)");
   await expect(card).toContainText("Typical length");
   await expect(card).not.toContainText("Typical weight");
   await expect(card).not.toContainText("WHO Fetal Growth Charts");

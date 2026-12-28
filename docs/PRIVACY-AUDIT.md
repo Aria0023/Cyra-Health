@@ -4111,6 +4111,9 @@ fallback.
   National Library of Medicine.", "This is general information, not a diagnosis. Your clinician can tell you what it
   means for you."
 - privacy.html Section 5, new bullet "Health information pages you choose to open (MedlinePlus)" (below).
+  Changed 2026-12-28: the bullet's last sentences now say the week-by-week pregnancy card links to womenshealth.gov and
+  nichd.nih.gov (it linked to MedlinePlus before). Same behaviour: a plain link, opened only by her tap, nothing added.
+  Counsel should confirm the wording.
 
 ### Claims checked against the build
 - privacy.html §6 "no third party is contacted when you simply use the web app": still true; reading a summary contacts

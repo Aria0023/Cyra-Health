@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import Details from "./Details.jsx";
 import Icon from "./Icon.jsx";
 import { PREG_COPY as C, FETAL_SOURCE_URL, weekNote } from "../lib/pregnancy.js";
-import { WEEK_COPY as W, weekEntry, weekDates, weekWhen, weekArt, offeredAround, lengthLabel, weightLabel, efwLabel, efwRange, SOURCES, OGL_URL, EFW_SOURCE } from "../lib/pregWeeks.js";
+import { WEEK_COPY as W, weekEntry, weekDates, weekWhen, weekArt, offeredAround, lengthLabel, weightLabel, efwLabel, efwRange, creditLine, SOURCES, OGL_URL, EFW_SOURCE } from "../lib/pregWeeks.js";
 import { rangeLabel } from "../lib/schedule.js";
 import { openExternal } from "../lib/links.js";
 import { isNative } from "../lib/native.js";
@@ -45,7 +45,7 @@ export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null })
   const offered = offeredAround(week);
   const len = lengthLabel(e), wt = weightLabel(e), efw = efwLabel(e);
   const ext = (url, label, text) => <a className="linkbtn" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(url); }}>{text}</a>;
-  const more = e.sources.filter((k) => k !== "F"); // the Fetal development article keeps its own line and link below
+  const more = [...new Set([...e.sources, "N"])].filter((k) => k !== "F"); // F has its own link below; the week notes also rest on N
   // ‹ › keep the focus so she can step on; "Back to this week" disappears, so the focus goes to the card's heading.
   const go = (w, back = false) => { setSel(w === nowWeek ? null : w); if (back) headRef.current?.focus?.(); };
   const step = (d) => { // weeks 0 to 3 are one page, and so are 41 and 42
@@ -97,7 +97,7 @@ export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null })
         <p className="lab">{W.notice}</p>
         <ul className="pwlist">{e.notice.map((x) => <li key={x}>{x}</li>)}</ul>
         <p className="rfoot">{W.noticeFoot}</p>
-        <p className="rfoot pwcredit">{W.credit}</p>
+        <p className="rfoot pwcredit">{creditLine(e)}</p>
         <p className="lab">{W.ask}</p>
         <p className="pwask">{e.ask}</p>
         {offered.length > 0 && (
@@ -128,16 +128,12 @@ export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null })
         )}
         <p>{C.source}</p>
         <p><a className="linkbtn" href={FETAL_SOURCE_URL} target="_blank" rel="noopener noreferrer" aria-describedby={sid} aria-label={`${C.sourceOpen} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(FETAL_SOURCE_URL); }}>{C.sourceOpen}</a></p>
-        {more.length > 0 && (
-          <>
-            <p>{W.checked}</p>
-            <ul className="pwlist pwsrc">
-              {more.map((k) => (
-                <li key={k}><a className="linkbtn" href={SOURCES[k].url} target="_blank" rel="noopener noreferrer" aria-describedby={sid} aria-label={`${W.opens(SOURCES[k].title)} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(SOURCES[k].url); }}>{SOURCES[k].title}</a></li>
-              ))}
-            </ul>
-          </>
-        )}
+        <p>{W.checked}</p>
+        <ul className="pwlist pwsrc">
+          {more.map((k) => (
+            <li key={k}><a className="linkbtn" href={SOURCES[k].url} target="_blank" rel="noopener noreferrer" aria-describedby={sid} aria-label={`${W.opens(SOURCES[k])} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(SOURCES[k].url); }}>{SOURCES[k].title}</a></li>
+          ))}
+        </ul>
         <p className="hint" id={sid}>{C.sourceLeaves}</p>
       </Details>
     </section>

@@ -778,33 +778,37 @@ Owner request 2026-12-22. Three optional reminders; each is off until she turns 
 ### 3.5p Pregnancy week by week (2026-12-23, `lib/pregWeeks.js`, `components/PregWeekCard.jsx`)
 Owner request 2026-12-23: a page for every week of pregnancy with her dates, a small picture, a size comparison and
 weekly notes, in Solia's own way. It replaces the short "This week" note card on Pregnancy → Body (the note itself,
-its MedlinePlus source and "About this note" are kept inside the new card). Pregnancy only; no new tab.
+its source and "About this note" are kept inside the new card). Pregnancy only; no new tab.
 - **The week comes only from her due date** (`pregProgress`). No due date: no card, no week, as before.
 - **Entries:** one per week 4 to 41; weeks 0 to 3 share one "early weeks" page; week 41 also serves 42. Each has two
   "what is usually developing" lines, one or two "what you may notice" lines and one question "to ask at your next
   visit". Nothing is read from her log.
-- **Checked against MedlinePlus (2026-12-23):** every developing and may-notice line carries the MedlinePlus Medical
-  Encyclopedia page it was checked against (`SOURCES`: Fetal development, Common symptoms during
-  pregnancy, Prenatal care in your first / second / third trimester). The card shows "Source: MedlinePlus (U.S.
-  National Library of Medicine)" under the lists and the size, and "About this note" links each page used that week.
-  Symptom lines describe a part of pregnancy, not a single week, and the card says so.
-- **Sizes (changed 2026-12-24, owner: "weeks with sizes?").** MedlinePlus gives almost no sizes, so the length on
+- **Sources (changed 2026-12-28, owner: only material that is free to use and safe to cite):** the week notes and every
+  developing and may-notice line are checked against U.S. federal pages only: the Office on Women's Health
+  (womenshealth.gov: Stages of pregnancy, Body changes and discomforts, Prenatal care and tests, Staying healthy and
+  safe, Labor and birth) and NICHD (About Pregnancy). The licensed encyclopedia pages on MedlinePlus are not used or
+  cited. `SOURCES` holds the pages; the card shows `creditLine(e)` under the lists (NICHD named only on weeks whose lines
+  use it), and "About this note" links each page used. The pages give facts at a few points, so a line between two
+  points says "by about week N". Every line changed or removed is listed in `docs/CLINICIAN-REVIEW.md`. Symptom lines
+  describe a part of pregnancy, not a single week, and the card says so.
+- **Sizes (changed 2026-12-24, owner: "weeks with sizes?").** The length on
   weeks 4 to 40 and the one weight (week 41, "about 3 to 4 kg") are the typical figures published on the NHS
   website's "Pregnancy week-by-week" pages, read 2026-12-24 and baked into `SIZES` / `WEIGHTS`; the app never
   requests anything from nhs.uk. Shown as "about 27.8 cm (10.9 in), head to heel" (mm under 1 cm; head to bottom for
   weeks 7 to 19, head to heel from 20, no measure for weeks 4 to 6), with Solia's own household-object comparison
   (within 15% by unit test, never food or flowers) and "A typical figure for this week, not a measurement of your
-  pregnancy…". At week 16 the NHS figure is used and MedlinePlus's "about 6 inches" is not shown (one series, one
-  stated measure, never two lengths on a card). The week note keeps MedlinePlus's weight for weeks 35 to 37, so the
-  card adds none there.
+  pregnancy…". One series, one stated measure, never two lengths on a card. The week note gives the Office on Women's
+  Health's weight at about 36 weeks (6 to 6½ pounds) on weeks 35 to 37, so the card adds none there. **Open question
+  (2026-12-28):** those week pages now forward to a site whose own terms reserve all rights; counsel must confirm the
+  licence (see `docs/CLINICIAN-REVIEW.md`).
 - **Typical weight (added 2026-12-24, owner: "Add US data").** Weeks 14 to 34 and 38 to 40 show the estimated fetal
   weight from Table 11 of Kiserud et al., "The World Health Organization Fetal Growth Charts", PLoS Med 14(1):
   e1002220 (open access, CC BY 4.0), baked into `EFW` as [10th, 50th, 90th] grams exactly as printed: "about 476 g
   (1 lb 1 oz)", then "Most are between 412 g and 548 g (15 oz and 1 lb 3 oz).", then "An estimate worked out from
   ultrasound measurements, not a weight on a scale. How growth is going is for your care team to read, from their
   own measurements over time." The word percentile is never used, and nothing about small or large for dates.
-  **One weight per card:** none on weeks 35 to 37 (`EFW_NOTE_WEEKS`: the week note already states MedlinePlus's
-  about 2.5 kg), the guide's own "about 3 to 4 kg" on week 41 (the chart stops at 40), none before week 14.
+  **One weight per card:** none on weeks 35 to 37 (`EFW_NOTE_WEEKS`: the week note already states a
+  weight), the guide's own "about 3 to 4 kg" on week 41 (the chart stops at 40), none before week 14.
   **Credit (CC BY):** a visible line under the weight, "Weight: WHO Fetal Growth Charts, Kiserud and others, PLOS
   Medicine 2017, CC BY 4.0.", and in "About this note" the full citation, the licence by name, what Solia changed
   (ounces and pounds, wording), no endorsement, and two links (`EFW_SOURCE`: doi.org and creativecommons.org,

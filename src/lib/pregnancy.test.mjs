@@ -72,7 +72,7 @@ test("pregProgress agrees with pregWeekFrom and trimesterOf on every day of a pr
   assert.equal(pregProgress("2027-03-01", "2027-02-28").left, 1);
 });
 
-test("weekNote: every week 0–42 has exactly one note, in the source's bands, with no gaps or overlaps", () => {
+test("weekNote: every week 0–42 has exactly one note, in bands, with no gaps or overlaps", () => {
   let next = 0;
   for (const [from, to, title, text] of WEEK_NOTES) { assert.equal(from, next); assert.ok(to >= from); assert.ok(title && text); next = to + 1; }
   assert.equal(next, 43);
@@ -80,19 +80,20 @@ test("weekNote: every week 0–42 has exactly one note, in the source's bands, w
   for (const bad of [-1, 43, 22.5, null, undefined, "22"]) assert.equal(weekNote(bad), null);
   assert.equal(noteSpan(weekNote(22)), "Week 22"); assert.equal(noteSpan(weekNote(24)), "Weeks 23 to 25"); assert.equal(noteSpan(null), "");
 });
-test("week notes: no fruit, no invented sizes, no promises; the source is named and is on medlineplus.gov", () => {
+test("week notes: no fruit, no invented sizes, no promises; the sources are named and are U.S. government pages", () => {
   const all = WEEK_NOTES.map((r) => `${r[2]} ${r[3]}`).join(" ");
   assert.ok(!/\b(papaya|lemon|avocado|banana|mango|melon|watermelon|grape|plum|peach|pumpkin|size of an?)\b/i.test(all));
   assert.ok(!/\b(inch|inches|cm|centimet|ounce|oz|grams?)\b/i.test(all));
-  assert.equal((all.match(/pounds|kilograms/g) || []).length, 2, "only the one weight the article gives (weeks 35 to 37)");
+  assert.equal((all.match(/pounds|kilograms/g) || []).length, 2, "only the one weight the source gives (weeks 35 to 37)");
   assert.ok(!/\b(will be fine|nothing to worry|guarantee|always|never)\b/i.test(all));
-  assert.ok(/^https:\/\/medlineplus\.gov\/ency\/article\/002398\.htm$/.test(FETAL_SOURCE_URL));
-  assert.ok(PREG_COPY.source.includes("MedlinePlus Medical Encyclopedia") && PREG_COPY.source.includes("Written by Solia Health"));
+  assert.equal(FETAL_SOURCE_URL, "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy");
+  for (const part of ["Written by Solia Health", "Office on Women's Health", "National Institute of Child Health and Human Development", "checked on 28 December 2026", "Neither has reviewed or endorsed"]) assert.ok(PREG_COPY.source.includes(part), part);
+  assert.ok(!/encyclopedia|medlineplus/i.test(Object.values(PREG_COPY).filter((v) => typeof v === "string").join(" ")));
 });
 test("clinician register: every week note and the pregnancy copy that gives health guidance is listed", () => {
   const reg = fs.readFileSync(new URL("../../docs/CLINICIAN-REVIEW.md", import.meta.url), "utf8");
   for (const [, , title, text] of WEEK_NOTES) { assert.ok(reg.includes(title), title); assert.ok(reg.includes(text), text); }
-  for (const k of ["over", "noteFoot", "dueEstimate", "lmpHow", "kickLead", "kickWarn"]) assert.ok(reg.includes(PREG_COPY[k]), k);
+  for (const k of ["source", "sourceOpen", "sourceLeaves", "over", "noteFoot", "dueEstimate", "lmpHow", "kickLead", "kickWarn"]) assert.ok(reg.includes(PREG_COPY[k]), k);
   for (const id of ["lgc", "nsb", "stf", "pal"]) assert.ok(reg.includes(GSYM[id]), id);
 });
 test("the pregnancy library's new symptoms have a colour family, and the reduced-movement line never reassures", () => {

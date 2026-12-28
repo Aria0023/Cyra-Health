@@ -6,10 +6,12 @@
    Weeks are counted the clinical way: 40 weeks (280 days) before the due date is week 0 day 0, so "22 weeks + 3 days"
    means 22 full weeks and 3 days have passed. lib/onboarding.js pregWeekFrom gives the same whole week (clamped 1–42).
 
-   The week notes are Solia Health's own short wording of the facts in the MedlinePlus Medical Encyclopedia article
-   "Fetal development" (medlineplus.gov/ency/article/002398.htm, reviewed 18 August 2025), in that article's own week
-   bands. None of the article's text is copied, nothing is stated that the article does not state, and no size or
-   weight is given except the one the article gives. Listed in docs/CLINICIAN-REVIEW.md "Pregnancy". */
+   The week notes are Solia Health's own short wording of facts on two U.S. government pages, both checked on
+   28 December 2026: "Stages of pregnancy" (Office on Women's Health, womenshealth.gov) and "About Pregnancy" (NICHD,
+   nichd.nih.gov). They give facts at a few points (weeks 4 to 5, 8, 12, 16, 20, 24, 32, 36 and 37 to 40), so a note
+   between two points says "by about week N"; nothing is stated that the pages do not state. The one weight (weeks 35
+   to 37) is the Office on Women's Health's figure for 36 weeks. No licensed encyclopedia text is used or cited.
+   Listed in docs/CLINICIAN-REVIEW.md "Pregnancy". */
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const DAY = 86400000;
@@ -82,9 +84,9 @@ export const PREG_COPY = Object.freeze({
   over: "A pregnancy can run to 42 weeks. Your care team will plan the next steps with you.",
   thisWeek: "This week",
   noteFoot: "General information about how a pregnancy usually develops. Every pregnancy is different, and your care team knows yours.",
-  source: "Written by Solia Health from the MedlinePlus Medical Encyclopedia article \u201cFetal development\u201d (U.S. National Library of Medicine site; article reviewed 18 August 2025).",
-  sourceOpen: "Open the article on MedlinePlus.gov",
-  sourceLeaves: "Leaves Solia Health and opens medlineplus.gov in your browser. MedlinePlus sees that visit; nothing from your log is sent.",
+  source: "Written by Solia Health from \u201cStages of pregnancy\u201d (Office on Women's Health, U.S. Department of Health and Human Services) and \u201cAbout Pregnancy\u201d (National Institute of Child Health and Human Development, U.S. National Institutes of Health), both checked on 28 December 2026. Neither has reviewed or endorsed this app.",
+  sourceOpen: "Open \u201cStages of pregnancy\u201d on womenshealth.gov",
+  sourceLeaves: "Leaves Solia Health and opens womenshealth.gov or nichd.nih.gov in your browser. That site sees the visit; nothing from your log is sent.",
   dueEstimate: "This is an estimate. If your midwife or doctor gives you a date, from a scan for example, use theirs.",
   lmpToggle: "Work it out from my last period",
   lmpLabel: "First day of your last period",
@@ -105,29 +107,28 @@ export const PREG_COPY = Object.freeze({
   kickOpen: "Open the full pregnancy log",
 });
 
-export const FETAL_SOURCE_URL = "https://medlineplus.gov/ency/article/002398.htm";
+export const FETAL_SOURCE_URL = "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy";
 
-/* [from week, to week, title, note]. The bands are the source article's own. */
+/* [from week, to week, title, note]. The bands are Solia Health's own, set around the points the source pages give. */
 export const WEEK_NOTES = Object.freeze([
-  [0, 2, "Before conception", "Pregnancy is counted from the first day of your last period, so in these first two weeks you are not pregnant yet. An egg is usually released around the end of the second week."],
-  [3, 3, "Conception", "A sperm and an egg meet in the fallopian tube. The fertilized egg divides into a ball of cells as it travels toward the uterus."],
-  [4, 4, "Settling in", "The ball of cells reaches the uterus and attaches to its lining, which is thick and ready to nourish it."],
-  [5, 5, "The major systems begin", "This is the start of the embryonic period, when all the major systems and structures develop. The brain, spinal cord and heart begin to form."],
-  [6, 7, "A regular heartbeat", "Arm and leg buds start to grow, and the eyes and ears begin to form. The heart keeps growing and now beats at a regular rhythm."],
-  [8, 8, "Arms and legs lengthen", "The arms and legs have grown longer, and the hands and feet begin to form. The lungs start to form."],
-  [9, 9, "Elbows and toes", "The arms grow and elbows develop, and the toes can be seen. All of the essential organs have begun to grow."],
-  [10, 10, "From embryo to fetus", "The facial features become more distinct and the outer ears take shape. At the end of this week the embryo is called a fetus, the name used until birth."],
-  [11, 14, "A well-formed face", "The face is well formed and the eyelids close; they stay closed until about week 28. Nails appear on the fingers and toes, and your baby can make a fist."],
-  [15, 18, "Moving and stretching", "Muscle and bone keep developing, and the bones become harder. Your baby begins to move and stretch, and makes sucking motions."],
-  [19, 21, "First flutters", "Your baby can hear and is more active. You may feel a fluttering low in your abdomen: the first movements you can feel, called quickening."],
-  [22, 22, "Movement you can feel", "Eyebrows and lashes appear, and your baby is more active as the muscles develop. You can feel your baby moving."],
-  [23, 25, "Storing fat", "The bone marrow begins to make blood cells, the lower airways of the lungs develop, and your baby begins to store fat."],
-  [26, 26, "Startling at sounds", "All parts of the eyes are developed, and your baby may startle at loud noises. Air sacs form in the lungs, which are not yet ready to work outside the womb."],
-  [27, 30, "A fast-growing brain", "The brain grows rapidly, and the nervous system can now control some body functions. The eyelids can open and close."],
-  [31, 34, "Growing quickly", "Your baby grows quickly and gains a lot of fat. The bones are fully developed but still soft, and the lungs are not yet fully mature."],
-  [35, 37, "Filling out", "Your baby weighs about 5\u00bd pounds (2.5 kilograms) and keeps gaining weight. Sleeping patterns are definite, and the heart and blood vessels are complete."],
-  [38, 40, "Any day now", "The fine body hair is mostly gone and the head hair is thicker. By week 40 your baby could be born any day."],
-  [41, 42, "Past the due date", "A normal pregnancy lasts anywhere from 37 to 42 weeks. Your care team will talk with you about what happens from here."],
+  [0, 2, "Before conception", "Pregnancy is counted from the first day of your last period, so the count starts before conception. That is why your week number is higher than the time since you conceived."],
+  [3, 3, "Conception", "A sperm and an egg meet, and the fertilized egg travels through the fallopian tube to the uterus."],
+  [4, 4, "Settling in", "The fertilized egg settles into the wall of the uterus. It is a cluster of cells that will later form the fetus and the placenta."],
+  [5, 5, "The first structures", "The brain and spinal cord have begun to form, the heart is beginning to form, and small buds appear where the arms and legs will be."],
+  [6, 7, "Early shapes", "The brain, spinal cord and heart have begun to form, and arm and leg buds have appeared. By about week 8 the heart beats with a regular rhythm."],
+  [8, 8, "Arms and legs lengthen", "All the major organs and outer body structures have begun to form. The arms and legs are growing longer, and the heart beats with a regular rhythm."],
+  [9, 10, "From embryo to fetus", "From the end of week 8 the embryo is called a fetus. The umbilical cord can be clearly seen, and the major organs have begun to form."],
+  [11, 14, "Making a fist", "Nerves and muscles begin to work together, and by about week 12 your baby can make a fist. The eyelids close; they stay closed until about week 28."],
+  [15, 18, "Muscle and bone", "Muscle and bone keep forming, and the skeleton becomes more complete. The skin is nearly see-through, and your baby makes sucking motions."],
+  [19, 21, "First flutters", "By about week 20 your baby can hear and swallow, and is more active. You may begin to feel movement, perhaps as a slight fluttering."],
+  [22, 22, "Movement you can feel", "Your baby is more active, and you may be able to feel movement. The eyebrows, eyelashes and nails have formed."],
+  [23, 25, "Storing fat", "The bone marrow begins to make blood cells, taste buds form, and your baby stores fat. The lungs are formed but do not work yet."],
+  [26, 26, "Asleep and awake", "Your baby sleeps and wakes regularly, and the startle reflex has developed. The eyelids stay closed until about week 28."],
+  [27, 30, "Eyes that open", "The eyelids can open from about week 28. By about week 32 the eyes open and close and sense changes in light."],
+  [31, 34, "Growing quickly", "Your baby gains weight quickly. The bones are formed but still soft. The lungs are not fully formed, but practice breathing movements occur."],
+  [35, 37, "Filling out", "Body fat increases. At about 36 weeks a typical weight is 6 to 6\u00bd pounds (2.7 to 2.9 kilograms), and babies vary."],
+  [38, 40, "Close to the due date", "From 39 weeks a pregnancy is called full term, and your baby's organs are ready to work on their own. Most babies are head down for birth."],
+  [41, 42, "Past the due date", "Week 41 is called late term, and 42 weeks or more is called post term. Your care team will talk with you about what happens from here."],
 ]);
 
 /** The note for a whole week of pregnancy (0–42): { title, text, from, to }, or null outside that range. */

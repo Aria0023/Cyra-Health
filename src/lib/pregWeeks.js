@@ -1,13 +1,15 @@
-/* Pregnancy week by week (2026-12-23; checked against MedlinePlus the same day). Pure: no React, no storage, no
+/* Pregnancy week by week (2026-12-23; re-sourced and checked again 2026-12-28). Pure: no React, no storage, no
    network. One entry per week of pregnancy, 4 to 41 (41 also serves 42), plus one "early weeks" entry for weeks 0 to 3.
    The week itself always comes from her due date (lib/pregnancy.js pregProgress); with no due date nothing is shown.
 
-   Every "developing" and "may notice" line carries the MedlinePlus page it was checked against (SOURCES below, the
-   letter after the "~"). The lines are Solia Health's own short wording of what that page says for that week or, for
-   the symptom lines, for that part of pregnancy; nothing is stated as a fact about HER baby, and there is no
+   Every "developing" and "may notice" line carries the page it was checked against (SOURCES below, the letter after
+   the "~"). All of them are U.S. federal pages: the Office on Women's Health, whose pages state they are free of
+   copyright restrictions, and NICHD. No licensed encyclopedia page is used (docs/CLINICIAN-REVIEW.md lists what
+   changed and why). The pages give facts at a few points only, so lines for the weeks between say "by about week N".
+   The lines are Solia Health's own short wording; nothing is stated as a fact about HER baby, and there is no
    diagnosis and no diet advice.
 
-   Sizes (2026-12-24): MedlinePlus gives almost no sizes, so the length shown for weeks 4 to 40, and the one weight
+   Sizes (2026-12-24): the length shown for weeks 4 to 40, and the one weight
    (week 41), are the typical figures published in the NHS website's "Pregnancy week-by-week" guide, read on
    2026-12-24 and listed with each page's address in docs/CLINICIAN-REVIEW.md. They are adapted (our units, our
    wording, our own comparisons), so under the NHS website's terms (3.6b) the card carries the standard Open
@@ -23,13 +25,14 @@ import { TERM_DAYS } from "./pregnancy.js";
 export const WEEK_MIN = 4;
 export const WEEK_MAX = 41;
 
-/* The MedlinePlus Medical Encyclopedia pages the lines were checked against on 2026-12-23. */
+/* The pages the lines were checked against on 2026-12-28: F, S, P, H and L are the Office on Women's Health, N is NICHD. */
 export const SOURCES = Object.freeze({
-  F: Object.freeze({ title: "Fetal development", url: "https://medlineplus.gov/ency/article/002398.htm" }),
-  S: Object.freeze({ title: "Common symptoms during pregnancy", url: "https://medlineplus.gov/ency/patientinstructions/000583.htm" }),
-  A: Object.freeze({ title: "Prenatal care in your first trimester", url: "https://medlineplus.gov/ency/patientinstructions/000544.htm" }),
-  B: Object.freeze({ title: "Prenatal care in your second trimester", url: "https://medlineplus.gov/ency/patientinstructions/000557.htm" }),
-  C: Object.freeze({ title: "Prenatal care in your third trimester", url: "https://medlineplus.gov/ency/patientinstructions/000558.htm" }),
+  F: Object.freeze({ title: "Stages of pregnancy", url: "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy", site: "womenshealth.gov" }),
+  S: Object.freeze({ title: "Body changes and discomforts", url: "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts", site: "womenshealth.gov" }),
+  P: Object.freeze({ title: "Prenatal care and tests", url: "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests", site: "womenshealth.gov" }),
+  H: Object.freeze({ title: "Staying healthy and safe", url: "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe", site: "womenshealth.gov" }),
+  L: Object.freeze({ title: "Labor and birth", url: "https://womenshealth.gov/pregnancy/childbirth-and-beyond/labor-and-birth", site: "womenshealth.gov" }),
+  N: Object.freeze({ title: "About Pregnancy", url: "https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo", site: "nichd.nih.gov" }),
 });
 
 /* The Open Government Licence v3.0, which the size figures are used under. */
@@ -64,7 +67,7 @@ const WEIGHTS = Object.freeze({ 41: [3, 4] });
    not a weight on a scale. The card shows the 50th as "about" and the 10th to 90th as "most are between", adds
    ounces and pounds (our conversion: the change CC BY asks us to state), and never uses the word percentile.
    One weight per card: this chart on weeks 14 to 34 and 38 to 40; none on weeks 35 to 37, where the week note
-   already states MedlinePlus's "about 2.5 kilograms"; the guide's own range on week 41, which this chart does not
+   already states the Office on Women's Health's "6 to 6½ pounds"; the guide's own range on week 41, which this chart does not
    reach. US figures (the NICHD Fetal Growth Studies) are published by race and ethnicity only, so they are a
    cross-check in docs/CLINICIAN-REVIEW.md and never shown. */
 export const EFW = Object.freeze({
@@ -83,44 +86,44 @@ export const EFW_SOURCE = Object.freeze({
 
 /* [week, art (the drawing's scale where no length is published: week 41 only), dev[], notice[], ask]; each line ends "~" + its source. */
 const ROWS = [
-  [4, 0.1, ["The ball of cells settles into the lining of the uterus.~F", "An inner group of cells will become the embryo, and an outer group the membranes that nourish and protect it.~F"], ["It is early: a heartbeat usually cannot be heard or seen on a scan until at least week 6 or 7.~A"], "When would you like to see me for a first visit?"],
-  [5, 0.2, ["The brain, spinal cord and heart begin to develop.~F", "The digestive tract starts to form.~F"], ["Tiredness is common in the first few months.~S", "Needing to pass urine more often is common early on.~S"], "Which of my regular medicines and supplements should I keep taking?"],
-  [6, 0.5, ["Arm and leg buds start to grow.~F", "The heart beats at a regular rhythm.~F"], ["Morning sickness is something to raise at an early visit; a lot of nausea and vomiting is a reason to call.~A", "Some people feel short of breath at times in early pregnancy.~S"], "What can I do if I can't keep food or drink down?"],
-  [7, 1, ["The eyes and ears begin to form.~F", "Tissue grows that will become the spine and other bones.~F"], ["Needing to pass urine more often is common early on.~S", "Tiredness is common in the first few months.~S"], "Which symptoms should make me call you between visits?"],
-  [8, 1.6, ["Hands and feet begin to form.~F", "The lungs start to form.~F"], ["Constipation is common in pregnancy, as digestion slows down.~S", "Tiredness is common in the first few months.~S"], "Which blood tests will you do at my first visit, and what are they for?"],
-  [9, 2.3, ["Elbows develop and toes can be seen.~F", "All of the essential organs have begun to grow.~F"], ["There may be more vaginal discharge in pregnancy.~S", "Heartburn can happen, as food stays longer in the stomach.~S"], "Is a dating scan planned, and when?"],
-  [10, 3.1, ["Facial features become more distinct.~F", "From the end of this week the embryo is called a fetus.~F"], ["Tiredness is common in the first few months.~S", "Needing to pass urine more often is common early on.~S"], "What screening tests are available to me, and are they optional?"],
-  [11, 4.1, ["The face is well formed.~F", "The eyelids close; they stay closed until about week 28.~F"], ["Nosebleeds or bleeding gums can happen in pregnancy.~S", "Constipation is common in pregnancy.~S"], "How much activity and exercise is right for me now?"],
-  [12, 5.4, ["Nails appear on the fingers and toes.~F", "The fingers can curl into a fist.~F"], ["Heartburn can happen, as food stays longer in the stomach.~S", "There may be more vaginal discharge in pregnancy.~S"], "What did my first scan and blood tests show?"],
-  [13, 7.4, ["The limbs are long and thin.~F", "The liver is making red blood cells.~F"], ["Most people feel tired in the first few months, then again toward the end.~S", "The need to pass urine so often may lessen as the uterus rises.~S"], "Is there anything in my history that changes how often you want to see me?"],
-  [14, 8.7, ["Tooth buds for the baby teeth appear.~F", "The head is large, about half of the total size.~F"], ["Nosebleeds can happen in pregnancy.~S", "Gums may bleed more easily.~S"], "Which vaccines do you recommend in pregnancy, and when?"],
-  [15, 10.1, ["Muscle and bone keep developing.~F", "The bones become harder.~F"], ["Heartburn can happen, as food stays longer in the stomach.~S", "Constipation is common in pregnancy.~S"], "Should I see a dentist during pregnancy?"],
-  [16, 11.6, ["Movements such as stretching begin.~F", "Sucking motions begin.~F"], ["Back pain and other aches are common topics at second-trimester visits.~B", "There may be more vaginal discharge in pregnancy.~S"], "When should I expect to feel movement, given my history?"],
-  [17, 13, ["Fine hair called lanugo grows on the head.~F", "Bones keep getting harder.~F"], ["Swelling in the legs is common in pregnancy.~S", "Veins in the legs can become larger (varicose veins).~S"], "What sleeping positions do you suggest as I get bigger?"],
-  [18, 14.2, ["The skin is almost transparent.~F", "The liver and pancreas produce secretions.~F"], ["Heartburn can happen, as food stays longer in the stomach.~S", "Some people leak a little urine when they cough or sneeze.~S"], "When is my anatomy scan, and what does it look at?"],
-  [19, 15.3, ["Hearing develops in weeks 19 to 21.~F", "Movement becomes more active.~F"], ["A fluttering low in the abdomen may be the first movements you feel.~F", "Back pain and other aches are common topics at second-trimester visits.~B"], "What can I do for back or pelvic pain?"],
-  [20, 25.6, ["Hearing develops in weeks 19 to 21.~F", "Movement and floating around continue.~F"], ["First movements are often felt as a fluttering in weeks 19 to 21.~F", "Heartburn can happen, as food stays longer in the stomach.~S"], "Were all parts of the anatomy scan seen clearly, or is a repeat needed?"],
-  [21, 26.7, ["Movement is more active.~F", "Swallowing is possible by about the end of this week.~F"], ["Movement may be felt as a fluttering low in the abdomen.~F", "Swelling in the legs is common in pregnancy.~S"], "How much swelling is expected, and what kind should I report?"],
-  [22, 27.8, ["Eyebrows and lashes appear.~F", "Activity increases as the muscles develop.~F"], ["Movement can be felt.~F", "Constipation is common in pregnancy.~S"], "What should I know about the signs of early labour?"],
-  [23, 28.9, ["The bone marrow begins to make blood cells.~F", "The lower airways of the lungs develop.~F"], ["Back pain and other aches are common topics at second-trimester visits.~B", "Some people leak a little urine when they cough or sneeze.~S"], "How do I tell practice tightenings from labour?"],
-  [24, 30, ["Fat begins to be stored.~F", "The lower airways of the lungs develop.~F"], ["Heartburn can happen, as food stays longer in the stomach.~S", "Swollen veins in the rectum (haemorrhoids) can appear in pregnancy.~S"], "When is my glucose screening, and how should I prepare?"],
-  [25, 34.6, ["Fat is being stored.~F", "The bone marrow is making blood cells.~F"], ["Swelling in the legs is common in pregnancy.~S", "Nosebleeds or bleeding gums can happen in pregnancy.~S"], "Which heartburn remedies are safe for me?"],
-  [26, 35.6, ["All parts of the eyes are developed.~F", "Air sacs form in the lungs, which are still not ready to work outside the womb.~F"], ["Loud noises may be followed by a startle.~F", "Constipation is common in pregnancy.~S"], "What does my blood pressure look like so far?"],
-  [27, 36.6, ["The brain grows rapidly.~F", "The nervous system can control some body functions.~F"], ["Veins in the legs can become larger (varicose veins).~S", "Heartburn can happen, as food stays longer in the stomach.~S"], "Which vaccines are due in the third trimester?"],
-  [28, 37.6, ["The eyelids can open and close.~F", "The lungs begin to make surfactant, which helps the air sacs fill with air after birth.~F"], ["Tiredness often increases in the third trimester.~C", "There are periods of activity and periods of quiet.~C"], "What should I do, and whom do I call, if the movements change?"],
-  [29, 38.6, ["The brain keeps growing rapidly.~F", "The breathing system is still immature.~F"], ["Heartburn and low back pain are common in the third trimester.~C", "Movements are mostly rolling and squirming, with a few strong kicks.~C"], "How often will my visits be from here?"],
-  [30, 39.9, ["The nervous system can control some body functions.~F", "The eyelids can open and close.~F"], ["Shortness of breath can return in the later weeks.~S", "Constipation is common in pregnancy.~S"], "Is my iron level where you want it?"],
-  [31, 41.1, ["Growth is quick in these weeks.~F", "The bones are fully developed but still soft.~F"], ["Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor.~C", "Some people leak a little urine when they cough or sneeze.~S"], "Would pelvic floor exercises help me, and how do I do them?"],
-  [32, 42.4, ["A lot of fat is being gained.~F", "Rhythmic breathing occurs, but the lungs are not fully mature.~F"], ["Swelling in the legs may increase as birth gets closer.~S", "Tiredness often increases in the third trimester.~C"], "What are my options for where and how to give birth?"],
-  [33, 43.7, ["Rhythmic breathing occurs.~F", "A lot of fat is being gained.~F"], ["The pattern of movement can feel different from earlier on; if it suddenly seems less, call your midwife or doctor.~C", "Heartburn and low back pain are common in the third trimester.~C"], "Which kinds of swelling or headache should I report straight away?"],
-  [34, 45, ["Iron, calcium and phosphorus begin to be stored.~F", "Growth is quick in these weeks.~F"], ["Low back pain is common in the third trimester.~C", "Swollen veins in the rectum (haemorrhoids) can appear in pregnancy.~S"], "What pain relief choices will I have in labour?"],
-  [35, 46.2, ["Weight keeps rising, while length changes little from here.~F", "Sleeping patterns are definite.~F"], ["Shortness of breath is common in the later weeks, as the uterus takes up more room.~S", "Most people feel tired again toward the end.~S"], "When should I come in or call once contractions start?"],
-  [36, 47.4, ["The heart and blood vessels are complete.~F", "Muscles and bones are fully developed.~F"], ["As the baby moves down into the pelvis, the need to pass urine becomes much more frequent.~S", "Swelling in the legs may increase as birth gets closer.~S"], "Which way is the baby lying, and does it matter yet?"],
-  [37, 48.6, ["A normal pregnancy lasts anywhere from 37 to 42 weeks.~F", "The skin is less wrinkled as fat forms under it.~F"], ["Heartburn and low back pain are common in the third trimester.~C", "Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor.~C"], "What are the signs that my waters have broken?"],
-  [38, 49.8, ["The fine body hair is gone except on the upper arms and shoulders.~F", "Head hair is coarser and thicker.~F"], ["Most people feel tired again toward the end.~S", "Passing urine often, a little at a time, is common close to birth.~S"], "What happens if I go past my due date?"],
-  [39, 50.7, ["Fingernails may reach past the fingertips.~F", "Small breast buds are present in both sexes.~F"], ["Swelling in the legs may increase as birth gets closer.~S", "Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor.~C"], "Who should I call, at any hour, when I think labour has started?"],
-  [40, 51.2, ["Birth could happen any day now.~F", "It has been 38 weeks since conception.~F"], ["Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor.~C", "Most people feel tired again toward the end.~S"], "What is the plan if labour has not started in the next week?"],
-  [41, 51.2, ["A normal pregnancy lasts anywhere from 37 to 42 weeks.~F", "Extra tests to check on the baby may be done when a pregnancy goes past 40 weeks.~C"], ["Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor.~C", "Most people feel tired again toward the end.~S"], "What monitoring do you suggest now, and when would you offer induction?"],
+  [4, 0.1, ["Early on, the fertilised egg settles into the wall of the uterus.~N", "That cluster of cells will later form the fetus and the placenta.~N"], ["A period that has stopped is a clear sign of pregnancy.~F", "Some people feel tired or queasy; others feel no discomfort at all.~F"], "When would you like to see me for a first visit?"],
+  [5, 0.2, ["The brain and spinal cord have begun to form.~F", "The heart begins to form, and arm and leg buds appear.~F"], ["Tiredness is common in the first few months.~S", "Needing to pass urine more often is common early on.~F"], "Which of my regular medicines and supplements should I keep taking?"],
+  [6, 0.5, ["Arm and leg buds have appeared.~F", "By about week 8, the heart beats with a regular rhythm.~F"], ["Morning sickness is common early on; if nausea or vomiting is severe or constant, call your midwife or doctor.~S", "Breasts may feel tender and swollen.~F"], "What can I do if I can't keep food or drink down?"],
+  [7, 1, ["By about week 8, fingers and toes have begun to form.~F", "By about week 8, the eyelids have formed.~F"], ["Needing to pass urine more often is common early on.~F", "Tiredness is common in the first few months.~S"], "Which symptoms should make me call you between visits?"],
+  [8, 1.6, ["All the major organs and outer body structures have begun to form.~F", "The arms and legs are growing longer, and fingers and toes have begun to form.~F"], ["Constipation is common in pregnancy, as digestion slows down.~S", "Tiredness is common in the first few months.~S"], "Which blood tests will you do at my first visit, and what are they for?"],
+  [9, 2.3, ["From the end of week 8 the embryo is called a fetus.~F", "The heart beats with a regular rhythm.~F"], ["Feeling dizzy or lightheaded can happen; if you feel faint and have bleeding or tummy pain, call your midwife or doctor.~S", "Heartburn can happen, as digestion slows down.~S"], "Is a dating scan planned, and when?"],
+  [10, 3.1, ["The umbilical cord can be clearly seen.~F", "The major organs have begun to form.~F"], ["Tiredness is common in the first few months.~S", "Needing to pass urine more often is common early on.~F"], "What screening tests are available to me, and are they optional?"],
+  [11, 4.1, ["By about week 12, the nerves and muscles begin to work together.~F", "By about week 12, the eyelids close; they stay closed until about week 28.~F"], ["Nosebleeds and a stuffy nose are common in pregnancy.~S", "Constipation is common in pregnancy.~S"], "How much activity and exercise is right for me now?"],
+  [12, 5.4, ["The fingers can curl into a fist.~F", "The eyelids close; they stay closed until about week 28.~F"], ["Heartburn can happen, as digestion slows down.~S", "Cravings, or going off certain foods, are common early on.~F"], "What did my first scan and blood tests show?"],
+  [13, 7.4, ["The nerves and muscles have begun to work together.~F", "Growth of the head has slowed, and the body is much longer.~F"], ["Nausea and tiredness often ease in the second trimester.~F", "Aches in the back, belly, groin or thighs can appear.~F"], "Is there anything in my history that changes how often you want to see me?"],
+  [14, 8.7, ["By about week 16, muscle and bone are forming a more complete skeleton.~F", "The eyelids stay closed until about week 28.~F"], ["Nosebleeds can happen in pregnancy.~S", "Gums may swell and bleed more easily.~H"], "Which vaccines do you recommend in pregnancy, and when?"],
+  [15, 10.1, ["Muscle and bone keep developing.~F", "By about week 16, the mouth makes sucking motions.~F"], ["Heartburn can happen, as digestion slows down.~S", "Constipation is common in pregnancy.~S"], "Should I see a dentist during pregnancy?"],
+  [16, 11.6, ["The skin is forming and is nearly see-through.~F", "The mouth makes sucking motions.~F"], ["Back pain and other aches are common in the second trimester.~F", "Stretch marks can appear on the belly, breasts, thighs or bottom.~F"], "When should I expect to feel movement, given my history?"],
+  [17, 13, ["Muscle and bone keep forming a more complete skeleton.~F", "The first stool, called meconium, is developing in the gut.~F"], ["Mild swelling of the ankles, hands or face can happen; if it is sudden or extreme, call your midwife or doctor.~F", "Veins in the legs can become larger (varicose veins).~S"], "What sleeping positions do you suggest as I get bigger?"],
+  [18, 14.2, ["The skin is almost transparent.~F", "By about week 20, the eyebrows, eyelashes and nails have formed.~F"], ["Heartburn can happen, as digestion slows down.~S", "Some people leak a little urine when they cough or sneeze.~S"], "When is my anatomy scan, and what does it look at?"],
+  [19, 15.3, ["By about week 20, hearing and swallowing are possible.~F", "Movement becomes more active.~F"], ["A slight fluttering may be the first movement you feel.~F", "Back pain and other aches are common in the second trimester.~F"], "What can I do for back or pelvic pain?"],
+  [20, 25.6, ["Hearing and swallowing are now possible.~F", "Fine, downy hair (lanugo) and a waxy coating (vernix) cover the skin.~F"], ["You may begin to feel movement around now, perhaps as a slight fluttering.~F", "Heartburn can happen, as digestion slows down.~S"], "Were all parts of the anatomy scan seen clearly, or is a repeat needed?"],
+  [21, 26.7, ["Movement is more active.~F", "The eyebrows, eyelashes and nails have formed.~F"], ["Movement may be felt as a slight fluttering.~F", "Mild swelling of the ankles, hands or face can happen; if it is sudden or extreme, call your midwife or doctor.~F"], "How much swelling is expected, and what kind should I report?"],
+  [22, 27.8, ["Fine, downy hair and a waxy coating protect the skin forming underneath.~F", "By about week 24, taste buds form on the tongue.~F"], ["Movement is usually felt before the second trimester ends.~F", "Constipation is common in pregnancy.~S"], "What should I know about the signs of early labour?"],
+  [23, 28.9, ["By about week 24, the bone marrow begins to make blood cells.~F", "By about week 24, fingerprints and footprints have formed.~N"], ["Back pain and other aches are common in the second trimester.~F", "Some people leak a little urine when they cough or sneeze.~S"], "How do I tell practice tightenings from labour?"],
+  [24, 30, ["Fat is being stored.~F", "The lungs are formed but do not work yet.~F"], ["Heartburn can happen, as digestion slows down.~S", "Swollen veins in the rectum (haemorrhoids) can appear in pregnancy.~S"], "When is my glucose screening, and how should I prepare?"],
+  [25, 34.6, ["The bone marrow is making blood cells.~F", "There are regular times of sleeping and waking.~N"], ["Mild swelling of the ankles, hands or face can happen; if it is sudden or extreme, call your midwife or doctor.~F", "Nosebleeds and a stuffy nose are common in pregnancy.~S"], "Which heartburn remedies are safe for me?"],
+  [26, 35.6, ["The hand and startle reflexes have developed.~F", "Real hair is growing on the head.~F"], ["Leg cramps can happen, usually at night.~S", "Constipation is common in pregnancy.~S"], "What does my blood pressure look like so far?"],
+  [27, 36.6, ["By about week 28, the eyelids can open.~F", "There are regular times of sleeping and waking.~N"], ["Veins in the legs can become larger (varicose veins).~S", "Heartburn can happen, as digestion slows down.~S"], "Which vaccines are due in the third trimester?"],
+  [28, 37.6, ["The eyelids can open from about now.~F", "Fat is being stored.~F"], ["From week 28, get to know the usual movement; if it slows down or stops, call your midwife or doctor straight away.~P", "Back pain and other aches are common in the second trimester.~F"], "What should I do, and whom do I call, if the movements change?"],
+  [29, 38.6, ["By about week 32, the eyes sense changes in light.~F", "By about week 32, minerals such as iron and calcium begin to be stored.~F"], ["Heartburn is common in the third trimester.~F", "Trouble sleeping is common in the third trimester.~F"], "How often will my visits be from here?"],
+  [30, 39.9, ["By about week 32, the eyes can open and close.~N", "By about week 32, practice breathing movements occur.~F"], ["Shortness of breath is common in the later weeks, as the baby takes up more room.~F", "Constipation is common in pregnancy.~S"], "Is my iron level where you want it?"],
+  [31, 41.1, ["Weight gain is quick in these weeks.~F", "By about week 32, the bones are formed but still soft.~F"], ["If movement slows down or stops, call your midwife or doctor straight away.~P", "Some people leak a little urine when they cough or sneeze.~S"], "Would pelvic floor exercises help me, and how do I do them?"],
+  [32, 42.4, ["The bones are formed but still soft.~F", "Practice breathing movements occur, but the lungs are not fully formed.~F"], ["Swelling may be more noticeable as birth gets closer; if it is sudden, call your midwife or doctor.~S", "Tiredness often returns in the third trimester.~S"], "What are my options for where and how to give birth?"],
+  [33, 43.7, ["The eyes sense changes in light.~F", "Weight gain is quick in these weeks.~F"], ["If movement slows down or stops, call your midwife or doctor straight away.~P", "Heartburn is common in the third trimester.~F"], "Which kinds of swelling or headache should I report straight away?"],
+  [34, 45, ["Iron and calcium are being stored.~F", "The fine, downy hair begins to fall off.~F"], ["Back pain can carry on into the third trimester.~F", "Swollen veins in the rectum (haemorrhoids) can appear in pregnancy.~S"], "What pain relief choices will I have in labour?"],
+  [35, 46.2, ["By about week 36, body fat has increased.~F", "The fine, downy hair has begun to fall off.~F"], ["Shortness of breath is common in the later weeks, as the baby takes up more room.~F", "Tiredness often returns in the third trimester.~S"], "When should I come in or call once contractions start?"],
+  [36, 47.4, ["Body fat is increasing.~F", "The waxy coating on the skin gets thicker.~F"], ["Needing to pass urine even more often is common in the later weeks.~F", "If movement slows down or stops, call your midwife or doctor straight away.~P"], "Which way is the baby lying, and does it matter yet?"],
+  [37, 48.6, ["Weeks 37 and 38 are called early term.~N", "The baby may turn head down as the due date gets closer.~F"], ["Heartburn is common in the third trimester.~F", "If movement slows down or stops, call your midwife or doctor straight away.~P"], "What are the signs that my waters have broken?"],
+  [38, 49.8, ["The lungs, brain and liver are still finishing their development.~N", "Full term begins at 39 weeks.~F"], ["Tiredness often returns in the third trimester.~S", "Needing to pass urine even more often is common in the later weeks.~F"], "What happens if I go past my due date?"],
+  [39, 50.7, ["From 39 weeks a pregnancy is called full term.~F", "The organs are ready to work on their own.~F"], ["Swelling may be more noticeable as birth gets closer; if it is sudden, call your midwife or doctor.~S", "If movement slows down or stops, call your midwife or doctor straight away.~P"], "Who should I call, at any hour, when I think labour has started?"],
+  [40, 51.2, ["Pregnancy lasts about 40 weeks, counted from the first day of the last period.~F", "Most babies are head down for birth.~F"], ["If movement slows down or stops, call your midwife or doctor straight away.~P", "Tiredness often returns in the third trimester.~S"], "What is the plan if labour has not started in the next week?"],
+  [41, 51.2, ["Week 41 is called late term, and 42 weeks or more is called post term.~N", "Starting labour (induction) is often considered when a pregnancy goes past its due date.~L"], ["If movement slows down or stops, call your midwife or doctor straight away.~P", "Tiredness often returns in the third trimester.~S"], "What monitoring do you suggest now, and when would you offer induction?"],
 ];
 
 const split = (lines) => { const text = [], src = []; for (const l of lines) { const i = l.lastIndexOf("~"); text.push(l.slice(0, i)); src.push(l.slice(i + 1)); } return [Object.freeze(text), Object.freeze(src)]; };
@@ -132,8 +135,8 @@ const entry = (week, art, devL, noticeL, ask, early = false) => {
 };
 
 export const EARLY = entry(0, 0.05,
-  ["Pregnancy is counted from the first day of the last period, so the first two weeks come before conception.~F", "Around week 3 a fertilised egg divides into a ball of cells as it travels toward the uterus.~F"],
-  ["In weeks 1 and 2, pregnancy has not yet begun.~F"],
+  ["Pregnancy is counted from the first day of the last period, so the count starts before conception.~F", "Once an egg is fertilised, it travels through the fallopian tube to the uterus.~N"],
+  ["A period that has stopped is a clear sign of pregnancy.~F"],
   "Is there anything I should start or stop now that I am pregnant?", true);
 
 export const WEEKS = Object.freeze(ROWS.map(([week, art, dev, notice, ask]) => entry(week, art, dev, notice, ask)));
@@ -196,6 +199,9 @@ export function offeredAround(week) {
     .map((m) => ({ id: m.id, text: `${m.label} (${prenatalWhen(m).toLowerCase()})` }));
 }
 
+/** The credit under the lists: it names NICHD only on a week whose lines were checked against its page. */
+export const creditLine = (e) => (e.sources.includes("N") ? WEEK_COPY.creditBoth : WEEK_COPY.credit);
+
 /** Whether a browsed week is before, at, or after the week she is in. */
 export const weekWhen = (week, nowWeek) => (week === nowWeek ? "now" : week < nowWeek ? "past" : "ahead");
 
@@ -240,11 +246,12 @@ export const WEEK_COPY = Object.freeze({
   next: "Next week",
   back: "Back to this week",
   status: (w, when) => `${WEEK_COPY.weekOf(w)}, ${when === "now" ? "this week" : when === "past" ? "earlier" : "ahead"}`,
-  credit: "Source: MedlinePlus (U.S. National Library of Medicine)",
+  credit: "Source: Office on Women's Health (U.S. Department of Health and Human Services)",
+  creditBoth: "Sources: Office on Women's Health (U.S. Department of Health and Human Services) and National Institute of Child Health and Human Development (U.S. National Institutes of Health)",
   sizeCredit: "Contains public sector information licensed under the Open Government Licence v3.0.",
   sizeLicence: "Open Government Licence v3.0",
   opensLicence: "Open the Open Government Licence v3.0 on nationalarchives.gov.uk",
-  checked: "The lines under \u201cMore about\u201d are Solia Health\u2019s own wording, checked on 23 December 2026 against that article and these MedlinePlus Medical Encyclopedia pages:",
-  opens: (title) => `Open \u201c${title}\u201d on MedlinePlus.gov`,
+  checked: "The week notes and the lines under \u201cMore about\u201d are Solia Health\u2019s own wording, checked on 28 December 2026 against \u201cStages of pregnancy\u201d and these U.S. government pages:",
+  opens: (s) => `Open \u201c${s.title}\u201d on ${s.site}`,
   aboutText: "The length shown is a typical published figure for that week, used under the Open Government Licence v3.0 and put into Solia Health's own words; the comparison beside it is Solia Health's own. Up to week 19 length is given head to bottom, and from week 20 head to heel, which is why the figure jumps at week 20. The lines about symptoms describe what is common in that part of pregnancy, not what will happen in a given week. Nothing on this card is worked out from anything you logged, and nothing is sent anywhere.",
 });
