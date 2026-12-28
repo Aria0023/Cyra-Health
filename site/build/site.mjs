@@ -102,7 +102,7 @@ export function renderPages(d) {
 }
 
 /** The files of site/img/ the pages really use (the hero's screenshot, the stage pages'
-    ten round windows and the sharing card). Only these are published
+    ten round windows, four of them on the front page too, and the sharing card). Only these are published
     (owner, 2026-12-27: "careful not to show too much of phone interface"); the ad kit's own sources stay in the repo. */
 export const usedImages = (pages) => [...new Set(pages.flatMap((p) => [...p.html.matchAll(/\/site\/img\/([\w-]+\.(?:webp|jpg))/g)].map((m) => m[1])))].sort();
 

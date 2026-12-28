@@ -156,6 +156,12 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .port { position: relative; aspect-ratio: 1; padding: 9%; }
 .port img { display: block; width: 100%; height: auto; padding: 2.2%; border: 1px solid var(--box-edge); border-radius: 50%; background: var(--card); }
 @media (min-width: 640px) { .ports { grid-template-columns: 1fr 1fr; width: min(980px, 100%); } .ports .arc { inset: 0; width: 100%; height: 100%; transform: none; } }
+/* the front page's four: two by two, then a row, each with its own drawing of the line */
+.ports-4 { grid-template-columns: 1fr 1fr; width: min(500px, 100%); }
+.ports-4 .arc { inset: 0; width: 100%; height: 100%; transform: none; }
+.ports-4 .arc-band { stroke-width: 6; }
+.ports-4 .arc-row { display: none; }
+@media (min-width: 760px) { .ports-4 { grid-template-columns: repeat(4, 1fr); width: 100%; } .ports-4 .arc-row { display: block; } .ports-4 .arc-sq { display: none; } }
 
 /* the page that isn't there */
 .lone { min-height: 52vh; display: grid; align-items: center; }

@@ -3,7 +3,7 @@
    the sentence, the page uses the app's own string (ctx.d, read by site/build/app-data.mjs); the rest is written here
    and names the file that makes it true. No testimonials, numbers of users, ratings, awards or health promises. */
 import { LABEL, escAttr } from "./copy.mjs";
-import { band, head, header, footer, phone } from "./layout.mjs";
+import { band, head, header, footer, phone, portholeRow } from "./layout.mjs";
 import { UI, STAGE_LINES, PCOS_MODULE, VOW, arrow, chip, go, keep, plans, productNote, question, sixQuestions, storeButtons, topicHref, topicList, topicSrc } from "./parts.mjs";
 import { headSeo, softwareApplication } from "../build/seo.mjs";
 
@@ -92,7 +92,7 @@ ${go(ctx, c, "/library/", "See the whole Library")}
 </div>`, { id: "library", label: "library-h", wrap: "alib" });
 }
 
-/* Six things in words and icons: the hero has the page's one picture of the app (owner, 2026-12-27). */
+/* Six things in words and icons; the pictures are in the hero and in the band of round windows below. */
 function features(ctx, c) {
   const { d } = ctx;
   const count = d.practices.length;
@@ -111,6 +111,12 @@ function features(ctx, c) {
 ${DOES.map(([icon, title, titleSrc, text, src], i) => `<li>${chip(ctx, icon, [1, 3, 2, 4, 0, 1][i])}<div><h3>${c.t(title, titleSrc)}</h3><p>${c.t(text, src)}</p></div></li>`).join("\n")}
 </ul>`, { id: "features", label: "features-h", wrap: "bsec" });
 }
+
+/* Four of the stage pages' own round windows and not a word (owner, 2026-12-28: "a bit more on main page? like few sneak peak
+   of app but not too revealing?"): one for each of four life stages, in the order the page lists them. Only pictures a stage
+   page already shows, and not the cycle dial, which the hero has. */
+export const HOME_WINDOWS = ["window-my-cycle-calendar", "window-trying-to-conceive-logs", "window-pregnancy-home", "window-menopause-patterns"];
+const windows = (ctx, c) => band("mint", portholeRow(ctx, c, HOME_WINDOWS), { name: c.attr("Parts of four real app screens, with example data", "site/shots.mjs WINDOWS (captured from the app with the demo seed, VITE_DEMO_SEED)") });
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -205,6 +211,7 @@ ${stages(ctx, c)}
 ${privacy(ctx, c)}
 ${library(ctx, c)}
 ${features(ctx, c)}
+${windows(ctx, c)}
 ${sourcing(ctx, c)}
 ${products(ctx, c)}
 ${pricing(ctx, c)}
