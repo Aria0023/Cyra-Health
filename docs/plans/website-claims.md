@@ -15,7 +15,7 @@ section. Nothing else changes.
 
 ## /
 
-119 claims, 35 labels.
+124 claims, 35 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -101,6 +101,11 @@ section. Nothing else changes.
 | Short guided breathing and relaxation. Wellbeing support, not treatment. | src/lib/guide.js VIEW_HINTS.mind (short guided breathing and relaxation); src/lib/mind.js PRACTICES, SUPPORT_LINE |
 | Devices | src/lib/devices.js DEVICE_COPY |
 | Optional watch, ring or glucose sensor. | src/lib/devices.js DEVICE_COPY.lead; src/lib/features.js (device connections start off) |
+| Part of a real Solia Health screen for My Cycle, with example data: days of the month in Calendar. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for Trying to conceive, with example data: Logs, with buttons for the period and for fertility signs above the days of the week. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for Pregnancy, with example data: the Home ring with the week of pregnancy in its middle. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Part of a real Solia Health screen for Perimenopause, with example data: the cycle timeline in Patterns, with one bar for each cycle. | site/img/shots.json: a screenshot of the web app captured by site/shots.mjs from the demo seed (VITE_DEMO_SEED) |
+| Parts of four real app screens, with example data | site/shots.mjs WINDOWS (captured from the app with the demo seed, VITE_DEMO_SEED) |
 | How we source health information | label |
 | Each Library topic ends with its sources and the month they were checked. | src/lib/library/topics.js (sources and checked on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
 | Evidence labels follow those sources. The topics are awaiting clinician review. | src/lib/library.js LIBRARY_COPY.labels; docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |

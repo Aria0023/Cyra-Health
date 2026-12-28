@@ -18,6 +18,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { APP_BASE, REWRITES, NO_CACHE, SECURITY_HEADERS, fileFor, rewriteFor } from "../../site/build/hosting.mjs";
 import { nativeDistProblems } from "../../site/build/native-check.mjs";
+import { HOME_WINDOWS } from "../../site/pages/home.mjs";
 import { renderPages, usedImages, siteCss, siteFonts, siteContext, ASSETS } from "../../site/build/site.mjs";
 import { siteDark, siteLight, siteFills, stageTile, mixHex, pastelOf, themeColors, HUES, TONE } from "../../site/build/tokens.mjs";
 import { loadAppData, siteUrl, launchAction } from "../../site/build/app-data.mjs";
@@ -286,7 +287,7 @@ test("every page is a run of bands: a tinted one first, white between, no two ne
     for (const b of run) if (b.tone !== "plain") assert.ok(css.includes(`.band-${b.tone} {`), b.tone);
   }
   const home = [...HOME.matchAll(/class="band band-([a-z]+)/g)].map((m) => m[1]);
-  assert.deepEqual(home, ["iris", "plain", "sky", "plain", "rose", "plain", "peach", "plain", "plain", "iris", "blush"], "the order the owner chose, then the close");
+  assert.deepEqual(home, ["iris", "plain", "sky", "plain", "rose", "mint", "plain", "peach", "plain", "plain", "iris", "blush"], "the order the owner chose, with the round windows after What it does, then the close");
 });
 
 /* The privacy notice (owner, 2026-12-02): a notice, not a consent banner, because there is nothing to accept or refuse. */
@@ -620,7 +621,8 @@ test("the faces are the app's own font files, served by the site itself", () => 
 test("screenshots are committed, sized and described; the stage illustrations and icons are the app's", () => {
   const shots = JSON.parse(read("site/img/shots.json"));
   const used = [...HOME.matchAll(/<img src="\/site\/img\/([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)"/g)];
-  assert.deepEqual(used.map((m) => m[1]), ["home-light.webp"], "one phone on the front page: Home inside the arc");
+  assert.deepEqual(used.map((m) => m[1]), ["home-light.webp", ...HOME_WINDOWS.map((id) => `${id}-light.webp`)], "one phone on the front page, Home inside the arc, then the round windows");
+  assert.equal((HOME.match(/<figure class="phone/g) || []).length, 1, "one phone");
   assert.equal((HOME.match(/<img\b/g) || []).length, used.length, "every img has src, width, height and alt");
   for (const [, file, w, h, alt] of used) {
     const s = Object.values(shots).find((x) => x.light === file);
@@ -704,11 +706,32 @@ test("stage pages: every topic of the stage, what Solia does in words, two round
 /* "careful not to show too much of phone interface, otherwise others will rip it" (owner, 2026-12-27) */
 /** [width, height] of a WebP with an alpha channel (its VP8X header). */
 const webpSize = (b) => { assert.equal(b.subarray(12, 16).toString(), "VP8X"); return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1]; };
-test("the site publishes one whole screen, the hero's, and two round windows per stage page, each a small part of a screen", () => {
+/* "maybe a bit more on main page? like few sneak peak of app but not too revealing?" (owner, 2026-12-28) */
+test("the front page: four round windows without a word, each from another life stage and already on that stage's page", () => {
+  const band = HOME.match(/<section class="band band-([a-z]+)" aria-label="Parts of four real app screens, with example data">([\s\S]*?)<\/section>/);
+  assert.ok(band, "the band, named for a screen reader");
+  assert.equal(plain(band[2]), "", "pictures only, no words");
+  assert.ok(!/sneak pea?k/i.test(HOME) && !/<h[1-6]|<a\b|<button|tabindex/.test(band[2]), "no heading, and nothing to focus");
+  assert.notEqual(band[1], "iris", "no violet block");
+  const imgs = [...band[2].matchAll(/<figure class="port">\s*<picture>\s*<source media="\(prefers-color-scheme: dark\)" srcset="\/site\/img\/([\w-]+)-dark\.webp">\s*<img src="\/site\/img\/([\w-]+)-light\.webp" width="860" height="860" alt="([^"]+)" loading="lazy" decoding="async">/g)];
+  assert.deepEqual(imgs.map((m) => m[1]), ["window-my-cycle-calendar", "window-trying-to-conceive-logs", "window-pregnancy-home", "window-menopause-patterns"]);
+  const from = imgs.map(([, dark, light, alt]) => {
+    const p = WINDOWS.find((x) => x.windows.some((w) => windowId(x, w) === dark)), w = p.windows.find((x) => windowId(p, x) === dark);
+    assert.deepEqual([light, alt], [dark, windowAlt(p, w)], dark);
+    assert.ok(page(`${p.page}/index.html`).html.includes(`/site/img/${dark}-light.webp`), `${dark}: nothing the stage page doesn't show`);
+    return p.page;
+  });
+  assert.equal(new Set(from).size, 4, "four different life stages");
+  assert.ok(HOME.indexOf('id="features"') < HOME.indexOf(band[0]) && HOME.indexOf(band[0]) < HOME.indexOf('id="sourcing"'), "after What it does");
+  const ids = [...HOME.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, "no id twice (the lines' gradients)");
+});
+
+test("the site publishes one whole screen, the hero's, and two round windows per stage page (four of them on the front page too), each a small part of a screen", () => {
   const windows = WINDOWS.flatMap((p) => p.windows.flatMap((w) => ["dark", "light"].map((s) => `${windowId(p, w)}-${s}.webp`)));
   const shots = JSON.parse(read("site/img/shots.json"));
   assert.deepEqual(usedImages(PAGES), ["home-dark.webp", "home-light.webp", "og.jpg", ...windows].sort());
-  for (const { rel, html } of PAGES) assert.equal((html.match(/<img\b/g) || []).length, rel === "index.html" ? 1 : STAGE_PATHS.includes(path.dirname(rel)) ? 2 : 0, rel);
+  for (const { rel, html } of PAGES) assert.equal((html.match(/<img\b/g) || []).length, rel === "index.html" ? 5 : STAGE_PATHS.includes(path.dirname(rel)) ? 2 : 0, rel);
   // the repo keeps only those and the ad kit's own source
   assert.deepEqual(fs.readdirSync(path.join(ROOT, "site", "img")).sort(), ["home-dark.webp", "home-light.webp", "log-dark.webp", "log-light.webp", "og.jpg", "shots.json", ...windows].sort());
   assert.deepEqual(Object.keys(shots).sort(), ["home", "log", ...WINDOWS.flatMap((p) => p.windows.map((w) => windowId(p, w)))].sort());

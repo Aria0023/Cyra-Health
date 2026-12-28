@@ -166,11 +166,21 @@ function picture(ctx, c, id, eager = false) {
 export const phone = (ctx, c, id, { eager = false, cls = "" } = {}) => `<figure class="phone${cls ? ` ${cls}` : ""}">
 ${picture(ctx, c, id, eager)}
 </figure>`;
+/* The line that joins the round windows: decoration, in the front page arc's five hues. */
+const line = (box, d, { id = "arc-g", cls = "" } = {}) => `<svg class="arc${cls}" viewBox="${box}" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="0" x2="1"><stop class="g1" offset="0"/><stop class="g2" offset=".25"/><stop class="g3" offset=".5"/><stop class="g4" offset=".75"/><stop class="g5" offset="1"/></linearGradient></defs><path class="arc-band" stroke="url(#${id})" d="${d}"/></svg>`;
+const port = (ctx, c, id) => `<figure class="port">\n${picture(ctx, c, id)}\n</figure>`;
 /** Two round windows on the app (site/shots.mjs WINDOWS): one line in the front page's five hues runs over the first and on
     under the second. */
 export const portholes = (ctx, c, stage) => `<div class="ports">
-<svg class="arc" viewBox="0 0 1000 500" aria-hidden="true" focusable="false"><defs><linearGradient id="arc-g" x1="0" x2="1"><stop class="g1" offset="0"/><stop class="g2" offset=".25"/><stop class="g3" offset=".5"/><stop class="g4" offset=".75"/><stop class="g5" offset="1"/></linearGradient></defs><path class="arc-band" stroke="url(#arc-g)" d="M33.5 375 A250 250 0 1 1 500 250 A250 250 0 1 0 966.5 125"/></svg>
-${Object.keys(ctx.shots).filter((id) => id.startsWith(`window-${stage}-`)).map((id) => `<figure class="port">\n${picture(ctx, c, id)}\n</figure>`).join("\n")}
+${line("0 0 1000 500", "M33.5 375 A250 250 0 1 1 500 250 A250 250 0 1 0 966.5 125")}
+${Object.keys(ctx.shots).filter((id) => id.startsWith(`window-${stage}-`)).map((id) => port(ctx, c, id)).join("\n")}
+</div>`;
+/** Four of the same windows for the front page: in a row, where the line runs over and under them in turn, or two by two on
+    a narrow screen, where each pair has it as on a stage page (two drawings; site.css shows the one that fits). */
+export const portholeRow = (ctx, c, ids) => `<div class="ports ports-4">
+${line("0 0 1000 250", "M16.75 187.5 A125 125 0 1 1 250 125 A125 125 0 0 0 500 125 A125 125 0 0 1 750 125 A125 125 0 1 0 983.25 62.5", { id: "arc-row", cls: " arc-row" })}
+${line("0 0 500 500", "M16.75 187.5 A125 125 0 1 1 250 125 A125 125 0 1 0 483.25 62.5 M16.75 437.5 A125 125 0 1 1 250 375 A125 125 0 1 0 483.25 312.5", { id: "arc-sq", cls: " arc-sq" })}
+${ids.map((id) => port(ctx, c, id)).join("\n")}
 </div>`;
 
 export const iconChip = (ctx, name) => `<span class="chip-ico" aria-hidden="true">${ctx.d.icons[name]}</span>`;

@@ -107,7 +107,10 @@ Rules for the copy:
   21%) of one screen: the stage's dial on Home, and Calendar, Logs, Patterns or Cycles. No heading, no text and no entry in
   "On this page"; the band has an accessible name and each picture a description. The windows are cropped and rounded when
   they are captured (`site/shots.mjs` WINDOWS, `SHOTS_ONLY=windows npm run site:shots`), so the rest of a screen is never
-  published. See `docs/DESIGN-TASTE.md`.
+  published. On 2026-12-28 ("maybe a bit more on main page? like few sneak peak of app but not too revealing?") the front
+  page got one band of the same kind after "What it does": four of those ten windows (`site/pages/home.mjs` HOME_WINDOWS),
+  one each from My Cycle, Trying to conceive, Pregnancy and Perimenopause, in a row or two by two on a phone. It adds no
+  picture to what the site publishes. See `docs/DESIGN-TASTE.md`.
 
 ## Task 3 — "Store and law pages: support, delete your account, policies"
 - `/support/`: how to get help, the support email when `VITE_SUPPORT_EMAIL` is set (otherwise say in-app Help →
