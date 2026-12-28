@@ -13,74 +13,74 @@
     "alt": "Solia Health's Log something sheet with example data: a list of what can be logged today, opened from the plus button.",
     "dark": "log-dark.webp"
   },
-  "patterns": {
-    "light": "patterns-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's Patterns screen with example data: a timeline of the last cycles with their lengths, and this week's body and mind rings.",
-    "dark": "patterns-dark.webp"
+  "window-my-cycle-home": {
+    "light": "window-my-cycle-home-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for My Cycle, with example data: the Home dial with the cycle day in its middle.",
+    "dark": "window-my-cycle-home-dark.webp"
   },
-  "calendar": {
-    "light": "calendar-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's Calendar with example data: a month with logged period days, the predicted next period and the estimated fertile window.",
-    "dark": "calendar-dark.webp"
+  "window-my-cycle-calendar": {
+    "light": "window-my-cycle-calendar-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for My Cycle, with example data: days of the month in Calendar.",
+    "dark": "window-my-cycle-calendar-dark.webp"
   },
-  "report": {
-    "light": "report-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's Report screen with example data: the visit report for a clinician, with the time it covers and the typical cycle and period lengths.",
-    "dark": "report-dark.webp"
+  "window-trying-to-conceive-home": {
+    "light": "window-trying-to-conceive-home-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for Trying to conceive, with example data: the Home dial with the cycle day in its middle.",
+    "dark": "window-trying-to-conceive-home-dark.webp"
   },
-  "ttc-home": {
-    "light": "ttc-home-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's Home screen for Trying to conceive with example data: a ring showing the cycle day and the estimated fertile window, with the days the next period is likely to start.",
-    "dark": "ttc-home-dark.webp"
+  "window-trying-to-conceive-logs": {
+    "light": "window-trying-to-conceive-logs-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for Trying to conceive, with example data: Logs, with buttons for the period and for fertility signs above the days of the week.",
+    "dark": "window-trying-to-conceive-logs-dark.webp"
   },
-  "ttc-body": {
-    "light": "ttc-body-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's Logs screen for Trying to conceive with example data: buttons for symptoms, period, fertility signs and medicines above today's log.",
-    "dark": "ttc-body-dark.webp"
+  "window-pregnancy-home": {
+    "light": "window-pregnancy-home-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for Pregnancy, with example data: the Home ring with the week of pregnancy in its middle.",
+    "dark": "window-pregnancy-home-dark.webp"
   },
-  "preg-home": {
-    "light": "preg-home-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's Home screen for Pregnancy with example data: a ring showing the week of pregnancy, the due date, and quick log buttons for kicks, symptoms, sleep and mood.",
-    "dark": "preg-home-dark.webp"
+  "window-pregnancy-calendar": {
+    "light": "window-pregnancy-calendar-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for Pregnancy, with example data: Calendar, with each pregnancy week marked on the day it starts.",
+    "dark": "window-pregnancy-calendar-dark.webp"
   },
-  "preg-roadmap": {
-    "light": "preg-roadmap-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's care roadmap for Pregnancy with example data: the usual rhythm of visits, and the visits, scans and tests planned for each part of pregnancy.",
-    "dark": "preg-roadmap-dark.webp"
+  "window-menopause-home": {
+    "light": "window-menopause-home-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for Perimenopause, with example data: the Home dial with the cycle day in its middle.",
+    "dark": "window-menopause-home-dark.webp"
   },
-  "peri-home": {
-    "light": "peri-home-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's Home screen for Perimenopause with example data: a ring showing the cycle day, with a wide range of days for when the next period may start.",
-    "dark": "peri-home-dark.webp"
+  "window-menopause-patterns": {
+    "light": "window-menopause-patterns-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for Perimenopause, with example data: the cycle timeline in Patterns, with one bar for each cycle.",
+    "dark": "window-menopause-patterns-dark.webp"
   },
-  "peri-patterns": {
-    "light": "peri-patterns-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's Patterns screen for Perimenopause with example data: a timeline of the last cycles with their lengths, and this week's body and mind rings.",
-    "dark": "peri-patterns-dark.webp"
+  "window-pcos-home": {
+    "light": "window-pcos-home-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for PCOS, with example data: the Home dial with the cycle day in its middle.",
+    "dark": "window-pcos-home-dark.webp"
   },
-  "pcos-patterns": {
-    "light": "pcos-patterns-light.webp",
-    "width": 780,
-    "height": 1688,
-    "alt": "Solia Health's Patterns screen with the PCOS module on, with example data: a timeline of the last cycles that points out one longer than 35 days.",
-    "dark": "pcos-patterns-dark.webp"
+  "window-pcos-cycles": {
+    "light": "window-pcos-cycles-light.webp",
+    "width": 860,
+    "height": 860,
+    "alt": "Part of a real Solia Health screen for PCOS, with example data: the Long cycles card in Cycles, which counts cycles longer than 35 days.",
+    "dark": "window-pcos-cycles-dark.webp"
   }
 }

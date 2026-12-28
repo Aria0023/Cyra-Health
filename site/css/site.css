@@ -148,6 +148,15 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .phone { width: min(270px, 66vw); padding: 8px; border-radius: 44px; background: var(--card); border: 1px solid var(--box-edge); }
 .phone img { display: block; width: 100%; height: auto; border-radius: 36px; background: var(--paper); }
 
+/* two round windows on the app, in the phone's own white rim, on one line of the front page's five hues: over the first,
+   under the second. One above the other on a narrow screen, where the same line is turned on its side. */
+.ports { position: relative; display: grid; width: min(330px, 100%); margin: 0 auto; }
+.ports .arc { position: absolute; inset: 25% -50%; width: 200%; max-width: none; height: 50%; overflow: visible; transform: rotate(90deg) scaleY(-1); }
+.ports .arc-band { stroke-width: 9; }
+.port { position: relative; aspect-ratio: 1; padding: 9%; }
+.port img { display: block; width: 100%; height: auto; padding: 2.2%; border: 1px solid var(--box-edge); border-radius: 50%; background: var(--card); }
+@media (min-width: 640px) { .ports { grid-template-columns: 1fr 1fr; width: min(980px, 100%); } .ports .arc { inset: 0; width: 100%; height: 100%; transform: none; } }
+
 /* the page that isn't there */
 .lone { min-height: 52vh; display: grid; align-items: center; }
 .lone h1 { margin-bottom: 18px; }
@@ -159,7 +168,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .lab p { max-width: 24em; color: var(--soft); }
 .lab p strong { color: var(--ink); }
 .lab .fine { margin-top: 12px; }
-.lab .phone { width: 236px; margin-top: 22px; }
 @media (min-width: 860px) { .asec { grid-template-columns: minmax(0, 3.6fr) minmax(0, 8.4fr); } }
 /* the five stages as an index; each row's drawing sits on its own stage's colours */
 .stage { border-bottom: 1px solid var(--hair); }
@@ -196,6 +204,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .does h3 { margin-bottom: 4px; font-size: 1.4rem; }
 .does p { color: var(--soft); }
 @media (min-width: 700px) { .does { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; } .does li { grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; } }
+@media (min-width: 960px) { .does { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .sourcing .big { max-width: 24em; margin-bottom: 14px; font: 500 clamp(1.4rem, 1.2rem + .9vw, 1.75rem)/1.3 var(--ff-display); }
 .sourcing .go { margin-top: 8px; }
 
@@ -272,11 +281,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outl
 .body > section > p + .helps { margin-top: 20px; }
 .body > section > p + .rows { margin-top: 22px; }
 @media (min-width: 900px) { .rows:not(.flows) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; } }
-.plates { display: flex; flex-wrap: wrap; gap: 28px; }
-.plate { width: min(236px, 100%); }
-.plate .phone { width: 100%; }
-@media (max-width: 560px) { .plates { gap: 22px 16px; } .plate { width: calc(50% - 8px); } .plate .phone { padding: 5px; border-radius: 28px; } .plate .phone img { border-radius: 23px; } .plate h3 { margin-top: 10px; font-size: 1.02rem; } }
-.plate h3 { margin-top: 14px; text-align: center; }
 .names { border-top: 1px solid var(--hair); }
 .names li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 13px 0; border-bottom: 1px solid var(--hair); }
 .names b { font: 500 1.2rem/1.35 var(--ff-display); }

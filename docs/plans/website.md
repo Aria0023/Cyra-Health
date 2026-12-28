@@ -98,6 +98,17 @@ Rules for the copy:
 - Preserve 44px targets, focus styles, AA contrast, a skip link, landmarks, one h1 per page, reduced-motion.
   axe clean on every site page, light and dark, at 390 and 1280 px wide.
 
+- **App screenshots (changed 2026-12-27, owner: "careful not to show too much of phone interface, otherwise others will
+  rip it").** The front page hero shows one phone. The "Screens" sections of the five stage pages and the Patterns
+  phone in "What it does" are gone, their files are deleted, and the build publishes only the pictures a page uses. The
+  `feat/site-shots` branch (already in `main`) retook ten more screens; they are no longer shown or kept, except the log
+  sheet, which the ad kit (`site/ads.mjs`) is drawn from. Then, same day ("just image can probably
+  use 2 screens"): each stage page has one band of pictures only, two round windows side by side, each a small part (13 to
+  21%) of one screen: the stage's dial on Home, and Calendar, Logs, Patterns or Cycles. No heading, no text and no entry in
+  "On this page"; the band has an accessible name and each picture a description. The windows are cropped and rounded when
+  they are captured (`site/shots.mjs` WINDOWS, `SHOTS_ONLY=windows npm run site:shots`), so the rest of a screen is never
+  published. See `docs/DESIGN-TASTE.md`.
+
 ## Task 3 — "Store and law pages: support, delete your account, policies"
 - `/support/`: how to get help, the support email when `VITE_SUPPORT_EMAIL` is set (otherwise say in-app Help →
   Send feedback), how to cancel a subscription on each store, how to restore purchases. This is the App Store
