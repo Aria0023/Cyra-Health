@@ -4111,6 +4111,9 @@ fallback.
   National Library of Medicine.", "This is general information, not a diagnosis. Your clinician can tell you what it
   means for you."
 - privacy.html Section 5, new bullet "Health information pages you choose to open (MedlinePlus)" (below).
+  Changed 2026-12-28: the bullet's last sentences now say the week-by-week pregnancy card links to womenshealth.gov and
+  nichd.nih.gov (it linked to MedlinePlus before). Same behaviour: a plain link, opened only by her tap, nothing added.
+  Counsel should confirm the wording.
 
 ### Claims checked against the build
 - privacy.html §6 "no third party is contacted when you simply use the web app": still true; reading a summary contacts
@@ -4418,6 +4421,12 @@ advice …" stays, without its clause about meal-note counts.
 Photos must be changed by hand (docs/STORE-SETUP.md).
 
 ## 2026-12-24: Pregnancy week by week, sizes and their licence link
+
+**Superseded 2026-12-28.** The NHS lengths, the week-41 weight, the Open Government Licence sentence and its link were
+removed from the card. The sizes are now constants copied by hand from the Office on Women's Health page "Stages of
+pregnancy", which the card already linked to; the app still makes no request to show them. The licence link is gone from
+this card, so the card has one outside link fewer and no new one. The question for counsel below (crediting the sizes,
+naming the licence link in the Privacy Policy) is resolved by removal for this card. The notes below are kept as history.
 
 - **Nothing new leaves the device.** The typical lengths (weeks 4 to 40) and the one weight (week 41) are constants in
   `src/lib/pregWeeks.js`, read once by hand from the NHS website's week-by-week pages on 2026-12-24. The app makes no

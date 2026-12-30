@@ -920,8 +920,8 @@ section. Nothing else changes.
 | Period Pain | src/lib/library/periods.js cramps |
 | MedlinePlus (U.S. National Library of Medicine), updated 2024 | src/lib/library/periods.js cramps |
 | Period pain | src/lib/library/periods.js cramps |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js cramps; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js cramps; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Dysmenorrhea (Yale Medicine, 2024) | src/lib/library/periods.js cramps |
 | Dysmenorrhea | src/lib/library/periods.js cramps |
 | Yale Medicine, 2024 | src/lib/library/periods.js cramps |
@@ -1045,8 +1045,8 @@ section. Nothing else changes.
 | Premenstrual syndrome (PMS) | src/lib/library/periods.js pms-and-mood |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js pms-and-mood |
 | PMS (premenstrual syndrome) | src/lib/library/periods.js pms-and-mood |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js pms-and-mood; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js pms-and-mood; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Premenstrual dysphoric disorder (PMDD) (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/periods.js pms-and-mood |
 | Premenstrual dysphoric disorder (PMDD) | src/lib/library/periods.js pms-and-mood |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/periods.js pms-and-mood |
@@ -1177,8 +1177,8 @@ section. Nothing else changes.
 | Heavy Menstrual Bleeding (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js heavy-periods |
 | Heavy Menstrual Bleeding | src/lib/library/periods.js heavy-periods |
 | American College of Obstetricians and Gynecologists, reviewed 2026 | src/lib/library/periods.js heavy-periods |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js heavy-periods; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js heavy-periods; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js heavy-periods |
 | Period problems | src/lib/library/periods.js heavy-periods |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js heavy-periods |
@@ -1193,7 +1193,7 @@ section. Nothing else changes.
 | Dysmenorrhea: Painful Periods | src/lib/library/periods.js heavy-periods |
 | American College of Obstetricians and Gynecologists, reviewed 2022 | src/lib/library/periods.js heavy-periods |
 | NSAIDs | src/lib/library/periods.js heavy-periods |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js heavy-periods; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js heavy-periods; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Antifibrinolytics for heavy menstrual bleeding (Bryant-Smith and colleagues, Cochrane Database of Systematic Reviews, 2018) | src/lib/library/periods.js heavy-periods |
 | Antifibrinolytics for heavy menstrual bleeding | src/lib/library/periods.js heavy-periods |
 | Bryant-Smith and colleagues, Cochrane Database of Systematic Reviews, 2018 | src/lib/library/periods.js heavy-periods |
@@ -1322,13 +1322,13 @@ section. Nothing else changes.
 | Abnormal Uterine Bleeding | src/lib/library/periods.js irregular-cycles |
 | American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js irregular-cycles |
 | Irregular periods | src/lib/library/periods.js irregular-cycles |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js irregular-cycles; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js irregular-cycles; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js irregular-cycles |
 | Period problems | src/lib/library/periods.js irregular-cycles |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js irregular-cycles |
 | Vaginal bleeding between periods or after sex | src/lib/library/periods.js irregular-cycles |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js irregular-cycles; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js irregular-cycles; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js irregular-cycles |
 | Ectopic Pregnancy | src/lib/library/periods.js irregular-cycles |
 | American College of Obstetricians and Gynecologists, reviewed 2026 | src/lib/library/periods.js irregular-cycles |
@@ -1447,8 +1447,8 @@ section. Nothing else changes.
 | Period problems | src/lib/library/periods.js spotting-between-periods |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js spotting-between-periods |
 | Vaginal bleeding between periods or after sex | src/lib/library/periods.js spotting-between-periods |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js spotting-between-periods; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js spotting-between-periods; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js spotting-between-periods |
 | Abnormal Uterine Bleeding | src/lib/library/periods.js spotting-between-periods |
 | American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js spotting-between-periods |
@@ -1586,15 +1586,15 @@ section. Nothing else changes.
 | Premenstrual syndrome (PMS) | src/lib/library/periods.js headaches-around-your-period |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js headaches-around-your-period |
 | Migraine | src/lib/library/periods.js headaches-around-your-period |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js headaches-around-your-period; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js headaches-around-your-period; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Migraine (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js headaches-around-your-period |
 | Combined Hormonal Birth Control: Pill, Patch, and Ring (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js headaches-around-your-period |
 | Combined Hormonal Birth Control: Pill, Patch, and Ring | src/lib/library/periods.js headaches-around-your-period |
 | Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js headaches-around-your-period |
 | Period problems | src/lib/library/periods.js headaches-around-your-period |
 | Headaches | src/lib/library/periods.js headaches-around-your-period |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js headaches-around-your-period; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js headaches-around-your-period; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Dysmenorrhea: Painful Periods (American College of Obstetricians and Gynecologists, reviewed 2022) | src/lib/library/periods.js headaches-around-your-period |
 | Dysmenorrhea: Painful Periods | src/lib/library/periods.js headaches-around-your-period |
 | American College of Obstetricians and Gynecologists, reviewed 2022 | src/lib/library/periods.js headaches-around-your-period |
@@ -1720,8 +1720,8 @@ section. Nothing else changes.
 | Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
 | Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
 | Periods and fertility in the menstrual cycle | src/lib/library/ttc.js fertile-window |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js fertile-window; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js fertile-window; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Fertility Awareness-Based Methods of Family Planning (American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026) | src/lib/library/ttc.js fertile-window |
 | Fertility Awareness-Based Methods of Family Planning | src/lib/library/ttc.js fertile-window |
 | American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026 | src/lib/library/ttc.js fertile-window |
@@ -1875,13 +1875,13 @@ section. Nothing else changes.
 | Fertility Awareness-Based Methods of Family Planning | src/lib/library/ttc.js using-ovulation-tests |
 | American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026 | src/lib/library/ttc.js using-ovulation-tests |
 | Periods and fertility in the menstrual cycle | src/lib/library/ttc.js using-ovulation-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js using-ovulation-tests; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js using-ovulation-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js using-ovulation-tests |
 | Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js using-ovulation-tests |
 | American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js using-ovulation-tests |
 | Trying to get pregnant | src/lib/library/ttc.js using-ovulation-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js using-ovulation-tests; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js using-ovulation-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Infertility (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js using-ovulation-tests |
 | Infertility | src/lib/library/ttc.js using-ovulation-tests |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js using-ovulation-tests |
@@ -2024,8 +2024,8 @@ section. Nothing else changes.
 | Evaluating Infertility | src/lib/library/ttc.js before-you-start-trying |
 | American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js before-you-start-trying |
 | Trying to get pregnant | src/lib/library/ttc.js before-you-start-trying |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js before-you-start-trying; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js before-you-start-trying; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Repeated Miscarriages (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026) | src/lib/library/ttc.js before-you-start-trying |
 | Repeated Miscarriages | src/lib/library/ttc.js before-you-start-trying |
 | American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026 | src/lib/library/ttc.js before-you-start-trying |
@@ -2153,8 +2153,8 @@ section. Nothing else changes.
 | Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
 | Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
 | Periods and fertility in the menstrual cycle | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Knowing if you are pregnant (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Knowing if you are pregnant | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
@@ -2162,7 +2162,7 @@ section. Nothing else changes.
 | Pregnancy Test | src/lib/library/ttc.js wait-before-pregnancy-test |
 | MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Doing a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2022. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2022. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Premenstrual Syndrome (PMS) (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Premenstrual Syndrome (PMS) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
@@ -2179,7 +2179,7 @@ section. Nothing else changes.
 | Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js wait-before-pregnancy-test |
 | American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Trying to get pregnant | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Early Pregnancy Loss (American College of Obstetricians and Gynecologists, updated 2024, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Early Pregnancy Loss | src/lib/library/ttc.js wait-before-pregnancy-test |
 | American College of Obstetricians and Gynecologists, updated 2024, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
@@ -2318,12 +2318,12 @@ section. Nothing else changes.
 | Treating Infertility | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, published 2019, reviewed 2024 | src/lib/library/ttc.js help-getting-pregnant |
 | Trying to get pregnant | src/lib/library/ttc.js help-getting-pregnant |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js help-getting-pregnant; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js help-getting-pregnant; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js help-getting-pregnant |
 | Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js help-getting-pregnant |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js help-getting-pregnant; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js help-getting-pregnant; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | The efficacy of psychological interventions for infertile women (Systematic review and meta-analysis, listed in PubMed, 2025) | src/lib/library/ttc.js help-getting-pregnant |
 | The efficacy of psychological interventions for infertile women | src/lib/library/ttc.js help-getting-pregnant |
 | Systematic review and meta-analysis, listed in PubMed, 2025 | src/lib/library/ttc.js help-getting-pregnant |
@@ -2331,7 +2331,7 @@ section. Nothing else changes.
 | Repeated Miscarriages | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026 | src/lib/library/ttc.js help-getting-pregnant |
 | IVF | src/lib/library/ttc.js help-getting-pregnant |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/ttc.js help-getting-pregnant; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/ttc.js help-getting-pregnant; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
 | Ectopic Pregnancy | src/lib/library/ttc.js help-getting-pregnant |
 | Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js help-getting-pregnant |
@@ -2470,12 +2470,12 @@ section. Nothing else changes.
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js morning-sickness |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js morning-sickness |
 | Vomiting and morning sickness | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Severe vomiting in pregnancy | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Medicines in pregnancy | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js morning-sickness |
 | Body changes and discomforts | src/lib/library/preg.js morning-sickness |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js morning-sickness |
@@ -2486,18 +2486,18 @@ section. Nothing else changes.
 | Pregnancy complications | src/lib/library/preg.js morning-sickness |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js morning-sickness |
 | Pregnancy symptoms you need to get help for | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js morning-sickness |
 | Preterm Labor and Birth | src/lib/library/preg.js morning-sickness |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js morning-sickness |
 | Stomach pain in pregnancy | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Pre-eclampsia | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | DVT (deep vein thrombosis) | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Your baby's movements | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js morning-sickness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js morning-sickness |
 | Depression During Pregnancy | src/lib/library/preg.js morning-sickness |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js morning-sickness |
@@ -2624,13 +2624,13 @@ section. Nothing else changes.
 | Add an appointment | src/lib/library/preg.js tiredness-in-pregnancy |
 | Save the date of your next visit on Home. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Tiredness and sleep problems in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Body changes and discomforts | src/lib/library/preg.js tiredness-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Iron deficiency anaemia | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Depression During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js tiredness-in-pregnancy |
@@ -2644,32 +2644,32 @@ section. Nothing else changes.
 | Exercise During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Medicines in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Severe vomiting in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Pregnancy symptoms you need to get help for | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Pregnancy complications | src/lib/library/preg.js tiredness-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Vomiting and morning sickness | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preterm Labor and Birth | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Stomach pain in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Pre-eclampsia | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | DVT (deep vein thrombosis) | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Your baby's movements | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -2795,13 +2795,13 @@ section. Nothing else changes.
 | Add an appointment | src/lib/library/preg.js sleep-in-pregnancy |
 | Save the date of your next visit on Home. | src/lib/library/preg.js sleep-in-pregnancy |
 | Tiredness and sleep problems in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js sleep-in-pregnancy |
 | Body changes and discomforts | src/lib/library/preg.js sleep-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js sleep-in-pregnancy |
 | Preventing stillbirth | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Can I sleep on my back when I'm pregnant? (American College of Obstetricians and Gynecologists, reviewed January 2021) | src/lib/library/preg.js sleep-in-pregnancy |
 | Can I sleep on my back when I'm pregnant? | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2021 | src/lib/library/preg.js sleep-in-pregnancy |
@@ -2809,7 +2809,7 @@ section. Nothing else changes.
 | Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis | src/lib/library/preg.js sleep-in-pregnancy |
 | Cronin and colleagues, EClinicalMedicine, 2019 | src/lib/library/preg.js sleep-in-pregnancy |
 | Medicines in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js sleep-in-pregnancy |
 | Depression During Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js sleep-in-pregnancy |
@@ -2817,11 +2817,11 @@ section. Nothing else changes.
 | Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis | src/lib/library/preg.js sleep-in-pregnancy |
 | Shang and colleagues, Sleep Medicine, 2023 | src/lib/library/preg.js sleep-in-pregnancy |
 | Pregnancy symptoms you need to get help for | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Itching in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed February 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed February 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Your baby's movements | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js sleep-in-pregnancy |
 | Pregnancy complications | src/lib/library/preg.js sleep-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js sleep-in-pregnancy |
@@ -2829,18 +2829,18 @@ section. Nothing else changes.
 | Preterm Labor and Birth | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js sleep-in-pregnancy |
 | Stomach pain in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js sleep-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js sleep-in-pregnancy |
 | Pre-eclampsia | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js sleep-in-pregnancy |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js sleep-in-pregnancy |
 | Vomiting and morning sickness | src/lib/library/preg.js sleep-in-pregnancy |
 | DVT (deep vein thrombosis) | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -2971,10 +2971,10 @@ section. Nothing else changes.
 | Back Pain During Pregnancy (American College of Obstetricians and Gynecologists, reviewed October 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Back Pain During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed October 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Pelvic pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed December 2022. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed December 2022. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Exercise During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Exercise During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2982,16 +2982,16 @@ section. Nothing else changes.
 | Preterm Labor and Birth | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
 | Medicines in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Back pain | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Stomach pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Pregnancy complications | src/lib/library/preg.js back-pain-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
 | Pregnancy symptoms you need to get help for | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2999,11 +2999,11 @@ section. Nothing else changes.
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | Vomiting and morning sickness | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | DVT (deep vein thrombosis) | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Your baby's movements | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Depression During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -3125,10 +3125,10 @@ section. Nothing else changes.
 | See a question to bring to your next visit. It needs your due date. | src/lib/library/preg.js your-babys-movements |
 | Day note | src/lib/library/preg.js your-babys-movements |
 | Write down what you noticed, after you have called. | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Preventing stillbirth | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js your-babys-movements |
 | Prenatal care and tests | src/lib/library/preg.js your-babys-movements |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js your-babys-movements |
@@ -3139,22 +3139,22 @@ section. Nothing else changes.
 | Pregnancy complications | src/lib/library/preg.js your-babys-movements |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js your-babys-movements |
 | Pregnancy symptoms you need to get help for | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js your-babys-movements |
 | Preterm Labor and Birth | src/lib/library/preg.js your-babys-movements |
 | Stomach pain in pregnancy | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js your-babys-movements |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js your-babys-movements |
 | Pre-eclampsia | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js your-babys-movements |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js your-babys-movements |
 | Vomiting and morning sickness | src/lib/library/preg.js your-babys-movements |
 | DVT (deep vein thrombosis) | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js your-babys-movements; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js your-babys-movements |
 | Depression During Pregnancy | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js your-babys-movements |
@@ -3278,8 +3278,8 @@ section. Nothing else changes.
 | The Menopause Years | src/lib/library/peri.js hot-flashes |
 | American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js hot-flashes |
 | Symptoms of menopause and perimenopause | src/lib/library/peri.js hot-flashes |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js hot-flashes; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js hot-flashes; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Menopause symptoms and relief (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js hot-flashes |
 | Menopause symptoms and relief | src/lib/library/peri.js hot-flashes |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js hot-flashes |
@@ -3303,9 +3303,9 @@ section. Nothing else changes.
 | Hormone Therapy for Menopause | src/lib/library/peri.js hot-flashes |
 | American College of Obstetricians and Gynecologists, updated October 2021, reviewed February 2024 | src/lib/library/peri.js hot-flashes |
 | Heart palpitations | src/lib/library/peri.js hot-flashes |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/peri.js hot-flashes; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/peri.js hot-flashes; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Night sweats | src/lib/library/peri.js hot-flashes |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2023. | src/lib/library/peri.js hot-flashes; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2023. | src/lib/library/peri.js hot-flashes; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -3436,12 +3436,12 @@ section. Nothing else changes.
 | The Menopause Years | src/lib/library/peri.js night-sweats-and-sleep |
 | American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js night-sweats-and-sleep |
 | Insomnia | src/lib/library/peri.js night-sweats-and-sleep |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Symptoms of menopause and perimenopause | src/lib/library/peri.js night-sweats-and-sleep |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Night sweats | src/lib/library/peri.js night-sweats-and-sleep |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2023. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2023. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Sleep apnoea | src/lib/library/peri.js night-sweats-and-sleep |
 | Effects of cognitive behavioral therapy on sleep quality and insomnia severity in women with menopausal insomnia (Moon and colleagues, Women's Health Nursing, 2025) | src/lib/library/peri.js night-sweats-and-sleep |
 | Effects of cognitive behavioral therapy on sleep quality and insomnia severity in women with menopausal insomnia | src/lib/library/peri.js night-sweats-and-sleep |
@@ -3461,7 +3461,7 @@ section. Nothing else changes.
 | Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js night-sweats-and-sleep |
 | Menopause basics | src/lib/library/peri.js night-sweats-and-sleep |
 | Heart palpitations | src/lib/library/peri.js night-sweats-and-sleep |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Depression (National Institute of Mental Health, revised 2024) | src/lib/library/peri.js night-sweats-and-sleep |
 | Depression | src/lib/library/peri.js night-sweats-and-sleep |
 | National Institute of Mental Health, revised 2024 | src/lib/library/peri.js night-sweats-and-sleep |
@@ -3585,8 +3585,8 @@ section. Nothing else changes.
 | My Periods Have Changed. Is Menopause Around the Corner? | src/lib/library/peri.js changing-periods-in-perimenopause |
 | American College of Obstetricians and Gynecologists, published October 2020, reviewed February 2026 | src/lib/library/peri.js changing-periods-in-perimenopause |
 | Symptoms of menopause and perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js changing-periods-in-perimenopause; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js changing-periods-in-perimenopause; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js changing-periods-in-perimenopause |
 | The Menopause Years | src/lib/library/peri.js changing-periods-in-perimenopause |
 | American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js changing-periods-in-perimenopause |
@@ -3729,8 +3729,8 @@ section. Nothing else changes.
 | Menopause symptoms and relief | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Symptoms of menopause and perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js mood-changes-in-perimenopause; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js mood-changes-in-perimenopause; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | The risk of depression in the menopausal stages (Badawy and colleagues, Journal of Affective Disorders, 2024) | src/lib/library/peri.js mood-changes-in-perimenopause |
 | The risk of depression in the menopausal stages | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Badawy and colleagues, Journal of Affective Disorders, 2024 | src/lib/library/peri.js mood-changes-in-perimenopause |
@@ -3870,8 +3870,8 @@ section. Nothing else changes.
 | Experiencing Vaginal Dryness? Here's What You Need to Know. | src/lib/library/peri.js vaginal-dryness |
 | American College of Obstetricians and Gynecologists, updated October 2020, reviewed April 2026 | src/lib/library/peri.js vaginal-dryness |
 | Symptoms of menopause and perimenopause | src/lib/library/peri.js vaginal-dryness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js vaginal-dryness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js vaginal-dryness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js vaginal-dryness |
 | The Menopause Years | src/lib/library/peri.js vaginal-dryness |
 | American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js vaginal-dryness |
@@ -3880,7 +3880,7 @@ section. Nothing else changes.
 | Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js vaginal-dryness |
 | Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js vaginal-dryness |
 | Menopause basics | src/lib/library/peri.js vaginal-dryness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2025. | src/lib/library/peri.js vaginal-dryness; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2025. | src/lib/library/peri.js vaginal-dryness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Depression (National Institute of Mental Health, revised 2024) | src/lib/library/peri.js vaginal-dryness |
 | Depression | src/lib/library/peri.js vaginal-dryness |
 | National Institute of Mental Health, revised 2024 | src/lib/library/peri.js vaginal-dryness |
@@ -4013,8 +4013,8 @@ section. Nothing else changes.
 | Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-basics |
 | American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025 | src/lib/library/pcos.js pcos-basics |
 | Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-basics |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-basics; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-basics; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process (Teede and others, The Lancet, 2026) | src/lib/library/pcos.js pcos-basics |
 | Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process | src/lib/library/pcos.js pcos-basics |
 | Teede and others, The Lancet, 2026 | src/lib/library/pcos.js pcos-basics |
@@ -4171,8 +4171,8 @@ section. Nothing else changes.
 | Amenorrhea: Absence of Periods | src/lib/library/pcos.js pcos-long-gaps |
 | American College of Obstetricians and Gynecologists, reviewed 2024 | src/lib/library/pcos.js pcos-long-gaps |
 | Irregular periods | src/lib/library/pcos.js pcos-long-gaps |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-long-gaps; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-long-gaps; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/pcos.js pcos-long-gaps |
 | Abnormal Uterine Bleeding | src/lib/library/pcos.js pcos-long-gaps |
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/pcos.js pcos-long-gaps |
@@ -4336,8 +4336,8 @@ section. Nothing else changes.
 | Diabetes and Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-blood-sugar |
 | Centers for Disease Control and Prevention, 2024 | src/lib/library/pcos.js pcos-blood-sugar |
 | Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-blood-sugar |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-blood-sugar; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-blood-sugar; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Diabetes Tests and Diagnosis (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2022) | src/lib/library/pcos.js pcos-blood-sugar |
 | Diabetes Tests and Diagnosis | src/lib/library/pcos.js pcos-blood-sugar |
 | National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2022 | src/lib/library/pcos.js pcos-blood-sugar |
@@ -4483,8 +4483,8 @@ section. Nothing else changes.
 | Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-hair-and-acne |
 | American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025 | src/lib/library/pcos.js pcos-hair-and-acne |
 | Excessive hair growth (hirsutism) | src/lib/library/pcos.js pcos-hair-and-acne |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/pcos.js pcos-hair-and-acne; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/pcos.js pcos-hair-and-acne; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Polycystic ovary syndrome (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
 | Polycystic ovary syndrome | src/lib/library/pcos.js pcos-hair-and-acne |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/pcos.js pcos-hair-and-acne |
@@ -4494,7 +4494,7 @@ section. Nothing else changes.
 | What are the treatments for PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
 | What are the treatments for PCOS? | src/lib/library/pcos.js pcos-hair-and-acne |
 | Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-hair-and-acne |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-hair-and-acne; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-hair-and-acne; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Acne | src/lib/library/pcos.js pcos-hair-and-acne |
 | Skin Conditions During Pregnancy (American College of Obstetricians and Gynecologists, updated 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
 | Skin Conditions During Pregnancy | src/lib/library/pcos.js pcos-hair-and-acne |
@@ -4648,8 +4648,8 @@ section. Nothing else changes.
 | International evidence-based recommendations for polycystic ovary syndrome in adolescents | src/lib/library/pcos.js pcos-tests |
 | BMC Medicine, 2025 | src/lib/library/pcos.js pcos-tests |
 | Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-tests; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | What are the symptoms of PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-tests |
 | What are the symptoms of PCOS? | src/lib/library/pcos.js pcos-tests |
 | Diabetes and Polycystic Ovary Syndrome (PCOS) (Centers for Disease Control and Prevention, 2024) | src/lib/library/pcos.js pcos-tests |
@@ -4666,7 +4666,7 @@ section. Nothing else changes.
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/pcos.js pcos-tests |
 | Irregular periods | src/lib/library/pcos.js pcos-tests |
 | Excessive hair growth (hirsutism) | src/lib/library/pcos.js pcos-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/pcos.js pcos-tests; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source |
+| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/pcos.js pcos-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Insulin Resistance and Prediabetes (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2025) | src/lib/library/pcos.js pcos-tests |
 | Insulin Resistance and Prediabetes | src/lib/library/pcos.js pcos-tests |
 | National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2025 | src/lib/library/pcos.js pcos-tests |
@@ -4849,8 +4849,8 @@ section. Nothing else changes.
 | General information, not medical advice. For anything medical, talk with your clinician. | src/lib/library.js LIBRARY_COPY.foot; src/locales/en-ui.js splash.guidanceNeverADiagnosisFor |
 | How we credit sources | label |
 | Naming a source does not mean it endorses Solia Health. | src/lib/library.js LIBRARY_COPY.foot |
-| Contains public sector information licensed under the Open Government Licence v3.0. | src/lib/pregWeeks.js WEEK_COPY.sizeCredit |
-| Open Government Licence v3.0 | src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL |
+| Contains public sector information licensed under the Open Government Licence v3.0. | src/lib/ogl.js OGL_CREDIT |
+| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | See the whole Library | label |
 | How we source our health content | label |
 | Each Library topic ends with its sources and the month they were checked. | src/lib/library/topics.js (sources and checked on every topic); src/components/Library.jsx; src/lib/library.test.mjs |

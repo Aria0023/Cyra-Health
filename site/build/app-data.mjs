@@ -67,12 +67,12 @@ export async function loadAppData() {
   const vite = await createServer({ root: ROOT, mode: "production", appType: "custom", logLevel: "silent" /* a module that fails to load still throws below; this only hides Vite's note when the helper server closes */, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] }, plugins: [noPrebundle] });
   try {
     const load = (p) => vite.ssrLoadModule(p);
-    const [constants, pricing, plans, trial, pro, features, flows, taps, feedback, links, disclosures, signin, shop, devices, learn, home, guide, onboarding, mind, org, art, icon, brand, purchase, ui, topics, library, weeks, guest] = await Promise.all([
+    const [constants, pricing, plans, trial, pro, features, flows, taps, feedback, links, disclosures, signin, shop, devices, learn, home, guide, onboarding, mind, org, art, icon, brand, purchase, ui, topics, library, ogl, guest] = await Promise.all([
       "/src/lib/constants.js", "/src/lib/pricing.js", "/src/lib/plans.js", "/src/lib/trial.js", "/src/components/ProSheet.jsx", "/src/lib/features.js",
       "/src/lib/privacyFlows.js", "/src/lib/shopTaps.js", "/src/lib/feedback.js", "/src/lib/links.js", "/src/lib/disclosures.js", "/src/lib/signin.js",
       "/src/lib/shop.js", "/src/lib/devices.js", "/src/lib/learn.js", "/src/lib/home.js", "/src/lib/guide.js", "/src/lib/onboarding.js", "/src/lib/mind.js",
       "/src/lib/org.js", "/src/components/StageArt.jsx", "/src/components/Icon.jsx", "/src/components/BrandMark.jsx", "/src/lib/purchase.js", "/src/locales/en-ui.js",
-      "/src/lib/library/topics.js", "/src/lib/library.js", "/src/lib/pregWeeks.js", "/src/lib/guest.js",
+      "/src/lib/library/topics.js", "/src/lib/library.js", "/src/lib/ogl.js", "/src/lib/guest.js",
     ].map(load));
     const env = loadEnv("production", ROOT, "VITE_");
     const svg = (C, props) => renderToStaticMarkup(React.createElement(C, props));
@@ -140,7 +140,7 @@ export async function loadAppData() {
         groups: library.LIBRARY_GROUPS.map((g) => ({ ...g })),
         copy: Object.fromEntries(Object.entries(library.LIBRARY_COPY).filter(([, v]) => typeof v === "string")),
         checked: library.LIBRARY_COPY.checked,
-        ogl: { credit: weeks.WEEK_COPY.sizeCredit, name: weeks.WEEK_COPY.sizeLicence, url: weeks.OGL_URL },
+        ogl: { credit: ogl.OGL_CREDIT, name: ogl.OGL_NAME, url: ogl.OGL_URL },
       },
       products: ["heat-wrap", "period-underwear"].map((id) => shopItem(shop.SHOP_ITEMS, id)),
       soldBy: shop.SHOP_PAGE_COPY.soldBy,

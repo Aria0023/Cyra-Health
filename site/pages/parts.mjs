@@ -80,7 +80,7 @@ ${extra}</div>`;
     who published it and when. */
 export function sourceItem(ctx, c, s, src) {
   const { ogl } = ctx.d.library;
-  if (s.ogl) return `<li><b>${c.t(s.title, src)}</b><span>${c.t(`${ogl.credit} ${s.year[0].toUpperCase()}${s.year.slice(1)}.`, `${src}; src/lib/pregWeeks.js WEEK_COPY.sizeCredit; src/components/Library.jsx Source`)}</span><a href="${ogl.url}" rel="noopener noreferrer">${c.t(ogl.name, "src/lib/pregWeeks.js WEEK_COPY.sizeLicence, OGL_URL")}</a></li>`;
+  if (s.ogl) return `<li><b>${c.t(s.title, src)}</b><span>${c.t(`${ogl.credit} ${s.year[0].toUpperCase()}${s.year.slice(1)}.`, `${src}; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source`)}</span><a href="${ogl.url}" rel="noopener noreferrer">${c.t(ogl.name, "src/lib/ogl.js OGL_NAME, OGL_URL")}</a></li>`;
   return `<li><a href="${escAttr(s.url)}" rel="noopener noreferrer" aria-label="${c.attr(`${s.title} (${s.org}, ${s.year})`, src)}">${c.t(s.title, src)}</a><span>${c.t(`${s.org}, ${s.year}`, src)}</span></li>`;
 }
 

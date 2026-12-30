@@ -37,7 +37,7 @@ import { DEFAULT_FEATURES } from "./features.js";
 import { FLOW_COPY } from "./privacyFlows.js";
 import { LIBRARY } from "./library/topics.js";
 import { LIBRARY_COPY } from "./library.js";
-import { OGL_URL } from "./pregWeeks.js";
+import { OGL_URL } from "./ogl.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");

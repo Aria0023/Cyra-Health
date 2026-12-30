@@ -1222,34 +1222,60 @@ shows no week and asks for one.
 - This is an estimate. If your midwife or doctor gives you a date, from a scan for example, use theirs.
 - Counted as 40 weeks (280 days) from that day. Only the due date is kept.
 - Past the due date (up to two weeks): A pregnancy can run to 42 weeks. Your care team will plan the next steps with you.
-- **Source:** the 280-day (40-week) count from the first day of the last period is the convention the source article below uses ("gestational age is measured from the first day of the mother's last menstrual cycle"; "A normal pregnancy lasts anywhere from 37 to 42 weeks").
+- **Source:** "Pregnancy lasts about 40 weeks, counting from the first day of your last normal period" (Office on Women's Health, Stages of pregnancy, https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy); births at 42 weeks and beyond are "post term" (NICHD, About Pregnancy, https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo). Checked 2026-12-28.
 - **For the reviewer:** the estimate is not adjusted for cycle length. Is the wording clear enough that her clinician's date wins?
 - Status: Awaiting clinician sign-off
 
 ### preg.weeknotes
-- **Where:** Body → Logs in pregnancy, the "This week" card. One note per week band; the bands are the source article's own.
-- **Source:** MedlinePlus Medical Encyclopedia, "Fetal development" (medlineplus.gov/ency/article/002398.htm, reviewed 18 August 2025). The article's text belongs to A.D.A.M. and is not copied: each note is Solia Health's own short wording of facts the article states, and says nothing the article does not. The only size or weight given is the one the article gives (weeks 35 to 37). The card names the source and links to it.
+- **Where:** Body → Logs in pregnancy, the "This week" card. One note per week band; the bands are Solia Health's own, set around the points the source pages give.
+- **Source (changed 2026-12-28):** F = Office on Women's Health (U.S. Department of Health and Human Services), "Stages of pregnancy", https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy (page last updated September 26, 2025). N = Eunice Kennedy Shriver National Institute of Child Health and Human Development (NICHD), "About Pregnancy", https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo (last reviewed 5/29/2024). Both read on 2026-12-28. Each note is Solia Health's own short wording. The only weight given (weeks 35 to 37) is page F's "about 6 to 6½ pounds" at 36 weeks, with kilograms worked out by us. The card names both sources and links to them.
+- **Weeks between two points:** page F gives facts at weeks 4 to 5, 8, 12, 16, 20, 24, 32, 36 and 37 to 40 only. Neither page puts fertilization or implantation in a numbered week; the notes for weeks 3 and 4 are placed there by us.
 - Under every note: General information about how a pregnancy usually develops. Every pregnancy is different, and your care team knows yours.
-- **Weeks 0 to 2: Before conception.** Pregnancy is counted from the first day of your last period, so in these first two weeks you are not pregnant yet. An egg is usually released around the end of the second week.
-- **Week 3: Conception.** A sperm and an egg meet in the fallopian tube. The fertilized egg divides into a ball of cells as it travels toward the uterus.
-- **Week 4: Settling in.** The ball of cells reaches the uterus and attaches to its lining, which is thick and ready to nourish it.
-- **Week 5: The major systems begin.** This is the start of the embryonic period, when all the major systems and structures develop. The brain, spinal cord and heart begin to form.
-- **Weeks 6 to 7: A regular heartbeat.** Arm and leg buds start to grow, and the eyes and ears begin to form. The heart keeps growing and now beats at a regular rhythm.
-- **Week 8: Arms and legs lengthen.** The arms and legs have grown longer, and the hands and feet begin to form. The lungs start to form.
-- **Week 9: Elbows and toes.** The arms grow and elbows develop, and the toes can be seen. All of the essential organs have begun to grow.
-- **Week 10: From embryo to fetus.** The facial features become more distinct and the outer ears take shape. At the end of this week the embryo is called a fetus, the name used until birth.
-- **Weeks 11 to 14: A well-formed face.** The face is well formed and the eyelids close; they stay closed until about week 28. Nails appear on the fingers and toes, and your baby can make a fist.
-- **Weeks 15 to 18: Moving and stretching.** Muscle and bone keep developing, and the bones become harder. Your baby begins to move and stretch, and makes sucking motions.
-- **Weeks 19 to 21: First flutters.** Your baby can hear and is more active. You may feel a fluttering low in your abdomen: the first movements you can feel, called quickening.
-- **Week 22: Movement you can feel.** Eyebrows and lashes appear, and your baby is more active as the muscles develop. You can feel your baby moving.
-- **Weeks 23 to 25: Storing fat.** The bone marrow begins to make blood cells, the lower airways of the lungs develop, and your baby begins to store fat.
-- **Week 26: Startling at sounds.** All parts of the eyes are developed, and your baby may startle at loud noises. Air sacs form in the lungs, which are not yet ready to work outside the womb.
-- **Weeks 27 to 30: A fast-growing brain.** The brain grows rapidly, and the nervous system can now control some body functions. The eyelids can open and close.
-- **Weeks 31 to 34: Growing quickly.** Your baby grows quickly and gains a lot of fat. The bones are fully developed but still soft, and the lungs are not yet fully mature.
-- **Weeks 35 to 37: Filling out.** Your baby weighs about 5½ pounds (2.5 kilograms) and keeps gaining weight. Sleeping patterns are definite, and the heart and blood vessels are complete.
-- **Weeks 38 to 40: Any day now.** The fine body hair is mostly gone and the head hair is thicker. By week 40 your baby could be born any day.
-- **Weeks 41 to 42: Past the due date.** A normal pregnancy lasts anywhere from 37 to 42 weeks. Your care team will talk with you about what happens from here.
-- **For the reviewer:** please check each note against the article, and whether weeks 0 to 4 (before and around conception) should be shown at all to someone already pregnant.
+- Credit in "About this note": Written by Solia Health from “Stages of pregnancy” (Office on Women's Health, U.S. Department of Health and Human Services) and “About Pregnancy” (National Institute of Child Health and Human Development, U.S. National Institutes of Health), both checked on 28 December 2026. Neither has reviewed or endorsed this app.
+- Link and leaving line: Open “Stages of pregnancy” on womenshealth.gov / Leaves Solia Health and opens womenshealth.gov or nichd.nih.gov in your browser. That site sees the visit; nothing from your log is sent.
+- **Weeks 0 to 2: Before conception.** Pregnancy is counted from the first day of your last period, so the count starts before conception. That is why your week number is higher than the time since you conceived. [F]
+- **Week 3: Conception.** A sperm and an egg meet, and the fertilized egg travels through the fallopian tube to the uterus. [N]
+- **Week 4: Settling in.** The fertilized egg settles into the wall of the uterus. It is a cluster of cells that will later form the fetus and the placenta. [N]
+- **Week 5: The first structures.** The brain and spinal cord have begun to form, the heart is beginning to form, and small buds appear where the arms and legs will be. [F]
+- **Weeks 6 to 7: Early shapes.** The brain, spinal cord and heart have begun to form, and arm and leg buds have appeared. By about week 8 the heart beats with a regular rhythm. [F]
+- **Week 8: Arms and legs lengthen.** All the major organs and outer body structures have begun to form. The arms and legs are growing longer, and the heart beats with a regular rhythm. [F]
+- **Weeks 9 to 10: From embryo to fetus.** From the end of week 8 the embryo is called a fetus. The umbilical cord can be clearly seen, and the major organs have begun to form. [F]
+- **Weeks 11 to 14: Making a fist.** Nerves and muscles begin to work together, and by about week 12 your baby can make a fist. The eyelids close; they stay closed until about week 28. [F]
+- **Weeks 15 to 18: Muscle and bone.** Muscle and bone keep forming, and the skeleton becomes more complete. The skin is nearly see-through, and your baby makes sucking motions. [F]
+- **Weeks 19 to 21: First flutters.** By about week 20 your baby can hear and swallow, and is more active. You may begin to feel movement, perhaps as a slight fluttering. [F]
+- **Week 22: Movement you can feel.** Your baby is more active, and you may be able to feel movement. The eyebrows, eyelashes and nails have formed. [F]
+- **Weeks 23 to 25: Storing fat.** The bone marrow begins to make blood cells, taste buds form, and your baby stores fat. The lungs are formed but do not work yet. [F]
+- **Week 26: Asleep and awake.** Your baby sleeps and wakes regularly, and the startle reflex has developed. The eyelids stay closed until about week 28. [F]
+- **Weeks 27 to 30: Eyes that open.** The eyelids can open from about week 28. By about week 32 the eyes open and close and sense changes in light. [F]
+- **Weeks 31 to 34: Growing quickly.** Your baby gains weight quickly. The bones are formed but still soft. The lungs are not fully formed, but practice breathing movements occur. [F]
+- **Weeks 35 to 37: Filling out.** Body fat increases. At about 36 weeks a typical weight is 6 to 6½ pounds (2.7 to 2.9 kilograms), and babies vary. [F]
+- **Weeks 38 to 40: Close to the due date.** From 39 weeks a pregnancy is called full term, and your baby's organs are ready to work on their own. Most babies are head down for birth. [F]
+- **Weeks 41 to 42: Past the due date.** Week 41 is called late term, and 42 weeks or more is called post term. Your care team will talk with you about what happens from here. [N]
+- **For the reviewer:** is each note right for its weeks, and calm enough? Please look hard at: when an embryo is called a fetus (page F says the end of week 8 counted from the last period; the earlier source said the end of week 10, and some books count 8 weeks from conception); the regular heart rhythm "by about week 8"; and the weight at 36 weeks.
+- **Every note, old and new (2026-12-28):**
+
+| Weeks (old band) | Old note | New note for those weeks | Change |
+|---|---|---|---|
+| 0 to 2 | Before conception: Pregnancy is counted from the first day of your last period, so in these first two weeks you are not pregnant yet. An egg is usually released around the end of the second week. | Before conception: Pregnancy is counted from the first day of your last period, so the count starts before conception. That is why your week number is higher than the time since you conceived. | changed in substance |
+| 3 | Conception: A sperm and an egg meet in the fallopian tube. The fertilized egg divides into a ball of cells as it travels toward the uterus. | Conception: A sperm and an egg meet, and the fertilized egg travels through the fallopian tube to the uterus. | reworded |
+| 4 | Settling in: The ball of cells reaches the uterus and attaches to its lining, which is thick and ready to nourish it. | Settling in: The fertilized egg settles into the wall of the uterus. It is a cluster of cells that will later form the fetus and the placenta. | reworded |
+| 5 | The major systems begin: This is the start of the embryonic period, when all the major systems and structures develop. The brain, spinal cord and heart begin to form. | The first structures: The brain and spinal cord have begun to form, the heart is beginning to form, and small buds appear where the arms and legs will be. | reworded |
+| 6 to 7 | A regular heartbeat: Arm and leg buds start to grow, and the eyes and ears begin to form. The heart keeps growing and now beats at a regular rhythm. | Early shapes: The brain, spinal cord and heart have begun to form, and arm and leg buds have appeared. By about week 8 the heart beats with a regular rhythm. | changed in substance |
+| 8 | Arms and legs lengthen: The arms and legs have grown longer, and the hands and feet begin to form. The lungs start to form. | Arms and legs lengthen: All the major organs and outer body structures have begun to form. The arms and legs are growing longer, and the heart beats with a regular rhythm. | changed in substance |
+| 9 | Elbows and toes: The arms grow and elbows develop, and the toes can be seen. All of the essential organs have begun to grow. | From embryo to fetus: From the end of week 8 the embryo is called a fetus. The umbilical cord can be clearly seen, and the major organs have begun to form. | changed in substance |
+| 10 | From embryo to fetus: The facial features become more distinct and the outer ears take shape. At the end of this week the embryo is called a fetus, the name used until birth. | From embryo to fetus: From the end of week 8 the embryo is called a fetus. The umbilical cord can be clearly seen, and the major organs have begun to form. | changed in substance |
+| 11 to 14 | A well-formed face: The face is well formed and the eyelids close; they stay closed until about week 28. Nails appear on the fingers and toes, and your baby can make a fist. | Making a fist: Nerves and muscles begin to work together, and by about week 12 your baby can make a fist. The eyelids close; they stay closed until about week 28. | changed in substance |
+| 15 to 18 | Moving and stretching: Muscle and bone keep developing, and the bones become harder. Your baby begins to move and stretch, and makes sucking motions. | Muscle and bone: Muscle and bone keep forming, and the skeleton becomes more complete. The skin is nearly see-through, and your baby makes sucking motions. | changed in substance |
+| 19 to 21 | First flutters: Your baby can hear and is more active. You may feel a fluttering low in your abdomen: the first movements you can feel, called quickening. | First flutters: By about week 20 your baby can hear and swallow, and is more active. You may begin to feel movement, perhaps as a slight fluttering. | reworded |
+| 22 | Movement you can feel: Eyebrows and lashes appear, and your baby is more active as the muscles develop. You can feel your baby moving. | Movement you can feel: Your baby is more active, and you may be able to feel movement. The eyebrows, eyelashes and nails have formed. | reworded |
+| 23 to 25 | Storing fat: The bone marrow begins to make blood cells, the lower airways of the lungs develop, and your baby begins to store fat. | Storing fat: The bone marrow begins to make blood cells, taste buds form, and your baby stores fat. The lungs are formed but do not work yet. | changed in substance |
+| 26 | Startling at sounds: All parts of the eyes are developed, and your baby may startle at loud noises. Air sacs form in the lungs, which are not yet ready to work outside the womb. | Asleep and awake: Your baby sleeps and wakes regularly, and the startle reflex has developed. The eyelids stay closed until about week 28. | changed in substance |
+| 27 to 30 | A fast-growing brain: The brain grows rapidly, and the nervous system can now control some body functions. The eyelids can open and close. | Eyes that open: The eyelids can open from about week 28. By about week 32 the eyes open and close and sense changes in light. | changed in substance |
+| 31 to 34 | Growing quickly: Your baby grows quickly and gains a lot of fat. The bones are fully developed but still soft, and the lungs are not yet fully mature. | Growing quickly: Your baby gains weight quickly. The bones are formed but still soft. The lungs are not fully formed, but practice breathing movements occur. | reworded |
+| 35 to 37 | Filling out: Your baby weighs about 5½ pounds (2.5 kilograms) and keeps gaining weight. Sleeping patterns are definite, and the heart and blood vessels are complete. | Filling out: Body fat increases. At about 36 weeks a typical weight is 6 to 6½ pounds (2.7 to 2.9 kilograms), and babies vary. | changed in substance |
+| 38 to 40 | Any day now: The fine body hair is mostly gone and the head hair is thicker. By week 40 your baby could be born any day. | Close to the due date: From 39 weeks a pregnancy is called full term, and your baby's organs are ready to work on their own. Most babies are head down for birth. | changed in substance |
+| 41 to 42 | Past the due date: A normal pregnancy lasts anywhere from 37 to 42 weeks. Your care team will talk with you about what happens from here. | Past the due date: Week 41 is called late term, and 42 weeks or more is called post term. Your care team will talk with you about what happens from here. | changed in substance |
+
 - Status: Awaiting clinician sign-off
 
 ### preg.kicks
@@ -1410,92 +1436,242 @@ Owner request 2026-12-22. Three optional reminders, each off until she turns it 
 
 Shown on Pregnancy → Body as the "This week" card, and for any other week through the ‹ › buttons. Only shown when she has given a due date.
 
-**Where the content comes from (checked 2026-12-23).** Every "developing" and "may notice" line below was checked against a MedlinePlus Medical Encyclopedia page fetched that day; the letter in brackets after each line names the page. The wording is Solia Health's own short version of what the page says. A source check is not a clinical sign-off: the tick boxes are still yours.
+**Encyclopedia pages no longer used (2026-12-28).** Until this date the week notes and the lines below were checked against, and credited to, pages of a medical encyclopedia that appears on MedlinePlus but belongs to a private publisher and is licensed for use on MedlinePlus. The wording was our own, but the owner asked for sources that are free to use and safe to cite, so no pregnancy line relies on those pages any more. Every line was checked again, on 2026-12-28, against the U.S. federal pages below. Office on Women's Health pages state that their material is "free of copyright restrictions" and that citing the source is appreciated. NICHD is part of the U.S. National Institutes of Health. A fact that none of these pages states was changed to what they do state, or removed; nothing was filled in from memory. www.cdc.gov refused our requests that day, so no CDC page was used.
 
-| Key | MedlinePlus page | URL |
-|---|---|---|
-| F | Fetal development | https://medlineplus.gov/ency/article/002398.htm |
-| S | Common symptoms during pregnancy | https://medlineplus.gov/ency/patientinstructions/000583.htm |
-| A | Prenatal care in your first trimester | https://medlineplus.gov/ency/patientinstructions/000544.htm |
-| B | Prenatal care in your second trimester | https://medlineplus.gov/ency/patientinstructions/000557.htm |
-| C | Prenatal care in your third trimester | https://medlineplus.gov/ency/patientinstructions/000558.htm |
+**Where the content comes from (checked 2026-12-28).** The letter in brackets after each line names the page. A source check is not a clinical sign-off: the tick boxes are still yours.
+
+| Key | Publisher | Page | URL |
+|---|---|---|---|
+| F | Office on Women's Health (U.S. Department of Health and Human Services) | Stages of pregnancy | https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy |
+| S | Office on Women's Health (U.S. Department of Health and Human Services) | Body changes and discomforts | https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts |
+| P | Office on Women's Health (U.S. Department of Health and Human Services) | Prenatal care and tests | https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests |
+| H | Office on Women's Health (U.S. Department of Health and Human Services) | Staying healthy and safe | https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe |
+| L | Office on Women's Health (U.S. Department of Health and Human Services) | Labor and birth | https://womenshealth.gov/pregnancy/childbirth-and-beyond/labor-and-birth |
+| N | NICHD (U.S. National Institutes of Health) | About Pregnancy | https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo |
 
 **What the check found, per field.**
-- **Length (changed 2026-12-24):** MedlinePlus gives a length for one week only (week 16, "about 6 inches", measure not stated). The owner asked for sizes on every week, so the card now shows, for weeks 4 to 40, the typical length published on that week's page of the NHS website's "Pregnancy week-by-week" guide, read on 2026-12-24 (the address is in each row below). The figure is the page's own, given in cm (mm under 1 cm) with inches beside it. **NHS or MedlinePlus at week 16:** the card shows the NHS figure (about 11.6 cm, head to bottom), not MedlinePlus's "about 6 inches", because the NHS series covers every week with one stated measuring convention and MedlinePlus gives a single figure with no convention; showing both would put two different lengths on one card. Week 41's page gives no length, so none is shown. The household-object comparisons are Solia Health's own and are held within 15% of the length by a unit test; none is the NHS's (theirs are fruit).
-- **Weight (changed 2026-12-24):** MedlinePlus gives about 2.5 kg (5½ lb) for weeks 35 to 37, which the week note above the card already states, so the card adds none there. The NHS pages give one baby weight: week 41, "around 3 to 4kg", shown as "about 3 to 4 kg (6.6 to 8.8 lb)". No other week shows a weight. The first draft's weekly weights remain **not shown**. **Changed again 2026-12-24 (owner: add US data): weeks 14 to 34 and 38 to 40 now show an estimated fetal weight from the WHO Fetal Growth Charts; see "Typical weight: WHO chart, US cross-check" at the end of this section.**
-- **Measuring convention:** as the NHS pages state it: "head to bottom" on the pages for weeks 7, 9 to 12 and 14 to 19, and head to heel from week 20 ("Measurements are now taken from head to heel. In earlier weeks, babies are measured from the head to the bottom"; weeks 21 and 22 say "head to toe"). The pages for weeks 8 and 13 give the length without the words; the card labels them head to bottom on the strength of the week-20 sentence. Weeks 4 to 6 ("about 2mm long", "around 6mm long") carry no measure on the card.
-- **How the size is credited (NHS website terms and conditions, https://www.nhs.uk/our-policies/terms-and-conditions/, read 2026-12-24):** NHS website content is released under the Open Government Licence. Our use is an adaptation (our units, wording and comparisons, not refreshed), so clause 3.6(b) applies: the card carries "Contains public sector information licensed under the Open Government Licence v3.0." with a link to the licence, and, as that clause requires, does **not** name the NHS as the source on screen. Clause 3.11: nothing suggests NHS endorsement. This file records the page addresses so the figures can be re-checked; it is not shown to users. Counsel should confirm this reading.
-- **Developing lines:** all from page F for that week or week range (week 41's second line from page C).
-- **May-notice lines:** pages S, A, B and C describe what is common in pregnancy or in a trimester, not in a single week; F gives first movement (weeks 19 to 21, felt at 22) and the startle to noise (week 26). The lines are placed in a matching part of pregnancy and the card says they describe that part of pregnancy, not the week.
-- **"Often offered around now":** read from the care roadmap (§ Care roadmap), not written here. Against pages A, B, C and "Glucose screening tests during pregnancy" (https://medlineplus.gov/ency/article/007562.htm): supported: a first-trimester ultrasound for the due date, the ultrasound "around 20 weeks", glucose screening "between 24 and 28 weeks", RhoGAM "around 28 weeks" if Rh-negative, the quadruple screen "between the 15th and 22nd week" (the roadmap says 15 to 20), the group B strep test "a few weeks before your due date", visits every week after week 36, extra tests when overdue. **Not covered by these pages, still unverified:** the first-visit weeks (8 to 10), cell-free DNA "from week 10", Tdap (27 to 36), RSV vaccine (32 to 36), induction timing at 41 to 42.
-- **Drawing:** the soft form's size uses the same length the card shows for that week (week 41 carries week 40's on).
+- **Length (changed 2026-12-28, owner: replace the lengths with U.S. government figures):** every length is one the Office on Women's Health states on page F, read again on 2026-12-28 (page last updated September 26, 2025). The page gives a length at nine points only. A week between two points shows the **next** point's figure and names the week it is for ("By about week 24: ..."); in the point's own week the line says "At about week ..."; weeks 37 to 42 show the length at birth; weeks 0 to 3 show none. Nothing was worked out for the weeks between. The page's own units come first; the centimetres are Solia Health's arithmetic, rounded to whole centimetres (one decimal under 2 inches). NICHD "About Pregnancy" and the MedlinePlus topic pages "Pregnancy" and "Fetal Health and Development" were read the same day and state no length. See "Lengths: week, figure shown, source sentence" below.
+- **Weight (changed 2026-12-28):** week 41 shows page F's range at birth, "At birth: 6 pounds 2 ounces to 9 pounds 2 ounces (2.8 to 4.1 kg)" (the kilograms are ours). The week note above the card states the same office's "6 to 6½ pounds" at about 36 weeks, so the card adds none on weeks 35 to 37. Weeks 14 to 34 and 38 to 40 show the WHO Fetal Growth Charts weight, unchanged; see "Typical weight: WHO chart, US cross-check" at the end of this section. Page F also gives a weight at each of its points; those are not shown, so that a card has one weight.
+- **Measuring convention:** page F does not say how its lengths are measured, so the card does not either, and "About this note" says so.
+- **NHS figures and the Open Government Licence credit removed (2026-12-28).** From 2026-12-24 the lengths on weeks 4 to 40 and the weight on week 41 came from the NHS week-by-week guide, credited with the Open Government Licence sentence. Those page addresses were found on 2026-12-28 to forward to another site whose own terms reserve all rights and do not allow commercial use without a licence. The owner chose to replace the figures rather than rely on the licence. All of them, the licence sentence and the licence link are gone from this card. **The question for counsel about crediting them is closed: resolved by removal.** (The licence is still used elsewhere: the Library's UK sources and "My pregnancy has ended". Those were not part of this change and still need counsel's view.)
+- **Developing lines:** from pages F and N. Those pages give facts at a few points only, so a line for a week before such a point says "by about week N"; some facts repeat in neighbouring weeks.
+- **May-notice lines:** pages F, S, P and H describe what is common in pregnancy or in a trimester, not in a single week; page F gives the first fluttering at about 20 weeks. The lines are placed in a matching part of pregnancy and the card says they describe that part of pregnancy, not the week. The movement line is firmer than page P, which says to call if the baby moves less than normal and "right away" if not moving at all: ours says straight away for both, to match the kick counter's own warning.
+- **"Often offered around now":** read from the care roadmap (§ Care roadmap), not written here and not changed. Checked 2026-12-28 against page P, NICHD "What happens during prenatal visits?" (https://www.nichd.nih.gov/health/topics/preconceptioncare/conditioninfo/prenatal-visits), and the MedlinePlus lab-test pages "Prenatal Cell-Free DNA Screening" (https://medlineplus.gov/lab-tests/prenatal-cell-free-dna-screening/) and "Sonogram" (https://medlineplus.gov/lab-tests/sonogram/). Supported: a first visit after the eighth week; cell-free DNA from week 10; the quad screen at 15 to 20 weeks; the anatomy ultrasound at 18 to 22 weeks; glucose screening "usually between 24 and 28 weeks" (NICHD; page P says 26 to 28); the whooping cough vaccine at 27 to 36 weeks; the group B strep test at 36 to 37 weeks; weekly visits from week 36. **Not covered by these pages, still unverified:** the dating scan's weeks (8 to 12), RhoGAM at 28 weeks, the RSV vaccine (32 to 36), extra monitoring from 41 weeks and induction timing at 41 to 42.
+- **Drawing:** the soft form grows by the same small step every week (changed 2026-12-28; it used the removed lengths). It stands for time passing, not a length.
 - **"To ask at your next visit":** questions, not statements; not source-checked.
 
 Questions for the clinician:
 1. Is each line acceptable where it is placed? The symptom lines come from pages about a trimester or pregnancy in general.
 2. Does any "may notice" line need a "call your care team" line beside it (for example leg swelling, shortness of breath, vaginal discharge)?
 3. Is every "to ask at your next visit" question a reasonable one to put to a midwife or doctor at that point?
-4. Are the NHS typical lengths acceptable for a US audience, shown with the line "A typical figure for this week, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count."? Is the jump at week 20 (head to bottom, then head to heel) explained clearly enough in "About this note"?
+4. Is it clear and acceptable that a week between two of page F's points shows the next one, for example "By about week 24: about 12 inches (30 cm)" in week 23? Page F goes from about 6 inches at 20 weeks to about 12 inches at 24 weeks without saying how either is measured; does the card need a line about that?
 5. Is each household-object comparison in the table a fair, inoffensive one for its length?
 
 Fixed wording on the card:
 - Typical length
 - Typical weight
-- head to bottom / head to heel
-- A typical figure for this week, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count.
-- Source: MedlinePlus (U.S. National Library of Medicine)
-- Contains public sector information licensed under the Open Government Licence v3.0. (with a link: Open Government Licence v3.0)
+- A typical figure, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count.
+- Source: Office on Women's Health (U.S. Department of Health and Human Services)
+- Sources: Office on Women's Health (U.S. Department of Health and Human Services) and National Institute of Child Health and Human Development (U.S. National Institutes of Health) (on weeks whose lines use page N)
+- Length: Office on Women's Health (U.S. Department of Health and Human Services), “Stages of pregnancy”.
+- Length and weight: Office on Women's Health (U.S. Department of Health and Human Services), “Stages of pregnancy”. (week 41)
 - What is usually developing
 - What you may notice
 - Common, not a checklist: you may have none of these. Anything that worries you is worth a call to your care team.
 - To ask at your next visit
 - Often offered around now
 - From your care roadmap. What you are offered, and when, is for you and your care team to decide.
-- The lines under “More about” are Solia Health’s own wording, checked on 23 December 2026 against that article and these MedlinePlus Medical Encyclopedia pages:
-- The length shown is a typical published figure for that week, used under the Open Government Licence v3.0 and put into Solia Health's own words; the comparison beside it is Solia Health's own. Up to week 19 length is given head to bottom, and from week 20 head to heel, which is why the figure jumps at week 20. The lines about symptoms describe what is common in that part of pregnancy, not what will happen in a given week. Nothing on this card is worked out from anything you logged, and nothing is sent anywhere.
-- About as long as {object}.
+- The week notes and the lines under “More about” are Solia Health’s own wording, checked on 28 December 2026 against “Stages of pregnancy” and these U.S. government pages:
+- The lengths, and the weight range at birth on week 41, are the ones the Office on Women's Health gives on its page “Stages of pregnancy”, read on 28 December 2026. That page gives a length at about weeks 4 to 5, 8, 12, 16, 20, 24, 32 and 36, and at birth. In the weeks between, the card shows the next one and says which week it is for. The page doesn't say how the lengths are measured. The metric figures and the comparisons are Solia Health's own; the Office on Women's Health has not reviewed or endorsed this app. The lines about symptoms describe what is common in that part of pregnancy, not what will happen in a given week. Nothing on this card is worked out from anything you logged, and nothing is sent anywhere.
+- At about week {N}: {length} / By about week {N}: {length} / At birth: {length}
+- That is about as long as {object}.
 
-| Week | Developing | May notice | To ask | Size shown, our comparison, page read | OK? |
+| Week | Developing | May notice | To ask | Size shown, our comparison | OK? |
 |---|---|---|---|---|---|
-| 0 to 3 | Pregnancy is counted from the first day of the last period, so the first two weeks come before conception. [F]<br>Around week 3 a fertilised egg divides into a ball of cells as it travels toward the uterus. [F] | In weeks 1 and 2, pregnancy has not yet begun. [F] | Is there anything I should start or stop now that I am pregnant? | none | ☐ |
-| 4 | The ball of cells settles into the lining of the uterus. [F]<br>An inner group of cells will become the embryo, and an outer group the membranes that nourish and protect it. [F] | It is early: a heartbeat usually cannot be heard or seen on a scan until at least week 6 or 7. [A] | When would you like to see me for a first visit? | about 2 mm (0.08 in); "About as long as a pinhead." (0.2 cm); https://www.nhs.uk/pregnancy/week-by-week/1-to-12/4-weeks/ | ☐ |
-| 5 | The brain, spinal cord and heart begin to develop. [F]<br>The digestive tract starts to form. [F] | Tiredness is common in the first few months. [S]<br>Needing to pass urine more often is common early on. [S] | Which of my regular medicines and supplements should I keep taking? | about 2 mm (0.08 in); "About as long as the lead of a pencil, across." (0.2 cm); https://www.nhs.uk/pregnancy/week-by-week/1-to-12/5-weeks/ | ☐ |
-| 6 | Arm and leg buds start to grow. [F]<br>The heart beats at a regular rhythm. [F] | Morning sickness is something to raise at an early visit; a lot of nausea and vomiting is a reason to call. [A]<br>Some people feel short of breath at times in early pregnancy. [S] | What can I do if I can't keep food or drink down? | about 6 mm (0.2 in); "About as long as a small bead." (0.6 cm); https://www.nhs.uk/pregnancy/week-by-week/1-to-12/6-weeks/ | ☐ |
-| 7 | The eyes and ears begin to form. [F]<br>Tissue grows that will become the spine and other bones. [F] | Needing to pass urine more often is common early on. [S]<br>Tiredness is common in the first few months. [S] | Which symptoms should make me call you between visits? | about 1 cm (0.4 in), head to bottom; "About as long as a shirt button." (1 cm); https://www.nhs.uk/pregnancy/week-by-week/1-to-12/7-weeks/ | ☐ |
-| 8 | Hands and feet begin to form. [F]<br>The lungs start to form. [F] | Constipation is common in pregnancy, as digestion slows down. [S]<br>Tiredness is common in the first few months. [S] | Which blood tests will you do at my first visit, and what are they for? | about 1.6 cm (0.6 in), head to bottom; "About as long as a small coin." (1.8 cm); https://www.nhs.uk/pregnancy/week-by-week/1-to-12/8-weeks/ | ☐ |
-| 9 | Elbows develop and toes can be seen. [F]<br>All of the essential organs have begun to grow. [F] | There may be more vaginal discharge in pregnancy. [S]<br>Heartburn can happen, as food stays longer in the stomach. [S] | Is a dating scan planned, and when? | about 2.2 cm (0.9 in), head to bottom; "About as long as a postage stamp." (2.5 cm); https://www.nhs.uk/pregnancy/week-by-week/1-to-12/9-weeks/ | ☐ |
-| 10 | Facial features become more distinct. [F]<br>From the end of this week the embryo is called a fetus. [F] | Tiredness is common in the first few months. [S]<br>Needing to pass urine more often is common early on. [S] | What screening tests are available to me, and are they optional? | about 3 cm (1.2 in), head to bottom; "About as long as a paperclip." (3.3 cm); https://www.nhs.uk/pregnancy/week-by-week/1-to-12/10-weeks/ | ☐ |
-| 11 | The face is well formed. [F]<br>The eyelids close; they stay closed until about week 28. [F] | Nosebleeds or bleeding gums can happen in pregnancy. [S]<br>Constipation is common in pregnancy. [S] | How much activity and exercise is right for me now? | about 4.1 cm (1.6 in), head to bottom; "About as long as a tea light candle." (3.8 cm); https://www.nhs.uk/pregnancy/week-by-week/1-to-12/11-weeks/ | ☐ |
-| 12 | Nails appear on the fingers and toes. [F]<br>The fingers can curl into a fist. [F] | Heartburn can happen, as food stays longer in the stomach. [S]<br>There may be more vaginal discharge in pregnancy. [S] | What did my first scan and blood tests show? | about 5.4 cm (2.1 in), head to bottom; "About as long as a house key." (5.5 cm); https://www.nhs.uk/pregnancy/week-by-week/1-to-12/12-weeks/ | ☐ |
-| 13 | The limbs are long and thin. [F]<br>The liver is making red blood cells. [F] | Most people feel tired in the first few months, then again toward the end. [S]<br>The need to pass urine so often may lessen as the uterus rises. [S] | Is there anything in my history that changes how often you want to see me? | about 7.4 cm (2.9 in), head to bottom; "About as long as a lipstick tube." (7.5 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/13-weeks/ | ☐ |
-| 14 | Tooth buds for the baby teeth appear. [F]<br>The head is large, about half of the total size. [F] | Nosebleeds can happen in pregnancy. [S]<br>Gums may bleed more easily. [S] | Which vaccines do you recommend in pregnancy, and when? | about 8.5 cm (3.3 in), head to bottom; "About as long as a bank card, end to end." (8.6 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/14-weeks/ | ☐ |
-| 15 | Muscle and bone keep developing. [F]<br>The bones become harder. [F] | Heartburn can happen, as food stays longer in the stomach. [S]<br>Constipation is common in pregnancy. [S] | Should I see a dentist during pregnancy? | about 10.1 cm (4 in), head to bottom; "About as long as a bar of soap." (10 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/15-weeks/ | ☐ |
-| 16 | Movements such as stretching begin. [F]<br>Sucking motions begin. [F] | Back pain and other aches are common topics at second-trimester visits. [B]<br>There may be more vaginal discharge in pregnancy. [S] | When should I expect to feel movement, given my history? | about 11.6 cm (4.6 in), head to bottom; "About as long as a pocket comb." (12 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/16-weeks/ | ☐ |
-| 17 | Fine hair called lanugo grows on the head. [F]<br>Bones keep getting harder. [F] | Swelling in the legs is common in pregnancy. [S]<br>Veins in the legs can become larger (varicose veins). [S] | What sleeping positions do you suggest as I get bigger? | about 12 cm (4.7 in), head to bottom; "About as long as a teaspoon." (13.5 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/17-weeks/ | ☐ |
-| 18 | The skin is almost transparent. [F]<br>The liver and pancreas produce secretions. [F] | Heartburn can happen, as food stays longer in the stomach. [S]<br>Some people leak a little urine when they cough or sneeze. [S] | When is my anatomy scan, and what does it look at? | about 14.2 cm (5.6 in), head to bottom; "About as long as a ballpoint pen." (14.5 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/18-weeks/ | ☐ |
-| 19 | Hearing develops in weeks 19 to 21. [F]<br>Movement becomes more active. [F] | A fluttering low in the abdomen may be the first movements you feel. [F]<br>Back pain and other aches are common topics at second-trimester visits. [B] | What can I do for back or pelvic pain? | about 15.3 cm (6 in), head to bottom; "About as long as a banknote." (15.5 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/19-weeks/ | ☐ |
-| 20 | Hearing develops in weeks 19 to 21. [F]<br>Movement and floating around continue. [F] | First movements are often felt as a fluttering in weeks 19 to 21. [F]<br>Heartburn can happen, as food stays longer in the stomach. [S] | Were all parts of the anatomy scan seen clearly, or is a repeat needed? | about 25.6 cm (10.1 in), head to heel; "About as long as a tablet computer's long side." (25 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/20-weeks/ | ☐ |
-| 21 | Movement is more active. [F]<br>Swallowing is possible by about the end of this week. [F] | Movement may be felt as a fluttering low in the abdomen. [F]<br>Swelling in the legs is common in pregnancy. [S] | How much swelling is expected, and what kind should I report? | about 26.7 cm (10.5 in), head to heel; "About as long as a dinner plate." (27 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/21-weeks/ | ☐ |
-| 22 | Eyebrows and lashes appear. [F]<br>Activity increases as the muscles develop. [F] | Movement can be felt. [F]<br>Constipation is common in pregnancy. [S] | What should I know about the signs of early labour? | about 27.8 cm (10.9 in), head to heel; "About as long as a sheet of writing paper, top to bottom." (28 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/22-weeks/ | ☐ |
-| 23 | The bone marrow begins to make blood cells. [F]<br>The lower airways of the lungs develop. [F] | Back pain and other aches are common topics at second-trimester visits. [B]<br>Some people leak a little urine when they cough or sneeze. [S] | How do I tell practice tightenings from labour? | about 28.9 cm (11.4 in), head to heel; "About as long as a wooden spoon." (30 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/23-weeks/ | ☐ |
-| 24 | Fat begins to be stored. [F]<br>The lower airways of the lungs develop. [F] | Heartburn can happen, as food stays longer in the stomach. [S]<br>Swollen veins in the rectum (haemorrhoids) can appear in pregnancy. [S] | When is my glucose screening, and how should I prepare? | about 30 cm (11.8 in), head to heel; "About as long as a school ruler." (30 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/24-weeks/ | ☐ |
-| 25 | Fat is being stored. [F]<br>The bone marrow is making blood cells. [F] | Swelling in the legs is common in pregnancy. [S]<br>Nosebleeds or bleeding gums can happen in pregnancy. [S] | Which heartburn remedies are safe for me? | about 34.6 cm (13.6 in), head to heel; "About as long as a shoebox." (33 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/25-weeks/ | ☐ |
-| 26 | All parts of the eyes are developed. [F]<br>Air sacs form in the lungs, which are still not ready to work outside the womb. [F] | Loud noises may be followed by a startle. [F]<br>Constipation is common in pregnancy. [S] | What does my blood pressure look like so far? | about 35.6 cm (14 in), head to heel; "About as long as a violin's body." (35.5 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/26-weeks/ | ☐ |
-| 27 | The brain grows rapidly. [F]<br>The nervous system can control some body functions. [F] | Veins in the legs can become larger (varicose veins). [S]<br>Heartburn can happen, as food stays longer in the stomach. [S] | Which vaccines are due in the third trimester? | about 36.6 cm (14.4 in), head to heel; "About as long as a laptop, side to side." (36 cm); https://www.nhs.uk/pregnancy/week-by-week/13-to-27/27-weeks/ | ☐ |
-| 28 | The eyelids can open and close. [F]<br>The lungs begin to make surfactant, which helps the air sacs fill with air after birth. [F] | Tiredness often increases in the third trimester. [C]<br>There are periods of activity and periods of quiet. [C] | What should I do, and whom do I call, if the movements change? | about 37.6 cm (14.8 in), head to heel; "About as long as a large chopping board." (38 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/28-weeks/ | ☐ |
-| 29 | The brain keeps growing rapidly. [F]<br>The breathing system is still immature. [F] | Heartburn and low back pain are common in the third trimester. [C]<br>Movements are mostly rolling and squirming, with a few strong kicks. [C] | How often will my visits be from here? | about 38.6 cm (15.2 in), head to heel; "About as long as a bowling pin." (38 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/29-weeks/ | ☐ |
-| 30 | The nervous system can control some body functions. [F]<br>The eyelids can open and close. [F] | Shortness of breath can return in the later weeks. [S]<br>Constipation is common in pregnancy. [S] | Is my iron level where you want it? | about 39.9 cm (15.7 in), head to heel; "About as long as a sofa cushion." (40 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/30-weeks/ | ☐ |
-| 31 | Growth is quick in these weeks. [F]<br>The bones are fully developed but still soft. [F] | Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor. [C]<br>Some people leak a little urine when they cough or sneeze. [S] | Would pelvic floor exercises help me, and how do I do them? | about 41.1 cm (16.2 in), head to heel; "About as long as a coat hanger." (42 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/31-weeks/ | ☐ |
-| 32 | A lot of fat is being gained. [F]<br>Rhythmic breathing occurs, but the lungs are not fully mature. [F] | Swelling in the legs may increase as birth gets closer. [S]<br>Tiredness often increases in the third trimester. [C] | What are my options for where and how to give birth? | about 42.4 cm (16.7 in), head to heel; "About as long as a place mat's long side." (43 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/32-weeks/ | ☐ |
-| 33 | Rhythmic breathing occurs. [F]<br>A lot of fat is being gained. [F] | The pattern of movement can feel different from earlier on; if it suddenly seems less, call your midwife or doctor. [C]<br>Heartburn and low back pain are common in the third trimester. [C] | Which kinds of swelling or headache should I report straight away? | about 43.7 cm (17.2 in), head to heel; "About as long as a computer keyboard." (44 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/33-weeks/ | ☐ |
-| 34 | Iron, calcium and phosphorus begin to be stored. [F]<br>Growth is quick in these weeks. [F] | Low back pain is common in the third trimester. [C]<br>Swollen veins in the rectum (haemorrhoids) can appear in pregnancy. [S] | What pain relief choices will I have in labour? | about 45 cm (17.7 in), head to heel; "About as long as a tabloid newspaper page, top to bottom." (44 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/34-weeks/ | ☐ |
-| 35 | Weight keeps rising, while length changes little from here. [F]<br>Sleeping patterns are definite. [F] | Shortness of breath is common in the later weeks, as the uterus takes up more room. [S]<br>Most people feel tired again toward the end. [S] | When should I come in or call once contractions start? | about 46.2 cm (18.2 in), head to heel; "About as long as a rolling pin with its handles." (45 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/35-weeks/ | ☐ |
-| 36 | The heart and blood vessels are complete. [F]<br>Muscles and bones are fully developed. [F] | As the baby moves down into the pelvis, the need to pass urine becomes much more frequent. [S]<br>Swelling in the legs may increase as birth gets closer. [S] | Which way is the baby lying, and does it matter yet? | about 47.4 cm (18.7 in), head to heel; "About as long as a small backpack." (46 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/36-weeks/ | ☐ |
-| 37 | A normal pregnancy lasts anywhere from 37 to 42 weeks. [F]<br>The skin is less wrinkled as fat forms under it. [F] | Heartburn and low back pain are common in the third trimester. [C]<br>Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor. [C] | What are the signs that my waters have broken? | about 48.6 cm (19.1 in), head to heel; "About as long as a large pizza box, side to side." (48 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/37-weeks/ | ☐ |
-| 38 | The fine body hair is gone except on the upper arms and shoulders. [F]<br>Head hair is coarser and thicker. [F] | Most people feel tired again toward the end. [S]<br>Passing urine often, a little at a time, is common close to birth. [S] | What happens if I go past my due date? | about 49.8 cm (19.6 in), head to heel; "About as long as a bed pillow's short side." (50 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/38-weeks/ | ☐ |
-| 39 | Fingernails may reach past the fingertips. [F]<br>Small breast buds are present in both sexes. [F] | Swelling in the legs may increase as birth gets closer. [S]<br>Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor. [C] | Who should I call, at any hour, when I think labour has started? | about 50.7 cm (20 in), head to heel; "About as long as a soprano ukulele." (53 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/39-weeks/ | ☐ |
-| 40 | Birth could happen any day now. [F]<br>It has been 38 weeks since conception. [F] | Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor. [C]<br>Most people feel tired again toward the end. [S] | What is the plan if labour has not started in the next week? | about 51.2 cm (20.2 in), head to heel; "About as long as a small cabin bag." (55 cm); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/40-weeks/ | ☐ |
-| 41 | A normal pregnancy lasts anywhere from 37 to 42 weeks. [F]<br>Extra tests to check on the baby may be done when a pregnancy goes past 40 weeks. [C] | Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor. [C]<br>Most people feel tired again toward the end. [S] | What monitoring do you suggest now, and when would you offer induction? | no length; weight about 3 to 4 kg (6.6 to 8.8 lb); https://www.nhs.uk/pregnancy/week-by-week/28-to-40-plus/41-weeks/ | ☐ |
+| 0 to 3 | Pregnancy is counted from the first day of the last period, so the count starts before conception. [F]<br>Once an egg is fertilised, it travels through the fallopian tube to the uterus. [N] | A period that has stopped is a clear sign of pregnancy. [F] | Is there anything I should start or stop now that I am pregnant? | none | ☐ |
+| 4 | Early on, the fertilised egg settles into the wall of the uterus. [N]<br>That cluster of cells will later form the fetus and the placenta. [N] | A period that has stopped is a clear sign of pregnancy. [F]<br>Some people feel tired or queasy; others feel no discomfort at all. [F] | When would you like to see me for a first visit? | At about weeks 4 to 5: one twenty-fifth of an inch (1 mm); no comparison [F] | ☐ |
+| 5 | The brain and spinal cord have begun to form. [F]<br>The heart begins to form, and arm and leg buds appear. [F] | Tiredness is common in the first few months. [S]<br>Needing to pass urine more often is common early on. [F] | Which of my regular medicines and supplements should I keep taking? | At about weeks 4 to 5: one twenty-fifth of an inch (1 mm); no comparison [F] | ☐ |
+| 6 | Arm and leg buds have appeared. [F]<br>By about week 8, the heart beats with a regular rhythm. [F] | Morning sickness is common early on; if nausea or vomiting is severe or constant, call your midwife or doctor. [S]<br>Breasts may feel tender and swollen. [F] | What can I do if I can't keep food or drink down? | By about week 8: nearly 1 inch (2.5 cm); "That is about as long as a postage stamp." [F] | ☐ |
+| 7 | By about week 8, fingers and toes have begun to form. [F]<br>By about week 8, the eyelids have formed. [F] | Needing to pass urine more often is common early on. [F]<br>Tiredness is common in the first few months. [S] | Which symptoms should make me call you between visits? | By about week 8: nearly 1 inch (2.5 cm); "That is about as long as a postage stamp." [F] | ☐ |
+| 8 | All the major organs and outer body structures have begun to form. [F]<br>The arms and legs are growing longer, and fingers and toes have begun to form. [F] | Constipation is common in pregnancy, as digestion slows down. [S]<br>Tiredness is common in the first few months. [S] | Which blood tests will you do at my first visit, and what are they for? | At about week 8: nearly 1 inch (2.5 cm); "That is about as long as a postage stamp." [F] | ☐ |
+| 9 | From the end of week 8 the embryo is called a fetus. [F]<br>The heart beats with a regular rhythm. [F] | Feeling dizzy or lightheaded can happen; if you feel faint and have bleeding or tummy pain, call your midwife or doctor. [S]<br>Heartburn can happen, as digestion slows down. [S] | Is a dating scan planned, and when? | By about week 12: about 3 inches (8 cm); "That is about as long as a lipstick tube." [F] | ☐ |
+| 10 | The umbilical cord can be clearly seen. [F]<br>The major organs have begun to form. [F] | Tiredness is common in the first few months. [S]<br>Needing to pass urine more often is common early on. [F] | What screening tests are available to me, and are they optional? | By about week 12: about 3 inches (8 cm); "That is about as long as a lipstick tube." [F] | ☐ |
+| 11 | By about week 12, the nerves and muscles begin to work together. [F]<br>By about week 12, the eyelids close; they stay closed until about week 28. [F] | Nosebleeds and a stuffy nose are common in pregnancy. [S]<br>Constipation is common in pregnancy. [S] | How much activity and exercise is right for me now? | By about week 12: about 3 inches (8 cm); "That is about as long as a lipstick tube." [F] | ☐ |
+| 12 | The fingers can curl into a fist. [F]<br>The eyelids close; they stay closed until about week 28. [F] | Heartburn can happen, as digestion slows down. [S]<br>Cravings, or going off certain foods, are common early on. [F] | What did my first scan and blood tests show? | At about week 12: about 3 inches (8 cm); "That is about as long as a lipstick tube." [F] | ☐ |
+| 13 | The nerves and muscles have begun to work together. [F]<br>Growth of the head has slowed, and the body is much longer. [F] | Nausea and tiredness often ease in the second trimester. [F]<br>Aches in the back, belly, groin or thighs can appear. [F] | Is there anything in my history that changes how often you want to see me? | By about week 16: about 4 to 5 inches (10 to 13 cm); "That is about as long as a pocket comb." [F] | ☐ |
+| 14 | By about week 16, muscle and bone are forming a more complete skeleton. [F]<br>The eyelids stay closed until about week 28. [F] | Nosebleeds can happen in pregnancy. [S]<br>Gums may swell and bleed more easily. [H] | Which vaccines do you recommend in pregnancy, and when? | By about week 16: about 4 to 5 inches (10 to 13 cm); "That is about as long as a pocket comb." [F] | ☐ |
+| 15 | Muscle and bone keep developing. [F]<br>By about week 16, the mouth makes sucking motions. [F] | Heartburn can happen, as digestion slows down. [S]<br>Constipation is common in pregnancy. [S] | Should I see a dentist during pregnancy? | By about week 16: about 4 to 5 inches (10 to 13 cm); "That is about as long as a pocket comb." [F] | ☐ |
+| 16 | The skin is forming and is nearly see-through. [F]<br>The mouth makes sucking motions. [F] | Back pain and other aches are common in the second trimester. [F]<br>Stretch marks can appear on the belly, breasts, thighs or bottom. [F] | When should I expect to feel movement, given my history? | At about week 16: about 4 to 5 inches (10 to 13 cm); "That is about as long as a pocket comb." [F] | ☐ |
+| 17 | Muscle and bone keep forming a more complete skeleton. [F]<br>The first stool, called meconium, is developing in the gut. [F] | Mild swelling of the ankles, hands or face can happen; if it is sudden or extreme, call your midwife or doctor. [F]<br>Veins in the legs can become larger (varicose veins). [S] | What sleeping positions do you suggest as I get bigger? | By about week 20: about 6 inches (15 cm); "That is about as long as a banknote." [F] | ☐ |
+| 18 | The skin is almost transparent. [F]<br>By about week 20, the eyebrows, eyelashes and nails have formed. [F] | Heartburn can happen, as digestion slows down. [S]<br>Some people leak a little urine when they cough or sneeze. [S] | When is my anatomy scan, and what does it look at? | By about week 20: about 6 inches (15 cm); "That is about as long as a banknote." [F] | ☐ |
+| 19 | By about week 20, hearing and swallowing are possible. [F]<br>Movement becomes more active. [F] | A slight fluttering may be the first movement you feel. [F]<br>Back pain and other aches are common in the second trimester. [F] | What can I do for back or pelvic pain? | By about week 20: about 6 inches (15 cm); "That is about as long as a banknote." [F] | ☐ |
+| 20 | Hearing and swallowing are now possible. [F]<br>Fine, downy hair (lanugo) and a waxy coating (vernix) cover the skin. [F] | You may begin to feel movement around now, perhaps as a slight fluttering. [F]<br>Heartburn can happen, as digestion slows down. [S] | Were all parts of the anatomy scan seen clearly, or is a repeat needed? | At about week 20: about 6 inches (15 cm); "That is about as long as a banknote." [F] | ☐ |
+| 21 | Movement is more active. [F]<br>The eyebrows, eyelashes and nails have formed. [F] | Movement may be felt as a slight fluttering. [F]<br>Mild swelling of the ankles, hands or face can happen; if it is sudden or extreme, call your midwife or doctor. [F] | How much swelling is expected, and what kind should I report? | By about week 24: about 12 inches (30 cm); "That is about as long as a school ruler." [F] | ☐ |
+| 22 | Fine, downy hair and a waxy coating protect the skin forming underneath. [F]<br>By about week 24, taste buds form on the tongue. [F] | Movement is usually felt before the second trimester ends. [F]<br>Constipation is common in pregnancy. [S] | What should I know about the signs of early labour? | By about week 24: about 12 inches (30 cm); "That is about as long as a school ruler." [F] | ☐ |
+| 23 | By about week 24, the bone marrow begins to make blood cells. [F]<br>By about week 24, fingerprints and footprints have formed. [N] | Back pain and other aches are common in the second trimester. [F]<br>Some people leak a little urine when they cough or sneeze. [S] | How do I tell practice tightenings from labour? | By about week 24: about 12 inches (30 cm); "That is about as long as a school ruler." [F] | ☐ |
+| 24 | Fat is being stored. [F]<br>The lungs are formed but do not work yet. [F] | Heartburn can happen, as digestion slows down. [S]<br>Swollen veins in the rectum (haemorrhoids) can appear in pregnancy. [S] | When is my glucose screening, and how should I prepare? | At about week 24: about 12 inches (30 cm); "That is about as long as a school ruler." [F] | ☐ |
+| 25 | The bone marrow is making blood cells. [F]<br>There are regular times of sleeping and waking. [N] | Mild swelling of the ankles, hands or face can happen; if it is sudden or extreme, call your midwife or doctor. [F]<br>Nosebleeds and a stuffy nose are common in pregnancy. [S] | Which heartburn remedies are safe for me? | By about week 32: about 15 to 17 inches (38 to 43 cm); "That is about as long as a sofa cushion." [F] | ☐ |
+| 26 | The hand and startle reflexes have developed. [F]<br>Real hair is growing on the head. [F] | Leg cramps can happen, usually at night. [S]<br>Constipation is common in pregnancy. [S] | What does my blood pressure look like so far? | By about week 32: about 15 to 17 inches (38 to 43 cm); "That is about as long as a sofa cushion." [F] | ☐ |
+| 27 | By about week 28, the eyelids can open. [F]<br>There are regular times of sleeping and waking. [N] | Veins in the legs can become larger (varicose veins). [S]<br>Heartburn can happen, as digestion slows down. [S] | Which vaccines are due in the third trimester? | By about week 32: about 15 to 17 inches (38 to 43 cm); "That is about as long as a sofa cushion." [F] | ☐ |
+| 28 | The eyelids can open from about now. [F]<br>Fat is being stored. [F] | From week 28, get to know the usual movement; if it slows down or stops, call your midwife or doctor straight away. [P]<br>Back pain and other aches are common in the second trimester. [F] | What should I do, and whom do I call, if the movements change? | By about week 32: about 15 to 17 inches (38 to 43 cm); "That is about as long as a sofa cushion." [F] | ☐ |
+| 29 | By about week 32, the eyes sense changes in light. [F]<br>By about week 32, minerals such as iron and calcium begin to be stored. [F] | Heartburn is common in the third trimester. [F]<br>Trouble sleeping is common in the third trimester. [F] | How often will my visits be from here? | By about week 32: about 15 to 17 inches (38 to 43 cm); "That is about as long as a sofa cushion." [F] | ☐ |
+| 30 | By about week 32, the eyes can open and close. [N]<br>By about week 32, practice breathing movements occur. [F] | Shortness of breath is common in the later weeks, as the baby takes up more room. [F]<br>Constipation is common in pregnancy. [S] | Is my iron level where you want it? | By about week 32: about 15 to 17 inches (38 to 43 cm); "That is about as long as a sofa cushion." [F] | ☐ |
+| 31 | Weight gain is quick in these weeks. [F]<br>By about week 32, the bones are formed but still soft. [F] | If movement slows down or stops, call your midwife or doctor straight away. [P]<br>Some people leak a little urine when they cough or sneeze. [S] | Would pelvic floor exercises help me, and how do I do them? | By about week 32: about 15 to 17 inches (38 to 43 cm); "That is about as long as a sofa cushion." [F] | ☐ |
+| 32 | The bones are formed but still soft. [F]<br>Practice breathing movements occur, but the lungs are not fully formed. [F] | Swelling may be more noticeable as birth gets closer; if it is sudden, call your midwife or doctor. [S]<br>Tiredness often returns in the third trimester. [S] | What are my options for where and how to give birth? | At about week 32: about 15 to 17 inches (38 to 43 cm); "That is about as long as a sofa cushion." [F] | ☐ |
+| 33 | The eyes sense changes in light. [F]<br>Weight gain is quick in these weeks. [F] | If movement slows down or stops, call your midwife or doctor straight away. [P]<br>Heartburn is common in the third trimester. [F] | Which kinds of swelling or headache should I report straight away? | By about week 36: about 16 to 19 inches (41 to 48 cm); "That is about as long as a computer keyboard." [F] | ☐ |
+| 34 | Iron and calcium are being stored. [F]<br>The fine, downy hair begins to fall off. [F] | Back pain can carry on into the third trimester. [F]<br>Swollen veins in the rectum (haemorrhoids) can appear in pregnancy. [S] | What pain relief choices will I have in labour? | By about week 36: about 16 to 19 inches (41 to 48 cm); "That is about as long as a computer keyboard." [F] | ☐ |
+| 35 | By about week 36, body fat has increased. [F]<br>The fine, downy hair has begun to fall off. [F] | Shortness of breath is common in the later weeks, as the baby takes up more room. [F]<br>Tiredness often returns in the third trimester. [S] | When should I come in or call once contractions start? | By about week 36: about 16 to 19 inches (41 to 48 cm); "That is about as long as a computer keyboard." [F] | ☐ |
+| 36 | Body fat is increasing. [F]<br>The waxy coating on the skin gets thicker. [F] | Needing to pass urine even more often is common in the later weeks. [F]<br>If movement slows down or stops, call your midwife or doctor straight away. [P] | Which way is the baby lying, and does it matter yet? | At about week 36: about 16 to 19 inches (41 to 48 cm); "That is about as long as a computer keyboard." [F] | ☐ |
+| 37 | Weeks 37 and 38 are called early term. [N]<br>The baby may turn head down as the due date gets closer. [F] | Heartburn is common in the third trimester. [F]<br>If movement slows down or stops, call your midwife or doctor straight away. [P] | What are the signs that my waters have broken? | At birth: 19 to 21 inches (48 to 53 cm); "That is about as long as a bed pillow's short side." [F] | ☐ |
+| 38 | The lungs, brain and liver are still finishing their development. [N]<br>Full term begins at 39 weeks. [F] | Tiredness often returns in the third trimester. [S]<br>Needing to pass urine even more often is common in the later weeks. [F] | What happens if I go past my due date? | At birth: 19 to 21 inches (48 to 53 cm); "That is about as long as a bed pillow's short side." [F] | ☐ |
+| 39 | From 39 weeks a pregnancy is called full term. [F]<br>The organs are ready to work on their own. [F] | Swelling may be more noticeable as birth gets closer; if it is sudden, call your midwife or doctor. [S]<br>If movement slows down or stops, call your midwife or doctor straight away. [P] | Who should I call, at any hour, when I think labour has started? | At birth: 19 to 21 inches (48 to 53 cm); "That is about as long as a bed pillow's short side." [F] | ☐ |
+| 40 | Pregnancy lasts about 40 weeks, counted from the first day of the last period. [F]<br>Most babies are head down for birth. [F] | If movement slows down or stops, call your midwife or doctor straight away. [P]<br>Tiredness often returns in the third trimester. [S] | What is the plan if labour has not started in the next week? | At birth: 19 to 21 inches (48 to 53 cm); "That is about as long as a bed pillow's short side." [F] | ☐ |
+| 41 | Week 41 is called late term, and 42 weeks or more is called post term. [N]<br>Starting labour (induction) is often considered when a pregnancy goes past its due date. [L] | If movement slows down or stops, call your midwife or doctor straight away. [P]<br>Tiredness often returns in the third trimester. [S] | What monitoring do you suggest now, and when would you offer induction? | At birth: 19 to 21 inches (48 to 53 cm); "That is about as long as a bed pillow's short side."; weight At birth: 6 pounds 2 ounces to 9 pounds 2 ounces (2.8 to 4.1 kg) [F] | ☐ |
+
+### Lengths: week, figure shown, source sentence (2026-12-28)
+
+All from page F, "Stages of pregnancy", Office on Women's Health, read 2026-12-28. The comparisons are Solia Health's own; the size of each object is ours and a unit test holds it to the figure.
+
+| Weeks on the card | Figure shown | Heading on page F | Sentence on page F | Our comparison (object's size) | OK? |
+|---|---|---|---|---|---|
+| 4, 5 | one twenty-fifth of an inch (1 mm) | At four to five weeks | "Your baby is now an embryo and one-twenty-fifth inch long." | none | ☐ |
+| 6, 7 (By); 8 (At) | nearly 1 inch (2.5 cm) | At eight weeks | "Your baby is nearly 1 inch long and weighs less than one-eighth ounce." | a postage stamp (2.5 cm) | ☐ |
+| 9 to 11 (By); 12 (At) | about 3 inches (8 cm) | At 12 weeks | "Now, at about 3 inches long, your baby weighs almost an ounce." | a lipstick tube (7.5 cm) | ☐ |
+| 13 to 15 (By); 16 (At) | about 4 to 5 inches (10 to 13 cm) | At 16 weeks | "Your baby reaches a length of about 4 to 5 inches and weighs almost 3 ounces." | a pocket comb (12 cm) | ☐ |
+| 17 to 19 (By); 20 (At) | about 6 inches (15 cm) | At 20 weeks | "Now halfway through your pregnancy, your baby is about 6 inches long and weighs about 9 ounces." | a banknote (15.5 cm) | ☐ |
+| 21 to 23 (By); 24 (At) | about 12 inches (30 cm) | At 24 weeks | "Now at about 12 inches long, your baby weighs about 1½ pounds." | a school ruler (30 cm) | ☐ |
+| 25 to 31 (By); 32 (At) | about 15 to 17 inches (38 to 43 cm) | At 32 weeks | "Now, your baby is about 15 to 17 inches long and weighs about 4 to 4½ pounds." | a sofa cushion (40 cm) | ☐ |
+| 33 to 35 (By); 36 (At) | about 16 to 19 inches (41 to 48 cm) | At 36 weeks | "Your baby is about 16 to 19 inches long and weighs about 6 to 6½ pounds." | a computer keyboard (44 cm) | ☐ |
+| 37 to 42 | 19 to 21 inches (48 to 53 cm) | Weeks 37–40 | "At birth, your baby may weigh somewhere between 6 pounds 2 ounces and 9 pounds 2 ounces and be 19 to 21 inches long." | a bed pillow's short side (50 cm) | ☐ |
+| 41, 42 (weight) | 6 pounds 2 ounces to 9 pounds 2 ounces (2.8 to 4.1 kg) | Weeks 37–40 | "At birth, your baby may weigh somewhere between 6 pounds 2 ounces and 9 pounds 2 ounces and be 19 to 21 inches long." | none | ☐ |
+
+**Removed on 2026-12-28:**
+- The separate typical length on each week from 4 to 40, and the weight range on week 41, all taken from the NHS week-by-week guide.
+- "head to bottom" and "head to heel" beside the length, and the sentence in "About this note" about the jump at week 20.
+- The Open Government Licence sentence and link on this card.
+- The comparisons that belonged to the removed lengths: a pinhead; the lead of a pencil, across; a small bead; a shirt button; a small coin; a paperclip; a tea light candle; a house key; a bank card, end to end; a bar of soap; a teaspoon; a ballpoint pen; a tablet computer's long side; a dinner plate; a sheet of writing paper, top to bottom; a wooden spoon; a shoebox; a violin's body; a laptop, side to side; a large chopping board; a bowling pin; a coat hanger; a place mat's long side; a tabloid newspaper page, top to bottom; a rolling pin with its handles; a small backpack; a large pizza box, side to side; a soprano ukulele; a small cabin bag.
+
+**Kept, now beside a figure they are true of:** a postage stamp; a lipstick tube; a pocket comb; a banknote; a school ruler; a sofa cushion; a computer keyboard; a bed pillow's short side.
+
+**For the clinician:** page F's lengths and the WHO weights come from different sources and are shown on the same card. In weeks 37 to 40 the length is the one at birth, while the weight is the WHO estimate for that week.
+
+### What changed in these lines on 2026-12-28
+
+109 different lines before: 16 kept word for word, 26 reworded with the same fact, 34 changed in substance, 33 removed. There are 111 different lines now. The questions to ask and the WHO weights did not change. The lengths and comparisons changed later the same day (table above).
+
+**Removed: none of the pages used states it.**
+
+| Week | Removed line |
+|---|---|
+| 0 to 3 | In weeks 1 and 2, pregnancy has not yet begun. |
+| 4 | It is early: a heartbeat usually cannot be heard or seen on a scan until at least week 6 or 7. |
+| 5 | The digestive tract starts to form. |
+| 6 | Some people feel short of breath at times in early pregnancy. |
+| 7 | Tissue grows that will become the spine and other bones. |
+| 8 | The lungs start to form. |
+| 9, 12, 16 | There may be more vaginal discharge in pregnancy. |
+| 10 | Facial features become more distinct. |
+| 11 | The face is well formed. |
+| 13 | The limbs are long and thin. |
+| 13 | The liver is making red blood cells. |
+| 13 | The need to pass urine so often may lessen as the uterus rises. |
+| 14 | Tooth buds for the baby teeth appear. |
+| 16 | Movements such as stretching begin. |
+| 18 | The liver and pancreas produce secretions. |
+| 20 | Movement and floating around continue. |
+| 22 | Activity increases as the muscles develop. |
+| 23, 24 | The lower airways of the lungs develop. |
+| 26 | All parts of the eyes are developed. |
+| 27 | The brain grows rapidly. |
+| 27, 30 | The nervous system can control some body functions. |
+| 28 | The lungs begin to make surfactant, which helps the air sacs fill with air after birth. |
+| 28 | There are periods of activity and periods of quiet. |
+| 29 | The brain keeps growing rapidly. |
+| 29 | Movements are mostly rolling and squirming, with a few strong kicks. |
+| 36 | The heart and blood vessels are complete. |
+| 36 | Muscles and bones are fully developed. |
+| 37 | The skin is less wrinkled as fat forms under it. |
+| 38 | Head hair is coarser and thicker. |
+| 39 | Fingernails may reach past the fingertips. |
+| 39 | Small breast buds are present in both sexes. |
+| 40 | Birth could happen any day now. |
+| 40 | It has been 38 weeks since conception. |
+
+**Changed in substance.**
+
+| Week | Old line | New line |
+|---|---|---|
+| 0 to 3 | Pregnancy is counted from the first day of the last period, so the first two weeks come before conception. | Pregnancy is counted from the first day of the last period, so the count starts before conception. |
+| 0 to 3 | Around week 3 a fertilised egg divides into a ball of cells as it travels toward the uterus. | Once an egg is fertilised, it travels through the fallopian tube to the uterus. (week number and cell division dropped) |
+| 4 | An inner group of cells will become the embryo, and an outer group the membranes that nourish and protect it. | That cluster of cells will later form the fetus and the placenta. |
+| 6 | The heart beats at a regular rhythm. | By about week 8, the heart beats with a regular rhythm. (was stated for week 6) |
+| 7 | The eyes and ears begin to form. | By about week 8, the eyelids have formed. (ears dropped) |
+| 8 | Hands and feet begin to form. | The arms and legs are growing longer, and fingers and toes have begun to form. |
+| 9 | Elbows develop and toes can be seen. | By about week 8, fingers and toes have begun to form. (elbows dropped; now on week 7) |
+| 10 | From the end of this week the embryo is called a fetus. | From the end of week 8 the embryo is called a fetus. (was week 10) |
+| 11, 25 | Nosebleeds or bleeding gums can happen in pregnancy. | Nosebleeds and a stuffy nose are common in pregnancy. (gums stay on week 14) |
+| 12 | Nails appear on the fingers and toes. | By about week 20, the eyebrows, eyelashes and nails have formed. (was week 12) |
+| 13 | Most people feel tired in the first few months, then again toward the end. | Nausea and tiredness often ease in the second trimester. |
+| 14 | The head is large, about half of the total size. | Growth of the head has slowed, and the body is much longer. ("half of the total size" dropped) |
+| 15 | The bones become harder. | By about week 16, muscle and bone are forming a more complete skeleton. ("harder" dropped) |
+| 17 | Fine hair called lanugo grows on the head. | Fine, downy hair (lanugo) and a waxy coating (vernix) cover the skin. (was week 17, now week 20) |
+| 17 | Bones keep getting harder. | Muscle and bone keep forming a more complete skeleton. ("harder" dropped) |
+| 17, 21, 25 | Swelling in the legs is common in pregnancy. | Mild swelling of the ankles, hands or face can happen; if it is sudden or extreme, call your midwife or doctor. (call line added) |
+| 20 | First movements are often felt as a fluttering in weeks 19 to 21. | You may begin to feel movement around now, perhaps as a slight fluttering. (week range dropped) |
+| 22 | Movement can be felt. | Movement is usually felt before the second trimester ends. |
+| 23 | The bone marrow begins to make blood cells. | By about week 24, the bone marrow begins to make blood cells. (week moved from 23 to about 24) |
+| 26 | Air sacs form in the lungs, which are still not ready to work outside the womb. | The lungs are formed but do not work yet. (air sacs dropped) |
+| 26 | Loud noises may be followed by a startle. | The hand and startle reflexes have developed. (loud noise dropped) |
+| 29 | The breathing system is still immature. | By about week 32, practice breathing movements occur. / Practice breathing movements occur, but the lungs are not fully formed. |
+| 29, 33, 37 | Heartburn and low back pain are common in the third trimester. | Heartburn is common in the third trimester. (back pain now its own line on week 34) |
+| 31, 37, 39, 40, 41 | Movement is usually still felt often through the day; if it suddenly seems less, call your midwife or doctor. | If movement slows down or stops, call your midwife or doctor straight away. ("still felt often through the day" dropped; urgency raised to match the kick counter) |
+| 32, 33 | A lot of fat is being gained. | Weight gain is quick in these weeks. ("fat" dropped) |
+| 32, 36, 39 | Swelling in the legs may increase as birth gets closer. | Swelling may be more noticeable as birth gets closer; if it is sudden, call your midwife or doctor. (call line added) |
+| 33 | The pattern of movement can feel different from earlier on; if it suddenly seems less, call your midwife or doctor. | If movement slows down or stops, call your midwife or doctor straight away. ("can feel different" dropped) |
+| 34 | Iron, calcium and phosphorus begin to be stored. | Iron and calcium are being stored. (phosphorus dropped) |
+| 35 | Weight keeps rising, while length changes little from here. | By about week 36, body fat has increased. (statement about length dropped) |
+| 35 | Sleeping patterns are definite. | There are regular times of sleeping and waking. (was week 35, now weeks 25 and 27) |
+| 36 | As the baby moves down into the pelvis, the need to pass urine becomes much more frequent. | Needing to pass urine even more often is common in the later weeks. (baby moving down dropped) |
+| 37, 41 | A normal pregnancy lasts anywhere from 37 to 42 weeks. | Weeks 37 and 38 are called early term. / Week 41 is called late term, and 42 weeks or more is called post term. |
+| 38 | The fine body hair is gone except on the upper arms and shoulders. | The fine, downy hair begins to fall off. (where it remains dropped; now from week 34) |
+| 41 | Extra tests to check on the baby may be done when a pregnancy goes past 40 weeks. | Starting labour (induction) is often considered when a pregnancy goes past its due date. (extra tests dropped here; the care roadmap still lists them) |
+
+**Reworded, same fact.**
+
+| Week | Old line | New line |
+|---|---|---|
+| 4 | The ball of cells settles into the lining of the uterus. | Early on, the fertilised egg settles into the wall of the uterus. |
+| 5 | The brain, spinal cord and heart begin to develop. | The brain and spinal cord have begun to form. / The heart begins to form, and arm and leg buds appear. |
+| 6 | Arm and leg buds start to grow. | Arm and leg buds have appeared. |
+| 6 | Morning sickness is something to raise at an early visit; a lot of nausea and vomiting is a reason to call. | Morning sickness is common early on; if nausea or vomiting is severe or constant, call your midwife or doctor. |
+| 9 | All of the essential organs have begun to grow. | All the major organs and outer body structures have begun to form. |
+| 9, 12, 15, 18, 20, 24, 27 | Heartburn can happen, as food stays longer in the stomach. | Heartburn can happen, as digestion slows down. |
+| 14 | Gums may bleed more easily. | Gums may swell and bleed more easily. |
+| 16 | Sucking motions begin. | The mouth makes sucking motions. |
+| 16, 19, 23 | Back pain and other aches are common topics at second-trimester visits. | Back pain and other aches are common in the second trimester. |
+| 19, 20 | Hearing develops in weeks 19 to 21. | By about week 20, hearing and swallowing are possible. / Hearing and swallowing are now possible. |
+| 19 | A fluttering low in the abdomen may be the first movements you feel. | A slight fluttering may be the first movement you feel. |
+| 21 | Swallowing is possible by about the end of this week. | By about week 20, hearing and swallowing are possible. |
+| 21 | Movement may be felt as a fluttering low in the abdomen. | Movement may be felt as a slight fluttering. |
+| 22 | Eyebrows and lashes appear. | The eyebrows, eyelashes and nails have formed. |
+| 24 | Fat begins to be stored. | Fat is being stored. |
+| 28, 30 | The eyelids can open and close. | The eyelids can open from about now. / By about week 32, the eyes can open and close. |
+| 28, 32 | Tiredness often increases in the third trimester. | Tiredness often returns in the third trimester. |
+| 30 | Shortness of breath can return in the later weeks. | Shortness of breath is common in the later weeks, as the baby takes up more room. |
+| 31, 34 | Growth is quick in these weeks. | Weight gain is quick in these weeks. |
+| 31 | The bones are fully developed but still soft. | The bones are formed but still soft. |
+| 32 | Rhythmic breathing occurs, but the lungs are not fully mature. | Practice breathing movements occur, but the lungs are not fully formed. |
+| 33 | Rhythmic breathing occurs. | By about week 32, practice breathing movements occur. |
+| 34 | Low back pain is common in the third trimester. | Back pain can carry on into the third trimester. |
+| 35 | Shortness of breath is common in the later weeks, as the uterus takes up more room. | Shortness of breath is common in the later weeks, as the baby takes up more room. |
+| 35, 38, 40, 41 | Most people feel tired again toward the end. | Tiredness often returns in the third trimester. |
+| 38 | Passing urine often, a little at a time, is common close to birth. | Needing to pass urine even more often is common in the later weeks. |
+
+**Where the pages differ, for the clinician:**
+1. An embryo is called a fetus at the end of week 8 (page F); the earlier text said the end of week 10.
+2. A regular heart rhythm is given at 8 weeks (page F); the earlier text said weeks 6 to 7.
+3. The bones are "fully formed, but still soft" at 32 weeks (page F) or "almost fully formed" (page N); the card says "formed but still soft".
+4. The eyes open at about week 28 on page F and are listed as opening and closing at 32 weeks on both pages.
 
 ### Typical weight: WHO chart, US cross-check (2026-12-24)
 
@@ -1504,104 +1680,106 @@ Owner request 2026-12-24: add US data and weights. What was read that day, and w
 - **Shown on the card (weeks 14 to 34 and 38 to 40):** the estimated fetal weight from Table 11 ("Growth chart for estimated fetal weight regardless of fetal sex") of Kiserud T, Piaggio G, Carroli G, Widmer M, Carvalho J, Neerup Jensen L, et al. (2017) The World Health Organization Fetal Growth Charts: A Multinational Longitudinal Study of Ultrasound Biometric Measurements and Estimated Fetal Weight. PLoS Med 14(1): e1002220, https://doi.org/10.1371/journal.pmed.1002220 (read at https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002220). Open access under the Creative Commons Attribution License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The table covers weeks 14 to 40. Its two published corrections (PLoS Med 14(3): e1002284 and 18(1): e1003526) concern Fig 1 and Tables 12 and 13, not Table 11. The study followed 1,387 low-risk pregnancies in ten countries (none of them the United States), so it is an international chart, not a US one.
 - **How it is shown:** the 50th percentile as "about N g", the 10th and 90th as "Most are between …", with ounces and pounds added by Solia Health. The word "percentile" is not used, and nothing about small or large for dates.
 - **US data, cross-check only:** Buck Louis GM, Grewal J, Albert PS, et al. Racial/ethnic standards for fetal growth: the NICHD Fetal Growth Studies. Am J Obstet Gynecol 2015;213(4):449.e1-449.e41, read as the author manuscript at https://pmc.ncbi.nlm.nih.gov/articles/PMC4584427/ (NIH public access; not an open licence, so no figure from it is reused in the app). It gives estimated fetal weight only as four separate standards by race and ethnicity, so nothing from it is shown; the column below is the lowest and highest of the four 50th percentiles for that week.
-- **One weight per card:** the WHO chart on weeks 14 to 34 and 38 to 40. None on weeks 35 to 37, where the week note above the card already states MedlinePlus's "about 5½ pounds (2.5 kilograms)" (the WHO chart's middle figures there are 2,527 g, 2,745 g and 2,966 g; at week 37 that is more than 15% above the note's figure, flagged below). Week 41 keeps the guide's "about 3 to 4 kg", which the chart does not reach. Weeks 4 to 13 show no weight: the chart starts at week 14.
+- **One weight per card:** the WHO chart on weeks 14 to 34 and 38 to 40. None on weeks 35 to 37, where the week note above the card already states the Office on Women's Health's 6 to 6½ pounds (2.7 to 2.9 kilograms) at about 36 weeks (the WHO chart's middle figures there are 2,527 g, 2,745 g and 2,966 g, all within 15% of the note's range). Week 41, which the chart does not reach, shows page F's range at birth (changed 2026-12-28). Weeks 4 to 13 show no weight: the chart starts at week 14.
 - **Week counting:** the chart's "gestational age (weeks)" row is shown on the card for the same numbered week ("Week 22" is 22 weeks and 0 to 6 days). The paper does not say on the page read whether a row means exact or completed weeks; a clinician should confirm the row-to-week match.
 - **Not from UpToDate or JAMA:** nothing in the app is taken from either. The last column is for the clinician to tick after checking a week against UpToDate by hand.
 
 Questions for the clinician:
 1. Is an international (WHO) estimated-weight chart acceptable for a mostly US audience, given the US study publishes only race-specific standards?
 2. Is "Most are between …" (the 10th to 90th) a fair, calm way to show the spread? Would you rather the card showed the middle figure only?
-3. Should weeks 35 to 37 show the chart's weight and the older week note lose its "about 2.5 kilograms" (which needs the note reworded)?
+3. Should weeks 35 to 37 show the chart's weight and the week note lose its weight at about 36 weeks (which needs the note reworded)?
 4. Does the chart's week row match how the card numbers weeks?
 
 Fixed wording on the card (new):
 - An estimate worked out from ultrasound measurements, not a weight on a scale.
 - How growth is going is for your care team to read, from their own measurements over time.
 - Weight: WHO Fetal Growth Charts, Kiserud and others, PLOS Medicine 2017, CC BY 4.0.
-- Typical figures for this week, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count.
+- Typical figures, not a measurement of your pregnancy. Babies vary, and your care team's measurements are the ones that count.
 - The weight shown on weeks 14 to 34 and 38 to 40 is the middle estimated fetal weight for that week, with the range most fall in, from Table 11 of: Kiserud T, Piaggio G, Carroli G, Widmer M, Carvalho J, Neerup Jensen L, et al. (2017) The World Health Organization Fetal Growth Charts: A Multinational Longitudinal Study of Ultrasound Biometric Measurements and Estimated Fetal Weight. PLoS Med 14(1): e1002220. It is an open access article under the Creative Commons Attribution License (CC BY 4.0). Solia Health added the ounces and pounds and wrote the wording; the authors and the World Health Organization have not reviewed or endorsed this app. The study followed pregnancies in ten countries, so the figures are international, not from any one country.
 - Most are between {10th} and {90th} ({ounces and pounds}).
 
-A flag marks a week where the US range's nearest end is more than 15% from the WHO middle figure, or (weeks 35 to 37) where the week note's 2.5 kg is.
+A flag marks a week where the US range's nearest end is more than 15% from the WHO middle figure, or (weeks 35 to 37) where the week note's nearest end is.
 
-| Week | Length shown (UK guide) | WHO weight shown | WHO range shown | US (NICHD) 50th, lowest to highest of four standards | Flag | Checked against UpToDate (clinician) |
+| Week | Length shown (page F) | WHO weight shown | WHO range shown | US (NICHD) 50th, lowest to highest of four standards | Flag | Checked against UpToDate (clinician) |
 |---|---|---|---|---|---|---|
-| 4 | about 2 mm (0.08 in) | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 5 | about 2 mm (0.08 in) | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 6 | about 6 mm (0.2 in) | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 7 | about 1 cm (0.4 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 8 | about 1.6 cm (0.6 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 9 | about 2.2 cm (0.9 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 10 | about 3 cm (1.2 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 11 | about 4.1 cm (1.6 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 12 | about 5.4 cm (2.1 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 13 | about 7.4 cm (2.9 in), head to bottom | none |  | not read (chart shown starts at week 14) |  | ☐ |
-| 14 | about 8.5 cm (3.3 in), head to bottom | about 90 g (3.2 oz) | Most are between 78 g and 104 g (2.8 oz and 3.7 oz). | 83 to 89 g |  | ☐ |
-| 15 | about 10.1 cm (4 in), head to bottom | about 114 g (4 oz) | Most are between 99 g and 132 g (3.5 oz and 4.7 oz). | 108 to 114 g |  | ☐ |
-| 16 | about 11.6 cm (4.6 in), head to bottom | about 144 g (5.1 oz) | Most are between 124 g and 166 g (4.4 oz and 5.9 oz). | 138 to 144 g |  | ☐ |
-| 17 | about 12 cm (4.7 in), head to bottom | about 179 g (6.3 oz) | Most are between 155 g and 207 g (5.5 oz and 7.3 oz). | 173 to 180 g |  | ☐ |
-| 18 | about 14.2 cm (5.6 in), head to bottom | about 222 g (7.8 oz) | Most are between 192 g and 255 g (6.8 oz and 9 oz). | 215 to 222 g |  | ☐ |
-| 19 | about 15.3 cm (6 in), head to bottom | about 272 g (9.6 oz) | Most are between 235 g and 313 g (8.3 oz and 11 oz). | 264 to 273 g |  | ☐ |
-| 20 | about 25.6 cm (10.1 in), head to heel | about 330 g (12 oz) | Most are between 286 g and 380 g (10 oz and 13 oz). | 320 to 332 g |  | ☐ |
-| 21 | about 26.7 cm (10.5 in), head to heel | about 398 g (14 oz) | Most are between 345 g and 458 g (12 oz and 1 lb). | 385 to 401 g |  | ☐ |
-| 22 | about 27.8 cm (10.9 in), head to heel | about 476 g (1 lb 1 oz) | Most are between 412 g and 548 g (15 oz and 1 lb 3 oz). | 458 to 479 g |  | ☐ |
-| 23 | about 28.9 cm (11.4 in), head to heel | about 565 g (1 lb 4 oz) | Most are between 489 g and 650 g (1 lb 1 oz and 1 lb 7 oz). | 541 to 569 g |  | ☐ |
-| 24 | about 30 cm (11.8 in), head to heel | about 665 g (1 lb 7 oz) | Most are between 576 g and 765 g (1 lb 4 oz and 1 lb 11 oz). | 634 to 671 g |  | ☐ |
-| 25 | about 34.6 cm (13.6 in), head to heel | about 778 g (1 lb 11 oz) | Most are between 673 g and 894 g (1 lb 8 oz and 2 lb). | 740 to 785 g |  | ☐ |
-| 26 | about 35.6 cm (14 in), head to heel | about 902 g (2 lb) | Most are between 780 g and 1,038 g (1 lb 12 oz and 2 lb 5 oz). | 859 to 911 g |  | ☐ |
-| 27 | about 36.6 cm (14.4 in), head to heel | about 1,039 g (2 lb 5 oz) | Most are between 898 g and 1,196 g (2 lb and 2 lb 10 oz). | 990 to 1,052 g |  | ☐ |
-| 28 | about 37.6 cm (14.8 in), head to heel | about 1,189 g (2 lb 10 oz) | Most are between 1,026 g and 1,368 g (2 lb 4 oz and 3 lb). | 1,136 to 1,205 g |  | ☐ |
-| 29 | about 38.6 cm (15.2 in), head to heel | about 1,350 g (3 lb) | Most are between 1,165 g and 1,554 g (2 lb 9 oz and 3 lb 7 oz). | 1,293 to 1,373 g |  | ☐ |
-| 30 | about 39.9 cm (15.7 in), head to heel | about 1,523 g (3 lb 6 oz) | Most are between 1,313 g and 1,753 g (2 lb 14 oz and 3 lb 14 oz). | 1,463 to 1,555 g |  | ☐ |
-| 31 | about 41.1 cm (16.2 in), head to heel | about 1,707 g (3 lb 12 oz) | Most are between 1,470 g and 1,964 g (3 lb 4 oz and 4 lb 5 oz). | 1,642 to 1,750 g |  | ☐ |
-| 32 | about 42.4 cm (16.7 in), head to heel | about 1,901 g (4 lb 3 oz) | Most are between 1,635 g and 2,187 g (3 lb 10 oz and 4 lb 13 oz). | 1,830 to 1,958 g |  | ☐ |
-| 33 | about 43.7 cm (17.2 in), head to heel | about 2,103 g (4 lb 10 oz) | Most are between 1,807 g and 2,419 g (4 lb and 5 lb 5 oz). | 2,026 to 2,178 g |  | ☐ |
-| 34 | about 45 cm (17.7 in), head to heel | about 2,312 g (5 lb 2 oz) | Most are between 1,985 g and 2,659 g (4 lb 6 oz and 5 lb 14 oz). | 2,229 to 2,404 g |  | ☐ |
-| 35 | about 46.2 cm (18.2 in), head to heel | not shown (chart: 2,527 g; week note says about 2.5 kg) | not shown (chart: 2,167 to 2,904 g) | 2,438 to 2,634 g |  | ☐ |
-| 36 | about 47.4 cm (18.7 in), head to heel | not shown (chart: 2,745 g; week note says about 2.5 kg) | not shown (chart: 2,352 to 3,153 g) | 2,653 to 2,862 g |  | ☐ |
-| 37 | about 48.6 cm (19.1 in), head to heel | not shown (chart: 2,966 g; week note says about 2.5 kg) | not shown (chart: 2,537 to 3,403 g) | 2,855 to 3,084 g | week note's 2.5 kg differs 16% | ☐ |
-| 38 | about 49.8 cm (19.6 in), head to heel | about 3,186 g (7 lb) | Most are between 2,723 g and 3,652 g (6 lb and 8 lb 1 oz). | 3,054 to 3,299 g |  | ☐ |
-| 39 | about 50.7 cm (20 in), head to heel | about 3,403 g (7 lb 8 oz) | Most are between 2,905 g and 3,897 g (6 lb 6 oz and 8 lb 9 oz). | 3,260 to 3,505 g |  | ☐ |
-| 40 | about 51.2 cm (20.2 in), head to heel | about 3,617 g (8 lb) | Most are between 3,084 g and 4,135 g (6 lb 13 oz and 9 lb 2 oz). | 3,434 to 3,702 g |  | ☐ |
-| 41 | none | about 3 to 4 kg (6.6 to 8.8 lb) (UK guide) |  | not read (chart shown starts at week 14) |  | ☐ |
+| 4 | At about weeks 4 to 5: one twenty-fifth of an inch (1 mm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 5 | At about weeks 4 to 5: one twenty-fifth of an inch (1 mm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 6 | By about week 8: nearly 1 inch (2.5 cm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 7 | By about week 8: nearly 1 inch (2.5 cm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 8 | At about week 8: nearly 1 inch (2.5 cm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 9 | By about week 12: about 3 inches (8 cm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 10 | By about week 12: about 3 inches (8 cm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 11 | By about week 12: about 3 inches (8 cm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 12 | At about week 12: about 3 inches (8 cm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 13 | By about week 16: about 4 to 5 inches (10 to 13 cm) | none |  | not read (chart shown starts at week 14) |  | ☐ |
+| 14 | By about week 16: about 4 to 5 inches (10 to 13 cm) | about 90 g (3.2 oz) | Most are between 78 g and 104 g (2.8 oz and 3.7 oz). | 83 to 89 g |  | ☐ |
+| 15 | By about week 16: about 4 to 5 inches (10 to 13 cm) | about 114 g (4 oz) | Most are between 99 g and 132 g (3.5 oz and 4.7 oz). | 108 to 114 g |  | ☐ |
+| 16 | At about week 16: about 4 to 5 inches (10 to 13 cm) | about 144 g (5.1 oz) | Most are between 124 g and 166 g (4.4 oz and 5.9 oz). | 138 to 144 g |  | ☐ |
+| 17 | By about week 20: about 6 inches (15 cm) | about 179 g (6.3 oz) | Most are between 155 g and 207 g (5.5 oz and 7.3 oz). | 173 to 180 g |  | ☐ |
+| 18 | By about week 20: about 6 inches (15 cm) | about 222 g (7.8 oz) | Most are between 192 g and 255 g (6.8 oz and 9 oz). | 215 to 222 g |  | ☐ |
+| 19 | By about week 20: about 6 inches (15 cm) | about 272 g (9.6 oz) | Most are between 235 g and 313 g (8.3 oz and 11 oz). | 264 to 273 g |  | ☐ |
+| 20 | At about week 20: about 6 inches (15 cm) | about 330 g (12 oz) | Most are between 286 g and 380 g (10 oz and 13 oz). | 320 to 332 g |  | ☐ |
+| 21 | By about week 24: about 12 inches (30 cm) | about 398 g (14 oz) | Most are between 345 g and 458 g (12 oz and 1 lb). | 385 to 401 g |  | ☐ |
+| 22 | By about week 24: about 12 inches (30 cm) | about 476 g (1 lb 1 oz) | Most are between 412 g and 548 g (15 oz and 1 lb 3 oz). | 458 to 479 g |  | ☐ |
+| 23 | By about week 24: about 12 inches (30 cm) | about 565 g (1 lb 4 oz) | Most are between 489 g and 650 g (1 lb 1 oz and 1 lb 7 oz). | 541 to 569 g |  | ☐ |
+| 24 | At about week 24: about 12 inches (30 cm) | about 665 g (1 lb 7 oz) | Most are between 576 g and 765 g (1 lb 4 oz and 1 lb 11 oz). | 634 to 671 g |  | ☐ |
+| 25 | By about week 32: about 15 to 17 inches (38 to 43 cm) | about 778 g (1 lb 11 oz) | Most are between 673 g and 894 g (1 lb 8 oz and 2 lb). | 740 to 785 g |  | ☐ |
+| 26 | By about week 32: about 15 to 17 inches (38 to 43 cm) | about 902 g (2 lb) | Most are between 780 g and 1,038 g (1 lb 12 oz and 2 lb 5 oz). | 859 to 911 g |  | ☐ |
+| 27 | By about week 32: about 15 to 17 inches (38 to 43 cm) | about 1,039 g (2 lb 5 oz) | Most are between 898 g and 1,196 g (2 lb and 2 lb 10 oz). | 990 to 1,052 g |  | ☐ |
+| 28 | By about week 32: about 15 to 17 inches (38 to 43 cm) | about 1,189 g (2 lb 10 oz) | Most are between 1,026 g and 1,368 g (2 lb 4 oz and 3 lb). | 1,136 to 1,205 g |  | ☐ |
+| 29 | By about week 32: about 15 to 17 inches (38 to 43 cm) | about 1,350 g (3 lb) | Most are between 1,165 g and 1,554 g (2 lb 9 oz and 3 lb 7 oz). | 1,293 to 1,373 g |  | ☐ |
+| 30 | By about week 32: about 15 to 17 inches (38 to 43 cm) | about 1,523 g (3 lb 6 oz) | Most are between 1,313 g and 1,753 g (2 lb 14 oz and 3 lb 14 oz). | 1,463 to 1,555 g |  | ☐ |
+| 31 | By about week 32: about 15 to 17 inches (38 to 43 cm) | about 1,707 g (3 lb 12 oz) | Most are between 1,470 g and 1,964 g (3 lb 4 oz and 4 lb 5 oz). | 1,642 to 1,750 g |  | ☐ |
+| 32 | At about week 32: about 15 to 17 inches (38 to 43 cm) | about 1,901 g (4 lb 3 oz) | Most are between 1,635 g and 2,187 g (3 lb 10 oz and 4 lb 13 oz). | 1,830 to 1,958 g |  | ☐ |
+| 33 | By about week 36: about 16 to 19 inches (41 to 48 cm) | about 2,103 g (4 lb 10 oz) | Most are between 1,807 g and 2,419 g (4 lb and 5 lb 5 oz). | 2,026 to 2,178 g |  | ☐ |
+| 34 | By about week 36: about 16 to 19 inches (41 to 48 cm) | about 2,312 g (5 lb 2 oz) | Most are between 1,985 g and 2,659 g (4 lb 6 oz and 5 lb 14 oz). | 2,229 to 2,404 g |  | ☐ |
+| 35 | By about week 36: about 16 to 19 inches (41 to 48 cm) | not shown (chart: 2,527 g; week note: 2.7 to 2.9 kg at about 36 weeks) | not shown (chart: 2,167 to 2,904 g) | 2,438 to 2,634 g |  | ☐ |
+| 36 | At about week 36: about 16 to 19 inches (41 to 48 cm) | not shown (chart: 2,745 g; week note: 2.7 to 2.9 kg at about 36 weeks) | not shown (chart: 2,352 to 3,153 g) | 2,653 to 2,862 g |  | ☐ |
+| 37 | At birth: 19 to 21 inches (48 to 53 cm) | not shown (chart: 2,966 g; week note: 2.7 to 2.9 kg at about 36 weeks) | not shown (chart: 2,537 to 3,403 g) | 2,855 to 3,084 g |  | ☐ |
+| 38 | At birth: 19 to 21 inches (48 to 53 cm) | about 3,186 g (7 lb) | Most are between 2,723 g and 3,652 g (6 lb and 8 lb 1 oz). | 3,054 to 3,299 g |  | ☐ |
+| 39 | At birth: 19 to 21 inches (48 to 53 cm) | about 3,403 g (7 lb 8 oz) | Most are between 2,905 g and 3,897 g (6 lb 6 oz and 8 lb 9 oz). | 3,260 to 3,505 g |  | ☐ |
+| 40 | At birth: 19 to 21 inches (48 to 53 cm) | about 3,617 g (8 lb) | Most are between 3,084 g and 4,135 g (6 lb 13 oz and 9 lb 2 oz). | 3,434 to 3,702 g |  | ☐ |
+| 41 | At birth: 19 to 21 inches (48 to 53 cm) | At birth: 6 pounds 2 ounces to 9 pounds 2 ounces (2.8 to 4.1 kg) (page F) |  | not read (chart shown starts at week 14) |  | ☐ |
 
 ## My pregnancy has ended (2026-12-24; src/lib/pregEnd.js, components/PregnancyEnd.jsx)
 
 Opened only by her, from You → Your profile, beside the due date, or on the stage questions. The app never asks how the
 pregnancy ended, so the same safety wording is shown after a loss, a birth or an abortion: please check that each line is
-right for all three. A source check is not a clinical sign-off. All pages read 2026-12-24.
+right for all three. A source check is not a clinical sign-off. All pages read 2026-12-24; the lines that rested on the two
+encyclopedia pages (then M1 and M2, no longer used) were checked again 2026-12-28 against U1, U2, U5, M3, W1 and W2. No wording
+in the app changed.
 
-- U1 www.nhs.uk/conditions/miscarriage/ · U2 www.nhs.uk/pregnancy/labour-and-birth/your-body/ · U3 www.nhs.uk/tests-and-treatments/abortion/risks/ · U4 the www.nhs.uk page on help for suicidal thoughts
-- M1 medlineplus.gov/ency/article/001488.htm · M2 medlineplus.gov/ency/patientinstructions/000658.htm · M3 medlineplus.gov/postpartumdepression.html and suicide.html
+- U1 www.nhs.uk/conditions/miscarriage/ · U2 www.nhs.uk/pregnancy/labour-and-birth/your-body/ · U3 www.nhs.uk/tests-and-treatments/abortion/risks/ · U4 the www.nhs.uk page on help for suicidal thoughts · U5 www.nhs.uk/tests-and-treatments/abortion/recovery/
+- M3 medlineplus.gov/postpartumdepression.html and suicide.html (health topic pages) · W1 womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-loss · W2 womenshealth.gov/pregnancy/childbirth-and-beyond/recovering-birth
 
 The wording is Solia's own. On screen the UK pages are credited only with the Open Government Licence sentence and its
 link; no health service is named and no endorsement is implied.
 
 | Care and support wording | Checked against | OK |
 |---|---|---|
-| Get medical help right away for very heavy bleeding, severe pain, chest pain, trouble breathing, or if you feel faint. | U1, U2, M1, M2 | ☐ |
+| Get medical help right away for very heavy bleeding, severe pain, chest pain, trouble breathing, or if you feel faint. | U1, U2, U3 | ☐ |
 | When to get medical help | Solia's wording | ☐ |
 | Call your local emergency number (911 in the US, 999 in the UK) if you have: | Solia's wording | ☐ |
 | Very heavy bleeding, such as soaking a pad soon after putting it on | U1, U3 (soaking a pad soon after putting it on) | ☐ |
 | Bleeding with severe tummy pain, or pain in your shoulder | U1 | ☐ |
-| Fainting, or feeling like you will | U1, U2, M2 | ☐ |
-| Chest pain or trouble breathing | U2, M2 | ☐ |
+| Fainting, or feeling like you will | U1, U2 | ☐ |
+| Chest pain or trouble breathing | U2 | ☐ |
 | Thoughts of harming yourself, and you're in danger now | U4 | ☐ |
 | Contact your doctor, midwife or clinic straight away if you have: | Solia's wording | ☐ |
-| A fever, or discharge that smells bad | M1, M2, U2 | ☐ |
-| Bleeding that gets heavier or doesn't stop | M1, M2 | ☐ |
-| Pain, swelling or redness in one leg | U2, M2 | ☐ |
-| A bad headache, changes in your vision, or vomiting | U2, M2 | ☐ |
-| Pain that doesn't ease, or that worries you | M2 | ☐ |
+| A fever, or discharge that smells bad | U5 (a temperature or unusual vaginal discharge as signs of infection), U2 (high temperature; an unpleasant smell). "Smells bad" is our plain wording for unusual discharge: please confirm | ☐ |
+| Bleeding that gets heavier or doesn't stop | U5 (bleeding that does not get better within a few days), U2 and W2 (bleeding should get lighter until it stops). "Gets heavier" follows from these but is not stated in those words: please confirm | ☐ |
+| Pain, swelling or redness in one leg | U2 | ☐ |
+| A bad headache, changes in your vision, or vomiting | U2 | ☐ |
+| Pain that doesn't ease, or that worries you | U5 (pain that does not get better within a few days, or any other concern) | ☐ |
 | In the UK you can also call 111 for urgent advice. | U4 | ☐ |
 | This is general information, not a diagnosis. Your care team knows you, so ask them about anything here. | Solia's wording | ☐ |
 | Someone to talk to | Solia's wording | ☐ |
-| Low feelings can follow the end of any pregnancy. If they don't ease, or get in the way of daily life, tell your care team. | M2, M3 | ☐ |
+| Low feelings can follow the end of any pregnancy. If they don't ease, or get in the way of daily life, tell your care team. | M3, U1, W1 | ☐ |
 | If you have had a loss | Solia's wording | ☐ |
 | These services support people after pregnancy or baby loss. | Solia's wording | ☐ |
 | Sources: MedlinePlus (U.S. National Library of Medicine), and public sector information. | Solia's wording | ☐ |
 | Contains public sector information licensed under the Open Government Licence v3.0. | Solia's wording | ☐ |
-| Predictions stay off until you log a new period. Bleeding in the first weeks may not be a period. If you log it, choose Spotting so it isn't counted as one. | U1 (bleeding up to 2 weeks; up to 8 weeks before a period), M1 (cycle usually back in 4 to 6 weeks) | ☐ |
+| Predictions stay off until you log a new period. Bleeding in the first weeks may not be a period. If you log it, choose Spotting so it isn't counted as one. | U1 (bleeding up to 2 weeks; up to 8 weeks before a period), U5 (bleeding can last several weeks), W2 (a period could return in 6 to 8 weeks after a birth) | ☐ |
 
 | Line | Number | Page it was copied from | OK |
 |---|---|---|---|
