@@ -539,7 +539,8 @@ Sources:
 - **owhCycle** — Office on Women's Health (HHS), Your menstrual cycle. https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle, updated December 4, 2026, read 2026-12-30.
 - **owhConceive** — Office on Women's Health (HHS), Trying to conceive. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive, updated September 26, 2025, read 2026-12-30.
 - **wilcox1995** — Wilcox AJ, Weinberg CR, Baird DD. Timing of sexual intercourse in relation to ovulation. New England Journal of Medicine, 1995.
-- **medlineOvTest** — MedlinePlus (NIH), Ovulation home test.
+- **medlineLh** — MedlinePlus (NIH), Luteinizing Hormone (LH) Levels Test. https://medlineplus.gov/lab-tests/luteinizing-hormone-lh-levels-test/, read 2026-12-30.
+- **medlineHomeTests** — MedlinePlus (NIH), At-Home Medical Tests. https://medlineplus.gov/lab-tests/at-home-medical-tests/, read 2026-12-30.
 - **su2017** — Su HW, et al. Detection of ovulation, a review of currently available methods. Bioengineering & Translational Medicine, 2017.
 - **acogPcos** — ACOG FAQ, Polycystic Ovary Syndrome (PCOS).
 - **owhPcos** — Office on Women's Health (HHS), Polycystic ovary syndrome. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome, updated December 7, 2026, read 2026-12-30.
@@ -547,7 +548,9 @@ Sources:
 - **nichdIrregular** — NICHD (NIH), What are menstrual irregularities? https://www.nichd.nih.gov/health/topics/menstruation/conditioninfo/irregularities, reviewed January 31, 2017, read 2026-12-30.
 - **acogMeno** — ACOG FAQ, The Menopause Years.
 - **niaMeno** — National Institute on Aging (NIH), What Is Menopause?.
-- **medlinePulse** — MedlinePlus (NIH), Pulse.
+- **medlineVitals** — MedlinePlus (NIH), Vital Signs. https://medlineplus.gov/vitalsigns.html, read 2026-12-30.
+- **medlineStress** — MedlinePlus (NIH), Stress. https://medlineplus.gov/stress.html, read 2026-12-30.
+- **shaffer2017** — Shaffer F, Ginsberg JP. An Overview of Heart Rate Variability Metrics and Norms. Frontiers in Public Health, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5624990/, read 2026-12-30 for what HRV is; cited, not copied.
 - **maijala2019** — Maijala A, et al. Nocturnal finger skin temperature in menstrual cycle tracking: ambulatory pilot study using a wearable Oura ring. BMC Women's Health, 2019.
 - **niddkCgm** — NIDDK (NIH), Continuous Glucose Monitoring.
 - **cdcGlucose** — CDC, Monitoring Your Blood Sugar.
@@ -574,9 +577,9 @@ Sources:
 ### learn.lh (“Ovulation tests (LH)”)
 - Ovulation tests check urine for luteinizing hormone (LH), which rises sharply a day or two before ovulation.
 - A positive test means the surge was found, so ovulation is likely soon. It doesn't confirm that ovulation happened.
-- Testing at about the same time each day, and following the kit's instructions, gives the clearest results.
-- Some conditions, such as PCOS, can cause positive tests without ovulation, so ask your clinician if results are confusing.
-- Sources: medlineOvTest, su2017
+- Follow your kit's instructions step by step, because small slips can change the result.
+- Some conditions, such as PCOS, can affect the result, so ask your clinician if yours are confusing.
+- Sources: medlineLh, medlineHomeTests, owhCycle, su2017
 - Status: Awaiting clinician sign-off
 
 ### learn.bbt (“Basal body temperature”)
@@ -617,7 +620,7 @@ Sources:
 - Watches and rings also read skin or wrist temperature at night, usually as a change from your own usual.
 - These readings shift with sleep, stress, illness, alcohol and the menstrual cycle, so they're most useful compared with your own past nights.
 - They can't diagnose a condition or confirm ovulation, and different devices measure in different ways.
-- Sources: medlinePulse, maijala2019
+- Sources: medlineVitals, medlineStress, shaffer2017, owhConceive, maijala2019
 - Status: Awaiting clinician sign-off
 
 ### learn.glucose (“Blood glucose, CGMs and time in range”)
@@ -658,7 +661,8 @@ re-check in this session: confirm at review. `shop.test.mjs` fails when a why li
 
 Sources:
 - **manders2015** — Manders M, et al. Timed intercourse for couples trying to conceive. Cochrane Database of Systematic Reviews, 2015.
-- **medlineOvTest** — MedlinePlus (NIH), Ovulation home test.
+- **medlineLh** — MedlinePlus (NIH), Luteinizing Hormone (LH) Levels Test. https://medlineplus.gov/lab-tests/luteinizing-hormone-lh-levels-test/, read 2026-12-30.
+- **owhCycle** — Office on Women's Health (HHS), Your menstrual cycle. https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle, updated December 4, 2026, read 2026-12-30.
 - **su2017** — Su HW, et al. Detection of ovulation, a review of currently available methods. Bioengineering & Translational Medicine, 2017.
 - **uspstfFolic** — US Preventive Services Task Force, Folic Acid Supplementation to Prevent Neural Tube Defects, 2023.
 - **cdcFolic** — CDC, Folic Acid.
@@ -667,7 +671,8 @@ Sources:
 - **fdaLingo** — FDA 510(k) clearance of Abbott's over-the-counter Lingo and Libre Rio systems, June 2024.
 - **niddkCgm** — NIDDK (NIH), Continuous Glucose Monitoring.
 - **maijala2019** — Maijala A, et al. Nocturnal finger skin temperature in menstrual cycle tracking (Oura ring). BMC Women's Health, 2019.
-- **medlinePulse** — MedlinePlus (NIH), Pulse.
+- **medlineVitals** — MedlinePlus (NIH), Vital Signs. https://medlineplus.gov/vitalsigns.html, read 2026-12-30.
+- **shaffer2017** — Shaffer F, Ginsberg JP. An Overview of Heart Rate Variability Metrics and Norms. Frontiers in Public Health, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5624990/, read 2026-12-30 for what HRV is; cited, not copied.
 - **jo2018** — Jo J, Lee SH. Heat therapy for primary dysmenorrhea: a systematic review and meta-analysis. Scientific Reports, 2018.
 - **noTrial** — No trial evidence; listed as a comfort item.
 - **nams2022** — The 2022 Hormone Therapy Position Statement of The North American Menopause Society. Menopause, 2022.
@@ -675,12 +680,12 @@ Sources:
 
 ### shop.easyhome-lh (Easy@Home, Ovulation (LH) test strips)
 - Finds the LH surge that usually comes a day or two before ovulation, to help time sex.
-- Label: Mixed evidence · "Mixed evidence on pregnancy rates". Sources: manders2015, medlineOvTest
+- Label: Mixed evidence · "Mixed evidence on pregnancy rates". Sources: manders2015, medlineLh, owhCycle
 - Status: Awaiting clinician sign-off
 
 ### shop.clearblue-ovulation (Clearblue, Digital Ovulation Test)
 - The same LH check with a digital readout instead of reading lines.
-- Label: Mixed evidence · "Mixed evidence on pregnancy rates". Sources: manders2015, medlineOvTest
+- Label: Mixed evidence · "Mixed evidence on pregnancy rates". Sources: manders2015, medlineLh, owhCycle
 - Status: Awaiting clinician sign-off
 
 ### shop.mira (Mira, Fertility hormone monitor)
@@ -735,22 +740,22 @@ Sources:
 
 ### shop.apple-watch (Apple, Apple Watch)
 - Recent models read wrist temperature at night, plus heart rate and sleep, through Apple Health.
-- Label: Mixed evidence · "Useful trends, not a diagnosis". Sources: medlinePulse
+- Label: Mixed evidence · "Useful trends, not a diagnosis". Sources: medlineVitals
 - Status: Awaiting clinician sign-off
 
 ### shop.garmin (Garmin, Garmin smartwatch)
 - Reads heart rate, HRV and sleep. Its app can share sleep and heart rate with Apple Health or Health Connect, which Solia Health reads on your phone. (2026-11-19: no longer names the Fitbit · Garmin · Whoop row, which shows only where the server has Terra set up.)
-- Label: Mixed evidence · "Useful trends, not a diagnosis". Sources: medlinePulse
+- Label: Mixed evidence · "Useful trends, not a diagnosis". Sources: medlineVitals, shaffer2017
 - Status: Awaiting clinician sign-off
 
 ### shop.fitbit (Fitbit, Fitbit tracker)
 - Reads heart rate, sleep and, on some models, skin temperature.
-- Label: Mixed evidence · "Useful trends, not a diagnosis". Sources: medlinePulse
+- Label: Mixed evidence · "Useful trends, not a diagnosis". Sources: medlineVitals
 - Status: Awaiting clinician sign-off
 
 ### shop.whoop (Whoop, Whoop strap)
 - A screenless strap that reads heart rate, HRV, skin temperature and sleep.
-- Label: Mixed evidence · "Useful trends, not a diagnosis". Sources: medlinePulse
+- Label: Mixed evidence · "Useful trends, not a diagnosis". Sources: medlineVitals, shaffer2017
 - Status: Awaiting clinician sign-off
 
 ### shop.heat-wrap (ThermaCare, Menstrual heat wraps)
@@ -3810,5 +3815,37 @@ Every other line of the setting keeps its wording; its support is in the table a
 - **Fertile window.** Learn says about five days before ovulation and the day of it (wilcox1995). The Office on Women's Health
   says the three days before and the day of it, and that sperm can live 3 to 5 days.
 - **Cycle length.** Learn keeps 21 to 35 days (NICHD, and owhConceive). The Office on Women's Health's cycle page says 24 to 38.
-- **Not changed, to check:** medlineOvTest ("Ovulation home test") and medlinePulse ("Pulse") look like titles from MedlinePlus's
-  licensed encyclopedia. They are citations only; no page was opened.
+- **Done later the same day:** the two MedlinePlus titles that looked like licensed encyclopedia articles were replaced; see the
+  next section.
+
+## Learn and Shop: two encyclopedia titles replaced (2026-12-30; src/lib/learn.js, src/lib/shop.js)
+
+Two sources, "Ovulation home test" and "Pulse", were titles of MedlinePlus encyclopedia articles, which belong to a private
+publisher. Neither article was opened. Every line that cited them was checked against the pages below, all read on 2026-12-30.
+The MedlinePlus pages are ones the National Library of Medicine writes (medical tests, health topic summaries). Two papers are
+cited for a fact and not copied.
+
+| Old source | New source | Used for |
+|---|---|---|
+| medlineOvTest, in learn.lh | medlineLh, medlineHomeTests, owhCycle (su2017 stays) | LH in urine and the rise before ovulation; following the kit; the surge starting about 36 hours before ovulation |
+| medlineOvTest, in shop.easyhome-lh and shop.clearblue-ovulation | medlineLh, owhCycle (manders2015 stays) | the same |
+| medlinePulse, in learn.wearables | medlineVitals, medlineStress, shaffer2017, owhConceive (maijala2019 stays) | heart rate; stress and heart rate; what HRV is; fever, alcohol, poor sleep, ovulation and temperature |
+| medlinePulse, in shop.apple-watch and shop.fitbit | medlineVitals | what heart rate is |
+| medlinePulse, in shop.garmin and shop.whoop | medlineVitals, shaffer2017 | what heart rate and HRV are |
+
+| Old sentence | New sentence |
+|---|---|
+| Testing at about the same time each day, and following the kit's instructions, gives the clearest results. | Follow your kit's instructions step by step, because small slips can change the result. |
+| Some conditions, such as PCOS, can cause positive tests without ovulation, so ask your clinician if results are confusing. | Some conditions, such as PCOS, can affect the result, so ask your clinician if yours are confusing. |
+
+The first changed because no page we could use gives a time of day. The second was cut back: the sources say PCOS can raise LH and
+make these tests less dependable, not that it causes positive tests without ovulation. No other sentence changed.
+
+### For the physician
+
+- **learn.lh:** is the softer PCOS line enough, or should it say again that a test can be positive without ovulation?
+- **learn.lh:** "It doesn't confirm that ovulation happened" rests on su2017 (an LH surge without the egg being released is reported).
+- **learn.wearables:** no government page covers the last sentence (a wearable can't diagnose a condition or confirm ovulation, and
+  devices measure differently). It is a caution, so it is kept. Please confirm it.
+- **Shop wearables:** the sources say what heart rate and HRV are. What each device reads comes from its maker, and "Useful
+  trends, not a diagnosis" is Solia Health's own label.

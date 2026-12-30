@@ -269,7 +269,8 @@
       },
       "sources": [
         "Manders M, et al. Timed intercourse for couples trying to conceive. Cochrane Database of Systematic Reviews, 2015",
-        "MedlinePlus (NIH), Ovulation home test"
+        "MedlinePlus (NIH), Luteinizing Hormone (LH) Levels Test",
+        "Office on Women's Health (HHS), Your menstrual cycle"
       ],
       "clinicianStatus": "awaiting"
     },
@@ -299,7 +300,8 @@
       },
       "sources": [
         "Manders M, et al. Timed intercourse for couples trying to conceive. Cochrane Database of Systematic Reviews, 2015",
-        "MedlinePlus (NIH), Ovulation home test"
+        "MedlinePlus (NIH), Luteinizing Hormone (LH) Levels Test",
+        "Office on Women's Health (HHS), Your menstrual cycle"
       ],
       "clinicianStatus": "awaiting"
     },
@@ -621,7 +623,7 @@
         "label": "Useful trends, not a diagnosis"
       },
       "sources": [
-        "MedlinePlus (NIH), Pulse"
+        "MedlinePlus (NIH), Vital Signs"
       ],
       "clinicianStatus": "awaiting"
     },
@@ -648,7 +650,8 @@
         "label": "Useful trends, not a diagnosis"
       },
       "sources": [
-        "MedlinePlus (NIH), Pulse"
+        "MedlinePlus (NIH), Vital Signs",
+        "Shaffer F, Ginsberg JP. An Overview of Heart Rate Variability Metrics and Norms. Frontiers in Public Health, 2017"
       ],
       "clinicianStatus": "awaiting"
     },
@@ -675,7 +678,7 @@
         "label": "Useful trends, not a diagnosis"
       },
       "sources": [
-        "MedlinePlus (NIH), Pulse"
+        "MedlinePlus (NIH), Vital Signs"
       ],
       "clinicianStatus": "awaiting"
     },
@@ -702,7 +705,8 @@
         "label": "Useful trends, not a diagnosis"
       },
       "sources": [
-        "MedlinePlus (NIH), Pulse"
+        "MedlinePlus (NIH), Vital Signs",
+        "Shaffer F, Ginsberg JP. An Overview of Heart Rate Variability Metrics and Norms. Frontiers in Public Health, 2017"
       ],
       "clinicianStatus": "awaiting"
     },
