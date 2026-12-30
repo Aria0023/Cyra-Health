@@ -4,7 +4,6 @@ import Details from "./Details.jsx";
 import Icon from "./Icon.jsx";
 import { ProductCard } from "./Shop.jsx";
 import { SHOP_COPY, SHOP_PAGE_COPY } from "../lib/shop.js";
-import { OGL_URL, OGL_CREDIT, OGL_NAME } from "../lib/ogl.js";
 import { openExternal } from "../lib/links.js";
 import { isNative } from "../lib/native.js";
 import { learnOf } from "../lib/learn.js";
@@ -125,9 +124,7 @@ function LibraryIndex({ stage, stageName, topics, entries, explainers, productsO
 function Source({ s }) {
   const opens = isNative() ? "opens in your browser" : "opens in a new tab";
   const ext = (url, text) => <a className="linkbtn" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${text} (${opens})`} onClick={(e) => { e.preventDefault(); openExternal(url); }}>{text}</a>;
-  return s.ogl
-    ? <li><b>{s.title}</b><span>{OGL_CREDIT} {s.year[0].toUpperCase() + s.year.slice(1)}.</span>{ext(OGL_URL, OGL_NAME)}</li>
-    : <li>{ext(s.url, s.title)}<span>{s.org}, {s.year}</span></li>;
+  return <li>{ext(s.url, s.title)}<span>{s.org}, {s.year}</span></li>;
 }
 
 function TopicPage({ topic, stage, readings, tab, setTab, entries, products, shop, onGo, onLearn, onBack }) {

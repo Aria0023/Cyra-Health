@@ -75,7 +75,7 @@ section. Nothing else changes.
 | From the Library | label |
 | Period cramps | src/lib/library/periods.js cramps |
 | Why they happen, what can ease them, and how your own log can help. | src/lib/library/periods.js cramps |
-| Cramps are a throbbing or aching pain low in the belly. The pain can reach the back and thighs. Some people also have nausea, diarrhea, or a headache. | src/lib/library/periods.js cramps |
+| Cramps are a throbbing or aching pain low in the belly. The pain can reach the lower back and thighs. Some people also have nausea, diarrhea, or a headache. | src/lib/library/periods.js cramps |
 | They come from the uterus. It makes chemicals called prostaglandins, and these make its muscle tighten and relax. Making too many of them is the usual cause of cramps. | src/lib/library/periods.js cramps |
 | Read about period cramps | label |
 | Sources checked December 2026 | src/lib/library.js LIBRARY_COPY.checked; src/lib/library/periods.js cramps |
@@ -834,7 +834,7 @@ section. Nothing else changes.
 
 ## /library/cramps/
 
-109 claims, 26 labels.
+114 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -856,7 +856,7 @@ section. Nothing else changes.
 | In the app | label |
 | Products | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| Cramps are a throbbing or aching pain low in the belly. The pain can reach the back and thighs. Some people also have nausea, diarrhea, or a headache. | src/lib/library/periods.js cramps |
+| Cramps are a throbbing or aching pain low in the belly. The pain can reach the lower back and thighs. Some people also have nausea, diarrhea, or a headache. | src/lib/library/periods.js cramps |
 | They come from the uterus. It makes chemicals called prostaglandins, and these make its muscle tighten and relax. Making too many of them is the usual cause of cramps. | src/lib/library/periods.js cramps |
 | The pain may begin a day or two before bleeding, or as it starts. Prostaglandin levels are high on the first day, then fall. That is why cramps tend to fade after a few days. | src/lib/library/periods.js cramps |
 | Cramps often begin in the early years of having periods. For many people they ease with age. | src/lib/library/periods.js cramps |
@@ -868,7 +868,7 @@ section. Nothing else changes.
 | Pain that keeps getting worse, or comes when you have no period, should be checked. | src/lib/library/periods.js cramps |
 | Heat on the lower belly | src/lib/library/periods.js cramps |
 | Some evidence | src/lib/library/periods.js cramps |
-| Try a heating pad, a hot water bottle, or a warm bath. Reviews of studies found less pain with heat, but the studies had limits. Wrap a hot water bottle in a towel. Never fall asleep with a heating pad on. | src/lib/library/periods.js cramps |
+| Try a heating pad, a hot water bottle, or a warm bath. Reviews of studies found less pain with heat, but the studies had limits. Keep a layer of cloth between the heat and your skin, and never fall asleep with a heating pad on. | src/lib/library/periods.js cramps |
 | Regular movement | src/lib/library/periods.js cramps |
 | Walking, biking, and swimming are all options. In studies, pain eased over several weeks of regular exercise. | src/lib/library/periods.js cramps |
 | Anti-inflammatory pain relievers | src/lib/library/periods.js cramps |
@@ -887,9 +887,9 @@ section. Nothing else changes.
 | You have sudden or severe pain, especially if your period is more than a week late and you have been sexually active. | src/lib/library/periods.js cramps |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
 | Pain relievers and home care do not help, or pain stops your usual activities. | src/lib/library/periods.js cramps |
-| Your periods become heavier, more painful, or irregular. | src/lib/library/periods.js cramps |
+| Your periods change: they are heavier, hurt more, or stop being regular. | src/lib/library/periods.js cramps |
 | You are over 25 and have severe cramps for the first time. | src/lib/library/periods.js cramps |
-| You bleed between periods, or have pain during sex or when you use the bathroom. | src/lib/library/periods.js cramps |
+| You bleed between periods, or it hurts to have sex, to pee, or to have a bowel movement. | src/lib/library/periods.js cramps |
 | Log cramps and flow | src/lib/library/periods.js cramps |
 | Note them today, or add a day you missed. | src/lib/library/periods.js cramps |
 | Cramps by cycle day | src/lib/library/periods.js cramps |
@@ -919,12 +919,17 @@ section. Nothing else changes.
 | Period Pain (MedlinePlus (U.S. National Library of Medicine), updated 2024) | src/lib/library/periods.js cramps |
 | Period Pain | src/lib/library/periods.js cramps |
 | MedlinePlus (U.S. National Library of Medicine), updated 2024 | src/lib/library/periods.js cramps |
-| Period pain | src/lib/library/periods.js cramps |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js cramps; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Dysmenorrhea (Yale Medicine, 2024) | src/lib/library/periods.js cramps |
 | Dysmenorrhea | src/lib/library/periods.js cramps |
 | Yale Medicine, 2024 | src/lib/library/periods.js cramps |
+| Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js cramps |
+| Period problems | src/lib/library/periods.js cramps |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js cramps |
+| Endometriosis (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/periods.js cramps |
+| Endometriosis | src/lib/library/periods.js cramps |
+| MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/periods.js cramps |
+| Ectopic Pregnancy (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/periods.js cramps |
+| Ectopic Pregnancy | src/lib/library/periods.js cramps |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -976,7 +981,7 @@ section. Nothing else changes.
 
 ## /library/pms-and-mood/
 
-99 claims, 25 labels.
+96 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -999,14 +1004,14 @@ section. Nothing else changes.
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
 | Many people notice changes in how they feel in the days before a period. Your mood may drop, or you may feel tense, tearful, or quick to anger. Your body can change too, with bloating, sore breasts, or tiredness. | src/lib/library/periods.js pms-and-mood |
 | It is called PMS, short for premenstrual syndrome, when this happens month after month and gets in the way of normal life. The signs show up in the 5 days before a period and end within 4 days after it starts. | src/lib/library/periods.js pms-and-mood |
-| Nobody knows the exact cause. Shifting hormone levels likely play a part, and some people seem to feel those shifts more than others. | src/lib/library/periods.js pms-and-mood |
+| The exact cause is not known. Hormone levels rise and fall through the cycle, and some people may be more sensitive to that than others. | src/lib/library/periods.js pms-and-mood |
 | A smaller group, less than 5 in 100, has a severe form called PMDD. It can bring deep sadness, anger, or worry that strains work and relationships. It can be treated. | src/lib/library/periods.js pms-and-mood |
 | Timing is a useful clue. Depression and anxiety can look a lot like PMS, and both can get worse before a period. With depression, low mood is often there all month. | src/lib/library/periods.js pms-and-mood |
 | As many as 3 in 4 women say they have had PMS signs at some point, and most say they are mild. | src/lib/library/periods.js pms-and-mood |
 | The pattern matters more than any single bad day. | src/lib/library/periods.js pms-and-mood |
 | A daily log over 2 to 3 months can help a clinician see what is going on. | src/lib/library/periods.js pms-and-mood |
 | Low mood that stays after your period, or lasts all month, is worth talking about. | src/lib/library/periods.js pms-and-mood |
-| Support exists, and you do not need to wait until things feel unbearable to ask. | src/lib/library/periods.js pms-and-mood |
+| You can ask for help at any point. It is enough that your signs bother you or disrupt your day. | src/lib/library/periods.js pms-and-mood |
 | Regular exercise | src/lib/library/periods.js pms-and-mood |
 | Limited evidence | src/lib/library/periods.js pms-and-mood |
 | Walking fast, running, cycling, and swimming all count. Guidelines suggest exercise for PMS, but the studies behind that advice have been weak. The usual advice is to keep it up all month, not only on hard days. | src/lib/library/periods.js pms-and-mood |
@@ -1014,19 +1019,19 @@ section. Nothing else changes.
 | Not rated yet | src/lib/library/periods.js pms-and-mood |
 | Going to bed and getting up at the same times each day may ease moodiness and tiredness. Yoga, meditation, and breathing exercises help some people. | src/lib/library/periods.js pms-and-mood |
 | Food and drink | src/lib/library/periods.js pms-and-mood |
-| Some people feel better with smaller, more frequent meals. Cutting back on caffeine, alcohol, salt, and sugar before a period may help too. | src/lib/library/periods.js pms-and-mood |
+| Eating smaller meals more often suits some people. Cutting back on caffeine, alcohol, salt, and sugar in the two weeks before a period may ease some signs too. | src/lib/library/periods.js pms-and-mood |
 | Vitamins and herbal products | src/lib/library/periods.js pms-and-mood |
-| Calcium, magnesium, and vitamin B6 are often sold for PMS, but there is not much proof that they work. Some products can clash with medicines, so ask a clinician or pharmacist first. | src/lib/library/periods.js pms-and-mood |
+| Some studies found that calcium and vitamin B6 ease some PMS signs. Results for magnesium and herbal products are mixed. Some products can clash with medicines, so ask a clinician first. | src/lib/library/periods.js pms-and-mood |
 | Treatment from a clinician | src/lib/library/periods.js pms-and-mood |
 | Ask a clinician | src/lib/library/periods.js pms-and-mood |
-| Options include talking therapy called CBT, some hormonal birth control, and medicines also used for depression. Hormonal birth control may not help mood, and for some people it makes mood worse. | src/lib/library/periods.js pms-and-mood |
+| Options include some hormonal birth control and medicines also used for depression. Hormonal birth control may not help mood, and for some people it makes mood worse. | src/lib/library/periods.js pms-and-mood |
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
 | You have thoughts of suicide or of hurting yourself. In the US, call or text 988, the Suicide & Crisis Lifeline. | src/lib/library/periods.js pms-and-mood |
 | You feel you might hurt yourself or someone else, or a life is in danger. Call 911 or your local emergency number. | src/lib/library/periods.js pms-and-mood |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
-| Changes in your daily habits have not helped. | src/lib/library/periods.js pms-and-mood |
+| Home steps are not enough, and your signs still bother you. | src/lib/library/periods.js pms-and-mood |
 | Your mood or other signs get in the way of work, school, or relationships. | src/lib/library/periods.js pms-and-mood |
 | You feel low or anxious for most of the month, not only before a period. | src/lib/library/periods.js pms-and-mood |
 | Another health problem, such as asthma or migraine, gets worse before your period. | src/lib/library/periods.js pms-and-mood |
@@ -1044,9 +1049,6 @@ section. Nothing else changes.
 | Premenstrual syndrome (PMS) (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js pms-and-mood |
 | Premenstrual syndrome (PMS) | src/lib/library/periods.js pms-and-mood |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js pms-and-mood |
-| PMS (premenstrual syndrome) | src/lib/library/periods.js pms-and-mood |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js pms-and-mood; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Premenstrual dysphoric disorder (PMDD) (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/periods.js pms-and-mood |
 | Premenstrual dysphoric disorder (PMDD) | src/lib/library/periods.js pms-and-mood |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/periods.js pms-and-mood |
@@ -1107,7 +1109,7 @@ section. Nothing else changes.
 
 ## /library/heavy-periods/
 
-113 claims, 26 labels.
+115 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -1129,13 +1131,13 @@ section. Nothing else changes.
 | In the app | label |
 | Products | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| It can be hard to know if your period is heavy, since most of us only know our own. Some signs are bleeding for more than 7 days, needing to change a pad or tampon overnight, or passing clots the size of a quarter or bigger. Using two products at once to keep up is another. | src/lib/library/periods.js heavy-periods |
-| Heavy bleeding is common, and about one third of women seek care for it. Being common does not mean you have to put up with it. Treatment can help if it affects your daily life. | src/lib/library/periods.js heavy-periods |
+| Most of us have only our own periods to go by, so it can be hard to tell if yours are heavy. Some signs are bleeding for more than 7 days, needing to change a pad or tampon overnight, or passing clots the size of a quarter or bigger. Wearing more than one pad at a time is another. | src/lib/library/periods.js heavy-periods |
+| Heavy bleeding is common, and about one third of women seek care for it. Common does not mean you have to live with it. It can point to a health problem, and there are treatments for it. | src/lib/library/periods.js heavy-periods |
 | Fibroids and polyps, which are growths in the uterus, are two possible causes. Others include not ovulating regularly, thyroid problems, and some medicines, such as blood thinners. The copper IUD can also make bleeding heavier, mostly in the first year. | src/lib/library/periods.js heavy-periods |
-| Sometimes the cause is a bleeding disorder, and clues include easy bruising and frequent nosebleeds. In rare cases, heavy bleeding can be a sign of cancer in the uterus. Sometimes no cause is found. | src/lib/library/periods.js heavy-periods |
+| Sometimes the cause is a bleeding disorder, and clues include easy bruising and frequent nosebleeds. In rare cases, heavy bleeding can be a sign of cancer in the uterus. In some people the cause is never found. | src/lib/library/periods.js heavy-periods |
 | Losing a lot of blood can leave you low in iron, which is called iron deficiency anemia. It can make you tired, short of breath, or pale. | src/lib/library/periods.js heavy-periods |
 | Bleeding for more than 7 days is a reason to talk with a clinician. | src/lib/library/periods.js heavy-periods |
-| Heavy periods are a very common cause of low iron. | src/lib/library/periods.js heavy-periods |
+| Heavy periods can lead to low iron. | src/lib/library/periods.js heavy-periods |
 | Feeling worn out or short of breath can be linked to blood loss. | src/lib/library/periods.js heavy-periods |
 | Medicine is often tried before any procedure. | src/lib/library/periods.js heavy-periods |
 | Dates, length, and flow from several cycles are useful to bring to a visit. | src/lib/library/periods.js heavy-periods |
@@ -1144,7 +1146,7 @@ section. Nothing else changes.
 | Ibuprofen may lighten heavy bleeding, though a review found that this type of medicine works less well than some prescribed options. Do not take these if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are pregnant, take blood thinners, or are not sure, ask a clinician first. | src/lib/library/periods.js heavy-periods |
 | A check for low iron | src/lib/library/periods.js heavy-periods |
 | Not rated yet | src/lib/library/periods.js heavy-periods |
-| A blood test can look for anemia. If your iron is low, a clinician can explain how to treat it. Meat, beans, lentils, and dark leafy greens are foods with iron. | src/lib/library/periods.js heavy-periods |
+| A blood test can look for anemia. If your iron is low, a clinician can explain how to treat it. Meat, fish, beans, and dark leafy greens all have iron. Do not start iron pills without asking first. | src/lib/library/periods.js heavy-periods |
 | Writing down your flow | src/lib/library/periods.js heavy-periods |
 | Note the start date, how many days you bled, and how heavy each day was. This gives a clinician a clearer picture than memory alone. | src/lib/library/periods.js heavy-periods |
 | Treatment from a clinician | src/lib/library/periods.js heavy-periods |
@@ -1158,9 +1160,9 @@ section. Nothing else changes.
 | You are pregnant, or might be, and you are bleeding. | src/lib/library/periods.js heavy-periods |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
 | Your period lasts more than 7 days, or you pass clots the size of a quarter or bigger. | src/lib/library/periods.js heavy-periods |
-| Heavy bleeding keeps you from work, exercise, or other plans. | src/lib/library/periods.js heavy-periods |
+| Heavy bleeding makes it hard to do your usual things, such as work, school, or exercise. | src/lib/library/periods.js heavy-periods |
 | You feel tired, weak, or short of breath a lot. | src/lib/library/periods.js heavy-periods |
-| You also have severe pain, or you bleed between periods or after sex. | src/lib/library/periods.js heavy-periods |
+| There is severe pain too, or you bleed between periods or after sex. | src/lib/library/periods.js heavy-periods |
 | Your periods have been heavy since they first began, or you bruise or bleed easily. | src/lib/library/periods.js heavy-periods |
 | Log your flow | src/lib/library/periods.js heavy-periods |
 | Pick from Spotting up to Flooding on each day you bleed. | src/lib/library/periods.js heavy-periods |
@@ -1177,31 +1179,33 @@ section. Nothing else changes.
 | Heavy Menstrual Bleeding (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js heavy-periods |
 | Heavy Menstrual Bleeding | src/lib/library/periods.js heavy-periods |
 | American College of Obstetricians and Gynecologists, reviewed 2026 | src/lib/library/periods.js heavy-periods |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js heavy-periods; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js heavy-periods |
 | Period problems | src/lib/library/periods.js heavy-periods |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js heavy-periods |
 | Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js heavy-periods |
 | Abnormal Uterine Bleeding | src/lib/library/periods.js heavy-periods |
 | American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js heavy-periods |
-| Iron deficiency anaemia | src/lib/library/periods.js heavy-periods |
 | Non-steroidal anti-inflammatory drugs for heavy menstrual bleeding (Bofill Rodriguez and colleagues, Cochrane Database of Systematic Reviews, 2019) | src/lib/library/periods.js heavy-periods |
 | Non-steroidal anti-inflammatory drugs for heavy menstrual bleeding | src/lib/library/periods.js heavy-periods |
 | Bofill Rodriguez and colleagues, Cochrane Database of Systematic Reviews, 2019 | src/lib/library/periods.js heavy-periods |
 | Dysmenorrhea: Painful Periods (American College of Obstetricians and Gynecologists, reviewed 2022) | src/lib/library/periods.js heavy-periods |
 | Dysmenorrhea: Painful Periods | src/lib/library/periods.js heavy-periods |
 | American College of Obstetricians and Gynecologists, reviewed 2022 | src/lib/library/periods.js heavy-periods |
-| NSAIDs | src/lib/library/periods.js heavy-periods |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js heavy-periods; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Antifibrinolytics for heavy menstrual bleeding (Bryant-Smith and colleagues, Cochrane Database of Systematic Reviews, 2018) | src/lib/library/periods.js heavy-periods |
 | Antifibrinolytics for heavy menstrual bleeding | src/lib/library/periods.js heavy-periods |
 | Bryant-Smith and colleagues, Cochrane Database of Systematic Reviews, 2018 | src/lib/library/periods.js heavy-periods |
-| Vaginal Bleeding (MedlinePlus, U.S. National Library of Medicine, no page date shown) | src/lib/library/periods.js heavy-periods |
+| Vaginal Bleeding (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/periods.js heavy-periods |
 | Vaginal Bleeding | src/lib/library/periods.js heavy-periods |
-| MedlinePlus, U.S. National Library of Medicine, no page date shown | src/lib/library/periods.js heavy-periods |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/periods.js heavy-periods |
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js heavy-periods |
 | Ectopic Pregnancy | src/lib/library/periods.js heavy-periods |
+| Iron-deficiency anemia (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js heavy-periods |
+| Iron-deficiency anemia | src/lib/library/periods.js heavy-periods |
+| Migraine (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js heavy-periods |
+| Migraine | src/lib/library/periods.js heavy-periods |
+| Blood Thinners (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/periods.js heavy-periods |
+| Blood Thinners | src/lib/library/periods.js heavy-periods |
+| MedlinePlus, U.S. National Library of Medicine, updated 2024 | src/lib/library/periods.js heavy-periods |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -1253,7 +1257,7 @@ section. Nothing else changes.
 
 ## /library/irregular-cycles/
 
-98 claims, 25 labels.
+102 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -1275,18 +1279,18 @@ section. Nothing else changes.
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
 | A cycle is counted from the first day of one period to the first day of the next. Most last between 21 and 35 days. | src/lib/library/periods.js irregular-cycles |
-| Clinicians look more closely when cycles are often outside that range, or when their length shifts by more than 7 to 9 days. Going 3 months or more with no period also counts. A different length now and then is usually not a sign of a problem. | src/lib/library/periods.js irregular-cycles |
+| Clinicians look more closely when cycles are often outside that range, or when their length shifts by more than 7 to 9 days. Going 3 months or more with no period also counts. A cycle that is a little longer or shorter than average can still be normal. | src/lib/library/periods.js irregular-cycles |
 | Cycles often vary in the first years of having periods and again in the years before menopause. Pregnancy and breastfeeding can pause them. Hormonal birth control can change or stop bleeding too. | src/lib/library/periods.js irregular-cycles |
 | Stress, a lot of exercise, and big changes in weight can all play a part. So can eating disorders, some medicines, and health conditions such as PCOS or a thyroid problem. | src/lib/library/periods.js irregular-cycles |
-| Your body may not release an egg in every cycle when periods are irregular. That can make it take longer to get pregnant. Dates in an app are estimates, and estimates are not contraception. | src/lib/library/periods.js irregular-cycles |
+| Your body may not release an egg in every cycle when periods are irregular. That can make it harder to get pregnant. Dates in an app are estimates, and estimates are not contraception. | src/lib/library/periods.js irregular-cycles |
 | Cycles that are often shorter than 21 days or longer than 35 days are worth raising with a clinician. | src/lib/library/periods.js irregular-cycles |
 | If a period is late and you could be pregnant, a test is a sensible first step. | src/lib/library/periods.js irregular-cycles |
-| Irregular does not always mean something is wrong. | src/lib/library/periods.js irregular-cycles |
-| Treatment depends on the cause, and it is not always needed. | src/lib/library/periods.js irregular-cycles |
+| Irregular cycles can be normal, most of all in the teen years and in the years before menopause. | src/lib/library/periods.js irregular-cycles |
+| Treatment depends on what is causing the change. | src/lib/library/periods.js irregular-cycles |
 | Long gaps between periods should not be ignored, because some causes can affect bone health. | src/lib/library/periods.js irregular-cycles |
 | Tracking your start dates | src/lib/library/periods.js irregular-cycles |
 | Not rated yet | src/lib/library/periods.js irregular-cycles |
-| The first day of each period is the most useful thing to write down. A few months of dates can show whether your cycles really are irregular. | src/lib/library/periods.js irregular-cycles |
+| Write down the first day of each period. After a few months you can see what is usual for you, and a change is easier to spot. | src/lib/library/periods.js irregular-cycles |
 | Looking after stress, food, and rest | src/lib/library/periods.js irregular-cycles |
 | Long-lasting stress can upset or stop periods, and easing it can help them return. Eating enough matters too. If food or exercise has started to feel hard to manage, a clinician can point you to the right support. | src/lib/library/periods.js irregular-cycles |
 | Finding the cause | src/lib/library/periods.js irregular-cycles |
@@ -1297,14 +1301,14 @@ section. Nothing else changes.
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
-| You have missed a period and have unusual bleeding with belly or pelvic pain. This needs to be checked as soon as possible. | src/lib/library/periods.js irregular-cycles |
+| You have missed a period and have unusual bleeding with belly or pelvic pain. Get medical care right away. | src/lib/library/periods.js irregular-cycles |
 | You have sudden, severe belly pain, shoulder pain, or weakness, or you faint, and you could be pregnant. Go to an emergency room. | src/lib/library/periods.js irregular-cycles |
 | You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or dizziness. | src/lib/library/periods.js irregular-cycles |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
-| Your cycles used to be steady and have changed. | src/lib/library/periods.js irregular-cycles |
+| Your cycles were regular and now they are not. | src/lib/library/periods.js irregular-cycles |
 | You have gone 3 months without a period and are not pregnant or breastfeeding. | src/lib/library/periods.js irregular-cycles |
 | Your cycles are often shorter than 21 days or longer than 35 days. | src/lib/library/periods.js irregular-cycles |
-| You also have new facial hair, tiredness, or very dry or oily skin. | src/lib/library/periods.js irregular-cycles |
+| You also have new hair on your face, very oily or dry skin, or tiredness that does not lift. | src/lib/library/periods.js irregular-cycles |
 | You are trying to get pregnant and your periods are irregular. | src/lib/library/periods.js irregular-cycles |
 | You are 15 or older and have not had a first period. | src/lib/library/periods.js irregular-cycles |
 | Cycle statistics | src/lib/library/periods.js irregular-cycles |
@@ -1321,17 +1325,21 @@ section. Nothing else changes.
 | Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js irregular-cycles |
 | Abnormal Uterine Bleeding | src/lib/library/periods.js irregular-cycles |
 | American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js irregular-cycles |
-| Irregular periods | src/lib/library/periods.js irregular-cycles |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js irregular-cycles; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js irregular-cycles |
 | Period problems | src/lib/library/periods.js irregular-cycles |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js irregular-cycles |
-| Vaginal bleeding between periods or after sex | src/lib/library/periods.js irregular-cycles |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js irregular-cycles; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js irregular-cycles |
 | Ectopic Pregnancy | src/lib/library/periods.js irregular-cycles |
 | American College of Obstetricians and Gynecologists, reviewed 2026 | src/lib/library/periods.js irregular-cycles |
+| Menstruation (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/periods.js irregular-cycles |
+| Menstruation | src/lib/library/periods.js irregular-cycles |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/periods.js irregular-cycles |
+| Hypothyroidism (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/periods.js irregular-cycles |
+| Hypothyroidism | src/lib/library/periods.js irregular-cycles |
+| Polycystic Ovary Syndrome (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/periods.js irregular-cycles |
+| Polycystic Ovary Syndrome | src/lib/library/periods.js irregular-cycles |
+| Ectopic Pregnancy (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/periods.js irregular-cycles |
+| MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/periods.js irregular-cycles |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -1383,7 +1391,7 @@ section. Nothing else changes.
 
 ## /library/spotting-between-periods/
 
-96 claims, 25 labels.
+98 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -1405,10 +1413,10 @@ section. Nothing else changes.
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
 | Spotting is light bleeding that comes when you are not on your period. It is different from your usual flow. | src/lib/library/periods.js spotting-between-periods |
-| Hormonal birth control is a common reason. Bleeding like this is often called breakthrough bleeding. It usually settles as the body gets used to the change in hormones. | src/lib/library/periods.js spotting-between-periods |
-| Other causes include small growths in the uterus or on the cervix, such as polyps and fibroids, and some infections passed on through sex. Bleeding after sex can also come from vaginal dryness or changes on the cervix. | src/lib/library/periods.js spotting-between-periods |
+| Hormonal birth control is a common reason. Bleeding like this is often called breakthrough bleeding. For many people it fades with time. | src/lib/library/periods.js spotting-between-periods |
+| Other causes include small growths in the uterus or on the cervix, such as polyps and fibroids, and some infections passed on through sex. A polyp on the cervix can also bleed after sex. | src/lib/library/periods.js spotting-between-periods |
 | Bleeding outside a period can be linked to pregnancy, including an ectopic pregnancy, which needs urgent care. Less often, it can be a sign of cancer. That is the main reason not to guess at the cause on your own. | src/lib/library/periods.js spotting-between-periods |
-| Spotting is common to see and usually not serious, but it should always be checked. | src/lib/library/periods.js spotting-between-periods |
+| Some causes are minor and easy to treat, but spotting between periods should always be checked. | src/lib/library/periods.js spotting-between-periods |
 | If you could be pregnant, take a test and tell the clinician the result. | src/lib/library/periods.js spotting-between-periods |
 | Bleeding after sex counts, even if it is light. | src/lib/library/periods.js spotting-between-periods |
 | Any bleeding after menopause needs a visit. | src/lib/library/periods.js spotting-between-periods |
@@ -1446,9 +1454,6 @@ section. Nothing else changes.
 | Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js spotting-between-periods |
 | Period problems | src/lib/library/periods.js spotting-between-periods |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js spotting-between-periods |
-| Vaginal bleeding between periods or after sex | src/lib/library/periods.js spotting-between-periods |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js spotting-between-periods; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js spotting-between-periods |
 | Abnormal Uterine Bleeding | src/lib/library/periods.js spotting-between-periods |
 | American College of Obstetricians and Gynecologists, reviewed 2025 | src/lib/library/periods.js spotting-between-periods |
@@ -1457,9 +1462,14 @@ section. Nothing else changes.
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, reviewed 2026) | src/lib/library/periods.js spotting-between-periods |
 | Ectopic Pregnancy | src/lib/library/periods.js spotting-between-periods |
 | American College of Obstetricians and Gynecologists, reviewed 2026 | src/lib/library/periods.js spotting-between-periods |
-| Vaginal Bleeding (MedlinePlus, U.S. National Library of Medicine, no page date shown) | src/lib/library/periods.js spotting-between-periods |
+| Vaginal Bleeding (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/periods.js spotting-between-periods |
 | Vaginal Bleeding | src/lib/library/periods.js spotting-between-periods |
-| MedlinePlus, U.S. National Library of Medicine, no page date shown | src/lib/library/periods.js spotting-between-periods |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/periods.js spotting-between-periods |
+| Perimenopausal Bleeding and Bleeding After Menopause (American College of Obstetricians and Gynecologists, reviewed 2024) | src/lib/library/periods.js spotting-between-periods |
+| Perimenopausal Bleeding and Bleeding After Menopause | src/lib/library/periods.js spotting-between-periods |
+| American College of Obstetricians and Gynecologists, reviewed 2024 | src/lib/library/periods.js spotting-between-periods |
+| Ectopic Pregnancy (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/periods.js spotting-between-periods |
+| MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/periods.js spotting-between-periods |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -1511,7 +1521,7 @@ section. Nothing else changes.
 
 ## /library/headaches-around-your-period/
 
-113 claims, 25 labels.
+125 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -1534,7 +1544,7 @@ section. Nothing else changes.
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
 | If your head tends to hurt around the same time each month, your cycle may be part of the reason. Headache is one of the physical signs of PMS. It can also be a migraine, which is more than a bad headache. | src/lib/library/periods.js headaches-around-your-period |
 | A migraine often throbs, may be on one side, and can get worse when you move. You might feel sick to your stomach or want to get away from light and sound. | src/lib/library/periods.js headaches-around-your-period |
-| Levels of estrogen and progesterone fall sharply just before a period. That drop may set off a migraine, though the link is not fully clear. Migraine attacks near a period are often longer and stronger than at other times. | src/lib/library/periods.js headaches-around-your-period |
+| Levels of estrogen and progesterone fall sharply just before a period. That drop may set off a migraine, though the link is not fully clear. | src/lib/library/periods.js headaches-around-your-period |
 | Only a small share of people with migraine around their period get it at that time alone. Stress, skipped meals, tiredness, and too much caffeine can be triggers as well. | src/lib/library/periods.js headaches-around-your-period |
 | Some people have warning signs called aura, such as zigzag lines, flashing lights, or tingling. If you do, tell the clinician who handles your birth control, because methods with estrogen are not advised for people who have migraine with aura. Talk with them before you change anything. | src/lib/library/periods.js headaches-around-your-period |
 | Of women who get migraine, about half say it comes around their period. | src/lib/library/periods.js headaches-around-your-period |
@@ -1544,7 +1554,7 @@ section. Nothing else changes.
 | A headache that is sudden and extremely painful is an emergency. | src/lib/library/periods.js headaches-around-your-period |
 | Rest, water, and regular meals | src/lib/library/periods.js headaches-around-your-period |
 | Not rated yet | src/lib/library/periods.js headaches-around-your-period |
-| During a migraine, try lying down in a dark room. Between attacks, drink enough water, eat at regular times, and get plenty of sleep. | src/lib/library/periods.js headaches-around-your-period |
+| During a migraine, try resting in a quiet, dark room and sipping fluids. Between attacks, do not skip meals, and keep to regular sleep times. | src/lib/library/periods.js headaches-around-your-period |
 | Pain relievers you can buy | src/lib/library/periods.js headaches-around-your-period |
 | Acetaminophen and ibuprofen are common choices, and they tend to work best at the first sign of pain. Try not to use them on more than 2 days a week. For ibuprofen and medicines like it: do not take them if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are not sure, or could be pregnant, ask a clinician first. | src/lib/library/periods.js headaches-around-your-period |
 | Relaxation and talking therapy | src/lib/library/periods.js headaches-around-your-period |
@@ -1558,18 +1568,18 @@ section. Nothing else changes.
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
-| Your headache came on suddenly and is extremely painful. | src/lib/library/periods.js headaches-around-your-period |
-| You also have weakness or numbness, or trouble with speech, balance, walking, or memory. | src/lib/library/periods.js headaches-around-your-period |
-| You lose your sight, or have blurred or double vision. | src/lib/library/periods.js headaches-around-your-period |
-| You have a seizure, or feel confused or very drowsy. | src/lib/library/periods.js headaches-around-your-period |
-| You also have a very high fever, a stiff neck, or a rash that does not fade when pressed. | src/lib/library/periods.js headaches-around-your-period |
-| You have had a head injury in the last 3 months. | src/lib/library/periods.js headaches-around-your-period |
-| You have a migraine and are pregnant or recently gave birth. | src/lib/library/periods.js headaches-around-your-period |
-| A migraine lasts more than 72 hours, or aura lasts more than an hour. | src/lib/library/periods.js headaches-around-your-period |
+| A very severe headache comes on all at once. | src/lib/library/periods.js headaches-around-your-period |
+| Part of your body is weak or numb, or you have trouble speaking, walking, keeping your balance, or remembering. | src/lib/library/periods.js headaches-around-your-period |
+| Your sight changes: you cannot see, or things look blurred or double. | src/lib/library/periods.js headaches-around-your-period |
+| You have a seizure, or you are confused, very sleepy, or hard to wake. | src/lib/library/periods.js headaches-around-your-period |
+| You also have a high fever, a stiff neck, or a rash that is dark purple or does not fade when you press on it. | src/lib/library/periods.js headaches-around-your-period |
+| You have hit your head at any time in the last 3 months. | src/lib/library/periods.js headaches-around-your-period |
+| You are pregnant or gave birth recently, and you have a migraine or a bad headache. | src/lib/library/periods.js headaches-around-your-period |
+| A migraine goes on for more than 72 hours, or aura for more than an hour. | src/lib/library/periods.js headaches-around-your-period |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
-| You often get migraine before or during your period. | src/lib/library/periods.js headaches-around-your-period |
-| Your headaches are getting worse, lasting longer, or have changed. | src/lib/library/periods.js headaches-around-your-period |
-| What you do at home is not helping, or you need pain relievers more than 2 days a week. | src/lib/library/periods.js headaches-around-your-period |
+| Migraine tends to come just before or during your period. | src/lib/library/periods.js headaches-around-your-period |
+| Your headaches have changed, come more often, or are getting worse. | src/lib/library/periods.js headaches-around-your-period |
+| Home care and store-bought pain relievers are not enough, or you need them more than 2 days a week. | src/lib/library/periods.js headaches-around-your-period |
 | You have aura and use hormonal birth control pills. | src/lib/library/periods.js headaches-around-your-period |
 | Log headaches | src/lib/library/periods.js headaches-around-your-period |
 | Mark the day and how strong it was. A note can hold what came before it. | src/lib/library/periods.js headaches-around-your-period |
@@ -1585,26 +1595,38 @@ section. Nothing else changes.
 | Premenstrual syndrome (PMS) (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js headaches-around-your-period |
 | Premenstrual syndrome (PMS) | src/lib/library/periods.js headaches-around-your-period |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/periods.js headaches-around-your-period |
-| Migraine | src/lib/library/periods.js headaches-around-your-period |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/periods.js headaches-around-your-period; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Migraine (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js headaches-around-your-period |
+| Migraine | src/lib/library/periods.js headaches-around-your-period |
 | Combined Hormonal Birth Control: Pill, Patch, and Ring (American College of Obstetricians and Gynecologists, reviewed 2025) | src/lib/library/periods.js headaches-around-your-period |
 | Combined Hormonal Birth Control: Pill, Patch, and Ring | src/lib/library/periods.js headaches-around-your-period |
 | Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/periods.js headaches-around-your-period |
 | Period problems | src/lib/library/periods.js headaches-around-your-period |
-| Headaches | src/lib/library/periods.js headaches-around-your-period |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2024. | src/lib/library/periods.js headaches-around-your-period; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Dysmenorrhea: Painful Periods (American College of Obstetricians and Gynecologists, reviewed 2022) | src/lib/library/periods.js headaches-around-your-period |
 | Dysmenorrhea: Painful Periods | src/lib/library/periods.js headaches-around-your-period |
 | American College of Obstetricians and Gynecologists, reviewed 2022 | src/lib/library/periods.js headaches-around-your-period |
-| NSAIDs | src/lib/library/periods.js headaches-around-your-period |
 | Behavioral interventions for migraine prevention: A systematic review and meta-analysis (Treadwell and colleagues, Headache, 2025) | src/lib/library/periods.js headaches-around-your-period |
 | Behavioral interventions for migraine prevention: A systematic review and meta-analysis | src/lib/library/periods.js headaches-around-your-period |
 | Treadwell and colleagues, Headache, 2025 | src/lib/library/periods.js headaches-around-your-period |
 | Effects of Different Therapeutic Exercise Modalities on Migraine or Tension-Type Headache: A Systematic Review and Meta-Analysis with a Replicability Analysis (Varangot-Reille and colleagues, The Journal of Pain, 2022) | src/lib/library/periods.js headaches-around-your-period |
 | Effects of Different Therapeutic Exercise Modalities on Migraine or Tension-Type Headache: A Systematic Review and Meta-Analysis with a Replicability Analysis | src/lib/library/periods.js headaches-around-your-period |
 | Varangot-Reille and colleagues, The Journal of Pain, 2022 | src/lib/library/periods.js headaches-around-your-period |
+| Migraine (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/periods.js headaches-around-your-period |
+| MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/periods.js headaches-around-your-period |
+| Headache (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/periods.js headaches-around-your-period |
+| Headache | src/lib/library/periods.js headaches-around-your-period |
+| Stroke (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/periods.js headaches-around-your-period |
+| Stroke | src/lib/library/periods.js headaches-around-your-period |
+| Meningitis (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/periods.js headaches-around-your-period |
+| Meningitis | src/lib/library/periods.js headaches-around-your-period |
+| Meningococcal Disease (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/periods.js headaches-around-your-period |
+| Meningococcal Disease | src/lib/library/periods.js headaches-around-your-period |
+| MedlinePlus, U.S. National Library of Medicine, updated 2024 | src/lib/library/periods.js headaches-around-your-period |
+| Brain Aneurysm (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/periods.js headaches-around-your-period |
+| Brain Aneurysm | src/lib/library/periods.js headaches-around-your-period |
+| Traumatic Brain Injury (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/periods.js headaches-around-your-period |
+| Traumatic Brain Injury | src/lib/library/periods.js headaches-around-your-period |
+| High Blood Pressure in Pregnancy (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/periods.js headaches-around-your-period |
+| High Blood Pressure in Pregnancy | src/lib/library/periods.js headaches-around-your-period |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -1656,7 +1678,7 @@ section. Nothing else changes.
 
 ## /library/fertile-window/
 
-103 claims, 26 labels.
+108 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -1719,15 +1741,21 @@ section. Nothing else changes.
 | Sold by Easy@Home | src/lib/shop.js SHOP_ITEMS easyhome-bbt, SHOP_PAGE_COPY.soldBy |
 | Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
 | Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
-| Periods and fertility in the menstrual cycle | src/lib/library/ttc.js fertile-window |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js fertile-window; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Your menstrual cycle (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js fertile-window |
+| Your menstrual cycle | src/lib/library/ttc.js fertile-window |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js fertile-window |
 | Fertility Awareness-Based Methods of Family Planning (American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026) | src/lib/library/ttc.js fertile-window |
 | Fertility Awareness-Based Methods of Family Planning | src/lib/library/ttc.js fertile-window |
 | American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026 | src/lib/library/ttc.js fertile-window |
 | Trying to Get Pregnant? Here's When to Have Sex. (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025) | src/lib/library/ttc.js fertile-window |
 | Trying to Get Pregnant? Here's When to Have Sex. | src/lib/library/ttc.js fertile-window |
 | American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025 | src/lib/library/ttc.js fertile-window |
+| Trying to conceive (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js fertile-window |
+| Trying to conceive | src/lib/library/ttc.js fertile-window |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js fertile-window |
+| Ovulation calculator (Office on Women's Health, U.S. Department of Health and Human Services, updated 2021) | src/lib/library/ttc.js fertile-window |
+| Ovulation calculator | src/lib/library/ttc.js fertile-window |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2021 | src/lib/library/ttc.js fertile-window |
 | Timed intercourse for couples trying to conceive (Gibbons and colleagues, Cochrane Database of Systematic Reviews, 2023) | src/lib/library/ttc.js fertile-window |
 | Timed intercourse for couples trying to conceive | src/lib/library/ttc.js fertile-window |
 | Gibbons and colleagues, Cochrane Database of Systematic Reviews, 2023 | src/lib/library/ttc.js fertile-window |
@@ -1736,7 +1764,6 @@ section. Nothing else changes.
 | American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js fertile-window |
 | Infertility (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js fertile-window |
 | Infertility | src/lib/library/ttc.js fertile-window |
-| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js fertile-window |
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js fertile-window |
 | Ectopic Pregnancy | src/lib/library/ttc.js fertile-window |
 | Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js fertile-window |
@@ -1792,7 +1819,7 @@ section. Nothing else changes.
 
 ## /library/using-ovulation-tests/
 
-115 claims, 26 labels.
+116 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -1874,14 +1901,15 @@ section. Nothing else changes.
 | Fertility Awareness-Based Methods of Family Planning (American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026) | src/lib/library/ttc.js using-ovulation-tests |
 | Fertility Awareness-Based Methods of Family Planning | src/lib/library/ttc.js using-ovulation-tests |
 | American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026 | src/lib/library/ttc.js using-ovulation-tests |
-| Periods and fertility in the menstrual cycle | src/lib/library/ttc.js using-ovulation-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js using-ovulation-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Trying to conceive (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js using-ovulation-tests |
+| Trying to conceive | src/lib/library/ttc.js using-ovulation-tests |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js using-ovulation-tests |
 | Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js using-ovulation-tests |
 | Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js using-ovulation-tests |
 | American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js using-ovulation-tests |
-| Trying to get pregnant | src/lib/library/ttc.js using-ovulation-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js using-ovulation-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/ttc.js using-ovulation-tests |
+| Pregnancy and Medicines (health topic) | src/lib/library/ttc.js using-ovulation-tests |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/ttc.js using-ovulation-tests |
 | Infertility (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js using-ovulation-tests |
 | Infertility | src/lib/library/ttc.js using-ovulation-tests |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js using-ovulation-tests |
@@ -2023,9 +2051,9 @@ section. Nothing else changes.
 | Evaluating Infertility (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js before-you-start-trying |
 | Evaluating Infertility | src/lib/library/ttc.js before-you-start-trying |
 | American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js before-you-start-trying |
-| Trying to get pregnant | src/lib/library/ttc.js before-you-start-trying |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js before-you-start-trying; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Preconception health (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js before-you-start-trying |
+| Preconception health | src/lib/library/ttc.js before-you-start-trying |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js before-you-start-trying |
 | Repeated Miscarriages (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026) | src/lib/library/ttc.js before-you-start-trying |
 | Repeated Miscarriages | src/lib/library/ttc.js before-you-start-trying |
 | American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026 | src/lib/library/ttc.js before-you-start-trying |
@@ -2087,7 +2115,7 @@ section. Nothing else changes.
 
 ## /library/wait-before-pregnancy-test/
 
-119 claims, 26 labels.
+122 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2109,9 +2137,9 @@ section. Nothing else changes.
 | In the app | label |
 | Products | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| After ovulation, it takes about 10 to 16 days for a period to come. Waiting to find out can stir up a lot of feelings. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| After ovulation, a period often comes about two weeks later, though it can be sooner or later than that. Waiting to find out can stir up a lot of feelings. | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Home tests look for a hormone called hCG. Your body starts to make it after a fertilized egg attaches to the uterus, and the level climbs day by day. Test too soon and there may not be enough to find, even if you are pregnant. | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test at least 21 days after you last had sex without protection. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test four weeks after you last had sex without protection, or 36 days after your last period started. | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Symptoms cannot settle the question. Sore breasts and bloating can come before a period, and they can also come early in pregnancy. Light spotting can happen in early pregnancy too, but it is not proof either way. | src/lib/library/ttc.js wait-before-pregnancy-test |
 | A positive home test is usually right. | src/lib/library/ttc.js wait-before-pregnancy-test |
 | A negative test is less certain, above all when it is taken early. | src/lib/library/ttc.js wait-before-pregnancy-test |
@@ -2152,17 +2180,19 @@ section. Nothing else changes.
 | Sold by First Response | src/lib/shop.js SHOP_ITEMS pregnancy-test, SHOP_PAGE_COPY.soldBy |
 | Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
 | Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
-| Periods and fertility in the menstrual cycle | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Trying to conceive (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Trying to conceive | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Your menstrual cycle (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Your menstrual cycle | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Knowing if you are pregnant (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Knowing if you are pregnant | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Pregnancy Test (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Pregnancy Test | src/lib/library/ttc.js wait-before-pregnancy-test |
 | MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Doing a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2022. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pregnancy tests (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Pregnancy tests | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Premenstrual Syndrome (PMS) (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Premenstrual Syndrome (PMS) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
@@ -2178,8 +2208,9 @@ section. Nothing else changes.
 | Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js wait-before-pregnancy-test |
 | American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Trying to get pregnant | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Pregnancy and medicines | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Early Pregnancy Loss (American College of Obstetricians and Gynecologists, updated 2024, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Early Pregnancy Loss | src/lib/library/ttc.js wait-before-pregnancy-test |
 | American College of Obstetricians and Gynecologists, updated 2024, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
@@ -2239,7 +2270,7 @@ section. Nothing else changes.
 
 ## /library/help-getting-pregnant/
 
-119 claims, 25 labels.
+125 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2285,7 +2316,7 @@ section. Nothing else changes.
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
 | You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. | src/lib/library/ttc.js help-getting-pregnant |
-| You are having fertility treatment and have low belly pain on one side, swelling anywhere in your body, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly. | src/lib/library/ttc.js help-getting-pregnant |
+| You are having fertility treatment and have low belly pain on one side, new swelling in your belly, your legs, or anywhere else, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly, or of a blood clot. | src/lib/library/ttc.js help-getting-pregnant |
 | You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. | src/lib/library/ttc.js help-getting-pregnant |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
 | You are under 35 and have been trying for a year. | src/lib/library/ttc.js help-getting-pregnant |
@@ -2317,26 +2348,32 @@ section. Nothing else changes.
 | Treating Infertility (American College of Obstetricians and Gynecologists, published 2019, reviewed 2024) | src/lib/library/ttc.js help-getting-pregnant |
 | Treating Infertility | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, published 2019, reviewed 2024 | src/lib/library/ttc.js help-getting-pregnant |
-| Trying to get pregnant | src/lib/library/ttc.js help-getting-pregnant |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js help-getting-pregnant; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Trying to conceive (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js help-getting-pregnant |
+| Trying to conceive | src/lib/library/ttc.js help-getting-pregnant |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js help-getting-pregnant |
 | Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js help-getting-pregnant |
 | Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js help-getting-pregnant |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js help-getting-pregnant; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | The efficacy of psychological interventions for infertile women (Systematic review and meta-analysis, listed in PubMed, 2025) | src/lib/library/ttc.js help-getting-pregnant |
 | The efficacy of psychological interventions for infertile women | src/lib/library/ttc.js help-getting-pregnant |
 | Systematic review and meta-analysis, listed in PubMed, 2025 | src/lib/library/ttc.js help-getting-pregnant |
 | Repeated Miscarriages (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
 | Repeated Miscarriages | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026 | src/lib/library/ttc.js help-getting-pregnant |
-| IVF | src/lib/library/ttc.js help-getting-pregnant |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/ttc.js help-getting-pregnant; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Ovarian hyperstimulation syndrome (Rosenberg and colleagues, CMAJ, 2024) | src/lib/library/ttc.js help-getting-pregnant |
+| Ovarian hyperstimulation syndrome | src/lib/library/ttc.js help-getting-pregnant |
+| Rosenberg and colleagues, CMAJ, 2024 | src/lib/library/ttc.js help-getting-pregnant |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/ttc.js help-getting-pregnant |
+| Ectopic Pregnancy (health topic) | src/lib/library/ttc.js help-getting-pregnant |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/ttc.js help-getting-pregnant |
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
 | Ectopic Pregnancy | src/lib/library/ttc.js help-getting-pregnant |
 | Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js help-getting-pregnant |
 | Bleeding During Pregnancy | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024 | src/lib/library/ttc.js help-getting-pregnant |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/ttc.js help-getting-pregnant |
+| Pulmonary Embolism | src/lib/library/ttc.js help-getting-pregnant |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/ttc.js help-getting-pregnant |
 | Caring for Your Mental Health (National Institute of Mental Health, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
 | Caring for Your Mental Health | src/lib/library/ttc.js help-getting-pregnant |
 | National Institute of Mental Health, reviewed 2026 | src/lib/library/ttc.js help-getting-pregnant |
@@ -2390,7 +2427,7 @@ section. Nothing else changes.
 
 ## /library/morning-sickness/
 
-129 claims, 25 labels.
+138 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2412,9 +2449,9 @@ section. Nothing else changes.
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
 | The name is misleading. Nausea and vomiting in pregnancy can come in the morning, at night, or all day. It is very common in the early weeks. | src/lib/library/preg.js morning-sickness |
-| It usually starts before week 9. Many people feel better by about week 14, and most by week 16 to 20. For a few, it lasts longer or never fully lifts until birth. | src/lib/library/preg.js morning-sickness |
-| Changing hormones are thought to play a part. It is more likely if you are carrying twins, had it badly before, get motion sick, or have migraines. It does not mean your baby is sick. | src/lib/library/preg.js morning-sickness |
-| Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care. It is not caused by anything you did. | src/lib/library/preg.js morning-sickness |
+| It usually starts before week 9, and for most people it has gone by about week 14. For some it goes on for weeks or months longer. For a few, it lasts until the birth. | src/lib/library/preg.js morning-sickness |
+| Changing hormones are thought to play a part. A severe form is more likely if you are carrying more than one baby, had it in an earlier pregnancy, get motion sick, or have migraines. It does not mean your baby is sick. | src/lib/library/preg.js morning-sickness |
+| Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care. | src/lib/library/preg.js morning-sickness |
 | Nausea in pregnancy can come at any time of day. | src/lib/library/preg.js morning-sickness |
 | Mild sickness usually does not harm the baby. | src/lib/library/preg.js morning-sickness |
 | Ask for help early, because treatment can stop it from getting worse. | src/lib/library/preg.js morning-sickness |
@@ -2422,30 +2459,30 @@ section. Nothing else changes.
 | Not being able to keep fluids down needs a call right away. | src/lib/library/preg.js morning-sickness |
 | Small, plain meals | src/lib/library/preg.js morning-sickness |
 | Not rated yet | src/lib/library/preg.js morning-sickness |
-| An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. Cold food may be easier if the smell of cooking bothers you. | src/lib/library/preg.js morning-sickness |
+| An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. If cooking smells bother you, run a fan while you cook. | src/lib/library/preg.js morning-sickness |
 | Small sips, often | src/lib/library/preg.js morning-sickness |
 | Sip water through the day. Running low on fluids can make nausea worse. | src/lib/library/preg.js morning-sickness |
 | Rest and fewer triggers | src/lib/library/preg.js morning-sickness |
-| Being tired can make nausea worse, so rest when you can. Stay away from smells that set it off, and let someone else take out the trash. | src/lib/library/preg.js morning-sickness |
+| Stay away from smells that set it off, and let someone else take out the trash. Rest when you can too. Early pregnancy is tiring. | src/lib/library/preg.js morning-sickness |
 | Wrist pressure | src/lib/library/preg.js morning-sickness |
 | Limited evidence | src/lib/library/preg.js morning-sickness |
-| Some people press on the inner wrist or wear a wristband made for nausea. There is some evidence that it eases symptoms. | src/lib/library/preg.js morning-sickness |
+| Some people press on the inner wrist or wear a wristband made for nausea. A 2015 review found some evidence that this helps, but not much of it. | src/lib/library/preg.js morning-sickness |
 | Treatment in pregnancy | src/lib/library/preg.js morning-sickness |
 | Ask a clinician | src/lib/library/preg.js morning-sickness |
 | If food and rest are not enough, a clinician can talk through medicines used for nausea in pregnancy. Ask before you take anything, including vitamins, ginger products, and herbal remedies. | src/lib/library/preg.js morning-sickness |
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
-| You have not passed urine in 8 hours, your urine is very dark, or you have kept no food down for 24 hours. | src/lib/library/preg.js morning-sickness |
+| You have not been able to drink for 8 hours or eat for 24 hours, or your urine is very dark. | src/lib/library/preg.js morning-sickness |
 | Your heart is racing or pounding, or you are dizzy or faint when you stand. | src/lib/library/preg.js morning-sickness |
 | You start vomiting in the second half of pregnancy. | src/lib/library/preg.js morning-sickness |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js morning-sickness |
 | Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js morning-sickness |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js morning-sickness |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js morning-sickness |
 | Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js morning-sickness |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js morning-sickness |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js morning-sickness |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js morning-sickness |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js morning-sickness |
 | You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js morning-sickness |
 | One leg is swollen, painful, or a different color. | src/lib/library/preg.js morning-sickness |
@@ -2469,38 +2506,47 @@ section. Nothing else changes.
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js morning-sickness |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js morning-sickness |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js morning-sickness |
-| Vomiting and morning sickness | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
-| Severe vomiting in pregnancy | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Medicines in pregnancy | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js morning-sickness |
 | Body changes and discomforts | src/lib/library/preg.js morning-sickness |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js morning-sickness |
-| Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js morning-sickness |
-| Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js morning-sickness |
-| American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js morning-sickness |
+| What are some common signs of pregnancy? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2017) | src/lib/library/preg.js morning-sickness |
+| What are some common signs of pregnancy? | src/lib/library/preg.js morning-sickness |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2017 | src/lib/library/preg.js morning-sickness |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js morning-sickness |
 | Pregnancy complications | src/lib/library/preg.js morning-sickness |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js morning-sickness |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js morning-sickness |
-| Preterm Labor and Birth | src/lib/library/preg.js morning-sickness |
-| American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js morning-sickness |
-| Stomach pain in pregnancy | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Pre-eclampsia | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Your baby's movements | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js morning-sickness |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js morning-sickness |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js morning-sickness |
+| Interventions for nausea and vomiting in early pregnancy (Matthews and colleagues, Cochrane Database of Systematic Reviews, 2015) | src/lib/library/preg.js morning-sickness |
+| Interventions for nausea and vomiting in early pregnancy | src/lib/library/preg.js morning-sickness |
+| Matthews and colleagues, Cochrane Database of Systematic Reviews, 2015 | src/lib/library/preg.js morning-sickness |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js morning-sickness |
+| Pregnancy and Medicines (health topic) | src/lib/library/preg.js morning-sickness |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js morning-sickness |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/preg.js morning-sickness |
+| Pregnancy and medicines | src/lib/library/preg.js morning-sickness |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/preg.js morning-sickness |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js morning-sickness |
 | Depression During Pregnancy | src/lib/library/preg.js morning-sickness |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js morning-sickness |
+| Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js morning-sickness |
+| Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js morning-sickness |
+| American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js morning-sickness |
+| Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js morning-sickness |
+| Preterm Labor and Birth | src/lib/library/preg.js morning-sickness |
+| American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js morning-sickness |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js morning-sickness |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js morning-sickness |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js morning-sickness |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js morning-sickness |
+| Pulmonary Embolism | src/lib/library/preg.js morning-sickness |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js morning-sickness |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js morning-sickness |
+| Deep Vein Thrombosis | src/lib/library/preg.js morning-sickness |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js morning-sickness |
+| Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js morning-sickness |
+| Prenatal care and tests | src/lib/library/preg.js morning-sickness |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -2551,7 +2597,7 @@ section. Nothing else changes.
 
 ## /library/tiredness-in-pregnancy/
 
-137 claims, 25 labels.
+148 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2572,18 +2618,18 @@ section. Nothing else changes.
 | When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| Many people feel tired in pregnancy, and some feel worn out. It is most common in the first 12 weeks. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Many people feel tired in pregnancy, and some feel worn out. It is very common in the first trimester. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Hormone changes are one reason. They can also bring nausea and strong emotions at the same time. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Energy often comes back in the middle months. Later on, tiredness can return as your body carries more weight. Broken sleep adds to it. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Tiredness by itself will not harm you or your baby. Still, it can make daily life hard, above all before you have shared your news. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Energy often comes back in the middle months. Later on, tiredness can return as you get bigger and sleep gets harder. A busy baby, bathroom trips, and leg cramps can all break up the night. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Being worn out early in pregnancy is normal, and it is a good reason to rest more. It can still make daily life hard, so go easy on yourself. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Sometimes there is another cause. Low iron is common in pregnancy and can leave you tired and short of breath. Depression can also show up as very low energy. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Feeling very tired is common, most of all in the first 12 weeks. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Feeling very tired is common, most of all in the first trimester. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Rest is a real need, not a sign that you are doing something wrong. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Gentle activity can help you feel less tired. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Tiredness with breathlessness or low mood is worth a check. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Rest, and let people help | src/lib/library/preg.js tiredness-in-pregnancy |
 | Not rated yet | src/lib/library/preg.js tiredness-in-pregnancy |
-| Sit with your feet up for part of the day. Say yes when family, friends, or coworkers offer a hand. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Rest when your body asks for it, even for a short while. Say yes when family, friends, or coworkers offer a hand. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Gentle movement | src/lib/library/preg.js tiredness-in-pregnancy |
 | Limited evidence | src/lib/library/preg.js tiredness-in-pregnancy |
 | A walk at lunch or a swim may lift your energy. A 2020 review noted that earlier studies did not agree with each other. Check with your clinician before you start something new. Stop and call if you bleed, leak fluid, or feel dizzy or faint, or have chest pain, a headache, calf pain or swelling, or regular painful tightenings. | src/lib/library/preg.js tiredness-in-pregnancy |
@@ -2599,10 +2645,10 @@ section. Nothing else changes.
 | You feel faint, very dizzy, or very weak. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js tiredness-in-pregnancy |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js tiredness-in-pregnancy |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js tiredness-in-pregnancy |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js tiredness-in-pregnancy |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js tiredness-in-pregnancy |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js tiredness-in-pregnancy |
 | One leg is swollen, painful, or a different color. | src/lib/library/preg.js tiredness-in-pregnancy |
@@ -2623,17 +2669,25 @@ section. Nothing else changes.
 | Three minutes, sitting down. In for 4, out for 6. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Add an appointment | src/lib/library/preg.js tiredness-in-pregnancy |
 | Save the date of your next visit on Home. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Tiredness and sleep problems in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Body changes and discomforts | src/lib/library/preg.js tiredness-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Iron deficiency anaemia | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Stages of pregnancy (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Stages of pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| What are some common signs of pregnancy? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2017) | src/lib/library/preg.js tiredness-in-pregnancy |
+| What are some common signs of pregnancy? | src/lib/library/preg.js tiredness-in-pregnancy |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2017 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Iron-deficiency anemia (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Iron-deficiency anemia | src/lib/library/preg.js tiredness-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy complications | src/lib/library/preg.js tiredness-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Depression During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Staying healthy and safe (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Staying healthy and safe | src/lib/library/preg.js tiredness-in-pregnancy |
 | Effects of exercise on pregnancy and postpartum fatigue: a systematic review and meta-analysis (Liu and colleagues, European Journal of Obstetrics & Gynecology and Reproductive Biology, 2020) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Effects of exercise on pregnancy and postpartum fatigue: a systematic review and meta-analysis | src/lib/library/preg.js tiredness-in-pregnancy |
 | Liu and colleagues, European Journal of Obstetrics & Gynecology and Reproductive Biology, 2020 | src/lib/library/preg.js tiredness-in-pregnancy |
@@ -2643,33 +2697,36 @@ section. Nothing else changes.
 | Exercise During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Exercise During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Medicines in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Severe vomiting in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
-| Pregnancy complications | src/lib/library/preg.js tiredness-in-pregnancy |
-| Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Vomiting and morning sickness | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Insomnia (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Insomnia | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy and medicines | src/lib/library/preg.js tiredness-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy and Medicines (health topic) | src/lib/library/preg.js tiredness-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js tiredness-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js tiredness-in-pregnancy |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pulmonary Embolism | src/lib/library/preg.js tiredness-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preterm Labor and Birth | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Stomach pain in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js tiredness-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Pre-eclampsia | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
-| Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Your baby's movements | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Deep Vein Thrombosis | src/lib/library/preg.js tiredness-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Prenatal care and tests | src/lib/library/preg.js tiredness-in-pregnancy |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -2720,7 +2777,7 @@ section. Nothing else changes.
 
 ## /library/sleep-in-pregnancy/
 
-139 claims, 25 labels.
+149 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2742,9 +2799,8 @@ section. Nothing else changes.
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
 | Sleep often gets harder as your belly grows. It can be tough to get comfortable, and you may be up often to use the bathroom. Leg cramps and a busy baby can wake you too. | src/lib/library/preg.js sleep-in-pregnancy |
-| Vivid or upsetting dreams are common. A dream about your baby or the birth does not mean it will come true. | src/lib/library/preg.js sleep-in-pregnancy |
 | From 28 weeks, the safest way to fall asleep is on your side. Left or right is fine. ACOG says side sleeping may be best from the second trimester on. Studies link falling asleep on your back late in pregnancy with a higher risk of stillbirth. | src/lib/library/preg.js sleep-in-pregnancy |
-| Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. Turn onto your side and go back to sleep. | src/lib/library/preg.js sleep-in-pregnancy |
+| Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. The studies are about how you fall asleep, not how you wake. Turn onto your side and go back to sleep. | src/lib/library/preg.js sleep-in-pregnancy |
 | From 28 weeks, go to sleep on your side. | src/lib/library/preg.js sleep-in-pregnancy |
 | Either side is fine. | src/lib/library/preg.js sleep-in-pregnancy |
 | Waking up on your back is not a reason to panic. Just roll over. | src/lib/library/preg.js sleep-in-pregnancy |
@@ -2759,7 +2815,7 @@ section. Nothing else changes.
 | Less caffeine and fluid at night | src/lib/library/preg.js sleep-in-pregnancy |
 | Skip coffee, tea, and cola in the evening. Drink more of your fluids earlier in the day so you get up less at night. | src/lib/library/preg.js sleep-in-pregnancy |
 | Winding down | src/lib/library/preg.js sleep-in-pregnancy |
-| Slow breathing or another way to relax before bed may ease worry. Talking about dreams that upset you can help too. | src/lib/library/preg.js sleep-in-pregnancy |
+| Slow breathing, quiet music, or another way to relax before bed may help you settle. | src/lib/library/preg.js sleep-in-pregnancy |
 | Talking therapy for insomnia | src/lib/library/preg.js sleep-in-pregnancy |
 | Limited evidence | src/lib/library/preg.js sleep-in-pregnancy |
 | There is a therapy made for insomnia called CBT-I. A 2023 review describes it as a first choice that may ease insomnia in pregnancy. Ask a clinician if it fits you. | src/lib/library/preg.js sleep-in-pregnancy |
@@ -2771,10 +2827,10 @@ section. Nothing else changes.
 | You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js sleep-in-pregnancy |
 | Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js sleep-in-pregnancy |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js sleep-in-pregnancy |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js sleep-in-pregnancy |
 | Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js sleep-in-pregnancy |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js sleep-in-pregnancy |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js sleep-in-pregnancy |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js sleep-in-pregnancy |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js sleep-in-pregnancy |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js sleep-in-pregnancy |
 | One leg is swollen, painful, or a different color. | src/lib/library/preg.js sleep-in-pregnancy |
@@ -2794,53 +2850,64 @@ section. Nothing else changes.
 | A short plan for tonight. | src/lib/library/preg.js sleep-in-pregnancy |
 | Add an appointment | src/lib/library/preg.js sleep-in-pregnancy |
 | Save the date of your next visit on Home. | src/lib/library/preg.js sleep-in-pregnancy |
-| Tiredness and sleep problems in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js sleep-in-pregnancy |
 | Body changes and discomforts | src/lib/library/preg.js sleep-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js sleep-in-pregnancy |
-| Preventing stillbirth | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Can I sleep on my back when I'm pregnant? (American College of Obstetricians and Gynecologists, reviewed January 2021) | src/lib/library/preg.js sleep-in-pregnancy |
-| Can I sleep on my back when I'm pregnant? | src/lib/library/preg.js sleep-in-pregnancy |
-| American College of Obstetricians and Gynecologists, reviewed January 2021 | src/lib/library/preg.js sleep-in-pregnancy |
 | Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis (Cronin and colleagues, EClinicalMedicine, 2019) | src/lib/library/preg.js sleep-in-pregnancy |
 | Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis | src/lib/library/preg.js sleep-in-pregnancy |
 | Cronin and colleagues, EClinicalMedicine, 2019 | src/lib/library/preg.js sleep-in-pregnancy |
-| Medicines in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Maternal Going to Sleep Position and Late Stillbirth: Time to Act but With Care (Silver, EClinicalMedicine, 2019) | src/lib/library/preg.js sleep-in-pregnancy |
+| Maternal Going to Sleep Position and Late Stillbirth: Time to Act but With Care | src/lib/library/preg.js sleep-in-pregnancy |
+| Silver, EClinicalMedicine, 2019 | src/lib/library/preg.js sleep-in-pregnancy |
+| Can I sleep on my back when I'm pregnant? (American College of Obstetricians and Gynecologists, reviewed January 2021) | src/lib/library/preg.js sleep-in-pregnancy |
+| Can I sleep on my back when I'm pregnant? | src/lib/library/preg.js sleep-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed January 2021 | src/lib/library/preg.js sleep-in-pregnancy |
+| Staying healthy and safe (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js sleep-in-pregnancy |
+| Staying healthy and safe | src/lib/library/preg.js sleep-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026 | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy and Medicines (health topic) | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy and medicines | src/lib/library/preg.js sleep-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/preg.js sleep-in-pregnancy |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js sleep-in-pregnancy |
 | Depression During Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js sleep-in-pregnancy |
+| Insomnia (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js sleep-in-pregnancy |
+| Insomnia | src/lib/library/preg.js sleep-in-pregnancy |
 | Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis (Shang and colleagues, Sleep Medicine, 2023) | src/lib/library/preg.js sleep-in-pregnancy |
 | Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis | src/lib/library/preg.js sleep-in-pregnancy |
 | Shang and colleagues, Sleep Medicine, 2023 | src/lib/library/preg.js sleep-in-pregnancy |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Itching in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed February 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Your baby's movements | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js sleep-in-pregnancy |
 | Pregnancy complications | src/lib/library/preg.js sleep-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js sleep-in-pregnancy |
+| Intrahepatic cholestasis of pregnancy (MedlinePlus, U.S. National Library of Medicine, updated April 2024) | src/lib/library/preg.js sleep-in-pregnancy |
+| Intrahepatic cholestasis of pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated April 2024 | src/lib/library/preg.js sleep-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js sleep-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js sleep-in-pregnancy |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js sleep-in-pregnancy |
+| Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Prenatal care and tests | src/lib/library/preg.js sleep-in-pregnancy |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js sleep-in-pregnancy |
+| Pulmonary Embolism | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js sleep-in-pregnancy |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js sleep-in-pregnancy |
 | Preterm Labor and Birth | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js sleep-in-pregnancy |
-| Stomach pain in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js sleep-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js sleep-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js sleep-in-pregnancy |
-| Pre-eclampsia | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js sleep-in-pregnancy |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js sleep-in-pregnancy |
-| Vomiting and morning sickness | src/lib/library/preg.js sleep-in-pregnancy |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Deep Vein Thrombosis | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js sleep-in-pregnancy |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -2891,7 +2958,7 @@ section. Nothing else changes.
 
 ## /library/back-pain-in-pregnancy/
 
-134 claims, 25 labels.
+147 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2912,9 +2979,9 @@ section. Nothing else changes.
 | When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| Back pain is one of the most common aches of pregnancy. It can start early and often gets worse in the later months. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Back pain is one of the most common aches of pregnancy, above all in the later months. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Your growing belly shifts your balance and stretches the muscles that hold up your spine. Your back then has to work harder, so it may ache more by evening. | src/lib/library/preg.js back-pain-in-pregnancy |
-| Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this as pain low in the back, over the pubic bone, or down the thighs. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this low in the back, near the pubic bone, in the groin, or in the thighs. | src/lib/library/preg.js back-pain-in-pregnancy |
 | The pain usually goes away after the birth, though for some it lasts for months. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Back pain can also be an early sign of labor or an infection. That is why new pain, or pain with other signs, should be checked. | src/lib/library/preg.js back-pain-in-pregnancy |
 | An achy back is very common in pregnancy. | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2925,7 +2992,7 @@ section. Nothing else changes.
 | Not rated yet | src/lib/library/preg.js back-pain-in-pregnancy |
 | Walking and moving in water are good choices for many people. Ask your clinician which exercises are safe for you. Stop if something hurts. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Everyday support | src/lib/library/preg.js back-pain-in-pregnancy |
-| Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. To lift, bend your knees and keep your back straight, and leave heavy things for someone else. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. If you must lift something, squat, bend your knees, and keep your back straight. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Side sleeping with pillows | src/lib/library/preg.js back-pain-in-pregnancy |
 | Lie on your side with your knees bent. Try a pillow between your knees and one under your belly. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Warmth or cold on sore muscles | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2946,9 +3013,9 @@ section. Nothing else changes.
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js back-pain-in-pregnancy |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js back-pain-in-pregnancy |
 | It burns or hurts when you pass urine. | src/lib/library/preg.js back-pain-in-pregnancy |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js back-pain-in-pregnancy |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js back-pain-in-pregnancy |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js back-pain-in-pregnancy |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js back-pain-in-pregnancy |
 | You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js back-pain-in-pregnancy |
 | One leg is swollen, painful, or a different color. | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2958,8 +3025,8 @@ section. Nothing else changes.
 | You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
 | Back pain lasts more than two weeks. | src/lib/library/preg.js back-pain-in-pregnancy |
-| Pain makes it hard to walk, climb stairs, or turn over in bed. | src/lib/library/preg.js back-pain-in-pregnancy |
-| Pain is getting you down or keeping you from your usual day. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pain does not get better, or makes it hard to move around or sleep. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pain is wearing you down or keeping you from your usual day. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Log back pain | src/lib/library/preg.js back-pain-in-pregnancy |
 | Tap once for mild, up to three times for strong. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Log a walk or swim | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2971,39 +3038,52 @@ section. Nothing else changes.
 | Back Pain During Pregnancy (American College of Obstetricians and Gynecologists, reviewed October 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Back Pain During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed October 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
-| Pelvic pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed December 2022. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Exercise During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
-| Exercise During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Body changes and discomforts | src/lib/library/preg.js back-pain-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Preterm Labor and Birth | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
-| Medicines in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Back pain | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Stomach pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Pregnancy complications | src/lib/library/preg.js back-pain-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Exercise During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Exercise During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy and Medicines (health topic) | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy and medicines | src/lib/library/preg.js back-pain-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/preg.js back-pain-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js back-pain-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js back-pain-in-pregnancy |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js back-pain-in-pregnancy |
+| What are the symptoms of SCI? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2022) | src/lib/library/preg.js back-pain-in-pregnancy |
+| What are the symptoms of SCI? | src/lib/library/preg.js back-pain-in-pregnancy |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2022 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Cauda equina syndrome (Review, Journal of the American Academy of Orthopaedic Surgeons, 2008) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Cauda equina syndrome | src/lib/library/preg.js back-pain-in-pregnancy |
+| Review, Journal of the American Academy of Orthopaedic Surgeons, 2008 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Spinal Cord Injuries (MedlinePlus, U.S. National Library of Medicine, updated January 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Spinal Cord Injuries | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated January 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
-| Pre-eclampsia | src/lib/library/preg.js back-pain-in-pregnancy |
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Vomiting and morning sickness | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Your baby's movements | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pulmonary Embolism | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Deep Vein Thrombosis | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Prenatal care and tests | src/lib/library/preg.js back-pain-in-pregnancy |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Depression During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -3057,7 +3137,7 @@ section. Nothing else changes.
 
 ## /library/your-babys-movements/
 
-119 claims, 25 labels.
+134 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -3078,19 +3158,19 @@ section. Nothing else changes.
 | When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| Most people first feel movement between 16 and 24 weeks. In a first pregnancy it may be after 20 weeks. If you have felt nothing by 24 weeks, tell your midwife or clinician. | src/lib/library/preg.js your-babys-movements |
-| Early movements can feel like a flutter or a swirl. Later you may feel kicks, rolls, and jerks. | src/lib/library/preg.js your-babys-movements |
+| Many people start to feel movement at about 20 weeks. In a first pregnancy it can be harder to notice. If you have felt nothing by 24 weeks, tell your midwife or clinician. | src/lib/library/preg.js your-babys-movements |
+| Early movements can feel like a light flutter. Later you may feel kicks, stretches, and wiggles. | src/lib/library/preg.js your-babys-movements |
 | There is no set number that is right for every baby. What matters is your own baby's usual pattern, and any change from it. | src/lib/library/preg.js your-babys-movements |
-| A baby who is not well may move less. Calling early means you and your baby can be checked and treated sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night. | src/lib/library/preg.js your-babys-movements |
+| Moving less can be a sign that a baby needs care. Calling early means you and your baby can be checked sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night. | src/lib/library/preg.js your-babys-movements |
 | A normal count cannot tell you that your baby is well, and neither can an app or a home heartbeat monitor. If something feels different, call, whatever the count says. | src/lib/library/preg.js your-babys-movements |
 | Get to know what is usual for your baby. | src/lib/library/preg.js your-babys-movements |
 | Fewer movements, no movements, or a changed pattern means call now, not tomorrow. | src/lib/library/preg.js your-babys-movements |
-| Babies should keep moving right up to labor and during it. | src/lib/library/preg.js your-babys-movements |
+| Movements should not fade as labor gets near, or during labor. | src/lib/library/preg.js your-babys-movements |
 | Do not use a home heartbeat monitor to check on your baby. | src/lib/library/preg.js your-babys-movements |
 | No app, including Solia, can show that your baby is well. | src/lib/library/preg.js your-babys-movements |
 | Learning the pattern | src/lib/library/preg.js your-babys-movements |
 | Not rated yet | src/lib/library/preg.js your-babys-movements |
-| Notice how your baby usually moves from day to day. You do not have to count unless your care team asks you to. | src/lib/library/preg.js your-babys-movements |
+| Notice how your baby usually moves from day to day, above all from 28 weeks. Counting is one way to keep track, so ask your care team if they want you to count. | src/lib/library/preg.js your-babys-movements |
 | Counting, if your care team asks | src/lib/library/preg.js your-babys-movements |
 | Some clinicians ask people to time how long it takes to feel 10 movements. Advice differs from place to place, so ask how to count, how often, and when to call. If you count and feel fewer than 10 in two hours, call right away. If the pattern already feels different, do not wait to finish a count. | src/lib/library/preg.js your-babys-movements |
 | Being checked | src/lib/library/preg.js your-babys-movements |
@@ -3104,10 +3184,10 @@ section. Nothing else changes.
 | There is any change in your baby's usual pattern of movements. Do not wait until the next day. Call even in the middle of the night. | src/lib/library/preg.js your-babys-movements |
 | Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js your-babys-movements |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js your-babys-movements |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js your-babys-movements |
 | Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js your-babys-movements |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js your-babys-movements |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js your-babys-movements |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js your-babys-movements |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js your-babys-movements |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js your-babys-movements |
 | You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js your-babys-movements |
@@ -3125,36 +3205,51 @@ section. Nothing else changes.
 | See a question to bring to your next visit. It needs your due date. | src/lib/library/preg.js your-babys-movements |
 | Day note | src/lib/library/preg.js your-babys-movements |
 | Write down what you noticed, after you have called. | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
-| Preventing stillbirth | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| About Pregnancy (Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed May 2024) | src/lib/library/preg.js your-babys-movements |
+| About Pregnancy | src/lib/library/preg.js your-babys-movements |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed May 2024 | src/lib/library/preg.js your-babys-movements |
+| Stages of pregnancy (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js your-babys-movements |
+| Stages of pregnancy | src/lib/library/preg.js your-babys-movements |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js your-babys-movements |
+| Stillbirth (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js your-babys-movements |
+| Stillbirth | src/lib/library/preg.js your-babys-movements |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js your-babys-movements |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js your-babys-movements |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js your-babys-movements |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js your-babys-movements |
 | Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js your-babys-movements |
 | Prenatal care and tests | src/lib/library/preg.js your-babys-movements |
-| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js your-babys-movements |
 | Special Tests for Monitoring Fetal Well-Being (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js your-babys-movements |
 | Special Tests for Monitoring Fetal Well-Being | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js your-babys-movements |
+| Non-invasive monitoring solutions in the second trimester of pregnancy (Piron-Dumitrascu and colleagues, Journal of Medicine and Life, 2025) | src/lib/library/preg.js your-babys-movements |
+| Non-invasive monitoring solutions in the second trimester of pregnancy | src/lib/library/preg.js your-babys-movements |
+| Piron-Dumitrascu and colleagues, Journal of Medicine and Life, 2025 | src/lib/library/preg.js your-babys-movements |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js your-babys-movements |
 | Pregnancy complications | src/lib/library/preg.js your-babys-movements |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js your-babys-movements |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| A better understanding of the association between maternal perception of foetal movements and late stillbirth (Thompson and colleagues, BMC Medicine, 2021) | src/lib/library/preg.js your-babys-movements |
+| A better understanding of the association between maternal perception of foetal movements and late stillbirth | src/lib/library/preg.js your-babys-movements |
+| Thompson and colleagues, BMC Medicine, 2021 | src/lib/library/preg.js your-babys-movements |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js your-babys-movements |
 | Preterm Labor and Birth | src/lib/library/preg.js your-babys-movements |
-| Stomach pain in pregnancy | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js your-babys-movements |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js your-babys-movements |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js your-babys-movements |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js your-babys-movements |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js your-babys-movements |
-| Pre-eclampsia | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js your-babys-movements |
+| Body changes and discomforts | src/lib/library/preg.js your-babys-movements |
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js your-babys-movements |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js your-babys-movements |
-| Vomiting and morning sickness | src/lib/library/preg.js your-babys-movements |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js your-babys-movements |
+| Pulmonary Embolism | src/lib/library/preg.js your-babys-movements |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js your-babys-movements |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js your-babys-movements |
+| Deep Vein Thrombosis | src/lib/library/preg.js your-babys-movements |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js your-babys-movements |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js your-babys-movements |
 | Depression During Pregnancy | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js your-babys-movements |
@@ -3208,7 +3303,7 @@ section. Nothing else changes.
 
 ## /library/hot-flashes/
 
-115 claims, 26 labels.
+118 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -3230,11 +3325,11 @@ section. Nothing else changes.
 | In the app | label |
 | Products | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| A hot flash is a wave of heat that comes on fast, mostly in the face, neck, and chest. You may flush and sweat, feel dizzy or anxious, or notice your heart beating hard. | src/lib/library/peri.js hot-flashes |
+| A hot flash is a wave of heat that comes on fast, mostly in the face, neck, and chest. You may also flush and sweat. | src/lib/library/peri.js hot-flashes |
 | One can pass in seconds or go on for several minutes. Some people get a few in a month, and others get several in a day. | src/lib/library/peri.js hot-flashes |
 | They are linked with the drop in hormones around menopause, and they can start while you still have periods. When they come during sleep, they are called night sweats. | src/lib/library/peri.js hot-flashes |
-| Many people have them for years, and about 7 to 12 years is a common average. Some have hardly any trouble. Black women are more likely to have hot flashes that are strong and last longer. | src/lib/library/peri.js hot-flashes |
-| Herbal products are often sold for hot flashes, but few have been well studied. A Cochrane review of black cohosh did not find enough evidence to support it. Some herbal products can cause serious side effects when mixed with medicines, so ask a clinician or pharmacist first. | src/lib/library/peri.js hot-flashes |
+| Many people have them for years. The average is about 7 to 12 years, and for some people it is longer. They can be mild, or strong enough to disrupt your day. | src/lib/library/peri.js hot-flashes |
+| Herbal products are often sold for hot flashes, but few have been well studied. A Cochrane review of black cohosh did not find enough evidence to support it. Some herbs can clash with medicines or cause harm, so ask a clinician or pharmacist first. | src/lib/library/peri.js hot-flashes |
 | Hot flashes can begin before your periods stop. | src/lib/library/peri.js hot-flashes |
 | How often they come, and how strong they are, differs a lot from person to person. | src/lib/library/peri.js hot-flashes |
 | There are hormone and nonhormone treatments, and each has benefits and risks. | src/lib/library/peri.js hot-flashes |
@@ -3245,9 +3340,9 @@ section. Nothing else changes.
 | This is a practical kind of talk therapy. The Menopause Society recommends it for hot flashes. It can lower how much they bother you, even if they still come. | src/lib/library/peri.js hot-flashes |
 | Layers and cooler air | src/lib/library/peri.js hot-flashes |
 | Limited evidence | src/lib/library/peri.js hot-flashes |
-| Light clothing, a fan, or a cold drink may feel good in the moment. Studies have not clearly shown that cooling cuts down hot flashes, so think of it as comfort. | src/lib/library/peri.js hot-flashes |
+| Dressing in layers or using a small fan may feel good in the moment. Studies have not clearly shown that cooling cuts down hot flashes, so think of it as comfort. | src/lib/library/peri.js hot-flashes |
 | Looking for your own triggers | src/lib/library/peri.js hot-flashes |
-| Spicy food, caffeine, hot drinks, alcohol, and smoking are often named as triggers. Research has not shown that avoiding them works for everyone. If you see a clear link in your own log, it may be worth a try. | src/lib/library/peri.js hot-flashes |
+| Spicy food, caffeine, alcohol, and smoking are often named as triggers. Research has not shown that avoiding them works for everyone. If you see a clear link in your own log, it may be worth a try. | src/lib/library/peri.js hot-flashes |
 | Regular movement | src/lib/library/peri.js hot-flashes |
 | Studies disagree on whether exercise eases hot flashes, and the evidence is weak. It has other benefits in midlife, such as slowing bone loss. | src/lib/library/peri.js hot-flashes |
 | Treatment from a clinician | src/lib/library/peri.js hot-flashes |
@@ -3256,12 +3351,12 @@ section. Nothing else changes.
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
-| Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint. | src/lib/library/peri.js hot-flashes |
+| Your heart keeps racing or pounding and does not calm down, or it comes with chest pain, trouble breathing, or feeling faint. | src/lib/library/peri.js hot-flashes |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
 | Hot flashes disturb your sleep, your work, or your day, or you want to know your options. | src/lib/library/peri.js hot-flashes |
-| You keep noticing a fast or pounding heartbeat, even if you feel well. | src/lib/library/peri.js hot-flashes |
-| You have heavy sweating along with a fever, a cough, or weight loss you cannot explain. | src/lib/library/peri.js hot-flashes |
-| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js hot-flashes |
+| Your heart often beats fast, pounds, or flutters, even if you feel well otherwise. | src/lib/library/peri.js hot-flashes |
+| You sweat heavily and also have a fever, a cough, or weight loss you cannot explain. | src/lib/library/peri.js hot-flashes |
+| You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. | src/lib/library/peri.js hot-flashes |
 | Log hot flashes | src/lib/library/peri.js hot-flashes |
 | Mark how strong they were today, or fill in a day you missed. | src/lib/library/peri.js hot-flashes |
 | Hot flashes and rough nights | src/lib/library/peri.js hot-flashes |
@@ -3277,23 +3372,17 @@ section. Nothing else changes.
 | The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js hot-flashes |
 | The Menopause Years | src/lib/library/peri.js hot-flashes |
 | American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js hot-flashes |
-| Symptoms of menopause and perimenopause | src/lib/library/peri.js hot-flashes |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js hot-flashes; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Menopause symptoms and relief (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js hot-flashes |
 | Menopause symptoms and relief | src/lib/library/peri.js hot-flashes |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js hot-flashes |
-| What are menopause and perimenopause? | src/lib/library/peri.js hot-flashes |
 | Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js hot-flashes |
 | Menopause basics | src/lib/library/peri.js hot-flashes |
-| Treatment for menopause and perimenopause | src/lib/library/peri.js hot-flashes |
 | Black cohosh for menopausal symptoms (Cochrane Database of Systematic Reviews, 2012) | src/lib/library/peri.js hot-flashes |
 | Black cohosh for menopausal symptoms | src/lib/library/peri.js hot-flashes |
 | Cochrane Database of Systematic Reviews, 2012 | src/lib/library/peri.js hot-flashes |
 | The 2023 nonhormone therapy position statement (The North American Menopause Society, Menopause, 2023) | src/lib/library/peri.js hot-flashes |
 | The 2023 nonhormone therapy position statement | src/lib/library/peri.js hot-flashes |
 | The North American Menopause Society, Menopause, 2023 | src/lib/library/peri.js hot-flashes |
-| Things you can do to help menopause and perimenopause symptoms | src/lib/library/peri.js hot-flashes |
 | Menopause treatment (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js hot-flashes |
 | Menopause treatment | src/lib/library/peri.js hot-flashes |
 | Effects of exercise on vasomotor symptoms in menopausal women (Systematic review and meta-analysis (PubMed 35904028), 2022) | src/lib/library/peri.js hot-flashes |
@@ -3302,10 +3391,19 @@ section. Nothing else changes.
 | Hormone Therapy for Menopause (American College of Obstetricians and Gynecologists, updated October 2021, reviewed February 2024) | src/lib/library/peri.js hot-flashes |
 | Hormone Therapy for Menopause | src/lib/library/peri.js hot-flashes |
 | American College of Obstetricians and Gynecologists, updated October 2021, reviewed February 2024 | src/lib/library/peri.js hot-flashes |
-| Heart palpitations | src/lib/library/peri.js hot-flashes |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/peri.js hot-flashes; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Night sweats | src/lib/library/peri.js hot-flashes |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2023. | src/lib/library/peri.js hot-flashes; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Menopause (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/peri.js hot-flashes |
+| Menopause | src/lib/library/peri.js hot-flashes |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/peri.js hot-flashes |
+| Herbal Medicine (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/peri.js hot-flashes |
+| Herbal Medicine | src/lib/library/peri.js hot-flashes |
+| MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/peri.js hot-flashes |
+| Arrhythmia (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/peri.js hot-flashes |
+| Arrhythmia | src/lib/library/peri.js hot-flashes |
+| Tuberculosis (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/peri.js hot-flashes |
+| Tuberculosis | src/lib/library/peri.js hot-flashes |
+| MedlinePlus, U.S. National Library of Medicine, updated 2024 | src/lib/library/peri.js hot-flashes |
+| Lymphoma (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/peri.js hot-flashes |
+| Lymphoma | src/lib/library/peri.js hot-flashes |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -3356,7 +3454,7 @@ section. Nothing else changes.
 
 ## /library/night-sweats-and-sleep/
 
-126 claims, 26 labels.
+136 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -3380,23 +3478,23 @@ section. Nothing else changes.
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
 | Night sweats are hot flashes that happen while you sleep. They can wake you up and leave you worn out the next day. | src/lib/library/peri.js night-sweats-and-sleep |
 | Sweats are only one reason for a bad night. You may find it hard to fall asleep, or wake long before you planned to. A full bladder, a low mood, or worry can also break up sleep. | src/lib/library/peri.js night-sweats-and-sleep |
-| Poor sleep can spill into the day. It may leave you short-tempered, stressed, or foggy. | src/lib/library/peri.js night-sweats-and-sleep |
-| Not every night sweat comes from menopause. Some medicines, low blood sugar, and alcohol can also cause them. A room or bedding that is too warm can make anyone sweat. | src/lib/library/peri.js night-sweats-and-sleep |
-| Sleep apnea is another cause of broken sleep, and it can start around menopause. Breathing stops and starts during the night, often with gasps or snorts. It needs treatment, so it is worth asking about. | src/lib/library/peri.js night-sweats-and-sleep |
+| Poor sleep can spill into the day. It may leave you tired, irritable, or anxious, and make it hard to focus. | src/lib/library/peri.js night-sweats-and-sleep |
+| Not every night sweat comes from menopause. Low blood sugar, thyroid problems, and some infections can also cause heavy sweating. Anyone can sweat when a room is too hot. | src/lib/library/peri.js night-sweats-and-sleep |
+| Sleep apnea is another cause of broken sleep, and it can start around menopause. Breathing stops again and again in the night, and often restarts with a snort or a choking sound. It needs treatment, so it is worth asking about. | src/lib/library/peri.js night-sweats-and-sleep |
 | Night sweats and trouble sleeping often come together, but you can have one without the other. | src/lib/library/peri.js night-sweats-and-sleep |
 | Easing night sweats may also help you sleep. | src/lib/library/peri.js night-sweats-and-sleep |
 | Trouble sleeping can be treated, so it is worth telling a clinician. | src/lib/library/peri.js night-sweats-and-sleep |
-| Loud gasping, or pauses in breathing that someone else notices, should be checked. | src/lib/library/peri.js night-sweats-and-sleep |
-| If you feel sleepy, do not drive. | src/lib/library/peri.js night-sweats-and-sleep |
+| Loud snoring with choking sounds, or pauses in breathing that someone else notices, should be checked. | src/lib/library/peri.js night-sweats-and-sleep |
+| Poor sleep can make you drowsy at the wheel. If you feel sleepy, do not drive. | src/lib/library/peri.js night-sweats-and-sleep |
 | CBT for insomnia (CBT-I) | src/lib/library/peri.js night-sweats-and-sleep |
 | Some evidence | src/lib/library/peri.js night-sweats-and-sleep |
-| This program works on the habits and worries that keep you awake. In reviews of women around menopause, it improved sleep. One review rated the overall proof as very low quality, so results may vary. It can be done with a therapist or as an online program. | src/lib/library/peri.js night-sweats-and-sleep |
+| This program works on the habits and worries that keep you awake. In reviews of women around menopause, it improved sleep. One review rated the overall proof as very low quality, so results may vary. You usually work with a therapist over a number of weeks. | src/lib/library/peri.js night-sweats-and-sleep |
 | A steady sleep routine | src/lib/library/peri.js night-sweats-and-sleep |
 | Not rated yet | src/lib/library/peri.js night-sweats-and-sleep |
 | Get up at the same time each day, and go to bed when you feel sleepy. Give yourself a quiet hour first, with screens off. Caffeine and alcohol close to bedtime can keep you up. | src/lib/library/peri.js night-sweats-and-sleep |
 | A cooler bed and room | src/lib/library/peri.js night-sweats-and-sleep |
 | Limited evidence | src/lib/library/peri.js night-sweats-and-sleep |
-| Try light nightclothes, a cool bedroom, or a fan. This can feel better, but research has not clearly shown that it reduces sweats. | src/lib/library/peri.js night-sweats-and-sleep |
+| Try layers you can take off, a cool bedroom, or a fan. This can feel better, but research has not clearly shown that it reduces sweats. | src/lib/library/peri.js night-sweats-and-sleep |
 | Movement during the day | src/lib/library/peri.js night-sweats-and-sleep |
 | In a review of studies in midlife women, exercise was linked with better sleep. The proof was rated very low quality. Finish hard exercise well before bed. | src/lib/library/peri.js night-sweats-and-sleep |
 | Treatment from a clinician | src/lib/library/peri.js night-sweats-and-sleep |
@@ -3405,14 +3503,14 @@ section. Nothing else changes.
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
-| Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint. | src/lib/library/peri.js night-sweats-and-sleep |
+| Your heart keeps racing or pounding and does not calm down, or it comes with chest pain, trouble breathing, or feeling faint. | src/lib/library/peri.js night-sweats-and-sleep |
 | You have thoughts of suicide or of harming yourself. In the US, call or text 988, the Suicide & Crisis Lifeline, at any hour. If your life is in danger, get emergency help now. | src/lib/library/peri.js night-sweats-and-sleep |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
-| Sweats often wake you, soak your sheets, or worry you. | src/lib/library/peri.js night-sweats-and-sleep |
-| You also have a fever, a cough, diarrhea, or weight loss you cannot explain. | src/lib/library/peri.js night-sweats-and-sleep |
-| You have slept badly for months, or poor sleep makes daily life hard. | src/lib/library/peri.js night-sweats-and-sleep |
-| You gasp, snort, or stop breathing in your sleep, or you are very tired every day. | src/lib/library/peri.js night-sweats-and-sleep |
-| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js night-sweats-and-sleep |
+| Night sweats keep waking you, soak your bedding, or have you worried. | src/lib/library/peri.js night-sweats-and-sleep |
+| Night sweats come with a fever, a cough, diarrhea, or weight loss you cannot explain. | src/lib/library/peri.js night-sweats-and-sleep |
+| Trouble sleeping has gone on for months, or it gets in the way of your days. | src/lib/library/peri.js night-sweats-and-sleep |
+| You snort, choke, or stop breathing in your sleep, or you are very tired every day. | src/lib/library/peri.js night-sweats-and-sleep |
+| You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. | src/lib/library/peri.js night-sweats-and-sleep |
 | Log the night | src/lib/library/peri.js night-sweats-and-sleep |
 | Note night sweats, how you slept, and your hours if you know them. | src/lib/library/peri.js night-sweats-and-sleep |
 | Bed is for sleep | src/lib/library/peri.js night-sweats-and-sleep |
@@ -3435,14 +3533,6 @@ section. Nothing else changes.
 | The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js night-sweats-and-sleep |
 | The Menopause Years | src/lib/library/peri.js night-sweats-and-sleep |
 | American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js night-sweats-and-sleep |
-| Insomnia | src/lib/library/peri.js night-sweats-and-sleep |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
-| Symptoms of menopause and perimenopause | src/lib/library/peri.js night-sweats-and-sleep |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Night sweats | src/lib/library/peri.js night-sweats-and-sleep |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2023. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Sleep apnoea | src/lib/library/peri.js night-sweats-and-sleep |
 | Effects of cognitive behavioral therapy on sleep quality and insomnia severity in women with menopausal insomnia (Moon and colleagues, Women's Health Nursing, 2025) | src/lib/library/peri.js night-sweats-and-sleep |
 | Effects of cognitive behavioral therapy on sleep quality and insomnia severity in women with menopausal insomnia | src/lib/library/peri.js night-sweats-and-sleep |
 | Moon and colleagues, Women's Health Nursing, 2025 | src/lib/library/peri.js night-sweats-and-sleep |
@@ -3457,14 +3547,32 @@ section. Nothing else changes.
 | The 2023 nonhormone therapy position statement (The North American Menopause Society, Menopause, 2023) | src/lib/library/peri.js night-sweats-and-sleep |
 | The 2023 nonhormone therapy position statement | src/lib/library/peri.js night-sweats-and-sleep |
 | The North American Menopause Society, Menopause, 2023 | src/lib/library/peri.js night-sweats-and-sleep |
-| Things you can do to help menopause and perimenopause symptoms | src/lib/library/peri.js night-sweats-and-sleep |
 | Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js night-sweats-and-sleep |
 | Menopause basics | src/lib/library/peri.js night-sweats-and-sleep |
-| Heart palpitations | src/lib/library/peri.js night-sweats-and-sleep |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/peri.js night-sweats-and-sleep; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Depression (National Institute of Mental Health, revised 2024) | src/lib/library/peri.js night-sweats-and-sleep |
 | Depression | src/lib/library/peri.js night-sweats-and-sleep |
 | National Institute of Mental Health, revised 2024 | src/lib/library/peri.js night-sweats-and-sleep |
+| Insomnia (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/peri.js night-sweats-and-sleep |
+| Insomnia | src/lib/library/peri.js night-sweats-and-sleep |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/peri.js night-sweats-and-sleep |
+| Insomnia (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/peri.js night-sweats-and-sleep |
+| MedlinePlus, U.S. National Library of Medicine, updated 2024 | src/lib/library/peri.js night-sweats-and-sleep |
+| Menopause (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/peri.js night-sweats-and-sleep |
+| Menopause | src/lib/library/peri.js night-sweats-and-sleep |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/peri.js night-sweats-and-sleep |
+| Sleep Apnea (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/peri.js night-sweats-and-sleep |
+| Sleep Apnea | src/lib/library/peri.js night-sweats-and-sleep |
+| MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/peri.js night-sweats-and-sleep |
+| Sweat (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/peri.js night-sweats-and-sleep |
+| Sweat | src/lib/library/peri.js night-sweats-and-sleep |
+| Tuberculosis (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/peri.js night-sweats-and-sleep |
+| Tuberculosis | src/lib/library/peri.js night-sweats-and-sleep |
+| Lymphoma (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/peri.js night-sweats-and-sleep |
+| Lymphoma | src/lib/library/peri.js night-sweats-and-sleep |
+| Hyperthyroidism (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/peri.js night-sweats-and-sleep |
+| Hyperthyroidism | src/lib/library/peri.js night-sweats-and-sleep |
+| Arrhythmia (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/peri.js night-sweats-and-sleep |
+| Arrhythmia | src/lib/library/peri.js night-sweats-and-sleep |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -3515,7 +3623,7 @@ section. Nothing else changes.
 
 ## /library/changing-periods-in-perimenopause/
 
-111 claims, 26 labels.
+108 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -3564,7 +3672,7 @@ section. Nothing else changes.
 | You are bleeding heavily and have chest pain, trouble breathing, or feel dizzy or lightheaded. Get emergency care. | src/lib/library/peri.js changing-periods-in-perimenopause |
 | You could be pregnant and have sudden, strong belly pain, shoulder pain, weakness, or fainting. Get emergency care. | src/lib/library/peri.js changing-periods-in-perimenopause |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
-| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js changing-periods-in-perimenopause |
+| You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. | src/lib/library/peri.js changing-periods-in-perimenopause |
 | You bleed or spot between periods, or after sex. | src/lib/library/peri.js changing-periods-in-perimenopause |
 | Your periods last more than 7 days, or are heavier than they used to be. | src/lib/library/peri.js changing-periods-in-perimenopause |
 | You use pads or tampons in pairs, change them during the night, or pass clots the size of a quarter or larger. | src/lib/library/peri.js changing-periods-in-perimenopause |
@@ -3584,9 +3692,6 @@ section. Nothing else changes.
 | My Periods Have Changed. Is Menopause Around the Corner? (American College of Obstetricians and Gynecologists, published October 2020, reviewed February 2026) | src/lib/library/peri.js changing-periods-in-perimenopause |
 | My Periods Have Changed. Is Menopause Around the Corner? | src/lib/library/peri.js changing-periods-in-perimenopause |
 | American College of Obstetricians and Gynecologists, published October 2020, reviewed February 2026 | src/lib/library/peri.js changing-periods-in-perimenopause |
-| Symptoms of menopause and perimenopause | src/lib/library/peri.js changing-periods-in-perimenopause |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js changing-periods-in-perimenopause; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js changing-periods-in-perimenopause |
 | The Menopause Years | src/lib/library/peri.js changing-periods-in-perimenopause |
 | American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js changing-periods-in-perimenopause |
@@ -3659,7 +3764,7 @@ section. Nothing else changes.
 
 ## /library/mood-changes-in-perimenopause/
 
-114 claims, 25 labels.
+109 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -3713,7 +3818,7 @@ section. Nothing else changes.
 | You have lost interest in things you usually enjoy. | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Worry, anger, or mood swings get in the way of work, sleep, or relationships. | src/lib/library/peri.js mood-changes-in-perimenopause |
 | You have had depression or anxiety before and feel it coming back. | src/lib/library/peri.js mood-changes-in-perimenopause |
-| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js mood-changes-in-perimenopause |
+| You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Your mood today | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Tap the face that fits today, from very low to very good. | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Reframe one thought | src/lib/library/peri.js mood-changes-in-perimenopause |
@@ -3728,9 +3833,6 @@ section. Nothing else changes.
 | Menopause symptoms and relief (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Menopause symptoms and relief | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js mood-changes-in-perimenopause |
-| Symptoms of menopause and perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js mood-changes-in-perimenopause; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | The risk of depression in the menopausal stages (Badawy and colleagues, Journal of Affective Disorders, 2024) | src/lib/library/peri.js mood-changes-in-perimenopause |
 | The risk of depression in the menopausal stages | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Badawy and colleagues, Journal of Affective Disorders, 2024 | src/lib/library/peri.js mood-changes-in-perimenopause |
@@ -3743,7 +3845,6 @@ section. Nothing else changes.
 | Depression in Women (National Institute of Mental Health, revised 2023) | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Depression in Women | src/lib/library/peri.js mood-changes-in-perimenopause |
 | National Institute of Mental Health, revised 2023 | src/lib/library/peri.js mood-changes-in-perimenopause |
-| Things you can do to help menopause and perimenopause symptoms | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Effect of leisure-time physical activity on depression and depressive symptoms in menopausal women (Liu and colleagues, Frontiers in Psychiatry, 2025) | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Effect of leisure-time physical activity on depression and depressive symptoms in menopausal women | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Liu and colleagues, Frontiers in Psychiatry, 2025 | src/lib/library/peri.js mood-changes-in-perimenopause |
@@ -3752,7 +3853,6 @@ section. Nothing else changes.
 | The effectiveness of mindfulness-based interventions on menopausal symptoms (Wang and colleagues, Journal of Affective Disorders, 2025) | src/lib/library/peri.js mood-changes-in-perimenopause |
 | The effectiveness of mindfulness-based interventions on menopausal symptoms | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Wang and colleagues, Journal of Affective Disorders, 2025 | src/lib/library/peri.js mood-changes-in-perimenopause |
-| Treatment for menopause and perimenopause | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Menopause basics | src/lib/library/peri.js mood-changes-in-perimenopause |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
@@ -3805,7 +3905,7 @@ section. Nothing else changes.
 
 ## /library/vaginal-dryness/
 
-107 claims, 25 labels.
+119 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -3830,7 +3930,7 @@ section. Nothing else changes.
 | Estrogen helps keep this tissue moist, thick, and stretchy. When estrogen drops, the tissue can get thinner and drier. | src/lib/library/peri.js vaginal-dryness |
 | The bladder can be affected as well. You may need to pee more often, or get more urinary tract infections (UTIs). Clinicians group these changes under one name, genitourinary syndrome of menopause, or GSM. | src/lib/library/peri.js vaginal-dryness |
 | Some menopause symptoms ease with time, but this one may not. Without treatment, it can get worse over the years. You can bring it up at any visit. | src/lib/library/peri.js vaginal-dryness |
-| Menopause is not the only cause. Breastfeeding, some allergy medicines and antidepressants, cancer treatment, and scented washes can all play a part. If you think a prescribed medicine is part of it, talk with a clinician before you stop it. | src/lib/library/peri.js vaginal-dryness |
+| Menopause is not the only cause. Breastfeeding, some allergy medicines and antidepressants, and cancer treatment can all play a part. Some sprays, soaps, and douches can irritate the area too. If you think a prescribed medicine is part of it, talk with a clinician before you stop it. | src/lib/library/peri.js vaginal-dryness |
 | Dryness is common, and there are treatments for it. | src/lib/library/peri.js vaginal-dryness |
 | Moisturizers and lubricants do different jobs, and you can use both. | src/lib/library/peri.js vaginal-dryness |
 | Sex does not have to hurt, and pain is a good reason to ask for help. | src/lib/library/peri.js vaginal-dryness |
@@ -3838,26 +3938,26 @@ section. Nothing else changes.
 | Bleeding after sex should be checked, even if you think dryness is the cause. | src/lib/library/peri.js vaginal-dryness |
 | Vaginal moisturizer | src/lib/library/peri.js vaginal-dryness |
 | Limited evidence | src/lib/library/peri.js vaginal-dryness |
-| This is used every few days, not just for sex, to add moisture. A review found it may ease dryness, but the proof was weak and most studies were short. You can buy one without a prescription. Choose one made for the vagina, since other creams can irritate. | src/lib/library/peri.js vaginal-dryness |
+| This is used every few days, not just for sex, to add moisture. A review found it may ease dryness, but the proof was weak and most studies were short. You can buy one without a prescription. Choose one made for the vagina. | src/lib/library/peri.js vaginal-dryness |
 | Lubricant during sex | src/lib/library/peri.js vaginal-dryness |
 | Not rated yet | src/lib/library/peri.js vaginal-dryness |
 | A water-based lubricant can cut down on rubbing and pain. Oil-based ones can irritate and can damage condoms. | src/lib/library/peri.js vaginal-dryness |
 | Going easy on the skin | src/lib/library/peri.js vaginal-dryness |
-| Skip scented soaps, washes, and douches in and around the vagina. Use an unscented wash if you want one. | src/lib/library/peri.js vaginal-dryness |
+| Skip scented soaps, sprays, and douches in and around the vagina. Rinsing the outside with warm water does no harm. | src/lib/library/peri.js vaginal-dryness |
 | Treatment from a clinician | src/lib/library/peri.js vaginal-dryness |
 | Ask a clinician | src/lib/library/peri.js vaginal-dryness |
 | Options include low-dose hormones placed in the vagina and other prescription medicines. They have benefits and risks that depend on you. If you have or have had breast cancer, talk with your cancer care team before you use any hormone, even in the vagina. | src/lib/library/peri.js vaginal-dryness |
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
-| You have signs of a UTI along with a fever, shivering, blood in your pee, or pain in your lower belly or in your back under the ribs. This may be a kidney infection. | src/lib/library/peri.js vaginal-dryness |
-| You have signs of a UTI and become confused, very drowsy, or have trouble speaking. Get emergency care. | src/lib/library/peri.js vaginal-dryness |
+| You have signs of a UTI along with a fever, chills, blood in your pee, throwing up, or pain in your lower belly, back, side, or groin. This may be a kidney infection. | src/lib/library/peri.js vaginal-dryness |
+| You may have a UTI and you become confused or unusually sleepy, or have trouble speaking. Get emergency care. | src/lib/library/peri.js vaginal-dryness |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
-| Moisturizers or lubricants have not helped, or dryness affects your daily life or sex. | src/lib/library/peri.js vaginal-dryness |
-| You have discharge that is unusual for you. | src/lib/library/peri.js vaginal-dryness |
+| You have tried moisturizers or lubricants without enough relief, or dryness gets in the way of daily life or sex. | src/lib/library/peri.js vaginal-dryness |
+| Your discharge looks or smells different from usual. | src/lib/library/peri.js vaginal-dryness |
 | You bleed after sex or between periods. | src/lib/library/peri.js vaginal-dryness |
 | It burns when you pee, or you keep getting UTIs. | src/lib/library/peri.js vaginal-dryness |
-| You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. | src/lib/library/peri.js vaginal-dryness |
+| You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. | src/lib/library/peri.js vaginal-dryness |
 | Log dryness | src/lib/library/peri.js vaginal-dryness |
 | Mark how much it bothered you on any day. | src/lib/library/peri.js vaginal-dryness |
 | Add bladder symptoms | src/lib/library/peri.js vaginal-dryness |
@@ -3869,9 +3969,6 @@ section. Nothing else changes.
 | Experiencing Vaginal Dryness? Here's What You Need to Know. (American College of Obstetricians and Gynecologists, updated October 2020, reviewed April 2026) | src/lib/library/peri.js vaginal-dryness |
 | Experiencing Vaginal Dryness? Here's What You Need to Know. | src/lib/library/peri.js vaginal-dryness |
 | American College of Obstetricians and Gynecologists, updated October 2020, reviewed April 2026 | src/lib/library/peri.js vaginal-dryness |
-| Symptoms of menopause and perimenopause | src/lib/library/peri.js vaginal-dryness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed May 2026. | src/lib/library/peri.js vaginal-dryness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | The Menopause Years (American College of Obstetricians and Gynecologists, reviewed December 2025) | src/lib/library/peri.js vaginal-dryness |
 | The Menopause Years | src/lib/library/peri.js vaginal-dryness |
 | American College of Obstetricians and Gynecologists, reviewed December 2025 | src/lib/library/peri.js vaginal-dryness |
@@ -3880,7 +3977,6 @@ section. Nothing else changes.
 | Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026 | src/lib/library/peri.js vaginal-dryness |
 | Menopause basics (Office on Women's Health, U.S. Department of Health and Human Services, updated October 2026) | src/lib/library/peri.js vaginal-dryness |
 | Menopause basics | src/lib/library/peri.js vaginal-dryness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2025. | src/lib/library/peri.js vaginal-dryness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Depression (National Institute of Mental Health, revised 2024) | src/lib/library/peri.js vaginal-dryness |
 | Depression | src/lib/library/peri.js vaginal-dryness |
 | National Institute of Mental Health, revised 2024 | src/lib/library/peri.js vaginal-dryness |
@@ -3892,8 +3988,24 @@ section. Nothing else changes.
 | Hormonal Treatments and Vaginal Moisturizers for Genitourinary Syndrome of Menopause (Danan and colleagues, Annals of Internal Medicine, 2024) | src/lib/library/peri.js vaginal-dryness |
 | Hormonal Treatments and Vaginal Moisturizers for Genitourinary Syndrome of Menopause | src/lib/library/peri.js vaginal-dryness |
 | Danan and colleagues, Annals of Internal Medicine, 2024 | src/lib/library/peri.js vaginal-dryness |
-| Things you can do to help menopause and perimenopause symptoms | src/lib/library/peri.js vaginal-dryness |
-| Urinary tract infections (UTIs) | src/lib/library/peri.js vaginal-dryness |
+| Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/peri.js vaginal-dryness |
+| Period problems | src/lib/library/peri.js vaginal-dryness |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/peri.js vaginal-dryness |
+| Vaginitis (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/peri.js vaginal-dryness |
+| Vaginitis | src/lib/library/peri.js vaginal-dryness |
+| MedlinePlus, U.S. National Library of Medicine, updated 2024 | src/lib/library/peri.js vaginal-dryness |
+| Douching (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/peri.js vaginal-dryness |
+| Douching | src/lib/library/peri.js vaginal-dryness |
+| Urinary tract infections (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/peri.js vaginal-dryness |
+| Urinary tract infections | src/lib/library/peri.js vaginal-dryness |
+| Symptoms & Causes of Kidney Infection (Pyelonephritis) (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2024) | src/lib/library/peri.js vaginal-dryness |
+| Symptoms & Causes of Kidney Infection (Pyelonephritis) | src/lib/library/peri.js vaginal-dryness |
+| National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2024 | src/lib/library/peri.js vaginal-dryness |
+| Sepsis (MedlinePlus, U.S. National Library of Medicine, updated 2023) | src/lib/library/peri.js vaginal-dryness |
+| Sepsis | src/lib/library/peri.js vaginal-dryness |
+| MedlinePlus, U.S. National Library of Medicine, updated 2023 | src/lib/library/peri.js vaginal-dryness |
+| Delirium (MedlinePlus, U.S. National Library of Medicine, updated 2023) | src/lib/library/peri.js vaginal-dryness |
+| Delirium | src/lib/library/peri.js vaginal-dryness |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -3944,7 +4056,7 @@ section. Nothing else changes.
 
 ## /library/pcos-basics/
 
-126 claims, 25 labels.
+127 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -3982,7 +4094,7 @@ section. Nothing else changes.
 | Not rated yet | src/lib/library/pcos.js pcos-basics |
 | Experts do not single out one eating plan for PCOS. If food or weight is on your mind, a clinician or dietitian can talk through what fits you. | src/lib/library/pcos.js pcos-basics |
 | Support for your mood | src/lib/library/pcos.js pcos-basics |
-| Talking therapy or a support group can help when PCOS brings anxiety or low mood. | src/lib/library/pcos.js pcos-basics |
+| If PCOS comes with anxiety or low mood, talk therapy is one treatment that can help. It can be one to one or in a group. | src/lib/library/pcos.js pcos-basics |
 | Treatment from a clinician | src/lib/library/pcos.js pcos-basics |
 | Ask a clinician | src/lib/library/pcos.js pcos-basics |
 | The plan depends on your symptoms, your health, and whether you want to get pregnant. Options include hormonal birth control, metformin, and medicines that help with ovulation. Some treatments are not safe in pregnancy, so say if you are trying or might be pregnant. | src/lib/library/pcos.js pcos-basics |
@@ -4012,9 +4124,6 @@ section. Nothing else changes.
 | Polycystic Ovary Syndrome (PCOS) (American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025) | src/lib/library/pcos.js pcos-basics |
 | Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-basics |
 | American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025 | src/lib/library/pcos.js pcos-basics |
-| Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-basics |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-basics; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process (Teede and others, The Lancet, 2026) | src/lib/library/pcos.js pcos-basics |
 | Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process | src/lib/library/pcos.js pcos-basics |
 | Teede and others, The Lancet, 2026 | src/lib/library/pcos.js pcos-basics |
@@ -4042,7 +4151,6 @@ section. Nothing else changes.
 | Amenorrhea: Absence of Periods (American College of Obstetricians and Gynecologists, reviewed 2024) | src/lib/library/pcos.js pcos-basics |
 | Amenorrhea: Absence of Periods | src/lib/library/pcos.js pcos-basics |
 | American College of Obstetricians and Gynecologists, reviewed 2024 | src/lib/library/pcos.js pcos-basics |
-| Irregular periods | src/lib/library/pcos.js pcos-basics |
 | Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/pcos.js pcos-basics |
 | Abnormal Uterine Bleeding | src/lib/library/pcos.js pcos-basics |
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/pcos.js pcos-basics |
@@ -4052,6 +4160,11 @@ section. Nothing else changes.
 | Depression (National Institute of Mental Health, revised 2024) | src/lib/library/pcos.js pcos-basics |
 | Depression | src/lib/library/pcos.js pcos-basics |
 | National Institute of Mental Health, revised 2024 | src/lib/library/pcos.js pcos-basics |
+| Polycystic Ovary Syndrome (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/pcos.js pcos-basics |
+| Polycystic Ovary Syndrome | src/lib/library/pcos.js pcos-basics |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/pcos.js pcos-basics |
+| Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/pcos.js pcos-basics |
+| Period problems | src/lib/library/pcos.js pcos-basics |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -4102,7 +4215,7 @@ section. Nothing else changes.
 
 ## /library/pcos-long-gaps/
 
-116 claims, 26 labels.
+122 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -4136,7 +4249,7 @@ section. Nothing else changes.
 | A written record of dates helps your clinician see the pattern. | src/lib/library/pcos.js pcos-long-gaps |
 | Write down each period | src/lib/library/pcos.js pcos-long-gaps |
 | Not rated yet | src/lib/library/pcos.js pcos-long-gaps |
-| Note the first day, how long it lasts, and how heavy it is. This shows whether your gaps are really irregular, and it helps at a visit. | src/lib/library/pcos.js pcos-long-gaps |
+| Note the first day, how long it lasts, and how heavy it is. Over a few months this shows what is usual for you, and it helps at a visit. | src/lib/library/pcos.js pcos-long-gaps |
 | A pregnancy test when one is possible | src/lib/library/pcos.js pcos-long-gaps |
 | A missed period is often an early sign of pregnancy. A clinician may also ask you to take one. | src/lib/library/pcos.js pcos-long-gaps |
 | Hormone treatment | src/lib/library/pcos.js pcos-long-gaps |
@@ -4170,9 +4283,6 @@ section. Nothing else changes.
 | Amenorrhea: Absence of Periods (American College of Obstetricians and Gynecologists, reviewed 2024) | src/lib/library/pcos.js pcos-long-gaps |
 | Amenorrhea: Absence of Periods | src/lib/library/pcos.js pcos-long-gaps |
 | American College of Obstetricians and Gynecologists, reviewed 2024 | src/lib/library/pcos.js pcos-long-gaps |
-| Irregular periods | src/lib/library/pcos.js pcos-long-gaps |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-long-gaps; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/pcos.js pcos-long-gaps |
 | Abnormal Uterine Bleeding | src/lib/library/pcos.js pcos-long-gaps |
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/pcos.js pcos-long-gaps |
@@ -4190,7 +4300,6 @@ section. Nothing else changes.
 | Polycystic Ovarian Syndrome and the Risk of Ovarian, Endometrial, and Breast Cancer: A Systematic Review and Meta-Analysis (Systematic review indexed in PubMed, 2025) | src/lib/library/pcos.js pcos-long-gaps |
 | Polycystic Ovarian Syndrome and the Risk of Ovarian, Endometrial, and Breast Cancer: A Systematic Review and Meta-Analysis | src/lib/library/pcos.js pcos-long-gaps |
 | Systematic review indexed in PubMed, 2025 | src/lib/library/pcos.js pcos-long-gaps |
-| Missed or late periods | src/lib/library/pcos.js pcos-long-gaps |
 | What are the symptoms of PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-long-gaps |
 | What are the symptoms of PCOS? | src/lib/library/pcos.js pcos-long-gaps |
 | Effect of the combined oral contraceptive pill and/or metformin in the management of polycystic ovary syndrome: A systematic review with meta-analyses (Systematic review indexed in PubMed, 2019) | src/lib/library/pcos.js pcos-long-gaps |
@@ -4201,6 +4310,16 @@ section. Nothing else changes.
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/pcos.js pcos-long-gaps |
 | Ectopic Pregnancy | src/lib/library/pcos.js pcos-long-gaps |
 | American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/pcos.js pcos-long-gaps |
+| What are menstrual irregularities? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2017) | src/lib/library/pcos.js pcos-long-gaps |
+| What are menstrual irregularities? | src/lib/library/pcos.js pcos-long-gaps |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2017 | src/lib/library/pcos.js pcos-long-gaps |
+| Period problems (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/pcos.js pcos-long-gaps |
+| Period problems | src/lib/library/pcos.js pcos-long-gaps |
+| Menstruation (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/pcos.js pcos-long-gaps |
+| Menstruation | src/lib/library/pcos.js pcos-long-gaps |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/pcos.js pcos-long-gaps |
+| Hypothyroidism (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/pcos.js pcos-long-gaps |
+| Hypothyroidism | src/lib/library/pcos.js pcos-long-gaps |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -4251,7 +4370,7 @@ section. Nothing else changes.
 
 ## /library/pcos-blood-sugar/
 
-130 claims, 26 labels.
+127 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -4335,9 +4454,6 @@ section. Nothing else changes.
 | Diabetes and Polycystic Ovary Syndrome (PCOS) (Centers for Disease Control and Prevention, 2024) | src/lib/library/pcos.js pcos-blood-sugar |
 | Diabetes and Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-blood-sugar |
 | Centers for Disease Control and Prevention, 2024 | src/lib/library/pcos.js pcos-blood-sugar |
-| Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-blood-sugar |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-blood-sugar; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Diabetes Tests and Diagnosis (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2022) | src/lib/library/pcos.js pcos-blood-sugar |
 | Diabetes Tests and Diagnosis | src/lib/library/pcos.js pcos-blood-sugar |
 | National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2022 | src/lib/library/pcos.js pcos-blood-sugar |
@@ -4414,7 +4530,7 @@ section. Nothing else changes.
 
 ## /library/pcos-hair-and-acne/
 
-116 claims, 25 labels.
+119 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -4435,14 +4551,14 @@ section. Nothing else changes.
 | When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| Some people with PCOS grow thick, dark hair on the face, chest, belly, or thighs. The medical word for this is hirsutism, and PCOS is its most common cause. Fine, light hair in these places is usually something else. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Some people with PCOS grow extra hair on the face, chest, belly, or thighs. The medical word for this is hirsutism, and it is one of the most common signs of PCOS. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Androgens are hormones that all women make in small amounts. When levels are higher, body hair can grow coarser and acne can flare. Hair on the scalp may get thinner at the same time. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Acne with PCOS can be severe, or go on past the teen years. It can show up on the face, chest, and upper back. | src/lib/library/pcos.js pcos-hair-and-acne |
-| Treatment can help, but results differ from person to person. Longer-lasting hair removal is not usually permanent. Hair also grows back if you stop using a cream that slows it. | src/lib/library/pcos.js pcos-hair-and-acne |
-| PCOS can be hard to live with emotionally as well as physically. Acne can also wear down your mood and confidence. You can ask for help for that reason alone. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Treatment can help, but results differ from person to person. Laser and electrolysis can last a long time, but hair may still come back. Hair also grows back if you stop using a cream that slows it. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Living with PCOS can weigh on your mood, and depression and anxiety are common with it. If your hair or skin is getting you down, that is reason enough to ask for help. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Extra hair and acne are common signs of PCOS, but other things can cause them too. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Removing hair is a personal choice, not something you have to do for your health. | src/lib/library/pcos.js pcos-hair-and-acne |
-| Picking or scrubbing can make acne worse or leave scars. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Picking at acne can leave scars, so try not to touch it. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Some acne and hair treatments are not safe in pregnancy. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Fast new hair growth with a deeper voice needs a quick check. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Hair removal at home | src/lib/library/pcos.js pcos-hair-and-acne |
@@ -4450,27 +4566,27 @@ section. Nothing else changes.
 | Shaving, waxing, plucking, and hair removal creams all work for a while. They can irritate the skin, and shaving or plucking can lead to ingrown hairs. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Laser or electrolysis | src/lib/library/pcos.js pcos-hair-and-acne |
 | Limited evidence | src/lib/library/pcos.js pcos-hair-and-acne |
-| In studies of people with PCOS, laser treatment eased facial hair and lifted quality of life for a time. In one study, hair was growing back at 6 months. Both methods may take several sessions and can cost a lot. Ask about the risks first. | src/lib/library/pcos.js pcos-hair-and-acne |
+| In studies of people with PCOS, laser treatment eased facial hair and lifted quality of life for a time. In one study, hair was growing back at 6 months. Both methods may take several sessions, and insurance may not pay for them. Ask about the risks first. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Benzoyl peroxide for acne | src/lib/library/pcos.js pcos-hair-and-acne |
 | Good evidence | src/lib/library/pcos.js pcos-hair-and-acne |
-| US skin specialists strongly recommend this treatment, which you put on the skin. You can buy it without a prescription, and a pharmacist can help you choose. Read labels: avoid products with retinoids if you are pregnant or trying to be. | src/lib/library/pcos.js pcos-hair-and-acne |
+| US skin specialists strongly recommend this treatment, which you put on the skin. You can buy it without a prescription. Read labels: avoid products with retinoids if you are pregnant or trying to be. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Gentle skin care | src/lib/library/pcos.js pcos-hair-and-acne |
-| Wash twice a day with a mild cleanser, and choose products marked non-comedogenic, which means they should not clog pores. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Clean your skin gently with a mild cleanser, and try not to scrub or pick at it. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Treatment from a clinician | src/lib/library/pcos.js pcos-hair-and-acne |
 | Ask a clinician | src/lib/library/pcos.js pcos-hair-and-acne |
 | Options include hormonal birth control, medicines that block androgens, a cream that slows facial hair, and prescription acne treatment. Some of these can harm a pregnancy, so say if you are pregnant or trying. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
-| Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Thick, dark hair appears quickly, your voice gets deeper, or your muscles get bigger. Ask to be seen urgently. | src/lib/library/pcos.js pcos-hair-and-acne |
 | You have thoughts of suicide or of harming yourself. In the US, call or text 988 for the Suicide & Crisis Lifeline. If life is in danger, call 911. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
-| You have thick, dark hair on your face, chest, belly, or back. | src/lib/library/pcos.js pcos-hair-and-acne |
+| You have new or extra hair on your face, chest, belly, or back. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Your periods are also irregular. | src/lib/library/pcos.js pcos-hair-and-acne |
-| Your acne is painful, leaves scars, or is not getting better with treatment you bought. | src/lib/library/pcos.js pcos-hair-and-acne |
-| Your skin is hot, swollen, or looks infected. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Your acne hurts, leaves scars, or does not improve with products you bought. | src/lib/library/pcos.js pcos-hair-and-acne |
+| Your skin is red, swollen, hot, or oozing pus. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Your hair or skin is affecting your mood. | src/lib/library/pcos.js pcos-hair-and-acne |
-| You think a medicine you take is causing the hair growth. Ask before you change or stop it. | src/lib/library/pcos.js pcos-hair-and-acne |
+| A medicine you take may be behind the extra hair. Ask before you change or stop it. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Extra hair and hair loss | src/lib/library/pcos.js pcos-hair-and-acne |
 | Tap the chip on days you notice it. | src/lib/library/pcos.js pcos-hair-and-acne |
 | Log skin breakouts | src/lib/library/pcos.js pcos-hair-and-acne |
@@ -4482,9 +4598,6 @@ section. Nothing else changes.
 | Polycystic Ovary Syndrome (PCOS) (American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025) | src/lib/library/pcos.js pcos-hair-and-acne |
 | Polycystic Ovary Syndrome (PCOS) | src/lib/library/pcos.js pcos-hair-and-acne |
 | American College of Obstetricians and Gynecologists, updated 2022, reviewed 2025 | src/lib/library/pcos.js pcos-hair-and-acne |
-| Excessive hair growth (hirsutism) | src/lib/library/pcos.js pcos-hair-and-acne |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/pcos.js pcos-hair-and-acne; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Polycystic ovary syndrome (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
 | Polycystic ovary syndrome | src/lib/library/pcos.js pcos-hair-and-acne |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/pcos.js pcos-hair-and-acne |
@@ -4493,9 +4606,6 @@ section. Nothing else changes.
 | Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026 | src/lib/library/pcos.js pcos-hair-and-acne |
 | What are the treatments for PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
 | What are the treatments for PCOS? | src/lib/library/pcos.js pcos-hair-and-acne |
-| Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-hair-and-acne |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-hair-and-acne; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Acne | src/lib/library/pcos.js pcos-hair-and-acne |
 | Skin Conditions During Pregnancy (American College of Obstetricians and Gynecologists, updated 2026) | src/lib/library/pcos.js pcos-hair-and-acne |
 | Skin Conditions During Pregnancy | src/lib/library/pcos.js pcos-hair-and-acne |
 | American College of Obstetricians and Gynecologists, updated 2026 | src/lib/library/pcos.js pcos-hair-and-acne |
@@ -4508,10 +4618,19 @@ section. Nothing else changes.
 | Guidelines of care for the management of acne vulgaris (American Academy of Dermatology, Journal of the American Academy of Dermatology, 2024) | src/lib/library/pcos.js pcos-hair-and-acne |
 | Guidelines of care for the management of acne vulgaris | src/lib/library/pcos.js pcos-hair-and-acne |
 | American Academy of Dermatology, Journal of the American Academy of Dermatology, 2024 | src/lib/library/pcos.js pcos-hair-and-acne |
-| Irregular periods | src/lib/library/pcos.js pcos-hair-and-acne |
 | Depression (National Institute of Mental Health, revised 2024) | src/lib/library/pcos.js pcos-hair-and-acne |
 | Depression | src/lib/library/pcos.js pcos-hair-and-acne |
 | National Institute of Mental Health, revised 2024 | src/lib/library/pcos.js pcos-hair-and-acne |
+| Acne (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Acne | src/lib/library/pcos.js pcos-hair-and-acne |
+| MedlinePlus, U.S. National Library of Medicine, updated 2024 | src/lib/library/pcos.js pcos-hair-and-acne |
+| Skin Infections (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Skin Infections | src/lib/library/pcos.js pcos-hair-and-acne |
+| DHEA Sulfate Test (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/pcos.js pcos-hair-and-acne |
+| DHEA Sulfate Test | src/lib/library/pcos.js pcos-hair-and-acne |
+| Testosterone Levels Test (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/pcos.js pcos-hair-and-acne |
+| Testosterone Levels Test | src/lib/library/pcos.js pcos-hair-and-acne |
+| MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/pcos.js pcos-hair-and-acne |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -4562,7 +4681,7 @@ section. Nothing else changes.
 
 ## /library/pcos-tests/
 
-131 claims, 26 labels.
+137 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -4607,7 +4726,7 @@ section. Nothing else changes.
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
-| Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment. | src/lib/library/pcos.js pcos-tests |
+| Thick, dark hair appears quickly, your voice gets deeper, or your muscles get bigger. Ask to be seen urgently. | src/lib/library/pcos.js pcos-tests |
 | You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. | src/lib/library/pcos.js pcos-tests |
 | You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. | src/lib/library/pcos.js pcos-tests |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
@@ -4647,9 +4766,6 @@ section. Nothing else changes.
 | International evidence-based recommendations for polycystic ovary syndrome in adolescents (BMC Medicine, 2025) | src/lib/library/pcos.js pcos-tests |
 | International evidence-based recommendations for polycystic ovary syndrome in adolescents | src/lib/library/pcos.js pcos-tests |
 | BMC Medicine, 2025 | src/lib/library/pcos.js pcos-tests |
-| Polyendocrine metabolic ovarian syndrome (PMOS) | src/lib/library/pcos.js pcos-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/pcos.js pcos-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | What are the symptoms of PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-tests |
 | What are the symptoms of PCOS? | src/lib/library/pcos.js pcos-tests |
 | Diabetes and Polycystic Ovary Syndrome (PCOS) (Centers for Disease Control and Prevention, 2024) | src/lib/library/pcos.js pcos-tests |
@@ -4664,9 +4780,6 @@ section. Nothing else changes.
 | Abnormal Uterine Bleeding (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/pcos.js pcos-tests |
 | Abnormal Uterine Bleeding | src/lib/library/pcos.js pcos-tests |
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/pcos.js pcos-tests |
-| Irregular periods | src/lib/library/pcos.js pcos-tests |
-| Excessive hair growth (hirsutism) | src/lib/library/pcos.js pcos-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/pcos.js pcos-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Insulin Resistance and Prediabetes (National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2025) | src/lib/library/pcos.js pcos-tests |
 | Insulin Resistance and Prediabetes | src/lib/library/pcos.js pcos-tests |
 | National Institute of Diabetes and Digestive and Kidney Diseases, reviewed 2025 | src/lib/library/pcos.js pcos-tests |
@@ -4676,6 +4789,18 @@ section. Nothing else changes.
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/pcos.js pcos-tests |
 | Ectopic Pregnancy | src/lib/library/pcos.js pcos-tests |
 | American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/pcos.js pcos-tests |
+| Anti-Müllerian Hormone Test (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/pcos.js pcos-tests |
+| Anti-Müllerian Hormone Test | src/lib/library/pcos.js pcos-tests |
+| MedlinePlus, U.S. National Library of Medicine, updated 2026 | src/lib/library/pcos.js pcos-tests |
+| What are the treatments for PCOS? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, reviewed 2026) | src/lib/library/pcos.js pcos-tests |
+| What are the treatments for PCOS? | src/lib/library/pcos.js pcos-tests |
+| Hypothyroidism (MedlinePlus, U.S. National Library of Medicine, updated 2026) | src/lib/library/pcos.js pcos-tests |
+| Hypothyroidism | src/lib/library/pcos.js pcos-tests |
+| DHEA Sulfate Test (MedlinePlus, U.S. National Library of Medicine, updated 2024) | src/lib/library/pcos.js pcos-tests |
+| DHEA Sulfate Test | src/lib/library/pcos.js pcos-tests |
+| Testosterone Levels Test (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/pcos.js pcos-tests |
+| Testosterone Levels Test | src/lib/library/pcos.js pcos-tests |
+| MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/pcos.js pcos-tests |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -4815,13 +4940,13 @@ section. Nothing else changes.
 
 ## /sources/
 
-47 claims, 29 labels.
+45 claims, 29 labels.
 
 | Words | Made true by |
 | --- | --- |
 | Where we look, in order | label |
-| ACOG and UK public sector health information | src/lib/library/topics.js (the sources on every topic) |
-| The American College of Obstetricians and Gynecologists, and public sector health information from the United Kingdom. | src/lib/library/topics.js (the sources on every topic) |
+| ACOG | src/lib/library/topics.js (the sources on every topic) |
+| The American College of Obstetricians and Gynecologists. | src/lib/library/topics.js (the sources on every topic) |
 | Systematic reviews | src/lib/library/topics.js (the sources on every topic) |
 | Papers that gather and weigh the studies on one question. Some topics also name a guideline or a single study. | src/lib/library/topics.js (the sources on every topic) |
 | US government health sources | src/lib/library/topics.js (the sources on every topic) |
@@ -4849,8 +4974,6 @@ section. Nothing else changes.
 | General information, not medical advice. For anything medical, talk with your clinician. | src/lib/library.js LIBRARY_COPY.foot; src/locales/en-ui.js splash.guidanceNeverADiagnosisFor |
 | How we credit sources | label |
 | Naming a source does not mean it endorses Solia Health. | src/lib/library.js LIBRARY_COPY.foot |
-| Contains public sector information licensed under the Open Government Licence v3.0. | src/lib/ogl.js OGL_CREDIT |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | See the whole Library | label |
 | How we source our health content | label |
 | Each Library topic ends with its sources and the month they were checked. | src/lib/library/topics.js (sources and checked on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
@@ -5058,7 +5181,7 @@ section. Nothing else changes.
 | It can. Some product links may be affiliate links: Solia Health may earn a commission. That never changes what we show you. A product in the Shop is not medical advice or an endorsement of it as a treatment. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5; src/lib/shop.js SHOP_COPY.notAdvice |
 | Health information | label |
 | Where does the health information come from? | src/lib/library/topics.js (the sources on every topic) |
-| From published medical sources. We look first to the American College of Obstetricians and Gynecologists and UK public sector health information, then to reviews of studies, US government health sources and academic medical centers. Every Library topic lists its sources and the month they were checked. | src/lib/library/topics.js (the sources on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
+| From published medical sources. We look first to the American College of Obstetricians and Gynecologists, then to reviews of studies, US government health sources and academic medical centers. Every Library topic lists its sources and the month they were checked. | src/lib/library/topics.js (the sources on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
 | Has a clinician checked the Library? | docs/CLINICIAN-REVIEW.md (Library) |
 | Not yet. The topics are awaiting clinician review, and no clinician has signed them off. Please treat them as general information, and talk with your clinician about anything medical. | docs/CLINICIAN-REVIEW.md (Library): every topic is "Awaiting clinician sign-off"; src/lib/library.js LIBRARY_COPY.foot |

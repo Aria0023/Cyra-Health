@@ -89,6 +89,7 @@ Opt-in (off by default), previewed before it can send, at most one message a day
   from the exact body (feedback / AiSendSheet pattern). Pure `src/lib/usage.js` (allowlist, body builder that returns
   null on anything unknown, area notes per local day, due check, send). Device-only, not-in-backup record keys.
   Send from the once-per-launch and became-visible hooks, under a Web Lock, writing the send day first (pulse pattern).
+  Turning it off is stored at once, before the app says "Nothing more will be sent" (2026-12-30).
 - Marketing: an UNTICKED box "Email me news from Solia Health" at account creation (`SignInStep.jsx`), saved on the
   device before any redirect and applied after sign-in with `PUT /api/marketing/me`; a switch in You → Plan & account
   showing `GET /api/marketing/me`. Hidden when the account has no email (shown as a plain line instead).

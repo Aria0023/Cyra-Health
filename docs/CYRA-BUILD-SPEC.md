@@ -820,8 +820,8 @@ its source and "About this note" are kept inside the new card). Pregnancy only; 
 - **Credit for the sizes.** A visible line under the size: "Length: Office on Women's Health (U.S. Department of Health
   and Human Services), “Stages of pregnancy”." ("Length and weight: ..." on week 41); "About this note" says when the
   page was read, what Solia added and that the office has not reviewed or endorsed the app, and links the page. The
-  Open Government Licence sentence is no longer on this card; it stays in `lib/ogl.js` for the Library's UK sources and
-  "My pregnancy has ended".
+  Open Government Licence sentence is no longer on this card, and since 2026-12-30 it is retired everywhere:
+  no Library source needs it, so `lib/ogl.js` is deleted and every source is a plain https link.
 - **"Often offered around now"** is read from `PRENATAL` (the care roadmap, §7), never written twice.
 - **The drawing** (`WeekArt`) is an abstract soft form inside a ring, inline SVG in the style's `--primary` and
   `--accent`: the ring's arc is the share of 40 weeks, the form grows by the same small step every week
@@ -865,7 +865,9 @@ neutral and the app never asks which, because the answer would change nothing it
   meanwhile stay. A new pregnancy closes undo and keeps the cuts.
 - **Visit report:** it says nothing about the ending and has no tick for it (a tick would remind her at every visit); she
   can write it in "My questions for the visit".
-- **Support wording:** docs/CLINICIAN-REVIEW.md, "My pregnancy has ended". Phone numbers only from the pages listed there.
+- **Support wording:** docs/CLINICIAN-REVIEW.md, "My pregnancy has ended": U.S. government pages only
+  (2026-12-30), credited under "When to get medical help" with two links (`CARE_LINKS`). The UK phone lines are kept for
+  safety and listed there to be confirmed.
 - **Tests:** `lib/pregEnd.test.mjs`, `e2e/preg-end.spec.mjs`, `e2e/preg-end-axe.spec.mjs`.
 
 ### 3.5r The Library (2026-12-24, `lib/library.js`, `lib/library/*.js`, `components/Library.jsx`, `components/LibraryDoor.jsx`)

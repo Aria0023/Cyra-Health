@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { BUILD_STAMP } from "./about.js";
 import {
   USAGE_PATH, USAGE_AREAS, USAGE_KEYS, usagePlan, cleanAreas, usageBody, cleanUsageDays, noteArea, usagePending, usageDue,
-  usageAfterSend, previewAreas, usageRows, sendUsage, USAGE_COPY,
+  usageAfterSend, previewAreas, usageRows, sendUsage, USAGE_COPY, usageSwitched, usageKept, usageClaim,
 } from "./usage.js";
 
 test("usage: the allowlist is exactly the brief's 14 places (tabs, You pages, Pro, feedback, Settings)", () => {
@@ -111,6 +111,22 @@ test("usage: one POST with no cookie, token, referrer or custom header; a failur
   assert.equal(calls.length, 1, "nothing without a body or a server");
   assert.equal(await sendUsage(b, { base: "https://api.example", fetchImpl: async () => { throw new Error("offline"); } }), false);
   assert.equal(await sendUsage(b, { base: "https://api.example", fetchImpl: async () => ({ ok: false, status: 400 }) }), false);
+});
+
+test("usage: off is written over any copy taken while it was on, and a claim needs the switch on", () => {
+  const days = { day: "2026-12-16", areas: ["home"], prev: null };
+  const on = { v: 1, stage: "periods", usageOn: true, usageLastSend: null, usageDays: days };
+  const off = usageSwitched(on, false);
+  assert.deepEqual(off, { v: 1, stage: "periods", usageOn: false, usageLastSend: null, usageDays: null });
+  assert.deepEqual(usageSwitched(off, true), { ...off, usageOn: true });
+  assert.deepEqual(usageKept(on, false), off, "a save that started before the off can't bring it back");
+  assert.deepEqual(usageKept({ ...off, usageDays: days }, false), off, "no place stays noted while it is off");
+  assert.equal(usageKept(on, true), on);
+  assert.equal(usageKept(off, false), off);
+  assert.equal(usageKept(off, true), off, "only her own tap turns it on");
+  assert.deepEqual(usageClaim(on, "2026-12-17"), { areas: ["home"], rec: { ...on, usageLastSend: "2026-12-17", usageDays: null } });
+  for (const r of [null, off, { ...on, usageOn: undefined }, { ...on, usageLastSend: "2026-12-17" }, { ...on, usageDays: null }]) assert.equal(usageClaim(r, "2026-12-17"), null);
+  assert.equal(usageClaim(on, "2026-12-16"), null, "never on the day itself");
 });
 
 test("usage: the module imports only the build stamp and never names the forbidden values", () => {

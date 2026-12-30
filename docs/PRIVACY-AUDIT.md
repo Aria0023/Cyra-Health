@@ -4500,7 +4500,9 @@ naming the licence link in the Privacy Policy) is resolved by removal for this c
   notifications. The app makes no request when she confirms or undoes. Checked in `pregEnd.test.mjs`.
 - **What others could infer:** if she turned on weekly counts, later counts go with the cycle group instead of the
   pregnancy group, as for any stage change, with no name or account. If she sends an AI summary later, it names her
-  current stage. The phone keeps calls or texts she makes to a support line, and MedlinePlus sees that a page was opened.
+  current stage. The phone keeps calls or texts she makes to a support line. If she taps a link there, womenshealth.gov, nichd.nih.gov or
+  medlineplus.gov sees that a page was opened (changed 2026-12-30: the first two replaced the licence link to
+  nationalarchives.gov.uk; plain links, nothing added; privacy.html §5 names all three sites. Counsel should confirm the wording).
 - **Older AI texts** (the write-up and chat, device-only) are marked `old`: kept, not shown and not sent as chat history.
 - **New sentences, each literally true of the build:** "It stays on this device, and in an encrypted backup if you save one." "Nothing you logged is deleted. It moves out of sight, into this part of your profile." "Your entries stay in your record and backups, but this page and undo go away."
 - **Not covered:** dates she exported to her phone's calendar, and files or messages she already shared. The sheet says the
@@ -4524,5 +4526,24 @@ naming the licence link in the Privacy Policy) is resolved by removal for this c
 - **Links that leave, only on her tap:** a source (the publisher's page) and a product (the Shop's own link, with
   nothing added; where the Shop's tap count is on it sends the product id and nothing else, as on the Shop page). The site she opens sees an
   ordinary visit. Product cards here draw Solia's own artwork, never an image from the server.
+- **Changed 2026-12-30:** the licence link to nationalarchives.gov.uk is no longer in the app or on the website. Every
+  Library source is now a link to its publisher's page, so there is one outside site fewer and no new one.
 - **New sentence, literally true of the build:** "Read on this device; opening a topic sends nothing."
 - **Not verified:** no run on a real iPhone or Android phone.
+
+## Usage counts: "off" is stored at once (2026-12-30)
+
+- **The gap.** Turning off "Share anonymous usage counts" said "Nothing more will be sent", but the off reached this device's
+  storage only with the next autosave, 400 ms later, and that write takes a moment. If she closed or reloaded the app in between,
+  the next launch still found the switch on and could send one message a day. A second open tab that still showed On could
+  also write its older copy back. The messages were the ones she had previewed; nothing else could go out. The feature is off by default
+  in shipped builds (the `usage` flag).
+- **The fix.** The off, and forgetting the places noted, are written straight away in one read-and-write step
+  (`storage.update`), and "Nothing more will be sent" appears only once that is stored. If it can't be stored, the app says so instead.
+  A save that began earlier, or another tab, can't turn it back on (`usageKept`, and a stored off wins in the autosave). A
+  message being prepared checks the stored switch again right before it is sent.
+- **What can't be undone:** a message already on its way when she taps the switch.
+- **New sentence, literally true of the build:** "Usage counts are off, but Solia Health couldn't save that, so they could turn
+  back on next time. Turn them on, then off again."
+- **Checked by** `e2e/usage.spec.mjs` (closing right after the toast; a second tab) and `src/lib/usage.test.mjs`. **Not verified** on
+  a real iPhone or Android phone.

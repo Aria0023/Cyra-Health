@@ -37,7 +37,7 @@ test("every topic is whole, frozen and has a unique id", () => {
     assert.equal(t.quick.length, 3, `${t.id}: three actions`);
     assert.match(t.checked, /^[A-Z][a-z]+ 20\d\d$/);
     for (const h of t.helps) assert.ok(["strong", "mixed", "comfort", "clinical"].includes(h.tone), `${t.id}: ${h.title}`);
-    for (const s of t.sources) assert.ok(s.title && s.org && /(20\d\d|^no page date shown)$/.test(s.year) && (s.ogl ? !s.url : /^https:\/\/[^?#]+$/.test(s.url)), `${t.id}: source ${s.title}`);
+    for (const s of t.sources) assert.ok(s.title && s.org && /(20\d\d|^no page date shown)$/.test(s.year) && !("ogl" in s) && /^https:\/\/[^?#]+$/.test(s.url), `${t.id}: source ${s.title}`);
   }
   assert.deepEqual(PARTS.map((p) => p.label), ["Talk", "Points", "What helps", "Tools", "Products"]);
 });
@@ -105,7 +105,7 @@ test("every place has one way in (App.jsx libPlaces) and is on its screen", () =
 
 test("plain US words: no em dash, no review or endorsement claim, no brand of the UK source", () => {
   for (const s of [...LIBRARY.flatMap(words), ...LIBRARY.flatMap((t) => t.sources.flatMap((x) => [x.title, x.org])), ...Object.values(LIBRARY_COPY).filter((v) => typeof v === "string")]) {
-    assert.doesNotMatch(s, /—|medically reviewed|\bNHS\b|\bdrafts?\b|guarantee|\d ?(mg|mcg)\b/i, s);
+    assert.doesNotMatch(s, /—|medically reviewed|\bNHS\b|Open Government|public sector|\bdrafts?\b|guarantee|\d ?(mg|mcg)\b/i, s);
     // these words only where they are meant plainly: a tissue sample, and saying there is no cure
     if (/\bsample\b/i.test(s)) assert.match(s, /tissue sample/, s);
     if (/\bcure/i.test(s)) assert.match(s, /cannot be cured|no cure/, s);

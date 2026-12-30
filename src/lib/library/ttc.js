@@ -102,7 +102,12 @@ export default [
     products: ["easyhome-bbt"],
     learn: ["fertile", "mucus", "bbt", "lh", "cycle"],
     sources: [
-      { title: "Periods and fertility in the menstrual cycle", org: "UK public sector information", year: "reviewed 2023", ogl: true },
+      {
+        title: "Your menstrual cycle",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated 2026",
+        url: "https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle",
+      },
       {
         title: "Fertility Awareness-Based Methods of Family Planning",
         org: "American College of Obstetricians and Gynecologists",
@@ -114,6 +119,18 @@ export default [
         org: "American College of Obstetricians and Gynecologists",
         year: "updated 2023, reviewed 2025",
         url: "https://www.acog.org/womens-health/experts-and-stories/the-latest/trying-to-get-pregnant-heres-when-to-have-sex",
+      },
+      {
+        title: "Trying to conceive",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated 2025",
+        url: "https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive",
+      },
+      {
+        title: "Ovulation calculator",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated 2021",
+        url: "https://womenshealth.gov/ovulation-calculator",
       },
       {
         title: "Timed intercourse for couples trying to conceive",
@@ -278,14 +295,24 @@ export default [
         year: "updated 2019, reviewed 2026",
         url: "https://www.acog.org/womens-health/faqs/fertility-awareness-based-methods-of-family-planning",
       },
-      { title: "Periods and fertility in the menstrual cycle", org: "UK public sector information", year: "reviewed 2023", ogl: true },
+      {
+        title: "Trying to conceive",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated 2025",
+        url: "https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive",
+      },
       {
         title: "Good Health Before Pregnancy: Prepregnancy Care",
         org: "American College of Obstetricians and Gynecologists",
         year: "updated 2020, reviewed 2025",
         url: "https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care",
       },
-      { title: "Trying to get pregnant", org: "UK public sector information", year: "reviewed 2026", ogl: true },
+      {
+        title: "Pregnancy and Medicines (health topic)",
+        org: "MedlinePlus, U.S. National Library of Medicine",
+        year: "updated July 2025",
+        url: "https://medlineplus.gov/pregnancyandmedicines.html",
+      },
       {
         title: "Infertility",
         org: "Office on Women's Health, U.S. Department of Health and Human Services",
@@ -453,7 +480,12 @@ export default [
         year: "published 2020, reviewed 2026",
         url: "https://www.acog.org/womens-health/faqs/evaluating-infertility",
       },
-      { title: "Trying to get pregnant", org: "UK public sector information", year: "reviewed 2026", ogl: true },
+      {
+        title: "Preconception health",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated 2025",
+        url: "https://womenshealth.gov/pregnancy/you-get-pregnant/preconception-health",
+      },
       {
         title: "Repeated Miscarriages",
         org: "American College of Obstetricians and Gynecologists",
@@ -489,9 +521,9 @@ export default [
     title: "The wait before a pregnancy test",
     summary: "When a test can give a clear answer, and how to look after yourself until then.",
     talk: [
-      "After ovulation, it takes about 10 to 16 days for a period to come. Waiting to find out can stir up a lot of feelings.",
+      "After ovulation, a period often comes about two weeks later, though it can be sooner or later than that. Waiting to find out can stir up a lot of feelings.",
       "Home tests look for a hormone called hCG. Your body starts to make it after a fertilized egg attaches to the uterus, and the level climbs day by day. Test too soon and there may not be enough to find, even if you are pregnant.",
-      "Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test at least 21 days after you last had sex without protection.",
+      "Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test four weeks after you last had sex without protection, or 36 days after your last period started.",
       "Symptoms cannot settle the question. Sore breasts and bloating can come before a period, and they can also come early in pregnancy. Light spotting can happen in early pregnancy too, but it is not proof either way.",
     ],
     points: [
@@ -584,7 +616,18 @@ export default [
     products: ["pregnancy-test"],
     learn: ["cycle", "fertile"],
     sources: [
-      { title: "Periods and fertility in the menstrual cycle", org: "UK public sector information", year: "reviewed 2023", ogl: true },
+      {
+        title: "Trying to conceive",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated 2025",
+        url: "https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive",
+      },
+      {
+        title: "Your menstrual cycle",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated 2026",
+        url: "https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle",
+      },
       {
         title: "Knowing if you are pregnant",
         org: "Office on Women's Health, U.S. Department of Health and Human Services",
@@ -597,7 +640,12 @@ export default [
         year: "updated 2025",
         url: "https://medlineplus.gov/lab-tests/pregnancy-test/",
       },
-      { title: "Doing a pregnancy test", org: "UK public sector information", year: "reviewed 2022", ogl: true },
+      {
+        title: "Pregnancy tests",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated 2026",
+        url: "https://womenshealth.gov/a-z-topics/pregnancy-tests",
+      },
       {
         title: "Premenstrual Syndrome (PMS)",
         org: "American College of Obstetricians and Gynecologists",
@@ -628,7 +676,12 @@ export default [
         year: "updated 2020, reviewed 2025",
         url: "https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care",
       },
-      { title: "Trying to get pregnant", org: "UK public sector information", year: "reviewed 2026", ogl: true },
+      {
+        title: "Pregnancy and medicines",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated December 2024",
+        url: "https://womenshealth.gov/a-z-topics/pregnancy-and-medicines",
+      },
       {
         title: "Early Pregnancy Loss",
         org: "American College of Obstetricians and Gynecologists",
@@ -709,7 +762,7 @@ export default [
       ],
       now: [
         "You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus.",
-        "You are having fertility treatment and have low belly pain on one side, swelling anywhere in your body, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly.",
+        "You are having fertility treatment and have low belly pain on one side, new swelling in your belly, your legs, or anywhere else, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly, or of a blood clot.",
         "You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911.",
       ],
     },
@@ -779,14 +832,18 @@ export default [
         year: "published 2019, reviewed 2024",
         url: "https://www.acog.org/womens-health/faqs/treating-infertility",
       },
-      { title: "Trying to get pregnant", org: "UK public sector information", year: "reviewed 2026", ogl: true },
+      {
+        title: "Trying to conceive",
+        org: "Office on Women's Health, U.S. Department of Health and Human Services",
+        year: "updated 2025",
+        url: "https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive",
+      },
       {
         title: "Good Health Before Pregnancy: Prepregnancy Care",
         org: "American College of Obstetricians and Gynecologists",
         year: "updated 2020, reviewed 2025",
         url: "https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care",
       },
-      { title: "Infertility", org: "UK public sector information", year: "reviewed 2023", ogl: true },
       {
         title: "The efficacy of psychological interventions for infertile women",
         org: "Systematic review and meta-analysis, listed in PubMed",
@@ -799,7 +856,18 @@ export default [
         year: "updated 2023, reviewed 2026",
         url: "https://www.acog.org/womens-health/faqs/repeated-miscarriages",
       },
-      { title: "IVF", org: "UK public sector information", year: "reviewed 2025", ogl: true },
+      {
+        title: "Ovarian hyperstimulation syndrome",
+        org: "Rosenberg and colleagues, CMAJ",
+        year: "2024",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11383550/",
+      },
+      {
+        title: "Ectopic Pregnancy (health topic)",
+        org: "MedlinePlus, U.S. National Library of Medicine",
+        year: "updated June 2025",
+        url: "https://medlineplus.gov/ectopicpregnancy.html",
+      },
       {
         title: "Ectopic Pregnancy",
         org: "American College of Obstetricians and Gynecologists",
@@ -811,6 +879,12 @@ export default [
         org: "American College of Obstetricians and Gynecologists",
         year: "updated 2021, reviewed 2024",
         url: "https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy",
+      },
+      {
+        title: "Pulmonary Embolism",
+        org: "MedlinePlus, U.S. National Library of Medicine",
+        year: "updated August 2026",
+        url: "https://medlineplus.gov/pulmonaryembolism.html",
       },
       {
         title: "Caring for Your Mental Health",

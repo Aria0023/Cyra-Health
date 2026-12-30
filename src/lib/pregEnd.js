@@ -97,7 +97,8 @@ export function pregEntries(pregLog, labels = {}) {
 }
 
 /* Every sentence she sees. The care and support wording is ours, checked against the pages named in
-   docs/CLINICIAN-REVIEW.md ("My pregnancy has ended") on 2026-12-24; the phone numbers are copied from those pages. */
+   docs/CLINICIAN-REVIEW.md ("My pregnancy has ended") on 2026-12-30, all U.S. government. The UK lines have no such page
+   behind them and are kept for safety; the register lists them for the physician. */
 export const END_COPY = Object.freeze({
   row: "My pregnancy has ended",
   rowHint: "Turns off weeks, sizes and your due date.",
@@ -144,19 +145,19 @@ export const END_COPY = Object.freeze({
   careNow: "Get medical help right away for very heavy bleeding, severe pain, chest pain, trouble breathing, or if you feel faint.",
   careHead: "When to get medical help",
   careEmergency: "Call your local emergency number (911 in the US, 999 in the UK) if you have:",
-  careEmergencyList: Object.freeze(["Very heavy bleeding, such as soaking a pad soon after putting it on", "Bleeding with severe tummy pain, or pain in your shoulder", "Fainting, or feeling like you will", "Chest pain or trouble breathing", "Thoughts of harming yourself, and you're in danger now"]),
-  careTeam: "Contact your doctor, midwife or clinic straight away if you have:",
-  careTeamList: Object.freeze(["A fever, or discharge that smells bad", "Bleeding that gets heavier or doesn't stop", "Pain, swelling or redness in one leg", "A bad headache, changes in your vision, or vomiting", "Pain that doesn't ease, or that worries you"]),
+  careEmergencyList: Object.freeze(["Very heavy bleeding, such as soaking through a pad in an hour or less", "Bleeding with severe belly pain, or pain in your shoulder", "Fainting, or feeling like you will", "Chest pain or trouble breathing", "Thoughts of harming yourself, and you're in danger now"]),
+  careTeam: "Contact your doctor, midwife or clinic right away if you have:",
+  careTeamList: Object.freeze(["A fever, or discharge that smells bad", "Bleeding that gets heavier instead of lighter, or doesn't stop", "Pain, swelling, warmth or redness in one leg", "A bad or lasting headache, changes in your vision, or vomiting", "Pain that keeps going or gets worse, or anything else that worries you"]),
   careUk: "In the UK you can also call 111 for urgent advice.",
   careFoot: "This is general information, not a diagnosis. Your care team knows you, so ask them about anything here.",
   talkHead: "Someone to talk to",
-  talkLead: "Low feelings can follow the end of any pregnancy. If they don't ease, or get in the way of daily life, tell your care team.",
+  talkLead: "Sadness and low mood can follow the end of any pregnancy. If they don't lift, or they make daily life hard, tell your care team.",
   lossHead: "If you have had a loss",
   lossLead: "These services support people after pregnancy or baby loss.",
-  source: "Sources: MedlinePlus (U.S. National Library of Medicine), and public sector information.",
-  licence: "Contains public sector information licensed under the Open Government Licence v3.0.",
+  source: "Sources, all U.S. government: the Office on Women's Health (“Recovering from birth”, “Pregnancy loss”, “Period problems”), the National Institute of Child Health and Human Development (“Pregnancy Loss”), the National Institute of Mental Health (“Perinatal Depression”), and MedlinePlus health topics from the National Library of Medicine.",
+  sourceNote: "The wording is our own, and these offices have not reviewed or endorsed this app.",
 });
-/** Phone lines, copied from the pages in docs/CLINICIAN-REVIEW.md ("My pregnancy has ended"). */
+/** Phone lines; where each number was checked is in docs/CLINICIAN-REVIEW.md ("My pregnancy has ended"). */
 export const TALK_LINES = Object.freeze([
   Object.freeze({ id: "988", name: "988 Suicide & Crisis Lifeline", where: "US, call or text", show: "988", href: "tel:988" }),
   Object.freeze({ id: "sam", name: "Samaritans", where: "UK, day or night", show: "116 123", href: "tel:116123" }),
@@ -165,6 +166,11 @@ export const TALK_LINES = Object.freeze([
 export const LOSS_LINES = Object.freeze([
   Object.freeze({ id: "muk", name: "Miscarriage UK", where: "UK helpline", show: "0303 003 6464", href: "tel:03030036464" }),
   Object.freeze({ id: "tommys", name: "Tommy's", where: "UK, for anyone affected by baby loss", show: "0800 0147 800", href: "tel:08000147800" }),
+]);
+/** Two of the pages the care wording rests on, under the credit. */
+export const CARE_LINKS = Object.freeze([
+  Object.freeze({ id: "birth", label: "Recovering from birth, on womenshealth.gov", url: "https://womenshealth.gov/pregnancy/childbirth-and-beyond/recovering-birth" }),
+  Object.freeze({ id: "loss", label: "Care after a pregnancy loss, on nichd.nih.gov", url: "https://www.nichd.nih.gov/health/topics/pregnancyloss/conditioninfo/diagnosed" }),
 ]);
 export const LOSS_LINKS = Object.freeze([
   Object.freeze({ id: "mis", label: "Miscarriage, on MedlinePlus.gov", url: "https://medlineplus.gov/miscarriage.html" }),

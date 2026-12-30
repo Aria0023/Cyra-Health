@@ -51,3 +51,7 @@ test("learnFor lists every explainer once, her stage's first", () => {
   assert.equal(learnFor({ stage: "peri" })[0].id, "peri");
   assert.match(LEARN_COPY.lead, /opening one sends nothing/);
 });
+
+test("no explainer names a UK health service page as a source (2026-12-30)", () => {
+  for (const s of Object.values(LEARN_SOURCES)) assert.doesNotMatch(s, /\bNHS\b/);
+});
