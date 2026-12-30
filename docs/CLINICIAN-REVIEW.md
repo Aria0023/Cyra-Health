@@ -1869,11 +1869,12 @@ conceive, 5 in Pregnancy, 5 in Perimenopause (3 of them in Menopause too) and 5 
    that may be used was found for it. Should it be added back?
 3. **Every "Good evidence" label:** library.before-you-start-trying "Folic acid"; library.hot-flashes "Cognitive
    behavioral therapy (CBT)"; library.pcos-hair-and-acne "Benzoyl peroxide for acne".
-4. **library.cramps:** the three sentences marked "needs a replacement source; clinician to confirm".
+4. **library.cramps:** the sentence marked "needs a replacement source; clinician to confirm", and the two "right away"
+   lines, which now have a source but keep wording of our own (see the note at the top of that topic).
 5. **Pain-reliever warnings:** should they name pregnancy, kidney disease and blood thinners? library.cramps names none of
    the three; library.headaches-around-your-period names pregnancy only; library.heavy-periods names pregnancy and blood
    thinners. Kidney disease is in none. library.back-pain-in-pregnancy names no medicine and says to ask first.
-6. **library.spotting-between-periods:** one Talk paragraph was left out (see the note there).
+6. **library.spotting-between-periods:** the first Point is new wording (2026-12-30; see the note there).
 7. **The short question under the parts of each topic** (for example "Baby moving less or differently?"). These are new
    words, drawn from each topic's own "Right away" list.
 
@@ -1884,8 +1885,10 @@ Sources (last read December 2026):
 - **[3]** — Armour M, et al. Self-care and lifestyle interventions in primary dysmenorrhea. BMC Complementary and Alternative Medicine, 2019. https://pubmed.ncbi.nlm.nih.gov/30654775/
 - **[4]** — Zheng Q, et al. Exercise interventions for primary dysmenorrhea. BMC Women's Health, 2024. https://pubmed.ncbi.nlm.nih.gov/39550537/
 - **[5]** — MedlinePlus (U.S. National Library of Medicine), Period Pain, updated 2024. https://medlineplus.gov/periodpain.html
-- **[6]** — NHS, Period pain, reviewed 18 March 2026 (nhs.uk/conditions/period-pain). UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[7]** — Yale Medicine, Dysmenorrhea, 2024. https://www.yalemedicine.org/conditions/dysmenorrhea
+- **[6]** — Yale Medicine, Dysmenorrhea, 2024. https://www.yalemedicine.org/conditions/dysmenorrhea
+- **[7]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems Read 2026-12-30.
+- **[8]** — MedlinePlus, U.S. National Library of Medicine, Endometriosis, updated 2025. https://medlineplus.gov/endometriosis.html Read 2026-12-30.
+- **[9]** — MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy, updated 2025. https://medlineplus.gov/ectopicpregnancy.html Read 2026-12-30.
 
 **Limits of the source check, please read first:** the three research reviews [2], [3] and [4] were read only as PubMed search
 excerpts, not as full papers. The evidence labels ("Some evidence", "Usual first treatment", "Not rated yet", "Ask a
@@ -1893,41 +1896,42 @@ clinician") are Solia Health's own reading of these sources and **need clinician
 sources below." The Shop's card for a heat wrap says "Strong evidence" while this topic says "Some evidence" for heat: the
 owner has that decision open.
 
-Three cautious safety sentences are kept without a named source, marked "needs a replacement source; clinician to confirm":
-the heating pad line, the fever line and the sudden or severe pain line. They rested on one MedlinePlus Medical
-Encyclopedia page, which is A.D.A.M.'s copyright and not government text, so it is no longer used or listed.
+**Changed 2026-12-30:** three cautious safety sentences had no named source here. The fever line and the sudden or severe
+pain line are now supported by MedlinePlus (see each line). The cloth layer and heating pad sentence still has none and is
+marked "needs a replacement source; clinician to confirm". They once rested on one MedlinePlus Medical Encyclopedia page,
+which is A.D.A.M.'s copyright and not government text, so it is no longer used or listed.
 
 Summary
 - Why they happen, what can ease them, and how your own log can help. (no health claim)
 
 Talk
-- Cramps are a throbbing or aching pain low in the belly. The pain can reach the back and thighs. Some people also have nausea, diarrhea, or a headache. [1, 5, 6, 7]
-- They come from the uterus. It makes chemicals called prostaglandins, and these make its muscle tighten and relax. Making too many of them is the usual cause of cramps. [5, 7]
+- Cramps are a throbbing or aching pain low in the belly. The pain can reach the lower back and thighs. Some people also have nausea, diarrhea, or a headache. [1, 5, 6]
+- They come from the uterus. It makes chemicals called prostaglandins, and these make its muscle tighten and relax. Making too many of them is the usual cause of cramps. [5, 6]
 - The pain may begin a day or two before bleeding, or as it starts. Prostaglandin levels are high on the first day, then fall. That is why cramps tend to fade after a few days. [1, 5]
-- Cramps often begin in the early years of having periods. For many people they ease with age. [1, 5, 7]
-- Sometimes a condition such as endometriosis or fibroids is the cause. That pain often starts later in life and gets worse over time. [1, 5, 7]
+- Cramps often begin in the early years of having periods. For many people they ease with age. [1, 5, 6]
+- Sometimes a condition such as endometriosis or fibroids is the cause. That pain often starts later in life and gets worse over time. [1, 5, 6]
 
 Points
-- Some pain with a period is common. [1, 5, 6]
-- Pain that keeps you from your usual day is worth a visit to a clinician. [5, 6]
+- Some pain with a period is common. [1, 5, 7]
+- Pain that keeps you from your usual day is worth a visit to a clinician. [5, 7]
 - Heat, movement, and good sleep are simple things to try. [1, 5]
 - Cramps and PMS are different. PMS often starts a week or two before a period. [5]
 - Pain that keeps getting worse, or comes when you have no period, should be checked. [5]
 
 What helps
-- Heat on the lower belly. Label: Some evidence. Try a heating pad, a hot water bottle, or a warm bath. Reviews of studies found less pain with heat, but the studies had limits. Wrap a hot water bottle in a towel. Never fall asleep with a heating pad on. [1, 2, 3, 6] The sentence "Never fall asleep with a heating pad on." **needs a replacement source; clinician to confirm**.
+- Heat on the lower belly. Label: Some evidence. Try a heating pad, a hot water bottle, or a warm bath. Reviews of studies found less pain with heat, but the studies had limits. Keep a layer of cloth between the heat and your skin, and never fall asleep with a heating pad on. [1, 2, 3] The last sentence (cloth layer and heating pad) **needs a replacement source; clinician to confirm**.
 - Regular movement. Label: Some evidence. Walking, biking, and swimming are all options. In studies, pain eased over several weeks of regular exercise. [1, 4]
 - Anti-inflammatory pain relievers. Label: Usual first treatment. Ibuprofen and naproxen lower the amount of prostaglandins your body makes. Do not take them if you have asthma, ulcers or other stomach problems, a bleeding problem, liver disease, or an aspirin allergy. If you are not sure, ask a clinician first. [1, 5]. Please check whether pregnancy, trying to conceive, kidney disease or blood thinners should be named too; the topic shows in My Cycle only.
 - Ways to relax. Label: Not rated yet. Meditation or yoga can make the pain easier to cope with. [1, 5]
 - Treatment from a clinician. Label: Ask a clinician. If home care is not enough, options include hormonal birth control and prescription pain relievers. [1, 5]
 
 When to see a clinician (the line "Severe or sudden pain? See when to get help" stays on every part of the topic)
-- Pain relievers and home care do not help, or pain stops your usual activities. [5, 6]
-- Your periods become heavier, more painful, or irregular. [6]
+- Pain relievers and home care do not help, or pain stops your usual activities. [5, 7]
+- Your periods change: they are heavier, hurt more, or stop being regular. [5, 7]
 - You are over 25 and have severe cramps for the first time. [5]
-- You bleed between periods, or have pain during sex or when you use the bathroom. [6]
-- Right away: You have a fever with pelvic pain. **needs a replacement source; clinician to confirm**
-- Right away: You have sudden or severe pain, especially if your period is more than a week late and you have been sexually active. **needs a replacement source; clinician to confirm**
+- You bleed between periods, or it hurts to have sex, to pee, or to have a bowel movement. [7, 8]
+- Right away: You have a fever with pelvic pain. [5] The source says to contact a health care provider. "Right away" is our more cautious reading; please confirm.
+- Right away: You have sudden or severe pain, especially if your period is more than a week late and you have been sexually active. [5, 9] "More than a week late" has no source; please confirm or change it.
 
 - Status: Awaiting clinician sign-off
 
@@ -1935,21 +1939,20 @@ When to see a clinician (the line "Severe or sudden pain? See when to get help" 
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Premenstrual Syndrome (PMS), reviewed 2025. https://www.acog.org/womens-health/faqs/premenstrual-syndrome
 - **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Premenstrual syndrome (PMS), updated 2026. https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome
-- **[3]** — NHS, PMS (premenstrual syndrome), reviewed 2024. https://www.nhs.uk/conditions/pre-menstrual-syndrome/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Premenstrual dysphoric disorder (PMDD), updated 2025. https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd
-- **[5]** — Pearce and colleagues, BJGP Open, Exercise for premenstrual syndrome: a systematic review and meta-analysis of randomised controlled trials, 2020. https://pubmed.ncbi.nlm.nih.gov/32522750/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[6]** — National Institute of Mental Health, Suicide Prevention, reviewed 2026. https://www.nimh.nih.gov/health/topics/suicide-prevention
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Premenstrual dysphoric disorder (PMDD), updated 2025. https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd
+- **[4]** — Pearce and colleagues, BJGP Open, Exercise for premenstrual syndrome: a systematic review and meta-analysis of randomised controlled trials, 2020. https://pubmed.ncbi.nlm.nih.gov/32522750/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[5]** — National Institute of Mental Health, Suicide Prevention, reviewed 2026. https://www.nimh.nih.gov/health/topics/suicide-prevention
 
-**Read as a summary only:** [5].
+**Read as a summary only:** [4].
 
 Summary
 - Why your mood can dip before a period, what may help, and when to ask for support.
 
 Talk
-- Many people notice changes in how they feel in the days before a period. Your mood may drop, or you may feel tense, tearful, or quick to anger. Your body can change too, with bloating, sore breasts, or tiredness. [1, 2, 3]
+- Many people notice changes in how they feel in the days before a period. Your mood may drop, or you may feel tense, tearful, or quick to anger. Your body can change too, with bloating, sore breasts, or tiredness. [1, 2]
 - It is called PMS, short for premenstrual syndrome, when this happens month after month and gets in the way of normal life. The signs show up in the 5 days before a period and end within 4 days after it starts. [1, 2]
-- Nobody knows the exact cause. Shifting hormone levels likely play a part, and some people seem to feel those shifts more than others. [2, 3]
-- A smaller group, less than 5 in 100, has a severe form called PMDD. It can bring deep sadness, anger, or worry that strains work and relationships. It can be treated. [1, 2, 4]
+- The exact cause is not known. Hormone levels rise and fall through the cycle, and some people may be more sensitive to that than others. [2]
+- A smaller group, less than 5 in 100, has a severe form called PMDD. It can bring deep sadness, anger, or worry that strains work and relationships. It can be treated. [1, 2, 3]
 - Timing is a useful clue. Depression and anxiety can look a lot like PMS, and both can get worse before a period. With depression, low mood is often there all month. [1, 2]
 
 Points
@@ -1957,73 +1960,73 @@ Points
 - The pattern matters more than any single bad day. [1]
 - A daily log over 2 to 3 months can help a clinician see what is going on. [1]
 - Low mood that stays after your period, or lasts all month, is worth talking about. [1]
-- Support exists, and you do not need to wait until things feel unbearable to ask. [2, 3]
+- You can ask for help at any point. It is enough that your signs bother you or disrupt your day. [2]
 
 What helps
-- Regular exercise. Label: Limited evidence. Walking fast, running, cycling, and swimming all count. Guidelines suggest exercise for PMS, but the studies behind that advice have been weak. The usual advice is to keep it up all month, not only on hard days. [1, 2, 5]
+- Regular exercise. Label: Limited evidence. Walking fast, running, cycling, and swimming all count. Guidelines suggest exercise for PMS, but the studies behind that advice have been weak. The usual advice is to keep it up all month, not only on hard days. [1, 2, 4]
 - Steady sleep and time to unwind. Label: Not rated yet. Going to bed and getting up at the same times each day may ease moodiness and tiredness. Yoga, meditation, and breathing exercises help some people. [1, 2]
-- Food and drink. Label: Not rated yet. Some people feel better with smaller, more frequent meals. Cutting back on caffeine, alcohol, salt, and sugar before a period may help too. [1, 3]
-- Vitamins and herbal products. Label: Limited evidence. Calcium, magnesium, and vitamin B6 are often sold for PMS, but there is not much proof that they work. Some products can clash with medicines, so ask a clinician or pharmacist first. [1, 2, 3]
-- Treatment from a clinician. Label: Ask a clinician. Options include talking therapy called CBT, some hormonal birth control, and medicines also used for depression. Hormonal birth control may not help mood, and for some people it makes mood worse. [1, 2, 3]
+- Food and drink. Label: Not rated yet. Eating smaller meals more often suits some people. Cutting back on caffeine, alcohol, salt, and sugar in the two weeks before a period may ease some signs too. [1, 2]
+- Vitamins and herbal products. Label: Limited evidence. Some studies found that calcium and vitamin B6 ease some PMS signs. Results for magnesium and herbal products are mixed. Some products can clash with medicines, so ask a clinician first. [1, 2]
+- Treatment from a clinician. Label: Ask a clinician. Options include some hormonal birth control and medicines also used for depression. Hormonal birth control may not help mood, and for some people it makes mood worse. [1, 2]
 
 When to see a clinician (the line "Thoughts of hurting yourself? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- Changes in your daily habits have not helped. [3]
-- Your mood or other signs get in the way of work, school, or relationships. [1, 3]
+- Home steps are not enough, and your signs still bother you. [1, 2]
+- Your mood or other signs get in the way of work, school, or relationships. [1, 2]
 - You feel low or anxious for most of the month, not only before a period. [1]
 - Another health problem, such as asthma or migraine, gets worse before your period. [1, 2]
-- Right away: You have thoughts of suicide or of hurting yourself. In the US, call or text 988, the Suicide & Crisis Lifeline. [6]
-- Right away: You feel you might hurt yourself or someone else, or a life is in danger. Call 911 or your local emergency number. [4, 6]
+- Right away: You have thoughts of suicide or of hurting yourself. In the US, call or text 988, the Suicide & Crisis Lifeline. [5]
+- Right away: You feel you might hurt yourself or someone else, or a life is in danger. Call 911 or your local emergency number. [3, 5]
 
 - Status: Awaiting clinician sign-off
 
 ### library.heavy-periods (“Heavy periods”) — My Cycle only
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Heavy Menstrual Bleeding, reviewed 2026. https://www.acog.org/womens-health/faqs/heavy-menstrual-bleeding
-- **[2]** — NHS, Heavy periods, reviewed 2024. https://www.nhs.uk/conditions/heavy-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
-- **[4]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
-- **[5]** — NHS, Iron deficiency anaemia, reviewed 2024. https://www.nhs.uk/conditions/iron-deficiency-anaemia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[6]** — Bofill Rodriguez and colleagues, Cochrane Database of Systematic Reviews, Non-steroidal anti-inflammatory drugs for heavy menstrual bleeding, 2019. https://pubmed.ncbi.nlm.nih.gov/31535715/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[7]** — American College of Obstetricians and Gynecologists, Dysmenorrhea: Painful Periods, reviewed 2022. https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods
-- **[8]** — NHS, NSAIDs, reviewed 2026. https://www.nhs.uk/medicines/nsaids/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[9]** — Bryant-Smith and colleagues, Cochrane Database of Systematic Reviews, Antifibrinolytics for heavy menstrual bleeding, 2018. https://pubmed.ncbi.nlm.nih.gov/29656433/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[10]** — MedlinePlus, U.S. National Library of Medicine, Vaginal Bleeding, no page date shown. https://medlineplus.gov/vaginalbleeding.html
-- **[11]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
+- **[3]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[4]** — Bofill Rodriguez and colleagues, Cochrane Database of Systematic Reviews, Non-steroidal anti-inflammatory drugs for heavy menstrual bleeding, 2019. https://pubmed.ncbi.nlm.nih.gov/31535715/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[5]** — American College of Obstetricians and Gynecologists, Dysmenorrhea: Painful Periods, reviewed 2022. https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods
+- **[6]** — Bryant-Smith and colleagues, Cochrane Database of Systematic Reviews, Antifibrinolytics for heavy menstrual bleeding, 2018. https://pubmed.ncbi.nlm.nih.gov/29656433/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[7]** — MedlinePlus, U.S. National Library of Medicine, Vaginal Bleeding, updated 2026. https://medlineplus.gov/vaginalbleeding.html
+- **[8]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[9]** — Office on Women's Health, U.S. Department of Health and Human Services, Iron-deficiency anemia, updated 2026. https://womenshealth.gov/a-z-topics/iron-deficiency-anemia Read 2026-12-30.
+- **[10]** — Office on Women's Health, U.S. Department of Health and Human Services, Migraine, updated 2026. https://womenshealth.gov/a-z-topics/migraine Read 2026-12-30.
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Blood Thinners, updated 2024. https://medlineplus.gov/bloodthinners.html Read 2026-12-30.
 
-**Read as a summary only:** [6], [9].
+**Read as a summary only:** [4], [6].
 
 Summary
 - How to tell if your flow is heavy, what can cause it, and the care that can help.
 
 Talk
-- It can be hard to know if your period is heavy, since most of us only know our own. Some signs are bleeding for more than 7 days, needing to change a pad or tampon overnight, or passing clots the size of a quarter or bigger. Using two products at once to keep up is another. [1, 2]
-- Heavy bleeding is common, and about one third of women seek care for it. Being common does not mean you have to put up with it. Treatment can help if it affects your daily life. [1, 2]
-- Fibroids and polyps, which are growths in the uterus, are two possible causes. Others include not ovulating regularly, thyroid problems, and some medicines, such as blood thinners. The copper IUD can also make bleeding heavier, mostly in the first year. [1, 3]
-- Sometimes the cause is a bleeding disorder, and clues include easy bruising and frequent nosebleeds. In rare cases, heavy bleeding can be a sign of cancer in the uterus. Sometimes no cause is found. [1, 2, 4]
-- Losing a lot of blood can leave you low in iron, which is called iron deficiency anemia. It can make you tired, short of breath, or pale. [1, 5]
+- Most of us have only our own periods to go by, so it can be hard to tell if yours are heavy. Some signs are bleeding for more than 7 days, needing to change a pad or tampon overnight, or passing clots the size of a quarter or bigger. Wearing more than one pad at a time is another. [1]
+- Heavy bleeding is common, and about one third of women seek care for it. Common does not mean you have to live with it. It can point to a health problem, and there are treatments for it. [1, 2]
+- Fibroids and polyps, which are growths in the uterus, are two possible causes. Others include not ovulating regularly, thyroid problems, and some medicines, such as blood thinners. The copper IUD can also make bleeding heavier, mostly in the first year. [1, 2]
+- Sometimes the cause is a bleeding disorder, and clues include easy bruising and frequent nosebleeds. In rare cases, heavy bleeding can be a sign of cancer in the uterus. In some people the cause is never found. [1, 3]
+- Losing a lot of blood can leave you low in iron, which is called iron deficiency anemia. It can make you tired, short of breath, or pale. [1, 9]
 
 Points
-- Bleeding for more than 7 days is a reason to talk with a clinician. [1, 4]
-- Heavy periods are a very common cause of low iron. [5]
-- Feeling worn out or short of breath can be linked to blood loss. [2, 5]
+- Bleeding for more than 7 days is a reason to talk with a clinician. [1, 3]
+- Heavy periods can lead to low iron. [1, 9]
+- Feeling worn out or short of breath can be linked to blood loss. [2, 9]
 - Medicine is often tried before any procedure. [1]
 - Dates, length, and flow from several cycles are useful to bring to a visit. [1]
 
 What helps
-- Anti-inflammatory pain relievers. Label: Some evidence. Ibuprofen may lighten heavy bleeding, though a review found that this type of medicine works less well than some prescribed options. Do not take these if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are pregnant, take blood thinners, or are not sure, ask a clinician first. [1, 6, 7, 8]
-- A check for low iron. Label: Not rated yet. A blood test can look for anemia. If your iron is low, a clinician can explain how to treat it. Meat, beans, lentils, and dark leafy greens are foods with iron. [5]
+- Anti-inflammatory pain relievers. Label: Some evidence. Ibuprofen may lighten heavy bleeding, though a review found that this type of medicine works less well than some prescribed options. Do not take these if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are pregnant, take blood thinners, or are not sure, ask a clinician first. [1, 4, 5, 10, 11]
+- A check for low iron. Label: Not rated yet. A blood test can look for anemia. If your iron is low, a clinician can explain how to treat it. Meat, fish, beans, and dark leafy greens all have iron. Do not start iron pills without asking first. [9]
 - Writing down your flow. Label: Not rated yet. Note the start date, how many days you bled, and how heavy each day was. This gives a clinician a clearer picture than memory alone. [1]
-- Treatment from a clinician. Label: Ask a clinician. Options include hormonal birth control, a hormonal IUD, and a prescription medicine that helps blood clot. If medicine does not help enough, there are procedures that treat the cause or the lining of the uterus. [1, 2, 4, 9]
+- Treatment from a clinician. Label: Ask a clinician. Options include hormonal birth control, a hormonal IUD, and a prescription medicine that helps blood clot. If medicine does not help enough, there are procedures that treat the cause or the lining of the uterus. [1, 2, 3, 6]
 
 When to see a clinician (the line "Soaking a pad or tampon every hour? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
 - Your period lasts more than 7 days, or you pass clots the size of a quarter or bigger. [1]
-- Heavy bleeding keeps you from work, exercise, or other plans. [2]
-- You feel tired, weak, or short of breath a lot. [2, 3]
-- You also have severe pain, or you bleed between periods or after sex. [2]
-- Your periods have been heavy since they first began, or you bruise or bleed easily. [4]
-- Right away: You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or feel lightheaded or dizzy. Call 911 or your local emergency number. [4]
-- Right away: A sudden spell of very heavy bleeding starts, even without those signs. It should be treated right away. [4]
-- Right away: You are pregnant, or might be, and you are bleeding. [10, 11]
+- Heavy bleeding makes it hard to do your usual things, such as work, school, or exercise. [2]
+- You feel tired, weak, or short of breath a lot. [2]
+- There is severe pain too, or you bleed between periods or after sex. [2, 3]
+- Your periods have been heavy since they first began, or you bruise or bleed easily. [3]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or feel lightheaded or dizzy. Call 911 or your local emergency number. [3]
+- Right away: A sudden spell of very heavy bleeding starts, even without those signs. It should be treated right away. [3]
+- Right away: You are pregnant, or might be, and you are bleeding. [7, 8]
 
 - Status: Awaiting clinician sign-off
 
@@ -2031,10 +2034,12 @@ When to see a clinician (the line "Soaking a pad or tampon every hour? See when 
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Amenorrhea: Absence of Periods, reviewed 2024. https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods
 - **[2]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
-- **[3]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
-- **[5]** — NHS, Vaginal bleeding between periods or after sex, reviewed 2024. https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[6]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
+- **[4]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[5]** — MedlinePlus, U.S. National Library of Medicine, Menstruation, updated 2026. https://medlineplus.gov/menstruation.html Read 2026-12-30.
+- **[6]** — MedlinePlus, U.S. National Library of Medicine, Hypothyroidism, updated 2026. https://medlineplus.gov/hypothyroidism.html Read 2026-12-30.
+- **[7]** — MedlinePlus, U.S. National Library of Medicine, Polycystic Ovary Syndrome, updated 2026. https://medlineplus.gov/polycysticovarysyndrome.html Read 2026-12-30.
+- **[8]** — MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy, updated 2025. https://medlineplus.gov/ectopicpregnancy.html Read 2026-12-30.
 
 **Read as a summary only:** none; every source was read in full.
 
@@ -2043,33 +2048,33 @@ Summary
 
 Talk
 - A cycle is counted from the first day of one period to the first day of the next. Most last between 21 and 35 days. [1, 2]
-- Clinicians look more closely when cycles are often outside that range, or when their length shifts by more than 7 to 9 days. Going 3 months or more with no period also counts. A different length now and then is usually not a sign of a problem. [1, 2, 3]
-- Cycles often vary in the first years of having periods and again in the years before menopause. Pregnancy and breastfeeding can pause them. Hormonal birth control can change or stop bleeding too. [1, 3, 4]
-- Stress, a lot of exercise, and big changes in weight can all play a part. So can eating disorders, some medicines, and health conditions such as PCOS or a thyroid problem. [3, 4]
-- Your body may not release an egg in every cycle when periods are irregular. That can make it take longer to get pregnant. Dates in an app are estimates, and estimates are not contraception. [2, 3]
+- Clinicians look more closely when cycles are often outside that range, or when their length shifts by more than 7 to 9 days. Going 3 months or more with no period also counts. A cycle that is a little longer or shorter than average can still be normal. [1, 2, 5]
+- Cycles often vary in the first years of having periods and again in the years before menopause. Pregnancy and breastfeeding can pause them. Hormonal birth control can change or stop bleeding too. [1, 2, 3]
+- Stress, a lot of exercise, and big changes in weight can all play a part. So can eating disorders, some medicines, and health conditions such as PCOS or a thyroid problem. [1, 3]
+- Your body may not release an egg in every cycle when periods are irregular. That can make it harder to get pregnant. Dates in an app are estimates, and estimates are not contraception. [2, 3]
 
 Points
-- Cycles that are often shorter than 21 days or longer than 35 days are worth raising with a clinician. [2, 3]
-- If a period is late and you could be pregnant, a test is a sensible first step. [1, 3]
-- Irregular does not always mean something is wrong. [3]
-- Treatment depends on the cause, and it is not always needed. [3, 4]
+- Cycles that are often shorter than 21 days or longer than 35 days are worth raising with a clinician. [2]
+- If a period is late and you could be pregnant, a test is a sensible first step. [1]
+- Irregular cycles can be normal, most of all in the teen years and in the years before menopause. [2, 3]
+- Treatment depends on what is causing the change. [3]
 - Long gaps between periods should not be ignored, because some causes can affect bone health. [1]
 
 What helps
-- Tracking your start dates. Label: Not rated yet. The first day of each period is the most useful thing to write down. A few months of dates can show whether your cycles really are irregular. [3]
-- Looking after stress, food, and rest. Label: Not rated yet. Long-lasting stress can upset or stop periods, and easing it can help them return. Eating enough matters too. If food or exercise has started to feel hard to manage, a clinician can point you to the right support. [1, 4]
+- Tracking your start dates. Label: Not rated yet. Write down the first day of each period. After a few months you can see what is usual for you, and a change is easier to spot. [5]
+- Looking after stress, food, and rest. Label: Not rated yet. Long-lasting stress can upset or stop periods, and easing it can help them return. Eating enough matters too. If food or exercise has started to feel hard to manage, a clinician can point you to the right support. [1, 3]
 - Finding the cause. Label: Ask a clinician. A clinician may ask about your health, medicines, and habits. Blood tests or an ultrasound are sometimes used. [1, 2]
-- Treatment from a clinician. Label: Ask a clinician. Some people are offered hormonal birth control to make bleeding more regular. If a thyroid or other hormone problem is behind it, treating that can help. [2, 3, 4]
+- Treatment from a clinician. Label: Ask a clinician. Some people are offered hormonal birth control to make bleeding more regular. If a thyroid or other hormone problem is behind it, treating that can help. [2, 3]
 
 When to see a clinician (the line "Severe pain or very heavy bleeding? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- Your cycles used to be steady and have changed. [3, 4]
-- You have gone 3 months without a period and are not pregnant or breastfeeding. [1, 4]
-- Your cycles are often shorter than 21 days or longer than 35 days. [2, 3]
-- You also have new facial hair, tiredness, or very dry or oily skin. [3]
+- Your cycles were regular and now they are not. [3]
+- You have gone 3 months without a period and are not pregnant or breastfeeding. [1, 3]
+- Your cycles are often shorter than 21 days or longer than 35 days. [2]
+- You also have new hair on your face, very oily or dry skin, or tiredness that does not lift. [6, 7]
 - You are trying to get pregnant and your periods are irregular. [3]
 - You are 15 or older and have not had a first period. [1]
-- Right away: You have missed a period and have unusual bleeding with belly or pelvic pain. This needs to be checked as soon as possible. [5]
-- Right away: You have sudden, severe belly pain, shoulder pain, or weakness, or you faint, and you could be pregnant. Go to an emergency room. [6]
+- Right away: You have missed a period and have unusual bleeding with belly or pelvic pain. Get medical care right away. [8]
+- Right away: You have sudden, severe belly pain, shoulder pain, or weakness, or you faint, and you could be pregnant. Go to an emergency room. [4]
 - Right away: You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or dizziness. [2]
 
 - Status: Awaiting clinician sign-off
@@ -2077,47 +2082,49 @@ When to see a clinician (the line "Severe pain or very heavy bleeding? See when 
 ### library.spotting-between-periods (“Spotting between periods”) — My Cycle only
 Sources (last read December 2026):
 - **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
-- **[2]** — NHS, Vaginal bleeding between periods or after sex, reviewed 2024. https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
-- **[4]** — American College of Obstetricians and Gynecologists, Combined Hormonal Birth Control: Pill, Patch, and Ring, reviewed 2025. https://www.acog.org/womens-health/faqs/combined-hormonal-birth-control-pill-patch-ring
-- **[5]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
-- **[6]** — MedlinePlus, U.S. National Library of Medicine, Vaginal Bleeding, no page date shown. https://medlineplus.gov/vaginalbleeding.html
+- **[2]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[3]** — American College of Obstetricians and Gynecologists, Combined Hormonal Birth Control: Pill, Patch, and Ring, reviewed 2025. https://www.acog.org/womens-health/faqs/combined-hormonal-birth-control-pill-patch-ring
+- **[4]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[5]** — MedlinePlus, U.S. National Library of Medicine, Vaginal Bleeding, updated 2026. https://medlineplus.gov/vaginalbleeding.html
+- **[6]** — American College of Obstetricians and Gynecologists, Perimenopausal Bleeding and Bleeding After Menopause, reviewed 2024. https://www.acog.org/womens-health/faqs/perimenopausal-bleeding-and-bleeding-after-menopause Read 2026-12-30.
+- **[7]** — MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy, updated 2025. https://medlineplus.gov/ectopicpregnancy.html Read 2026-12-30.
 
 **Read as a summary only:** none; every source was read in full.
 
-**Left out of the app:** the draft's second paragraph of Talk, because it named the UK source. Please say whether a new sentence should replace it: "It has many possible causes, and most of the time it is not serious. Still, US guidance counts it as abnormal bleeding" and UK guidance advises always getting it checked.
+**Changed 2026-12-30:** a Talk paragraph had been left out because it named a UK source. It is no longer needed: the first
+Point now says that some causes are minor and that spotting should always be checked, both from the Office on Women's Health.
 
 Summary
 - What light bleeding outside your period can mean, and why it is worth a check.
 
 Talk
 - Spotting is light bleeding that comes when you are not on your period. It is different from your usual flow. [1]
-- Hormonal birth control is a common reason. Bleeding like this is often called breakthrough bleeding. It usually settles as the body gets used to the change in hormones. [2, 3, 4]
-- Other causes include small growths in the uterus or on the cervix, such as polyps and fibroids, and some infections passed on through sex. Bleeding after sex can also come from vaginal dryness or changes on the cervix. [2, 3]
-- Bleeding outside a period can be linked to pregnancy, including an ectopic pregnancy, which needs urgent care. Less often, it can be a sign of cancer. That is the main reason not to guess at the cause on your own. [1, 2, 3, 5]
+- Hormonal birth control is a common reason. Bleeding like this is often called breakthrough bleeding. For many people it fades with time. [2, 3, 5]
+- Other causes include small growths in the uterus or on the cervix, such as polyps and fibroids, and some infections passed on through sex. A polyp on the cervix can also bleed after sex. [2, 6]
+- Bleeding outside a period can be linked to pregnancy, including an ectopic pregnancy, which needs urgent care. Less often, it can be a sign of cancer. That is the main reason not to guess at the cause on your own. [1, 2, 4]
 
 Points
-- Spotting is common to see and usually not serious, but it should always be checked. [2]
-- If you could be pregnant, take a test and tell the clinician the result. [2, 3]
-- Bleeding after sex counts, even if it is light. [2, 3]
-- Any bleeding after menopause needs a visit. [1, 3]
-- Note when it happens, because timing helps a clinician work out the cause. [3]
+- Some causes are minor and easy to treat, but spotting between periods should always be checked. [1]
+- If you could be pregnant, take a test and tell the clinician the result. [2]
+- Bleeding after sex counts, even if it is light. [2] The Office on Women's Health [1] says "more than once"; the wider reading here follows [3].
+- Any bleeding after menopause needs a visit. [1, 2]
+- Note when it happens, because timing helps a clinician work out the cause. [2]
 
 What helps
-- Writing down each spot. Label: Not rated yet. Record the dates, how long it lasted, and how heavy it was. Mention any pain, and whether it came after sex. [2, 3]
-- Checking in about birth control. Label: Ask a clinician. If spotting began after you started a new method, tell the clinician who prescribed it. Talk with them before you change or stop anything. [2, 4]
-- Simple tests. Label: Ask a clinician. A visit may include a pregnancy test, a test for sexually transmitted infections, and a pelvic exam. Sometimes an ultrasound is needed. [2, 3]
-- Treating the cause. Label: Ask a clinician. What comes next depends on what is found. An infection may need an antibiotic, and some growths can be removed. [2, 3, 6]
+- Writing down each spot. Label: Not rated yet. Record the dates, how long it lasted, and how heavy it was. Mention any pain, and whether it came after sex. [2] The pain and after-sex notes are ours, drawn from the signs these sources list.
+- Checking in about birth control. Label: Ask a clinician. If spotting began after you started a new method, tell the clinician who prescribed it. Talk with them before you change or stop anything. [3] "Talk with them before you change or stop anything" is a general caution, not from the source.
+- Simple tests. Label: Ask a clinician. A visit may include a pregnancy test, a test for sexually transmitted infections, and a pelvic exam. Sometimes an ultrasound is needed. [2]
+- Treating the cause. Label: Ask a clinician. What comes next depends on what is found. An infection may need an antibiotic, and some growths can be removed. [2, 5]
 
 When to see a clinician (the line "Pregnant and bleeding, or in severe pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You bleed or spot between periods, even if it is light. [1, 2, 3]
-- You bleed after sex. [2, 3]
-- You bleed at any time after menopause. [1, 3]
-- Your periods have also become heavier or longer. [1, 3]
-- Right away: You are pregnant, or might be, and you are bleeding. Contact a clinician right away. [5, 6]
-- Right away: You have missed a period and have unusual bleeding with pain in your belly or pelvis. [2]
-- Right away: You have sudden, severe pain in your belly or pelvis, shoulder pain, or weakness, or you feel faint. Go to an emergency room. [5]
-- Right away: You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or dizziness. Call 911 or your local emergency number. [3]
+- You bleed or spot between periods, even if it is light. [1, 2]
+- You bleed after sex. [1, 2]
+- You bleed at any time after menopause. [1, 2]
+- Your periods have also become heavier or longer. [1, 2]
+- Right away: You are pregnant, or might be, and you are bleeding. Contact a clinician right away. [4, 5]
+- Right away: You have missed a period and have unusual bleeding with pain in your belly or pelvis. [4, 7]
+- Right away: You have sudden, severe pain in your belly or pelvis, shoulder pain, or weakness, or you feel faint. Go to an emergency room. [4]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row and have chest pain, trouble breathing, or dizziness. Call 911 or your local emergency number. [2]
 
 - Status: Awaiting clinician sign-off
 
@@ -2125,55 +2132,60 @@ When to see a clinician (the line "Pregnant and bleeding, or in severe pain? See
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Premenstrual Syndrome (PMS), reviewed 2025. https://www.acog.org/womens-health/faqs/premenstrual-syndrome
 - **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Premenstrual syndrome (PMS), updated 2026. https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome
-- **[3]** — NHS, Migraine, reviewed 2026. https://www.nhs.uk/conditions/migraine/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Migraine, updated 2026. https://womenshealth.gov/a-z-topics/migraine
-- **[5]** — American College of Obstetricians and Gynecologists, Combined Hormonal Birth Control: Pill, Patch, and Ring, reviewed 2025. https://www.acog.org/womens-health/faqs/combined-hormonal-birth-control-pill-patch-ring
-- **[6]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
-- **[7]** — NHS, Headaches, reviewed 2024. https://www.nhs.uk/symptoms/headaches/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[8]** — American College of Obstetricians and Gynecologists, Dysmenorrhea: Painful Periods, reviewed 2022. https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods
-- **[9]** — NHS, NSAIDs, reviewed 2026. https://www.nhs.uk/medicines/nsaids/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[10]** — Treadwell and colleagues, Headache, Behavioral interventions for migraine prevention: A systematic review and meta-analysis, 2025. https://pubmed.ncbi.nlm.nih.gov/39968795/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[11]** — Varangot-Reille and colleagues, The Journal of Pain, Effects of Different Therapeutic Exercise Modalities on Migraine or Tension-Type Headache: A Systematic Review and Meta-Analysis with a Replicability Analysis, 2022. https://pubmed.ncbi.nlm.nih.gov/34929374/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Migraine, updated 2026. https://womenshealth.gov/a-z-topics/migraine
+- **[4]** — American College of Obstetricians and Gynecologists, Combined Hormonal Birth Control: Pill, Patch, and Ring, reviewed 2025. https://www.acog.org/womens-health/faqs/combined-hormonal-birth-control-pill-patch-ring
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems
+- **[6]** — American College of Obstetricians and Gynecologists, Dysmenorrhea: Painful Periods, reviewed 2022. https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods
+- **[7]** — Treadwell and colleagues, Headache, Behavioral interventions for migraine prevention: A systematic review and meta-analysis, 2025. https://pubmed.ncbi.nlm.nih.gov/39968795/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — Varangot-Reille and colleagues, The Journal of Pain, Effects of Different Therapeutic Exercise Modalities on Migraine or Tension-Type Headache: A Systematic Review and Meta-Analysis with a Replicability Analysis, 2022. https://pubmed.ncbi.nlm.nih.gov/34929374/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — MedlinePlus, U.S. National Library of Medicine, Migraine, updated 2025. https://medlineplus.gov/migraine.html Read 2026-12-30.
+- **[10]** — MedlinePlus, U.S. National Library of Medicine, Headache, updated 2025. https://medlineplus.gov/headache.html Read 2026-12-30.
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Stroke, updated 2025. https://medlineplus.gov/stroke.html Read 2026-12-30.
+- **[12]** — MedlinePlus, U.S. National Library of Medicine, Meningitis, updated 2025. https://medlineplus.gov/meningitis.html Read 2026-12-30.
+- **[13]** — MedlinePlus, U.S. National Library of Medicine, Meningococcal Disease, updated 2024. https://medlineplus.gov/meningococcaldisease.html Read 2026-12-30.
+- **[14]** — MedlinePlus, U.S. National Library of Medicine, Brain Aneurysm, updated 2024. https://medlineplus.gov/brainaneurysm.html Read 2026-12-30.
+- **[15]** — MedlinePlus, U.S. National Library of Medicine, Traumatic Brain Injury, updated 2024. https://medlineplus.gov/traumaticbraininjury.html Read 2026-12-30.
+- **[16]** — MedlinePlus, U.S. National Library of Medicine, High Blood Pressure in Pregnancy, updated 2024. https://medlineplus.gov/highbloodpressureinpregnancy.html Read 2026-12-30.
 
-**Read as a summary only:** [10], [11].
+**Read as a summary only:** [7], [8].
 
 Summary
 - Why headaches can come with your period, ways to ease them, and signs to act on fast.
 
 Talk
 - If your head tends to hurt around the same time each month, your cycle may be part of the reason. Headache is one of the physical signs of PMS. It can also be a migraine, which is more than a bad headache. [1, 2, 3]
-- A migraine often throbs, may be on one side, and can get worse when you move. You might feel sick to your stomach or want to get away from light and sound. [3]
-- Levels of estrogen and progesterone fall sharply just before a period. That drop may set off a migraine, though the link is not fully clear. Migraine attacks near a period are often longer and stronger than at other times. [3, 4]
-- Only a small share of people with migraine around their period get it at that time alone. Stress, skipped meals, tiredness, and too much caffeine can be triggers as well. [3, 4]
-- Some people have warning signs called aura, such as zigzag lines, flashing lights, or tingling. If you do, tell the clinician who handles your birth control, because methods with estrogen are not advised for people who have migraine with aura. Talk with them before you change anything. [3, 5]
+- A migraine often throbs, may be on one side, and can get worse when you move. You might feel sick to your stomach or want to get away from light and sound. [3, 9]
+- Levels of estrogen and progesterone fall sharply just before a period. That drop may set off a migraine, though the link is not fully clear. [3]
+- Only a small share of people with migraine around their period get it at that time alone. Stress, skipped meals, tiredness, and too much caffeine can be triggers as well. [3]
+- Some people have warning signs called aura, such as zigzag lines, flashing lights, or tingling. If you do, tell the clinician who handles your birth control, because methods with estrogen are not advised for people who have migraine with aura. Talk with them before you change anything. [3, 4, 9]
 
 Points
-- Of women who get migraine, about half say it comes around their period. [6]
+- Of women who get migraine, about half say it comes around their period. [5]
 - Taking pain relievers too often can lead to more headaches. [3]
-- A headache log that includes your period days can help show a link. [4]
-- Migraine cannot be cured, but it can be treated. [3, 6]
-- A headache that is sudden and extremely painful is an emergency. [3, 7]
+- A headache log that includes your period days can help show a link. [3]
+- Migraine cannot be cured, but it can be treated. [3, 5, 9]
+- A headache that is sudden and extremely painful is an emergency. [10, 11]
 
 What helps
-- Rest, water, and regular meals. Label: Not rated yet. During a migraine, try lying down in a dark room. Between attacks, drink enough water, eat at regular times, and get plenty of sleep. [3]
-- Pain relievers you can buy. Label: Not rated yet. Acetaminophen and ibuprofen are common choices, and they tend to work best at the first sign of pain. Try not to use them on more than 2 days a week. For ibuprofen and medicines like it: do not take them if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are not sure, or could be pregnant, ask a clinician first. [3, 4, 8, 9]
-- Relaxation and talking therapy. Label: Limited evidence. A 2025 review found that relaxation training, mindfulness, or a talking therapy called CBT may cut how often migraine comes. The proof was rated low, and it covered migraine in general, not period migraine alone. [10]
-- Regular exercise. Label: Limited evidence. Being active is often suggested for people with migraine. One review found less pain with aerobic exercise, but rated the proof as very low. [3, 11]
-- Treatment from a clinician. Label: Ask a clinician. There are prescription medicines to treat an attack and others to prevent one. For some people whose migraine follows their cycle, hormone treatment is an option. [3, 4, 6]
+- Rest, water, and regular meals. Label: Not rated yet. During a migraine, try resting in a quiet, dark room and sipping fluids. Between attacks, do not skip meals, and keep to regular sleep times. [3, 9]
+- Pain relievers you can buy. Label: Not rated yet. Acetaminophen and ibuprofen are common choices, and they tend to work best at the first sign of pain. Try not to use them on more than 2 days a week. For ibuprofen and medicines like it: do not take them if you have a bleeding disorder, asthma, ulcers or other stomach problems, liver damage, or an aspirin allergy. If you are not sure, or could be pregnant, ask a clinician first. [3, 6]
+- Relaxation and talking therapy. Label: Limited evidence. A 2025 review found that relaxation training, mindfulness, or a talking therapy called CBT may cut how often migraine comes. The proof was rated low, and it covered migraine in general, not period migraine alone. [7]
+- Regular exercise. Label: Limited evidence. Being active is often suggested for people with migraine. One review found less pain with aerobic exercise, but rated the proof as very low. [3, 8]
+- Treatment from a clinician. Label: Ask a clinician. There are prescription medicines to treat an attack and others to prevent one. For some people whose migraine follows their cycle, hormone treatment is an option. [3, 5]
 
 When to see a clinician (the line "Sudden or extremely painful headache? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You often get migraine before or during your period. [3]
-- Your headaches are getting worse, lasting longer, or have changed. [3, 6]
-- What you do at home is not helping, or you need pain relievers more than 2 days a week. [3, 4, 7]
-- You have aura and use hormonal birth control pills. [5, 6]
-- Right away: Your headache came on suddenly and is extremely painful. [3, 7]
-- Right away: You also have weakness or numbness, or trouble with speech, balance, walking, or memory. [3, 7]
-- Right away: You lose your sight, or have blurred or double vision. [3, 7]
-- Right away: You have a seizure, or feel confused or very drowsy. [3, 7]
-- Right away: You also have a very high fever, a stiff neck, or a rash that does not fade when pressed. [3, 7]
-- Right away: You have had a head injury in the last 3 months. [7]
-- Right away: You have a migraine and are pregnant or recently gave birth. [3]
-- Right away: A migraine lasts more than 72 hours, or aura lasts more than an hour. [3]
+- Migraine tends to come just before or during your period. [3, 5]
+- Your headaches have changed, come more often, or are getting worse. [3, 5]
+- Home care and store-bought pain relievers are not enough, or you need them more than 2 days a week. [3, 5]
+- You have aura and use hormonal birth control pills. [4, 5]
+- Right away: A very severe headache comes on all at once. [10, 11]
+- Right away: Part of your body is weak or numb, or you have trouble speaking, walking, keeping your balance, or remembering. [11, 15]
+- Right away: Your sight changes: you cannot see, or things look blurred or double. [11, 14]
+- Right away: You have a seizure, or you are confused, very sleepy, or hard to wake. [3, 10, 11]
+- Right away: You also have a high fever, a stiff neck, or a rash that is dark purple or does not fade when you press on it. [10, 12, 13] The fever, stiff neck and dark purple rash are sourced. The press test for a rash: **needs a replacement source; clinician to confirm**
+- Right away: You have hit your head at any time in the last 3 months. [3, 10, 15] A headache after a blow to the head is sourced. The 3-month limit: **needs a replacement source; clinician to confirm**
+- Right away: You are pregnant or gave birth recently, and you have a migraine or a bad headache. [16] The source names a headache that does not go away, as a sign of preeclampsia before or after birth. We kept the wider line.
+- Right away: A migraine goes on for more than 72 hours, or aura for more than an hour. **needs a replacement source; clinician to confirm**
 
 - Status: Awaiting clinician sign-off
 
@@ -2769,52 +2781,51 @@ When to see a clinician (the line "Baby moving less or differently? See when to 
 ### library.hot-flashes (“Hot flashes”) — Perimenopause and Menopause
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
-- **[2]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
-- **[4]** — NHS, What are menopause and perimenopause?, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/what-are-menopause-and-perimenopause/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
-- **[6]** — NHS, Treatment for menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/treatment/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[7]** — Cochrane Database of Systematic Reviews, Black cohosh for menopausal symptoms, 2012. https://pubmed.ncbi.nlm.nih.gov/22972105/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[8]** — The North American Menopause Society, Menopause, The 2023 nonhormone therapy position statement, 2023. https://pubmed.ncbi.nlm.nih.gov/37252752/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[9]** — NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[10]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
-- **[11]** — Systematic review and meta-analysis (PubMed 35904028), Effects of exercise on vasomotor symptoms in menopausal women, 2022. https://pubmed.ncbi.nlm.nih.gov/35904028/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[12]** — American College of Obstetricians and Gynecologists, Hormone Therapy for Menopause, updated October 2021, reviewed February 2024. https://www.acog.org/womens-health/faqs/hormone-therapy-for-menopause
-- **[13]** — NHS, Heart palpitations, reviewed March 2026. https://www.nhs.uk/symptoms/heart-palpitations/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[14]** — NHS, Night sweats, reviewed November 2023. https://www.nhs.uk/symptoms/night-sweats/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+- **[4]** — Cochrane Database of Systematic Reviews, Black cohosh for menopausal symptoms, 2012. https://pubmed.ncbi.nlm.nih.gov/22972105/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[5]** — The North American Menopause Society, Menopause, The 2023 nonhormone therapy position statement, 2023. https://pubmed.ncbi.nlm.nih.gov/37252752/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[6]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[7]** — Systematic review and meta-analysis (PubMed 35904028), Effects of exercise on vasomotor symptoms in menopausal women, 2022. https://pubmed.ncbi.nlm.nih.gov/35904028/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — American College of Obstetricians and Gynecologists, Hormone Therapy for Menopause, updated October 2021, reviewed February 2024. https://www.acog.org/womens-health/faqs/hormone-therapy-for-menopause
+- **[9]** — MedlinePlus, U.S. National Library of Medicine, Menopause, updated 2026. https://medlineplus.gov/menopause.html Read 2026-12-30.
+- **[10]** — MedlinePlus, U.S. National Library of Medicine, Herbal Medicine, updated 2025. https://medlineplus.gov/herbalmedicine.html Read 2026-12-30.
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Arrhythmia, updated 2025. https://medlineplus.gov/arrhythmia.html Read 2026-12-30.
+- **[12]** — MedlinePlus, U.S. National Library of Medicine, Tuberculosis, updated 2024. https://medlineplus.gov/tuberculosis.html Read 2026-12-30.
+- **[13]** — MedlinePlus, U.S. National Library of Medicine, Lymphoma, updated 2024. https://medlineplus.gov/lymphoma.html Read 2026-12-30.
 
-**Read as a summary only:** [7], [8], [11].
+**Read as a summary only:** [4], [5], [7].
 
 Summary
 - What a hot flash is, what has been tested, and how to describe yours.
 
 Talk
-- A hot flash is a wave of heat that comes on fast, mostly in the face, neck, and chest. You may flush and sweat, feel dizzy or anxious, or notice your heart beating hard. [1, 2, 3]
-- One can pass in seconds or go on for several minutes. Some people get a few in a month, and others get several in a day. [1, 2]
-- They are linked with the drop in hormones around menopause, and they can start while you still have periods. When they come during sleep, they are called night sweats. [3, 4]
-- Many people have them for years, and about 7 to 12 years is a common average. Some have hardly any trouble. Black women are more likely to have hot flashes that are strong and last longer. [2, 5]
-- Herbal products are often sold for hot flashes, but few have been well studied. A Cochrane review of black cohosh did not find enough evidence to support it. Some herbal products can cause serious side effects when mixed with medicines, so ask a clinician or pharmacist first. [1, 6, 7]
+- A hot flash is a wave of heat that comes on fast, mostly in the face, neck, and chest. You may also flush and sweat. [1, 2, 9]
+- One can pass in seconds or go on for several minutes. Some people get a few in a month, and others get several in a day. [1]
+- They are linked with the drop in hormones around menopause, and they can start while you still have periods. When they come during sleep, they are called night sweats. [1, 2, 9]
+- Many people have them for years. The average is about 7 to 12 years, and for some people it is longer. They can be mild, or strong enough to disrupt your day. [2, 3]
+- Herbal products are often sold for hot flashes, but few have been well studied. A Cochrane review of black cohosh did not find enough evidence to support it. Some herbs can clash with medicines or cause harm, so ask a clinician or pharmacist first. [1, 4, 10]
 
 Points
-- Hot flashes can begin before your periods stop. [1, 3]
+- Hot flashes can begin before your periods stop. [1, 2]
 - How often they come, and how strong they are, differs a lot from person to person. [1, 2]
-- There are hormone and nonhormone treatments, and each has benefits and risks. [3]
-- Common tips, such as cooling down or avoiding triggers, have less proof behind them than many people think. [8]
-- "Natural" on a label does not tell you that a product is safe or that it works. [1, 6]
+- There are hormone and nonhormone treatments, and each has benefits and risks. [2]
+- Common tips, such as cooling down or avoiding triggers, have less proof behind them than many people think. [5]
+- "Natural" on a label does not tell you that a product is safe or that it works. [1, 10]
 
 What helps
-- Cognitive behavioral therapy (CBT). Label: Good evidence. This is a practical kind of talk therapy. The Menopause Society recommends it for hot flashes. It can lower how much they bother you, even if they still come. [8, 9, 10]
-- Layers and cooler air. Label: Limited evidence. Light clothing, a fan, or a cold drink may feel good in the moment. Studies have not clearly shown that cooling cuts down hot flashes, so think of it as comfort. [8, 9]
-- Looking for your own triggers. Label: Limited evidence. Spicy food, caffeine, hot drinks, alcohol, and smoking are often named as triggers. Research has not shown that avoiding them works for everyone. If you see a clear link in your own log, it may be worth a try. [8, 9]
-- Regular movement. Label: Limited evidence. Studies disagree on whether exercise eases hot flashes, and the evidence is weak. It has other benefits in midlife, such as slowing bone loss. [1, 8, 11]
-- Treatment from a clinician. Label: Ask a clinician. Options include hormone therapy and several nonhormone prescription medicines. Each has benefits and risks that depend on your age, your health history, and the type of medicine. A clinician can go through them with you, and the choice is shared. [10]
+- Cognitive behavioral therapy (CBT). Label: Good evidence. This is a practical kind of talk therapy. The Menopause Society recommends it for hot flashes. It can lower how much they bother you, even if they still come. [5, 6]
+- Layers and cooler air. Label: Limited evidence. Dressing in layers or using a small fan may feel good in the moment. Studies have not clearly shown that cooling cuts down hot flashes, so think of it as comfort. [5, 9]
+- Looking for your own triggers. Label: Limited evidence. Spicy food, caffeine, alcohol, and smoking are often named as triggers. Research has not shown that avoiding them works for everyone. If you see a clear link in your own log, it may be worth a try. [5, 9]
+- Regular movement. Label: Limited evidence. Studies disagree on whether exercise eases hot flashes, and the evidence is weak. It has other benefits in midlife, such as slowing bone loss. [1, 5, 7]
+- Treatment from a clinician. Label: Ask a clinician. Options include hormone therapy and several nonhormone prescription medicines. Each has benefits and risks that depend on your age, your health history, and the type of medicine. A clinician can go through them with you, and the choice is shared. [6]
 
 When to see a clinician (the line "Racing heart that will not settle? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- Hot flashes disturb your sleep, your work, or your day, or you want to know your options. [2, 3]
-- You keep noticing a fast or pounding heartbeat, even if you feel well. [2, 13]
-- You have heavy sweating along with a fever, a cough, or weight loss you cannot explain. [14]
-- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [2, 3, 5]
-- Right away: Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint. [13]
+- Hot flashes disturb your sleep, your work, or your day, or you want to know your options. [2, 9]
+- Your heart often beats fast, pounds, or flutters, even if you feel well otherwise. [11]
+- You sweat heavily and also have a fever, a cough, or weight loss you cannot explain. [12, 13]
+- You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. [2, 3]
+- Right away: Your heart keeps racing or pounding and does not calm down, or it comes with chest pain, trouble breathing, or feeling faint. [11] Chest pain and trouble breathing: sourced. The racing heart that does not calm down on its own, and faintness, as a reason for urgent care: **needs a replacement source; clinician to confirm**
 
 - Status: Awaiting clinician sign-off
 
@@ -2822,69 +2833,71 @@ When to see a clinician (the line "Racing heart that will not settle? See when t
 Sources (last read December 2026):
 - **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
 - **[2]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
-- **[3]** — NHS, Insomnia, reviewed March 2024. https://www.nhs.uk/conditions/insomnia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[4]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[5]** — NHS, Night sweats, reviewed November 2023. https://www.nhs.uk/symptoms/night-sweats/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[6]** — NHS, Sleep apnoea, reviewed May 2026. https://www.nhs.uk/conditions/sleep-apnoea/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[7]** — Moon and colleagues, Women's Health Nursing, Effects of cognitive behavioral therapy on sleep quality and insomnia severity in women with menopausal insomnia, 2025. https://pubmed.ncbi.nlm.nih.gov/41531400/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[8]** — Lam and colleagues, Menopause, Behavioral interventions for improving sleep outcomes in menopausal women, 2022. https://pubmed.ncbi.nlm.nih.gov/36067398/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[9]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
-- **[10]** — American College of Obstetricians and Gynecologists, Mood Changes During Perimenopause Are Real. Here's What to Know., published April 2023, reviewed February 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/mood-changes-during-perimenopause-are-real-heres-what-to-know
-- **[11]** — The North American Menopause Society, Menopause, The 2023 nonhormone therapy position statement, 2023. https://pubmed.ncbi.nlm.nih.gov/37252752/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[12]** — NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[13]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
-- **[14]** — NHS, Heart palpitations, reviewed March 2026. https://www.nhs.uk/symptoms/heart-palpitations/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[15]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[3]** — Moon and colleagues, Women's Health Nursing, Effects of cognitive behavioral therapy on sleep quality and insomnia severity in women with menopausal insomnia, 2025. https://pubmed.ncbi.nlm.nih.gov/41531400/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[4]** — Lam and colleagues, Menopause, Behavioral interventions for improving sleep outcomes in menopausal women, 2022. https://pubmed.ncbi.nlm.nih.gov/36067398/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[6]** — American College of Obstetricians and Gynecologists, Mood Changes During Perimenopause Are Real. Here's What to Know., published April 2023, reviewed February 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/mood-changes-during-perimenopause-are-real-heres-what-to-know
+- **[7]** — The North American Menopause Society, Menopause, The 2023 nonhormone therapy position statement, 2023. https://pubmed.ncbi.nlm.nih.gov/37252752/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+- **[9]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[10]** — Office on Women's Health, U.S. Department of Health and Human Services, Insomnia, updated 2026. https://womenshealth.gov/a-z-topics/insomnia Read 2026-12-30.
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Insomnia, updated 2024. https://medlineplus.gov/insomnia.html Read 2026-12-30.
+- **[12]** — MedlinePlus, U.S. National Library of Medicine, Menopause, updated 2026. https://medlineplus.gov/menopause.html Read 2026-12-30.
+- **[13]** — MedlinePlus, U.S. National Library of Medicine, Sleep Apnea, updated 2025. https://medlineplus.gov/sleepapnea.html Read 2026-12-30.
+- **[14]** — MedlinePlus, U.S. National Library of Medicine, Sweat, updated 2024. https://medlineplus.gov/sweat.html Read 2026-12-30.
+- **[15]** — MedlinePlus, U.S. National Library of Medicine, Tuberculosis, updated 2024. https://medlineplus.gov/tuberculosis.html Read 2026-12-30.
+- **[16]** — MedlinePlus, U.S. National Library of Medicine, Lymphoma, updated 2024. https://medlineplus.gov/lymphoma.html Read 2026-12-30.
+- **[17]** — MedlinePlus, U.S. National Library of Medicine, Hyperthyroidism, updated 2024. https://medlineplus.gov/hyperthyroidism.html Read 2026-12-30.
+- **[18]** — MedlinePlus, U.S. National Library of Medicine, Arrhythmia, updated 2025. https://medlineplus.gov/arrhythmia.html Read 2026-12-30.
 
-**Read as a summary only:** [7], [8], [11].
+**Read as a summary only:** [3], [4], [7].
 
 Summary
 - Why nights can get harder in midlife, and what may help you rest.
 
 Talk
 - Night sweats are hot flashes that happen while you sleep. They can wake you up and leave you worn out the next day. [1, 2]
-- Sweats are only one reason for a bad night. You may find it hard to fall asleep, or wake long before you planned to. A full bladder, a low mood, or worry can also break up sleep. [1, 2, 3]
-- Poor sleep can spill into the day. It may leave you short-tempered, stressed, or foggy. [3, 4]
-- Not every night sweat comes from menopause. Some medicines, low blood sugar, and alcohol can also cause them. A room or bedding that is too warm can make anyone sweat. [5]
-- Sleep apnea is another cause of broken sleep, and it can start around menopause. Breathing stops and starts during the night, often with gasps or snorts. It needs treatment, so it is worth asking about. [1, 6]
+- Sweats are only one reason for a bad night. You may find it hard to fall asleep, or wake long before you planned to. A full bladder, a low mood, or worry can also break up sleep. [1, 2, 10]
+- Poor sleep can spill into the day. It may leave you tired, irritable, or anxious, and make it hard to focus. [10, 11]
+- Not every night sweat comes from menopause. Low blood sugar, thyroid problems, and some infections can also cause heavy sweating. Anyone can sweat when a room is too hot. [14, 15]
+- Sleep apnea is another cause of broken sleep, and it can start around menopause. Breathing stops again and again in the night, and often restarts with a snort or a choking sound. It needs treatment, so it is worth asking about. [1, 13]
 
 Points
-- Night sweats and trouble sleeping often come together, but you can have one without the other. [1, 4]
+- Night sweats and trouble sleeping often come together, but you can have one without the other. [1, 12]
 - Easing night sweats may also help you sleep. [1]
-- Trouble sleeping can be treated, so it is worth telling a clinician. [1, 3]
-- Loud gasping, or pauses in breathing that someone else notices, should be checked. [6]
-- If you feel sleepy, do not drive. [3]
+- Trouble sleeping can be treated, so it is worth telling a clinician. [1, 10]
+- Loud snoring with choking sounds, or pauses in breathing that someone else notices, should be checked. [13]
+- Poor sleep can make you drowsy at the wheel. If you feel sleepy, do not drive. [11, 13]
 
 What helps
-- CBT for insomnia (CBT-I). Label: Some evidence. This program works on the habits and worries that keep you awake. In reviews of women around menopause, it improved sleep. One review rated the overall proof as very low quality, so results may vary. It can be done with a therapist or as an online program. [3, 7, 8]
-- A steady sleep routine. Label: Not rated yet. Get up at the same time each day, and go to bed when you feel sleepy. Give yourself a quiet hour first, with screens off. Caffeine and alcohol close to bedtime can keep you up. [3, 10]
-- A cooler bed and room. Label: Limited evidence. Try light nightclothes, a cool bedroom, or a fan. This can feel better, but research has not clearly shown that it reduces sweats. [10, 11, 12]
-- Movement during the day. Label: Limited evidence. In a review of studies in midlife women, exercise was linked with better sleep. The proof was rated very low quality. Finish hard exercise well before bed. [3, 8]
-- Treatment from a clinician. Label: Ask a clinician. A clinician can look for the cause and talk about options for sweats, for sleep, or for both. These include hormone and nonhormone medicines, and each has benefits and risks that depend on you. Ask before you use a sleep aid from the store. [3, 5, 9]
+- CBT for insomnia (CBT-I). Label: Some evidence. This program works on the habits and worries that keep you awake. In reviews of women around menopause, it improved sleep. One review rated the overall proof as very low quality, so results may vary. You usually work with a therapist over a number of weeks. [3, 4, 10]
+- A steady sleep routine. Label: Not rated yet. Get up at the same time each day, and go to bed when you feel sleepy. Give yourself a quiet hour first, with screens off. Caffeine and alcohol close to bedtime can keep you up. [6, 10]
+- A cooler bed and room. Label: Limited evidence. Try layers you can take off, a cool bedroom, or a fan. This can feel better, but research has not clearly shown that it reduces sweats. [6, 7, 12]
+- Movement during the day. Label: Limited evidence. In a review of studies in midlife women, exercise was linked with better sleep. The proof was rated very low quality. Finish hard exercise well before bed. [4, 10]
+- Treatment from a clinician. Label: Ask a clinician. A clinician can look for the cause and talk about options for sweats, for sleep, or for both. These include hormone and nonhormone medicines, and each has benefits and risks that depend on you. Ask before you use a sleep aid from the store. [5, 10]
 
 When to see a clinician (the line "Racing heart, or thoughts of harming yourself? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- Sweats often wake you, soak your sheets, or worry you. [5]
-- You also have a fever, a cough, diarrhea, or weight loss you cannot explain. [5]
-- You have slept badly for months, or poor sleep makes daily life hard. [3]
-- You gasp, snort, or stop breathing in your sleep, or you are very tired every day. [6]
-- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [1, 4, 13]
-- Right away: Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint. [14]
-- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988, the Suicide & Crisis Lifeline, at any hour. If your life is in danger, get emergency help now. [1, 15]
+- Night sweats keep waking you, soak your bedding, or have you worried. [1, 16]
+- Night sweats come with a fever, a cough, diarrhea, or weight loss you cannot explain. [15, 16, 17] Diarrhea is supported only as a sign of an overactive thyroid; please confirm it belongs here.
+- Trouble sleeping has gone on for months, or it gets in the way of your days. [10]
+- You snort, choke, or stop breathing in your sleep, or you are very tired every day. [13]
+- You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. [1, 8]
+- Right away: Your heart keeps racing or pounding and does not calm down, or it comes with chest pain, trouble breathing, or feeling faint. [18] Chest pain and trouble breathing: sourced. The racing heart that does not calm down on its own, and faintness, as a reason for urgent care: **needs a replacement source; clinician to confirm**
+- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988, the Suicide & Crisis Lifeline, at any hour. If your life is in danger, get emergency help now. [1, 9]
 
 - Status: Awaiting clinician sign-off
 
 ### library.changing-periods-in-perimenopause (“Changing periods in perimenopause”) — Perimenopause only, not Menopause
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, My Periods Have Changed. Is Menopause Around the Corner?, published October 2020, reviewed February 2026. https://www.acog.org/womens-health/experts-and-stories/the-latest/my-periods-have-changed-is-menopause-around-the-corner
-- **[2]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
-- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
-- **[5]** — American College of Obstetricians and Gynecologists, Perimenopausal Bleeding and Bleeding After Menopause, updated October 2020, reviewed February 2024. https://www.acog.org/womens-health/faqs/perimenopausal-bleeding-and-bleeding-after-menopause
-- **[6]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
-- **[7]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated December 2021, reviewed August 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
-- **[8]** — American College of Obstetricians and Gynecologists, Heavy Menstrual Bleeding, updated May 2021, reviewed May 2026. https://www.acog.org/womens-health/faqs/heavy-menstrual-bleeding
-- **[9]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
-- **[10]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed April 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[2]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+- **[4]** — American College of Obstetricians and Gynecologists, Perimenopausal Bleeding and Bleeding After Menopause, updated October 2020, reviewed February 2024. https://www.acog.org/womens-health/faqs/perimenopausal-bleeding-and-bleeding-after-menopause
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
+- **[6]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated December 2021, reviewed August 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[7]** — American College of Obstetricians and Gynecologists, Heavy Menstrual Bleeding, updated May 2021, reviewed May 2026. https://www.acog.org/womens-health/faqs/heavy-menstrual-bleeding
+- **[8]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[9]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, reviewed April 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
 
 **Read as a summary only:** none; every source was read in full.
 
@@ -2892,34 +2905,34 @@ Summary
 - What often shifts, which bleeding needs a check, and what to write down.
 
 Talk
-- A change in your periods is often the first sign of perimenopause. This is the stretch of years before periods stop for good. It often begins in the 40s, though some people notice signs earlier. [1, 2, 3, 4]
-- The gap between periods may get shorter or longer. Bleeding may be lighter or heavier than you are used to, and some periods may not come at all. [5, 6]
-- The reason is that your ovaries no longer release an egg every month. Without that regular release, the lining of the uterus can get too thick, and bleeding can become irregular or heavy. [5, 7]
-- You reach menopause when 12 months have gone by with no period and no spotting. In the United States this happens at about 51 or 52 on average. Until then, you can still get pregnant, even if you skip periods. [4, 5]
-- Not every change comes from perimenopause. Thyroid problems, fibroids, and small growths called polyps can also change bleeding. That is why it helps to tell a clinician what you see, even when the change seems normal. [1, 3, 5, 7]
+- A change in your periods is often the first sign of perimenopause. This is the stretch of years before periods stop for good. It often begins in the 40s, though some people notice signs earlier. [1, 2, 3]
+- The gap between periods may get shorter or longer. Bleeding may be lighter or heavier than you are used to, and some periods may not come at all. [4, 5]
+- The reason is that your ovaries no longer release an egg every month. Without that regular release, the lining of the uterus can get too thick, and bleeding can become irregular or heavy. [4, 6]
+- You reach menopause when 12 months have gone by with no period and no spotting. In the United States this happens at about 51 or 52 on average. Until then, you can still get pregnant, even if you skip periods. [3, 4]
+- Not every change comes from perimenopause. Thyroid problems, fibroids, and small growths called polyps can also change bleeding. That is why it helps to tell a clinician what you see, even when the change seems normal. [1, 2, 4, 6]
 
 Points
-- Periods that change in timing and flow are common in perimenopause. [2, 5]
-- Bleeding between periods or after sex is not a usual part of it and should be checked. [5]
-- Any bleeding after menopause needs a visit, even if it happens once. [2, 6]
-- Blood tests for hormones are not usually needed to tell if you are in perimenopause. [4]
-- Cycle dates in an app are estimates, and estimates are not contraception. [4]
+- Periods that change in timing and flow are common in perimenopause. [4, 5]
+- Bleeding between periods or after sex is not a usual part of it and should be checked. [4]
+- Any bleeding after menopause needs a visit, even if it happens once. [4, 5]
+- Blood tests for hormones are not usually needed to tell if you are in perimenopause. [3]
+- Cycle dates in an app are estimates, and estimates are not contraception. [3]
 
 What helps
-- A simple bleeding record. Label: Not rated yet. Write down the dates, how long bleeding lasts, and how heavy it is. Note any spotting too. A few weeks of notes gives a clinician something clear to work with. [7]
-- A check for the cause. Label: Ask a clinician. A clinician may suggest an exam, blood tests, an ultrasound, or a small tissue sample from the uterus. Which ones make sense depends on your bleeding and your history. [1, 5]
-- Asking about iron. Label: Ask a clinician. Losing a lot of blood can lead to low iron and anemia. If your periods are heavy, or you feel tired or short of breath, ask if a blood test makes sense. [7, 8]
-- Treatment for heavy or irregular bleeding. Label: Ask a clinician. The right choice depends on the cause. Options include hormone medicines, medicines that reduce bleeding, and procedures. Each has benefits and risks to talk through with a clinician. [5, 7, 9]
+- A simple bleeding record. Label: Not rated yet. Write down the dates, how long bleeding lasts, and how heavy it is. Note any spotting too. A few weeks of notes gives a clinician something clear to work with. [6]
+- A check for the cause. Label: Ask a clinician. A clinician may suggest an exam, blood tests, an ultrasound, or a small tissue sample from the uterus. Which ones make sense depends on your bleeding and your history. [1, 4]
+- Asking about iron. Label: Ask a clinician. Losing a lot of blood can lead to low iron and anemia. If your periods are heavy, or you feel tired or short of breath, ask if a blood test makes sense. [6, 7]
+- Treatment for heavy or irregular bleeding. Label: Ask a clinician. The right choice depends on the cause. Options include hormone medicines, medicines that reduce bleeding, and procedures. Each has benefits and risks to talk through with a clinician. [4, 6, 8]
 
 When to see a clinician (the line "Soaking a pad or tampon every hour? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [2, 4, 6]
-- You bleed or spot between periods, or after sex. [5]
-- Your periods last more than 7 days, or are heavier than they used to be. [2, 7]
-- You use pads or tampons in pairs, change them during the night, or pass clots the size of a quarter or larger. [8]
-- Your periods start less than 21 days apart, or stop before you turn 40. [4, 7]
-- Right away: You soak a pad or tampon every hour for more than 2 hours in a row. [7]
-- Right away: You are bleeding heavily and have chest pain, trouble breathing, or feel dizzy or lightheaded. Get emergency care. [7]
-- Right away: You could be pregnant and have sudden, strong belly pain, shoulder pain, weakness, or fainting. Get emergency care. [10]
+- You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. [3, 5]
+- You bleed or spot between periods, or after sex. [4]
+- Your periods last more than 7 days, or are heavier than they used to be. [4, 6]
+- You use pads or tampons in pairs, change them during the night, or pass clots the size of a quarter or larger. [7]
+- Your periods start less than 21 days apart, or stop before you turn 40. [3, 6]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row. [6]
+- Right away: You are bleeding heavily and have chest pain, trouble breathing, or feel dizzy or lightheaded. Get emergency care. [6]
+- Right away: You could be pregnant and have sudden, strong belly pain, shoulder pain, weakness, or fainting. Get emergency care. [9]
 
 - Status: Awaiting clinician sign-off
 
@@ -2927,102 +2940,102 @@ When to see a clinician (the line "Soaking a pad or tampon every hour? See when 
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Mood Changes During Perimenopause Are Real. Here's What to Know., published April 2023, reviewed February 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/mood-changes-during-perimenopause-are-real-heres-what-to-know
 - **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
-- **[3]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[4]** — Badawy and colleagues, Journal of Affective Disorders, The risk of depression in the menopausal stages, 2024. https://pubmed.ncbi.nlm.nih.gov/38642901/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[5]** — American College of Obstetricians and Gynecologists, My Periods Have Changed. Is Menopause Around the Corner?, published October 2020, reviewed February 2026. https://www.acog.org/womens-health/experts-and-stories/the-latest/my-periods-have-changed-is-menopause-around-the-corner
-- **[6]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
-- **[7]** — National Institute of Mental Health, Depression in Women, revised 2023. https://www.nimh.nih.gov/health/publications/depression-in-women
-- **[8]** — NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[9]** — Liu and colleagues, Frontiers in Psychiatry, Effect of leisure-time physical activity on depression and depressive symptoms in menopausal women, 2025. https://pubmed.ncbi.nlm.nih.gov/39949496/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[10]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
-- **[11]** — Wang and colleagues, Journal of Affective Disorders, The effectiveness of mindfulness-based interventions on menopausal symptoms, 2025. https://pubmed.ncbi.nlm.nih.gov/40194630/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[12]** — NHS, Treatment for menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/treatment/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[13]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+- **[3]** — Badawy and colleagues, Journal of Affective Disorders, The risk of depression in the menopausal stages, 2024. https://pubmed.ncbi.nlm.nih.gov/38642901/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[4]** — American College of Obstetricians and Gynecologists, My Periods Have Changed. Is Menopause Around the Corner?, published October 2020, reviewed February 2026. https://www.acog.org/womens-health/experts-and-stories/the-latest/my-periods-have-changed-is-menopause-around-the-corner
+- **[5]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[6]** — National Institute of Mental Health, Depression in Women, revised 2023. https://www.nimh.nih.gov/health/publications/depression-in-women
+- **[7]** — Liu and colleagues, Frontiers in Psychiatry, Effect of leisure-time physical activity on depression and depressive symptoms in menopausal women, 2025. https://pubmed.ncbi.nlm.nih.gov/39949496/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[9]** — Wang and colleagues, Journal of Affective Disorders, The effectiveness of mindfulness-based interventions on menopausal symptoms, 2025. https://pubmed.ncbi.nlm.nih.gov/40194630/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
 
-**Read as a summary only:** [4], [9], [11].
+**Read as a summary only:** [3], [7], [9].
 
 Summary
 - Why feelings can shift in these years, and when to ask for support.
 
 Talk
 - Feeling more irritable, tearful, or low on energy is common in perimenopause. About 4 in 10 women have changes like these, and they can look a lot like PMS. Unlike PMS, they may come at any time, with no link to your cycle. [1, 2]
-- Shifting hormones can affect your emotions as well as your periods. Hot flashes and broken sleep can add stress and make feelings harder to handle. Work, family, and caring for others often pile up at the same age. [1, 3]
-- Perimenopause is also a time when depression becomes more likely. A review that pooled seven studies found a higher risk than in the years before it. If you have had depression or anxiety before, it may come back. [1, 4, 5]
-- Depression is more than a bad day. Strong sadness, worry, or anger, or losing interest in things you enjoy, can be signs of it. It can also affect sleep, focus, and appetite. [6, 7]
-- Depression does not come from anything you did or did not do. Support and treatment can help, and you can ask for them at any point. [2, 6, 7]
+- Shifting hormones can affect your emotions as well as your periods. Hot flashes and broken sleep can add stress and make feelings harder to handle. Work, family, and caring for others often pile up at the same age. [1]
+- Perimenopause is also a time when depression becomes more likely. A review that pooled seven studies found a higher risk than in the years before it. If you have had depression or anxiety before, it may come back. [1, 3, 4]
+- Depression is more than a bad day. Strong sadness, worry, or anger, or losing interest in things you enjoy, can be signs of it. It can also affect sleep, focus, and appetite. [5, 6]
+- Depression does not come from anything you did or did not do. Support and treatment can help, and you can ask for them at any point. [2, 5, 6]
 
 Points
 - Mood changes in perimenopause are real and common. [1]
 - They can have more than one cause, so it helps to look at sleep, stress, and health together. [1]
-- Low mood on most days for 2 weeks or longer is a reason to see a clinician. [6, 7]
+- Low mood on most days for 2 weeks or longer is a reason to see a clinician. [5, 6]
 - Anxiety can happen in these years too, though it has been studied less than depression. [1]
-- Depression can be treated, with talk therapy, medicine, or both. [6]
+- Depression can be treated, with talk therapy, medicine, or both. [5]
 
 What helps
-- Talk therapy. Label: Some evidence. CBT is one kind that is used to treat depression. It may also help with low mood and worry around menopause. It can work in person or online. [2, 6, 8]
-- Regular movement. Label: Some evidence. Reviews of studies in midlife women found fewer signs of depression with exercise. They could not say for sure how big the benefit is. It can sit beside treatment, but it does not replace it. [9, 10]
-- Mindfulness practice. Label: Limited evidence. Studies found less anxiety and low mood with mindfulness training. The quality of the proof was low to moderate. [11]
-- Looking after your sleep. Label: Not rated yet. Too little sleep makes it harder to manage feelings and cope with change. Keeping the same bedtime and wake time is a simple place to start. [1, 10]
-- Treatment from a clinician. Label: Ask a clinician. Options include antidepressants and, for some people in perimenopause, hormone therapy. Both have benefits and risks that depend on you. If you already take a medicine for mood, talk with your clinician before you change anything. [1, 6, 10, 12]
+- Talk therapy. Label: Some evidence. CBT is one kind that is used to treat depression. It may also help with low mood and worry around menopause. It can work in person or online. [2, 5]
+- Regular movement. Label: Some evidence. Reviews of studies in midlife women found fewer signs of depression with exercise. They could not say for sure how big the benefit is. It can sit beside treatment, but it does not replace it. [7, 8]
+- Mindfulness practice. Label: Limited evidence. Studies found less anxiety and low mood with mindfulness training. The quality of the proof was low to moderate. [9]
+- Looking after your sleep. Label: Not rated yet. Too little sleep makes it harder to manage feelings and cope with change. Keeping the same bedtime and wake time is a simple place to start. [1, 8]
+- Treatment from a clinician. Label: Ask a clinician. Options include antidepressants and, for some people in perimenopause, hormone therapy. Both have benefits and risks that depend on you. If you already take a medicine for mood, talk with your clinician before you change anything. [1, 5, 8]
 
 When to see a clinician (the line "Thoughts of harming yourself? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You feel low, empty, or hopeless most of the day, nearly every day, for 2 weeks or more. [6, 7]
-- You have lost interest in things you usually enjoy. [1, 6]
-- Worry, anger, or mood swings get in the way of work, sleep, or relationships. [1, 7]
-- You have had depression or anxiety before and feel it coming back. [5]
-- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [2, 3, 13]
-- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988, the Suicide & Crisis Lifeline, at any hour. If your life is in danger, get emergency help now. [2, 6]
+- You feel low, empty, or hopeless most of the day, nearly every day, for 2 weeks or more. [5, 6]
+- You have lost interest in things you usually enjoy. [1, 5]
+- Worry, anger, or mood swings get in the way of work, sleep, or relationships. [1, 6]
+- You have had depression or anxiety before and feel it coming back. [4]
+- You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. [2, 10]
+- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988, the Suicide & Crisis Lifeline, at any hour. If your life is in danger, get emergency help now. [2, 5]
 
 - Status: Awaiting clinician sign-off
 
 ### library.vaginal-dryness (“Vaginal dryness”) — Perimenopause and Menopause
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Experiencing Vaginal Dryness? Here's What You Need to Know., updated October 2020, reviewed April 2026. https://www.acog.org/womens-health/experts-and-stories/the-latest/experiencing-vaginal-dryness-heres-what-you-need-to-know
-- **[2]** — NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
-- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
-- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
-- **[6]** — NHS, Vaginal dryness, reviewed July 2025. https://www.nhs.uk/symptoms/vaginal-dryness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[7]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
-- **[8]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
-- **[9]** — American College of Obstetricians and Gynecologists, Perimenopausal Bleeding and Bleeding After Menopause, updated October 2020, reviewed February 2024. https://www.acog.org/womens-health/faqs/perimenopausal-bleeding-and-bleeding-after-menopause
-- **[10]** — Danan and colleagues, Annals of Internal Medicine, Hormonal Treatments and Vaginal Moisturizers for Genitourinary Syndrome of Menopause, 2024. https://pubmed.ncbi.nlm.nih.gov/39250810/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[11]** — NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[12]** — NHS, Urinary tract infections (UTIs), reviewed July 2025. https://www.nhs.uk/conditions/urinary-tract-infections-utis/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[2]** — American College of Obstetricians and Gynecologists, The Menopause Years, reviewed December 2025. https://www.acog.org/womens-health/faqs/the-menopause-years
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause symptoms and relief, updated October 2026. https://womenshealth.gov/menopause/menopause-symptoms-and-relief
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause basics, updated October 2026. https://womenshealth.gov/menopause/menopause-basics
+- **[5]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[6]** — Office on Women's Health, U.S. Department of Health and Human Services, Menopause treatment, updated October 2026. https://womenshealth.gov/menopause/menopause-treatment
+- **[7]** — American College of Obstetricians and Gynecologists, Perimenopausal Bleeding and Bleeding After Menopause, updated October 2020, reviewed February 2024. https://www.acog.org/womens-health/faqs/perimenopausal-bleeding-and-bleeding-after-menopause
+- **[8]** — Danan and colleagues, Annals of Internal Medicine, Hormonal Treatments and Vaginal Moisturizers for Genitourinary Syndrome of Menopause, 2024. https://pubmed.ncbi.nlm.nih.gov/39250810/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems Read 2026-12-30.
+- **[10]** — MedlinePlus, U.S. National Library of Medicine, Vaginitis, updated 2024. https://medlineplus.gov/vaginitis.html Read 2026-12-30.
+- **[11]** — Office on Women's Health, U.S. Department of Health and Human Services, Douching, updated 2026. https://womenshealth.gov/a-z-topics/douching Read 2026-12-30.
+- **[12]** — Office on Women's Health, U.S. Department of Health and Human Services, Urinary tract infections, updated 2026. https://womenshealth.gov/a-z-topics/urinary-tract-infections Read 2026-12-30.
+- **[13]** — National Institute of Diabetes and Digestive and Kidney Diseases, Symptoms & Causes of Kidney Infection (Pyelonephritis), reviewed 2024. https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-infection-pyelonephritis/symptoms-causes Read 2026-12-30.
+- **[14]** — MedlinePlus, U.S. National Library of Medicine, Sepsis, updated 2023. https://medlineplus.gov/sepsis.html Read 2026-12-30.
+- **[15]** — MedlinePlus, U.S. National Library of Medicine, Delirium, updated 2023. https://medlineplus.gov/delirium.html Read 2026-12-30.
 
-**Read as a summary only:** [10].
+**Read as a summary only:** [8].
 
 Summary
 - A common change that can be treated, with or without hormones.
 
 Talk
-- Dryness, burning, itching, or soreness in or around the vagina is common after menopause. It can start in the years before it too. You may feel it during sex, or just when getting dressed. [1, 2]
-- Estrogen helps keep this tissue moist, thick, and stretchy. When estrogen drops, the tissue can get thinner and drier. [1, 3]
-- The bladder can be affected as well. You may need to pee more often, or get more urinary tract infections (UTIs). Clinicians group these changes under one name, genitourinary syndrome of menopause, or GSM. [1, 4]
-- Some menopause symptoms ease with time, but this one may not. Without treatment, it can get worse over the years. You can bring it up at any visit. [4, 5]
-- Menopause is not the only cause. Breastfeeding, some allergy medicines and antidepressants, cancer treatment, and scented washes can all play a part. If you think a prescribed medicine is part of it, talk with a clinician before you stop it. [1, 6, 7]
+- Dryness, burning, itching, or soreness in or around the vagina is common after menopause. It can start in the years before it too. You may feel it during sex, or just when getting dressed. [1, 3]
+- Estrogen helps keep this tissue moist, thick, and stretchy. When estrogen drops, the tissue can get thinner and drier. [1, 2]
+- The bladder can be affected as well. You may need to pee more often, or get more urinary tract infections (UTIs). Clinicians group these changes under one name, genitourinary syndrome of menopause, or GSM. [1, 3]
+- Some menopause symptoms ease with time, but this one may not. Without treatment, it can get worse over the years. You can bring it up at any visit. [3, 4]
+- Menopause is not the only cause. Breastfeeding, some allergy medicines and antidepressants, and cancer treatment can all play a part. Some sprays, soaps, and douches can irritate the area too. If you think a prescribed medicine is part of it, talk with a clinician before you stop it. [1, 5, 10]
 
 Points
-- Dryness is common, and there are treatments for it. [4, 6]
-- Moisturizers and lubricants do different jobs, and you can use both. [1, 8]
+- Dryness is common, and there are treatments for it. [3, 6]
+- Moisturizers and lubricants do different jobs, and you can use both. [1, 6]
 - Sex does not have to hurt, and pain is a good reason to ask for help. [1]
-- The Office on Women's Health advises against vaginal laser and other energy treatments for this, because they can cause pain and scarring. [8]
-- Bleeding after sex should be checked, even if you think dryness is the cause. [6, 9]
+- The Office on Women's Health advises against vaginal laser and other energy treatments for this, because they can cause pain and scarring. [6]
+- Bleeding after sex should be checked, even if you think dryness is the cause. [7, 9]
 
 What helps
-- Vaginal moisturizer. Label: Limited evidence. This is used every few days, not just for sex, to add moisture. A review found it may ease dryness, but the proof was weak and most studies were short. You can buy one without a prescription. Choose one made for the vagina, since other creams can irritate. [1, 3, 6, 8, 10]
-- Lubricant during sex. Label: Not rated yet. A water-based lubricant can cut down on rubbing and pain. Oil-based ones can irritate and can damage condoms. [1, 11]
-- Going easy on the skin. Label: Not rated yet. Skip scented soaps, washes, and douches in and around the vagina. Use an unscented wash if you want one. [6]
-- Treatment from a clinician. Label: Ask a clinician. Options include low-dose hormones placed in the vagina and other prescription medicines. They have benefits and risks that depend on you. If you have or have had breast cancer, talk with your cancer care team before you use any hormone, even in the vagina. [8]
+- Vaginal moisturizer. Label: Limited evidence. This is used every few days, not just for sex, to add moisture. A review found it may ease dryness, but the proof was weak and most studies were short. You can buy one without a prescription. Choose one made for the vagina. [1, 2, 6, 8]
+- Lubricant during sex. Label: Not rated yet. A water-based lubricant can cut down on rubbing and pain. Oil-based ones can irritate and can damage condoms. [1, 6]
+- Going easy on the skin. Label: Not rated yet. Skip scented soaps, sprays, and douches in and around the vagina. Rinsing the outside with warm water does no harm. [10, 11]
+- Treatment from a clinician. Label: Ask a clinician. Options include low-dose hormones placed in the vagina and other prescription medicines. They have benefits and risks that depend on you. If you have or have had breast cancer, talk with your cancer care team before you use any hormone, even in the vagina. [6]
 
 When to see a clinician (the line "UTI signs with a fever or confusion? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- Moisturizers or lubricants have not helped, or dryness affects your daily life or sex. [6]
-- You have discharge that is unusual for you. [6]
-- You bleed after sex or between periods. [6, 9]
-- It burns when you pee, or you keep getting UTIs. [4, 12]
-- You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again. [2, 4, 5]
-- Right away: You have signs of a UTI along with a fever, shivering, blood in your pee, or pain in your lower belly or in your back under the ribs. This may be a kidney infection. [12]
-- Right away: You have signs of a UTI and become confused, very drowsy, or have trouble speaking. Get emergency care. [12]
+- You have tried moisturizers or lubricants without enough relief, or dryness gets in the way of daily life or sex. [1, 3]
+- Your discharge looks or smells different from usual. [10, 11]
+- You bleed after sex or between periods. [7, 9]
+- It burns when you pee, or you keep getting UTIs. [3, 12]
+- You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit. [3, 4]
+- Right away: You have signs of a UTI along with a fever, chills, blood in your pee, throwing up, or pain in your lower belly, back, side, or groin. This may be a kidney infection. [12, 13] Pain in the lower belly is not named by the kidney infection page; it was kept from the earlier line. Please confirm.
+- Right away: You may have a UTI and you become confused or unusually sleepy, or have trouble speaking. Get emergency care. [12, 14, 15]
 
 - Status: Awaiting clinician sign-off
 
@@ -3030,108 +3043,110 @@ When to see a clinician (the line "UTI signs with a fever or confusion? See when
 Sources (last read December 2026):
 - **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
 - **[2]** — American College of Obstetricians and Gynecologists, Polycystic Ovary Syndrome (PCOS), updated 2022, reviewed 2025. https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos
-- **[3]** — NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[4]** — Teede and others, The Lancet, Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process, 2026. https://pubmed.ncbi.nlm.nih.gov/42119588/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[5]** — Centers for Disease Control and Prevention, Diabetes and Polycystic Ovary Syndrome (PCOS), 2024. https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html
-- **[6]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, About Polycystic Ovary Syndrome (PCOS), reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo
-- **[7]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, How do health care providers diagnose PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/diagnose
-- **[8]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
-- **[9]** — Kite and others, Systematic Reviews, Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis, 2019. https://pubmed.ncbi.nlm.nih.gov/30755271/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[10]** — Journal of Obstetrics and Gynaecology Research, The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis, 2026. https://pubmed.ncbi.nlm.nih.gov/42679860/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[11]** — Nordic summary of the international guideline, International evidence-based guideline on assessment and management of PCOS: A Nordic perspective, 2023. https://pubmed.ncbi.nlm.nih.gov/37983875/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[12]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
-- **[13]** — American College of Obstetricians and Gynecologists, Amenorrhea: Absence of Periods, reviewed 2024. https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods
-- **[14]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[15]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
-- **[16]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
-- **[17]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[3]** — Teede and others, The Lancet, Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process, 2026. https://pubmed.ncbi.nlm.nih.gov/42119588/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[4]** — Centers for Disease Control and Prevention, Diabetes and Polycystic Ovary Syndrome (PCOS), 2024. https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html
+- **[5]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, About Polycystic Ovary Syndrome (PCOS), reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo
+- **[6]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, How do health care providers diagnose PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/diagnose
+- **[7]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
+- **[8]** — Kite and others, Systematic Reviews, Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis, 2019. https://pubmed.ncbi.nlm.nih.gov/30755271/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — Journal of Obstetrics and Gynaecology Research, The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis, 2026. https://pubmed.ncbi.nlm.nih.gov/42679860/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — Nordic summary of the international guideline, International evidence-based guideline on assessment and management of PCOS: A Nordic perspective, 2023. https://pubmed.ncbi.nlm.nih.gov/37983875/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[11]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
+- **[12]** — American College of Obstetricians and Gynecologists, Amenorrhea: Absence of Periods, reviewed 2024. https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods
+- **[13]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[14]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[15]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[16]** — MedlinePlus, U.S. National Library of Medicine, Polycystic Ovary Syndrome, updated 2026. https://medlineplus.gov/polycysticovarysyndrome.html Read 2026-12-30.
+- **[17]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems Read 2026-12-30.
 
-**Read as a summary only:** [4], [9], [10], [11].
+**Read as a summary only:** [3], [8], [9], [10].
 
 Summary
 - What PCOS is, how it can show up, and what a clinician can do to help.
 
 Talk
-- PCOS is short for polycystic ovary syndrome, a common hormone condition. It can affect periods, skin, hair, mood, and the way the body uses sugar. In 2026 experts gave it a new name, polyendocrine metabolic ovarian syndrome (PMOS), so you may see both. [1, 2, 3, 4]
-- Nobody knows the exact cause. Hormones called androgens are often higher than usual, and the body may not respond well to insulin. It can run in families. [1, 2, 3]
-- PCOS looks different from one person to the next. You might have long gaps between periods, extra hair, or acne, or you might notice very little. Despite the old name, some people with PCOS have no cysts, and some people with cysts do not have PCOS. [3, 5, 6]
-- The same signs can come from other conditions. That is why a clinician makes the diagnosis, after an exam and tests. An app or a list of symptoms cannot. [1, 3, 7]
-- There is no cure, but symptoms can be treated. Having PCOS does not mean you cannot get pregnant. [1, 3, 8]
+- PCOS is short for polycystic ovary syndrome, a common hormone condition. It can affect periods, skin, hair, mood, and the way the body uses sugar. In 2026 experts gave it a new name, polyendocrine metabolic ovarian syndrome (PMOS), so you may see both. [1, 2, 3, 5]
+- Nobody knows the exact cause. Hormones called androgens are often higher than usual, and the body may not respond well to insulin. It can run in families. [1, 2, 16]
+- PCOS looks different from one person to the next. You might have long gaps between periods, extra hair, or acne, or you might notice very little. Despite the old name, some people with PCOS have no cysts, and some people with cysts do not have PCOS. [4, 5, 7, 16]
+- The same signs can come from other conditions. That is why a clinician makes the diagnosis, after an exam and tests. An app or a list of symptoms cannot. [1, 6]
+- There is no cure, but symptoms can be treated. Having PCOS does not mean you cannot get pregnant. [1, 7]
 
 Points
 - PCOS is common, and it is not your fault. [1, 2]
-- You do not need to have every sign to have PCOS. [1, 5]
-- PCOS is linked with a higher chance of type 2 diabetes and heart problems, so regular check-ups matter. [2, 3, 8]
-- Low mood and anxiety are more common with PCOS, and they deserve care too. [1, 8]
-- Many people with PCOS become pregnant, some with treatment. [1, 8]
+- You do not need to have every sign to have PCOS. [1, 4]
+- PCOS is linked with a higher chance of type 2 diabetes and heart problems, so regular check-ups matter. [2, 7]
+- Low mood and anxiety are more common with PCOS, and they deserve care too. [1, 7]
+- Many people with PCOS become pregnant, some with treatment. [1, 7]
 
 What helps
-- Regular movement. Label: Some evidence. In pooled trials, exercise lowered insulin levels in people with PCOS. Some of that research was rated very low quality, so the size of the benefit is not certain. Experts do not point to one best type, so a kind you enjoy is a fair place to start. [9, 10, 11]
-- Advice on eating that fits you. Label: Not rated yet. Experts do not single out one eating plan for PCOS. If food or weight is on your mind, a clinician or dietitian can talk through what fits you. [11, 12]
-- Support for your mood. Label: Not rated yet. Talking therapy or a support group can help when PCOS brings anxiety or low mood. [3]
-- Treatment from a clinician. Label: Ask a clinician. The plan depends on your symptoms, your health, and whether you want to get pregnant. Options include hormonal birth control, metformin, and medicines that help with ovulation. Some treatments are not safe in pregnancy, so say if you are trying or might be pregnant. [1, 2, 12]
+- Regular movement. Label: Some evidence. In pooled trials, exercise lowered insulin levels in people with PCOS. Some of that research was rated very low quality, so the size of the benefit is not certain. Experts do not point to one best type, so a kind you enjoy is a fair place to start. [8, 9, 10]
+- Advice on eating that fits you. Label: Not rated yet. Experts do not single out one eating plan for PCOS. If food or weight is on your mind, a clinician or dietitian can talk through what fits you. [10, 11]
+- Support for your mood. Label: Not rated yet. If PCOS comes with anxiety or low mood, talk therapy is one treatment that can help. It can be one to one or in a group. [1, 15]
+- Treatment from a clinician. Label: Ask a clinician. The plan depends on your symptoms, your health, and whether you want to get pregnant. Options include hormonal birth control, metformin, and medicines that help with ovulation. Some treatments are not safe in pregnancy, so say if you are trying or might be pregnant. [1, 2, 11]
 
 When to see a clinician (the line "Very heavy bleeding or severe pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You think you might have PCOS, or your symptoms get in the way of daily life. [3]
-- Your period has stopped for more than 3 months and you do not know why. [13]
-- Your periods are irregular and you are finding it hard to get pregnant. [14]
-- You have PCOS and have not had your blood sugar checked. [5]
-- You feel low or anxious and it is affecting your days. [1, 3]
-- Right away: You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. [15]
-- Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [16]
-- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988 for the Suicide & Crisis Lifeline. If life is in danger, call 911. [17]
+- You think you might have PCOS, or your symptoms get in the way of daily life. [1, 7]
+- Your period has stopped for more than 3 months and you do not know why. [12]
+- Your periods are irregular and you are finding it hard to get pregnant. [1, 17]
+- You have PCOS and have not had your blood sugar checked. [4]
+- You feel low or anxious and it is affecting your days. [1, 15]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. [13]
+- Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [14]
+- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988 for the Suicide & Crisis Lifeline. If life is in danger, call 911. [15]
 
 - Status: Awaiting clinician sign-off
 
 ### library.pcos-long-gaps (“Long gaps between periods”) — only with the PCOS module on, in My Cycle, Trying to conceive and Perimenopause; never in Menopause
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Amenorrhea: Absence of Periods, reviewed 2024. https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods
-- **[2]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
-- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
-- **[5]** — American College of Obstetricians and Gynecologists, Polycystic Ovary Syndrome (PCOS), updated 2022, reviewed 2025. https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos
-- **[6]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, About Polycystic Ovary Syndrome (PCOS), reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo
-- **[7]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, How do health care providers diagnose PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/diagnose
-- **[8]** — Systematic review indexed in PubMed, Polycystic Ovarian Syndrome and the Risk of Ovarian, Endometrial, and Breast Cancer: A Systematic Review and Meta-Analysis, 2025. https://pubmed.ncbi.nlm.nih.gov/40740582/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[9]** — NHS, Missed or late periods, reviewed 2026. https://www.nhs.uk/symptoms/missed-or-late-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[10]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
-- **[11]** — Systematic review indexed in PubMed, Effect of the combined oral contraceptive pill and/or metformin in the management of polycystic ovary syndrome: A systematic review with meta-analyses, 2019. https://pubmed.ncbi.nlm.nih.gov/31087796/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[12]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
-- **[13]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[2]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
+- **[4]** — American College of Obstetricians and Gynecologists, Polycystic Ovary Syndrome (PCOS), updated 2022, reviewed 2025. https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos
+- **[5]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, About Polycystic Ovary Syndrome (PCOS), reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo
+- **[6]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, How do health care providers diagnose PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/diagnose
+- **[7]** — Systematic review indexed in PubMed, Polycystic Ovarian Syndrome and the Risk of Ovarian, Endometrial, and Breast Cancer: A Systematic Review and Meta-Analysis, 2025. https://pubmed.ncbi.nlm.nih.gov/40740582/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
+- **[9]** — Systematic review indexed in PubMed, Effect of the combined oral contraceptive pill and/or metformin in the management of polycystic ovary syndrome: A systematic review with meta-analyses, 2019. https://pubmed.ncbi.nlm.nih.gov/31087796/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
+- **[11]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[12]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are menstrual irregularities?, reviewed 2017. https://www.nichd.nih.gov/health/topics/menstruation/conditioninfo/irregularities Read 2026-12-30.
+- **[13]** — Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026. https://womenshealth.gov/menstrual-cycle/period-problems Read 2026-12-30.
+- **[14]** — MedlinePlus, U.S. National Library of Medicine, Menstruation, updated 2026. https://medlineplus.gov/menstruation.html Read 2026-12-30.
+- **[15]** — MedlinePlus, U.S. National Library of Medicine, Hypothyroidism, updated 2026. https://medlineplus.gov/hypothyroidism.html Read 2026-12-30.
 
-**Read as a summary only:** [8], [11].
+**Read as a summary only:** [7], [9].
 
 Summary
 - Why periods can be far apart with PCOS, and when a gap is worth a visit.
 
 Talk
-- Count a cycle from the first day of one period to the first day of the next. In adults, cycles longer than 35 days count as irregular. Some people with PCOS have fewer than eight periods a year, and some have none. [1, 2, 3, 4]
-- Ovulation is when an ovary releases an egg. With PCOS, higher androgen levels can keep that from happening each month. When ovulation is skipped, a period may come late or not at all. [4, 5, 6, 7]
-- Going several cycles without ovulating can let the lining of the uterus grow too thick. Bleeding may then be heavy or hard to predict. Over time a thick lining can raise the chance of cancer of the uterus, but there are treatments that lower that risk. [3, 4, 5, 8]
-- PCOS is not the only reason for a long gap. Pregnancy, breastfeeding, thyroid problems, stress, fast weight loss, a lot of exercise, and hormonal birth control can all do it. Gaps often stretch in the years before menopause too. [1, 2, 3, 9]
-- Long gaps can make it harder to get pregnant, but they do not rule it out. If pregnancy is possible, take a test rather than guess. [1, 2, 4, 10]
+- Count a cycle from the first day of one period to the first day of the next. In adults, cycles longer than 35 days count as irregular. Some people with PCOS have fewer than eight periods a year, and some have none. [1, 2, 3, 12]
+- Ovulation is when an ovary releases an egg. With PCOS, higher androgen levels can keep that from happening each month. When ovulation is skipped, a period may come late or not at all. [3, 4, 5, 6]
+- Going several cycles without ovulating can let the lining of the uterus grow too thick. Bleeding may then be heavy or hard to predict. Over time a thick lining can raise the chance of cancer of the uterus, but there are treatments that lower that risk. [2, 3, 4, 7]
+- PCOS is not the only reason for a long gap. Pregnancy, breastfeeding, thyroid problems, stress, fast weight loss, a lot of exercise, and hormonal birth control can all do it. Gaps often stretch in the years before menopause too. [1, 2, 13]
+- Long gaps can make it harder to get pregnant, but they do not rule it out. If pregnancy is possible, take a test rather than guess. [1, 3, 8, 13]
 
 Points
-- Long gaps are common with PCOS, but they are still worth raising with a clinician. [2, 4]
+- Long gaps are common with PCOS, but they are still worth raising with a clinician. [3, 12]
 - More than 3 months without a period should be checked if you do not know the reason. [1]
-- Very heavy bleeding after a long gap needs attention. [3]
-- Treatment can make periods more regular and help protect the lining of the uterus. [4, 5]
-- A written record of dates helps your clinician see the pattern. [3]
+- Very heavy bleeding after a long gap needs attention. [2]
+- Treatment can make periods more regular and help protect the lining of the uterus. [3, 4]
+- A written record of dates helps your clinician see the pattern. [2]
 
 What helps
-- Write down each period. Label: Not rated yet. Note the first day, how long it lasts, and how heavy it is. This shows whether your gaps are really irregular, and it helps at a visit. [2, 3]
-- A pregnancy test when one is possible. Label: Not rated yet. A missed period is often an early sign of pregnancy. A clinician may also ask you to take one. [1, 2]
-- Hormone treatment. Label: Ask a clinician. Hormonal birth control can make bleeding more regular and lower the risk to the lining of the uterus. Pills, a patch, a ring, and a hormonal IUD are some of the forms. A clinician can go over which ones are safe for you. [3, 4, 5, 12]
-- Other prescription options. Label: Ask a clinician. Metformin may help some people with PCOS have more regular periods. If you want to get pregnant, there are medicines that help the ovaries release an egg. [4, 5]
+- Write down each period. Label: Not rated yet. Note the first day, how long it lasts, and how heavy it is. Over a few months this shows what is usual for you, and it helps at a visit. [2, 14]
+- A pregnancy test when one is possible. Label: Not rated yet. A missed period is often an early sign of pregnancy. A clinician may also ask you to take one. [1]
+- Hormone treatment. Label: Ask a clinician. Hormonal birth control can make bleeding more regular and lower the risk to the lining of the uterus. Pills, a patch, a ring, and a hormonal IUD are some of the forms. A clinician can go over which ones are safe for you. [2, 3, 4, 10]
+- Other prescription options. Label: Ask a clinician. Metformin may help some people with PCOS have more regular periods. If you want to get pregnant, there are medicines that help the ovaries release an egg. [3, 4]
 
 When to see a clinician (the line "Very heavy bleeding or severe pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- Your period has been gone for more than 3 months and you do not know why. [1, 9]
-- Your cycles are often shorter than 21 days or longer than 35 days, or the length keeps changing by more than about a week. [2, 3]
-- You bleed for more than 7 days, between periods, or after sex. [2, 3]
-- Your periods are irregular and you are trying to get pregnant. [2]
-- You also have new hair growth, weight changes, or unusual tiredness. [2, 9]
-- Right away: You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. [3]
-- Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [13]
+- Your period has been gone for more than 3 months and you do not know why. [1, 13]
+- Your cycles are often shorter than 21 days or longer than 35 days, or the length keeps changing by more than about a week. [2, 12]
+- You bleed for more than 7 days, between periods, or after sex. [2]
+- Your periods are irregular and you are trying to get pregnant. [3, 13]
+- You also have new hair growth, weight changes, or unusual tiredness. [3, 15]
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. [2]
+- Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [11]
 
 - Status: Awaiting clinician sign-off
 
@@ -3143,18 +3158,17 @@ Sources (last read December 2026):
 - **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
 - **[5]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
 - **[6]** — Centers for Disease Control and Prevention, Diabetes and Polycystic Ovary Syndrome (PCOS), 2024. https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html
-- **[7]** — NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[8]** — National Institute of Diabetes and Digestive and Kidney Diseases, Diabetes Tests and Diagnosis, reviewed 2022. https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
-- **[9]** — Diabetes & Metabolic Syndrome, Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis, 2024. https://pubmed.ncbi.nlm.nih.gov/38442646/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[10]** — National Institute of Diabetes and Digestive and Kidney Diseases, Continuous Glucose Monitoring, reviewed 2023. https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes/continuous-glucose-monitoring
-- **[11]** — Scoping review indexed in PubMed, Continuous glucose monitoring in women with polycystic ovary syndrome: 4,826 records screened, six studies spanning 22 years. Zero evidence for the clinical benefits claimed in marketing. A scoping review, 2026. https://pubmed.ncbi.nlm.nih.gov/43140521/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[12]** — MedlinePlus, U.S. National Library of Medicine, Blood Glucose Test, updated 2024. https://medlineplus.gov/lab-tests/blood-glucose-test/
-- **[13]** — Kite and others, Systematic Reviews, Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis, 2019. https://pubmed.ncbi.nlm.nih.gov/30755271/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[14]** — Journal of Obstetrics and Gynaecology Research, The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis, 2026. https://pubmed.ncbi.nlm.nih.gov/42679860/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[15]** — Nordic summary of the international guideline, International evidence-based guideline on assessment and management of PCOS: A Nordic perspective, 2023. https://pubmed.ncbi.nlm.nih.gov/37983875/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[16]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
+- **[7]** — National Institute of Diabetes and Digestive and Kidney Diseases, Diabetes Tests and Diagnosis, reviewed 2022. https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+- **[8]** — Diabetes & Metabolic Syndrome, Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis, 2024. https://pubmed.ncbi.nlm.nih.gov/38442646/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — National Institute of Diabetes and Digestive and Kidney Diseases, Continuous Glucose Monitoring, reviewed 2023. https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes/continuous-glucose-monitoring
+- **[10]** — Scoping review indexed in PubMed, Continuous glucose monitoring in women with polycystic ovary syndrome: 4,826 records screened, six studies spanning 22 years. Zero evidence for the clinical benefits claimed in marketing. A scoping review, 2026. https://pubmed.ncbi.nlm.nih.gov/43140521/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Blood Glucose Test, updated 2024. https://medlineplus.gov/lab-tests/blood-glucose-test/
+- **[12]** — Kite and others, Systematic Reviews, Exercise, or exercise and diet for the management of polycystic ovary syndrome: a systematic review and meta-analysis, 2019. https://pubmed.ncbi.nlm.nih.gov/30755271/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[13]** — Journal of Obstetrics and Gynaecology Research, The Effect of Exercise on Reproductive and Metabolic Outcomes in Women With Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis, 2026. https://pubmed.ncbi.nlm.nih.gov/42679860/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[14]** — Nordic summary of the international guideline, International evidence-based guideline on assessment and management of PCOS: A Nordic perspective, 2023. https://pubmed.ncbi.nlm.nih.gov/37983875/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[15]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
 
-**Read as a summary only:** [9], [11], [13], [14], [15].
+**Read as a summary only:** [8], [10], [12], [13], [14].
 
 Summary
 - How PCOS and insulin are linked, and which blood sugar tests to ask about.
@@ -3162,29 +3176,29 @@ Summary
 Talk
 - Insulin is a hormone that helps move sugar from your blood into your cells for energy. With insulin resistance, the cells respond less well to it. The body may make extra insulin to keep up. [1, 2, 3]
 - Many people with PCOS have insulin resistance. Over time it can lead to prediabetes or type 2 diabetes. That is a higher chance, not a certainty. [3, 4, 5, 6]
-- Most people cannot feel insulin resistance. Dark, velvety patches of skin on the neck or in the armpits can be one sign. Because there are often no symptoms, a blood test is the way to check blood sugar. [2, 3, 7, 8]
-- A fasting test shows your blood sugar at one moment. An A1C test shows your average over about 3 months. In a glucose tolerance test, you have a sweet drink and your blood is tested again 2 hours later. One review found that the first two can miss diabetes in some people with PCOS, so ask which test suits you. [3, 8, 9]
-- A continuous glucose monitor (CGM) is a sensor that estimates your glucose every few minutes. A 2026 review found no proof yet that wearing one helps people with PCOS. The right range is personal, so ask your clinician about yours. [10, 11, 12]
+- Most people cannot feel insulin resistance. Dark, velvety patches of skin on the neck or in the armpits can be one sign. Because there are often no symptoms, a blood test is the way to check blood sugar. [2, 3, 5, 7]
+- A fasting test shows your blood sugar at one moment. An A1C test shows your average over about 3 months. In a glucose tolerance test, you have a sweet drink and your blood is tested again 2 hours later. One review found that the first two can miss diabetes in some people with PCOS, so ask which test suits you. [3, 7, 8]
+- A continuous glucose monitor (CGM) is a sensor that estimates your glucose every few minutes. A 2026 review found no proof yet that wearing one helps people with PCOS. The right range is personal, so ask your clinician about yours. [9, 10, 11]
 
 Points
 - Insulin resistance is common with PCOS and usually has no symptoms. [3, 5]
 - If you have PCOS, ask when your blood sugar should be checked. [6]
-- Ask before pregnancy too, since testing is advised when you are planning one. [8]
+- Ask before pregnancy too, since testing is advised when you are planning one. [7]
 - Being active and getting enough sleep may help your body handle sugar. [3]
-- One reading on its own does not tell you whether you have diabetes. [8, 12]
+- One reading on its own does not tell you whether you have diabetes. [7, 11]
 
 What helps
-- Regular movement. Label: Some evidence. Reviews of trials in people with PCOS found lower insulin levels and less insulin resistance with exercise. Some of the evidence was rated very low quality. [13, 14]
+- Regular movement. Label: Some evidence. Reviews of trials in people with PCOS found lower insulin levels and less insulin resistance with exercise. Some of the evidence was rated very low quality. [12, 13]
 - Enough sleep. Label: Not rated yet. Getting enough sleep is one of the everyday steps advised for insulin resistance. PCOS is linked with sleep apnea, so mention loud snoring or pauses in breathing. [2, 3, 6]
-- Support with food. Label: Not rated yet. No single eating plan has been picked out as best for PCOS. A clinician or dietitian can talk through what fits your body, budget, and tastes. [15, 16]
-- Medicine. Label: Ask a clinician. Metformin is one option that helps the body use insulin. In the US it is not approved for PCOS itself, so ask what it could and could not do for you. [2, 4, 16]
+- Support with food. Label: Not rated yet. No single eating plan has been picked out as best for PCOS. A clinician or dietitian can talk through what fits your body, budget, and tastes. [14, 15]
+- Medicine. Label: Ask a clinician. Metformin is one option that helps the body use insulin. In the US it is not approved for PCOS itself, so ask what it could and could not do for you. [2, 4, 15]
 
 When to see a clinician (the line "Trouble breathing, fruity breath, or fainting? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You are often very thirsty, pass urine a lot, have blurred vision, or lose weight without trying. [1, 12]
-- You have sores that heal slowly, or numbness or tingling in your hands or feet. [1, 12]
+- You are often very thirsty, pass urine a lot, have blurred vision, or lose weight without trying. [1, 11]
+- You have sores that heal slowly, or numbness or tingling in your hands or feet. [1, 11]
 - You notice dark, velvety skin on your neck, armpits, or groin. [4, 6]
 - You have PCOS and have never had a blood sugar test. [6]
-- You are pregnant or planning to be, and have PCOS. [4, 8]
+- You are pregnant or planning to be, and have PCOS. [4, 7]
 - Right away: You have trouble breathing, breath that smells fruity, or you faint, above all if you have diabetes. Get emergency care. [1]
 - Right away: You have diabetes and have belly pain, or feel sick or throw up. [1]
 
@@ -3193,54 +3207,54 @@ When to see a clinician (the line "Trouble breathing, fruity breath, or fainting
 ### library.pcos-hair-and-acne (“Extra hair growth and acne with PCOS”) — only with the PCOS module on, in My Cycle, Trying to conceive and Perimenopause; never in Menopause
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Polycystic Ovary Syndrome (PCOS), updated 2022, reviewed 2025. https://www.acog.org/womens-health/faqs/polycystic-ovary-syndrome-pcos
-- **[2]** — NHS, Excessive hair growth (hirsutism), reviewed 2025. https://www.nhs.uk/symptoms/hirsutism/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
-- **[4]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
-- **[5]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
-- **[6]** — NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[7]** — NHS, Acne, reviewed 2026. https://www.nhs.uk/conditions/acne/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[8]** — American College of Obstetricians and Gynecologists, Skin Conditions During Pregnancy, updated 2026. https://www.acog.org/womens-health/faqs/skin-conditions-during-pregnancy
-- **[9]** — Observational study indexed in PubMed, Impact of Laser Therapy on the Quality of Life in Women Living With Polycystic Ovary Syndrome-Associated Hirsutism: An Observational Study, 2024. https://pubmed.ncbi.nlm.nih.gov/38813070/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[10]** — Clayton and others, A randomized controlled trial of laser treatment among hirsute women with polycystic ovary syndrome, 2005. https://pubmed.ncbi.nlm.nih.gov/15888157/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[11]** — American Academy of Dermatology, Journal of the American Academy of Dermatology, Guidelines of care for the management of acne vulgaris, 2024. https://pubmed.ncbi.nlm.nih.gov/38300170/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[12]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[13]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Polycystic ovary syndrome, updated 2026. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome
+- **[3]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
+- **[4]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments
+- **[5]** — American College of Obstetricians and Gynecologists, Skin Conditions During Pregnancy, updated 2026. https://www.acog.org/womens-health/faqs/skin-conditions-during-pregnancy
+- **[6]** — Observational study indexed in PubMed, Impact of Laser Therapy on the Quality of Life in Women Living With Polycystic Ovary Syndrome-Associated Hirsutism: An Observational Study, 2024. https://pubmed.ncbi.nlm.nih.gov/38813070/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[7]** — Clayton and others, A randomized controlled trial of laser treatment among hirsute women with polycystic ovary syndrome, 2005. https://pubmed.ncbi.nlm.nih.gov/15888157/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — American Academy of Dermatology, Journal of the American Academy of Dermatology, Guidelines of care for the management of acne vulgaris, 2024. https://pubmed.ncbi.nlm.nih.gov/38300170/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — National Institute of Mental Health, Depression, revised 2024. https://www.nimh.nih.gov/health/publications/depression
+- **[10]** — MedlinePlus, U.S. National Library of Medicine, Acne, updated 2024. https://medlineplus.gov/acne.html Read 2026-12-30.
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Skin Infections, updated 2024. https://medlineplus.gov/skininfections.html Read 2026-12-30.
+- **[12]** — MedlinePlus, U.S. National Library of Medicine, DHEA Sulfate Test, updated 2024. https://medlineplus.gov/lab-tests/dhea-sulfate-test/ Read 2026-12-30.
+- **[13]** — MedlinePlus, U.S. National Library of Medicine, Testosterone Levels Test, updated 2025. https://medlineplus.gov/lab-tests/testosterone-levels-test/ Read 2026-12-30.
 
-**Read as a summary only:** [9], [10], [11].
+**Read as a summary only:** [6], [7], [8].
 
 Summary
 - Why hair and skin can change with PCOS, and the options for each.
 
 Talk
-- Some people with PCOS grow thick, dark hair on the face, chest, belly, or thighs. The medical word for this is hirsutism, and PCOS is its most common cause. Fine, light hair in these places is usually something else. [1, 2]
-- Androgens are hormones that all women make in small amounts. When levels are higher, body hair can grow coarser and acne can flare. Hair on the scalp may get thinner at the same time. [1, 3]
-- Acne with PCOS can be severe, or go on past the teen years. It can show up on the face, chest, and upper back. [1, 3, 4]
-- Treatment can help, but results differ from person to person. Longer-lasting hair removal is not usually permanent. Hair also grows back if you stop using a cream that slows it. [2, 5]
-- PCOS can be hard to live with emotionally as well as physically. Acne can also wear down your mood and confidence. You can ask for help for that reason alone. [6, 7]
+- Some people with PCOS grow extra hair on the face, chest, belly, or thighs. The medical word for this is hirsutism, and it is one of the most common signs of PCOS. [1, 2, 3]
+- Androgens are hormones that all women make in small amounts. When levels are higher, body hair can grow coarser and acne can flare. Hair on the scalp may get thinner at the same time. [1, 2]
+- Acne with PCOS can be severe, or go on past the teen years. It can show up on the face, chest, and upper back. [1, 2, 3]
+- Treatment can help, but results differ from person to person. Laser and electrolysis can last a long time, but hair may still come back. Hair also grows back if you stop using a cream that slows it. [4, 6, 7]
+- Living with PCOS can weigh on your mood, and depression and anxiety are common with it. If your hair or skin is getting you down, that is reason enough to ask for help. [2, 9]
 
 Points
-- Extra hair and acne are common signs of PCOS, but other things can cause them too. [2, 6, 7]
-- Removing hair is a personal choice, not something you have to do for your health. [5]
-- Picking or scrubbing can make acne worse or leave scars. [7]
-- Some acne and hair treatments are not safe in pregnancy. [5, 8]
-- Fast new hair growth with a deeper voice needs a quick check. [2]
+- Extra hair and acne are common signs of PCOS, but other things can cause them too. [1, 2, 12]
+- Removing hair is a personal choice, not something you have to do for your health. [4]
+- Picking at acne can leave scars, so try not to touch it. [5, 10]
+- Some acne and hair treatments are not safe in pregnancy. [4, 5]
+- Fast new hair growth with a deeper voice needs a quick check. [12]
 
 What helps
-- Hair removal at home. Label: Not rated yet. Shaving, waxing, plucking, and hair removal creams all work for a while. They can irritate the skin, and shaving or plucking can lead to ingrown hairs. [2, 5]
-- Laser or electrolysis. Label: Limited evidence. In studies of people with PCOS, laser treatment eased facial hair and lifted quality of life for a time. In one study, hair was growing back at 6 months. Both methods may take several sessions and can cost a lot. Ask about the risks first. [2, 5, 9, 10]
-- Benzoyl peroxide for acne. Label: Good evidence. US skin specialists strongly recommend this treatment, which you put on the skin. You can buy it without a prescription, and a pharmacist can help you choose. Read labels: avoid products with retinoids if you are pregnant or trying to be. [5, 7, 8, 11]
-- Gentle skin care. Label: Not rated yet. Wash twice a day with a mild cleanser, and choose products marked non-comedogenic, which means they should not clog pores. [7]
-- Treatment from a clinician. Label: Ask a clinician. Options include hormonal birth control, medicines that block androgens, a cream that slows facial hair, and prescription acne treatment. Some of these can harm a pregnancy, so say if you are pregnant or trying. [2, 3, 5, 7, 8]
+- Hair removal at home. Label: Not rated yet. Shaving, waxing, plucking, and hair removal creams all work for a while. They can irritate the skin, and shaving or plucking can lead to ingrown hairs. [4]
+- Laser or electrolysis. Label: Limited evidence. In studies of people with PCOS, laser treatment eased facial hair and lifted quality of life for a time. In one study, hair was growing back at 6 months. Both methods may take several sessions, and insurance may not pay for them. Ask about the risks first. [2, 4, 6, 7]
+- Benzoyl peroxide for acne. Label: Good evidence. US skin specialists strongly recommend this treatment, which you put on the skin. You can buy it without a prescription. Read labels: avoid products with retinoids if you are pregnant or trying to be. [4, 5, 8]
+- Gentle skin care. Label: Not rated yet. Clean your skin gently with a mild cleanser, and try not to scrub or pick at it. [5, 10] The mild cleanser advice in [8] is written for pregnancy; the MedlinePlus page gives gentle cleaning as general advice.
+- Treatment from a clinician. Label: Ask a clinician. Options include hormonal birth control, medicines that block androgens, a cream that slows facial hair, and prescription acne treatment. Some of these can harm a pregnancy, so say if you are pregnant or trying. [2, 4, 5]
 
 When to see a clinician (the line "Sudden hair growth or a deeper voice? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You have thick, dark hair on your face, chest, belly, or back. [2]
-- Your periods are also irregular. [2, 12]
-- Your acne is painful, leaves scars, or is not getting better with treatment you bought. [7]
-- Your skin is hot, swollen, or looks infected. [7]
-- Your hair or skin is affecting your mood. [6, 7]
-- You think a medicine you take is causing the hair growth. Ask before you change or stop it. [2]
-- Right away: Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment. [2]
-- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988 for the Suicide & Crisis Lifeline. If life is in danger, call 911. [13]
+- You have new or extra hair on your face, chest, belly, or back. [2, 3]
+- Your periods are also irregular. [2]
+- Your acne hurts, leaves scars, or does not improve with products you bought. [3, 10]
+- Your skin is red, swollen, hot, or oozing pus. [11]
+- Your hair or skin is affecting your mood. [2, 9]
+- A medicine you take may be behind the extra hair. Ask before you change or stop it. [4, 13] Source [5] names some birth control pills as a cause of extra hair growth.
+- Right away: Thick, dark hair appears quickly, your voice gets deeper, or your muscles get bigger. Ask to be seen urgently. [12, 13] The hair and voice signs and their possible causes are sourced. The muscle sign and the word "urgently": **needs a replacement source; clinician to confirm**
+- Right away: You have thoughts of suicide or of harming yourself. In the US, call or text 988 for the Suicide & Crisis Lifeline. If life is in danger, call 911. [9]
 
 - Status: Awaiting clinician sign-off
 
@@ -3253,19 +3267,21 @@ Sources (last read December 2026):
 - **[5]** — American College of Obstetricians and Gynecologists, Amenorrhea: Absence of Periods, reviewed 2024. https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods
 - **[6]** — Teede and others, for the International PCOS Network, Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome, 2023. https://pubmed.ncbi.nlm.nih.gov/37580037/ **Summary only:** read as an abstract or search excerpt, not in full.
 - **[7]** — BMC Medicine, International evidence-based recommendations for polycystic ovary syndrome in adolescents, 2025. https://pubmed.ncbi.nlm.nih.gov/40069730/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[8]** — NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[9]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
-- **[10]** — Centers for Disease Control and Prevention, Diabetes and Polycystic Ovary Syndrome (PCOS), 2024. https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html
-- **[11]** — MedlinePlus, U.S. National Library of Medicine, Blood Glucose Test, updated 2024. https://medlineplus.gov/lab-tests/blood-glucose-test/
-- **[12]** — National Institute of Diabetes and Digestive and Kidney Diseases, Diabetes Tests and Diagnosis, reviewed 2022. https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
-- **[13]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
-- **[14]** — NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[15]** — NHS, Excessive hair growth (hirsutism), reviewed 2025. https://www.nhs.uk/symptoms/hirsutism/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[16]** — National Institute of Diabetes and Digestive and Kidney Diseases, Insulin Resistance and Prediabetes, reviewed 2025. https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance
-- **[17]** — Diabetes & Metabolic Syndrome, Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis, 2024. https://pubmed.ncbi.nlm.nih.gov/38442646/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[18]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[8]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the symptoms of PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/symptoms
+- **[9]** — Centers for Disease Control and Prevention, Diabetes and Polycystic Ovary Syndrome (PCOS), 2024. https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html
+- **[10]** — MedlinePlus, U.S. National Library of Medicine, Blood Glucose Test, updated 2024. https://medlineplus.gov/lab-tests/blood-glucose-test/
+- **[11]** — National Institute of Diabetes and Digestive and Kidney Diseases, Diabetes Tests and Diagnosis, reviewed 2022. https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+- **[12]** — American College of Obstetricians and Gynecologists, Abnormal Uterine Bleeding, updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding
+- **[13]** — National Institute of Diabetes and Digestive and Kidney Diseases, Insulin Resistance and Prediabetes, reviewed 2025. https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance
+- **[14]** — Diabetes & Metabolic Syndrome, Diagnostic accuracy of oral glucose tolerance tests, fasting plasma glucose and haemoglobin A1c for type 2 diabetes in women with polycystic ovary syndrome: A systematic review and meta-analysis, 2024. https://pubmed.ncbi.nlm.nih.gov/38442646/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[15]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[16]** — MedlinePlus, U.S. National Library of Medicine, Anti-Müllerian Hormone Test, updated 2026. https://medlineplus.gov/lab-tests/anti-mullerian-hormone-test/ Read 2026-12-30.
+- **[17]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026. https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments Read 2026-12-30.
+- **[18]** — MedlinePlus, U.S. National Library of Medicine, Hypothyroidism, updated 2026. https://medlineplus.gov/hypothyroidism.html Read 2026-12-30.
+- **[19]** — MedlinePlus, U.S. National Library of Medicine, DHEA Sulfate Test, updated 2024. https://medlineplus.gov/lab-tests/dhea-sulfate-test/ Read 2026-12-30.
+- **[20]** — MedlinePlus, U.S. National Library of Medicine, Testosterone Levels Test, updated 2025. https://medlineplus.gov/lab-tests/testosterone-levels-test/ Read 2026-12-30.
 
-**Read as a summary only:** [4], [6], [7], [17].
+**Read as a summary only:** [4], [6], [7], [14].
 
 Summary
 - What each check looks for, and how to get ready for the visit.
@@ -3274,30 +3290,232 @@ Talk
 - No single test can show that you have PCOS. A clinician puts together your history, an exam, and test results, and rules out other causes. [1]
 - In adults, most approaches look for at least two of three things. These are irregular periods, signs or blood levels of high androgens, and ovaries that look a certain way on a scan. So you may not need every test. [1, 2, 3]
 - Blood tests can measure androgens such as testosterone. Others check for conditions that can look like PCOS, such as thyroid problems. You may be asked to take a pregnancy test as well. [1, 4, 5]
-- An ultrasound uses sound waves to look at your ovaries and the lining of your uterus. For adults, a blood test called AMH can sometimes be used in place of the scan. Neither one is used to diagnose PCOS in teens. [1, 6, 7, 8]
-- If you do have PCOS, more checks look after your wider health. Your clinician may check blood sugar, cholesterol, and blood pressure, and ask about mood and sleep. [1, 6, 9, 10]
+- An ultrasound uses sound waves to look at your ovaries and the lining of your uterus. For adults, a blood test called AMH can sometimes be used in place of the scan. Neither one is used to diagnose PCOS in teens. [1, 6, 7]
+- If you do have PCOS, more checks look after your wider health. Your clinician may check blood sugar, cholesterol, and blood pressure, and ask about mood and sleep. [1, 6, 8, 9]
 
 Points
-- PCOS is diagnosed by a clinician, not by one result. [1, 8]
-- Many small follicles on a scan do not always mean PCOS. [10]
-- Some blood sugar tests need you to fast, and others do not. [11, 12]
+- PCOS is diagnosed by a clinician, not by one result. [1, 2, 16]
+- Many small follicles on a scan do not always mean PCOS. [9]
+- Some blood sugar tests need you to fast, and others do not. [10, 11]
 - You can ask what each test is for and what happens next. (no source listed in the draft)
-- Results make the most sense when you go over them with a clinician. [11]
+- Results make the most sense when you go over them with a clinician. [10]
 
 What helps
-- Bring your cycle dates. Label: Not rated yet. A few weeks or more of dates, length, and flow helps a clinician work out what is going on. [13]
-- List your medicines and family history. Label: Not rated yet. Include birth control, supplements, and anything you buy yourself. Hormonal birth control can change your periods, and some medicines can cause extra hair. Tell them if a close relative has PCOS or diabetes. [1, 5, 8, 13, 14, 15, 16]
-- Ask which blood sugar test fits. Label: Some evidence. A 2024 review found that the glucose tolerance test picked up diabetes that fasting and A1C tests can miss in people with PCOS. It takes longer and costs more, so ask what makes sense for you. [12, 16, 17]
-- Ask how to prepare. Label: Not rated yet. Find out if you need to fast, and for how long. Ask how a pelvic exam or scan will be done if you feel uneasy about it. [11]
+- Bring your cycle dates. Label: Not rated yet. A few weeks or more of dates, length, and flow helps a clinician work out what is going on. [12]
+- List your medicines and family history. Label: Not rated yet. Include birth control, supplements, and anything you buy yourself. Hormonal birth control can change your periods, and some medicines can cause extra hair. Tell them if a close relative has PCOS or diabetes. [1, 5, 12, 13, 17]
+- Ask which blood sugar test fits. Label: Some evidence. A 2024 review found that the glucose tolerance test picked up diabetes that fasting and A1C tests can miss in people with PCOS. It takes longer and costs more, so ask what makes sense for you. [11, 13, 14]
+- Ask how to prepare. Label: Not rated yet. Find out if you need to fast, and for how long. Ask how a pelvic exam or scan will be done if you feel uneasy about it. [10]
 
 When to see a clinician (the line "Very heavy bleeding or severe pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You think you might have PCOS and have not been checked. [8]
-- You have irregular periods along with extra hair, acne, or tiredness. [14]
+- You think you might have PCOS and have not been checked. [1, 2]
+- You have irregular periods along with extra hair, acne, or tiredness. [1, 18]
 - Your period has stopped for more than 3 months and you do not know why. [5]
-- You ordered a test yourself and do not know what the result means. [11]
-- Right away: Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment. [15]
-- Right away: You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. [13]
-- Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [18]
+- You ordered a test yourself and do not know what the result means. [10]
+- Right away: Thick, dark hair appears quickly, your voice gets deeper, or your muscles get bigger. Ask to be seen urgently. [19, 20] The hair and voice signs and their possible causes are sourced. The muscle sign and the word "urgently": **needs a replacement source; clinician to confirm**
+- Right away: You soak a pad or tampon every hour for more than 2 hours in a row, especially with chest pain, trouble breathing, or feeling faint. [12]
+- Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [15]
+
+- Status: Awaiting clinician sign-off
+
+## Library: cycle, perimenopause and PCOS sources (2026-12-30)
+The owner asked for no reliance on NHS material. This covers the 16 topics in src/lib/library/periods.js, peri.js and pcos.js.
+Every NHS source and its Open Government Licence credit is gone from them. Each sentence that cited one was checked again on
+2026-12-30 against a page named below, then kept, reworded in Solia Health's own words, or cut back. 88 sentences changed and
+95 kept their wording with a different source. No NHS page was opened for this work. A source check is not a clinical
+sign-off: every topic is still **awaiting clinician sign-off**.
+
+**How the pages were read.** All new sources were read in full on 2026-12-30, and each showed the date given. They are U.S.
+government pages with no third-party copyright notice on the text used, except one page of the American College of
+Obstetricians and Gynecologists, which is cited for a fact and not copied. Pages of the National Institute on Aging, the
+National Heart, Lung, and Blood Institute and the CDC could not be opened, so nothing here newly rests on them. The CDC page
+on diabetes and PCOS was already a source in three PCOS topics and could not be read again.
+
+### For the physician (please check these first)
+1. **No source found, safety line kept:** library.headaches-around-your-period: migraine for more than 72 hours or aura for more
+   than an hour; a head injury within 3 months; a rash that does not fade when pressed.
+2. **No source found for part of the line, kept:** a racing or pounding heart that does not calm down, and feeling faint, as a
+   reason for urgent care (library.hot-flashes and library.night-sweats-and-sleep); bigger muscles with sudden hair growth,
+   and how urgent that visit is (library.pcos-hair-and-acne and library.pcos-tests); "more than a week late" with sudden pain,
+   and the cloth layer and heating pad sentence (library.cramps); lower belly pain as a kidney infection sign
+   (library.vaginal-dryness).
+3. **Source says it more mildly than we do:** a fever with period pain (library.cramps) is "contact your provider" in the source
+   and "right away" here. The bleeding after 12 months line is under "soon" and says not to put off the visit; the Office on
+   Women's Health says "right away". Should it move?
+4. **Diarrhea with night sweats** (library.night-sweats-and-sleep) is supported only as a sign of an overactive thyroid.
+5. **Removed because no allowed source was found. Should any come back?** That Black women are more likely to have strong, long
+   hot flashes; talk therapy (CBT) for PMS; that migraine near a period is longer and stronger; dizziness, anxiety and a
+   pounding heart as part of a hot flash; hot drinks as a trigger; alcohol and some medicines as causes of night sweats; that
+   fine, light facial hair is usually something else; washing twice a day and non-comedogenic products for acne.
+6. **Vitamins for PMS** (library.pms-and-mood): the line used to say there is little proof. The Office on Women's Health reports
+   benefit for calcium and vitamin B6 and mixed results for magnesium. The label is still "Limited evidence".
+
+### cramps: old and new
+- **Sources removed:** NHS, Period pain, reviewed 18 March 2026 (nhs.uk/conditions/period-pain)
+- **Sources added:** [7] Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026, https://womenshealth.gov/menstrual-cycle/period-problems / [8] MedlinePlus, U.S. National Library of Medicine, Endometriosis, updated 2025, https://medlineplus.gov/endometriosis.html / [9] MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy, updated 2025, https://medlineplus.gov/ectopicpregnancy.html
+- Old: "Cramps are a throbbing or aching pain low in the belly. The pain can reach the back and thighs. Some people also have nausea, diarrhea, or a headache." New: "Cramps are a throbbing or aching pain low in the belly. The pain can reach the lower back and thighs. Some people also have nausea, diarrhea, or a headache." [1, 5, 6]
+- Old: "Try a heating pad, a hot water bottle, or a warm bath. Reviews of studies found less pain with heat, but the studies had limits. Wrap a hot water bottle in a towel. Never fall asleep with a heating pad on." New: "Try a heating pad, a hot water bottle, or a warm bath. Reviews of studies found less pain with heat, but the studies had limits. Keep a layer of cloth between the heat and your skin, and never fall asleep with a heating pad on." [1, 2, 3]
+- Old: "Your periods become heavier, more painful, or irregular." New: "Your periods change: they are heavier, hurt more, or stop being regular." [5, 7]
+- Old: "You bleed between periods, or have pain during sex or when you use the bathroom." New: "You bleed between periods, or it hurts to have sex, to pee, or to have a bowel movement." [7, 8]
+- **Wording kept, source replaced:** "Some pain with a period is common." [1, 5, 7]; "Pain that keeps you from your usual day is worth a visit to..." [5, 7]; "Pain relievers and home care do not help, or pain stops..." [5, 7]; "You have a fever with pelvic pain." [5]; "You have sudden or severe pain, especially if your period..." [5, 9]
+
+### pms-and-mood: old and new
+- **Sources removed:** NHS, PMS (premenstrual syndrome), reviewed 2024. https://www.nhs.uk/conditions/pre-menstrual-syndrome/
+- **Sources added:** none; the sources already listed cover it
+- Old: "Nobody knows the exact cause. Shifting hormone levels likely play a part, and some people seem to feel those shifts more than others." New: "The exact cause is not known. Hormone levels rise and fall through the cycle, and some people may be more sensitive to that than others." [2]
+- Old: "Support exists, and you do not need to wait until things feel unbearable to ask." New: "You can ask for help at any point. It is enough that your signs bother you or disrupt your day." [2]
+- Old: "Some people feel better with smaller, more frequent meals. Cutting back on caffeine, alcohol, salt, and sugar before a period may help too." New: "Eating smaller meals more often suits some people. Cutting back on caffeine, alcohol, salt, and sugar in the two weeks before a period may ease some signs too." [1, 2]
+- Old: "Calcium, magnesium, and vitamin B6 are often sold for PMS, but there is not much proof that they work. Some products can clash with medicines, so ask a clinician or pharmacist first." New: "Some studies found that calcium and vitamin B6 ease some PMS signs. Results for magnesium and herbal products are mixed. Some products can clash with medicines, so ask a clinician first." [1, 2]
+- Old: "Options include talking therapy called CBT, some hormonal birth control, and medicines also used for depression. Hormonal birth control may not help mood, and for some people it makes mood worse." New: "Options include some hormonal birth control and medicines also used for depression. Hormonal birth control may not help mood, and for some people it makes mood worse." [1, 2]
+- Old: "Changes in your daily habits have not helped." New: "Home steps are not enough, and your signs still bother you." [1, 2]
+- **Wording kept, source replaced:** "Many people notice changes in how they feel in the days..." [1, 2]; "Your mood or other signs get in the way of work, school, or..." [1, 2]
+
+### heavy-periods: old and new
+- **Sources removed:** NHS, Heavy periods, reviewed 2024. https://www.nhs.uk/conditions/heavy-periods/ / NHS, Iron deficiency anaemia, reviewed 2024. https://www.nhs.uk/conditions/iron-deficiency-anaemia/ / NHS, NSAIDs, reviewed 2026. https://www.nhs.uk/medicines/nsaids/
+- **Sources added:** [9] Office on Women's Health, U.S. Department of Health and Human Services, Iron-deficiency anemia, updated 2026, https://womenshealth.gov/a-z-topics/iron-deficiency-anemia / [10] Office on Women's Health, U.S. Department of Health and Human Services, Migraine, updated 2026, https://womenshealth.gov/a-z-topics/migraine / [11] MedlinePlus, U.S. National Library of Medicine, Blood Thinners, updated 2024, https://medlineplus.gov/bloodthinners.html
+- Old: "It can be hard to know if your period is heavy, since most of us only know our own. Some signs are bleeding for more than 7 days, needing to change a pad or tampon overnight, or passing clots the size of a quarter or bigger. Using two products at once to keep up is another." New: "Most of us have only our own periods to go by, so it can be hard to tell if yours are heavy. Some signs are bleeding for more than 7 days, needing to change a pad or tampon overnight, or passing clots the size of a quarter or bigger. Wearing more than one pad at a time is another." [1]
+- Old: "Heavy bleeding is common, and about one third of women seek care for it. Being common does not mean you have to put up with it. Treatment can help if it affects your daily life." New: "Heavy bleeding is common, and about one third of women seek care for it. Common does not mean you have to live with it. It can point to a health problem, and there are treatments for it." [1, 2]
+- Old: "Sometimes the cause is a bleeding disorder, and clues include easy bruising and frequent nosebleeds. In rare cases, heavy bleeding can be a sign of cancer in the uterus. Sometimes no cause is found." New: "Sometimes the cause is a bleeding disorder, and clues include easy bruising and frequent nosebleeds. In rare cases, heavy bleeding can be a sign of cancer in the uterus. In some people the cause is never found." [1, 3]
+- Old: "Heavy periods are a very common cause of low iron." New: "Heavy periods can lead to low iron." [1, 9]
+- Old: "A blood test can look for anemia. If your iron is low, a clinician can explain how to treat it. Meat, beans, lentils, and dark leafy greens are foods with iron." New: "A blood test can look for anemia. If your iron is low, a clinician can explain how to treat it. Meat, fish, beans, and dark leafy greens all have iron. Do not start iron pills without asking first." [9]
+- Old: "Heavy bleeding keeps you from work, exercise, or other plans." New: "Heavy bleeding makes it hard to do your usual things, such as work, school, or exercise." [2]
+- Old: "You also have severe pain, or you bleed between periods or after sex." New: "There is severe pain too, or you bleed between periods or after sex." [2, 3]
+- **Wording kept, source replaced:** "Losing a lot of blood can leave you low in iron, which is..." [1, 9]; "Feeling worn out or short of breath can be linked to blood..." [2, 9]; "Ibuprofen may lighten heavy bleeding, though a review found..." [1, 4, 5, 10, 11]; "Options include hormonal birth control, a hormonal IUD, and..." [1, 2, 3, 6]; "You feel tired, weak, or short of breath a lot." [2]
+
+### irregular-cycles: old and new
+- **Sources removed:** NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ / NHS, Vaginal bleeding between periods or after sex, reviewed 2024. https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/
+- **Sources added:** [5] MedlinePlus, U.S. National Library of Medicine, Menstruation, updated 2026, https://medlineplus.gov/menstruation.html / [6] MedlinePlus, U.S. National Library of Medicine, Hypothyroidism, updated 2026, https://medlineplus.gov/hypothyroidism.html / [7] MedlinePlus, U.S. National Library of Medicine, Polycystic Ovary Syndrome, updated 2026, https://medlineplus.gov/polycysticovarysyndrome.html / [8] MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy, updated 2025, https://medlineplus.gov/ectopicpregnancy.html
+- Old: "Clinicians look more closely when cycles are often outside that range, or when their length shifts by more than 7 to 9 days. Going 3 months or more with no period also counts. A different length now and then is usually not a sign of a problem." New: "Clinicians look more closely when cycles are often outside that range, or when their length shifts by more than 7 to 9 days. Going 3 months or more with no period also counts. A cycle that is a little longer or shorter than average can still be normal." [1, 2, 5]
+- Old: "Your body may not release an egg in every cycle when periods are irregular. That can make it take longer to get pregnant. Dates in an app are estimates, and estimates are not contraception." New: "Your body may not release an egg in every cycle when periods are irregular. That can make it harder to get pregnant. Dates in an app are estimates, and estimates are not contraception." [2, 3]
+- Old: "Irregular does not always mean something is wrong." New: "Irregular cycles can be normal, most of all in the teen years and in the years before menopause." [2, 3]
+- Old: "Treatment depends on the cause, and it is not always needed." New: "Treatment depends on what is causing the change." [3]
+- Old: "The first day of each period is the most useful thing to write down. A few months of dates can show whether your cycles really are irregular." New: "Write down the first day of each period. After a few months you can see what is usual for you, and a change is easier to spot." [5]
+- Old: "Your cycles used to be steady and have changed." New: "Your cycles were regular and now they are not." [3]
+- Old: "You also have new facial hair, tiredness, or very dry or oily skin." New: "You also have new hair on your face, very oily or dry skin, or tiredness that does not lift." [6, 7]
+- Old: "You have missed a period and have unusual bleeding with belly or pelvic pain. This needs to be checked as soon as possible." New: "You have missed a period and have unusual bleeding with belly or pelvic pain. Get medical care right away." [8]
+- **Wording kept, source replaced:** "Cycles often vary in the first years of having periods and..." [1, 2, 3]; "Stress, a lot of exercise, and big changes in weight can..." [1, 3]; "Cycles that are often shorter than 21 days or longer than..." [2]; "If a period is late and you could be pregnant, a test is a..." [1]; "Some people are offered hormonal birth control to make..." [2, 3]; "Your cycles are often shorter than 21 days or longer than..." [2]; "You are trying to get pregnant and your periods are..." [3]
+
+### spotting-between-periods: old and new
+- **Sources removed:** NHS, Vaginal bleeding between periods or after sex, reviewed 2024. https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/
+- **Sources added:** [6] American College of Obstetricians and Gynecologists, Perimenopausal Bleeding and Bleeding After Menopause, reviewed 2024, https://www.acog.org/womens-health/faqs/perimenopausal-bleeding-and-bleeding-after-menopause / [7] MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy, updated 2025, https://medlineplus.gov/ectopicpregnancy.html
+- Old: "Hormonal birth control is a common reason. Bleeding like this is often called breakthrough bleeding. It usually settles as the body gets used to the change in hormones." New: "Hormonal birth control is a common reason. Bleeding like this is often called breakthrough bleeding. For many people it fades with time." [2, 3, 5]
+- Old: "Other causes include small growths in the uterus or on the cervix, such as polyps and fibroids, and some infections passed on through sex. Bleeding after sex can also come from vaginal dryness or changes on the cervix." New: "Other causes include small growths in the uterus or on the cervix, such as polyps and fibroids, and some infections passed on through sex. A polyp on the cervix can also bleed after sex." [2, 6]
+- Old: "Spotting is common to see and usually not serious, but it should always be checked." New: "Some causes are minor and easy to treat, but spotting between periods should always be checked." [1]
+- **Wording kept, source replaced:** "Bleeding outside a period can be linked to pregnancy,..." [1, 2, 4]; "If you could be pregnant, take a test and tell the..." [2]; "Bleeding after sex counts, even if it is light." [2]; "Record the dates, how long it lasted, and how heavy it was...." [2]; "If spotting began after you started a new method, tell the..." [3]; "A visit may include a pregnancy test, a test for sexually..." [2]; "What comes next depends on what is found. An infection may..." [2, 5]; "You bleed or spot between periods, even if it is light." [1, 2]; "You bleed after sex." [1, 2]; "You have missed a period and have unusual bleeding with..." [4, 7]
+
+### headaches-around-your-period: old and new
+- **Sources removed:** NHS, Migraine, reviewed 2026. https://www.nhs.uk/conditions/migraine/ / NHS, Headaches, reviewed 2024. https://www.nhs.uk/symptoms/headaches/ / NHS, NSAIDs, reviewed 2026. https://www.nhs.uk/medicines/nsaids/
+- **Sources added:** [9] MedlinePlus, U.S. National Library of Medicine, Migraine, updated 2025, https://medlineplus.gov/migraine.html / [10] MedlinePlus, U.S. National Library of Medicine, Headache, updated 2025, https://medlineplus.gov/headache.html / [11] MedlinePlus, U.S. National Library of Medicine, Stroke, updated 2025, https://medlineplus.gov/stroke.html / [12] MedlinePlus, U.S. National Library of Medicine, Meningitis, updated 2025, https://medlineplus.gov/meningitis.html / [13] MedlinePlus, U.S. National Library of Medicine, Meningococcal Disease, updated 2024, https://medlineplus.gov/meningococcaldisease.html / [14] MedlinePlus, U.S. National Library of Medicine, Brain Aneurysm, updated 2024, https://medlineplus.gov/brainaneurysm.html / [15] MedlinePlus, U.S. National Library of Medicine, Traumatic Brain Injury, updated 2024, https://medlineplus.gov/traumaticbraininjury.html / [16] MedlinePlus, U.S. National Library of Medicine, High Blood Pressure in Pregnancy, updated 2024, https://medlineplus.gov/highbloodpressureinpregnancy.html
+- Old: "Levels of estrogen and progesterone fall sharply just before a period. That drop may set off a migraine, though the link is not fully clear. Migraine attacks near a period are often longer and stronger than at other times." New: "Levels of estrogen and progesterone fall sharply just before a period. That drop may set off a migraine, though the link is not fully clear." [3]
+- Old: "During a migraine, try lying down in a dark room. Between attacks, drink enough water, eat at regular times, and get plenty of sleep." New: "During a migraine, try resting in a quiet, dark room and sipping fluids. Between attacks, do not skip meals, and keep to regular sleep times." [3, 9]
+- Old: "You often get migraine before or during your period." New: "Migraine tends to come just before or during your period." [3, 5]
+- Old: "Your headaches are getting worse, lasting longer, or have changed." New: "Your headaches have changed, come more often, or are getting worse." [3, 5]
+- Old: "What you do at home is not helping, or you need pain relievers more than 2 days a week." New: "Home care and store-bought pain relievers are not enough, or you need them more than 2 days a week." [3, 5]
+- Old: "Your headache came on suddenly and is extremely painful." New: "A very severe headache comes on all at once." [10, 11]
+- Old: "You also have weakness or numbness, or trouble with speech, balance, walking, or memory." New: "Part of your body is weak or numb, or you have trouble speaking, walking, keeping your balance, or remembering." [11, 15]
+- Old: "You lose your sight, or have blurred or double vision." New: "Your sight changes: you cannot see, or things look blurred or double." [11, 14]
+- Old: "You have a seizure, or feel confused or very drowsy." New: "You have a seizure, or you are confused, very sleepy, or hard to wake." [3, 10, 11]
+- Old: "You also have a very high fever, a stiff neck, or a rash that does not fade when pressed." New: "You also have a high fever, a stiff neck, or a rash that is dark purple or does not fade when you press on it." [10, 12, 13]
+- Old: "You have had a head injury in the last 3 months." New: "You have hit your head at any time in the last 3 months." [3, 10, 15]
+- Old: "You have a migraine and are pregnant or recently gave birth." New: "You are pregnant or gave birth recently, and you have a migraine or a bad headache." [16]
+- Old: "A migraine lasts more than 72 hours, or aura lasts more than an hour." New: "A migraine goes on for more than 72 hours, or aura for more than an hour." (no source)
+- **Wording kept, source replaced:** "If your head tends to hurt around the same time each month,..." [1, 2, 3]; "A migraine often throbs, may be on one side, and can get..." [3, 9]; "Only a small share of people with migraine around their..." [3]; "Some people have warning signs called aura, such as zigzag..." [3, 4, 9]; "Taking pain relievers too often can lead to more headaches." [3]; "Migraine cannot be cured, but it can be treated." [3, 5, 9]; "A headache that is sudden and extremely painful is an..." [10, 11]; "Acetaminophen and ibuprofen are common choices, and they..." [3, 6]; "Being active is often suggested for people with migraine...." [3, 8]; "There are prescription medicines to treat an attack and..." [3, 5]
+
+### hot-flashes: old and new
+- **Sources removed:** NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ / NHS, What are menopause and perimenopause?, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/what-are-menopause-and-perimenopause/ / NHS, Treatment for menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/treatment/ / NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ / NHS, Heart palpitations, reviewed March 2026. https://www.nhs.uk/symptoms/heart-palpitations/ / NHS, Night sweats, reviewed November 2023. https://www.nhs.uk/symptoms/night-sweats/
+- **Sources added:** [9] MedlinePlus, U.S. National Library of Medicine, Menopause, updated 2026, https://medlineplus.gov/menopause.html / [10] MedlinePlus, U.S. National Library of Medicine, Herbal Medicine, updated 2025, https://medlineplus.gov/herbalmedicine.html / [11] MedlinePlus, U.S. National Library of Medicine, Arrhythmia, updated 2025, https://medlineplus.gov/arrhythmia.html / [12] MedlinePlus, U.S. National Library of Medicine, Tuberculosis, updated 2024, https://medlineplus.gov/tuberculosis.html / [13] MedlinePlus, U.S. National Library of Medicine, Lymphoma, updated 2024, https://medlineplus.gov/lymphoma.html
+- Old: "A hot flash is a wave of heat that comes on fast, mostly in the face, neck, and chest. You may flush and sweat, feel dizzy or anxious, or notice your heart beating hard." New: "A hot flash is a wave of heat that comes on fast, mostly in the face, neck, and chest. You may also flush and sweat." [1, 2, 9]
+- Old: "Many people have them for years, and about 7 to 12 years is a common average. Some have hardly any trouble. Black women are more likely to have hot flashes that are strong and last longer." New: "Many people have them for years. The average is about 7 to 12 years, and for some people it is longer. They can be mild, or strong enough to disrupt your day." [2, 3]
+- Old: "Herbal products are often sold for hot flashes, but few have been well studied. A Cochrane review of black cohosh did not find enough evidence to support it. Some herbal products can cause serious side effects when mixed with medicines, so ask a clinician or pharmacist first." New: "Herbal products are often sold for hot flashes, but few have been well studied. A Cochrane review of black cohosh did not find enough evidence to support it. Some herbs can clash with medicines or cause harm, so ask a clinician or pharmacist first." [1, 4, 10]
+- Old: "Light clothing, a fan, or a cold drink may feel good in the moment. Studies have not clearly shown that cooling cuts down hot flashes, so think of it as comfort." New: "Dressing in layers or using a small fan may feel good in the moment. Studies have not clearly shown that cooling cuts down hot flashes, so think of it as comfort." [5, 9]
+- Old: "Spicy food, caffeine, hot drinks, alcohol, and smoking are often named as triggers. Research has not shown that avoiding them works for everyone. If you see a clear link in your own log, it may be worth a try." New: "Spicy food, caffeine, alcohol, and smoking are often named as triggers. Research has not shown that avoiding them works for everyone. If you see a clear link in your own log, it may be worth a try." [5, 9]
+- Old: "You keep noticing a fast or pounding heartbeat, even if you feel well." New: "Your heart often beats fast, pounds, or flutters, even if you feel well otherwise." [11]
+- Old: "You have heavy sweating along with a fever, a cough, or weight loss you cannot explain." New: "You sweat heavily and also have a fever, a cough, or weight loss you cannot explain." [12, 13]
+- Old: "You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again." New: "You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit." [2, 3]
+- Old: "Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint." New: "Your heart keeps racing or pounding and does not calm down, or it comes with chest pain, trouble breathing, or feeling faint." [11]
+- **Wording kept, source replaced:** "One can pass in seconds or go on for several minutes. Some..." [1]; "They are linked with the drop in hormones around menopause,..." [1, 2, 9]; "How often they come, and how strong they are, differs a lot..." [1, 2]; ""Natural" on a label does not tell you that a product is..." [1, 10]; "This is a practical kind of talk therapy. The Menopause..." [5, 6]; "Hot flashes disturb your sleep, your work, or your day, or..." [2, 9]
+
+### night-sweats-and-sleep: old and new
+- **Sources removed:** NHS, Insomnia, reviewed March 2024. https://www.nhs.uk/conditions/insomnia/ / NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ / NHS, Night sweats, reviewed November 2023. https://www.nhs.uk/symptoms/night-sweats/ / NHS, Sleep apnoea, reviewed May 2026. https://www.nhs.uk/conditions/sleep-apnoea/ / NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ / NHS, Heart palpitations, reviewed March 2026. https://www.nhs.uk/symptoms/heart-palpitations/
+- **Sources added:** [10] Office on Women's Health, U.S. Department of Health and Human Services, Insomnia, updated 2026, https://womenshealth.gov/a-z-topics/insomnia / [11] MedlinePlus, U.S. National Library of Medicine, Insomnia, updated 2024, https://medlineplus.gov/insomnia.html / [12] MedlinePlus, U.S. National Library of Medicine, Menopause, updated 2026, https://medlineplus.gov/menopause.html / [13] MedlinePlus, U.S. National Library of Medicine, Sleep Apnea, updated 2025, https://medlineplus.gov/sleepapnea.html / [14] MedlinePlus, U.S. National Library of Medicine, Sweat, updated 2024, https://medlineplus.gov/sweat.html / [15] MedlinePlus, U.S. National Library of Medicine, Tuberculosis, updated 2024, https://medlineplus.gov/tuberculosis.html / [16] MedlinePlus, U.S. National Library of Medicine, Lymphoma, updated 2024, https://medlineplus.gov/lymphoma.html / [17] MedlinePlus, U.S. National Library of Medicine, Hyperthyroidism, updated 2024, https://medlineplus.gov/hyperthyroidism.html / [18] MedlinePlus, U.S. National Library of Medicine, Arrhythmia, updated 2025, https://medlineplus.gov/arrhythmia.html
+- Old: "Poor sleep can spill into the day. It may leave you short-tempered, stressed, or foggy." New: "Poor sleep can spill into the day. It may leave you tired, irritable, or anxious, and make it hard to focus." [10, 11]
+- Old: "Not every night sweat comes from menopause. Some medicines, low blood sugar, and alcohol can also cause them. A room or bedding that is too warm can make anyone sweat." New: "Not every night sweat comes from menopause. Low blood sugar, thyroid problems, and some infections can also cause heavy sweating. Anyone can sweat when a room is too hot." [14, 15]
+- Old: "Sleep apnea is another cause of broken sleep, and it can start around menopause. Breathing stops and starts during the night, often with gasps or snorts. It needs treatment, so it is worth asking about." New: "Sleep apnea is another cause of broken sleep, and it can start around menopause. Breathing stops again and again in the night, and often restarts with a snort or a choking sound. It needs treatment, so it is worth asking about." [1, 13]
+- Old: "Loud gasping, or pauses in breathing that someone else notices, should be checked." New: "Loud snoring with choking sounds, or pauses in breathing that someone else notices, should be checked." [13]
+- Old: "If you feel sleepy, do not drive." New: "Poor sleep can make you drowsy at the wheel. If you feel sleepy, do not drive." [11, 13]
+- Old: "This program works on the habits and worries that keep you awake. In reviews of women around menopause, it improved sleep. One review rated the overall proof as very low quality, so results may vary. It can be done with a therapist or as an online program." New: "This program works on the habits and worries that keep you awake. In reviews of women around menopause, it improved sleep. One review rated the overall proof as very low quality, so results may vary. You usually work with a therapist over a number of weeks." [3, 4, 10]
+- Old: "Try light nightclothes, a cool bedroom, or a fan. This can feel better, but research has not clearly shown that it reduces sweats." New: "Try layers you can take off, a cool bedroom, or a fan. This can feel better, but research has not clearly shown that it reduces sweats." [6, 7, 12]
+- Old: "Sweats often wake you, soak your sheets, or worry you." New: "Night sweats keep waking you, soak your bedding, or have you worried." [1, 16]
+- Old: "You also have a fever, a cough, diarrhea, or weight loss you cannot explain." New: "Night sweats come with a fever, a cough, diarrhea, or weight loss you cannot explain." [15, 16, 17]
+- Old: "You have slept badly for months, or poor sleep makes daily life hard." New: "Trouble sleeping has gone on for months, or it gets in the way of your days." [10]
+- Old: "You gasp, snort, or stop breathing in your sleep, or you are very tired every day." New: "You snort, choke, or stop breathing in your sleep, or you are very tired every day." [13]
+- Old: "You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again." New: "You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit." [1, 8]
+- Old: "Your heart is racing or pounding and will not settle, or you also have chest pain, trouble breathing, or feel faint." New: "Your heart keeps racing or pounding and does not calm down, or it comes with chest pain, trouble breathing, or feeling faint." [18]
+- **Wording kept, source replaced:** "Sweats are only one reason for a bad night. You may find it..." [1, 2, 10]; "Night sweats and trouble sleeping often come together, but..." [1, 12]; "Trouble sleeping can be treated, so it is worth telling a..." [1, 10]; "Get up at the same time each day, and go to bed when you..." [6, 10]; "In a review of studies in midlife women, exercise was..." [4, 10]; "A clinician can look for the cause and talk about options..." [5, 10]
+
+### changing-periods-in-perimenopause: old and new
+- **Sources removed:** NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/
+- **Sources added:** none; the sources already listed cover it
+- Old: "You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again." New: "You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit." [3, 5]
+- **Wording kept, source replaced:** "A change in your periods is often the first sign of..." [1, 2, 3]; "Periods that change in timing and flow are common in..." [4, 5]; "Any bleeding after menopause needs a visit, even if it..." [4, 5]; "Your periods last more than 7 days, or are heavier than..." [4, 6]
+
+### mood-changes-in-perimenopause: old and new
+- **Sources removed:** NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ / NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ / NHS, Treatment for menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/treatment/
+- **Sources added:** none; the sources already listed cover it
+- Old: "You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again." New: "You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit." [2, 10]
+- **Wording kept, source replaced:** "Shifting hormones can affect your emotions as well as your..." [1]; "CBT is one kind that is used to treat depression. It may..." [2, 5]; "Options include antidepressants and, for some people in..." [1, 5, 8]
+
+### vaginal-dryness: old and new
+- **Sources removed:** NHS, Symptoms of menopause and perimenopause, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/ / NHS, Vaginal dryness, reviewed July 2025. https://www.nhs.uk/symptoms/vaginal-dryness/ / NHS, Things you can do to help menopause and perimenopause symptoms, reviewed May 2026. https://www.nhs.uk/conditions/menopause-and-perimenopause/things-you-can-do/ / NHS, Urinary tract infections (UTIs), reviewed July 2025. https://www.nhs.uk/conditions/urinary-tract-infections-utis/
+- **Sources added:** [9] Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026, https://womenshealth.gov/menstrual-cycle/period-problems / [10] MedlinePlus, U.S. National Library of Medicine, Vaginitis, updated 2024, https://medlineplus.gov/vaginitis.html / [11] Office on Women's Health, U.S. Department of Health and Human Services, Douching, updated 2026, https://womenshealth.gov/a-z-topics/douching / [12] Office on Women's Health, U.S. Department of Health and Human Services, Urinary tract infections, updated 2026, https://womenshealth.gov/a-z-topics/urinary-tract-infections / [13] National Institute of Diabetes and Digestive and Kidney Diseases, Symptoms & Causes of Kidney Infection (Pyelonephritis), reviewed 2024, https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-infection-pyelonephritis/symptoms-causes / [14] MedlinePlus, U.S. National Library of Medicine, Sepsis, updated 2023, https://medlineplus.gov/sepsis.html / [15] MedlinePlus, U.S. National Library of Medicine, Delirium, updated 2023, https://medlineplus.gov/delirium.html
+- Old: "Menopause is not the only cause. Breastfeeding, some allergy medicines and antidepressants, cancer treatment, and scented washes can all play a part. If you think a prescribed medicine is part of it, talk with a clinician before you stop it." New: "Menopause is not the only cause. Breastfeeding, some allergy medicines and antidepressants, and cancer treatment can all play a part. Some sprays, soaps, and douches can irritate the area too. If you think a prescribed medicine is part of it, talk with a clinician before you stop it." [1, 5, 10]
+- Old: "This is used every few days, not just for sex, to add moisture. A review found it may ease dryness, but the proof was weak and most studies were short. You can buy one without a prescription. Choose one made for the vagina, since other creams can irritate." New: "This is used every few days, not just for sex, to add moisture. A review found it may ease dryness, but the proof was weak and most studies were short. You can buy one without a prescription. Choose one made for the vagina." [1, 2, 6, 8]
+- Old: "Skip scented soaps, washes, and douches in and around the vagina. Use an unscented wash if you want one." New: "Skip scented soaps, sprays, and douches in and around the vagina. Rinsing the outside with warm water does no harm." [10, 11]
+- Old: "Moisturizers or lubricants have not helped, or dryness affects your daily life or sex." New: "You have tried moisturizers or lubricants without enough relief, or dryness gets in the way of daily life or sex." [1, 3]
+- Old: "You have discharge that is unusual for you." New: "Your discharge looks or smells different from usual." [10, 11]
+- Old: "You have any bleeding after 12 months without a period, even one small spot. Do not wait to see if it happens again." New: "You have any bleeding or spotting after 12 months without a period, even once. Do not put off the visit." [3, 4]
+- Old: "You have signs of a UTI along with a fever, shivering, blood in your pee, or pain in your lower belly or in your back under the ribs. This may be a kidney infection." New: "You have signs of a UTI along with a fever, chills, blood in your pee, throwing up, or pain in your lower belly, back, side, or groin. This may be a kidney infection." [12, 13]
+- Old: "You have signs of a UTI and become confused, very drowsy, or have trouble speaking. Get emergency care." New: "You may have a UTI and you become confused or unusually sleepy, or have trouble speaking. Get emergency care." [12, 14, 15]
+- **Wording kept, source replaced:** "Dryness, burning, itching, or soreness in or around the..." [1, 3]; "Dryness is common, and there are treatments for it." [3, 6]; "Bleeding after sex should be checked, even if you think..." [7, 9]; "A water-based lubricant can cut down on rubbing and pain...." [1, 6]; "You bleed after sex or between periods." [7, 9]; "It burns when you pee, or you keep getting UTIs." [3, 12]
+
+### pcos-basics: old and new
+- **Sources removed:** NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ / NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/
+- **Sources added:** [16] MedlinePlus, U.S. National Library of Medicine, Polycystic Ovary Syndrome, updated 2026, https://medlineplus.gov/polycysticovarysyndrome.html / [17] Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026, https://womenshealth.gov/menstrual-cycle/period-problems
+- Old: "Talking therapy or a support group can help when PCOS brings anxiety or low mood." New: "If PCOS comes with anxiety or low mood, talk therapy is one treatment that can help. It can be one to one or in a group." [1, 15]
+- **Wording kept, source replaced:** "PCOS is short for polycystic ovary syndrome, a common..." [1, 2, 3, 5]; "Nobody knows the exact cause. Hormones called androgens are..." [1, 2, 16]; "PCOS looks different from one person to the next. You might..." [4, 5, 7, 16]; "The same signs can come from other conditions. That is why..." [1, 6]; "There is no cure, but symptoms can be treated. Having PCOS..." [1, 7]; "PCOS is linked with a higher chance of type 2 diabetes and..." [2, 7]; "You think you might have PCOS, or your symptoms get in the..." [1, 7]; "Your periods are irregular and you are finding it hard to..." [1, 17]; "You feel low or anxious and it is affecting your days." [1, 15]
+
+### pcos-long-gaps: old and new
+- **Sources removed:** NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ / NHS, Missed or late periods, reviewed 2026. https://www.nhs.uk/symptoms/missed-or-late-periods/
+- **Sources added:** [12] Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are menstrual irregularities?, reviewed 2017, https://www.nichd.nih.gov/health/topics/menstruation/conditioninfo/irregularities / [13] Office on Women's Health, U.S. Department of Health and Human Services, Period problems, updated 2026, https://womenshealth.gov/menstrual-cycle/period-problems / [14] MedlinePlus, U.S. National Library of Medicine, Menstruation, updated 2026, https://medlineplus.gov/menstruation.html / [15] MedlinePlus, U.S. National Library of Medicine, Hypothyroidism, updated 2026, https://medlineplus.gov/hypothyroidism.html
+- Old: "Note the first day, how long it lasts, and how heavy it is. This shows whether your gaps are really irregular, and it helps at a visit." New: "Note the first day, how long it lasts, and how heavy it is. Over a few months this shows what is usual for you, and it helps at a visit." [2, 14]
+- **Wording kept, source replaced:** "Count a cycle from the first day of one period to the first..." [1, 2, 3, 12]; "PCOS is not the only reason for a long gap. Pregnancy,..." [1, 2, 13]; "Long gaps can make it harder to get pregnant, but they do..." [1, 3, 8, 13]; "Long gaps are common with PCOS, but they are still worth..." [3, 12]; "A missed period is often an early sign of pregnancy. A..." [1]; "Your period has been gone for more than 3 months and you do..." [1, 13]; "Your cycles are often shorter than 21 days or longer than..." [2, 12]; "You bleed for more than 7 days, between periods, or after..." [2]; "Your periods are irregular and you are trying to get..." [3, 13]; "You also have new hair growth, weight changes, or unusual..." [3, 15]
+
+### pcos-blood-sugar: old and new
+- **Sources removed:** NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/
+- **Sources added:** none; the sources already listed cover it
+- **Wording kept, source replaced:** "Most people cannot feel insulin resistance. Dark, velvety..." [2, 3, 5, 7]
+
+### pcos-hair-and-acne: old and new
+- **Sources removed:** NHS, Excessive hair growth (hirsutism), reviewed 2025. https://www.nhs.uk/symptoms/hirsutism/ / NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ / NHS, Acne, reviewed 2026. https://www.nhs.uk/conditions/acne/ / NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/
+- **Sources added:** [10] MedlinePlus, U.S. National Library of Medicine, Acne, updated 2024, https://medlineplus.gov/acne.html / [11] MedlinePlus, U.S. National Library of Medicine, Skin Infections, updated 2024, https://medlineplus.gov/skininfections.html / [12] MedlinePlus, U.S. National Library of Medicine, DHEA Sulfate Test, updated 2024, https://medlineplus.gov/lab-tests/dhea-sulfate-test/ / [13] MedlinePlus, U.S. National Library of Medicine, Testosterone Levels Test, updated 2025, https://medlineplus.gov/lab-tests/testosterone-levels-test/
+- Old: "Some people with PCOS grow thick, dark hair on the face, chest, belly, or thighs. The medical word for this is hirsutism, and PCOS is its most common cause. Fine, light hair in these places is usually something else." New: "Some people with PCOS grow extra hair on the face, chest, belly, or thighs. The medical word for this is hirsutism, and it is one of the most common signs of PCOS." [1, 2, 3]
+- Old: "Treatment can help, but results differ from person to person. Longer-lasting hair removal is not usually permanent. Hair also grows back if you stop using a cream that slows it." New: "Treatment can help, but results differ from person to person. Laser and electrolysis can last a long time, but hair may still come back. Hair also grows back if you stop using a cream that slows it." [4, 6, 7]
+- Old: "PCOS can be hard to live with emotionally as well as physically. Acne can also wear down your mood and confidence. You can ask for help for that reason alone." New: "Living with PCOS can weigh on your mood, and depression and anxiety are common with it. If your hair or skin is getting you down, that is reason enough to ask for help." [2, 9]
+- Old: "Picking or scrubbing can make acne worse or leave scars." New: "Picking at acne can leave scars, so try not to touch it." [5, 10]
+- Old: "In studies of people with PCOS, laser treatment eased facial hair and lifted quality of life for a time. In one study, hair was growing back at 6 months. Both methods may take several sessions and can cost a lot. Ask about the risks first." New: "In studies of people with PCOS, laser treatment eased facial hair and lifted quality of life for a time. In one study, hair was growing back at 6 months. Both methods may take several sessions, and insurance may not pay for them. Ask about the risks first." [2, 4, 6, 7]
+- Old: "US skin specialists strongly recommend this treatment, which you put on the skin. You can buy it without a prescription, and a pharmacist can help you choose. Read labels: avoid products with retinoids if you are pregnant or trying to be." New: "US skin specialists strongly recommend this treatment, which you put on the skin. You can buy it without a prescription. Read labels: avoid products with retinoids if you are pregnant or trying to be." [4, 5, 8]
+- Old: "Wash twice a day with a mild cleanser, and choose products marked non-comedogenic, which means they should not clog pores." New: "Clean your skin gently with a mild cleanser, and try not to scrub or pick at it." [5, 10]
+- Old: "You have thick, dark hair on your face, chest, belly, or back." New: "You have new or extra hair on your face, chest, belly, or back." [2, 3]
+- Old: "Your acne is painful, leaves scars, or is not getting better with treatment you bought." New: "Your acne hurts, leaves scars, or does not improve with products you bought." [3, 10]
+- Old: "Your skin is hot, swollen, or looks infected." New: "Your skin is red, swollen, hot, or oozing pus." [11]
+- Old: "You think a medicine you take is causing the hair growth. Ask before you change or stop it." New: "A medicine you take may be behind the extra hair. Ask before you change or stop it." [4, 13]
+- Old: "Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment." New: "Thick, dark hair appears quickly, your voice gets deeper, or your muscles get bigger. Ask to be seen urgently." [12, 13]
+- **Wording kept, source replaced:** "Extra hair and acne are common signs of PCOS, but other..." [1, 2, 12]; "Fast new hair growth with a deeper voice needs a quick..." [12]; "Shaving, waxing, plucking, and hair removal creams all work..." [4]; "Options include hormonal birth control, medicines that..." [2, 4, 5]; "Your periods are also irregular." [2]; "Your hair or skin is affecting your mood." [2, 9]
+
+### pcos-tests: old and new
+- **Sources removed:** NHS, Polyendocrine metabolic ovarian syndrome (PMOS), reviewed 2026. https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/ / NHS, Irregular periods, reviewed 2026. https://www.nhs.uk/symptoms/irregular-periods/ / NHS, Excessive hair growth (hirsutism), reviewed 2025. https://www.nhs.uk/symptoms/hirsutism/
+- **Sources added:** [16] MedlinePlus, U.S. National Library of Medicine, Anti-Müllerian Hormone Test, updated 2026, https://medlineplus.gov/lab-tests/anti-mullerian-hormone-test/ / [17] Eunice Kennedy Shriver National Institute of Child Health and Human Development, What are the treatments for PCOS?, reviewed 2026, https://www.nichd.nih.gov/health/topics/pcos/conditioninfo/treatments / [18] MedlinePlus, U.S. National Library of Medicine, Hypothyroidism, updated 2026, https://medlineplus.gov/hypothyroidism.html / [19] MedlinePlus, U.S. National Library of Medicine, DHEA Sulfate Test, updated 2024, https://medlineplus.gov/lab-tests/dhea-sulfate-test/ / [20] MedlinePlus, U.S. National Library of Medicine, Testosterone Levels Test, updated 2025, https://medlineplus.gov/lab-tests/testosterone-levels-test/
+- Old: "Thick, dark hair starts suddenly, your voice gets deeper, or your muscles get bigger. Ask for an urgent appointment." New: "Thick, dark hair appears quickly, your voice gets deeper, or your muscles get bigger. Ask to be seen urgently." [19, 20]
+- **Wording kept, source replaced:** "An ultrasound uses sound waves to look at your ovaries and..." [1, 6, 7]; "PCOS is diagnosed by a clinician, not by one result." [1, 2, 16]; "Include birth control, supplements, and anything you buy..." [1, 5, 12, 13, 17]; "You think you might have PCOS and have not been checked." [1, 2]; "You have irregular periods along with extra hair, acne, or..." [1, 18]
 
 - Status: Awaiting clinician sign-off
 

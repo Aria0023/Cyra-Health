@@ -120,8 +120,8 @@ test("Products are the Shop's own cards: plain links, no affiliate marker; sourc
   await expect(lib).toContainText("Sources checked December 2026");
   await lib.getByRole("button", { name: "Sources", exact: true }).click();
   const src = lib.locator(".libsources li");
-  await expect(src).toHaveCount(7);
-  await expect(src.filter({ hasText: "Open Government Licence" })).toHaveCount(1);
+  await expect(src).toHaveCount(9);
+  await expect(src.filter({ hasText: "Open Government Licence" })).toHaveCount(0);
   await expect(lib).not.toContainText(/Encyclopedia|NHS|medically reviewed/i);
   await expect(lib).toContainText("Naming a source does not mean it endorses Solia Health.");
 });
