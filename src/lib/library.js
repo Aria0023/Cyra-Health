@@ -20,8 +20,7 @@
      tools        [{ tab, icon, tint, title, line, target, stages? }] stages: only offered in those
      learn        Learn explainer ids (lib/learn.js) that go with it
      products     Shop ids (lib/shop.js); the Shop's own data, link and hiding rules decide what shows
-     sources      [{ title, org, year, url }], or { ..., ogl: true } for adapted UK public sector information, which is
-                  credited with the licence sentence and never names the site it came from (lib/ogl.js has the rule)
+     sources      [{ title, org, year, url }], each with an https url (library.test.mjs)
      checked      the month the sources were last read
    A target is "log:<symptom id>", "practice:<practice id>", "patterns:<symptom id>", "report" or "open:<place id>" with
    a place from LIBRARY_PLACES; App.jsx opens the real screen for each and library.test.mjs checks that what it names

@@ -4526,5 +4526,7 @@ naming the licence link in the Privacy Policy) is resolved by removal for this c
 - **Links that leave, only on her tap:** a source (the publisher's page) and a product (the Shop's own link, with
   nothing added; where the Shop's tap count is on it sends the product id and nothing else, as on the Shop page). The site she opens sees an
   ordinary visit. Product cards here draw Solia's own artwork, never an image from the server.
+- **Changed 2026-12-30:** the licence link to nationalarchives.gov.uk is no longer in the app or on the website. Every
+  Library source is now a link to its publisher's page, so there is one outside site fewer and no new one.
 - **New sentence, literally true of the build:** "Read on this device; opening a topic sends nothing."
 - **Not verified:** no run on a real iPhone or Android phone.

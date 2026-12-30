@@ -98,7 +98,7 @@ export function sourcesPage(ctx, c) {
     body: `<section aria-labelledby="order">
 ${h2("order", "Where we look, in order")}
 <ol class="steps">
-${step("ACOG and UK public sector health information", "The American College of Obstetricians and Gynecologists, and public sector health information from the United Kingdom.")}
+${step("ACOG", "The American College of Obstetricians and Gynecologists.")}
 ${step("Systematic reviews", "Papers that gather and weigh the studies on one question. Some topics also name a guideline or a single study.")}
 ${step("US government health sources", "Such as the Office on Women's Health, the National Institutes of Health and MedlinePlus.")}
 ${step("Academic medical centers", "Hospitals and clinics that are part of a university.")}
@@ -121,7 +121,6 @@ ${h2("review", "What is not done yet")}
 <section class="src" aria-labelledby="credit">
 ${h2("credit", "How we credit sources")}
 <p>${c.t("Naming a source does not mean it endorses Solia Health.", "src/lib/library.js LIBRARY_COPY.foot")}</p>
-<p>${c.t(L.ogl.credit, "src/lib/ogl.js OGL_CREDIT")} <a href="${L.ogl.url}" rel="noopener noreferrer">${c.t(L.ogl.name, "src/lib/ogl.js OGL_NAME, OGL_URL")}</a></p>
 <p class="more"><a href="/library/">${c.t("See the whole Library", LABEL)}</a></p>
 </section>` }) });
 }
@@ -215,7 +214,7 @@ export function questionsPage(ctx, c) {
         [`<strong>It can.</strong> ${keep(AFFILIATE(d)[0])} That never changes what we show you. A product in the Shop is not medical advice or an endorsement of it as a treatment.`, `${AFFILIATE(d)[1]}; src/lib/shop.js SHOP_COPY.notAdvice`]] }]],
     ["library", "Health information", [
       { id: "q-sources", q: "Where does the health information come from?", src: TOPICS, body: [
-        ["<strong>From published medical sources.</strong> We look first to the American College of Obstetricians and Gynecologists and UK public sector health information, then to reviews of studies, US government health sources and academic medical centers. Every Library topic lists its sources and the month they were checked.", `${TOPICS}; src/components/Library.jsx; src/lib/library.test.mjs`],
+        ["<strong>From published medical sources.</strong> We look first to the American College of Obstetricians and Gynecologists, then to reviews of studies, US government health sources and academic medical centers. Every Library topic lists its sources and the month they were checked.", `${TOPICS}; src/components/Library.jsx; src/lib/library.test.mjs`],
         ["How we source our health content", "site/pages/plain.mjs sourcesPage", "/sources/"]] },
       { id: "q-reviewed", q: "Has a clinician checked the Library?", src: REVIEW, body: [
         ["<strong>Not yet.</strong> The topics are awaiting clinician review, and no clinician has signed them off. Please treat them as general information, and talk with your clinician about anything medical.", `${REVIEW}: every topic is "Awaiting clinician sign-off"; src/lib/library.js LIBRARY_COPY.foot`]] },

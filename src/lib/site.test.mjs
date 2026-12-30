@@ -37,7 +37,6 @@ import { DEFAULT_FEATURES } from "./features.js";
 import { FLOW_COPY } from "./privacyFlows.js";
 import { LIBRARY } from "./library/topics.js";
 import { LIBRARY_COPY } from "./library.js";
-import { OGL_URL } from "./ogl.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -338,9 +337,9 @@ test("no page, stylesheet or script references another origin, sets a cookie, or
     for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) assert.ok(/\ssrc="\//.test(m[1]) && !m[2].trim() || /type="application\/ld\+json"/.test(m[1]), `${rel}: an inline script`);
     assert.ok(!/<style\b|\sstyle="|\son[a-z]+="|javascript:/i.test(html), `${rel}: inline style, an event attribute or a javascript: link`);
     assert.ok(!/http-equiv="(set-cookie|refresh)"/i.test(html), `${rel}: a cookie or refresh meta`);
-    // a link that leaves the site is only ever a store page, set at build time, or a Library source and its licence
+    // a link that leaves the site is only ever a store page, set at build time, or a Library source
     const topic = LIBRARY.find((t) => rel === `library/${t.id}/index.html`);
-    const credited = topic ? [...topic.sources.map((x) => x.url), OGL_URL] : rel === "sources/index.html" ? [OGL_URL] : [];
+    const credited = topic ? topic.sources.map((x) => x.url) : [];
     for (const [tag, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g)) {
       const url = href.replace(/&amp;/g, "&");
       assert.ok(sameOrigin(url) || url.startsWith("#") || url.startsWith("mailto:") || credited.includes(url), `${rel}: <a href="${href}">`);
@@ -666,12 +665,16 @@ test("a topic page is the app's topic, whole: every part, every sign to act on, 
     for (const line of lines) assert.ok(text.includes(plain(line)), `${t.id}: "${line.slice(0, 60)}"`);
     assert.ok(!/<details|\shidden(?=[\s>])(?![^<]*Got it)/.test(html), `${t.id}: something is folded away`);
     assert.ok(html.indexOf('href="#clinician"') < html.indexOf('id="talk"'), `${t.id}: the way to "When to see a clinician" comes before the reading`);
-    // sources: public sector pages are credited by their licence and never linked or named; every other source is a link
-    for (const x of t.sources) assert.ok(x.ogl ? !x.url || !html.includes(x.url) : html.includes(`href="${x.url.replace(/&/g, "&amp;")}"`), `${t.id}: ${x.title}`);
+    // sources: every one is a link
+    for (const x of t.sources) assert.ok(html.includes(`href="${x.url.replace(/&/g, "&amp;")}"`), `${t.id}: ${x.title}`);
     assert.ok(!/\bNHS\b|nhs\.uk/i.test(html), `${t.id}: names the public sector site`);
     assert.ok(text.includes("This topic is awaiting clinician review."), t.id);
     assert.ok(!/\$\d/.test(text), `${t.id}: a price`);
   }
+});
+
+test("the retired UK licence credit is on no page (2026-12-30)", () => {
+  for (const { rel, html } of PAGES) assert.doesNotMatch(html, /Open Government|nationalarchives|public sector|nhs\.uk/i, rel);
 });
 
 test("no page says or implies that a clinician has reviewed the content", () => {

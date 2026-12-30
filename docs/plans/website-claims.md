@@ -4940,13 +4940,13 @@ section. Nothing else changes.
 
 ## /sources/
 
-47 claims, 29 labels.
+45 claims, 29 labels.
 
 | Words | Made true by |
 | --- | --- |
 | Where we look, in order | label |
-| ACOG and UK public sector health information | src/lib/library/topics.js (the sources on every topic) |
-| The American College of Obstetricians and Gynecologists, and public sector health information from the United Kingdom. | src/lib/library/topics.js (the sources on every topic) |
+| ACOG | src/lib/library/topics.js (the sources on every topic) |
+| The American College of Obstetricians and Gynecologists. | src/lib/library/topics.js (the sources on every topic) |
 | Systematic reviews | src/lib/library/topics.js (the sources on every topic) |
 | Papers that gather and weigh the studies on one question. Some topics also name a guideline or a single study. | src/lib/library/topics.js (the sources on every topic) |
 | US government health sources | src/lib/library/topics.js (the sources on every topic) |
@@ -4974,8 +4974,6 @@ section. Nothing else changes.
 | General information, not medical advice. For anything medical, talk with your clinician. | src/lib/library.js LIBRARY_COPY.foot; src/locales/en-ui.js splash.guidanceNeverADiagnosisFor |
 | How we credit sources | label |
 | Naming a source does not mean it endorses Solia Health. | src/lib/library.js LIBRARY_COPY.foot |
-| Contains public sector information licensed under the Open Government Licence v3.0. | src/lib/ogl.js OGL_CREDIT |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | See the whole Library | label |
 | How we source our health content | label |
 | Each Library topic ends with its sources and the month they were checked. | src/lib/library/topics.js (sources and checked on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
@@ -5183,7 +5181,7 @@ section. Nothing else changes.
 | It can. Some product links may be affiliate links: Solia Health may earn a commission. That never changes what we show you. A product in the Shop is not medical advice or an endorsement of it as a treatment. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5; src/lib/shop.js SHOP_COPY.notAdvice |
 | Health information | label |
 | Where does the health information come from? | src/lib/library/topics.js (the sources on every topic) |
-| From published medical sources. We look first to the American College of Obstetricians and Gynecologists and UK public sector health information, then to reviews of studies, US government health sources and academic medical centers. Every Library topic lists its sources and the month they were checked. | src/lib/library/topics.js (the sources on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
+| From published medical sources. We look first to the American College of Obstetricians and Gynecologists, then to reviews of studies, US government health sources and academic medical centers. Every Library topic lists its sources and the month they were checked. | src/lib/library/topics.js (the sources on every topic); src/components/Library.jsx; src/lib/library.test.mjs |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
 | Has a clinician checked the Library? | docs/CLINICIAN-REVIEW.md (Library) |
 | Not yet. The topics are awaiting clinician review, and no clinician has signed them off. Please treat them as general information, and talk with your clinician about anything medical. | docs/CLINICIAN-REVIEW.md (Library): every topic is "Awaiting clinician sign-off"; src/lib/library.js LIBRARY_COPY.foot |

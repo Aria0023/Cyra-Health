@@ -30,8 +30,8 @@ export const SIGNUP_HOME = { id: "home-signup", path: "/?site=1", h1: /Tracking 
 
 /** The pages in groups, so each test stays inside its time: [name, pages], in the list's order. */
 export const inGroups = (pages, size = 8) => Array.from({ length: Math.ceil(pages.length / size) }, (_, i) => [`pages ${i * size + 1} to ${Math.min(pages.length, (i + 1) * size)} of ${pages.length}`, pages.slice(i * size, (i + 1) * size)]);
-/** Where a page may link outside the site: the Library's credited sources and the Open Government Licence. */
-export const CREDITED = new Set([...LIBRARY.flatMap((t) => t.sources.filter((x) => !x.ogl).map((x) => x.url)), "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"]);
+/** Where a page may link outside the site: the Library's credited sources. */
+export const CREDITED = new Set(LIBRARY.flatMap((t) => t.sources.map((x) => x.url)));
 
 export const WIDTHS = [320, 390, 1280];
 export const SCHEMES = ["light", "dark"];

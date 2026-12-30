@@ -820,7 +820,8 @@ its source and "About this note" are kept inside the new card). Pregnancy only; 
 - **Credit for the sizes.** A visible line under the size: "Length: Office on Women's Health (U.S. Department of Health
   and Human Services), “Stages of pregnancy”." ("Length and weight: ..." on week 41); "About this note" says when the
   page was read, what Solia added and that the office has not reviewed or endorsed the app, and links the page. The
-  Open Government Licence sentence is no longer on this card; it stays in `lib/ogl.js` for the Library's UK sources.
+  Open Government Licence sentence is no longer on this card, and since 2026-12-30 it is retired everywhere:
+  no Library source needs it, so `lib/ogl.js` is deleted and every source is a plain https link.
 - **"Often offered around now"** is read from `PRENATAL` (the care roadmap, §7), never written twice.
 - **The drawing** (`WeekArt`) is an abstract soft form inside a ring, inline SVG in the style's `--primary` and
   `--accent`: the ring's arc is the share of 40 weeks, the form grows by the same small step every week
