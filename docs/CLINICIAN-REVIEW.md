@@ -1843,6 +1843,239 @@ Every other sentence of the setting:
 - They start again after you log a new period.
 - No predictions for now. They start again after you log a new period. Earlier periods aren't used.
 
+## Library: pregnancy and trying-to-conceive sources (2026-12-30)
+The five Pregnancy topics and the five Trying to conceive topics (src/lib/library/preg.js, src/lib/library/ttc.js) no longer
+rest on any UK health service page. Every sentence that cited one was checked again on 30 December 2026 against US
+government pages, or against the ACOG pages and papers named below, then kept, reworded or removed. Source numbers in the ten
+sections were redone in order of first use. **None of this has been reviewed by a clinician yet.**
+
+"Behm and colleagues" is a paper by authors at the Centers for Disease Control and Prevention. Its Table 1 lists the urgent
+maternal warning signs, which were written by an outside council, so the facts are cited and the words are ours.
+
+### Please check these first
+1. **library.your-babys-movements, 24 weeks.** "You are 24 weeks and have not felt your baby move yet. Call today." is kept as
+   a safety line. The source given says only to speak up when something seems unusual. No US government page read names a week.
+2. **library.your-babys-movements, near labor.** "Movements should not fade as labor gets near, or during labor." The paper
+   (read as an excerpt) covers late pregnancy. Nothing read covers labor itself. One US government page says movements get
+   less forceful near the end.
+3. **"Call now, even at night"** and "Call even in the middle of the night". The sources say to get care right away. The time
+   of day is our wording. "Call again if it happens again" is also kept without a source that says it.
+4. **Counting movements.** One US government page tells everyone to track movement from 28 weeks and to call below 10 in two
+   hours. The CDC paper says no number is normal and a change is what matters. We say both, and that a change comes first.
+   The old line "You do not have to count unless your care team asks you to" was removed because it went against the first page.
+5. **Home heartbeat monitors.** The advice not to use one rests on one paper, read as an excerpt, that says home devices
+   cannot replace a clinician's check. That a normal count cannot prove a baby is well is a caution kept without a direct source.
+6. **library.sleep-in-pregnancy, which side.** We say left or right is fine from 28 weeks, from pooled studies. One US
+   government page suggests the left side. No US government page read gives the 28-week advice.
+7. **library.sleep-in-pregnancy, itching.** The liver-condition source supports severe itch and itchy palms and soles. It does
+   not say the itch is worse at night. The line is kept as it was.
+8. **library.back-pain-in-pregnancy, "Call 911" lines.** Numbness, weakness, and loss of bladder or bowel control rest on a
+   government page about spinal cord injury and on one review read as an abstract. Please confirm the list and "Call 911".
+9. **library.help-getting-pregnant, fertility treatment warnings.** Belly swelling, trouble breathing and passing less urine
+   are in the paper cited. "Very thirsty" and swelling "anywhere else" are kept from before without a direct source.
+10. **library.morning-sickness, time limits.** "Not passed urine in 8 hours" became "not been able to drink for 8 hours or eat
+    for 24 hours", from the CDC paper. "Very little urine or none" is still its own "Right away" line.
+11. **library.wait-before-pregnancy-test.** With no known due date, the test day moved from 21 days after sex to four weeks
+    after sex, or 36 days after the last period started.
+12. **Every pregnancy "Right away" list, two lines.** "Pain in the tip of your shoulder" is now "shoulder pain", and "just
+    below your ribs" is now "high in your belly or under your ribs", because that is what the sources say. Is plain
+    "shoulder pain" too broad?
+
+### What changed, topic by topic
+
+#### library.morning-sickness
+UK pages removed: Vomiting and morning sickness; Severe vomiting in pregnancy; Medicines in pregnancy; Pregnancy symptoms you need to get help for; Stomach pain in pregnancy; Pre-eclampsia; DVT (deep vein thrombosis); Your baby's movements.
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [3] Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, What are some common signs of pregnancy?, reviewed January 2017. https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo/signs
+- [5] Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- [6] Matthews and colleagues, Cochrane Database of Systematic Reviews, Interventions for nausea and vomiting in early pregnancy, 2015. https://pubmed.ncbi.nlm.nih.gov/26348534/ (summary only)
+- [7] MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
+- [8] Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+- [12] MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- [13] MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- [14] MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
+- [15] Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
+Sentences changed:
+- Old: It usually starts before week 9. Many people feel better by about week 14, and most by week 16 to 20. For a few, it lasts longer or never fully lifts until birth.
+  New: It usually starts before week 9, and for most people it has gone by about week 14. For some it goes on for weeks or months longer. For a few, it lasts until the birth.
+- Old: Changing hormones are thought to play a part. It is more likely if you are carrying twins, had it badly before, get motion sick, or have migraines. It does not mean your baby is sick.
+  New: Changing hormones are thought to play a part. A severe form is more likely if you are carrying more than one baby, had it in an earlier pregnancy, get motion sick, or have migraines. It does not mean your baby is sick.
+- Old: Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care. It is not caused by anything you did.
+  New: Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care.
+- Old: An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. Cold food may be easier if the smell of cooking bothers you.
+  New: An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. If cooking smells bother you, run a fan while you cook.
+- Old: Being tired can make nausea worse, so rest when you can. Stay away from smells that set it off, and let someone else take out the trash.
+  New: Stay away from smells that set it off, and let someone else take out the trash. Rest when you can too. Early pregnancy is tiring.
+- Old: Some people press on the inner wrist or wear a wristband made for nausea. There is some evidence that it eases symptoms.
+  New: Some people press on the inner wrist or wear a wristband made for nausea. A 2015 review found some evidence that this helps, but not much of it.
+- Old: You have not passed urine in 8 hours, your urine is very dark, or you have kept no food down for 24 hours.
+  New: You have not been able to drink for 8 hours or eat for 24 hours, or your urine is very dark.
+- Old: You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder.
+  New: You have belly pain that is severe, constant, or does not go away, or you have shoulder pain.
+- Old: Your face, hands, or feet swell suddenly, or you have pain just below your ribs.
+  New: Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs.
+
+#### library.tiredness-in-pregnancy
+UK pages removed: Tiredness and sleep problems in pregnancy; Iron deficiency anaemia; Medicines in pregnancy; Severe vomiting in pregnancy; Pregnancy symptoms you need to get help for; Vomiting and morning sickness; Stomach pain in pregnancy; Pre-eclampsia; DVT (deep vein thrombosis); Your baby's movements.
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [2] Office on Women's Health, U.S. Department of Health and Human Services, Stages of pregnancy, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy
+- [3] Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, What are some common signs of pregnancy?, reviewed January 2017. https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo/signs
+- [4] Office on Women's Health, U.S. Department of Health and Human Services, Iron-deficiency anemia, updated December 2026. https://womenshealth.gov/a-z-topics/iron-deficiency-anemia
+- [7] Office on Women's Health, U.S. Department of Health and Human Services, Staying healthy and safe, updated December 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe
+- [11] Office on Women's Health, U.S. Department of Health and Human Services, Insomnia, updated December 2026. https://womenshealth.gov/a-z-topics/insomnia
+- [12] Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+- [13] MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
+- [15] Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- [16] MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- [18] MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- [20] MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
+- [21] Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
+Sentences changed:
+- Old: Many people feel tired in pregnancy, and some feel worn out. It is most common in the first 12 weeks.
+  New: Many people feel tired in pregnancy, and some feel worn out. It is very common in the first trimester.
+- Old: Energy often comes back in the middle months. Later on, tiredness can return as your body carries more weight. Broken sleep adds to it.
+  New: Energy often comes back in the middle months. Later on, tiredness can return as you get bigger and sleep gets harder. A busy baby, bathroom trips, and leg cramps can all break up the night.
+- Old: Tiredness by itself will not harm you or your baby. Still, it can make daily life hard, above all before you have shared your news.
+  New: Being worn out early in pregnancy is normal, and it is a good reason to rest more. It can still make daily life hard, so go easy on yourself.
+- Old: Feeling very tired is common, most of all in the first 12 weeks.
+  New: Feeling very tired is common, most of all in the first trimester.
+- Old: Sit with your feet up for part of the day. Say yes when family, friends, or coworkers offer a hand.
+  New: Rest when your body asks for it, even for a short while. Say yes when family, friends, or coworkers offer a hand.
+- Old: You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder.
+  New: You have belly pain that is severe, constant, or does not go away, or you have shoulder pain.
+- Old: Your face, hands, or feet swell suddenly, or you have pain just below your ribs.
+  New: Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs.
+
+#### library.sleep-in-pregnancy
+UK pages removed: Tiredness and sleep problems in pregnancy; Preventing stillbirth; Medicines in pregnancy; Pregnancy symptoms you need to get help for; Itching in pregnancy; Your baby's movements; Stomach pain in pregnancy; Pre-eclampsia; Vomiting and morning sickness; DVT (deep vein thrombosis).
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [3] Silver, EClinicalMedicine, Maternal Going to Sleep Position and Late Stillbirth: Time to Act but With Care, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6543170/
+- [5] Office on Women's Health, U.S. Department of Health and Human Services, Staying healthy and safe, updated December 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe
+- [6] MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
+- [7] Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+- [9] Office on Women's Health, U.S. Department of Health and Human Services, Insomnia, updated December 2026. https://womenshealth.gov/a-z-topics/insomnia
+- [12] MedlinePlus, U.S. National Library of Medicine, Intrahepatic cholestasis of pregnancy, updated April 2024. https://medlineplus.gov/genetics/condition/intrahepatic-cholestasis-of-pregnancy/
+- [13] Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- [14] Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
+- [15] MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- [17] MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- [20] MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
+Sentences changed:
+- Old: Vivid or upsetting dreams are common. A dream about your baby or the birth does not mean it will come true.
+  New: (removed)
+- Old: Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. Turn onto your side and go back to sleep.
+  New: Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. The studies are about how you fall asleep, not how you wake. Turn onto your side and go back to sleep.
+- Old: Slow breathing or another way to relax before bed may ease worry. Talking about dreams that upset you can help too.
+  New: Slow breathing, quiet music, or another way to relax before bed may help you settle.
+- Old: You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder.
+  New: You have belly pain that is severe, constant, or does not go away, or you have shoulder pain.
+- Old: Your face, hands, or feet swell suddenly, or you have pain just below your ribs.
+  New: Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs.
+
+#### library.back-pain-in-pregnancy
+UK pages removed: Back pain in pregnancy; Pelvic pain in pregnancy; Medicines in pregnancy; Back pain; Stomach pain in pregnancy; Pregnancy symptoms you need to get help for; Pre-eclampsia; Vomiting and morning sickness; DVT (deep vein thrombosis); Your baby's movements.
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [2] Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- [6] MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
+- [7] Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+- [8] Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- [9] Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, What are the symptoms of SCI?, reviewed January 2022. https://www.nichd.nih.gov/health/topics/spinalinjury/conditioninfo/symptoms
+- [10] Review, Journal of the American Academy of Orthopaedic Surgeons, Cauda equina syndrome, 2008. https://pubmed.ncbi.nlm.nih.gov/18664636/ (summary only)
+- [11] MedlinePlus, U.S. National Library of Medicine, Spinal Cord Injuries, updated January 2026. https://medlineplus.gov/spinalcordinjuries.html
+- [12] MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- [15] MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- [16] MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
+- [17] Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
+Sentences changed:
+- Old: Back pain is one of the most common aches of pregnancy. It can start early and often gets worse in the later months.
+  New: Back pain is one of the most common aches of pregnancy, above all in the later months.
+- Old: Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this as pain low in the back, over the pubic bone, or down the thighs.
+  New: Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this low in the back, near the pubic bone, in the groin, or in the thighs.
+- Old: Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. To lift, bend your knees and keep your back straight, and leave heavy things for someone else.
+  New: Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. If you must lift something, squat, bend your knees, and keep your back straight.
+- Old: Pain makes it hard to walk, climb stairs, or turn over in bed.
+  New: Pain does not get better, or makes it hard to move around or sleep.
+- Old: Pain is getting you down or keeping you from your usual day.
+  New: Pain is wearing you down or keeping you from your usual day.
+- Old: You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder.
+  New: You have belly pain that is severe, constant, or does not go away, or you have shoulder pain.
+- Old: Your face, hands, or feet swell suddenly, or you have pain just below your ribs.
+  New: Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs.
+
+#### library.your-babys-movements
+UK pages removed: Your baby's movements; Preventing stillbirth; Pregnancy symptoms you need to get help for; Stomach pain in pregnancy; Pre-eclampsia; Vomiting and morning sickness; DVT (deep vein thrombosis).
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [1] Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, About Pregnancy, reviewed May 2024. https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo
+- [2] Office on Women's Health, U.S. Department of Health and Human Services, Stages of pregnancy, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy
+- [3] MedlinePlus, U.S. National Library of Medicine, Stillbirth, updated July 2025. https://medlineplus.gov/stillbirth.html
+- [4] Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- [7] Piron-Dumitrascu and colleagues, Journal of Medicine and Life, Non-invasive monitoring solutions in the second trimester of pregnancy, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12467439/ (summary only)
+- [9] Thompson and colleagues, BMC Medicine, A better understanding of the association between maternal perception of foetal movements and late stillbirth, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8591897/ (summary only)
+- [11] MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- [13] Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- [15] MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- [16] MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
+Sentences changed:
+- Old: Most people first feel movement between 16 and 24 weeks. In a first pregnancy it may be after 20 weeks. If you have felt nothing by 24 weeks, tell your midwife or clinician.
+  New: Many people start to feel movement at about 20 weeks. In a first pregnancy it can be harder to notice. If you have felt nothing by 24 weeks, tell your midwife or clinician.
+- Old: Early movements can feel like a flutter or a swirl. Later you may feel kicks, rolls, and jerks.
+  New: Early movements can feel like a light flutter. Later you may feel kicks, stretches, and wiggles.
+- Old: A baby who is not well may move less. Calling early means you and your baby can be checked and treated sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night.
+  New: Moving less can be a sign that a baby needs care. Calling early means you and your baby can be checked sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night.
+- Old: Babies should keep moving right up to labor and during it.
+  New: Movements should not fade as labor gets near, or during labor.
+- Old: Notice how your baby usually moves from day to day. You do not have to count unless your care team asks you to.
+  New: Notice how your baby usually moves from day to day, above all from 28 weeks. Counting is one way to keep track, so ask your care team if they want you to count.
+- Old: You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder.
+  New: You have belly pain that is severe, constant, or does not go away, or you have shoulder pain.
+- Old: Your face, hands, or feet swell suddenly, or you have pain just below your ribs.
+  New: Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs.
+
+#### library.fertile-window
+UK pages removed: Periods and fertility in the menstrual cycle.
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [1] Office on Women's Health, U.S. Department of Health and Human Services, Your menstrual cycle, updated 2026. https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle
+- [4] Office on Women's Health, U.S. Department of Health and Human Services, Trying to conceive, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive
+- [5] Office on Women's Health, U.S. Department of Health and Human Services, Ovulation calculator, updated 2021. https://womenshealth.gov/ovulation-calculator
+Sentences changed: none. Every line was supported as it stood.
+
+#### library.using-ovulation-tests
+UK pages removed: Periods and fertility in the menstrual cycle; Trying to get pregnant.
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [7] Office on Women's Health, U.S. Department of Health and Human Services, Trying to conceive, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive
+- [9] MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
+Sentences changed: none. Every line was supported as it stood.
+
+#### library.before-you-start-trying
+UK pages removed: Trying to get pregnant.
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [7] Office on Women's Health, U.S. Department of Health and Human Services, Preconception health, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/preconception-health
+Sentences changed: none. Every line was supported as it stood.
+
+#### library.wait-before-pregnancy-test
+UK pages removed: Periods and fertility in the menstrual cycle; Doing a pregnancy test; Trying to get pregnant.
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [1] Office on Women's Health, U.S. Department of Health and Human Services, Trying to conceive, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive
+- [2] Office on Women's Health, U.S. Department of Health and Human Services, Your menstrual cycle, updated 2026. https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle
+- [5] Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy tests, updated 2026. https://womenshealth.gov/a-z-topics/pregnancy-tests
+- [11] Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+Sentences changed:
+- Old: After ovulation, it takes about 10 to 16 days for a period to come. Waiting to find out can stir up a lot of feelings.
+  New: After ovulation, a period often comes about two weeks later, though it can be sooner or later than that. Waiting to find out can stir up a lot of feelings.
+- Old: Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test at least 21 days after you last had sex without protection.
+  New: Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test four weeks after you last had sex without protection, or 36 days after your last period started.
+
+#### library.help-getting-pregnant
+UK pages removed: Trying to get pregnant; Infertility; IVF.
+Sources added (all opened 30 December 2026 unless marked as a summary):
+- [6] Office on Women's Health, U.S. Department of Health and Human Services, Trying to conceive, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive
+- [10] Rosenberg and colleagues, CMAJ, Ovarian hyperstimulation syndrome, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11383550/
+- [11] MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- [14] MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+Sentences changed:
+- Old: You are having fertility treatment and have low belly pain on one side, swelling anywhere in your body, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly.
+  New: You are having fertility treatment and have low belly pain on one side, new swelling in your belly, your legs, or anywhere else, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly, or of a blood clot.
+
 ## Library (2026-12-24; topics in src/lib/library/, rules in src/lib/library.js, components/Library.jsx, spec §3.5r)
 Topic pages in You → Help & about → Library: Talk, Points, What helps, Tools, Products, "When to see a clinician" and a
 sources list. General education only: no diagnosis, no dose, no target for her. **None of it has been reviewed by a
@@ -2170,16 +2403,18 @@ When to see a clinician (the line "Sudden or extremely painful headache? See whe
 
 ### library.fertile-window (“Your fertile window”) — Trying to conceive only
 Sources (last read December 2026):
-- **[1]** — NHS (UK), Periods and fertility in the menstrual cycle, reviewed 2023. https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Your menstrual cycle, updated 2026. https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle
 - **[2]** — American College of Obstetricians and Gynecologists, Fertility Awareness-Based Methods of Family Planning, updated 2019, reviewed 2026. https://www.acog.org/womens-health/faqs/fertility-awareness-based-methods-of-family-planning
 - **[3]** — American College of Obstetricians and Gynecologists, Trying to Get Pregnant? Here's When to Have Sex., updated 2023, reviewed 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/trying-to-get-pregnant-heres-when-to-have-sex
-- **[4]** — Gibbons and colleagues, Cochrane Database of Systematic Reviews, Timed intercourse for couples trying to conceive, 2023. https://pubmed.ncbi.nlm.nih.gov/37709293/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[5]** — American College of Obstetricians and Gynecologists, Evaluating Infertility, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/evaluating-infertility
-- **[6]** — Office on Women's Health, U.S. Department of Health and Human Services, Infertility, updated 2026. https://womenshealth.gov/a-z-topics/infertility
-- **[7]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
-- **[8]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Trying to conceive, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Ovulation calculator, updated 2021. https://womenshealth.gov/ovulation-calculator
+- **[6]** — Gibbons and colleagues, Cochrane Database of Systematic Reviews, Timed intercourse for couples trying to conceive, 2023. https://pubmed.ncbi.nlm.nih.gov/37709293/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[7]** — American College of Obstetricians and Gynecologists, Evaluating Infertility, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/evaluating-infertility
+- **[8]** — Office on Women's Health, U.S. Department of Health and Human Services, Infertility, updated 2026. https://womenshealth.gov/a-z-topics/infertility
+- **[9]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[10]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
 
-**Read as a summary only:** [4].
+**Read as a summary only:** [6].
 
 Summary
 - Which days matter most, why they move, and why any date is an estimate.
@@ -2187,28 +2422,28 @@ Summary
 Talk
 - Pregnancy can only start around the time an ovary releases an egg. This is called ovulation. Sperm can live in the body for several days, but an egg lasts only about a day. So the days before ovulation matter most. [1, 2, 3]
 - Specialists count about six fertile days in a cycle. They begin about five days before ovulation and end around the day it happens, or up to a day after. [2, 3]
-- Ovulation often comes about two weeks before your next period starts. It does not always fall on day 14. If your cycles run shorter or longer than 28 days, your fertile days shift too. [1, 2]
-- It is hard to know the exact day, even with careful tracking. Any window you see on a calendar is an estimate, and it is not contraception. Many healthy couples need several months, so a cycle without a pregnancy does not mean you missed your chance or did something wrong. [1, 3]
+- Ovulation often comes about two weeks before your next period starts. It does not always fall on day 14. If your cycles run shorter or longer than 28 days, your fertile days shift too. [1, 2, 4]
+- It is hard to know the exact day, even with careful tracking. Any window you see on a calendar is an estimate, and it is not contraception. Many healthy couples need several months, so a cycle without a pregnancy does not mean you missed your chance or did something wrong. [3, 5]
 
 Points
 - The best days are the ones just before ovulation, not after it. [2, 3]
-- Counting back from your next period tells you more than counting to day 14. [1, 2]
+- Counting back from your next period tells you more than counting to day 14. [2, 4]
 - Clear, slippery, stretchy mucus is a sign that ovulation may be near. [2, 3]
 - A rise in resting temperature shows up once ovulation has already happened. [2]
-- An estimate can help you plan, but it cannot rule a day in or out. [1, 3]
+- An estimate can help you plan, but it cannot rule a day in or out. [3, 5]
 
 What helps
 - Sex every day or every other day in the window. Label: Not rated yet. This is what specialists suggest for the fertile days. You do not need to find one perfect day. If a schedule adds pressure, a looser plan is fine. [2, 3]
-- Watching cervical mucus. Label: Limited evidence. Look for mucus that turns thin and slippery. Specialists find this one of the more useful signs to check at home, but trials are too few to show that it leads to more births. Some medicines, breastfeeding, and vaginal products can change how it looks. [2, 3, 4]
-- Taking your resting temperature. Label: Not rated yet. Take it each morning before you get up. It can show a pattern over a few cycles, but it is not a good guide by itself. A fever can throw it off. [2, 5]
-- Adding an ovulation test. Label: Some evidence. A urine test can give a day or two of notice. A 2023 review found that timing sex with these tests probably raises the chance of pregnancy, mostly in people under 40 who had been trying for less than a year. Several of the studies were paid for by test makers. [4, 5]
+- Watching cervical mucus. Label: Limited evidence. Look for mucus that turns thin and slippery. Specialists find this one of the more useful signs to check at home, but trials are too few to show that it leads to more births. Some medicines, breastfeeding, and vaginal products can change how it looks. [2, 3, 6]
+- Taking your resting temperature. Label: Not rated yet. Take it each morning before you get up. It can show a pattern over a few cycles, but it is not a good guide by itself. A fever can throw it off. [2, 7]
+- Adding an ovulation test. Label: Some evidence. A urine test can give a day or two of notice. A 2023 review found that timing sex with these tests probably raises the chance of pregnancy, mostly in people under 40 who had been trying for less than a year. Several of the studies were paid for by test makers. [6, 7]
 
 When to see a clinician (the line "Sudden, severe belly pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You are under 35 and have been trying for a year. [3, 5]
-- You are 35 or older and have been trying for six months. At 40 or older, talk with a clinician now. [3, 5]
-- Your periods are very irregular or have stopped. [3, 6]
+- You are under 35 and have been trying for a year. [3, 7]
+- You are 35 or older and have been trying for six months. At 40 or older, talk with a clinician now. [3, 7]
+- Your periods are very irregular or have stopped. [3, 8]
 - You have endometriosis, polycystic ovary syndrome (PCOS), or past pelvic surgery. [3]
-- Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [7, 8]
+- Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [9, 10]
 
 - Status: Awaiting clinician sign-off
 
@@ -2220,9 +2455,9 @@ Sources (last read December 2026):
 - **[4]** — Su and colleagues, Bioengineering & Translational Medicine, Detection of ovulation, a review of currently available methods, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5689497/ **Summary only:** read as an abstract or search excerpt, not in full.
 - **[5]** — American College of Obstetricians and Gynecologists, Trying to Get Pregnant? Here's When to Have Sex., updated 2023, reviewed 2025. https://www.acog.org/womens-health/experts-and-stories/the-latest/trying-to-get-pregnant-heres-when-to-have-sex
 - **[6]** — American College of Obstetricians and Gynecologists, Fertility Awareness-Based Methods of Family Planning, updated 2019, reviewed 2026. https://www.acog.org/womens-health/faqs/fertility-awareness-based-methods-of-family-planning
-- **[7]** — NHS (UK), Periods and fertility in the menstrual cycle, reviewed 2023. https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — Office on Women's Health, U.S. Department of Health and Human Services, Trying to conceive, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive
 - **[8]** — American College of Obstetricians and Gynecologists, Good Health Before Pregnancy: Prepregnancy Care, updated 2020, reviewed 2025. https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care
-- **[9]** — NHS (UK), Trying to get pregnant, reviewed 2026. https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[9]** — MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
 - **[10]** — Office on Women's Health, U.S. Department of Health and Human Services, Infertility, updated 2026. https://womenshealth.gov/a-z-topics/infertility
 - **[11]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
 - **[12]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
@@ -2269,7 +2504,7 @@ Sources (last read December 2026):
 - **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Infertility, updated 2026. https://womenshealth.gov/a-z-topics/infertility
 - **[5]** — US Preventive Services Task Force, JAMA, Folic Acid Supplementation to Prevent Neural Tube Defects: Reaffirmation Recommendation Statement, 2023. https://pubmed.ncbi.nlm.nih.gov/37526713/ **Summary only:** read as an abstract or search excerpt, not in full.
 - **[6]** — American College of Obstetricians and Gynecologists, Evaluating Infertility, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/evaluating-infertility
-- **[7]** — NHS (UK), Trying to get pregnant, reviewed 2026. https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[7]** — Office on Women's Health, U.S. Department of Health and Human Services, Preconception health, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/preconception-health
 - **[8]** — American College of Obstetricians and Gynecologists, Repeated Miscarriages, updated 2023, reviewed 2026. https://www.acog.org/womens-health/faqs/repeated-miscarriages
 - **[9]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
 - **[10]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
@@ -2314,52 +2549,53 @@ When to see a clinician (the line "Severe pain, or thoughts of suicide? See when
 
 ### library.wait-before-pregnancy-test (“The wait before a pregnancy test”) — Trying to conceive only
 Sources (last read December 2026):
-- **[1]** — NHS (UK), Periods and fertility in the menstrual cycle, reviewed 2023. https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Knowing if you are pregnant, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/knowing-if-you-are-pregnant
-- **[3]** — MedlinePlus, U.S. National Library of Medicine, Pregnancy Test, updated 2025. https://medlineplus.gov/lab-tests/pregnancy-test/
-- **[4]** — NHS (UK), Doing a pregnancy test, reviewed 2022. https://www.nhs.uk/pregnancy/trying-for-a-baby/doing-a-pregnancy-test/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[5]** — American College of Obstetricians and Gynecologists, Premenstrual Syndrome (PMS), updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/premenstrual-syndrome
-- **[6]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
-- **[7]** — Systematic review and meta-analysis, listed in PubMed, The efficacy of psychological interventions for infertile women, 2025. https://pubmed.ncbi.nlm.nih.gov/41121216/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[8]** — Randomized controlled trial, listed in PubMed, Smartphone-supported Positive Adjustment Coping Intervention (PACI) for couples undergoing fertility treatment, 2025. https://pubmed.ncbi.nlm.nih.gov/41359611/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[9]** — American College of Obstetricians and Gynecologists, Good Health Before Pregnancy: Prepregnancy Care, updated 2020, reviewed 2025. https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care
-- **[10]** — NHS (UK), Trying to get pregnant, reviewed 2026. https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[11]** — American College of Obstetricians and Gynecologists, Early Pregnancy Loss, updated 2024, reviewed 2025. https://www.acog.org/womens-health/faqs/early-pregnancy-loss
-- **[12]** — National Institute of Mental Health, Caring for Your Mental Health, reviewed 2026. https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health
-- **[13]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
+- **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Trying to conceive, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Your menstrual cycle, updated 2026. https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle
+- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Knowing if you are pregnant, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/knowing-if-you-are-pregnant
+- **[4]** — MedlinePlus, U.S. National Library of Medicine, Pregnancy Test, updated 2025. https://medlineplus.gov/lab-tests/pregnancy-test/
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy tests, updated 2026. https://womenshealth.gov/a-z-topics/pregnancy-tests
+- **[6]** — American College of Obstetricians and Gynecologists, Premenstrual Syndrome (PMS), updated 2021, reviewed 2025. https://www.acog.org/womens-health/faqs/premenstrual-syndrome
+- **[7]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
+- **[8]** — Systematic review and meta-analysis, listed in PubMed, The efficacy of psychological interventions for infertile women, 2025. https://pubmed.ncbi.nlm.nih.gov/41121216/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — Randomized controlled trial, listed in PubMed, Smartphone-supported Positive Adjustment Coping Intervention (PACI) for couples undergoing fertility treatment, 2025. https://pubmed.ncbi.nlm.nih.gov/41359611/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — American College of Obstetricians and Gynecologists, Good Health Before Pregnancy: Prepregnancy Care, updated 2020, reviewed 2025. https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care
+- **[11]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+- **[12]** — American College of Obstetricians and Gynecologists, Early Pregnancy Loss, updated 2024, reviewed 2025. https://www.acog.org/womens-health/faqs/early-pregnancy-loss
+- **[13]** — National Institute of Mental Health, Caring for Your Mental Health, reviewed 2026. https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health
+- **[14]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
 
-**Read as a summary only:** [7], [8].
+**Read as a summary only:** [8], [9].
 
 Summary
 - When a test can give a clear answer, and how to look after yourself until then.
 
 Talk
-- After ovulation, it takes about 10 to 16 days for a period to come. Waiting to find out can stir up a lot of feelings. [1, 2]
-- Home tests look for a hormone called hCG. Your body starts to make it after a fertilized egg attaches to the uterus, and the level climbs day by day. Test too soon and there may not be enough to find, even if you are pregnant. [2, 3]
-- Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test at least 21 days after you last had sex without protection. [2, 3, 4]
-- Symptoms cannot settle the question. Sore breasts and bloating can come before a period, and they can also come early in pregnancy. Light spotting can happen in early pregnancy too, but it is not proof either way. [3, 5, 6]
+- After ovulation, a period often comes about two weeks later, though it can be sooner or later than that. Waiting to find out can stir up a lot of feelings. [1, 2]
+- Home tests look for a hormone called hCG. Your body starts to make it after a fertilized egg attaches to the uterus, and the level climbs day by day. Test too soon and there may not be enough to find, even if you are pregnant. [3, 4]
+- Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test four weeks after you last had sex without protection, or 36 days after your last period started. [3, 4, 5]
+- Symptoms cannot settle the question. Sore breasts and bloating can come before a period, and they can also come early in pregnancy. Light spotting can happen in early pregnancy too, but it is not proof either way. [4, 6, 7]
 
 Points
-- A positive home test is usually right. [2, 4]
-- A negative test is less certain, above all when it is taken early. [2, 4]
-- Feeling different, or feeling nothing, does not tell you the result. [3, 5]
-- Fertility medicines can affect a test, so ask your clinic when to test. [3]
-- If the test is negative, it is not because of something you did while you waited. [2, 3]
+- A positive home test is usually right. [3]
+- A negative test is less certain, above all when it is taken early. [3, 5]
+- Feeling different, or feeling nothing, does not tell you the result. [4, 6]
+- Fertility medicines can affect a test, so ask your clinic when to test. [4]
+- If the test is negative, it is not because of something you did while you waited. [3, 4]
 
 What helps
-- Choosing a test day ahead of time. Label: Not rated yet. The day your period is due is a sensible earliest date, and a week later is clearer. If you test before then, plan to test again. [2, 3, 4]
-- Following the test steps. Label: Not rated yet. Check the date on the box, use a timer, and look for the control line that shows the test worked. First morning urine often has more hCG. Avoid drinking a lot right before you test. [3]
-- Support for worry. Label: Limited evidence. Talking therapies eased anxiety in studies of people with infertility, but results were mixed overall. One small program of phone messages gave people in fertility treatment some distraction and relief while they waited. It did not clearly lower their anxiety. [7, 8]
-- Asking about medicines. Label: Ask a clinician. Keep taking what you are prescribed unless a clinician tells you to change it. Before you take something new, ask if it is fine when you might be pregnant. [9, 10]
+- Choosing a test day ahead of time. Label: Not rated yet. The day your period is due is a sensible earliest date, and a week later is clearer. If you test before then, plan to test again. [3, 4, 5]
+- Following the test steps. Label: Not rated yet. Check the date on the box, use a timer, and look for the control line that shows the test worked. First morning urine often has more hCG. Avoid drinking a lot right before you test. [4]
+- Support for worry. Label: Limited evidence. Talking therapies eased anxiety in studies of people with infertility, but results were mixed overall. One small program of phone messages gave people in fertility treatment some distraction and relief while they waited. It did not clearly lower their anxiety. [8, 9]
+- Asking about medicines. Label: Ask a clinician. Keep taking what you are prescribed unless a clinician tells you to change it. Before you take something new, ask if it is fine when you might be pregnant. [10, 11]
 
 When to see a clinician (the line "Severe pain or heavy bleeding? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- Your test is positive. Early care matters, and a clinician can confirm the result. [2, 3]
-- You have had two negative tests, and your period has not come or you still think you are pregnant. [3, 4]
-- You have light bleeding after a positive test. Call a clinician, even though it is often not serious. [6, 11]
-- Distress has lasted two weeks or more, or makes daily life hard. [12]
-- Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [6, 13]
-- Right away: You have heavy bleeding, or bleeding with cramps or pain, after a positive test. [6, 11]
-- Right away: You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. [12]
+- Your test is positive. Early care matters, and a clinician can confirm the result. [3, 4]
+- You have had two negative tests, and your period has not come or you still think you are pregnant. [3, 4, 5]
+- You have light bleeding after a positive test. Call a clinician, even though it is often not serious. [7, 12]
+- Distress has lasted two weeks or more, or makes daily life hard. [13]
+- Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [7, 14]
+- Right away: You have heavy bleeding, or bleeding with cramps or pain, after a positive test. [7, 12]
+- Right away: You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. [13]
 
 - Status: Awaiting clinician sign-off
 
@@ -2370,17 +2606,18 @@ Sources (last read December 2026):
 - **[3]** — American College of Obstetricians and Gynecologists, Evaluating Infertility, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/evaluating-infertility
 - **[4]** — MedlinePlus, U.S. National Library of Medicine, Infertility (health topic), updated 2026. https://medlineplus.gov/infertility.html
 - **[5]** — American College of Obstetricians and Gynecologists, Treating Infertility, published 2019, reviewed 2024. https://www.acog.org/womens-health/faqs/treating-infertility
-- **[6]** — NHS (UK), Trying to get pregnant, reviewed 2026. https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[6]** — Office on Women's Health, U.S. Department of Health and Human Services, Trying to conceive, updated 2025. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive
 - **[7]** — American College of Obstetricians and Gynecologists, Good Health Before Pregnancy: Prepregnancy Care, updated 2020, reviewed 2025. https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care
-- **[8]** — NHS (UK), Infertility, reviewed 2023. https://www.nhs.uk/conditions/infertility/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[9]** — Systematic review and meta-analysis, listed in PubMed, The efficacy of psychological interventions for infertile women, 2025. https://pubmed.ncbi.nlm.nih.gov/41121216/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[10]** — American College of Obstetricians and Gynecologists, Repeated Miscarriages, updated 2023, reviewed 2026. https://www.acog.org/womens-health/faqs/repeated-miscarriages
-- **[11]** — NHS (UK), IVF, reviewed 2025. https://www.nhs.uk/tests-and-treatments/ivf/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[8]** — Systematic review and meta-analysis, listed in PubMed, The efficacy of psychological interventions for infertile women, 2025. https://pubmed.ncbi.nlm.nih.gov/41121216/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — American College of Obstetricians and Gynecologists, Repeated Miscarriages, updated 2023, reviewed 2026. https://www.acog.org/womens-health/faqs/repeated-miscarriages
+- **[10]** — Rosenberg and colleagues, CMAJ, Ovarian hyperstimulation syndrome, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11383550/
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
 - **[12]** — American College of Obstetricians and Gynecologists, Ectopic Pregnancy, published 2020, reviewed 2026. https://www.acog.org/womens-health/faqs/ectopic-pregnancy
 - **[13]** — American College of Obstetricians and Gynecologists, Bleeding During Pregnancy, updated 2021, reviewed 2024. https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
-- **[14]** — National Institute of Mental Health, Caring for Your Mental Health, reviewed 2026. https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health
+- **[14]** — MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- **[15]** — National Institute of Mental Health, Caring for Your Mental Health, reviewed 2026. https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health
 
-**Read as a summary only:** [9].
+**Read as a summary only:** [8].
 
 Summary
 - How long to wait, when not to wait, and what a first visit is like.
@@ -2397,363 +2634,370 @@ Points
 - Age changes the timing: a year under 35, six months from 35, and now from 40. [1, 2, 3]
 - Both partners should be checked, not just one. [1, 3]
 - Sometimes no cause is found, and treatment may still be possible. [3, 5]
-- If sex is difficult or not possible for you, you can ask for help from the start. [6]
+- If sex is difficult or not possible for you, you can ask for help from the start. [1, 6]
 
 What helps
 - Bringing your cycle record. Label: Not rated yet. You may be asked about your periods, how long you have been trying, and past pregnancies. Dates on paper are easier than memory. List your medicines and herbal products too. [3, 7]
 - Getting checked together. Label: Not rated yet. If you have a partner, go together if you can. A semen test is a common early step. [3, 4]
-- Treatment choices. Label: Ask a clinician. What is offered depends on the cause, your age, and how long you have been trying. Options include medicines that help an egg release, surgery, insemination, and in vitro fertilization (IVF). No treatment is sure to work, so ask about risks, costs, and likely results for you. [1, 4, 5, 8]
-- Emotional support. Label: Limited evidence. Fertility problems can be stressful for you and your partner. In a 2025 review, talking therapies eased anxiety and low mood in people with infertility, though results were mixed overall. Counseling or a support group may help you cope. [4, 9]
+- Treatment choices. Label: Ask a clinician. What is offered depends on the cause, your age, and how long you have been trying. Options include medicines that help an egg release, surgery, insemination, and in vitro fertilization (IVF). No treatment is sure to work, so ask about risks, costs, and likely results for you. [1, 4, 5, 6]
+- Emotional support. Label: Limited evidence. Fertility problems can be stressful for you and your partner. In a 2025 review, talking therapies eased anxiety and low mood in people with infertility, though results were mixed overall. Counseling or a support group may help you cope. [4, 8]
 
 When to see a clinician (the line "Severe pain, or thoughts of suicide? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
 - You are under 35 and have been trying for a year. [2, 3]
 - You are 35 or older and have been trying for six months, or you are 40 or older and want to be pregnant. [1, 2, 3]
 - Your periods are irregular, very painful, or have stopped. [1]
 - You or your partner have a condition or past treatment that can affect fertility, such as endometriosis, PCOS, pelvic infection, a low sperm count, or cancer treatment. [1, 2, 6]
-- You have had two or more miscarriages. [1, 10]
-- You are having fertility treatment and have belly pain with bloating, vomiting, or vaginal bleeding, or you feel faint. Contact your fertility clinic as soon as possible. [11]
+- You have had two or more miscarriages. [1, 9]
+- You are having fertility treatment and have belly pain with bloating, vomiting, or vaginal bleeding, or you feel faint. Contact your fertility clinic as soon as possible. [5, 10, 11]
 - Right away: You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. [12, 13]
-- Right away: You are having fertility treatment and have low belly pain on one side, swelling anywhere in your body, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly. [11]
-- Right away: You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. [14]
+- Right away: You are having fertility treatment and have low belly pain on one side, new swelling in your belly, your legs, or anywhere else, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly, or of a blood clot. [5, 10, 11, 14]
+- Right away: You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. [15]
 
 - Status: Awaiting clinician sign-off
 
 ### library.morning-sickness (“Morning sickness”) — Pregnancy only
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
-- **[2]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — NHS (UK), Severe vomiting in pregnancy, reviewed January 2023. https://www.nhs.uk/pregnancy/related-conditions/complications/severe-vomiting/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[4]** — NHS (UK), Medicines in pregnancy, reviewed November 2026. https://www.nhs.uk/pregnancy/keeping-well/medicines/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
-- **[6]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
-- **[7]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
-- **[8]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[9]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
-- **[10]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[11]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[12]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[13]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[14]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- **[3]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, What are some common signs of pregnancy?, reviewed January 2017. https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo/signs
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[5]** — Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- **[6]** — Matthews and colleagues, Cochrane Database of Systematic Reviews, Interventions for nausea and vomiting in early pregnancy, 2015. https://pubmed.ncbi.nlm.nih.gov/26348534/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[7]** — MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
+- **[8]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+- **[9]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+- **[10]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[11]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[12]** — MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- **[13]** — MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- **[14]** — MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
+- **[15]** — Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
 
-**Read as a summary only:** none; every source was read in full.
+**Read as a summary only:** [6].
 
 Summary
 - Why nausea comes at any hour, what may ease it, and when vomiting needs care fast.
 
 Talk
-- The name is misleading. Nausea and vomiting in pregnancy can come in the morning, at night, or all day. It is very common in the early weeks. [1, 2]
-- It usually starts before week 9. Many people feel better by about week 14, and most by week 16 to 20. For a few, it lasts longer or never fully lifts until birth. [1, 2]
-- Changing hormones are thought to play a part. It is more likely if you are carrying twins, had it badly before, get motion sick, or have migraines. It does not mean your baby is sick. [1, 2]
-- Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care. It is not caused by anything you did. [1, 3]
+- The name is misleading. Nausea and vomiting in pregnancy can come in the morning, at night, or all day. It is very common in the early weeks. [1, 2, 3]
+- It usually starts before week 9, and for most people it has gone by about week 14. For some it goes on for weeks or months longer. For a few, it lasts until the birth. [1]
+- Changing hormones are thought to play a part. A severe form is more likely if you are carrying more than one baby, had it in an earlier pregnancy, get motion sick, or have migraines. It does not mean your baby is sick. [1, 2]
+- Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care. [1, 4]
 
 Points
 - Nausea in pregnancy can come at any time of day. [1, 2]
-- Mild sickness usually does not harm the baby. [1, 2]
+- Mild sickness usually does not harm the baby. [1]
 - Ask for help early, because treatment can stop it from getting worse. [1]
 - Nausea that first starts after week 9 should be checked, as it may have another cause. [1]
-- Not being able to keep fluids down needs a call right away. [1, 2]
+- Not being able to keep fluids down needs a call right away. [1, 5]
 
 What helps
-- Small, plain meals. Label: Not rated yet. An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. Cold food may be easier if the smell of cooking bothers you. [1, 2]
+- Small, plain meals. Label: Not rated yet. An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. If cooking smells bother you, run a fan while you cook. [1, 2]
 - Small sips, often. Label: Not rated yet. Sip water through the day. Running low on fluids can make nausea worse. [1, 2]
-- Rest and fewer triggers. Label: Not rated yet. Being tired can make nausea worse, so rest when you can. Stay away from smells that set it off, and let someone else take out the trash. [1, 2]
-- Wrist pressure. Label: Limited evidence. Some people press on the inner wrist or wear a wristband made for nausea. There is some evidence that it eases symptoms. [2]
-- Treatment in pregnancy. Label: Ask a clinician. If food and rest are not enough, a clinician can talk through medicines used for nausea in pregnancy. Ask before you take anything, including vitamins, ginger products, and herbal remedies. [1, 2, 4]
+- Rest and fewer triggers. Label: Not rated yet. Stay away from smells that set it off, and let someone else take out the trash. Rest when you can too. Early pregnancy is tiring. [1, 2]
+- Wrist pressure. Label: Limited evidence. Some people press on the inner wrist or wear a wristband made for nausea. A 2015 review found some evidence that this helps, but not much of it. [6]
+- Treatment in pregnancy. Label: Ask a clinician. If food and rest are not enough, a clinician can talk through medicines used for nausea in pregnancy. Ask before you take anything, including vitamins, ginger products, and herbal remedies. [1, 7, 8]
 
 When to see a clinician (the line "Cannot keep fluids down? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You vomit more than once or twice a day, or feel sick for hours each day. [1, 5]
-- You are losing weight. [1, 2]
+- You vomit more than once or twice a day, or feel sick for hours each day. [1, 2]
+- You are losing weight. [1]
 - Nausea or vomiting starts for the first time after week 9. [1]
-- Eating changes do not help, or sickness keeps you from work or daily life. [1, 2]
-- Being sick is making you feel low, anxious, or alone. [3]
-- Right away: You have not passed urine in 8 hours, your urine is very dark, or you have kept no food down for 24 hours. [2]
-- Right away: Your heart is racing or pounding, or you are dizzy or faint when you stand. [1]
-- Right away: You start vomiting in the second half of pregnancy. [6]
-- Right away: You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [1, 2]
-- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [7, 8, 9]
-- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [10]
-- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [9, 10]
-- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [6, 11]
-- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [6, 11]
-- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [7, 8]
-- Right away (under "Also call right away if"): You have chest pain, or you are suddenly short of breath or breathless lying down. [8]
-- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [12]
-- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [2, 7]
-- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [7, 10]
-- Right away (under "Also call right away if"): Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [13]
-- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [7, 14]
-- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [7, 9]
+- Eating changes do not help, or sickness keeps you from work or daily life. [1]
+- Being sick is making you feel low, anxious, or alone. [9]
+- Right away: You have not been able to drink for 8 hours or eat for 24 hours, or your urine is very dark. [1, 5]
+- Right away: Your heart is racing or pounding, or you are dizzy or faint when you stand. [1, 5]
+- Right away: You start vomiting in the second half of pregnancy. [10]
+- Right away: You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [1, 5]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [4, 5, 11]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. [5, 10, 12]
+- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [11]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [5, 10]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. [2, 5, 10]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [4, 5]
+- Right away (under "Also call right away if"): You have chest pain, or you are suddenly short of breath or breathless lying down. [5, 13]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [5, 14]
+- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [4, 5]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [4]
+- Right away (under "Also call right away if"): Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [4, 5, 15]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [4, 9]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [4, 11]
 
 - Status: Awaiting clinician sign-off
 
 ### library.tiredness-in-pregnancy (“Tiredness in pregnancy”) — Pregnancy only
 Sources (last read December 2026):
-- **[1]** — NHS (UK), Tiredness and sleep problems in pregnancy, reviewed March 2024. https://www.nhs.uk/pregnancy/common-symptoms/tiredness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
-- **[3]** — NHS (UK), Iron deficiency anaemia, reviewed January 2024. https://www.nhs.uk/conditions/iron-deficiency-anaemia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[4]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
-- **[5]** — Liu and colleagues, European Journal of Obstetrics & Gynecology and Reproductive Biology, Effects of exercise on pregnancy and postpartum fatigue: a systematic review and meta-analysis, 2020. https://pubmed.ncbi.nlm.nih.gov/32916639/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[6]** — American College of Obstetricians and Gynecologists, Back Pain During Pregnancy, reviewed October 2025. https://www.acog.org/womens-health/faqs/back-pain-during-pregnancy
-- **[7]** — American College of Obstetricians and Gynecologists, Exercise During Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/exercise-during-pregnancy
-- **[8]** — NHS (UK), Medicines in pregnancy, reviewed November 2026. https://www.nhs.uk/pregnancy/keeping-well/medicines/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[9]** — NHS (UK), Severe vomiting in pregnancy, reviewed January 2023. https://www.nhs.uk/pregnancy/related-conditions/complications/severe-vomiting/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[10]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[11]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
-- **[12]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[13]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
-- **[14]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[15]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
-- **[16]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[17]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
-- **[18]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[19]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Stages of pregnancy, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy
+- **[3]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, What are some common signs of pregnancy?, reviewed January 2017. https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo/signs
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Iron-deficiency anemia, updated December 2026. https://womenshealth.gov/a-z-topics/iron-deficiency-anemia
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[6]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+- **[7]** — Office on Women's Health, U.S. Department of Health and Human Services, Staying healthy and safe, updated December 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe
+- **[8]** — Liu and colleagues, European Journal of Obstetrics & Gynecology and Reproductive Biology, Effects of exercise on pregnancy and postpartum fatigue: a systematic review and meta-analysis, 2020. https://pubmed.ncbi.nlm.nih.gov/32916639/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[9]** — American College of Obstetricians and Gynecologists, Back Pain During Pregnancy, reviewed October 2025. https://www.acog.org/womens-health/faqs/back-pain-during-pregnancy
+- **[10]** — American College of Obstetricians and Gynecologists, Exercise During Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/exercise-during-pregnancy
+- **[11]** — Office on Women's Health, U.S. Department of Health and Human Services, Insomnia, updated December 2026. https://womenshealth.gov/a-z-topics/insomnia
+- **[12]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+- **[13]** — MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
+- **[14]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
+- **[15]** — Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- **[16]** — MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- **[17]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[18]** — MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- **[19]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[20]** — MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
+- **[21]** — Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
 
-**Read as a summary only:** [5].
+**Read as a summary only:** [8].
 
 Summary
 - Why you may feel worn out, simple ways to cope, and when to ask for a check.
 
 Talk
-- Many people feel tired in pregnancy, and some feel worn out. It is most common in the first 12 weeks. [1, 2]
-- Hormone changes are one reason. They can also bring nausea and strong emotions at the same time. [1]
-- Energy often comes back in the middle months. Later on, tiredness can return as your body carries more weight. Broken sleep adds to it. [1, 2]
-- Tiredness by itself will not harm you or your baby. Still, it can make daily life hard, above all before you have shared your news. [1]
-- Sometimes there is another cause. Low iron is common in pregnancy and can leave you tired and short of breath. Depression can also show up as very low energy. [3, 4]
+- Many people feel tired in pregnancy, and some feel worn out. It is very common in the first trimester. [1, 2]
+- Hormone changes are one reason. They can also bring nausea and strong emotions at the same time. [2, 3]
+- Energy often comes back in the middle months. Later on, tiredness can return as you get bigger and sleep gets harder. A busy baby, bathroom trips, and leg cramps can all break up the night. [1]
+- Being worn out early in pregnancy is normal, and it is a good reason to rest more. It can still make daily life hard, so go easy on yourself. [1]
+- Sometimes there is another cause. Low iron is common in pregnancy and can leave you tired and short of breath. Depression can also show up as very low energy. [4, 5, 6]
 
 Points
-- Feeling very tired is common, most of all in the first 12 weeks. [1, 2]
-- Rest is a real need, not a sign that you are doing something wrong. [1, 2]
-- Gentle activity can help you feel less tired. [1]
-- Tiredness with breathlessness or low mood is worth a check. [3, 4]
+- Feeling very tired is common, most of all in the first trimester. [1, 2]
+- Rest is a real need, not a sign that you are doing something wrong. [1]
+- Gentle activity can help you feel less tired. [7]
+- Tiredness with breathlessness or low mood is worth a check. [4, 6]
 
 What helps
-- Rest, and let people help. Label: Not rated yet. Sit with your feet up for part of the day. Say yes when family, friends, or coworkers offer a hand. [1]
-- Gentle movement. Label: Limited evidence. A walk at lunch or a swim may lift your energy. A 2020 review noted that earlier studies did not agree with each other. Check with your clinician before you start something new. Stop and call if you bleed, leak fluid, or feel dizzy or faint, or have chest pain, a headache, calf pain or swelling, or regular painful tightenings. [1, 5, 6, 7]
-- An earlier night. Label: Not rated yet. Going to bed a little sooner, and at the same time each night, may help. A nap can make up for a rough night. Late naps can make it harder to fall asleep. [1, 2]
-- A check for other causes. Label: Ask a clinician. Ask whether a blood test for low iron makes sense for you. Do not start iron or any other supplement without asking first. [3, 8]
+- Rest, and let people help. Label: Not rated yet. Rest when your body asks for it, even for a short while. Say yes when family, friends, or coworkers offer a hand. [1]
+- Gentle movement. Label: Limited evidence. A walk at lunch or a swim may lift your energy. A 2020 review noted that earlier studies did not agree with each other. Check with your clinician before you start something new. Stop and call if you bleed, leak fluid, or feel dizzy or faint, or have chest pain, a headache, calf pain or swelling, or regular painful tightenings. [7, 8, 9, 10]
+- An earlier night. Label: Not rated yet. Going to bed a little sooner, and at the same time each night, may help. A nap can make up for a rough night. Late naps can make it harder to fall asleep. [1, 11]
+- A check for other causes. Label: Ask a clinician. Ask whether a blood test for low iron makes sense for you. Do not start iron or any other supplement without asking first. [4, 12, 13]
 
 When to see a clinician (the line "Chest pain, short of breath, or faint? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- You are tired and also often short of breath. [3]
-- For two weeks or more you have felt very tired along with low mood, or have lost interest in things you enjoy. [1, 4]
-- Tiredness or poor sleep is bothering you or making daily life hard. [1]
-- Nausea or vomiting is wearing you out. [9]
-- Right away: You have chest pain, or you are suddenly short of breath or breathless lying down. [10]
-- Right away: You feel faint, very dizzy, or very weak. [11, 12]
-- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [10, 11, 13]
-- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [14]
-- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [13, 14]
-- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [15, 16]
-- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [15, 16]
-- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [10, 11]
-- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [12, 17]
-- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [18]
-- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [11, 14]
-- Right away (under "Also call right away if"): Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [19]
-- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [4, 11]
-- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [11, 13]
+- You are tired and also often short of breath. [4, 5]
+- For two weeks or more you have felt very tired along with low mood, or have lost interest in things you enjoy. [6]
+- Tiredness or poor sleep is bothering you or making daily life hard. [5]
+- Nausea or vomiting is wearing you out. [14]
+- Right away: You have chest pain, or you are suddenly short of breath or breathless lying down. [15, 16]
+- Right away: You feel faint, very dizzy, or very weak. [5, 15]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [5, 15, 17]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. [15, 18, 19]
+- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [17]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [15, 19]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. [1, 15, 19]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [5, 15]
+- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [14, 15]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [15, 20]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [5]
+- Right away (under "Also call right away if"): Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [5, 15, 21]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [5, 6]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [5, 17]
 
 - Status: Awaiting clinician sign-off
 
 ### library.sleep-in-pregnancy (“Sleep in pregnancy”) — Pregnancy only
 Sources (last read December 2026):
-- **[1]** — NHS (UK), Tiredness and sleep problems in pregnancy, reviewed March 2024. https://www.nhs.uk/pregnancy/common-symptoms/tiredness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
-- **[3]** — NHS (UK), Preventing stillbirth, reviewed April 2024. https://www.nhs.uk/conditions/stillbirth/prevention/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[1]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- **[2]** — Cronin and colleagues, EClinicalMedicine, Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis, 2019. https://pubmed.ncbi.nlm.nih.gov/31193832/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[3]** — Silver, EClinicalMedicine, Maternal Going to Sleep Position and Late Stillbirth: Time to Act but With Care, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6543170/
 - **[4]** — American College of Obstetricians and Gynecologists, Can I sleep on my back when I'm pregnant?, reviewed January 2021. https://www.acog.org/womens-health/experts-and-stories/ask-acog/can-i-sleep-on-my-back-when-im-pregnant
-- **[5]** — Cronin and colleagues, EClinicalMedicine, Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis, 2019. https://pubmed.ncbi.nlm.nih.gov/31193832/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[6]** — NHS (UK), Medicines in pregnancy, reviewed November 2026. https://www.nhs.uk/pregnancy/keeping-well/medicines/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[7]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
-- **[8]** — Shang and colleagues, Sleep Medicine, Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis, 2023. https://pubmed.ncbi.nlm.nih.gov/37952481/ **Summary only:** read as an abstract or search excerpt, not in full.
-- **[9]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[10]** — NHS (UK), Itching in pregnancy, reviewed February 2026. https://www.nhs.uk/pregnancy/related-conditions/complications/itching-and-intrahepatic-cholestasis/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[11]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[12]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
-- **[13]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
-- **[14]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[15]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
-- **[16]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[17]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
-- **[18]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[19]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Staying healthy and safe, updated December 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/staying-healthy-and-safe
+- **[6]** — MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
+- **[7]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+- **[8]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+- **[9]** — Office on Women's Health, U.S. Department of Health and Human Services, Insomnia, updated December 2026. https://womenshealth.gov/a-z-topics/insomnia
+- **[10]** — Shang and colleagues, Sleep Medicine, Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis, 2023. https://pubmed.ncbi.nlm.nih.gov/37952481/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[11]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[12]** — MedlinePlus, U.S. National Library of Medicine, Intrahepatic cholestasis of pregnancy, updated April 2024. https://medlineplus.gov/genetics/condition/intrahepatic-cholestasis-of-pregnancy/
+- **[13]** — Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- **[14]** — Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
+- **[15]** — MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- **[16]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[17]** — MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- **[18]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[19]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
+- **[20]** — MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
 
-**Read as a summary only:** [5], [8].
+**Read as a summary only:** [2], [10].
 
 Summary
 - Why nights get harder, how to settle on your side, and what to ask about.
 
 Talk
-- Sleep often gets harder as your belly grows. It can be tough to get comfortable, and you may be up often to use the bathroom. Leg cramps and a busy baby can wake you too. [1, 2]
-- Vivid or upsetting dreams are common. A dream about your baby or the birth does not mean it will come true. [1]
-- From 28 weeks, the safest way to fall asleep is on your side. Left or right is fine. ACOG says side sleeping may be best from the second trimester on. Studies link falling asleep on your back late in pregnancy with a higher risk of stillbirth. [1, 3, 4, 5]
-- Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. Turn onto your side and go back to sleep. [1, 3, 4]
+- Sleep often gets harder as your belly grows. It can be tough to get comfortable, and you may be up often to use the bathroom. Leg cramps and a busy baby can wake you too. [1]
+- From 28 weeks, the safest way to fall asleep is on your side. Left or right is fine. ACOG says side sleeping may be best from the second trimester on. Studies link falling asleep on your back late in pregnancy with a higher risk of stillbirth. [2, 3, 4]
+- Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. The studies are about how you fall asleep, not how you wake. Turn onto your side and go back to sleep. [3, 4, 5]
 
 Points
-- From 28 weeks, go to sleep on your side. [1, 3]
-- Either side is fine. [1, 3]
-- Waking up on your back is not a reason to panic. Just roll over. [1, 3]
-- Ask before you take anything for sleep, even an herbal product. [6]
-- Poor sleep with low mood deserves a talk with a clinician. [1, 7]
+- From 28 weeks, go to sleep on your side. [2, 3]
+- Either side is fine. [2, 3]
+- Waking up on your back is not a reason to panic. Just roll over. [3]
+- Ask before you take anything for sleep, even an herbal product. [6, 7]
+- Poor sleep with low mood deserves a talk with a clinician. [8]
 
 What helps
-- Side sleeping with pillows. Label: Some evidence. Pooled studies link falling asleep on the back with a higher risk of late stillbirth, which is why side sleeping is advised. Bend your knees, and put one pillow between them and one under your belly. [1, 3, 4, 5]
-- A steady bedtime. Label: Not rated yet. Go to bed and get up at about the same time each day. Keep late afternoon and evening for being awake, not for naps. [1, 2]
-- Less caffeine and fluid at night. Label: Not rated yet. Skip coffee, tea, and cola in the evening. Drink more of your fluids earlier in the day so you get up less at night. [1, 2]
-- Winding down. Label: Not rated yet. Slow breathing or another way to relax before bed may ease worry. Talking about dreams that upset you can help too. [1]
-- Talking therapy for insomnia. Label: Limited evidence. There is a therapy made for insomnia called CBT-I. A 2023 review describes it as a first choice that may ease insomnia in pregnancy. Ask a clinician if it fits you. [1, 8]
+- Side sleeping with pillows. Label: Some evidence. Pooled studies link falling asleep on the back with a higher risk of late stillbirth, which is why side sleeping is advised. Bend your knees, and put one pillow between them and one under your belly. [2, 3, 4]
+- A steady bedtime. Label: Not rated yet. Go to bed and get up at about the same time each day. Keep late afternoon and evening for being awake, not for naps. [1, 9]
+- Less caffeine and fluid at night. Label: Not rated yet. Skip coffee, tea, and cola in the evening. Drink more of your fluids earlier in the day so you get up less at night. [1, 9]
+- Winding down. Label: Not rated yet. Slow breathing, quiet music, or another way to relax before bed may help you settle. [9]
+- Talking therapy for insomnia. Label: Limited evidence. There is a therapy made for insomnia called CBT-I. A 2023 review describes it as a first choice that may ease insomnia in pregnancy. Ask a clinician if it fits you. [9, 10]
 
 When to see a clinician (the line "Very itchy skin, or baby moving less? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
-- Lack of sleep is bothering you or making days hard. [1]
-- You cannot sleep and also feel hopeless, or have lost interest in things you enjoy. [1, 7]
-- Worry or low mood is affecting your daily life. [9]
-- Right away: You have very itchy skin that keeps you awake or gets worse at night, or itchy palms or soles. This can be a sign of a liver condition. [10]
-- Right away: Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [11]
-- Right away: You have chest pain, or you are suddenly short of breath or breathless lying down. [9]
-- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [9, 12, 13]
-- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [14]
-- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [13, 14]
-- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [15, 16]
-- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [15, 16]
-- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [9, 12]
-- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [17, 18]
-- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [19]
-- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [12, 18]
-- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [12, 14]
-- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [7, 12]
-- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [12, 13]
+- Lack of sleep is bothering you or making days hard. [11]
+- You cannot sleep and also feel hopeless, or have lost interest in things you enjoy. [8]
+- Worry or low mood is affecting your daily life. [8]
+- Right away: You have very itchy skin that keeps you awake or gets worse at night, or itchy palms or soles. This can be a sign of a liver condition. [12]
+- Right away: Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [11, 13, 14]
+- Right away: You have chest pain, or you are suddenly short of breath or breathless lying down. [13, 15]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [11, 13, 16]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. [13, 17, 18]
+- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [16]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [13, 18]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. [1, 13, 18]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [11, 13]
+- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [13, 19]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [13, 20]
+- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [11, 13]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [11]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [8, 11]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [11, 16]
 
 - Status: Awaiting clinician sign-off
 
 ### library.back-pain-in-pregnancy (“Back pain in pregnancy”) — Pregnancy only
 Sources (last read December 2026):
 - **[1]** — American College of Obstetricians and Gynecologists, Back Pain During Pregnancy, reviewed October 2025. https://www.acog.org/womens-health/faqs/back-pain-during-pregnancy
-- **[2]** — NHS (UK), Back pain in pregnancy, reviewed January 2024. https://www.nhs.uk/pregnancy/common-symptoms/back-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — NHS (UK), Pelvic pain in pregnancy, reviewed December 2022. https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[4]** — American College of Obstetricians and Gynecologists, Exercise During Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/exercise-during-pregnancy
-- **[5]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
-- **[6]** — NHS (UK), Medicines in pregnancy, reviewed November 2026. https://www.nhs.uk/pregnancy/keeping-well/medicines/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[7]** — NHS (UK), Back pain, reviewed March 2026. https://www.nhs.uk/conditions/back-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[8]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[9]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
-- **[10]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[11]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
-- **[12]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[13]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
-- **[14]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[15]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[16]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[17]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- **[3]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[4]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[5]** — American College of Obstetricians and Gynecologists, Exercise During Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/exercise-during-pregnancy
+- **[6]** — MedlinePlus, U.S. National Library of Medicine, Pregnancy and Medicines (health topic), updated July 2025. https://medlineplus.gov/pregnancyandmedicines.html
+- **[7]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy and medicines, updated December 2024. https://womenshealth.gov/a-z-topics/pregnancy-and-medicines
+- **[8]** — Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- **[9]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, What are the symptoms of SCI?, reviewed January 2022. https://www.nichd.nih.gov/health/topics/spinalinjury/conditioninfo/symptoms
+- **[10]** — Review, Journal of the American Academy of Orthopaedic Surgeons, Cauda equina syndrome, 2008. https://pubmed.ncbi.nlm.nih.gov/18664636/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Spinal Cord Injuries, updated January 2026. https://medlineplus.gov/spinalcordinjuries.html
+- **[12]** — MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- **[13]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[14]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
+- **[15]** — MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- **[16]** — MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
+- **[17]** — Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
+- **[18]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
 
-**Read as a summary only:** none; every source was read in full.
+**Read as a summary only:** [10].
 
 Summary
 - Why backs ache in pregnancy, gentle ways to ease it, and the signs to call about.
 
 Talk
-- Back pain is one of the most common aches of pregnancy. It can start early and often gets worse in the later months. [1, 2]
+- Back pain is one of the most common aches of pregnancy, above all in the later months. [1]
 - Your growing belly shifts your balance and stretches the muscles that hold up your spine. Your back then has to work harder, so it may ache more by evening. [1]
-- Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this as pain low in the back, over the pubic bone, or down the thighs. [1, 2, 3]
+- Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this low in the back, near the pubic bone, in the groin, or in the thighs. [1, 2]
 - The pain usually goes away after the birth, though for some it lasts for months. [1]
-- Back pain can also be an early sign of labor or an infection. That is why new pain, or pain with other signs, should be checked. [1, 2]
+- Back pain can also be an early sign of labor or an infection. That is why new pain, or pain with other signs, should be checked. [1, 3, 4]
 
 Points
-- An achy back is very common in pregnancy. [1, 2]
-- Staying active can ease back pain for many people. [1, 4]
-- In the second or third trimester, call right away about new back pain, because it can be a sign of early labor. [2, 5]
-- Back pain with fever, bleeding, or burning when you pass urine needs a call right away. [1, 2]
+- An achy back is very common in pregnancy. [1]
+- Staying active can ease back pain for many people. [1, 5]
+- In the second or third trimester, call right away about new back pain, because it can be a sign of early labor. [1, 3]
+- Back pain with fever, bleeding, or burning when you pass urine needs a call right away. [1, 4]
 
 What helps
 - Gentle activity. Label: Not rated yet. Walking and moving in water are good choices for many people. Ask your clinician which exercises are safe for you. Stop if something hurts. [1]
-- Everyday support. Label: Not rated yet. Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. To lift, bend your knees and keep your back straight, and leave heavy things for someone else. [1, 2]
+- Everyday support. Label: Not rated yet. Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. If you must lift something, squat, bend your knees, and keep your back straight. [1]
 - Side sleeping with pillows. Label: Not rated yet. Lie on your side with your knees bent. Try a pillow between your knees and one under your belly. [1]
 - Warmth or cold on sore muscles. Label: Not rated yet. Use a heating pad on its lowest setting, wrapped in a towel, on your back. A cold pack can help too. Keep either one on for a short time only. [1]
-- Physical therapy and pain relief. Label: Ask a clinician. Ask about physical therapy or a support belt. Ask which pain relief is safe for you before you take any, even one you can buy without a prescription. [1, 3, 6]
+- Physical therapy and pain relief. Label: Ask a clinician. Ask about physical therapy or a support belt. Ask which pain relief is safe for you before you take any, even one you can buy without a prescription. [1, 6, 7]
 
 When to see a clinician (the line "Severe or new back pain? See when to get help" stays on every part of the topic; it is new wording, drawn from the list below)
 - Back pain lasts more than two weeks. [1]
-- Pain makes it hard to walk, climb stairs, or turn over in bed. [3]
-- Pain is getting you down or keeping you from your usual day. [3]
-- Right away: You have severe back pain, or new back pain in the second or third trimester. [1, 2, 5]
-- Right away: You have pain in your side, under your ribs. [2]
-- Right away: You have pain, tingling, weakness, or numbness in both legs, or you lose feeling in a leg, your buttocks, or your genitals. Call 911. [2, 7]
-- Right away: You have back pain and trouble passing urine, or you lose control of your bladder or bowels. Call 911. [7]
-- Right away: You have back pain after a serious accident, or back pain with chest pain. Call 911. [7]
-- Right away: Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [5, 8]
-- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [5, 9, 10]
-- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [9, 10]
-- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [8, 9]
-- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [8]
-- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [11, 12]
-- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [11, 12]
-- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [13, 14]
-- Right away (under "Also call right away if"): You have chest pain, or you are suddenly short of breath or breathless lying down. [10]
-- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [15]
-- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [9, 14]
-- Right away (under "Also call right away if"): Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [16]
-- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [9, 17]
-- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [5, 9]
+- Pain does not get better, or makes it hard to move around or sleep. [2]
+- Pain is wearing you down or keeping you from your usual day. [4]
+- Right away: You have severe back pain, or new back pain in the second or third trimester. [1, 3, 8]
+- Right away: You have pain in your side, under your ribs. [4]
+- Right away: You have pain, tingling, weakness, or numbness in both legs, or you lose feeling in a leg, your buttocks, or your genitals. Call 911. [9, 10]
+- Right away: You have back pain and trouble passing urine, or you lose control of your bladder or bowels. Call 911. [9, 10]
+- Right away: You have back pain after a serious accident, or back pain with chest pain. Call 911. [8, 9, 11]
+- Right away: Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [3]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [3, 4, 8]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [4, 8]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [4]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. [8, 12, 13]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [8, 13]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. [2, 8, 13]
+- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [8, 14]
+- Right away (under "Also call right away if"): You have chest pain, or you are suddenly short of breath or breathless lying down. [8, 15]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [8, 16]
+- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [4, 8]
+- Right away (under "Also call right away if"): Your baby is moving less than usual, has stopped moving, or the usual pattern has changed. Call now, even at night. [4, 8, 17]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [4, 18]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [3, 4]
 
 - Status: Awaiting clinician sign-off
 
 ### library.your-babys-movements (“Your baby's movements”) — Pregnancy only
 Sources (last read December 2026):
-- **[1]** — NHS (UK), Your baby's movements, reviewed July 2024. https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[2]** — NHS (UK), Preventing stillbirth, reviewed April 2024. https://www.nhs.uk/conditions/stillbirth/prevention/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[3]** — Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
-- **[4]** — American College of Obstetricians and Gynecologists, Special Tests for Monitoring Fetal Well-Being, reviewed January 2026. https://www.acog.org/womens-health/faqs/special-tests-for-monitoring-fetal-well-being
-- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
-- **[6]** — NHS (UK), Pregnancy symptoms you need to get help for, reviewed June 2026. https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[7]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
-- **[8]** — NHS (UK), Stomach pain in pregnancy, reviewed November 2024. https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[9]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
-- **[10]** — NHS (UK), Pre-eclampsia, reviewed March 2026. https://www.nhs.uk/conditions/pre-eclampsia/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[11]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
-- **[12]** — NHS (UK), Vomiting and morning sickness, reviewed April 2024. https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[13]** — NHS (UK), DVT (deep vein thrombosis), reviewed April 2026. https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/ UK public sector information, Open Government Licence v3.0. In the app it is credited with the licence sentence and never named.
-- **[14]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
+- **[1]** — Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, About Pregnancy, reviewed May 2024. https://www.nichd.nih.gov/health/topics/pregnancy/conditioninfo
+- **[2]** — Office on Women's Health, U.S. Department of Health and Human Services, Stages of pregnancy, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy
+- **[3]** — MedlinePlus, U.S. National Library of Medicine, Stillbirth, updated July 2025. https://medlineplus.gov/stillbirth.html
+- **[4]** — Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10964150/
+- **[5]** — Office on Women's Health, U.S. Department of Health and Human Services, Prenatal care and tests, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/prenatal-care-and-tests
+- **[6]** — American College of Obstetricians and Gynecologists, Special Tests for Monitoring Fetal Well-Being, reviewed January 2026. https://www.acog.org/womens-health/faqs/special-tests-for-monitoring-fetal-well-being
+- **[7]** — Piron-Dumitrascu and colleagues, Journal of Medicine and Life, Non-invasive monitoring solutions in the second trimester of pregnancy, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12467439/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[8]** — Office on Women's Health, U.S. Department of Health and Human Services, Pregnancy complications, updated March 2026. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-complications
+- **[9]** — Thompson and colleagues, BMC Medicine, A better understanding of the association between maternal perception of foetal movements and late stillbirth, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8591897/ **Summary only:** read as an abstract or search excerpt, not in full.
+- **[10]** — American College of Obstetricians and Gynecologists, Preterm Labor and Birth, reviewed January 2026. https://www.acog.org/womens-health/faqs/preterm-labor-and-birth
+- **[11]** — MedlinePlus, U.S. National Library of Medicine, Ectopic Pregnancy (health topic), updated June 2025. https://medlineplus.gov/ectopicpregnancy.html
+- **[12]** — American College of Obstetricians and Gynecologists, Preeclampsia and High Blood Pressure During Pregnancy, reviewed April 2025. https://www.acog.org/womens-health/faqs/preeclampsia-and-high-blood-pressure-during-pregnancy
+- **[13]** — Office on Women's Health, U.S. Department of Health and Human Services, Body changes and discomforts, updated September 2025. https://womenshealth.gov/pregnancy/youre-pregnant-now-what/body-changes-and-discomforts
+- **[14]** — American College of Obstetricians and Gynecologists, Morning Sickness: Nausea and Vomiting of Pregnancy, reviewed November 2025. https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy
+- **[15]** — MedlinePlus, U.S. National Library of Medicine, Pulmonary Embolism, updated August 2026. https://medlineplus.gov/pulmonaryembolism.html
+- **[16]** — MedlinePlus, U.S. National Library of Medicine, Deep Vein Thrombosis, updated November 2025. https://medlineplus.gov/deepveinthrombosis.html
+- **[17]** — American College of Obstetricians and Gynecologists, Depression During Pregnancy, reviewed November 2024. https://www.acog.org/womens-health/faqs/depression-during-pregnancy
 
-**Read as a summary only:** none; every source was read in full.
+**Read as a summary only:** [7], [9].
 
 Summary
 - What movements feel like, getting to know the pattern, and when to call right away.
 
 Talk
-- Most people first feel movement between 16 and 24 weeks. In a first pregnancy it may be after 20 weeks. If you have felt nothing by 24 weeks, tell your midwife or clinician. [1]
-- Early movements can feel like a flutter or a swirl. Later you may feel kicks, rolls, and jerks. [1, 2]
-- There is no set number that is right for every baby. What matters is your own baby's usual pattern, and any change from it. [1, 2]
-- A baby who is not well may move less. Calling early means you and your baby can be checked and treated sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night. [1]
-- A normal count cannot tell you that your baby is well, and neither can an app or a home heartbeat monitor. If something feels different, call, whatever the count says. [1, 2]
+- Many people start to feel movement at about 20 weeks. In a first pregnancy it can be harder to notice. If you have felt nothing by 24 weeks, tell your midwife or clinician. [1, 2, 3]
+- Early movements can feel like a light flutter. Later you may feel kicks, stretches, and wiggles. [2]
+- There is no set number that is right for every baby. What matters is your own baby's usual pattern, and any change from it. [4, 5]
+- Moving less can be a sign that a baby needs care. Calling early means you and your baby can be checked sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night. [4, 5, 6]
+- A normal count cannot tell you that your baby is well, and neither can an app or a home heartbeat monitor. If something feels different, call, whatever the count says. [4, 7]
 
 Points
-- Get to know what is usual for your baby. [1, 3]
-- Fewer movements, no movements, or a changed pattern means call now, not tomorrow. [1]
-- Babies should keep moving right up to labor and during it. [1, 2]
-- Do not use a home heartbeat monitor to check on your baby. [1]
-- No app, including Solia, can show that your baby is well. [1]
+- Get to know what is usual for your baby. [4, 5]
+- Fewer movements, no movements, or a changed pattern means call now, not tomorrow. [4, 5, 8]
+- Movements should not fade as labor gets near, or during labor. [9]
+- Do not use a home heartbeat monitor to check on your baby. [7]
+- No app, including Solia, can show that your baby is well. [7]
 
 What helps
-- Learning the pattern. Label: Not rated yet. Notice how your baby usually moves from day to day. You do not have to count unless your care team asks you to. [1, 4]
-- Counting, if your care team asks. Label: Not rated yet. Some clinicians ask people to time how long it takes to feel 10 movements. Advice differs from place to place, so ask how to count, how often, and when to call. If you count and feel fewer than 10 in two hours, call right away. If the pattern already feels different, do not wait to finish a count. [1, 3, 4]
-- Being checked. Label: Ask a clinician. When you call about a change, your care team will need to check the movements and the heartbeat. Call again if it happens again. [1]
+- Learning the pattern. Label: Not rated yet. Notice how your baby usually moves from day to day, above all from 28 weeks. Counting is one way to keep track, so ask your care team if they want you to count. [5, 6]
+- Counting, if your care team asks. Label: Not rated yet. Some clinicians ask people to time how long it takes to feel 10 movements. Advice differs from place to place, so ask how to count, how often, and when to call. If you count and feel fewer than 10 in two hours, call right away. If the pattern already feels different, do not wait to finish a count. [4, 5, 6, 8]
+- Being checked. Label: Ask a clinician. When you call about a change, your care team will need to check the movements and the heartbeat. Call again if it happens again. [5, 6]
 
 When to see a clinician (the line "Baby moving less or differently? See when to call" stays on every part of the topic; it is new wording, drawn from the list below)
-- You are 24 weeks and have not felt your baby move yet. Call today. [1]
-- You are not sure what is usual, or how your care team wants you to keep track. Ask before your next visit. [1, 4]
-- Right away: Your baby is moving less than usual. [1]
-- Right away: You cannot feel your baby moving anymore. [1]
-- Right away: There is any change in your baby's usual pattern of movements. Do not wait until the next day. Call even in the middle of the night. [1]
-- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [5, 6, 7]
-- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. [8]
-- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [7, 8]
-- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [9, 10]
-- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain just below your ribs. [9, 10]
-- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [5, 6]
-- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [11, 12]
-- Right away (under "Also call right away if"): You have chest pain, or you are suddenly short of breath or breathless lying down. [6]
-- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [13]
-- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [5, 12]
-- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [5, 8]
-- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [5, 14]
-- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [5, 7]
+- You are 24 weeks and have not felt your baby move yet. Call today. [3]
+- You are not sure what is usual, or how your care team wants you to keep track. Ask before your next visit. [5, 6]
+- Right away: Your baby is moving less than usual. [4, 5, 8]
+- Right away: You cannot feel your baby moving anymore. [4, 5]
+- Right away: There is any change in your baby's usual pattern of movements. Do not wait until the next day. Call even in the middle of the night. [4, 5]
+- Right away (under "Also call right away if"): You are bleeding from the vagina, or fluid is leaking or gushing out. [4, 8, 10]
+- Right away (under "Also call right away if"): You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. [4, 11, 12]
+- Right away (under "Also call right away if"): Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. [10]
+- Right away (under "Also call right away if"): You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. [4, 12]
+- Right away (under "Also call right away if"): Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. [4, 12, 13]
+- Right away (under "Also call right away if"): You have a fever of 100.4 F (38 C) or higher, or chills. [4, 8]
+- Right away (under "Also call right away if"): You cannot keep fluids down, you vomit blood, or you pass very little urine or none. [4, 14]
+- Right away (under "Also call right away if"): You have chest pain, or you are suddenly short of breath or breathless lying down. [4, 15]
+- Right away (under "Also call right away if"): One leg is swollen, painful, or a different color. [4, 16]
+- Right away (under "Also call right away if"): You feel faint, very dizzy, or very weak. [4, 8]
+- Right away (under "Also call right away if"): It burns or hurts when you pass urine. [8]
+- Right away (under "Also call right away if"): You have thoughts of harming yourself or your baby. In the US, call or text 988, the Suicide & Crisis Lifeline. [8, 17]
+- Right away (under "Also call right away if"): You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. [8, 10]
 
 - Status: Awaiting clinician sign-off
 

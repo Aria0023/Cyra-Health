@@ -1656,7 +1656,7 @@ section. Nothing else changes.
 
 ## /library/fertile-window/
 
-103 claims, 26 labels.
+108 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -1719,15 +1719,21 @@ section. Nothing else changes.
 | Sold by Easy@Home | src/lib/shop.js SHOP_ITEMS easyhome-bbt, SHOP_PAGE_COPY.soldBy |
 | Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
 | Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
-| Periods and fertility in the menstrual cycle | src/lib/library/ttc.js fertile-window |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js fertile-window; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Your menstrual cycle (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js fertile-window |
+| Your menstrual cycle | src/lib/library/ttc.js fertile-window |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js fertile-window |
 | Fertility Awareness-Based Methods of Family Planning (American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026) | src/lib/library/ttc.js fertile-window |
 | Fertility Awareness-Based Methods of Family Planning | src/lib/library/ttc.js fertile-window |
 | American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026 | src/lib/library/ttc.js fertile-window |
 | Trying to Get Pregnant? Here's When to Have Sex. (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025) | src/lib/library/ttc.js fertile-window |
 | Trying to Get Pregnant? Here's When to Have Sex. | src/lib/library/ttc.js fertile-window |
 | American College of Obstetricians and Gynecologists, updated 2023, reviewed 2025 | src/lib/library/ttc.js fertile-window |
+| Trying to conceive (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js fertile-window |
+| Trying to conceive | src/lib/library/ttc.js fertile-window |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js fertile-window |
+| Ovulation calculator (Office on Women's Health, U.S. Department of Health and Human Services, updated 2021) | src/lib/library/ttc.js fertile-window |
+| Ovulation calculator | src/lib/library/ttc.js fertile-window |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2021 | src/lib/library/ttc.js fertile-window |
 | Timed intercourse for couples trying to conceive (Gibbons and colleagues, Cochrane Database of Systematic Reviews, 2023) | src/lib/library/ttc.js fertile-window |
 | Timed intercourse for couples trying to conceive | src/lib/library/ttc.js fertile-window |
 | Gibbons and colleagues, Cochrane Database of Systematic Reviews, 2023 | src/lib/library/ttc.js fertile-window |
@@ -1736,7 +1742,6 @@ section. Nothing else changes.
 | American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js fertile-window |
 | Infertility (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js fertile-window |
 | Infertility | src/lib/library/ttc.js fertile-window |
-| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js fertile-window |
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js fertile-window |
 | Ectopic Pregnancy | src/lib/library/ttc.js fertile-window |
 | Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js fertile-window |
@@ -1792,7 +1797,7 @@ section. Nothing else changes.
 
 ## /library/using-ovulation-tests/
 
-115 claims, 26 labels.
+116 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -1874,14 +1879,15 @@ section. Nothing else changes.
 | Fertility Awareness-Based Methods of Family Planning (American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026) | src/lib/library/ttc.js using-ovulation-tests |
 | Fertility Awareness-Based Methods of Family Planning | src/lib/library/ttc.js using-ovulation-tests |
 | American College of Obstetricians and Gynecologists, updated 2019, reviewed 2026 | src/lib/library/ttc.js using-ovulation-tests |
-| Periods and fertility in the menstrual cycle | src/lib/library/ttc.js using-ovulation-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js using-ovulation-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Trying to conceive (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js using-ovulation-tests |
+| Trying to conceive | src/lib/library/ttc.js using-ovulation-tests |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js using-ovulation-tests |
 | Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js using-ovulation-tests |
 | Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js using-ovulation-tests |
 | American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js using-ovulation-tests |
-| Trying to get pregnant | src/lib/library/ttc.js using-ovulation-tests |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js using-ovulation-tests; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/ttc.js using-ovulation-tests |
+| Pregnancy and Medicines (health topic) | src/lib/library/ttc.js using-ovulation-tests |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/ttc.js using-ovulation-tests |
 | Infertility (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js using-ovulation-tests |
 | Infertility | src/lib/library/ttc.js using-ovulation-tests |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js using-ovulation-tests |
@@ -2023,9 +2029,9 @@ section. Nothing else changes.
 | Evaluating Infertility (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js before-you-start-trying |
 | Evaluating Infertility | src/lib/library/ttc.js before-you-start-trying |
 | American College of Obstetricians and Gynecologists, published 2020, reviewed 2026 | src/lib/library/ttc.js before-you-start-trying |
-| Trying to get pregnant | src/lib/library/ttc.js before-you-start-trying |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js before-you-start-trying; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Preconception health (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js before-you-start-trying |
+| Preconception health | src/lib/library/ttc.js before-you-start-trying |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js before-you-start-trying |
 | Repeated Miscarriages (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026) | src/lib/library/ttc.js before-you-start-trying |
 | Repeated Miscarriages | src/lib/library/ttc.js before-you-start-trying |
 | American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026 | src/lib/library/ttc.js before-you-start-trying |
@@ -2087,7 +2093,7 @@ section. Nothing else changes.
 
 ## /library/wait-before-pregnancy-test/
 
-119 claims, 26 labels.
+122 claims, 26 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2109,9 +2115,9 @@ section. Nothing else changes.
 | In the app | label |
 | Products | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| After ovulation, it takes about 10 to 16 days for a period to come. Waiting to find out can stir up a lot of feelings. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| After ovulation, a period often comes about two weeks later, though it can be sooner or later than that. Waiting to find out can stir up a lot of feelings. | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Home tests look for a hormone called hCG. Your body starts to make it after a fertilized egg attaches to the uterus, and the level climbs day by day. Test too soon and there may not be enough to find, even if you are pregnant. | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test at least 21 days after you last had sex without protection. | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Most tests can be used from the first day of a missed period. Waiting one more week usually makes the answer more reliable. If you do not know when your period is due, test four weeks after you last had sex without protection, or 36 days after your last period started. | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Symptoms cannot settle the question. Sore breasts and bloating can come before a period, and they can also come early in pregnancy. Light spotting can happen in early pregnancy too, but it is not proof either way. | src/lib/library/ttc.js wait-before-pregnancy-test |
 | A positive home test is usually right. | src/lib/library/ttc.js wait-before-pregnancy-test |
 | A negative test is less certain, above all when it is taken early. | src/lib/library/ttc.js wait-before-pregnancy-test |
@@ -2152,17 +2158,19 @@ section. Nothing else changes.
 | Sold by First Response | src/lib/shop.js SHOP_ITEMS pregnancy-test, SHOP_PAGE_COPY.soldBy |
 | Some product links may be affiliate links: Solia Health may earn a commission. | src/lib/shop.js SHOP_COPY.affiliate, AFFILIATE_LINE; src/config/affiliates.json (how many links are affiliate links is counted at build time); public/legal/privacy.html section 5 |
 | Not medical advice, and not an endorsement of any product as a treatment. Ask your clinician what fits you. | src/lib/shop.js SHOP_COPY.notAdvice |
-| Periods and fertility in the menstrual cycle | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Trying to conceive (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Trying to conceive | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Your menstrual cycle (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Your menstrual cycle | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2026 | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Knowing if you are pregnant (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Knowing if you are pregnant | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Pregnancy Test (MedlinePlus, U.S. National Library of Medicine, updated 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Pregnancy Test | src/lib/library/ttc.js wait-before-pregnancy-test |
 | MedlinePlus, U.S. National Library of Medicine, updated 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Doing a pregnancy test | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2022. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pregnancy tests (Office on Women's Health, U.S. Department of Health and Human Services, updated 2026) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Pregnancy tests | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Premenstrual Syndrome (PMS) (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Premenstrual Syndrome (PMS) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
@@ -2178,8 +2186,9 @@ section. Nothing else changes.
 | Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js wait-before-pregnancy-test |
 | American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Trying to get pregnant | src/lib/library/ttc.js wait-before-pregnancy-test |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js wait-before-pregnancy-test; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Pregnancy and medicines | src/lib/library/ttc.js wait-before-pregnancy-test |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Early Pregnancy Loss (American College of Obstetricians and Gynecologists, updated 2024, reviewed 2025) | src/lib/library/ttc.js wait-before-pregnancy-test |
 | Early Pregnancy Loss | src/lib/library/ttc.js wait-before-pregnancy-test |
 | American College of Obstetricians and Gynecologists, updated 2024, reviewed 2025 | src/lib/library/ttc.js wait-before-pregnancy-test |
@@ -2239,7 +2248,7 @@ section. Nothing else changes.
 
 ## /library/help-getting-pregnant/
 
-119 claims, 25 labels.
+125 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2285,7 +2294,7 @@ section. Nothing else changes.
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
 | You have sudden, severe pain in your belly or pelvis, pain in your shoulder, or you feel weak, dizzy, or faint. You could be pregnant without knowing it, and these can be signs of a pregnancy outside the uterus. | src/lib/library/ttc.js help-getting-pregnant |
-| You are having fertility treatment and have low belly pain on one side, swelling anywhere in your body, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly. | src/lib/library/ttc.js help-getting-pregnant |
+| You are having fertility treatment and have low belly pain on one side, new swelling in your belly, your legs, or anywhere else, trouble breathing, pain in your chest or upper back, or you are very thirsty and pee less than usual. These can be signs that the ovaries have reacted too strongly, or of a blood clot. | src/lib/library/ttc.js help-getting-pregnant |
 | You have thoughts of suicide, or you are in crisis. In the US, call or text 988, the Suicide & Crisis Lifeline. If life is in danger, call 911. | src/lib/library/ttc.js help-getting-pregnant |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
 | You are under 35 and have been trying for a year. | src/lib/library/ttc.js help-getting-pregnant |
@@ -2317,26 +2326,32 @@ section. Nothing else changes.
 | Treating Infertility (American College of Obstetricians and Gynecologists, published 2019, reviewed 2024) | src/lib/library/ttc.js help-getting-pregnant |
 | Treating Infertility | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, published 2019, reviewed 2024 | src/lib/library/ttc.js help-getting-pregnant |
-| Trying to get pregnant | src/lib/library/ttc.js help-getting-pregnant |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2026. | src/lib/library/ttc.js help-getting-pregnant; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
+| Trying to conceive (Office on Women's Health, U.S. Department of Health and Human Services, updated 2025) | src/lib/library/ttc.js help-getting-pregnant |
+| Trying to conceive | src/lib/library/ttc.js help-getting-pregnant |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated 2025 | src/lib/library/ttc.js help-getting-pregnant |
 | Good Health Before Pregnancy: Prepregnancy Care (American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025) | src/lib/library/ttc.js help-getting-pregnant |
 | Good Health Before Pregnancy: Prepregnancy Care | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, updated 2020, reviewed 2025 | src/lib/library/ttc.js help-getting-pregnant |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2023. | src/lib/library/ttc.js help-getting-pregnant; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | The efficacy of psychological interventions for infertile women (Systematic review and meta-analysis, listed in PubMed, 2025) | src/lib/library/ttc.js help-getting-pregnant |
 | The efficacy of psychological interventions for infertile women | src/lib/library/ttc.js help-getting-pregnant |
 | Systematic review and meta-analysis, listed in PubMed, 2025 | src/lib/library/ttc.js help-getting-pregnant |
 | Repeated Miscarriages (American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
 | Repeated Miscarriages | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, updated 2023, reviewed 2026 | src/lib/library/ttc.js help-getting-pregnant |
-| IVF | src/lib/library/ttc.js help-getting-pregnant |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed 2025. | src/lib/library/ttc.js help-getting-pregnant; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Ovarian hyperstimulation syndrome (Rosenberg and colleagues, CMAJ, 2024) | src/lib/library/ttc.js help-getting-pregnant |
+| Ovarian hyperstimulation syndrome | src/lib/library/ttc.js help-getting-pregnant |
+| Rosenberg and colleagues, CMAJ, 2024 | src/lib/library/ttc.js help-getting-pregnant |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/ttc.js help-getting-pregnant |
+| Ectopic Pregnancy (health topic) | src/lib/library/ttc.js help-getting-pregnant |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/ttc.js help-getting-pregnant |
 | Ectopic Pregnancy (American College of Obstetricians and Gynecologists, published 2020, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
 | Ectopic Pregnancy | src/lib/library/ttc.js help-getting-pregnant |
 | Bleeding During Pregnancy (American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024) | src/lib/library/ttc.js help-getting-pregnant |
 | Bleeding During Pregnancy | src/lib/library/ttc.js help-getting-pregnant |
 | American College of Obstetricians and Gynecologists, updated 2021, reviewed 2024 | src/lib/library/ttc.js help-getting-pregnant |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/ttc.js help-getting-pregnant |
+| Pulmonary Embolism | src/lib/library/ttc.js help-getting-pregnant |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/ttc.js help-getting-pregnant |
 | Caring for Your Mental Health (National Institute of Mental Health, reviewed 2026) | src/lib/library/ttc.js help-getting-pregnant |
 | Caring for Your Mental Health | src/lib/library/ttc.js help-getting-pregnant |
 | National Institute of Mental Health, reviewed 2026 | src/lib/library/ttc.js help-getting-pregnant |
@@ -2390,7 +2405,7 @@ section. Nothing else changes.
 
 ## /library/morning-sickness/
 
-129 claims, 25 labels.
+138 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2412,9 +2427,9 @@ section. Nothing else changes.
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
 | The name is misleading. Nausea and vomiting in pregnancy can come in the morning, at night, or all day. It is very common in the early weeks. | src/lib/library/preg.js morning-sickness |
-| It usually starts before week 9. Many people feel better by about week 14, and most by week 16 to 20. For a few, it lasts longer or never fully lifts until birth. | src/lib/library/preg.js morning-sickness |
-| Changing hormones are thought to play a part. It is more likely if you are carrying twins, had it badly before, get motion sick, or have migraines. It does not mean your baby is sick. | src/lib/library/preg.js morning-sickness |
-| Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care. It is not caused by anything you did. | src/lib/library/preg.js morning-sickness |
+| It usually starts before week 9, and for most people it has gone by about week 14. For some it goes on for weeks or months longer. For a few, it lasts until the birth. | src/lib/library/preg.js morning-sickness |
+| Changing hormones are thought to play a part. A severe form is more likely if you are carrying more than one baby, had it in an earlier pregnancy, get motion sick, or have migraines. It does not mean your baby is sick. | src/lib/library/preg.js morning-sickness |
+| Up to 3 in 100 pregnant people get a severe form called hyperemesis gravidarum. It can cause weight loss and leave the body short of fluids, and it sometimes needs hospital care. | src/lib/library/preg.js morning-sickness |
 | Nausea in pregnancy can come at any time of day. | src/lib/library/preg.js morning-sickness |
 | Mild sickness usually does not harm the baby. | src/lib/library/preg.js morning-sickness |
 | Ask for help early, because treatment can stop it from getting worse. | src/lib/library/preg.js morning-sickness |
@@ -2422,30 +2437,30 @@ section. Nothing else changes.
 | Not being able to keep fluids down needs a call right away. | src/lib/library/preg.js morning-sickness |
 | Small, plain meals | src/lib/library/preg.js morning-sickness |
 | Not rated yet | src/lib/library/preg.js morning-sickness |
-| An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. Cold food may be easier if the smell of cooking bothers you. | src/lib/library/preg.js morning-sickness |
+| An empty stomach can make nausea worse, so eat a little and often. Dry toast or crackers before you get out of bed may help. If cooking smells bother you, run a fan while you cook. | src/lib/library/preg.js morning-sickness |
 | Small sips, often | src/lib/library/preg.js morning-sickness |
 | Sip water through the day. Running low on fluids can make nausea worse. | src/lib/library/preg.js morning-sickness |
 | Rest and fewer triggers | src/lib/library/preg.js morning-sickness |
-| Being tired can make nausea worse, so rest when you can. Stay away from smells that set it off, and let someone else take out the trash. | src/lib/library/preg.js morning-sickness |
+| Stay away from smells that set it off, and let someone else take out the trash. Rest when you can too. Early pregnancy is tiring. | src/lib/library/preg.js morning-sickness |
 | Wrist pressure | src/lib/library/preg.js morning-sickness |
 | Limited evidence | src/lib/library/preg.js morning-sickness |
-| Some people press on the inner wrist or wear a wristband made for nausea. There is some evidence that it eases symptoms. | src/lib/library/preg.js morning-sickness |
+| Some people press on the inner wrist or wear a wristband made for nausea. A 2015 review found some evidence that this helps, but not much of it. | src/lib/library/preg.js morning-sickness |
 | Treatment in pregnancy | src/lib/library/preg.js morning-sickness |
 | Ask a clinician | src/lib/library/preg.js morning-sickness |
 | If food and rest are not enough, a clinician can talk through medicines used for nausea in pregnancy. Ask before you take anything, including vitamins, ginger products, and herbal remedies. | src/lib/library/preg.js morning-sickness |
 | Labels follow the sources below. | src/lib/library.js LIBRARY_COPY.labels |
 | What the labels mean | site/pages/plain.mjs sourcesPage |
 | Get medical help right away if | src/lib/library.js LIBRARY_COPY.seeNow |
-| You have not passed urine in 8 hours, your urine is very dark, or you have kept no food down for 24 hours. | src/lib/library/preg.js morning-sickness |
+| You have not been able to drink for 8 hours or eat for 24 hours, or your urine is very dark. | src/lib/library/preg.js morning-sickness |
 | Your heart is racing or pounding, or you are dizzy or faint when you stand. | src/lib/library/preg.js morning-sickness |
 | You start vomiting in the second half of pregnancy. | src/lib/library/preg.js morning-sickness |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js morning-sickness |
 | Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js morning-sickness |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js morning-sickness |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js morning-sickness |
 | Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js morning-sickness |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js morning-sickness |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js morning-sickness |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js morning-sickness |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js morning-sickness |
 | You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js morning-sickness |
 | One leg is swollen, painful, or a different color. | src/lib/library/preg.js morning-sickness |
@@ -2469,38 +2484,47 @@ section. Nothing else changes.
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js morning-sickness |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js morning-sickness |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js morning-sickness |
-| Vomiting and morning sickness | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
-| Severe vomiting in pregnancy | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Medicines in pregnancy | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js morning-sickness |
 | Body changes and discomforts | src/lib/library/preg.js morning-sickness |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js morning-sickness |
-| Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js morning-sickness |
-| Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js morning-sickness |
-| American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js morning-sickness |
+| What are some common signs of pregnancy? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2017) | src/lib/library/preg.js morning-sickness |
+| What are some common signs of pregnancy? | src/lib/library/preg.js morning-sickness |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2017 | src/lib/library/preg.js morning-sickness |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js morning-sickness |
 | Pregnancy complications | src/lib/library/preg.js morning-sickness |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js morning-sickness |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js morning-sickness |
-| Preterm Labor and Birth | src/lib/library/preg.js morning-sickness |
-| American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js morning-sickness |
-| Stomach pain in pregnancy | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Pre-eclampsia | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Your baby's movements | src/lib/library/preg.js morning-sickness |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js morning-sickness; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js morning-sickness |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js morning-sickness |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js morning-sickness |
+| Interventions for nausea and vomiting in early pregnancy (Matthews and colleagues, Cochrane Database of Systematic Reviews, 2015) | src/lib/library/preg.js morning-sickness |
+| Interventions for nausea and vomiting in early pregnancy | src/lib/library/preg.js morning-sickness |
+| Matthews and colleagues, Cochrane Database of Systematic Reviews, 2015 | src/lib/library/preg.js morning-sickness |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js morning-sickness |
+| Pregnancy and Medicines (health topic) | src/lib/library/preg.js morning-sickness |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js morning-sickness |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/preg.js morning-sickness |
+| Pregnancy and medicines | src/lib/library/preg.js morning-sickness |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/preg.js morning-sickness |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js morning-sickness |
 | Depression During Pregnancy | src/lib/library/preg.js morning-sickness |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js morning-sickness |
+| Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js morning-sickness |
+| Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js morning-sickness |
+| American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js morning-sickness |
+| Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js morning-sickness |
+| Preterm Labor and Birth | src/lib/library/preg.js morning-sickness |
+| American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js morning-sickness |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js morning-sickness |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js morning-sickness |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js morning-sickness |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js morning-sickness |
+| Pulmonary Embolism | src/lib/library/preg.js morning-sickness |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js morning-sickness |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js morning-sickness |
+| Deep Vein Thrombosis | src/lib/library/preg.js morning-sickness |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js morning-sickness |
+| Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js morning-sickness |
+| Prenatal care and tests | src/lib/library/preg.js morning-sickness |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -2551,7 +2575,7 @@ section. Nothing else changes.
 
 ## /library/tiredness-in-pregnancy/
 
-137 claims, 25 labels.
+148 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2572,18 +2596,18 @@ section. Nothing else changes.
 | When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| Many people feel tired in pregnancy, and some feel worn out. It is most common in the first 12 weeks. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Many people feel tired in pregnancy, and some feel worn out. It is very common in the first trimester. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Hormone changes are one reason. They can also bring nausea and strong emotions at the same time. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Energy often comes back in the middle months. Later on, tiredness can return as your body carries more weight. Broken sleep adds to it. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Tiredness by itself will not harm you or your baby. Still, it can make daily life hard, above all before you have shared your news. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Energy often comes back in the middle months. Later on, tiredness can return as you get bigger and sleep gets harder. A busy baby, bathroom trips, and leg cramps can all break up the night. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Being worn out early in pregnancy is normal, and it is a good reason to rest more. It can still make daily life hard, so go easy on yourself. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Sometimes there is another cause. Low iron is common in pregnancy and can leave you tired and short of breath. Depression can also show up as very low energy. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Feeling very tired is common, most of all in the first 12 weeks. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Feeling very tired is common, most of all in the first trimester. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Rest is a real need, not a sign that you are doing something wrong. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Gentle activity can help you feel less tired. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Tiredness with breathlessness or low mood is worth a check. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Rest, and let people help | src/lib/library/preg.js tiredness-in-pregnancy |
 | Not rated yet | src/lib/library/preg.js tiredness-in-pregnancy |
-| Sit with your feet up for part of the day. Say yes when family, friends, or coworkers offer a hand. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Rest when your body asks for it, even for a short while. Say yes when family, friends, or coworkers offer a hand. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Gentle movement | src/lib/library/preg.js tiredness-in-pregnancy |
 | Limited evidence | src/lib/library/preg.js tiredness-in-pregnancy |
 | A walk at lunch or a swim may lift your energy. A 2020 review noted that earlier studies did not agree with each other. Check with your clinician before you start something new. Stop and call if you bleed, leak fluid, or feel dizzy or faint, or have chest pain, a headache, calf pain or swelling, or regular painful tightenings. | src/lib/library/preg.js tiredness-in-pregnancy |
@@ -2599,10 +2623,10 @@ section. Nothing else changes.
 | You feel faint, very dizzy, or very weak. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js tiredness-in-pregnancy |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js tiredness-in-pregnancy |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js tiredness-in-pregnancy |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js tiredness-in-pregnancy |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js tiredness-in-pregnancy |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js tiredness-in-pregnancy |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js tiredness-in-pregnancy |
 | One leg is swollen, painful, or a different color. | src/lib/library/preg.js tiredness-in-pregnancy |
@@ -2623,17 +2647,25 @@ section. Nothing else changes.
 | Three minutes, sitting down. In for 4, out for 6. | src/lib/library/preg.js tiredness-in-pregnancy |
 | Add an appointment | src/lib/library/preg.js tiredness-in-pregnancy |
 | Save the date of your next visit on Home. | src/lib/library/preg.js tiredness-in-pregnancy |
-| Tiredness and sleep problems in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Body changes and discomforts | src/lib/library/preg.js tiredness-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Iron deficiency anaemia | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Stages of pregnancy (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Stages of pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| What are some common signs of pregnancy? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2017) | src/lib/library/preg.js tiredness-in-pregnancy |
+| What are some common signs of pregnancy? | src/lib/library/preg.js tiredness-in-pregnancy |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2017 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Iron-deficiency anemia (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Iron-deficiency anemia | src/lib/library/preg.js tiredness-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy complications | src/lib/library/preg.js tiredness-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Depression During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Staying healthy and safe (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Staying healthy and safe | src/lib/library/preg.js tiredness-in-pregnancy |
 | Effects of exercise on pregnancy and postpartum fatigue: a systematic review and meta-analysis (Liu and colleagues, European Journal of Obstetrics & Gynecology and Reproductive Biology, 2020) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Effects of exercise on pregnancy and postpartum fatigue: a systematic review and meta-analysis | src/lib/library/preg.js tiredness-in-pregnancy |
 | Liu and colleagues, European Journal of Obstetrics & Gynecology and Reproductive Biology, 2020 | src/lib/library/preg.js tiredness-in-pregnancy |
@@ -2643,33 +2675,36 @@ section. Nothing else changes.
 | Exercise During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Exercise During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Medicines in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Severe vomiting in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2023. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
-| Pregnancy complications | src/lib/library/preg.js tiredness-in-pregnancy |
-| Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Vomiting and morning sickness | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Insomnia (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Insomnia | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy and medicines | src/lib/library/preg.js tiredness-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pregnancy and Medicines (health topic) | src/lib/library/preg.js tiredness-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js tiredness-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js tiredness-in-pregnancy |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Pulmonary Embolism | src/lib/library/preg.js tiredness-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preterm Labor and Birth | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Stomach pain in pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js tiredness-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
-| Pre-eclampsia | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
-| Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js tiredness-in-pregnancy |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Your baby's movements | src/lib/library/preg.js tiredness-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js tiredness-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Deep Vein Thrombosis | src/lib/library/preg.js tiredness-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js tiredness-in-pregnancy |
+| Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js tiredness-in-pregnancy |
+| Prenatal care and tests | src/lib/library/preg.js tiredness-in-pregnancy |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -2720,7 +2755,7 @@ section. Nothing else changes.
 
 ## /library/sleep-in-pregnancy/
 
-139 claims, 25 labels.
+149 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2742,9 +2777,8 @@ section. Nothing else changes.
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
 | Sleep often gets harder as your belly grows. It can be tough to get comfortable, and you may be up often to use the bathroom. Leg cramps and a busy baby can wake you too. | src/lib/library/preg.js sleep-in-pregnancy |
-| Vivid or upsetting dreams are common. A dream about your baby or the birth does not mean it will come true. | src/lib/library/preg.js sleep-in-pregnancy |
 | From 28 weeks, the safest way to fall asleep is on your side. Left or right is fine. ACOG says side sleeping may be best from the second trimester on. Studies link falling asleep on your back late in pregnancy with a higher risk of stillbirth. | src/lib/library/preg.js sleep-in-pregnancy |
-| Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. Turn onto your side and go back to sleep. | src/lib/library/preg.js sleep-in-pregnancy |
+| Lying on your back can press on a large blood vessel. That may lower blood flow to the baby and make you dizzy. If you wake up on your back, try not to worry. The studies are about how you fall asleep, not how you wake. Turn onto your side and go back to sleep. | src/lib/library/preg.js sleep-in-pregnancy |
 | From 28 weeks, go to sleep on your side. | src/lib/library/preg.js sleep-in-pregnancy |
 | Either side is fine. | src/lib/library/preg.js sleep-in-pregnancy |
 | Waking up on your back is not a reason to panic. Just roll over. | src/lib/library/preg.js sleep-in-pregnancy |
@@ -2759,7 +2793,7 @@ section. Nothing else changes.
 | Less caffeine and fluid at night | src/lib/library/preg.js sleep-in-pregnancy |
 | Skip coffee, tea, and cola in the evening. Drink more of your fluids earlier in the day so you get up less at night. | src/lib/library/preg.js sleep-in-pregnancy |
 | Winding down | src/lib/library/preg.js sleep-in-pregnancy |
-| Slow breathing or another way to relax before bed may ease worry. Talking about dreams that upset you can help too. | src/lib/library/preg.js sleep-in-pregnancy |
+| Slow breathing, quiet music, or another way to relax before bed may help you settle. | src/lib/library/preg.js sleep-in-pregnancy |
 | Talking therapy for insomnia | src/lib/library/preg.js sleep-in-pregnancy |
 | Limited evidence | src/lib/library/preg.js sleep-in-pregnancy |
 | There is a therapy made for insomnia called CBT-I. A 2023 review describes it as a first choice that may ease insomnia in pregnancy. Ask a clinician if it fits you. | src/lib/library/preg.js sleep-in-pregnancy |
@@ -2771,10 +2805,10 @@ section. Nothing else changes.
 | You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js sleep-in-pregnancy |
 | Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js sleep-in-pregnancy |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js sleep-in-pregnancy |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js sleep-in-pregnancy |
 | Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js sleep-in-pregnancy |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js sleep-in-pregnancy |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js sleep-in-pregnancy |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js sleep-in-pregnancy |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js sleep-in-pregnancy |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js sleep-in-pregnancy |
 | One leg is swollen, painful, or a different color. | src/lib/library/preg.js sleep-in-pregnancy |
@@ -2794,53 +2828,64 @@ section. Nothing else changes.
 | A short plan for tonight. | src/lib/library/preg.js sleep-in-pregnancy |
 | Add an appointment | src/lib/library/preg.js sleep-in-pregnancy |
 | Save the date of your next visit on Home. | src/lib/library/preg.js sleep-in-pregnancy |
-| Tiredness and sleep problems in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
 | Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js sleep-in-pregnancy |
 | Body changes and discomforts | src/lib/library/preg.js sleep-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js sleep-in-pregnancy |
-| Preventing stillbirth | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Can I sleep on my back when I'm pregnant? (American College of Obstetricians and Gynecologists, reviewed January 2021) | src/lib/library/preg.js sleep-in-pregnancy |
-| Can I sleep on my back when I'm pregnant? | src/lib/library/preg.js sleep-in-pregnancy |
-| American College of Obstetricians and Gynecologists, reviewed January 2021 | src/lib/library/preg.js sleep-in-pregnancy |
 | Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis (Cronin and colleagues, EClinicalMedicine, 2019) | src/lib/library/preg.js sleep-in-pregnancy |
 | Going-to-sleep position and the risk of late stillbirth: an individual participant data meta-analysis | src/lib/library/preg.js sleep-in-pregnancy |
 | Cronin and colleagues, EClinicalMedicine, 2019 | src/lib/library/preg.js sleep-in-pregnancy |
-| Medicines in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Maternal Going to Sleep Position and Late Stillbirth: Time to Act but With Care (Silver, EClinicalMedicine, 2019) | src/lib/library/preg.js sleep-in-pregnancy |
+| Maternal Going to Sleep Position and Late Stillbirth: Time to Act but With Care | src/lib/library/preg.js sleep-in-pregnancy |
+| Silver, EClinicalMedicine, 2019 | src/lib/library/preg.js sleep-in-pregnancy |
+| Can I sleep on my back when I'm pregnant? (American College of Obstetricians and Gynecologists, reviewed January 2021) | src/lib/library/preg.js sleep-in-pregnancy |
+| Can I sleep on my back when I'm pregnant? | src/lib/library/preg.js sleep-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed January 2021 | src/lib/library/preg.js sleep-in-pregnancy |
+| Staying healthy and safe (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js sleep-in-pregnancy |
+| Staying healthy and safe | src/lib/library/preg.js sleep-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026 | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy and Medicines (health topic) | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/preg.js sleep-in-pregnancy |
+| Pregnancy and medicines | src/lib/library/preg.js sleep-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/preg.js sleep-in-pregnancy |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js sleep-in-pregnancy |
 | Depression During Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js sleep-in-pregnancy |
+| Insomnia (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2026) | src/lib/library/preg.js sleep-in-pregnancy |
+| Insomnia | src/lib/library/preg.js sleep-in-pregnancy |
 | Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis (Shang and colleagues, Sleep Medicine, 2023) | src/lib/library/preg.js sleep-in-pregnancy |
 | Cognitive behavioral therapy for insomnia in pregnant women: a systematic review and meta-analysis | src/lib/library/preg.js sleep-in-pregnancy |
 | Shang and colleagues, Sleep Medicine, 2023 | src/lib/library/preg.js sleep-in-pregnancy |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Itching in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed February 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Your baby's movements | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js sleep-in-pregnancy |
 | Pregnancy complications | src/lib/library/preg.js sleep-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js sleep-in-pregnancy |
+| Intrahepatic cholestasis of pregnancy (MedlinePlus, U.S. National Library of Medicine, updated April 2024) | src/lib/library/preg.js sleep-in-pregnancy |
+| Intrahepatic cholestasis of pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated April 2024 | src/lib/library/preg.js sleep-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js sleep-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js sleep-in-pregnancy |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js sleep-in-pregnancy |
+| Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Prenatal care and tests | src/lib/library/preg.js sleep-in-pregnancy |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js sleep-in-pregnancy |
+| Pulmonary Embolism | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js sleep-in-pregnancy |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js sleep-in-pregnancy |
 | Preterm Labor and Birth | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js sleep-in-pregnancy |
-| Stomach pain in pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js sleep-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js sleep-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js sleep-in-pregnancy |
-| Pre-eclampsia | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js sleep-in-pregnancy |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js sleep-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js sleep-in-pregnancy |
-| Vomiting and morning sickness | src/lib/library/preg.js sleep-in-pregnancy |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js sleep-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js sleep-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js sleep-in-pregnancy |
+| Deep Vein Thrombosis | src/lib/library/preg.js sleep-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js sleep-in-pregnancy |
 | Naming a source does not mean it endorses Solia Health. General information, not medical advice. | src/lib/library.js LIBRARY_COPY.foot |
 | This topic is awaiting clinician review. | docs/CLINICIAN-REVIEW.md (every topic: "Awaiting clinician sign-off") |
 | How we source our health content | site/pages/plain.mjs sourcesPage |
@@ -2891,7 +2936,7 @@ section. Nothing else changes.
 
 ## /library/back-pain-in-pregnancy/
 
-134 claims, 25 labels.
+147 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -2912,9 +2957,9 @@ section. Nothing else changes.
 | When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| Back pain is one of the most common aches of pregnancy. It can start early and often gets worse in the later months. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Back pain is one of the most common aches of pregnancy, above all in the later months. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Your growing belly shifts your balance and stretches the muscles that hold up your spine. Your back then has to work harder, so it may ache more by evening. | src/lib/library/preg.js back-pain-in-pregnancy |
-| Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this as pain low in the back, over the pubic bone, or down the thighs. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Hormones also loosen the joints around your pelvis to get ready for birth. Some people feel this low in the back, near the pubic bone, in the groin, or in the thighs. | src/lib/library/preg.js back-pain-in-pregnancy |
 | The pain usually goes away after the birth, though for some it lasts for months. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Back pain can also be an early sign of labor or an infection. That is why new pain, or pain with other signs, should be checked. | src/lib/library/preg.js back-pain-in-pregnancy |
 | An achy back is very common in pregnancy. | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2925,7 +2970,7 @@ section. Nothing else changes.
 | Not rated yet | src/lib/library/preg.js back-pain-in-pregnancy |
 | Walking and moving in water are good choices for many people. Ask your clinician which exercises are safe for you. Stop if something hurts. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Everyday support | src/lib/library/preg.js back-pain-in-pregnancy |
-| Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. To lift, bend your knees and keep your back straight, and leave heavy things for someone else. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Wear low shoes with good support, not high heels. Put a small pillow behind your lower back when you sit. If you must lift something, squat, bend your knees, and keep your back straight. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Side sleeping with pillows | src/lib/library/preg.js back-pain-in-pregnancy |
 | Lie on your side with your knees bent. Try a pillow between your knees and one under your belly. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Warmth or cold on sore muscles | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2946,9 +2991,9 @@ section. Nothing else changes.
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js back-pain-in-pregnancy |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js back-pain-in-pregnancy |
 | It burns or hurts when you pass urine. | src/lib/library/preg.js back-pain-in-pregnancy |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js back-pain-in-pregnancy |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js back-pain-in-pregnancy |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js back-pain-in-pregnancy |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js back-pain-in-pregnancy |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js back-pain-in-pregnancy |
 | You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js back-pain-in-pregnancy |
 | One leg is swollen, painful, or a different color. | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2958,8 +3003,8 @@ section. Nothing else changes.
 | You have any of these signs and cannot reach your maternity unit or clinician. Go to the hospital, or call 911 if it may be life-threatening. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Make an appointment if | src/lib/library.js LIBRARY_COPY.seeSoon |
 | Back pain lasts more than two weeks. | src/lib/library/preg.js back-pain-in-pregnancy |
-| Pain makes it hard to walk, climb stairs, or turn over in bed. | src/lib/library/preg.js back-pain-in-pregnancy |
-| Pain is getting you down or keeping you from your usual day. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pain does not get better, or makes it hard to move around or sleep. | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pain is wearing you down or keeping you from your usual day. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Log back pain | src/lib/library/preg.js back-pain-in-pregnancy |
 | Tap once for mild, up to three times for strong. | src/lib/library/preg.js back-pain-in-pregnancy |
 | Log a walk or swim | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -2971,39 +3016,52 @@ section. Nothing else changes.
 | Back Pain During Pregnancy (American College of Obstetricians and Gynecologists, reviewed October 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Back Pain During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed October 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed January 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
-| Pelvic pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed December 2022. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Exercise During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
-| Exercise During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Body changes and discomforts | src/lib/library/preg.js back-pain-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Preterm Labor and Birth | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
-| Medicines in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Back pain | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Stomach pain in pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Pregnancy complications | src/lib/library/preg.js back-pain-in-pregnancy |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Exercise During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Exercise During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
+| American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy and Medicines (health topic) (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy and Medicines (health topic) | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy and medicines (Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pregnancy and medicines | src/lib/library/preg.js back-pain-in-pregnancy |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated December 2024 | src/lib/library/preg.js back-pain-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js back-pain-in-pregnancy |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js back-pain-in-pregnancy |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js back-pain-in-pregnancy |
+| What are the symptoms of SCI? (Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2022) | src/lib/library/preg.js back-pain-in-pregnancy |
+| What are the symptoms of SCI? | src/lib/library/preg.js back-pain-in-pregnancy |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed January 2022 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Cauda equina syndrome (Review, Journal of the American Academy of Orthopaedic Surgeons, 2008) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Cauda equina syndrome | src/lib/library/preg.js back-pain-in-pregnancy |
+| Review, Journal of the American Academy of Orthopaedic Surgeons, 2008 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Spinal Cord Injuries (MedlinePlus, U.S. National Library of Medicine, updated January 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Spinal Cord Injuries | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated January 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
-| Pre-eclampsia | src/lib/library/preg.js back-pain-in-pregnancy |
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
-| Vomiting and morning sickness | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Your baby's movements | src/lib/library/preg.js back-pain-in-pregnancy |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js back-pain-in-pregnancy; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Pulmonary Embolism | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Deep Vein Thrombosis | src/lib/library/preg.js back-pain-in-pregnancy |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js back-pain-in-pregnancy |
+| Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js back-pain-in-pregnancy |
+| Prenatal care and tests | src/lib/library/preg.js back-pain-in-pregnancy |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js back-pain-in-pregnancy |
 | Depression During Pregnancy | src/lib/library/preg.js back-pain-in-pregnancy |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js back-pain-in-pregnancy |
@@ -3057,7 +3115,7 @@ section. Nothing else changes.
 
 ## /library/your-babys-movements/
 
-119 claims, 25 labels.
+134 claims, 25 labels.
 
 | Words | Made true by |
 | --- | --- |
@@ -3078,19 +3136,19 @@ section. Nothing else changes.
 | When to see a clinician | src/lib/library.js LIBRARY_COPY.seeTitle |
 | In the app | label |
 | Sources | src/lib/library.js LIBRARY_COPY.sources |
-| Most people first feel movement between 16 and 24 weeks. In a first pregnancy it may be after 20 weeks. If you have felt nothing by 24 weeks, tell your midwife or clinician. | src/lib/library/preg.js your-babys-movements |
-| Early movements can feel like a flutter or a swirl. Later you may feel kicks, rolls, and jerks. | src/lib/library/preg.js your-babys-movements |
+| Many people start to feel movement at about 20 weeks. In a first pregnancy it can be harder to notice. If you have felt nothing by 24 weeks, tell your midwife or clinician. | src/lib/library/preg.js your-babys-movements |
+| Early movements can feel like a light flutter. Later you may feel kicks, stretches, and wiggles. | src/lib/library/preg.js your-babys-movements |
 | There is no set number that is right for every baby. What matters is your own baby's usual pattern, and any change from it. | src/lib/library/preg.js your-babys-movements |
-| A baby who is not well may move less. Calling early means you and your baby can be checked and treated sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night. | src/lib/library/preg.js your-babys-movements |
+| Moving less can be a sign that a baby needs care. Calling early means you and your baby can be checked sooner. If movements slow down, stop, or change, call your maternity unit or clinician at once, day or night. | src/lib/library/preg.js your-babys-movements |
 | A normal count cannot tell you that your baby is well, and neither can an app or a home heartbeat monitor. If something feels different, call, whatever the count says. | src/lib/library/preg.js your-babys-movements |
 | Get to know what is usual for your baby. | src/lib/library/preg.js your-babys-movements |
 | Fewer movements, no movements, or a changed pattern means call now, not tomorrow. | src/lib/library/preg.js your-babys-movements |
-| Babies should keep moving right up to labor and during it. | src/lib/library/preg.js your-babys-movements |
+| Movements should not fade as labor gets near, or during labor. | src/lib/library/preg.js your-babys-movements |
 | Do not use a home heartbeat monitor to check on your baby. | src/lib/library/preg.js your-babys-movements |
 | No app, including Solia, can show that your baby is well. | src/lib/library/preg.js your-babys-movements |
 | Learning the pattern | src/lib/library/preg.js your-babys-movements |
 | Not rated yet | src/lib/library/preg.js your-babys-movements |
-| Notice how your baby usually moves from day to day. You do not have to count unless your care team asks you to. | src/lib/library/preg.js your-babys-movements |
+| Notice how your baby usually moves from day to day, above all from 28 weeks. Counting is one way to keep track, so ask your care team if they want you to count. | src/lib/library/preg.js your-babys-movements |
 | Counting, if your care team asks | src/lib/library/preg.js your-babys-movements |
 | Some clinicians ask people to time how long it takes to feel 10 movements. Advice differs from place to place, so ask how to count, how often, and when to call. If you count and feel fewer than 10 in two hours, call right away. If the pattern already feels different, do not wait to finish a count. | src/lib/library/preg.js your-babys-movements |
 | Being checked | src/lib/library/preg.js your-babys-movements |
@@ -3104,10 +3162,10 @@ section. Nothing else changes.
 | There is any change in your baby's usual pattern of movements. Do not wait until the next day. Call even in the middle of the night. | src/lib/library/preg.js your-babys-movements |
 | Also call right away if | src/lib/library.js LIBRARY_COPY.seeAlso |
 | You are bleeding from the vagina, or fluid is leaking or gushing out. | src/lib/library/preg.js your-babys-movements |
-| You have belly pain that is severe, constant, or does not go away with rest, or pain in the tip of your shoulder. | src/lib/library/preg.js your-babys-movements |
+| You have belly pain that is severe, constant, or does not go away, or you have shoulder pain. | src/lib/library/preg.js your-babys-movements |
 | Before 37 weeks, you have regular cramps or tightenings, pelvic pressure, a new dull backache, or a change in your discharge. | src/lib/library/preg.js your-babys-movements |
 | You have a severe headache, a headache that will not go away, blurred vision, or you see spots or flashing lights. | src/lib/library/preg.js your-babys-movements |
-| Your face, hands, or feet swell suddenly, or you have pain just below your ribs. | src/lib/library/preg.js your-babys-movements |
+| Your face, hands, or feet swell suddenly, or you have pain high in your belly or under your ribs. | src/lib/library/preg.js your-babys-movements |
 | You have a fever of 100.4 F (38 C) or higher, or chills. | src/lib/library/preg.js your-babys-movements |
 | You cannot keep fluids down, you vomit blood, or you pass very little urine or none. | src/lib/library/preg.js your-babys-movements |
 | You have chest pain, or you are suddenly short of breath or breathless lying down. | src/lib/library/preg.js your-babys-movements |
@@ -3125,36 +3183,51 @@ section. Nothing else changes.
 | See a question to bring to your next visit. It needs your due date. | src/lib/library/preg.js your-babys-movements |
 | Day note | src/lib/library/preg.js your-babys-movements |
 | Write down what you noticed, after you have called. | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed July 2024. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
-| Open Government Licence v3.0 | src/lib/ogl.js OGL_NAME, OGL_URL |
-| Preventing stillbirth | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2024. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| About Pregnancy (Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed May 2024) | src/lib/library/preg.js your-babys-movements |
+| About Pregnancy | src/lib/library/preg.js your-babys-movements |
+| Eunice Kennedy Shriver National Institute of Child Health and Human Development, National Institutes of Health, reviewed May 2024 | src/lib/library/preg.js your-babys-movements |
+| Stages of pregnancy (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js your-babys-movements |
+| Stages of pregnancy | src/lib/library/preg.js your-babys-movements |
+| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js your-babys-movements |
+| Stillbirth (MedlinePlus, U.S. National Library of Medicine, updated July 2025) | src/lib/library/preg.js your-babys-movements |
+| Stillbirth | src/lib/library/preg.js your-babys-movements |
+| MedlinePlus, U.S. National Library of Medicine, updated July 2025 | src/lib/library/preg.js your-babys-movements |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign (Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022) | src/lib/library/preg.js your-babys-movements |
+| A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign | src/lib/library/preg.js your-babys-movements |
+| Behm and colleagues, Centers for Disease Control and Prevention, Journal of Women's Health, 2022 | src/lib/library/preg.js your-babys-movements |
 | Prenatal care and tests (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js your-babys-movements |
 | Prenatal care and tests | src/lib/library/preg.js your-babys-movements |
-| Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025 | src/lib/library/preg.js your-babys-movements |
 | Special Tests for Monitoring Fetal Well-Being (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js your-babys-movements |
 | Special Tests for Monitoring Fetal Well-Being | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed January 2026 | src/lib/library/preg.js your-babys-movements |
+| Non-invasive monitoring solutions in the second trimester of pregnancy (Piron-Dumitrascu and colleagues, Journal of Medicine and Life, 2025) | src/lib/library/preg.js your-babys-movements |
+| Non-invasive monitoring solutions in the second trimester of pregnancy | src/lib/library/preg.js your-babys-movements |
+| Piron-Dumitrascu and colleagues, Journal of Medicine and Life, 2025 | src/lib/library/preg.js your-babys-movements |
 | Pregnancy complications (Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026) | src/lib/library/preg.js your-babys-movements |
 | Pregnancy complications | src/lib/library/preg.js your-babys-movements |
 | Office on Women's Health, U.S. Department of Health and Human Services, updated March 2026 | src/lib/library/preg.js your-babys-movements |
-| Pregnancy symptoms you need to get help for | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed June 2026. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| A better understanding of the association between maternal perception of foetal movements and late stillbirth (Thompson and colleagues, BMC Medicine, 2021) | src/lib/library/preg.js your-babys-movements |
+| A better understanding of the association between maternal perception of foetal movements and late stillbirth | src/lib/library/preg.js your-babys-movements |
+| Thompson and colleagues, BMC Medicine, 2021 | src/lib/library/preg.js your-babys-movements |
 | Preterm Labor and Birth (American College of Obstetricians and Gynecologists, reviewed January 2026) | src/lib/library/preg.js your-babys-movements |
 | Preterm Labor and Birth | src/lib/library/preg.js your-babys-movements |
-| Stomach pain in pregnancy | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed November 2024. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Ectopic Pregnancy (health topic) (MedlinePlus, U.S. National Library of Medicine, updated June 2025) | src/lib/library/preg.js your-babys-movements |
+| Ectopic Pregnancy (health topic) | src/lib/library/preg.js your-babys-movements |
+| MedlinePlus, U.S. National Library of Medicine, updated June 2025 | src/lib/library/preg.js your-babys-movements |
 | Preeclampsia and High Blood Pressure During Pregnancy (American College of Obstetricians and Gynecologists, reviewed April 2025) | src/lib/library/preg.js your-babys-movements |
 | Preeclampsia and High Blood Pressure During Pregnancy | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed April 2025 | src/lib/library/preg.js your-babys-movements |
-| Pre-eclampsia | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed March 2026. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Body changes and discomforts (Office on Women's Health, U.S. Department of Health and Human Services, updated September 2025) | src/lib/library/preg.js your-babys-movements |
+| Body changes and discomforts | src/lib/library/preg.js your-babys-movements |
 | Morning Sickness: Nausea and Vomiting of Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2025) | src/lib/library/preg.js your-babys-movements |
 | Morning Sickness: Nausea and Vomiting of Pregnancy | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed November 2025 | src/lib/library/preg.js your-babys-movements |
-| Vomiting and morning sickness | src/lib/library/preg.js your-babys-movements |
-| DVT (deep vein thrombosis) | src/lib/library/preg.js your-babys-movements |
-| Contains public sector information licensed under the Open Government Licence v3.0. Reviewed April 2026. | src/lib/library/preg.js your-babys-movements; src/lib/ogl.js OGL_CREDIT; src/components/Library.jsx Source |
+| Pulmonary Embolism (MedlinePlus, U.S. National Library of Medicine, updated August 2026) | src/lib/library/preg.js your-babys-movements |
+| Pulmonary Embolism | src/lib/library/preg.js your-babys-movements |
+| MedlinePlus, U.S. National Library of Medicine, updated August 2026 | src/lib/library/preg.js your-babys-movements |
+| Deep Vein Thrombosis (MedlinePlus, U.S. National Library of Medicine, updated November 2025) | src/lib/library/preg.js your-babys-movements |
+| Deep Vein Thrombosis | src/lib/library/preg.js your-babys-movements |
+| MedlinePlus, U.S. National Library of Medicine, updated November 2025 | src/lib/library/preg.js your-babys-movements |
 | Depression During Pregnancy (American College of Obstetricians and Gynecologists, reviewed November 2024) | src/lib/library/preg.js your-babys-movements |
 | Depression During Pregnancy | src/lib/library/preg.js your-babys-movements |
 | American College of Obstetricians and Gynecologists, reviewed November 2024 | src/lib/library/preg.js your-babys-movements |
