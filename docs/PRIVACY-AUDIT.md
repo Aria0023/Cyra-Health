@@ -4530,3 +4530,20 @@ naming the licence link in the Privacy Policy) is resolved by removal for this c
   Library source is now a link to its publisher's page, so there is one outside site fewer and no new one.
 - **New sentence, literally true of the build:** "Read on this device; opening a topic sends nothing."
 - **Not verified:** no run on a real iPhone or Android phone.
+
+## Usage counts: "off" is stored at once (2026-12-30)
+
+- **The gap.** Turning off "Share anonymous usage counts" said "Nothing more will be sent", but the off reached this device's
+  storage only with the next autosave, 400 ms later, and that write takes a moment. If she closed or reloaded the app in between,
+  the next launch still found the switch on and could send one message a day. A second open tab that still showed On could
+  also write its older copy back. The messages were the ones she had previewed; nothing else could go out. The feature is off by default
+  in shipped builds (the `usage` flag).
+- **The fix.** The off, and forgetting the places noted, are written straight away in one read-and-write step
+  (`storage.update`), and "Nothing more will be sent" appears only once that is stored. If it can't be stored, the app says so instead.
+  A save that began earlier, or another tab, can't turn it back on (`usageKept`, and a stored off wins in the autosave). A
+  message being prepared checks the stored switch again right before it is sent.
+- **What can't be undone:** a message already on its way when she taps the switch.
+- **New sentence, literally true of the build:** "Usage counts are off, but Solia Health couldn't save that, so they could turn
+  back on next time. Turn them on, then off again."
+- **Checked by** `e2e/usage.spec.mjs` (closing right after the toast; a second tab) and `src/lib/usage.test.mjs`. **Not verified** on
+  a real iPhone or Android phone.

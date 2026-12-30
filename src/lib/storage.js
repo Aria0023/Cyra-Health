@@ -152,6 +152,10 @@ export const storage = {
   /** Save the whole record (phone: temp file + rename; web: one IndexedDB transaction, with the
       POTS log's second copy). */
   save(state) { return inOrder(() => saveNow(state)); },
+  /** Read the stored record, change it and write it back in one step, so no other save (on the web, not even another
+      tab's) can land between the read and the write. fn(record or null) returns the record to store, or null to write
+      nothing. → what was stored, or null. Rejects when the record couldn't be read or written. */
+  update(fn) { return inOrder(() => updateNow(fn)); },
   /** Delete the record. Phone: anything but "it wasn't there" is an error the caller must show. */
   clear() { return inOrder(clearNow); },
   /** The week-only hold Delete everything leaves (see the header). Never throws. */
@@ -220,6 +224,26 @@ export const storage = {
   },
 };
 
+const putRecord = (s, state) => { if (state && typeof state === "object" && state.pots !== undefined) s.put(state.pots, POTS_KEY); return s.put(state, KEY); };
+
+async function updateNow(fn) {
+  if (isNative()) { const next = fn(await storage.load()); if (next) await saveNow(next); return next || null; }
+  let next = null, failed = null;
+  try {
+    const db = await idb();
+    try {
+      await tx(db, "readwrite", (s) => {
+        const g = s.get(KEY);
+        g.onsuccess = () => { try { next = fn(g.result == null ? null : migrate(g.result)) || null; if (next) putRecord(s, next); } catch (e) { failed = e; } };
+        return g;
+      });
+    } finally { db.close(); }
+    if (failed) throw failed;
+  } catch (e) { saveFailed = true; throw e; }
+  if (next) { saveFailed = false; hasRecord = true; loadFailed = false; }
+  return next;
+}
+
 async function saveNow(state) {
   try {
     if (isNative()) {
@@ -234,7 +258,7 @@ async function saveNow(state) {
       }
     } else {
       const db = await idb();
-      await tx(db, "readwrite", (s) => { if (state && typeof state === "object" && state.pots !== undefined) s.put(state.pots, POTS_KEY); return s.put(state, KEY); });
+      await tx(db, "readwrite", (s) => putRecord(s, state));
       db.close();
       if (!persistAsked) { persistAsked = true; navigator.storage?.persist?.().catch(() => { /* best effort */ }); }
     }

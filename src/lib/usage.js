@@ -15,7 +15,8 @@
 
    Pure: the only import is BUILD_STAMP (lib/about.js, itself import-free), so Node can load it; the caller passes the
    build's facts and her record values. Scheduling lives in App.jsx (flushUsage): from the once-per-launch and the
-   became-visible hooks, inside a Web Lock, the send day is written to the record BEFORE the request. */
+   became-visible hooks, inside a Web Lock, the send day is written to the record BEFORE the request. Turning the
+   switch off is written at once, and the app says "Nothing more will be sent" only once that is stored (2026-12-30). */
 import { BUILD_STAMP } from "./about.js";
 
 export const USAGE_PATH = "/api/usage/daily";
@@ -88,6 +89,20 @@ export function usageAfterSend(days, today) {
   return { day: cur.day, areas: cur.areas, prev: null };
 }
 
+/** The record with her switch turned on or off. Off also forgets the places noted. */
+export const usageSwitched = (rec, on) => (on === true ? { ...rec, usageOn: true } : { ...rec, usageOn: false, usageDays: null });
+
+/** A record about to be saved, made from a copy read or taken earlier: when the switch is off by now (`on`), it is stored
+    as off with no places noted, so a save that started before she turned it off can't bring either back. Otherwise the same
+    object. */
+export const usageKept = (rec, on) => (on !== true && (rec?.usageOn === true || rec?.usageDays) ? usageSwitched(rec, false) : rec);
+
+/** The stored record → { areas, rec } when a message is due (rec = the record to store BEFORE sending), else null. */
+export function usageClaim(rec, today) {
+  if (!rec || !usageDue({ on: rec.usageOn, lastSend: rec.usageLastSend ?? null, today, days: rec.usageDays })) return null;
+  return { areas: usagePending(rec.usageDays, today).areas, rec: { ...rec, usageLastSend: today, usageDays: usageAfterSend(rec.usageDays, today) } };
+}
+
 /** What the preview shows: the pending day if there is one, else today's places so far plus `extra` (where she is now). */
 export function previewAreas(days, today, extra = []) {
   const p = usagePending(days, today);
@@ -129,6 +144,7 @@ export const USAGE_COPY = Object.freeze({
   close: "Close",
   onSaid: "Anonymous usage counts are on. The first one goes out on a later day.",
   offSaid: "Anonymous usage counts are off. Nothing more will be sent.",
+  offUnsaved: "Usage counts are off, but Solia Health couldn't save that, so they could turn back on next time. Turn them on, then off again.",
   noAreas: "none yet",
   fields: Object.freeze({ v: "Message format", platform: "Platform (web, ios or android)", version: "App version", plan: "Plan (free or pro)", areas: "Places opened that day" }),
   areaNames: Object.freeze({ home: "Home", body: "Body", mind: "Mind", patterns: "Patterns", you: "You", profile: "Your profile", privacy: "Privacy & your data", ai: "Solia Health's AI", plan: "Plan & account", app: "App settings", help: "Help & about", pro: "The Pro sheet", feedback: "The feedback sheet (opened)", settings: "The Settings sheet" }),

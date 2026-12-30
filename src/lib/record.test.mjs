@@ -479,7 +479,7 @@ test("layering and no I/O", () => {
   assert.ok(!importsOf(stripComments(read("lib/pots.js"))).includes("./record.js"), "pots.js never imports record.js");
   const storage = stripComments(read("lib/storage.js"));
   assert.match(storage, /import \{ migrate \} from "\.\/record\.js";/);
-  assert.equal(storage.split("migrate(").length - 1, 2, "storage.js calls migrate( on both load paths");
+  assert.equal(storage.split("migrate(").length - 1, 3, "storage.js calls migrate( on every read of the record: load (phone and web) and the web update");
   const app = read("App.jsx");
   // calm R9: the file restore and the account restore share checkSaved(), which runs migrate()
   assert.ok(app.includes("checkSaved(await decryptBackup") && app.includes("const saved = migrate(state);"), "importBackup runs the decrypted backup through migrate");

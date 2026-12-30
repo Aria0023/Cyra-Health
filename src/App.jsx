@@ -210,7 +210,7 @@ import { cleanShopCatalog, catalogDue, shopFor } from "./lib/shopCatalog.js";
 import { fetchShopCatalog, SHOP_LIVE } from "./lib/shopLive.js";
 import { sendShopTap, tapsOn } from "./lib/shopTaps.js";
 import { shopHero, cleanShopSaved, toggleSaved, HERO_COPY } from "./lib/shopPhase.js";
-import { noteArea, usageDue, usagePending, usageAfterSend, usageBody, usagePlan, sendUsage, cleanUsageDays, previewAreas, USAGE_COPY } from "./lib/usage.js";
+import { noteArea, usageAfterSend, usageBody, usageClaim, usageKept, usageSwitched, usagePlan, sendUsage, cleanUsageDays, previewAreas, USAGE_COPY } from "./lib/usage.js";
 import { getNews, putNews, sessionHasEmail, keepNewsAsk, newsAskOnLoad, wantsNews, NEWS_COPY } from "./lib/marketing.js";
 import AFFILIATES from "./config/affiliates.json";
 import YouScreen from "./screens/YouScreen.jsx";
@@ -522,6 +522,7 @@ export default function CyraDemo() {
   const [usageLastSend, setUsageLastSend] = useState(null);
   const [usageDays, setUsageDays] = useState(null);
   const usageOnRef = useRef(usageOn); usageOnRef.current = usageOn;
+  const usageTurnedOn = useRef(false); // turned on in this tab and not stored by the autosave yet: only then may it replace a stored "off"
   // News emails (2026-12-17, lib/marketing.js): the sign-in step's unticked box, kept only until the sign-in it was ticked for.
   const [newsAsk, setNewsAsk] = useState(false);
   const newsAskRef = useRef(newsAsk); newsAskRef.current = newsAsk;
@@ -1091,7 +1092,7 @@ export default function CyraDemo() {
      noteArea drops anything outside USAGE_AREAS (Devices & reminders, the Shop, Learn, POTS...). Nothing is noted while off. */
   const usageHere = [curNavTab, isYouPage(curTab) ? youPageOf(curTab)?.id : null, proOpen ? "pro" : null, feedbackKind ? "feedback" : null, showSettings ? "settings" : null].filter(Boolean);
   useEffect(() => {
-    if (!USAGE_LIVE || !usageOn || !hydrated || phase !== "app" || !stage || wipingRef.current) return;
+    if (!USAGE_LIVE || !usageOn || !usageOnRef.current || !hydrated || phase !== "app" || !stage || wipingRef.current) return;
     setUsageDays((d) => usageHere.reduce((n, a) => noteArea(n, a, todayIso), d));
   }, [usageOn, hydrated, phase, stage, todayIso, usageHere.join(",")]); // eslint-disable-line
   // A view this experience doesn't have (Cycles after a change to Menopause & beyond, say) falls back to Home.
@@ -1483,7 +1484,7 @@ export default function CyraDemo() {
       const latest = await storage.load().catch(() => null);
       const base = latest && latest.v === RECORD_VERSION ? latest : snapshot();
       const rev = Math.max(p.pulseRev, (base.pulseRev || 0) + 1);
-      await storage.save({ ...base, research: false, pulseQueue: null, pulseRev: rev, savedAt: new Date().toISOString() });
+      await storage.save(usageKept({ ...base, research: false, pulseQueue: null, pulseRev: rev, savedAt: new Date().toISOString() }, usageOnRef.current));
       return rev;
     };
     try {
@@ -2150,10 +2151,14 @@ export default function CyraDemo() {
         if (!out.signin && si && !signedOutHere.current) { out = { ...out, signin: si }; setSignin(si); }
         // Usage counts (2026-12-17): a later send day another tab stored wins, so a stale tab can't make a second send possible.
         if (typeof latest?.usageLastSend === "string" && (!out.usageLastSend || latest.usageLastSend > out.usageLastSend)) { const ud = usageAfterSend(out.usageDays, latest.usageLastSend); out = { ...out, usageLastSend: latest.usageLastSend, usageDays: ud }; setUsageLastSend(latest.usageLastSend); setUsageDays(ud); }
+        // Her usage-counts switch: a stored "off" (another tab turned it off) wins, unless she has just turned it on here.
+        if (latest?.v === RECORD_VERSION && latest.usageOn !== true && out.usageOn && !usageTurnedOn.current) { usageOnRef.current = false; setUsageOn(false); setUsageDays(null); }
         const pm = mergePots(latest && latest.v === RECORD_VERSION ? latest.pots : undefined, out.pots, potsBase.current);
         if (!samePots(pm, out.pots)) { const mine = out.pots; out = { ...out, pots: pm }; setPots((cur) => (cur === mine ? pm : mergePots(pm, cur, mine))); }
       }
+      out = usageKept(out, usageOnRef.current); // turned off since this snapshot was taken
       const p = storage.save(out).then(() => {
+        if (out.usageOn) usageTurnedOn.current = false;
         potsBase.current = out.pots;
         setStorageDriver(storage.driver());
         // Other open tabs of this browser take the saved record over, so none of them
@@ -2224,7 +2229,7 @@ export default function CyraDemo() {
         const p = { research: on, pulseQueue: on ? mergeQueues(queue, newer) : null, pulseSent: sent, pulseLastSend: today, pulseRev: nextRev(latest.pulseRev || 0) };
         if (queue && hold0 !== weekKey()) { await storage.clearHold(); setHoldWeek(hold0); } // refused: nothing was counted
         else if (!queue && sent?.week === weekKey() && sent.keys?.length) { await storage.setHold(sent.week); setHoldWeek(sent.week); } // survives Delete everything / Start over
-        await storage.save({ ...latest, ...p, savedAt: new Date().toISOString() });
+        await storage.save(usageKept({ ...latest, ...p, savedAt: new Date().toISOString() }, usageOnRef.current));
         if (wipingRef.current) return false;
         adoptPulse(p); tellPulse(p);
         return on;
@@ -2250,21 +2255,37 @@ export default function CyraDemo() {
     if (!locks?.request && !isNative()) return;
     const run = async () => {
       if (wipingRef.current || !usageOnRef.current) return;
-      const cur = await storage.load().catch(() => null);
       const today = localDay();
-      if (!cur || cur.v !== RECORD_VERSION || cur.phase !== "app" || cur.usageOn !== true) return;
-      if (!usageDue({ on: true, lastSend: cur.usageLastSend ?? null, today, days: cur.usageDays })) return;
-      const body = usageBodyNow(usagePending(cur.usageDays, today)?.areas);
-      if (!body || wipingRef.current) return;
-      await storage.save({ ...cur, usageLastSend: today, usageDays: usageAfterSend(cur.usageDays, today), savedAt: new Date().toISOString() });
-      if (wipingRef.current || !usageOnRef.current) return;
+      let body = null;
+      const stored = await storage.update((cur) => { // one step: her "off" can't land between this read and this write
+        if (wipingRef.current || !usageOnRef.current || cur?.v !== RECORD_VERSION || cur.phase !== "app") return null;
+        const claim = usageClaim(cur, today);
+        body = claim && usageBodyNow(claim.areas);
+        return body ? { ...claim.rec, savedAt: new Date().toISOString() } : null;
+      });
+      if (!stored || !body || wipingRef.current || !usageOnRef.current) return;
       setUsageLastSend(today); setUsageDays((d) => usageAfterSend(d, today));
+      const now = await storage.load().catch(() => null); // the last look before sending: off here or in another tab stops it
+      if (now?.usageOn !== true || wipingRef.current || !usageOnRef.current) return;
       await sendUsage(body, { base: API_BASE });
     };
     try { if (locks?.request) await locks.request("solia-usage", run); else await run(); } catch { /* tried again later */ }
   };
   // Her switch (You → Privacy & your data; turning it on first shows exactly what would be sent). Off forgets the places noted.
-  const setUsage = (on) => { setUsageOn(on === true); if (on !== true) setUsageDays(null); ping(on === true ? USAGE_COPY.onSaid : USAGE_COPY.offSaid); };
+  // Written to this device at once, not 400 ms later by the autosave: closing the app right after must not bring it back.
+  // "Nothing more will be sent" is said only once the off is stored (as setSharing does for the weekly counts).
+  const setUsage = async (value) => {
+    const on = value === true;
+    usageOnRef.current = on; usageTurnedOn.current = on;
+    setUsageOn(on); if (!on) setUsageDays(null);
+    let saved = true;
+    try {
+      await storage.update((cur) => (wipingRef.current || usageOnRef.current !== on ? null : { ...usageSwitched(cur?.v === RECORD_VERSION ? cur : snapshot(), on), savedAt: new Date().toISOString() }));
+    } catch { saved = false; }
+    setStorageDriver(storage.driver());
+    if (wipingRef.current || usageOnRef.current !== on) return; // deleted, or switched again meanwhile: that one speaks
+    ping(on ? USAGE_COPY.onSaid : saved ? USAGE_COPY.offSaid : USAGE_COPY.offUnsaved);
+  };
   /* Once per launch, after the record is loaded: send a due weekly-counts queue, collect
      Terra readings waiting on the server, and ask the server again to forget any reminder
      address it couldn't be told to forget before. */
@@ -2426,7 +2447,7 @@ export default function CyraDemo() {
     setRem((x) => ({ ...x, enabled: restoreRem })); // this browser's own push addresses stay as they are
     const keep = { research, pulseQueue, pulseSent, pulseLastSend, pulseRev, askAI, terraOff: cleanTerraOff(terraOff), lastBackupAt, installHint, appearance, uiLocale, uiStyle, exportLog, homeStepSkip, practiceHaptics, aiPrefs, aiChat, aiWeekly, cloudAccount: account || cloudAccount, signin, devicesHint, practiceVoice, shopTapsOff, askCardOff, shopHint, guide, proChip, shopCatalog, promos, promoHidden, guestSeen, guestNote, homeMore, shopTapsOn, org, usageOn, usageLastSend, usageDays };
     if (account) setCloudAccount(account);
-    await storage.save({ ...Object.fromEntries(PERSISTED.filter((k) => k in saved).map((k) => [k, saved[k]])), pots: restoredPots, wearSources: wear, cycleFlags: restoredFlags, symPrefs: restoredPrefs, fertSigns: restoredFert, modules: restoredModules, homeTiles: restoredTiles, ...restoredBody, ...keep, reminders: rem, v: RECORD_VERSION, savedAt: new Date().toISOString(), phase: "app" });
+    await storage.save(usageKept({ ...Object.fromEntries(PERSISTED.filter((k) => k in saved).map((k) => [k, saved[k]])), pots: restoredPots, wearSources: wear, cycleFlags: restoredFlags, symPrefs: restoredPrefs, fertSigns: restoredFert, modules: restoredModules, homeTiles: restoredTiles, ...restoredBody, ...keep, reminders: rem, v: RECORD_VERSION, savedAt: new Date().toISOString(), phase: "app" }, usageOnRef.current));
     applyReminders(restoreRem, saved.cadence || cadence, saved.quietHours || quietHours, { prompt: isNative() });
     // The reminders clause only where Settings has a reminders row (a web build without webReminders has none).
     const msg = !isNative() && remindersInBuild(false) && saved.reminders?.enabled && !reminders.enabled ? `${account ? ACCOUNT_COPY.toastRestored : "Backup restored"}. Reminders stay off in this browser — turn them on in Settings if you want them here.` : account ? ACCOUNT_COPY.toastRestored : "Backup restored";
@@ -2794,7 +2815,7 @@ export default function CyraDemo() {
     try {
       const latest = isNative() ? null : await storage.load().catch(() => null);
       const base = latest && latest.v === RECORD_VERSION ? latest : snapshot();
-      await storage.save({ ...base, reminders: { enabled: !!rem.enabled, endpoint: rem.endpoint || null, pending: stillPending(rem.pending, base.reminders?.pending), rev: Math.max(rem.rev || 0, base.reminders?.rev || 0) }, savedAt: new Date().toISOString() });
+      await storage.save(usageKept({ ...base, reminders: { enabled: !!rem.enabled, endpoint: rem.endpoint || null, pending: stillPending(rem.pending, base.reminders?.pending), rev: Math.max(rem.rev || 0, base.reminders?.rev || 0) }, savedAt: new Date().toISOString() }, usageOnRef.current));
     } catch { /* the autosave tries again */ }
   };
   const offPendingMsg = "Reminders are off and this browser won't show any more. Solia Health's server didn't confirm it erased this browser's reminder address, so Solia Health will ask it again while Solia Health is open and each time you open it, until it does.";
