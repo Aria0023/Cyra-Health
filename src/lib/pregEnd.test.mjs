@@ -140,3 +140,14 @@ test("copy: neutral, never steering to trying again, no named health service, an
   }
   for (const l of [...P.TALK_LINES, ...P.LOSS_LINES]) { assert.ok(reg.includes(l.show) && reg.includes(l.name)); assert.equal(l.href.replace(/\D/g, ""), l.show.replace(/\D/g, "")); }
 });
+
+test("sources: U.S. government pages only, credited without a licence line (2026-12-30)", () => {
+  for (const l of [P.END_COPY.source, P.END_COPY.sourceNote]) assert.doesNotMatch(l, /licen[cs]e|public sector/i);
+  assert.match(P.END_COPY.source, /Office on Women's Health.*National Institute of Child Health.*MedlinePlus/);
+  for (const l of [...P.CARE_LINKS, ...P.LOSS_LINKS]) {
+    const u = new URL(l.url);
+    assert.ok(["womenshealth.gov", "www.nichd.nih.gov", "medlineplus.gov"].includes(u.hostname), l.url);
+    assert.ok(!u.pathname.startsWith("/ency/") && !u.search, l.url);
+    assert.ok(l.label.toLowerCase().includes(u.hostname.replace(/^www\./, "")), l.label);
+  }
+});

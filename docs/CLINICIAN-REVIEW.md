@@ -536,13 +536,15 @@ connector), so please confirm each title and edition at review. `learn.test.mjs`
 Sources:
 - **acogCycle** — ACOG Committee Opinion 651, Menstruation in Girls and Adolescents: Using the Menstrual Cycle as a Vital Sign (2015, reaffirmed).
 - **nichdMenses** — NICHD (NIH), About Menstruation.
-- **nhsFertility** — NHS, Periods and fertility in the menstrual cycle.
+- **owhCycle** — Office on Women's Health (HHS), Your menstrual cycle. https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle, updated December 4, 2026, read 2026-12-30.
+- **owhConceive** — Office on Women's Health (HHS), Trying to conceive. https://womenshealth.gov/pregnancy/you-get-pregnant/trying-conceive, updated September 26, 2025, read 2026-12-30.
 - **wilcox1995** — Wilcox AJ, Weinberg CR, Baird DD. Timing of sexual intercourse in relation to ovulation. New England Journal of Medicine, 1995.
 - **medlineOvTest** — MedlinePlus (NIH), Ovulation home test.
 - **su2017** — Su HW, et al. Detection of ovulation, a review of currently available methods. Bioengineering & Translational Medicine, 2017.
 - **acogPcos** — ACOG FAQ, Polycystic Ovary Syndrome (PCOS).
-- **nhsPcos** — NHS, Polycystic ovary syndrome.
-- **nichdPcos** — NICHD (NIH), Polycystic Ovary Syndrome (PCOS).
+- **owhPcos** — Office on Women's Health (HHS), Polycystic ovary syndrome. https://womenshealth.gov/a-z-topics/polycystic-ovary-syndrome, updated December 7, 2026, read 2026-12-30.
+- **nichdPcos** — NICHD (NIH), Polycystic Ovary Syndrome (PCOS). https://www.nichd.nih.gov/health/topics/pcos, reviewed July 2, 2026, read 2026-12-30.
+- **nichdIrregular** — NICHD (NIH), What are menstrual irregularities? https://www.nichd.nih.gov/health/topics/menstruation/conditioninfo/irregularities, reviewed January 31, 2017, read 2026-12-30.
 - **acogMeno** — ACOG FAQ, The Menopause Years.
 - **niaMeno** — National Institute on Aging (NIH), What Is Menopause?.
 - **medlinePulse** — MedlinePlus (NIH), Pulse.
@@ -557,7 +559,7 @@ Sources:
 - The period days come first. Then, in the follicular phase, an egg matures, and ovulation usually happens once in each cycle.
 - The luteal phase follows ovulation and lasts until the next period, often about two weeks.
 - Solia Health names the phase from your logged period starts, so it's an estimate.
-- Sources: acogCycle, nichdMenses, nhsFertility
+- Sources: acogCycle, nichdMenses, owhCycle, owhConceive
 - Status: Awaiting clinician sign-off
 
 ### learn.fertile (“What the fertile window is, and why it's an estimate”)
@@ -566,7 +568,7 @@ Sources:
 - Solia Health works the window out from your past cycle lengths and widens it when your cycles vary.
 - Signs like ovulation tests, cervical mucus and temperature can add detail about the cycle you're in.
 - Solia Health is not a contraceptive.
-- Sources: wilcox1995, nhsFertility
+- Sources: wilcox1995, owhCycle, owhConceive
 - Status: Awaiting clinician sign-off
 
 ### learn.lh (“Ovulation tests (LH)”)
@@ -579,18 +581,18 @@ Sources:
 
 ### learn.bbt (“Basal body temperature”)
 - Basal body temperature is your temperature at rest, taken before you get up.
-- After ovulation it usually rises a little, by about 0.2 to 0.5 °C, and stays up until the next period.
+- After ovulation it usually goes up only slightly, by about 0.4 to 0.8 °F (0.2 to 0.4 °C), and stays up until the next period.
 - The rise shows after ovulation has happened, so it helps you see a pattern over cycles rather than predict this month.
-- Illness, alcohol, travel and short sleep can all move the reading.
-- Sources: su2017, nhsFertility
+- Fever, alcohol, smoking and short sleep can all move the reading.
+- Sources: owhConceive, su2017
 - Status: Awaiting clinician sign-off
 
 ### learn.mucus (“Cervical mucus”)
 - Cervical mucus changes through the cycle as hormones change.
-- After a period it is often dry or sticky, then creamier, then clear, stretchy and slippery, like raw egg white.
+- Just after a period there is often little or none. Later it can be sticky and cloudy, then clear, slippery and stretchy, like raw egg white.
 - The egg-white kind usually appears in the days before ovulation, when the fertile window is open.
-- Patterns differ between people, so it helps to notice your own over a few cycles.
-- Sources: nhsFertility, su2017
+- The pattern isn't clear for everyone, so it helps to notice your own over a few cycles.
+- Sources: owhConceive, owhCycle, su2017
 - Status: Awaiting clinician sign-off
 
 ### learn.irregular (“Irregular cycles and PCOS basics”)
@@ -598,7 +600,7 @@ Sources:
 - Polycystic ovary syndrome (PCOS) is a common hormone condition and one of the usual reasons for long or irregular cycles.
 - It is diagnosed by a clinician from cycles, signs such as extra hair or acne, blood tests and sometimes an ultrasound. An app can't diagnose it.
 - PCOS is also linked with how the body handles insulin, which is why blood sugar can come up at check-ups.
-- Sources: acogPcos, nhsPcos, nichdPcos
+- Sources: acogPcos, owhPcos, nichdPcos, nichdIrregular
 - Status: Awaiting clinician sign-off
 
 ### learn.peri (“Perimenopause signs”)
@@ -1745,52 +1747,59 @@ A flag marks a week where the US range's nearest end is more than 15% from the W
 
 Opened only by her, from You → Your profile, beside the due date, or on the stage questions. The app never asks how the
 pregnancy ended, so the same safety wording is shown after a loss, a birth or an abortion: please check that each line is
-right for all three. A source check is not a clinical sign-off. All pages read 2026-12-24; the lines that rested on the two
-encyclopedia pages (then M1 and M2, no longer used) were checked again 2026-12-28 against U1, U2, U5, M3, W1 and W2. No wording
-in the app changed.
+right for all three. A source check is not a clinical sign-off. Re-sourced 2026-12-30: every page below is a U.S. government
+page read that day, with no copyright notice or third-party credit on the text used. What changed is in "My pregnancy has
+ended and Learn sources (2026-12-30)".
 
-- U1 www.nhs.uk/conditions/miscarriage/ · U2 www.nhs.uk/pregnancy/labour-and-birth/your-body/ · U3 www.nhs.uk/tests-and-treatments/abortion/risks/ · U4 the www.nhs.uk page on help for suicidal thoughts · U5 www.nhs.uk/tests-and-treatments/abortion/recovery/
-- M3 medlineplus.gov/postpartumdepression.html and suicide.html (health topic pages) · W1 womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-loss · W2 womenshealth.gov/pregnancy/childbirth-and-beyond/recovering-birth
+- W1 Pregnancy loss, Office on Women's Health, womenshealth.gov/pregnancy/youre-pregnant-now-what/pregnancy-loss (updated February 22, 2021)
+- W2 Recovering from birth, Office on Women's Health, womenshealth.gov/pregnancy/childbirth-and-beyond/recovering-birth (updated September 26, 2025)
+- W3 Period problems, Office on Women's Health, womenshealth.gov/menstrual-cycle/period-problems (updated December 7, 2026)
+- W4 Postpartum depression, Office on Women's Health, womenshealth.gov/mental-health/mental-health-conditions/postpartum-depression (updated October 17, 2023)
+- N1 How Do Health Care Providers Diagnose and Treat Pregnancy Loss (Before 20 Weeks of Pregnancy)?, NICHD, nichd.nih.gov/health/topics/pregnancyloss/conditioninfo/diagnosed (reviewed September 1, 2017)
+- N2 Perinatal Depression, NIMH, nimh.nih.gov/health/publications/perinatal-depression (revised 2023)
+- N3 What are the symptoms of preeclampsia, eclampsia, & HELLP syndrome?, NICHD, nichd.nih.gov/health/topics/preeclampsia/conditioninfo/symptoms
+- MedlinePlus health topic pages, U.S. National Library of Medicine (medlineplus.gov/…): M1 miscarriage.html (updated July 2, 2025) · M2 stillbirth.html (July 17, 2025) · M3 postpartumdepression.html (December 9, 2025) · M4 suicide.html (April 22, 2024) · M5 ectopicpregnancy.html (June 17, 2025) · M6 highbloodpressureinpregnancy.html (May 29, 2024) · M7 deepveinthrombosis.html (November 20, 2025) · M8 pulmonaryembolism.html (August 3, 2026) · M9 postpartumcare.html (July 30, 2024) · M10 chestpain.html (August 24, 2025)
 
-The wording is Solia's own. On screen the UK pages are credited only with the Open Government Licence sentence and its
-link; no health service is named and no endorsement is implied.
+The wording is Solia's own. The credit on screen names the four offices and says they have not reviewed or endorsed the app.
 
 | Care and support wording | Checked against | OK |
 |---|---|---|
-| Get medical help right away for very heavy bleeding, severe pain, chest pain, trouble breathing, or if you feel faint. | U1, U2, U3 | ☐ |
+| Get medical help right away for very heavy bleeding, severe pain, chest pain, trouble breathing, or if you feel faint. | N1, M5, M8, M10 | ☐ |
 | When to get medical help | Solia's wording | ☐ |
-| Call your local emergency number (911 in the US, 999 in the UK) if you have: | Solia's wording | ☐ |
-| Very heavy bleeding, such as soaking a pad soon after putting it on | U1, U3 (soaking a pad soon after putting it on) | ☐ |
-| Bleeding with severe tummy pain, or pain in your shoulder | U1 | ☐ |
-| Fainting, or feeling like you will | U1, U2 | ☐ |
-| Chest pain or trouble breathing | U2 | ☐ |
-| Thoughts of harming yourself, and you're in danger now | U4 | ☐ |
-| Contact your doctor, midwife or clinic straight away if you have: | Solia's wording | ☐ |
-| A fever, or discharge that smells bad | U5 (a temperature or unusual vaginal discharge as signs of infection), U2 (high temperature; an unpleasant smell). "Smells bad" is our plain wording for unusual discharge: please confirm | ☐ |
-| Bleeding that gets heavier or doesn't stop | U5 (bleeding that does not get better within a few days), U2 and W2 (bleeding should get lighter until it stops). "Gets heavier" follows from these but is not stated in those words: please confirm | ☐ |
-| Pain, swelling or redness in one leg | U2 | ☐ |
-| A bad headache, changes in your vision, or vomiting | U2 | ☐ |
-| Pain that doesn't ease, or that worries you | U5 (pain that does not get better within a few days, or any other concern) | ☐ |
-| In the UK you can also call 111 for urgent advice. | U4 | ☐ |
+| Call your local emergency number (911 in the US, 999 in the UK) if you have: | Solia's wording; 911 is in M3, N1 and N2. **999 is not on a page we may use: please confirm** | ☐ |
+| Very heavy bleeding, such as soaking through a pad in an hour or less | W3 (a pad or more every one to two hours is a reason to call a doctor), N1 (calls it heavy at two maxi pads an hour for two hours). Solia's line asks for help sooner than N1 does: please confirm | ☐ |
+| Bleeding with severe belly pain, or pain in your shoulder | M5 (belly pain, shoulder pain, vaginal bleeding), N1 (severe lower belly pain) | ☐ |
+| Fainting, or feeling like you will | M5 (dizzy or faint), M8 (fainting) | ☐ |
+| Chest pain or trouble breathing | M8 (the risk is highest for about six weeks after a birth), M10, M6 (trouble breathing) | ☐ |
+| Thoughts of harming yourself, and you're in danger now | M3, M4, N2 | ☐ |
+| Contact your doctor, midwife or clinic right away if you have: | Solia's wording | ☐ |
+| A fever, or discharge that smells bad | N1. **N1 says to call 911 for these after treatment for a loss (see below): please decide the tier** | ☐ |
+| Bleeding that gets heavier instead of lighter, or doesn't stop | W2 (bleeding gets lighter until it goes away after a few weeks). "Heavier instead of lighter" follows from this but is not stated: please confirm | ☐ |
+| Pain, swelling, warmth or redness in one leg | M7 | ☐ |
+| A bad or lasting headache, changes in your vision, or vomiting | M6 (a headache that does not go away, blurred vision or spots; can start after delivery), N3 (severe headache, vision problems, nausea and vomiting) | ☐ |
+| Pain that keeps going or gets worse, or anything else that worries you | N1 (pain is a risk after a loss; severe pain is an emergency), M1 (talk to your provider if something is worrying you) | ☐ |
+| In the UK you can also call 111 for urgent advice. | **No U.S. government page supports this. Kept because it is a safety line: please confirm** | ☐ |
 | This is general information, not a diagnosis. Your care team knows you, so ask them about anything here. | Solia's wording | ☐ |
 | Someone to talk to | Solia's wording | ☐ |
-| Low feelings can follow the end of any pregnancy. If they don't ease, or get in the way of daily life, tell your care team. | M3, U1, W1 | ☐ |
+| Sadness and low mood can follow the end of any pregnancy. If they don't lift, or they make daily life hard, tell your care team. | W1, W2, W4, M1, M2, N2 | ☐ |
 | If you have had a loss | Solia's wording | ☐ |
 | These services support people after pregnancy or baby loss. | Solia's wording | ☐ |
-| Sources: MedlinePlus (U.S. National Library of Medicine), and public sector information. | Solia's wording | ☐ |
-| Contains public sector information licensed under the Open Government Licence v3.0. | Solia's wording | ☐ |
-| Predictions stay off until you log a new period. Bleeding in the first weeks may not be a period. If you log it, choose Spotting so it isn't counted as one. | U1 (bleeding up to 2 weeks; up to 8 weeks before a period), U5 (bleeding can last several weeks), W2 (a period could return in 6 to 8 weeks after a birth) | ☐ |
+| Sources, all U.S. government: the Office on Women's Health (“Recovering from birth”, “Pregnancy loss”, “Period problems”), the National Institute of Child Health and Human Development (“Pregnancy Loss”), the National Institute of Mental Health (“Perinatal Depression”), and MedlinePlus health topics from the National Library of Medicine. | Solia's wording | ☐ |
+| The wording is our own, and these offices have not reviewed or endorsed this app. | Solia's wording | ☐ |
+| Predictions stay off until you log a new period. Bleeding in the first weeks may not be a period. If you log it, choose Spotting so it isn't counted as one. | M9 (bleeding off and on for up to six weeks after a birth), W2 (a period could return in six to eight weeks, or sooner), N1 (bleeding with a loss) | ☐ |
 
-| Line | Number | Page it was copied from | OK |
+| Line | Number | Page it was checked against | OK |
 |---|---|---|---|
-| 988 Suicide & Crisis Lifeline (US, call or text) | 988 | medlineplus.gov/suicide.html | ☐ |
-| Samaritans (UK, day or night) | 116 123 | U4 | ☐ |
-| Shout (UK, text the word SHOUT) | 85258 | U4 | ☐ |
-| Miscarriage UK (UK helpline) | 0303 003 6464 | U1 | ☐ |
-| Tommy's (UK, for anyone affected by baby loss) | 0800 0147 800 | U1 | ☐ |
+| 988 Suicide & Crisis Lifeline (US, call or text) | 988 | M3, M4, N2, W4 | ☐ |
+| Samaritans (UK, day or night) | 116 123 | Not on a U.S. government page; the charity's own site can't be opened from here: **please confirm before release** | ☐ |
+| Shout (UK, text the word SHOUT) | 85258 | Not on a U.S. government page; the charity's own site can't be opened from here: **please confirm before release** | ☐ |
+| Miscarriage UK (UK helpline) | 0303 003 6464 | Not on a U.S. government page; the charity's own site can't be opened from here: **please confirm before release** | ☐ |
+| Tommy's (UK, for anyone affected by baby loss) | 0800 0147 800 | Not on a U.S. government page; the charity's own site can't be opened from here: **please confirm before release** | ☐ |
 
-**Not found on a page we could read, so not in the app:** a US support line for pregnancy loss, and the number of the US
-maternal mental health hotline.
+**Links under the credit:** Recovering from birth, on womenshealth.gov (W2) · Care after a pregnancy loss, on nichd.nih.gov (N1).
+
+**Not in the app:** a US support line for pregnancy loss (none found on a page we could read), and the National Maternal
+Mental Health Hotline, 1-833-852-6262, call or text at any hour (W4 and N2 give it; not added, for the owner and physician to decide).
 
 Every other sentence of the setting:
 
@@ -3291,3 +3300,53 @@ When to see a clinician (the line "Very heavy bleeding or severe pain? See when 
 - Right away: You could be pregnant and have sudden, severe belly or pelvic pain, shoulder pain, weakness, or fainting. Go to an emergency room. [18]
 
 - Status: Awaiting clinician sign-off
+
+## My pregnancy has ended and Learn sources (2026-12-30; src/lib/pregEnd.js, components/PregnancyEnd.jsx, src/lib/learn.js)
+
+Every use of UK health service pages in these two places is gone, with the licence sentence and its link. Support is now from
+U.S. government pages read on 2026-12-30, listed in the two sections above. No sentence was removed.
+
+### My pregnancy has ended
+
+| Old | New |
+|---|---|
+| Very heavy bleeding, such as soaking a pad soon after putting it on | Very heavy bleeding, such as soaking through a pad in an hour or less |
+| Bleeding with severe tummy pain, or pain in your shoulder | Bleeding with severe belly pain, or pain in your shoulder |
+| Contact your doctor, midwife or clinic straight away if you have: | Contact your doctor, midwife or clinic right away if you have: |
+| Bleeding that gets heavier or doesn't stop | Bleeding that gets heavier instead of lighter, or doesn't stop |
+| Pain, swelling or redness in one leg | Pain, swelling, warmth or redness in one leg |
+| A bad headache, changes in your vision, or vomiting | A bad or lasting headache, changes in your vision, or vomiting |
+| Pain that doesn't ease, or that worries you | Pain that keeps going or gets worse, or anything else that worries you |
+| Low feelings can follow the end of any pregnancy. If they don't ease, or get in the way of daily life, tell your care team. | Sadness and low mood can follow the end of any pregnancy. If they don't lift, or they make daily life hard, tell your care team. |
+| Sources: MedlinePlus (U.S. National Library of Medicine), and public sector information. | Sources, all U.S. government: the Office on Women's Health (“Recovering from birth”, “Pregnancy loss”, “Period problems”), the National Institute of Child Health and Human Development (“Pregnancy Loss”), the National Institute of Mental Health (“Perinatal Depression”), and MedlinePlus health topics from the National Library of Medicine. |
+| Contains public sector information licensed under the Open Government Licence v3.0. | The wording is our own, and these offices have not reviewed or endorsed this app. |
+| Link: the licence | Links: Recovering from birth, on womenshealth.gov · Care after a pregnancy loss, on nichd.nih.gov |
+
+Every other line of the setting keeps its wording; its support is in the table above.
+
+### Learn
+
+| Old | New |
+|---|---|
+| After ovulation it usually rises a little, by about 0.2 to 0.5 °C, and stays up until the next period. | After ovulation it usually goes up only slightly, by about 0.4 to 0.8 °F (0.2 to 0.4 °C), and stays up until the next period. |
+| Illness, alcohol, travel and short sleep can all move the reading. | Fever, alcohol, smoking and short sleep can all move the reading. |
+| After a period it is often dry or sticky, then creamier, then clear, stretchy and slippery, like raw egg white. | Just after a period there is often little or none. Later it can be sticky and cloudy, then clear, slippery and stretchy, like raw egg white. |
+| Patterns differ between people, so it helps to notice your own over a few cycles. | The pattern isn't clear for everyone, so it helps to notice your own over a few cycles. |
+| nhsFertility (cycle, fertile, bbt, mucus) | owhConceive in all four; owhCycle in cycle, fertile and mucus |
+| nhsPcos (irregular) | owhPcos, and nichdIrregular for the 21 and 35 day figures |
+
+### For the physician
+
+- **Fever and bad-smelling discharge.** The app says to contact the care team right away. NICHD says to call 911 for a fever over
+  100.4 °F on more than two occasions, severe lower belly pain, or bloody discharge that has pus or smells foul, more than 24 hours after
+  treatment for a loss. Should these move to the emergency list? Not moved here: the screen is also shown after a birth or an abortion.
+- **Heavy bleeding.** Is "soaking through a pad in an hour or less" right as a reason to call emergency services?
+- **After an abortion.** No U.S. government page we could open describes warning signs after an abortion. Those lines rest on pages
+  about loss, birth, ectopic pregnancy and blood clots.
+- **UK lines kept without a source we may use:** 999, 111, Samaritans, Shout, Miscarriage UK and Tommy's. The four charities'
+  numbers were first taken from UK health service pages on 2026-12-24; please check each on the charity's own site.
+- **Fertile window.** Learn says about five days before ovulation and the day of it (wilcox1995). The Office on Women's Health
+  says the three days before and the day of it, and that sperm can live 3 to 5 days.
+- **Cycle length.** Learn keeps 21 to 35 days (NICHD, and owhConceive). The Office on Women's Health's cycle page says 24 to 38.
+- **Not changed, to check:** medlineOvTest ("Ovulation home test") and medlinePulse ("Pulse") look like titles from MedlinePlus's
+  licensed encyclopedia. They are citations only; no page was opened.
