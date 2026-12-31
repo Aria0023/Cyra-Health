@@ -51,6 +51,22 @@ test("the whole flow: cancel, confirm, nothing left on screen, reload, choose, u
   await expect(sheet(page).getByRole("heading", { name: "Pregnancy tracking is off" })).toBeFocused();
   await expect(sheet(page)).not.toContainText(/trying to conceive|sorry/i);
   await expect(sheet(page)).toContainText("Get medical help right away");
+  // help lines: US first, then UK, each a plain call or text link
+  const lines = sheet(page).locator(".pelines:visible a");
+  const hrefs = () => lines.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  await sheet(page).getByRole("button", { name: "Someone to talk to" }).click();
+  await expect(lines).toHaveCount(4);
+  const elsewhere = sheet(page).locator(".pelines + p:visible");
+  await expect(elsewhere).toHaveText(/^Outside the US and UK, ask your doctor or midwife/);
+  expect(await hrefs()).toEqual(["tel:988", "tel:+18338526262", "tel:116123", "sms:85258"]);
+  await expect(sheet(page).getByRole("link", { name: "National Maternal Mental Health Hotline, 1-833-852-6262" })).toBeVisible();
+  await sheet(page).getByRole("button", { name: "Someone to talk to" }).click();
+  await expect(lines).toHaveCount(0);
+  await sheet(page).getByRole("button", { name: "If you have had a loss" }).click();
+  await expect(lines).toHaveCount(3);
+  await expect(elsewhere).toHaveText(/^Outside the US and UK, ask your doctor or midwife/);
+  expect(await hrefs()).toEqual(["tel:+18338526262", "tel:03030036464", "tel:08000147800"]);
+  await expect(sheet(page).getByRole("link", { name: /^US support after a pregnancy loss, listed on nichd\.nih\.gov/ })).toBeVisible();
   await sheet(page).getByRole("button", { name: /^Not now/ }).click();
   await expect(sheet(page)).toHaveCount(0);
   await expect(page.locator("#you-stage")).toContainText("Not chosen yet");

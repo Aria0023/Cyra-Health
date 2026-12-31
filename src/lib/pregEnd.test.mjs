@@ -141,6 +141,22 @@ test("copy: neutral, never steering to trying again, no named health service, an
   for (const l of [...P.TALK_LINES, ...P.LOSS_LINES]) { assert.ok(reg.includes(l.show) && reg.includes(l.name)); assert.equal(l.href.replace(/\D/g, ""), l.show.replace(/\D/g, "")); }
 });
 
+test("help lines: each names its country, US first, and the numbers are the ones checked (2026-12-31)", () => {
+  for (const lines of [P.TALK_LINES, P.LOSS_LINES]) {
+    const at = lines.map((l) => l.where.split(/[ ,]/)[0]);
+    assert.deepEqual([...new Set(at)], ["US", "UK"]);
+    assert.deepEqual(at, [...at].sort().reverse(), "every US line comes before the UK ones");
+    assert.equal(new Set(lines.map((l) => l.id)).size, lines.length);
+    for (const l of lines) { assert.match(l.href, /^(tel:\+?|sms:)\d+$/); assert.doesNotMatch(l.name + l.where, /!|\bNHS\b|endorse|partner/i); }
+  }
+  assert.deepEqual(P.TALK_LINES.map((l) => l.href), ["tel:988", "tel:+18338526262", "tel:116123", "sms:85258"]);
+  assert.deepEqual(P.LOSS_LINES.map((l) => l.href), ["tel:+18338526262", "tel:03030036464", "tel:08000147800"]);
+  // everywhere else: no number and no other country named, and the emergency sentence still gives both numbers
+  assert.match(P.END_COPY.elsewhere, /^Outside the US and UK, .*local support line\. .*local emergency number\.$/);
+  assert.doesNotMatch(P.END_COPY.elsewhere, /\d|!/);
+  assert.match(P.END_COPY.careEmergency, /your local emergency number \(911 in the US, 999 in the UK\)/);
+});
+
 test("sources: U.S. government pages only, credited without a licence line (2026-12-30)", () => {
   for (const l of [P.END_COPY.source, P.END_COPY.sourceNote]) assert.doesNotMatch(l, /licen[cs]e|public sector/i);
   assert.match(P.END_COPY.source, /Office on Women's Health.*National Institute of Child Health.*MedlinePlus/);
