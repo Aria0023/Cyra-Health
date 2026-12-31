@@ -3,7 +3,7 @@
    diet advice, and the dates for a week come from her due date. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { WEEKS, EARLY, WEEK_MIN, WEEK_MAX, WEEK_COPY, weekEntry, weekDates, offeredAround, weekWhen, weekArt, lengthLabel, weightLabel, efwLabel, efwRange, creditLine, imperial, EFW, EFW_NOTE_WEEKS, EFW_SOURCE, SOURCES, LENGTHS } from "./pregWeeks.js";
+import { WEEKS, EARLY, WEEK_MIN, WEEK_MAX, WEEK_COPY, weekEntry, weekDates, offeredAround, weekWhen, weekArt, figureParts, lengthLabel, weightLabel, efwLabel, efwRange, creditLine, imperial, EFW, EFW_NOTE_WEEKS, EFW_SOURCE, SOURCES, LENGTHS } from "./pregWeeks.js";
 import { pregProgress, weekNote } from "./pregnancy.js";
 
 test("one entry for every week from 4 to 41, in order, with all its parts", () => {
@@ -178,6 +178,24 @@ test("typical weight: credited under CC BY wherever it shows, an estimate in pla
   return import("node:fs").then((fs) => {
     const card = fs.readFileSync(new URL("../components/PregWeekCard.jsx", import.meta.url), "utf8");
     assert.match(card, /\{efw && <p className="rfoot pwcredit">\{W\.efwCredit\}<\/p>\}/);
-    assert.match(card, /\{efw && \(\s*<>\s*<p>\{W\.efwAbout\}<\/p>/);
+    assert.match(card, /\{efw && \(\s*<div className="pwpart wt">\s*<Details label=\{W\.hWeights\}>\s*<p>\{W\.aboutWeights\[0\]\}<\/p>\s*<p className="pwcite">\{W\.aboutWeights\[1\]\}<\/p>\s*\{W\.aboutWeights\.slice\(2\)\.map/); // every part of efwAbout, with the weight
+    for (const part of ["aboutLengths.slice(0, 2)", "aboutLengths.slice(2, 4)", "aboutLengths[4]", "aboutSymptoms", "aboutPrivate"]) assert.ok(card.includes(`{W.${part}`), part);
   });
+});
+
+test("the card's display parts are the same words: figures split and joined, About this note in parts", () => {
+  for (const e of WEEKS) for (const text of [lengthLabel(e), weightLabel(e), efwLabel(e)]) {
+    if (!text) continue;
+    const f = figureParts(text);
+    assert.equal([f.lead, f.main, f.alt].filter(Boolean).join(" "), text, `week ${e.week}`);
+    assert.match(f.main, /inch|ounces| g$/, `week ${e.week}: the figure is the large part`);
+    assert.match(f.alt, /^\(.+\)$/, `week ${e.week}: the other unit`);
+  }
+  assert.deepEqual(figureParts("By about week 24: about 12 inches (30 cm)"), { lead: "By about week 24: about", main: "12 inches", alt: "(30 cm)" });
+  assert.deepEqual(figureParts("At birth: 19 to 21 inches (48 to 53 cm)"), { lead: "At birth:", main: "19 to 21 inches", alt: "(48 to 53 cm)" });
+  assert.deepEqual(figureParts("about 1,523 g (3 lb 6 oz)"), { lead: "about", main: "1,523 g", alt: "(3 lb 6 oz)" });
+  assert.deepEqual(figureParts(""), { lead: "", main: "", alt: "" });
+  assert.equal([...WEEK_COPY.aboutLengths, WEEK_COPY.aboutSymptoms, WEEK_COPY.aboutPrivate].join(" "), WEEK_COPY.aboutText);
+  assert.equal(WEEK_COPY.aboutWeights.join(" "), WEEK_COPY.efwAbout);
+  assert.match(WEEK_COPY.aboutWeights[1], /^Kiserud T, .*e1002220\.$/); // the citation, set apart on the card
 });

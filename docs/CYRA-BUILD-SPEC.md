@@ -826,6 +826,17 @@ its source and "About this note" are kept inside the new card). Pregnancy only; 
 - **The drawing** (`WeekArt`) is an abstract soft form inside a ring, inline SVG in the style's `--primary` and
   `--accent`: the ring's arc is the share of 40 weeks, the form grows by the same small step every week
   (time passing, not a length). `aria-hidden`.
+- **Look (2026-12-30, owner: "can the text be little easier to read, appears monotone"; chosen from three mock-ups).**
+  The length and the weight are two tiles side by side, each in its own shade of the style (`--primary` for the length,
+  `--accent` for the weight; UI palette only, never a data-viz ramp). `figureParts` splits a figure's line for display:
+  the number large, "At about week 20: about" and the other unit small, still one sentence in reading order. A week
+  with one figure, and week 41 (its weight range is long), use full-width tiles; weeks 0 to 3 have none. The estimate
+  and "typical figures" lines and the credits stay visible under the tiles. **"About this note"** opens to four rows, all
+  closed at first, each a `Details` button (`aria-expanded`, `aria-controls`, 52px): "Where the lengths come from",
+  "Where the weights come from" (only on a week that shows the chart's weight), "Who wrote this" and "Your privacy". The
+  opening line stays above the rows; the line saying that a source link leaves the app sits under the links in both rows
+  it speaks for, so it is on screen whenever such a link is. The words are unchanged:
+  `aboutText` and `efwAbout` are the rows' parts joined (unit test).
 - **Layout:** header (drawing, "This week · Week N", the note's title, "For you: {dates}"), the note, the length
   (weeks 4 to 42), the weight (weeks 14 to 34, 38 to 40 and 41), then "More about week N" (closed by default) holding the lists, then the week browser.
 - **Week browser:** ‹ › buttons (44px, keep focus so she can step on), a `role="status"` line "Week 23, ahead", and

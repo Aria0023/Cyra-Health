@@ -29,6 +29,7 @@ test("with a due date: weeks + days, trimester, time to go and this week's note 
   await expect(card).toContainText("This week · Week 22");
   await expect(card).toContainText("Movement you can feel");
   await card.getByText("About this note").click();
+  await card.getByRole("button", { name: "Where the lengths come from" }).click();
   await expect(card).toContainText("Office on Women's Health");
   await expect(card.getByRole("link", { name: /Open “Stages of pregnancy” on womenshealth\.gov/ })).toHaveAttribute("href", "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy");
   for (const s of ["Leg cramps", "Nosebleeds", "Stuffy nose", "Heart flutters"]) await expect(page.locator(".chips .chip", { hasText: s })).toBeVisible();

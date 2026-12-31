@@ -29,6 +29,10 @@ for (const scheme of ["light", "dark"]) {
       await expect(card).toContainText("This week · Week 22");
       await card.getByRole("button", { name: "More about week 22" }).click();
       await card.getByRole("button", { name: /about this note/i }).click(); // the weight's full credit and its two links
+      const rows = card.locator(".pwpart .disclosure");
+      await expect(rows).toHaveCount(4);
+      if (await rows.first().getAttribute("aria-expanded") === "false") for (const r of await rows.all()) await r.click();
+      await expect(card.getByText("nothing is sent anywhere")).toBeVisible();
       await expect(card).toContainText("PLoS Med 14(1): e1002220");
       await audit(page, `this week, opened, ${style} ${scheme}`);
       await card.getByRole("button", { name: "Next week" }).click();
