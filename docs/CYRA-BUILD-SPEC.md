@@ -867,7 +867,9 @@ neutral and the app never asks which, because the answer would change nothing it
   can write it in "My questions for the visit".
 - **Support wording:** docs/CLINICIAN-REVIEW.md, "My pregnancy has ended": U.S. government pages only
   (2026-12-30), credited under "When to get medical help" with two links (`CARE_LINKS`). The UK phone lines are kept for
-  safety and listed there to be confirmed.
+  safety and listed there to be confirmed. Phone lines name their country, US first, then UK (2026-12-31): the National
+  Maternal Mental Health Hotline is in both lists, and "If you have had a loss" links to NICHD's list of US support.
+  After the rows in both, one sentence for people elsewhere (`END_COPY.elsewhere`): no number, no other country named.
 - **Tests:** `lib/pregEnd.test.mjs`, `e2e/preg-end.spec.mjs`, `e2e/preg-end-axe.spec.mjs`.
 
 ### 3.5r The Library (2026-12-24, `lib/library.js`, `lib/library/*.js`, `components/Library.jsx`, `components/LibraryDoor.jsx`)

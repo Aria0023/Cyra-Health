@@ -154,16 +154,21 @@ export const END_COPY = Object.freeze({
   talkLead: "Sadness and low mood can follow the end of any pregnancy. If they don't lift, or they make daily life hard, tell your care team.",
   lossHead: "If you have had a loss",
   lossLead: "These services support people after pregnancy or baby loss.",
+  elsewhere: "Outside the US and UK, ask your doctor or midwife for a local support line. In an emergency, call your local emergency number.",
   source: "Sources, all U.S. government: the Office on Women's Health (“Recovering from birth”, “Pregnancy loss”, “Period problems”), the National Institute of Child Health and Human Development (“Pregnancy Loss”), the National Institute of Mental Health (“Perinatal Depression”), and MedlinePlus health topics from the National Library of Medicine.",
   sourceNote: "The wording is our own, and these offices have not reviewed or endorsed this app.",
 });
-/** Phone lines; where each number was checked is in docs/CLINICIAN-REVIEW.md ("My pregnancy has ended"). */
+/** Phone lines, US first, then UK; where each number was checked is in docs/CLINICIAN-REVIEW.md ("My pregnancy has ended").
+    The maternal hotline is in both lists: NICHD names it among its pregnancy loss resources. */
+const MATERNAL = Object.freeze({ id: "mmh", name: "National Maternal Mental Health Hotline", where: "US, call or text, for support during and after pregnancy", show: "1-833-852-6262", href: "tel:+18338526262" });
 export const TALK_LINES = Object.freeze([
   Object.freeze({ id: "988", name: "988 Suicide & Crisis Lifeline", where: "US, call or text", show: "988", href: "tel:988" }),
+  MATERNAL,
   Object.freeze({ id: "sam", name: "Samaritans", where: "UK, day or night", show: "116 123", href: "tel:116123" }),
   Object.freeze({ id: "shout", name: "Shout", where: "UK, text the word SHOUT", show: "85258", href: "sms:85258" }),
 ]);
 export const LOSS_LINES = Object.freeze([
+  MATERNAL,
   Object.freeze({ id: "muk", name: "Miscarriage UK", where: "UK helpline", show: "0303 003 6464", href: "tel:03030036464" }),
   Object.freeze({ id: "tommys", name: "Tommy's", where: "UK, for anyone affected by baby loss", show: "0800 0147 800", href: "tel:08000147800" }),
 ]);
@@ -173,6 +178,7 @@ export const CARE_LINKS = Object.freeze([
   Object.freeze({ id: "loss", label: "Care after a pregnancy loss, on nichd.nih.gov", url: "https://www.nichd.nih.gov/health/topics/pregnancyloss/conditioninfo/diagnosed" }),
 ]);
 export const LOSS_LINKS = Object.freeze([
+  Object.freeze({ id: "us", label: "US support after a pregnancy loss, listed on nichd.nih.gov", url: "https://www.nichd.nih.gov/health/topics/pregnancyloss/more_information/resources" }),
   Object.freeze({ id: "mis", label: "Miscarriage, on MedlinePlus.gov", url: "https://medlineplus.gov/miscarriage.html" }),
   Object.freeze({ id: "still", label: "Stillbirth, on MedlinePlus.gov", url: "https://medlineplus.gov/stillbirth.html" }),
 ]);

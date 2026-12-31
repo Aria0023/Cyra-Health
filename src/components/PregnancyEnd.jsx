@@ -40,8 +40,8 @@ function Support() {
         <p className="rfoot">{C.source} {C.sourceNote}</p>
         {CARE_LINKS.map((l) => <p key={l.id}>{ext(l.url, l.label)}</p>)}
       </Details>
-      <Details label={C.talkHead}><p>{C.talkLead}</p><Lines lines={TALK_LINES} /></Details>
-      <Details label={C.lossHead}><p>{C.lossLead}</p><Lines lines={LOSS_LINES} />{LOSS_LINKS.map((l) => <p key={l.id}>{ext(l.url, l.label)}</p>)}</Details>
+      <Details label={C.talkHead}><p>{C.talkLead}</p><Lines lines={TALK_LINES} /><p>{C.elsewhere}</p></Details>
+      <Details label={C.lossHead}><p>{C.lossLead}</p><Lines lines={LOSS_LINES} /><p>{C.elsewhere}</p>{LOSS_LINKS.map((l) => <p key={l.id}>{ext(l.url, l.label)}</p>)}</Details>
     </div>
   );
 }

@@ -1789,13 +1789,15 @@ The wording is Solia's own. The credit on screen names the four offices and says
 | Sadness and low mood can follow the end of any pregnancy. If they don't lift, or they make daily life hard, tell your care team. | W1, W2, W4, M1, M2, N2 | ☐ |
 | If you have had a loss | Solia's wording | ☐ |
 | These services support people after pregnancy or baby loss. | Solia's wording | ☐ |
+| Outside the US and UK, ask your doctor or midwife for a local support line. In an emergency, call your local emergency number. | Solia's wording (added 2026-12-31, after the lines in both lists) | ☐ |
 | Sources, all U.S. government: the Office on Women's Health (“Recovering from birth”, “Pregnancy loss”, “Period problems”), the National Institute of Child Health and Human Development (“Pregnancy Loss”), the National Institute of Mental Health (“Perinatal Depression”), and MedlinePlus health topics from the National Library of Medicine. | Solia's wording | ☐ |
 | The wording is our own, and these offices have not reviewed or endorsed this app. | Solia's wording | ☐ |
 | Predictions stay off until you log a new period. Bleeding in the first weeks may not be a period. If you log it, choose Spotting so it isn't counted as one. | M9 (bleeding off and on for up to six weeks after a birth), W2 (a period could return in six to eight weeks, or sooner), N1 (bleeding with a loss) | ☐ |
 
 | Line | Number | Page it was checked against | OK |
 |---|---|---|---|
-| 988 Suicide & Crisis Lifeline (US, call or text) | 988 | M3, M4, N2, W4 | ☐ |
+| 988 Suicide & Crisis Lifeline (US, call or text) | 988 | M3, M4, N2, W4 (M3, N2 and W4 read again 2026-12-31) | ☐ |
+| National Maternal Mental Health Hotline (US, call or text, for support during and after pregnancy) | 1-833-852-6262 | N2, W4 (read 2026-12-31; added that day, in both lists) | ☐ |
 | Samaritans (UK, day or night) | 116 123 | Not on a U.S. government page; the charity's own site can't be opened from here: **please confirm before release** | ☐ |
 | Shout (UK, text the word SHOUT) | 85258 | Not on a U.S. government page; the charity's own site can't be opened from here: **please confirm before release** | ☐ |
 | Miscarriage UK (UK helpline) | 0303 003 6464 | Not on a U.S. government page; the charity's own site can't be opened from here: **please confirm before release** | ☐ |
@@ -1803,8 +1805,10 @@ The wording is Solia's own. The credit on screen names the four offices and says
 
 **Links under the credit:** Recovering from birth, on womenshealth.gov (W2) · Care after a pregnancy loss, on nichd.nih.gov (N1).
 
-**Not in the app:** a US support line for pregnancy loss (none found on a page we could read), and the National Maternal
-Mental Health Hotline, 1-833-852-6262, call or text at any hour (W4 and N2 give it; not added, for the owner and physician to decide).
+**Link under "If you have had a loss", added 2026-12-31:** US support after a pregnancy loss, listed on nichd.nih.gov.
+
+**Not in the app:** a US phone line only for pregnancy loss (no page we could read gives a number for one; see "US help lines
+(2026-12-31)").
 
 Every other sentence of the setting:
 
@@ -3849,3 +3853,31 @@ make these tests less dependable, not that it causes positive tests without ovul
   devices measure differently). It is a caution, so it is kept. Please confirm it.
 - **Shop wearables:** the sources say what heart rate and HRV are. What each device reads comes from its maker, and "Useful
   trends, not a diagnosis" is Solia Health's own label.
+
+## US help lines on "My pregnancy has ended" (2026-12-31; src/lib/pregEnd.js)
+
+Owner request: US help lines next to the UK ones, US first, each labelled by country, and one sentence for everyone else. No other wording changed. All pages below
+were read on 2026-12-31. The descriptions are Solia's own words, and nothing on screen says these services endorse the app.
+
+| Line | Where it shows | Page title | Organisation | URL | OK |
+|---|---|---|---|---|---|
+| 988 Suicide & Crisis Lifeline, 988, call or text (already there; checked again) | Someone to talk to | Help for Mental Illnesses (reviewed April 2026) | National Institute of Mental Health | https://www.nimh.nih.gov/health/find-help | ☐ |
+| the same | the same | Postpartum depression (updated October 17, 2023) | Office on Women's Health | https://womenshealth.gov/mental-health/mental-health-conditions/postpartum-depression | ☐ |
+| National Maternal Mental Health Hotline, 1-833-852-6262, call or text | Someone to talk to; If you have had a loss | Perinatal Depression (revised 2023) | National Institute of Mental Health | https://www.nimh.nih.gov/health/publications/perinatal-depression | ☐ |
+| the same | the same | Postpartum depression (updated October 17, 2023) | Office on Women's Health | https://womenshealth.gov/mental-health/mental-health-conditions/postpartum-depression | ☐ |
+| Link: US support after a pregnancy loss, listed on nichd.nih.gov | If you have had a loss | Pregnancy Loss (Before 20 Weeks of Pregnancy) Resources (reviewed June 20, 2023) | National Institute of Child Health and Human Development | https://www.nichd.nih.gov/health/topics/pregnancyloss/more_information/resources | ☐ |
+
+- **For people outside the US and UK**, after the rows in both lists: "Outside the US and UK, ask your doctor or midwife for a local support line. In an emergency, call your local emergency number." It names no other country and
+  gives no number. The emergency sentence under "When to get medical help" is unchanged and says the same thing first.
+- **Why the maternal hotline is in both lists.** NIMH describes it as support before, during and after pregnancy. NICHD's pregnancy
+  loss page above names it for patients.
+- **Not added.** The two NICHD resource pages (pregnancy loss; stillbirth) name US charities such as Share, MEND, The
+  Compassionate Friends and First Candle, but give no phone number, and the charities' sites can't be opened from here. The link
+  leads to the pregnancy loss list. The hotline's own page at HRSA can't be opened from here either.
+
+### For the physician
+
+- Is the maternal hotline right under "If you have had a loss"? It is a mental health line for pregnancy and after, not a loss
+  charity. The line above the list says "These services support people after pregnancy or baby loss."
+- **Still to be confirmed on each charity's own site:** Samaritans 116 123, Shout 85258, Miscarriage UK 0303 003 6464, Tommy's
+  0800 0147 800. Unchanged here.

@@ -4500,7 +4500,8 @@ naming the licence link in the Privacy Policy) is resolved by removal for this c
   notifications. The app makes no request when she confirms or undoes. Checked in `pregEnd.test.mjs`.
 - **What others could infer:** if she turned on weekly counts, later counts go with the cycle group instead of the
   pregnancy group, as for any stage change, with no name or account. If she sends an AI summary later, it names her
-  current stage. The phone keeps calls or texts she makes to a support line. If she taps a link there, womenshealth.gov, nichd.nih.gov or
+  current stage. The phone keeps calls or texts she makes to a support line
+  (a US line, 1-833-852-6262, was added 2026-12-31; the lines are plain `tel:` and `sms:` links, so the app itself sends nothing). If she taps a link there, womenshealth.gov, nichd.nih.gov or
   medlineplus.gov sees that a page was opened (changed 2026-12-30: the first two replaced the licence link to
   nationalarchives.gov.uk; plain links, nothing added; privacy.html §5 names all three sites. Counsel should confirm the wording).
 - **Older AI texts** (the write-up and chat, device-only) are marked `old`: kept, not shown and not sent as chat history.
