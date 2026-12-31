@@ -268,12 +268,40 @@ html { scroll-padding-top:16px; scroll-padding-bottom:calc(150px + var(--sa-b));
 .pregwk .pwhead { display:flex; gap:14px; align-items:center; }
 .pregwk .pwtitle { min-width:0; flex:1; } .pregwk .pwtitle .rsec { margin:0 0 4px; } .pregwk .pwtitle .rsec:focus-visible { outline:2px solid var(--primary); outline-offset:3px; border-radius:4px; }
 .pregwk .pwdates { margin:2px 0 0; font-size:var(--fs-sm); color:var(--ink); font-weight:600; }
-.pregwk .pwnote { margin:10px 0 0; }
-.pregwk .pwsize { margin-top:4px; } .pregwk .pwfig { margin:0; font-size:15.5px; line-height:1.5; color:var(--ink); } .pregwk .pwlike { margin:2px 0 0; font-size:15.5px; line-height:1.5; color:var(--ink); }
-.pregwk .rfoot { margin:6px 0 0; }
-.pregwk .pwwt { margin-top:10px; }
-.pregwk .pwlist { margin:0; padding-left:18px; font-size:15.5px; line-height:1.55; color:var(--ink); } .pregwk .pwlist li + li { margin-top:3px; } .pregwk .pwsrc { list-style:none; padding-left:0; } .pregwk .pwsrc .linkbtn { min-height:44px; }
+.pregwk { background:var(--card); padding:18px 16px; }
+.pregwk .pwtitle .sname { font-size:20px; line-height:1.2; margin:0 0 5px; } .pregwk .pwdates { text-wrap:balance; }
+.pregwk .pwnote { margin:16px 0 0; color:var(--ink); } .pregwk .pwnote + .morewrap { margin-top:16px; }
+/* The typical figures (owner, 2026-12-30: "can the text be little easier to read, appears monotone"): the length and the
+   weight side by side, each a tile in its own shade of the style (--primary, --accent), the number large and the words
+   around it small. The tiles share their rows (subgrid), so the two numbers line up. */
+.pregwk .pwsize { margin:18px 0 14px; }
+.pregwk .pwfacts { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; } .pregwk .pwfacts.one { grid-template-columns:1fr; row-gap:10px; }
+.pregwk .pwfact { display:grid; grid-template-rows:subgrid; grid-row:span 3; align-content:start; min-width:0; padding:14px 12px; border-radius:var(--r-tile); background:color-mix(in srgb, var(--primary) 9%, var(--card)); border:1px solid color-mix(in srgb, var(--primary) 26%, var(--card)); }
+.pregwk .pwfact.wt { background:color-mix(in srgb, var(--accent) 11%, var(--card)); border-color:color-mix(in srgb, var(--accent) 30%, var(--card)); }
+.pregwk .pwfacts.one .pwfact { display:block; grid-row:auto; }
+.pregwk .pwfact .lab { margin:0; }
+.pregwk .pwfig { align-self:end; margin:10px 0 0; color:var(--soft); }
+.pregwk .pwlead { display:block; font-size:13px; line-height:1.35; }
+.pregwk .pwfig b { display:block; margin:3px 0 2px; font-family:var(--ff-num); font-weight:600; font-size:27px; line-height:1.15; letter-spacing:-.01em; color:var(--primary-text); } .pregwk .wt .pwfig b { color:var(--accent-text); } .pregwk .pwfig.long b { font-size:21px; }
+@media (max-width:359px) { .pregwk .pwfacts:not(.one) .pwfig b { font-size:21px; } }
+.pregwk .pwalt { font-size:15px; font-weight:600; line-height:1.3; }
+.pregwk .pwlike { margin:10px 0 0; font-size:14px; line-height:1.45; color:var(--ink); }
+.pregwk .pwcare { margin:8px 0 0; font-size:14px; line-height:1.55; color:var(--soft); } .pregwk .pwfacts + .pwcare { margin-top:16px; }
+.pregwk .rfoot { margin:6px 0 0; } .pregwk .pwsize .pwcredit { margin:3px 0 0; font-size:12.5px; } .pregwk .pwcare + .pwcredit { margin-top:10px; }
+.pregwk .pwlist { margin:0; padding-left:18px; font-size:15.5px; line-height:1.55; color:var(--ink); } .pregwk .pwlist li + li { margin-top:3px; }
 .pregwk .pwask { margin:0; font-size:15.5px; line-height:1.55; color:var(--ink); font-style:italic; }
+/* "About this note": the four parts are rows that open (Details), divided by a hairline; the length and weight rows carry
+   their tile's colour. */
+.pregwk .pwabout { padding-top:4px; } .pregwk .pwabout > p { margin:0; } .pregwk .pwabout > p + .pwpart { margin-top:14px; }
+.pregwk .pwpart { border-top:1px solid color-mix(in srgb, var(--primary) 28%, var(--card)); } .pregwk .pwpart.wt { border-top-color:color-mix(in srgb, var(--accent) 32%, var(--card)); }
+.pregwk .pwpart .morewrap { margin:0; }
+.pregwk .pwpart .disclosure.more { min-height:52px; margin:0; padding:10px 0; border:none; border-radius:0; font-family:var(--ff-display); font-style:var(--disp-style); font-weight:600; font-size:16.5px; line-height:1.3; }
+.pregwk .pwpart.len .disclosure.more { color:var(--primary-text); } .pregwk .pwpart.wt .disclosure.more { color:var(--accent-text); }
+.pregwk .pwpart .bodypanel.more { border:none; padding:0 0 14px; }
+.pregwk .pwpart p.pwcite { padding-left:12px; border-left:2px solid color-mix(in srgb, var(--accent) 45%, var(--card)); font-size:14px; line-height:1.55; color:var(--soft); }
+.pregwk .pwabout .pwsrc { list-style:none; margin-top:8px; padding-left:0; } .pregwk .pwabout .pwsrc li { margin:0; }
+.pregwk .pwsrc .linkbtn { min-height:44px; font-size:14px; line-height:1.35; text-align:left; text-underline-offset:3px; }
+.pregwk .pwpart p.pwleaves { margin:4px 0 0; font-size:14px; line-height:1.55; color:var(--soft); }
 .pregwk .pwnav { display:flex; align-items:center; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--primary) 22%, var(--line)); }
 .pregwk .pwwhere { flex:1; text-align:center; font-size:var(--fs-sm); font-weight:600; color:var(--ink); }
 .pregwk .pwstep { width:44px; height:44px; flex-shrink:0; display:grid; place-items:center; border-radius:50%; border:1.5px solid color-mix(in srgb, var(--primary) 55%, var(--line)); background:var(--card); color:var(--ink); cursor:pointer; }

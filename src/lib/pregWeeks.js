@@ -142,6 +142,11 @@ export function weekEntry(week) {
   return WEEKS[Math.min(week, WEEK_MAX) - WEEK_MIN];
 }
 
+/** A figure's line in display parts, joined back to the same words: "At about week 20: about" + "6 inches" + "(15 cm)". */
+export function figureParts(text) {
+  const m = /^((?:[^:]*:)?(?: ?(?:about|nearly)(?= ))?) ?(.*?)(?: (\([^()]*\)))?$/.exec(text || "");
+  return { lead: m[1], main: m[2], alt: m[3] || "" };
+}
 /** The length line, always naming the point it belongs to: "At about week 24: about 12 inches (30 cm)" in that week,
     "By about week 24: ..." in the weeks before it, "At birth: ..." from week 37; "" in weeks 0 to 3. */
 export function lengthLabel(e) {
@@ -207,6 +212,25 @@ export function weekArt(week) {
   return { progress, scale: 0.12 + 0.88 * progress, lean: ((w * 37) % 40) - 20 };
 }
 
+/* "About this note", in the parts the card groups under its sub-headings. aboutText and efwAbout below are these
+   parts joined, so the wording is stated once. */
+const ABOUT_LENGTHS = Object.freeze([
+  "The lengths, and the weight range at birth on week 41, are the ones the Office on Women's Health gives on its page \u201cStages of pregnancy\u201d, read on 28 December 2026.",
+  "That page gives a length at about weeks 4 to 5, 8, 12, 16, 20, 24, 32 and 36, and at birth.",
+  "In the weeks between, the card shows the next one and says which week it is for.",
+  "The page doesn't say how the lengths are measured.",
+  "The metric figures and the comparisons are Solia Health's own; the Office on Women's Health has not reviewed or endorsed this app.",
+]);
+const ABOUT_SYMPTOMS = "The lines about symptoms describe what is common in that part of pregnancy, not what will happen in a given week.";
+const ABOUT_PRIVATE = "Nothing on this card is worked out from anything you logged, and nothing is sent anywhere.";
+const ABOUT_WEIGHTS = Object.freeze([ // [1] is the study's citation
+  "The weight shown on weeks 14 to 34 and 38 to 40 is the middle estimated fetal weight for that week, with the range most fall in, from Table 11 of:",
+  "Kiserud T, Piaggio G, Carroli G, Widmer M, Carvalho J, Neerup Jensen L, et al. (2017) The World Health Organization Fetal Growth Charts: A Multinational Longitudinal Study of Ultrasound Biometric Measurements and Estimated Fetal Weight. PLoS Med 14(1): e1002220.",
+  "It is an open access article under the Creative Commons Attribution License (CC BY 4.0).",
+  "Solia Health added the ounces and pounds and wrote the wording; the authors and the World Health Organization have not reviewed or endorsed this app.",
+  "The study followed pregnancies in ten countries, so the figures are international, not from any one country.",
+]);
+
 export const WEEK_COPY = Object.freeze({
   heading: "Week by week",
   weekOf: (w) => (w < WEEK_MIN ? "Weeks 0 to 3" : w >= 41 ? "Week 41 and after" : `Week ${w}`),
@@ -220,7 +244,7 @@ export const WEEK_COPY = Object.freeze({
   efwEst: "An estimate worked out from ultrasound measurements, not a weight on a scale.",
   efwCare: "How growth is going is for your care team to read, from their own measurements over time.",
   efwCredit: "Weight: WHO Fetal Growth Charts, Kiserud and others, PLOS Medicine 2017, CC BY 4.0.",
-  efwAbout: "The weight shown on weeks 14 to 34 and 38 to 40 is the middle estimated fetal weight for that week, with the range most fall in, from Table 11 of: Kiserud T, Piaggio G, Carroli G, Widmer M, Carvalho J, Neerup Jensen L, et al. (2017) The World Health Organization Fetal Growth Charts: A Multinational Longitudinal Study of Ultrasound Biometric Measurements and Estimated Fetal Weight. PLoS Med 14(1): e1002220. It is an open access article under the Creative Commons Attribution License (CC BY 4.0). Solia Health added the ounces and pounds and wrote the wording; the authors and the World Health Organization have not reviewed or endorsed this app. The study followed pregnancies in ten countries, so the figures are international, not from any one country.",
+  efwAbout: ABOUT_WEIGHTS.join(" "),
   efwOpen: "Open the WHO Fetal Growth Charts article on doi.org",
   efwArticle: "The WHO Fetal Growth Charts article",
   efwLicenceOpen: "Open the Creative Commons Attribution 4.0 licence on creativecommons.org",
@@ -244,5 +268,13 @@ export const WEEK_COPY = Object.freeze({
   sizeCreditBoth: "Length and weight: Office on Women's Health (U.S. Department of Health and Human Services), \u201cStages of pregnancy\u201d.",
   checked: "The week notes and the lines under \u201cMore about\u201d are Solia Health\u2019s own wording, checked on 28 December 2026 against \u201cStages of pregnancy\u201d and these U.S. government pages:",
   opens: (s) => `Open \u201c${s.title}\u201d on ${s.site}`,
-  aboutText: "The lengths, and the weight range at birth on week 41, are the ones the Office on Women's Health gives on its page \u201cStages of pregnancy\u201d, read on 28 December 2026. That page gives a length at about weeks 4 to 5, 8, 12, 16, 20, 24, 32 and 36, and at birth. In the weeks between, the card shows the next one and says which week it is for. The page doesn't say how the lengths are measured. The metric figures and the comparisons are Solia Health's own; the Office on Women's Health has not reviewed or endorsed this app. The lines about symptoms describe what is common in that part of pregnancy, not what will happen in a given week. Nothing on this card is worked out from anything you logged, and nothing is sent anywhere.",
+  aboutText: [...ABOUT_LENGTHS, ABOUT_SYMPTOMS, ABOUT_PRIVATE].join(" "),
+  aboutLengths: ABOUT_LENGTHS,
+  aboutWeights: ABOUT_WEIGHTS,
+  aboutSymptoms: ABOUT_SYMPTOMS,
+  aboutPrivate: ABOUT_PRIVATE,
+  hLengths: "Where the lengths come from",
+  hWeights: "Where the weights come from",
+  hWho: "Who wrote this",
+  hPrivacy: "Your privacy",
 });

@@ -37,6 +37,13 @@ test("this week: dates for her, the typical length with its credit, the lists wi
   await expect(card).toContainText("Anatomy scan (weeks 18–22)");
   await expect(card).toContainText("Source: Office on Women's Health (U.S. Department of Health and Human Services)");
   await card.getByRole("button", { name: /about this note/i }).click();
+  for (const row of ["Where the lengths come from", "Where the weights come from", "Who wrote this", "Your privacy"]) await card.getByRole("button", { name: row }).click();
+  for (const link of [/Open “Stages of pregnancy” on/, /Open “About Pregnancy” on/]) { // the line on leaving the app is on screen with each link it describes
+    const id = await card.getByRole("link", { name: link }).getAttribute("aria-describedby");
+    await expect(page.locator(`[id="${id}"]`)).toBeVisible();
+    await expect(page.locator(`[id="${id}"]`)).toContainText("Leaves Solia Health and opens womenshealth.gov or nichd.nih.gov");
+  }
+  await expect(card.getByText("Nothing on this card is worked out from anything you logged, and nothing is sent anywhere.")).toBeVisible();
   await expect(card.getByRole("link", { name: /Open “Stages of pregnancy” on womenshealth\.gov/ })).toHaveAttribute("href", "https://womenshealth.gov/pregnancy/youre-pregnant-now-what/stages-pregnancy");
   await expect(card).toContainText("PLoS Med 14(1): e1002220");
   await expect(card).toContainText("have not reviewed or endorsed this app");
@@ -50,6 +57,70 @@ test("this week: dates for her, the typical length with its credit, the lists wi
   await expect(card).not.toContainText(/papaya|banana|mango|tulip|your baby is the size/i);
   await expect(card.locator("svg.pwart")).toHaveAttribute("aria-hidden", "true");
   await expect(card.getByRole("button", { name: "Back to this week" })).toHaveCount(0);
+});
+
+test("About this note: four rows that open and close by keyboard, the weights row only with the chart's weight", async ({ page }) => {
+  await register(page, { stage: "Pregnant", dueDate: iso(123) });
+  await gotoTab(page, "Body");
+  const card = page.locator(".pregwk");
+  const about = card.getByRole("button", { name: /about this note/i });
+  await about.focus();
+  await page.keyboard.press("Enter");
+  await expect(about).toHaveAttribute("aria-expanded", "true");
+  const rows = [["Where the lengths come from", "how the lengths are measured"], ["Where the weights come from", "PLoS Med 14(1): e1002220"], ["Who wrote this", "Written by Solia Health from"], ["Your privacy", "nothing is sent anywhere"]];
+  for (const [name, text] of rows) {
+    const row = card.getByRole("button", { name }), said = card.getByText(text);
+    await page.keyboard.press("Tab"); // a closed row's links are out of the tab order, so Tab goes row to row
+    await expect(row).toBeFocused();
+    expect(await row.evaluate((b) => b.matches(":focus-visible") && getComputedStyle(b).outlineStyle === "solid" && parseFloat(getComputedStyle(b).outlineWidth) >= 2)).toBe(true);
+    expect((await row.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await expect(row).toHaveAttribute("aria-expanded", "false");
+    await expect(said).toBeHidden();
+    await page.keyboard.press("Enter");
+    await expect(row).toHaveAttribute("aria-expanded", "true");
+    await expect(said).toBeVisible();
+    expect(await row.evaluate((b) => document.getElementById(b.getAttribute("aria-controls")).hidden)).toBe(false);
+    await page.keyboard.press("Space");
+    await expect(row).toHaveAttribute("aria-expanded", "false");
+    await expect(said).toBeHidden();
+    await expect(row).toBeFocused();
+  }
+  for (let i = 0; i < 13; i++) await card.getByRole("button", { name: "Next week" }).click(); // 35: no chart weight, so no row about it
+  await expect(card).toContainText("Ahead · Week 35");
+  await expect(card.getByRole("button", { name: "Where the lengths come from" })).toBeVisible();
+  await expect(card.getByRole("button", { name: "Where the weights come from" })).toHaveCount(0);
+});
+
+test("at 320px every kind of week fits: two tiles, one tile, the long weight at birth, and no size", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await register(page, { stage: "Pregnant", dueDate: iso(123) });
+  await gotoTab(page, "Body");
+  const card = page.locator(".pregwk"), prev = card.getByRole("button", { name: "Previous week" }), next = card.getByRole("button", { name: "Next week" });
+  const fits = async (week, tiles) => {
+    await expect(card.locator(".pwtitle .rsec")).toContainText(week);
+    await expect(card.locator(".pwfact")).toHaveCount(tiles);
+    expect(await card.evaluate((c) => [...c.querySelectorAll("*")].filter((x) => x.clientWidth && getComputedStyle(x).display !== "inline" && x.scrollWidth > x.clientWidth + 1).map((x) => x.className)), week).toEqual([]);
+    expect(await card.evaluate((c) => [c, ...c.querySelectorAll("*")].filter((x) => x.getBoundingClientRect().right > innerWidth).map((x) => x.className)), week).toEqual([]);
+  };
+  await fits("Week 22", 2);
+  const [a, b] = await card.locator(".pwfact").evaluateAll((x) => x.map((n) => n.getBoundingClientRect().toJSON()));
+  expect(a.top).toBeCloseTo(b.top, 0); expect(b.left).toBeGreaterThan(a.right); // side by side
+  await prev.focus();
+  for (let i = 0; i < 10; i++) await page.keyboard.press("Enter");
+  await fits("Week 12", 1);
+  for (let i = 0; i < 7; i++) await page.keyboard.press("Enter");
+  await fits("Week 5", 1);
+  for (let i = 0; i < 2; i++) await page.keyboard.press("Enter");
+  await fits("Weeks 0 to 3", 0);
+  await next.focus();
+  for (let i = 0; i < 27; i++) await page.keyboard.press("Enter");
+  await fits("Week 30", 2);
+  for (let i = 0; i < 6; i++) await page.keyboard.press("Enter");
+  await fits("Week 36", 1);
+  for (let i = 0; i < 4; i++) await page.keyboard.press("Enter");
+  await fits("Week 40", 2);
+  await page.keyboard.press("Enter");
+  await fits("Week 41 and after", 2);
 });
 
 test("the week browser: ahead and earlier are labelled, the ends stop, and Back returns to her week", async ({ page }) => {

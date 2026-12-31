@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import Details from "./Details.jsx";
 import Icon from "./Icon.jsx";
 import { PREG_COPY as C, FETAL_SOURCE_URL, weekNote } from "../lib/pregnancy.js";
-import { WEEK_COPY as W, weekEntry, weekDates, weekWhen, weekArt, offeredAround, lengthLabel, weightLabel, efwLabel, efwRange, creditLine, SOURCES, EFW_SOURCE } from "../lib/pregWeeks.js";
+import { WEEK_COPY as W, weekEntry, weekDates, weekWhen, weekArt, offeredAround, lengthLabel, weightLabel, efwLabel, efwRange, creditLine, figureParts, SOURCES, EFW_SOURCE } from "../lib/pregWeeks.js";
 import { rangeLabel } from "../lib/schedule.js";
 import { openExternal } from "../lib/links.js";
 import { isNative } from "../lib/native.js";
@@ -32,6 +32,22 @@ export function WeekArt({ week, size = 84 }) {
   );
 }
 
+/** The same words, with each number kept on one line with its unit ("1,313 g" never breaks after the number). */
+const keep = (s) => s.replace(/(\d) (?=(?:g|oz|lb|cm|kg|mm|pounds|ounces)\b)/g, "$1\u00a0");
+
+/** One typical figure: the number large, the words around it small. Read in order it is the one sentence lengthLabel,
+    weightLabel or efwLabel gives. */
+function Figure({ text }) {
+  const f = figureParts(text);
+  return (
+    <p className={`pwfig${f.main.length > 18 ? " long" : ""}`}>
+      {f.lead && <span className="pwlead">{f.lead} </span>}
+      <b>{keep(f.main)}</b>
+      {f.alt && <span className="pwalt"> {keep(f.alt)}</span>}
+    </p>
+  );
+}
+
 export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null }) {
   const [sel, setSel] = useState(startWeek);
   const headRef = useRef(null);
@@ -44,7 +60,7 @@ export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null })
   const dates = weekDates(week, dueIso);
   const offered = offeredAround(week);
   const len = lengthLabel(e), wt = weightLabel(e), efw = efwLabel(e);
-  const ext = (url, label, text) => <a className="linkbtn" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(url); }}>{text}</a>;
+  const ext = (url, label, text, describedBy) => <a className="linkbtn" href={url} target="_blank" rel="noopener noreferrer" aria-describedby={describedBy} aria-label={`${label} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(url); }}>{text}</a>;
   const more = [...new Set([...e.sources, "N"])].filter((k) => k !== "F"); // F has its own link below; the week notes also rest on N
   // ‹ › keep the focus so she can step on; "Back to this week" disappears, so the focus goes to the card's heading.
   const go = (w, back = false) => { setSel(w === nowWeek ? null : w); if (back) headRef.current?.focus?.(); };
@@ -70,22 +86,25 @@ export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null })
       {note && <p className="hint pwnote">{note.text}</p>}
       {(len || wt || efw) && (
         <div className="pwsize">
-          {len && (
-            <>
-              <p className="lab">{W.size}</p>
-              <p className="pwfig"><b>{len}</b></p>
-              {e.len.like && <p className="pwlike">{W.like(e.len.like)}</p>}
-            </>
-          )}
-          {(wt || efw) && (
-            <>
-              <p className="lab pwwt">{W.weight}</p>
-              <p className="pwfig"><b>{efw || wt}</b></p>
-              {efw && <p className="pwlike">{efwRange(e)}</p>}
-              {efw && <p className="rfoot">{W.efwEst} {W.efwCare}</p>}
-            </>
-          )}
-          <p className="rfoot">{len && (wt || efw) ? W.typicalBoth : W.typical}</p>
+          {/* Side by side when both figures are short; week 41's weight range and a week with one figure take the full width. */}
+          <div className={`pwfacts${efw && len ? "" : " one"}`}>
+            {len && (
+              <div className="pwfact">
+                <p className="lab">{W.size}</p>
+                <Figure text={len} />
+                {e.len.like && <p className="pwlike">{W.like(e.len.like)}</p>}
+              </div>
+            )}
+            {(wt || efw) && (
+              <div className="pwfact wt">
+                <p className="lab">{W.weight}</p>
+                <Figure text={efw || wt} />
+                {efw && <p className="pwlike">{keep(efwRange(e))}</p>}
+              </div>
+            )}
+          </div>
+          {efw && <p className="pwcare">{W.efwEst} {W.efwCare}</p>}
+          <p className="pwcare">{len && (wt || efw) ? W.typicalBoth : W.typical}</p>
           {(len || wt) && <p className="rfoot pwcredit">{wt ? W.sizeCreditBoth : W.sizeCredit}</p>}
           {efw && <p className="rfoot pwcredit">{W.efwCredit}</p>}
         </div>
@@ -114,26 +133,47 @@ export default function PregWeekCard({ nowWeek, dueIso = "", startWeek = null })
       </div>
       {when !== "now" && <button type="button" className="linkbtn pwback" onClick={() => go(nowWeek, true)}>{W.back}</button>}
       <Details label={t("pregBody.aboutThisNote")}>
-        <p>{C.noteFoot}</p>
-        <p>{W.aboutText}</p>
-        {efw && (
-          <>
-            <p>{W.efwAbout}</p>
-            <ul className="pwlist pwsrc">
-              <li>{ext(EFW_SOURCE.url, W.efwOpen, W.efwArticle)}</li>
-              <li>{ext(EFW_SOURCE.licenceUrl, W.efwLicenceOpen, W.efwLicence)}</li>
-            </ul>
-          </>
-        )}
-        <p>{C.source}</p>
-        <p><a className="linkbtn" href={FETAL_SOURCE_URL} target="_blank" rel="noopener noreferrer" aria-describedby={sid} aria-label={`${C.sourceOpen} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(FETAL_SOURCE_URL); }}>{C.sourceOpen}</a></p>
-        <p>{W.checked}</p>
-        <ul className="pwlist pwsrc">
-          {more.map((k) => (
-            <li key={k}><a className="linkbtn" href={SOURCES[k].url} target="_blank" rel="noopener noreferrer" aria-describedby={sid} aria-label={`${W.opens(SOURCES[k])} (${isNative() ? "opens in your browser" : "opens in a new tab"})`} onClick={(ev) => { ev.preventDefault(); openExternal(SOURCES[k].url); }}>{SOURCES[k].title}</a></li>
-          ))}
-        </ul>
-        <p className="hint" id={sid}>{C.sourceLeaves}</p>
+        {/* Four rows that open one by one. The line on where the links go sits under the links in both rows it speaks for,
+            so it is on screen whenever one of them is. */}
+        <div className="pwabout">
+          <p>{C.noteFoot}</p>
+          <div className="pwpart len">
+            <Details label={W.hLengths}>
+              <p>{W.aboutLengths.slice(0, 2).join(" ")}</p>
+              <p>{W.aboutLengths.slice(2, 4).join(" ")}</p>
+              <p>{W.aboutLengths[4]}</p>
+              <ul className="pwlist pwsrc"><li>{ext(FETAL_SOURCE_URL, C.sourceOpen, C.sourceOpen, `${sid}1`)}</li></ul>
+              <p className="pwleaves" id={`${sid}1`}>{C.sourceLeaves}</p>
+            </Details>
+          </div>
+          {efw && (
+            <div className="pwpart wt">
+              <Details label={W.hWeights}>
+                <p>{W.aboutWeights[0]}</p>
+                <p className="pwcite">{W.aboutWeights[1]}</p>
+                {W.aboutWeights.slice(2).map((x) => <p key={x}>{x}</p>)}
+                <ul className="pwlist pwsrc">
+                  <li>{ext(EFW_SOURCE.url, W.efwOpen, W.efwArticle)}</li>
+                  <li>{ext(EFW_SOURCE.licenceUrl, W.efwLicenceOpen, W.efwLicence)}</li>
+                </ul>
+              </Details>
+            </div>
+          )}
+          <div className="pwpart">
+            <Details label={W.hWho}>
+              <p>{C.source}</p>
+              <p>{W.aboutSymptoms}</p>
+              <p>{W.checked}</p>
+              <ul className="pwlist pwsrc">{more.map((k) => <li key={k}>{ext(SOURCES[k].url, W.opens(SOURCES[k]), SOURCES[k].title, `${sid}2`)}</li>)}</ul>
+              <p className="pwleaves" id={`${sid}2`}>{C.sourceLeaves}</p>
+            </Details>
+          </div>
+          <div className="pwpart">
+            <Details label={W.hPrivacy}>
+              <p>{W.aboutPrivate}</p>
+            </Details>
+          </div>
+        </div>
       </Details>
     </section>
   );
